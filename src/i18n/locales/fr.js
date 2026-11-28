@@ -153,8 +153,8 @@ export default {
     veryGood: 'Très bien ! Encore quelques détails et ce sera parfait.',
     good: 'Bon travail. Tu es sur la bonne voie, continue comme ça.',
     passed: 'C\'est la moyenne : une base solide. Un peu d\'entraînement et tu iras plus loin.',
-    almost: 'Tu n\'es pas loin. Revois les compétences ci-dessous, tu vas progresser.',
-    keepGoing: 'Ce n\'est qu\'une étape. Chaque erreur t\'apprend quelque chose : commence par l\'entraînement ci-dessous.',
+    almost: 'Tu n\'es pas loin. Avec un peu d\'entraînement sur les compétences ratées, tu vas progresser.',
+    keepGoing: 'Ce n\'est qu\'une étape. Chaque erreur t\'apprend quelque chose : l\'entraînement t\'aidera à progresser.',
   },
 
   student: {

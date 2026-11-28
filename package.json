@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "test": "node tests/run.mjs",
-    "serve": "python -m http.server 8080",
+    "serve": "python tools/serve.py",
     "verify-math": "python tools/verify_math.py"
   },
   "engines": {

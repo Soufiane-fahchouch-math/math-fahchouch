@@ -43,7 +43,7 @@ async function renderDemoBanner(api) {
   const banner = h('div', { class: 'demo-banner', role: 'note' },
     h('span', null, '⚠ ', t('demo.banner')),
     h('span', { class: 'demo-tools' },
-      h('label', null, offline, t('demo.offline')),
+      h('label', { title: t('demo.offline') }, offline, icon('wifiOff'), h('span', { class: 'tool-label' }, t('demo.offline'))),
       h('button', { type: 'button', onClick: async () => {
         if (await confirmDialog({ title: t('demo.reset'), message: t('demo.resetConfirm'), danger: true })) {
           await api.resetDemo();
@@ -51,7 +51,7 @@ async function renderDemoBanner(api) {
           location.hash = '#/';
           location.reload();
         }
-      } }, icon('refresh'), t('demo.reset'))));
+      }, title: t('demo.reset'), 'aria-label': t('demo.reset') }, icon('refresh'), h('span', { class: 'tool-label' }, t('demo.reset')))));
   clear(demoSlot).append(banner);
   const setH = () => document.documentElement.style.setProperty('--demo-h', `${banner.offsetHeight}px`);
   setH();
@@ -83,7 +83,9 @@ async function main() {
 
 main();
 
-// PWA: offline cache + installable. Not on file:// and not when unsupported.
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+// PWA: offline cache + installable. Not on file://, and not on localhost
+// (so changes are always visible while developing; add ?sw=1 to test it locally).
+const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+if ('serviceWorker' in navigator && location.protocol.startsWith('http') && (!isLocal || location.search.includes('sw=1'))) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }

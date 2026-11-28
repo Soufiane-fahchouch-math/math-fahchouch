@@ -56,7 +56,9 @@ self.addEventListener('fetch', (event) => {
 
   if (url.origin !== self.location.origin) return;
   event.respondWith(
-    fetch(req)
+    // cache: 'no-cache' = always ask the server if the file changed (cheap 304),
+    // so a new version of the site is visible right after deployment.
+    fetch(req, { cache: 'no-cache' })
       .then((res) => {
         if (res.ok) { const copy = res.clone(); caches.open(CACHE_VERSION).then((c) => c.put(req, copy)); }
         return res;

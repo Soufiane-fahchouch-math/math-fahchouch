@@ -58,6 +58,7 @@ export async function render({ api, params, query, navigate, onCleanup }) {
     variant: 'outline', size: 'sm', iconName: 'grid',
     attrs: { class: 'grid-toggle', 'aria-expanded': 'false', 'aria-controls': 'qgrid-panel' },
     onClick: () => {
+      gridPanel.style.setProperty('--grid-top', `${top.getBoundingClientRect().bottom + 8}px`);
       gridPanel.hidden = !gridPanel.hidden;
       gridToggle.setAttribute('aria-expanded', String(!gridPanel.hidden));
     },
@@ -65,9 +66,8 @@ export async function render({ api, params, query, navigate, onCleanup }) {
 
   const top = h('div', { class: 'exam-top' },
     h('div', { class: 'container wide stack-sm' },
-      h('div', { class: 'row between' }, timer, h('div', { class: 'row' }, fontSizeControl(), gridToggle)),
-      h('div', { class: 'row' }, progress),
-      saveState));
+      h('div', { class: 'row between exam-controls' }, timer, h('div', { class: 'row' }, fontSizeControl(), gridToggle)),
+      h('div', { class: 'row exam-status' }, progress, saveState)));
 
   // ── questions ──
   const stateOf = (qid) => (answers[qid] === undefined || answers[qid] === null ? 'unanswered' : answers[qid] === IDK ? 'idk' : 'answered');
@@ -87,7 +87,11 @@ export async function render({ api, params, query, navigate, onCleanup }) {
   function jumpTo(i) {
     currentIndex = i;
     const card = document.getElementById(`question-${questions[i].id}`);
-    card?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    if (card) {
+      // land just under the sticky timer bar
+      const y = card.getBoundingClientRect().top + window.scrollY - top.getBoundingClientRect().bottom - 12;
+      window.scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
     card?.querySelector('input:checked, input')?.focus({ preventScroll: true });
     if (matchMedia('(max-width: 959px)').matches) { gridPanel.hidden = true; gridToggle.setAttribute('aria-expanded', 'false'); }
     renderGrid();
@@ -114,9 +118,9 @@ export async function render({ api, params, query, navigate, onCleanup }) {
   function updateSaveState() {
     const pending = queue.pending(attemptId).length;
     saveState.classList.toggle('offline', pending > 0);
-    clear(saveState).append(pending > 0
+    clear(saveState).append(...(pending > 0
       ? [icon('cloudOff'), t('exam.save.offline', { count: pending })]
-      : [icon('cloudCheck'), t('exam.save.saved')]);
+      : [icon('cloudCheck'), t('exam.save.saved')]));
   }
 
   function choose(qid, value) {

@@ -21,7 +21,7 @@ Un **espace public d'entraînement libre** (sans compte) est aussi disponible.
 Il faut seulement Python (ou n'importe quel petit serveur web) :
 
 ```powershell
-python -m http.server 8080
+python tools/serve.py
 ```
 
 Puis ouvrir `http://localhost:8080/`. Pages utiles :

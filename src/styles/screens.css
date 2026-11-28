@@ -5,7 +5,7 @@
 /* ── Home ── */
 .hero { padding-block: var(--space-8) var(--space-6); text-align: center; }
 .hero h1 { font-size: clamp(1.9rem, 7vw, 3rem); letter-spacing: -0.03em; margin-block-end: var(--space-3); }
-.hero h1 .grad { background: var(--grad-hero); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero h1 .grad { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero p { color: var(--text-muted); font-size: var(--text-lg); max-inline-size: 36ch; margin-inline: auto; }
 .entry { display: flex; flex-direction: column; gap: var(--space-3); block-size: 100%; }
 .entry .icon-tile { inline-size: 56px; block-size: 56px; }
@@ -39,11 +39,24 @@
 }
 .exam-top .row { gap: var(--space-2); }
 .exam-top .progress { flex: 1 1 140px; min-inline-size: 120px; }
-.save-state { font-size: var(--text-xs); color: var(--text-muted); display: inline-flex; gap: 4px; align-items: center; min-block-size: 20px; }
+.exam-controls { flex-wrap: nowrap; }
+.exam-status { flex-wrap: nowrap; align-items: flex-end; }
+.exam-status .progress { flex: 1 1 auto; }
+@media (max-width: 480px) {
+  .exam-top .timer { font-size: var(--text-md); padding-inline: 10px; }
+  .exam-top .font-ctrl button { min-inline-size: 40px; }
+  .exam-top .grid-toggle span { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  .exam-top .grid-toggle { inline-size: var(--tap); padding: 0; }
+}
+.save-state { white-space: nowrap; font-size: var(--text-xs); color: var(--text-muted); display: inline-flex; gap: 4px; align-items: center; min-block-size: 20px; }
 .save-state.offline { color: var(--warning-text); font-weight: var(--weight-bold); }
 .exam-layout { display: grid; gap: var(--space-5); padding-block-start: var(--space-4); }
 .exam-side .card { padding: var(--space-4); }
 .grid-panel[hidden] { display: none; }
+@media (max-width: 959px) {
+  .grid-panel { position: fixed; z-index: 45; inset-inline: var(--space-3); inset-block-start: var(--grid-top, 200px); max-block-size: 60dvh; overflow: auto; }
+  .grid-panel .card { box-shadow: var(--shadow-lg); }
+}
 @media (min-width: 960px) {
   .exam-layout { grid-template-columns: minmax(0, 1fr) 260px; align-items: start; }
   .exam-side { position: sticky; inset-block-start: calc(var(--header-h) + var(--demo-h, 0px) + 90px); order: 2; }
@@ -72,6 +85,7 @@
 .exam-item .score-chip { font-weight: 800; font-size: var(--text-lg); color: var(--primary-text); font-variant-numeric: tabular-nums; }
 .skill-item { display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
 .skill-item .meta { flex: 1 1 180px; }
+.skill-item .meta b, .skill-item .meta small { display: block; }
 
 /* ── Practice ── */
 .practice-head { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }

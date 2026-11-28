@@ -1,7 +1,7 @@
 // One-question-at-a-time practice with immediate feedback:
 // right/wrong, "Tu as probablement…", step-by-step explanation, "Rappel de cours".
 // Used by personal practice (after an exam) and by the public space.
-import { h, clear } from './dom.js';
+import { h, clear, append } from './dom.js';
 import { icon } from './icons.js';
 import { t } from '../i18n/i18n.js';
 import { button, badge, progressBar, rappelCard, misconceptionNote, notice } from './components.js';
@@ -52,7 +52,7 @@ export function practiceRunner({ items, check, rappelFor = () => null, extraFor 
         view.replaceWith(revealed);
         view = revealed;
         checkBtn.remove();
-        clear(feedback).append(
+        append(clear(feedback), [
           h('div', { class: ['feedback', res.correct ? 'ok' : 'ko'] }, icon(res.correct ? 'check' : 'x'), res.correct ? t('practice.correct') : t('practice.wrong')),
           res.correct ? null : misconceptionNote(res.misconception),
           h('div', { class: 'card card-flat stack-sm' }, h('h3', null, t('practice.explanation')), explanationSteps(res.explanation)),
@@ -61,7 +61,7 @@ export function practiceRunner({ items, check, rappelFor = () => null, extraFor 
           h('div', { class: 'row end' }, button(index + 1 < items.length ? t('practice.next') : t('common.continue'), {
             variant: 'primary', size: 'lg', iconEnd: 'arrowRight',
             onClick: () => { index += 1; show(); root.scrollIntoView({ block: 'start' }); },
-          })));
+          }))]);
         feedback.querySelector('.feedback').focus?.();
       } catch (err) {
         checkBtn.disabled = false;

@@ -141,12 +141,13 @@ export function modal({ title, body, actions = [], wide = false, dismissible = t
   const titleId = nextId('m');
   const dlg = h('dialog', { class: ['modal', wide && 'wide'], 'aria-labelledby': titleId });
   const close = (value) => { if (dlg.open) dlg.close(value ?? ''); };
-  dlg.append(
+  dlg.append(...[
     h('div', { class: 'modal-head' },
       h('h2', { id: titleId }, title),
       dismissible && iconButton('x', t('common.close'), { variant: 'ghost', onClick: () => close('') })),
     h('div', { class: 'modal-body' }, body),
-    actions.length ? h('div', { class: 'modal-foot' }, actions) : null);
+    actions.length ? h('div', { class: 'modal-foot' }, actions) : null,
+  ].filter(Boolean));
   dlg.addEventListener('cancel', (e) => { if (!dismissible) e.preventDefault(); });
   dlg.addEventListener('close', () => { onClose?.(dlg.returnValue); dlg.remove(); });
   if (dismissible) dlg.addEventListener('click', (e) => { if (e.target === dlg) close(''); });
@@ -294,7 +295,7 @@ export function statRow(items) {
 
 // ── Simple line chart (progress /20) ─────────────────────────
 export function lineChart(points, { max = 20, height = 180, ariaLabel } = {}) {
-  const W = 600; const H = height; const P = { l: 32, r: 16, t: 20, b: 34 };
+  const W = 420; const H = height; const P = { l: 30, r: 16, t: 22, b: 30 };
   const ns = (tag, attrs = {}) => { const el = document.createElementNS('http://www.w3.org/2000/svg', tag); Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v)); return el; };
   const svg = ns('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart', role: 'img', 'aria-label': ariaLabel || '' });
   const defs = ns('defs');

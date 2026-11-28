@@ -151,8 +151,8 @@ export default {
     veryGood: 'Very good! A few details more and it will be perfect.',
     good: 'Good work. You are on the right track, keep it up.',
     passed: 'You reached the average: a solid base. A little practice and you will go further.',
-    almost: 'You are not far. Review the skills below and you will improve.',
-    keepGoing: 'This is just one step. Every mistake teaches you something: start with the practice below.',
+    almost: 'You are not far. With a little practice on the missed skills, you will improve.',
+    keepGoing: 'This is just one step. Every mistake teaches you something: practice will help you improve.',
   },
 
   student: {

@@ -80,6 +80,7 @@
   --on-primary: #ffffff;
   --grad-primary: linear-gradient(135deg, #4338ca 0%, #5b3fd9 50%, #6d28d9 100%);
   --grad-hero: linear-gradient(135deg, #4338ca 0%, #6d28d9 60%, #0f766e 140%);
+  --grad-text: linear-gradient(135deg, #4338ca 0%, #6d28d9 55%, #0f766e 100%);
 
   --accent: #0f766e;            /* teal-700 — white text 5.5:1 */
   --accent-text: #0f766e;
@@ -119,6 +120,7 @@
   --on-primary: #ffffff;
   --grad-primary: linear-gradient(135deg, #4f46e5 0%, #6247e6 50%, #7c3aed 100%);
   --grad-hero: linear-gradient(135deg, #3730a3 0%, #6d28d9 60%, #0f766e 140%);
+  --grad-text: linear-gradient(135deg, #a5b4fc 0%, #c4b5fd 55%, #5eead4 100%);
 
   --accent: #0f766e;
   --accent-text: #5eead4;
@@ -159,6 +161,7 @@
     --on-primary: #ffffff;
     --grad-primary: linear-gradient(135deg, #4f46e5 0%, #6247e6 50%, #7c3aed 100%);
     --grad-hero: linear-gradient(135deg, #3730a3 0%, #6d28d9 60%, #0f766e 140%);
+    --grad-text: linear-gradient(135deg, #a5b4fc 0%, #c4b5fd 55%, #5eead4 100%);
 
     --accent: #0f766e;
     --accent-text: #5eead4;
