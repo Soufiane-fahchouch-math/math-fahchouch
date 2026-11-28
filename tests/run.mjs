@@ -1,0 +1,11 @@
+// Node runner:  node tests/run.mjs   (exit code 1 if a test fails)
+import './all.js';
+import { runAll } from './harness.js';
+
+const { passed, failed, results } = await runAll();
+for (const r of results) {
+  if (r.ok) console.log(`  ✓ ${r.name}`);
+  else console.log(`  ✗ ${r.name}\n${r.error.split('\n').map((l) => `      ${l}`).join('\n')}`);
+}
+console.log(`\n${passed} passed, ${failed} failed`);
+process.exit(failed ? 1 : 0);
