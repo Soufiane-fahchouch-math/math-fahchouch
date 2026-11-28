@@ -1,0 +1,15 @@
+{
+  "name": "math-fahchouch",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Math Contrôle · Fahchouch — contrôles QCM chronométrés et entraînement (site statique, sans build).",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/run.mjs",
+    "serve": "python -m http.server 8080",
+    "verify-math": "python tools/verify_math.py"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

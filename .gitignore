@@ -1,0 +1,37 @@
+# ─── Secrets: NEVER commit these (public repo) ───
+.env
+.env.*
+*.env
+supabase/.env
+supabase/.temp/
+**/service_role*
+**/*secret*
+**/*password*
+
+# ─── Real exam content / student data must never live in this repo ───
+private/
+exports/
+*.xlsx
+*.xls
+results*.csv
+
+# ─── Build output / dependencies ───
+node_modules/
+_site/
+dist/
+build/
+.cache/
+
+# ─── Local database files ───
+*.db
+*.sqlite
+*.sqlite3
+supabase/.branches/
+
+# ─── Editors / OS ───
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/
+*.pyc
