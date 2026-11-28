@@ -81,6 +81,7 @@ Constraints: 100% free (GitHub Pages + Supabase free plan, no credit card, no pa
 
 ## 7. Teacher features
 - Exam builder (admin form) and import of questions from PDF/text prepared with Claude; teacher approval before publish.
+- **Content import and review queue**: the teacher uploads an import file (CSV/JSON template in `templates/`, guide in `docs/`) of draft questions prepared outside the site. On import, a **validation report** lists problems per item (missing fields, wrong option count, answer key not among the options, misconception note on the correct option, unbalanced LaTeX, unknown skill, mini-bank size vs difficulty). Each draft appears in a **review list** with a full preview exactly as the student will see it, plus skill tag, difficulty, misconception notes, explanation and mini-bank. The teacher can **approve, edit or reject** each item; **only approved items** become available in the banks and exams (drafts and rejected items never reach students). Simple and usable on a phone.
 - Classes: add any number; each with its own class code and students (built from entries).
 - **Preview/test mode**: teacher takes the exam as a student; preview attempts are NOT stored in results/averages/rankings; draft exams invisible to students; optional preview link for a trusted tester.
 - Dashboard: results per exam/class, **Excel/CSV export**, class average, ranking, per-question stats (% wrong), progress per student.

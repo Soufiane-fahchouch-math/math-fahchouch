@@ -1,0 +1,179 @@
+/* ─────────────────────────────────────────────────────────────
+   DESIGN TOKENS — Math Contrôle · Fahchouch
+   Change colours / spacing / radius here only.
+   Light theme = default. Dark theme follows the system setting,
+   or can be forced with data-theme="dark" on any element
+   (the style guide uses this to show both themes side by side).
+   Contrast: every text/background pair below is ≥ 4.5:1 (WCAG AA).
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  /* Type */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Roboto", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
+  --text-xs: 0.78rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --text-hero: clamp(3rem, 14vw, 5rem);
+  --leading: 1.55;
+  --weight-normal: 400;
+  --weight-medium: 550;
+  --weight-bold: 700;
+
+  /* Spacing scale (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* Sizes */
+  --tap: 44px;              /* minimum tap target */
+  --tap-lg: 52px;
+  --content-max: 760px;
+  --wide-max: 1200px;
+  --header-h: 60px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur: 220ms;
+
+  /* Exam reading size (font +/- control changes this) */
+  --content-scale: 1;
+}
+
+/* ── LIGHT (default) ── */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f6fb;
+  --bg-glow-1: rgba(99, 102, 241, 0.14);
+  --bg-glow-2: rgba(20, 184, 166, 0.10);
+  --surface: #ffffff;
+  --surface-2: #eef0f8;
+  --surface-3: #e3e6f3;
+  --text: #151933;
+  --text-muted: #4a5072;
+  --border: #d9ddec;
+  --border-strong: #b7bdd6;
+
+  --primary: #4f46e5;           /* indigo-600 — white text 6.3:1 */
+  --primary-strong: #4338ca;
+  --primary-text: #4338ca;      /* primary used as text on light bg */
+  --primary-soft: #e8e7fd;
+  --on-primary: #ffffff;
+  --grad-primary: linear-gradient(135deg, #4338ca 0%, #5b3fd9 50%, #6d28d9 100%);
+  --grad-hero: linear-gradient(135deg, #4338ca 0%, #6d28d9 60%, #0f766e 140%);
+
+  --accent: #0f766e;            /* teal-700 — white text 5.5:1 */
+  --accent-text: #0f766e;
+  --accent-soft: #d5f5ef;
+  --on-accent: #ffffff;
+
+  --success: #15803d;  --success-soft: #dcfce7;  --success-text: #166534;
+  --danger:  #b91c1c;  --danger-soft:  #fee2e2;  --danger-text:  #991b1b;
+  --warning: #b45309;  --warning-soft: #fef3c7;  --warning-text: #92400e;
+  --info:    #1d4ed8;  --info-soft:    #dbeafe;  --info-text:    #1e40af;
+
+  --focus: #4f46e5;
+  --shadow-sm: 0 1px 2px rgba(21, 25, 51, 0.06), 0 1px 3px rgba(21, 25, 51, 0.08);
+  --shadow-md: 0 4px 14px rgba(21, 25, 51, 0.08), 0 2px 4px rgba(21, 25, 51, 0.05);
+  --shadow-lg: 0 18px 40px rgba(49, 46, 129, 0.16);
+  --overlay: rgba(15, 18, 40, 0.55);
+}
+
+/* ── DARK: forced on an element ── */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0c0f1f;
+  --bg-glow-1: rgba(99, 102, 241, 0.20);
+  --bg-glow-2: rgba(45, 212, 191, 0.08);
+  --surface: #151a31;
+  --surface-2: #1d2342;
+  --surface-3: #272e55;
+  --text: #eef0fb;
+  --text-muted: #a9b0d0;
+  --border: #2b3258;
+  --border-strong: #3d4677;
+
+  --primary: #5b52f0;
+  --primary-strong: #4f46e5;
+  --primary-text: #a5b4fc;
+  --primary-soft: #262a5c;
+  --on-primary: #ffffff;
+  --grad-primary: linear-gradient(135deg, #4f46e5 0%, #6247e6 50%, #7c3aed 100%);
+  --grad-hero: linear-gradient(135deg, #3730a3 0%, #6d28d9 60%, #0f766e 140%);
+
+  --accent: #0f766e;
+  --accent-text: #5eead4;
+  --accent-soft: #123b3a;
+  --on-accent: #ffffff;
+
+  --success: #15803d;  --success-soft: #11321f;  --success-text: #86efac;
+  --danger:  #dc2626;  --danger-soft:  #3a1518;  --danger-text:  #fca5a5;
+  --warning: #b45309;  --warning-soft: #3a2a0d;  --warning-text: #fcd34d;
+  --info:    #2563eb;  --info-soft:    #172554;  --info-text:    #93c5fd;
+
+  --focus: #a5b4fc;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.5);
+  --overlay: rgba(3, 5, 15, 0.7);
+}
+
+/* ── DARK: following the system (unless the user forced light) ── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0c0f1f;
+    --bg-glow-1: rgba(99, 102, 241, 0.20);
+    --bg-glow-2: rgba(45, 212, 191, 0.08);
+    --surface: #151a31;
+    --surface-2: #1d2342;
+    --surface-3: #272e55;
+    --text: #eef0fb;
+    --text-muted: #a9b0d0;
+    --border: #2b3258;
+    --border-strong: #3d4677;
+
+    --primary: #5b52f0;
+    --primary-strong: #4f46e5;
+    --primary-text: #a5b4fc;
+    --primary-soft: #262a5c;
+    --on-primary: #ffffff;
+    --grad-primary: linear-gradient(135deg, #4f46e5 0%, #6247e6 50%, #7c3aed 100%);
+    --grad-hero: linear-gradient(135deg, #3730a3 0%, #6d28d9 60%, #0f766e 140%);
+
+    --accent: #0f766e;
+    --accent-text: #5eead4;
+    --accent-soft: #123b3a;
+    --on-accent: #ffffff;
+
+    --success: #15803d;  --success-soft: #11321f;  --success-text: #86efac;
+    --danger:  #dc2626;  --danger-soft:  #3a1518;  --danger-text:  #fca5a5;
+    --warning: #b45309;  --warning-soft: #3a2a0d;  --warning-text: #fcd34d;
+    --info:    #2563eb;  --info-soft:    #172554;  --info-text:    #93c5fd;
+
+    --focus: #a5b4fc;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.5);
+    --overlay: rgba(3, 5, 15, 0.7);
+  }
+}

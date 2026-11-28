@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Math Contrôle · Fahchouch</title>
+  <meta name="description" content="Contrôles de maths en ligne, corrections détaillées et entraînement personnalisé.">
+  <meta name="theme-color" content="#4338ca">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+
+  <!-- KaTeX (maths). Pinned version; cached by the service worker for offline use. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="src/styles/tokens.css">
+  <link rel="stylesheet" href="src/styles/base.css">
+  <link rel="stylesheet" href="src/styles/components.css">
+  <link rel="stylesheet" href="src/styles/screens.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <div id="demo-slot"></div>
+  <header class="app-header" id="app-header"></header>
+  <main id="main" tabindex="-1">
+    <div class="spinner" role="status" aria-label="Chargement…"></div>
+  </main>
+  <noscript>
+    <p style="padding:16px">Ce site a besoin de JavaScript. / This site needs JavaScript.</p>
+  </noscript>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

@@ -101,6 +101,59 @@ export function validateQuestion(q, { mode = 'exam', skills } = {}) {
   return errors;
 }
 
+/**
+ * Groups CSV rows into questions: a row whose "parent" column holds the id
+ * of another row becomes an item of that question's mini-bank.
+ */
+export function csvRowsToQuestions(rows) {
+  const questions = [];
+  const byId = new Map();
+  const children = [];
+  rows.forEach((row) => {
+    const q = csvRowToQuestion(row);
+    if (row.parent) children.push({ parent: row.parent, q });
+    else { questions.push(q); if (q.id) byId.set(q.id, q); }
+  });
+  children.forEach(({ parent, q }) => {
+    const host = byId.get(parent);
+    if (host) (host.miniBank ??= []).push({ ...q, skill: q.skill || host.skill });
+    else questions.push({ ...q, _orphanParent: parent });
+  });
+  return questions;
+}
+
+/** Reads an uploaded file's text (CSV or JSON template) into question objects. */
+export function parseImportText(text, filename = '') {
+  const trimmed = String(text).replace(/^﻿/, '').trim();
+  if (filename.toLowerCase().endsWith('.json') || trimmed.startsWith('{') || trimmed.startsWith('[')) {
+    const data = JSON.parse(trimmed);
+    return Array.isArray(data) ? data : data.questions || [];
+  }
+  return csvRowsToQuestions(parseCsv(trimmed));
+}
+
+/**
+ * Full review of one draft: blocking ERRORS (must be fixed before approval)
+ * and WARNINGS (allowed, but worth a look).
+ */
+export function validateDraft(q, { skills, miniBankSizes = SETTINGS.practice.miniBankSize } = {}) {
+  const errors = validateQuestion(q, { mode: 'exam', skills });
+  const warnings = [];
+  if (q?._orphanParent) errors.push(`minibank_parent_unknown:${q._orphanParent}`);
+  const wrongIds = (q?.options || []).map((o) => o.id).filter((id) => id !== q.answer);
+  const noted = Object.keys(q?.misconceptions || {}).filter((k) => wrongIds.includes(k));
+  if (wrongIds.length && noted.length === 0) warnings.push('no_misconception_notes');
+  const bank = Array.isArray(q?.miniBank) ? q.miniBank : [];
+  const expected = miniBankSizes[q?.difficulty];
+  if (expected !== undefined && bank.length !== expected) warnings.push(`minibank_size:${bank.length}/${expected}`);
+  bank.forEach((item, i) => {
+    validateQuestion({ points: 1, ...item, skill: item.skill || q.skill }, { mode: 'practice', skills })
+      .forEach((e) => errors.push(`minibank[${i + 1}]:${e}`));
+  });
+  if (!q?.hint) warnings.push('no_hint');
+  return { errors, warnings };
+}
+
 /** Validates a whole list; returns { valid:[], invalid:[{index, question, errors}] }. */
 export function validateAll(questions, opts) {
   const valid = []; const invalid = [];

@@ -1,0 +1,89 @@
+// App start-up: language, theme, header, DEMO banner, router, service worker.
+import { initLang, t, setLang, getLang, availableLanguages, onLangChange } from './i18n/i18n.js';
+import { applyTheme, cycleTheme, getPref } from './ui/prefs.js';
+import { h, clear } from './ui/dom.js';
+import { icon } from './ui/icons.js';
+import { confirmDialog, toast } from './ui/components.js';
+import { getApi, isDemo } from './api/index.js';
+import { startRouter } from './router.js';
+
+initLang();
+applyTheme();
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => applyTheme());
+
+const header = document.getElementById('app-header');
+const demoSlot = document.getElementById('demo-slot');
+const outlet = document.getElementById('main');
+
+function renderHeader(pathname = '/') {
+  const inExam = /^\/exam\/[^/]+$/.test(pathname);
+  const langSelect = h('select', {
+    class: 'select compact', 'aria-label': t('common.language'),
+    onChange: (e) => setLang(e.target.value),
+  }, availableLanguages().map((l) => h('option', { value: l.code, selected: l.code === getLang() }, l.code.toUpperCase())));
+  const themeMode = getPref('theme', 'auto');
+  const themeIcon = { auto: 'contrast', light: 'sun', dark: 'moon' }[themeMode];
+  const themeBtn = h('button', {
+    type: 'button', class: 'btn btn-ghost btn-icon btn-sm',
+    'aria-label': t('theme.toggle', { mode: t(`theme.${themeMode}`) }), title: t('theme.toggle', { mode: t(`theme.${themeMode}`) }),
+    onClick: () => { cycleTheme(); renderHeader(pathname); },
+  }, icon(themeIcon));
+
+  clear(header).append(h('div', { class: 'container wide bar' },
+    h('a', { class: 'brand', href: inExam ? undefined : '#/', 'aria-label': t('app.name') },
+      h('span', { class: 'brand-mark', 'aria-hidden': 'true' }, '∑'),
+      h('span', { class: 'brand-text' }, 'Math Contrôle', h('span', { class: 'dot' }, ' · '), 'Fahchouch')),
+    h('div', { class: 'header-actions' }, inExam ? null : langSelect, themeBtn)));
+}
+
+async function renderDemoBanner(api) {
+  if (!isDemo()) return;
+  document.body.classList.add('has-demo');
+  const offline = h('input', { type: 'checkbox', checked: api.isSimulatedOffline(), onChange: (e) => { api.setSimulatedOffline(e.target.checked); window.dispatchEvent(new Event(e.target.checked ? 'offline' : 'online')); } });
+  const banner = h('div', { class: 'demo-banner', role: 'note' },
+    h('span', null, '⚠ ', t('demo.banner')),
+    h('span', { class: 'demo-tools' },
+      h('label', null, offline, t('demo.offline')),
+      h('button', { type: 'button', onClick: async () => {
+        if (await confirmDialog({ title: t('demo.reset'), message: t('demo.resetConfirm'), danger: true })) {
+          await api.resetDemo();
+          toast(t('demo.done'), 'success');
+          location.hash = '#/';
+          location.reload();
+        }
+      } }, icon('refresh'), t('demo.reset'))));
+  clear(demoSlot).append(banner);
+  const setH = () => document.documentElement.style.setProperty('--demo-h', `${banner.offsetHeight}px`);
+  setH();
+  new ResizeObserver(setH).observe(banner);
+}
+
+async function main() {
+  renderHeader(location.hash.replace(/^#/, '').split('?')[0] || '/');
+  document.querySelector('.skip-link').textContent = t('common.skipLink');
+  let api;
+  try {
+    api = await getApi();
+  } catch (err) {
+    console.error(err);
+    outlet.textContent = t('errors.config');
+    return;
+  }
+  await renderDemoBanner(api);
+  let currentPath = '/';
+  const router = startRouter({ outlet, api, onRoute: (p) => { currentPath = p; renderHeader(p); } });
+  onLangChange(() => {
+    renderHeader(currentPath);
+    renderDemoBanner(api);
+    document.querySelector('.skip-link').textContent = t('common.skipLink');
+    // Do not re-render the exam page (would restart its timers); everything else re-renders.
+    if (!/^\/exam\/[^/]+$/.test(currentPath)) router.rerender();
+  });
+}
+
+main();
+
+// PWA: offline cache + installable. Not on file:// and not when unsupported.
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
