@@ -1,0 +1,68 @@
+{
+  "_note": "EXAMPLE with invented demo content. Copy this file, replace the questions, keep the same fields. NEVER commit real exam questions to the public repository: import them through the teacher dashboard.",
+  "questions": [
+    {
+      "id": "t2",
+      "level": "1bac",
+      "skill": "limites",
+      "difficulty": "medium",
+      "points": 2.5,
+      "language": "fr",
+      "text": "Calculer $\\displaystyle\\lim_{x\\to+\\infty}\\frac{3x^2-x}{x^2+4}$.",
+      "options": [
+        { "id": "a", "text": "$3$" },
+        { "id": "b", "text": "$+\\infty$" },
+        { "id": "c", "text": "$0$" },
+        { "id": "d", "text": "$-\\dfrac14$" },
+        { "id": "e", "text": "$1$" },
+        { "id": "f", "text": "$-1$" }
+      ],
+      "answer": "a",
+      "misconceptions": {
+        "b": "cru que le numérateur l'emporte alors que les degrés sont égaux.",
+        "c": "cru que le dénominateur l'emporte.",
+        "d": "calculé la valeur en $x=0$."
+      },
+      "explanation": [
+        "On garde les termes de plus haut degré : $\\dfrac{3x^2}{x^2}=3$.",
+        "Donc la limite vaut $3$."
+      ],
+      "hint": "Compare les degrés du numérateur et du dénominateur.",
+      "figure": null,
+      "miniBank": [
+        {
+          "id": "t2-1", "difficulty": "easy",
+          "text": "Que vaut $\\displaystyle\\lim_{x\\to+\\infty}\\frac{2x}{x+1}$ ?",
+          "options": [{ "id": "a", "text": "$2$" }, { "id": "b", "text": "$0$" }, { "id": "c", "text": "$+\\infty$" }, { "id": "d", "text": "$1$" }],
+          "answer": "a",
+          "misconceptions": { "c": "regardé seulement le numérateur." },
+          "explanation": ["Termes dominants : $\\dfrac{2x}{x}=2$."]
+        },
+        {
+          "id": "t2-2", "difficulty": "easy",
+          "text": "Que vaut $\\displaystyle\\lim_{x\\to+\\infty}\\frac{5}{x^2}$ ?",
+          "options": [{ "id": "a", "text": "$0$" }, { "id": "b", "text": "$5$" }, { "id": "c", "text": "$+\\infty$" }, { "id": "d", "text": "$\\frac15$" }],
+          "answer": "a",
+          "misconceptions": {},
+          "explanation": ["$x^2\\to+\\infty$ donc $\\dfrac{5}{x^2}\\to0$."]
+        },
+        {
+          "id": "t2-3", "difficulty": "medium",
+          "text": "Que vaut $\\displaystyle\\lim_{x\\to+\\infty}\\frac{x^3}{x^2+1}$ ?",
+          "options": [{ "id": "a", "text": "$+\\infty$" }, { "id": "b", "text": "$1$" }, { "id": "c", "text": "$0$" }, { "id": "d", "text": "$-\\infty$" }],
+          "answer": "a",
+          "misconceptions": { "b": "comparé les coefficients sans regarder les degrés." },
+          "explanation": ["Termes dominants : $\\dfrac{x^3}{x^2}=x\\to+\\infty$."]
+        },
+        {
+          "id": "t2-4", "difficulty": "hard",
+          "text": "Que vaut $\\displaystyle\\lim_{x\\to-\\infty}\\frac{x^3+1}{2x^2}$ ?",
+          "options": [{ "id": "a", "text": "$-\\infty$" }, { "id": "b", "text": "$+\\infty$" }, { "id": "c", "text": "$\\frac12$" }, { "id": "d", "text": "$0$" }],
+          "answer": "a",
+          "misconceptions": { "b": "oublié que $x\\to-\\infty$." },
+          "explanation": ["Termes dominants : $\\dfrac{x^3}{2x^2}=\\dfrac{x}{2}\\to-\\infty$."]
+        }
+      ]
+    }
+  ]
+}

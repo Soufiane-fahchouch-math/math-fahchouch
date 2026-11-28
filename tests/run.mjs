@@ -1,5 +1,6 @@
 // Node runner:  node tests/run.mjs   (exit code 1 if a test fails)
 import './all.js';
+import './templates.node.test.js'; // Node only (reads files)
 import { runAll } from './harness.js';
 
 const { passed, failed, results } = await runAll();
