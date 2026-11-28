@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "_note": "PUBLIC practice bank (SPEC 6c). Public by design: answers and explanations are shown right after each question. Invented demo content for now. NEVER put exam questions here before the teacher releases them after the exam.",
+  "questions": [
+    {
+      "id": "p-cl-1", "level": "tc", "skill": "calcul-litteral", "difficulty": "easy", "language": "fr",
+      "text": "Développer $(x+3)^2$.",
+      "options": [
+        { "id": "a", "text": "$x^2+6x+9$" }, { "id": "b", "text": "$x^2+9$" },
+        { "id": "c", "text": "$x^2+3x+9$" }, { "id": "d", "text": "$x^2+6x+6$" }
+      ],
+      "answer": "a",
+      "misconceptions": { "b": "oublié le double produit $2ab$.", "c": "oublié le facteur $2$ dans le double produit $2\\times x\\times3$.", "d": "calculé $3\\times2$ au lieu de $3^2$." },
+      "explanation": ["$(a+b)^2=a^2+2ab+b^2$ avec $a=x$ et $b=3$.", "$(x+3)^2=x^2+2\\times x\\times3+3^2=x^2+6x+9$."],
+      "verify": "expand((x+3)**2) == x**2 + 6*x + 9"
+    },
+    {
+      "id": "p-cl-2", "level": "tc", "skill": "calcul-litteral", "difficulty": "medium", "language": "fr",
+      "text": "Factoriser $x^2-16$.",
+      "options": [
+        { "id": "a", "text": "$(x-4)(x+4)$" }, { "id": "b", "text": "$(x-4)^2$" },
+        { "id": "c", "text": "$(x-8)(x+8)$" }, { "id": "d", "text": "$(x-16)(x+1)$" }
+      ],
+      "answer": "a",
+      "misconceptions": { "b": "confondu $a^2-b^2$ avec $(a-b)^2$.", "c": "pris la moitié de $16$ au lieu de sa racine carrée." },
+      "explanation": ["$x^2-16=x^2-4^2$.", "$a^2-b^2=(a-b)(a+b)$, donc $x^2-16=(x-4)(x+4)$."],
+      "verify": "expand((x-4)*(x+4)) == x**2 - 16"
+    },
+    {
+      "id": "p-sd-1", "level": "1bac", "skill": "second-degre", "difficulty": "easy", "language": "fr",
+      "text": "Que vaut le discriminant de $x^2+2x+5$ ?",
+      "options": [
+        { "id": "a", "text": "$-16$" }, { "id": "b", "text": "$24$" },
+        { "id": "c", "text": "$16$" }, { "id": "d", "text": "$4$" }
+      ],
+      "answer": "a",
+      "misconceptions": { "b": "calculé $b^2+4ac$ au lieu de $b^2-4ac$.", "c": "oublié le signe moins du résultat.", "d": "calculé seulement $b^2$." },
+      "explanation": ["$\\Delta=b^2-4ac=2^2-4\\times1\\times5=4-20=-16$."],
+      "verify": "2**2 - 4*1*5 == -16"
+    },
+    {
+      "id": "p-sd-2", "level": "1bac", "skill": "second-degre", "difficulty": "medium", "language": "fr",
+      "text": "Combien de solutions réelles a l'équation $x^2+2x+5=0$ ?",
+      "options": [
+        { "id": "a", "text": "Aucune" }, { "id": "b", "text": "Une seule" },
+        { "id": "c", "text": "Deux" }, { "id": "d", "text": "Une infinité" }
+      ],
+      "answer": "a",
+      "misconceptions": { "c": "pensé qu'une équation du second degré a toujours deux solutions : cela dépend du signe de $\\Delta$." },
+      "explanation": ["$\\Delta=-16<0$.", "Quand $\\Delta<0$, l'équation n'a aucune solution réelle."],
+      "verify": "solveset(x**2 + 2*x + 5, x, S.Reals) == S.EmptySet"
+    },
+    {
+      "id": "p-dv-1", "level": "1bac", "skill": "derivation", "difficulty": "easy", "language": "fr",
+      "text": "Que vaut la dérivée de $f(x)=4x^3$ ?",
+      "options": [
+        { "id": "a", "text": "$12x^2$" }, { "id": "b", "text": "$4x^2$" },
+        { "id": "c", "text": "$12x^3$" }, { "id": "d", "text": "$3x^2$" }
+      ],
+      "answer": "a",
+      "misconceptions": { "b": "oublié de multiplier par l'exposant $3$.", "c": "pas baissé l'exposant.", "d": "oublié le coefficient $4$." },
+      "explanation": ["$(kx^n)'=k\\,n\\,x^{n-1}$.", "$(4x^3)'=4\\times3x^2=12x^2$."],
+      "verify": "diff(4*x**3, x) == 12*x**2"
+    },
+    {
+      "id": "p-dv-2", "level": "1bac", "skill": "derivation", "difficulty": "hard", "language": "fr",
+      "text": "Quelle est l'équation de la tangente à la courbe de $f(x)=x^2$ au point d'abscisse $1$ ?",
+      "options": [
+        { "id": "a", "text": "$y=2x-1$" }, { "id": "b", "text": "$y=2x+1$" },
+        { "id": "c", "text": "$y=x^2$" }, { "id": "d", "text": "$y=2x$" }
+      ],
+      "answer": "a",
+      "misconceptions": { "b": "fait une erreur de signe en développant $2(x-1)+1$.", "c": "donné la courbe au lieu de la tangente.", "d": "oublié le terme $f(1)$ dans $y=f'(1)(x-1)+f(1)$." },
+      "explanation": ["$y=f'(1)(x-1)+f(1)$ avec $f'(x)=2x$.", "$f'(1)=2$ et $f(1)=1$, donc $y=2(x-1)+1=2x-1$."],
+      "verify": "expand(diff(x**2, x).subs(x, 1)*(x-1) + 1) == 2*x - 1"
+    },
+    {
+      "id": "p-su-1", "level": "1bac", "skill": "suites", "difficulty": "easy", "language": "fr",
+      "text": "$(u_n)$ est arithmétique avec $u_0=10$ et $r=-2$. Que vaut $u_5$ ?",
+      "options": [
+        { "id": "a", "text": "$0$" }, { "id": "b", "text": "$20$" },
+        { "id": "c", "text": "$-10$" }, { "id": "d", "text": "$2$" }
+      ],
+      "answer": "a",
+      "misconceptions": { "b": "oublié que la raison est négative.", "c": "oublié d'ajouter le premier terme $u_0=10$.", "d": "calculé $u_4$." },
+      "explanation": ["$u_5=u_0+5r=10+5\\times(-2)=0$."],
+      "verify": "10 + 5*(-2) == 0"
+    },
+    {
+      "id": "p-su-2", "level": "2bac", "skill": "suites", "difficulty": "medium", "language": "fr",
+      "text": "$(u_n)$ est géométrique avec $u_0=5$ et $q=\\dfrac12$. Que vaut $\\displaystyle\\lim_{n\\to+\\infty}u_n$ ?",
+      "options": [
+        { "id": "a", "text": "$0$" }, { "id": "b", "text": "$+\\infty$" },
+        { "id": "c", "text": "$5$" }, { "id": "d", "text": "$\\dfrac12$" }
+      ],
+      "answer": "a",
+      "misconceptions": { "b": "oublié que $q^n\\to0$ quand $-1<q<1$.", "d": "confondu la limite avec la raison." },
+      "explanation": ["$u_n=5\\left(\\dfrac12\\right)^n$.", "Comme $0<\\dfrac12<1$, $\\left(\\dfrac12\\right)^n\\to0$, donc $u_n\\to0$."],
+      "verify": "limit(5*Rational(1, 2)**n, n, oo) == 0"
+    },
+    {
+      "id": "p-li-1", "level": "1bac", "skill": "limites", "difficulty": "easy", "language": "fr",
+      "text": "Que vaut $\\displaystyle\\lim_{x\\to+\\infty}(x^2-3x)$ ?",
+      "options": [
+        { "id": "a", "text": "$+\\infty$" }, { "id": "b", "text": "$-\\infty$" },
+        { "id": "c", "text": "$0$" }, { "id": "d", "text": "C'est une forme indéterminée qu'on ne peut pas lever." }
+      ],
+      "answer": "a",
+      "misconceptions": { "b": "regardé le terme $-3x$ au lieu du terme de plus haut degré $x^2$.", "d": "la forme $\\infty-\\infty$ se lève en factorisant : $x^2-3x=x^2\\left(1-\\frac3x\\right)$." },
+      "explanation": ["$x^2-3x=x^2\\left(1-\\dfrac{3}{x}\\right)$.", "$x^2\\to+\\infty$ et $1-\\dfrac3x\\to1$ : la limite est $+\\infty$."],
+      "verify": "limit(x**2 - 3*x, x, oo) == oo"
+    },
+    {
+      "id": "p-li-2", "level": "2bac", "skill": "limites", "difficulty": "medium", "language": "fr",
+      "text": "Que vaut $\\displaystyle\\lim_{x\\to0}\\frac{\\sin x}{x}$ ?",
+      "options": [
+        { "id": "a", "text": "$1$" }, { "id": "b", "text": "$0$" },
+        { "id": "c", "text": "$+\\infty$" }, { "id": "d", "text": "La limite n'existe pas." }
+      ],
+      "answer": "a",
+      "misconceptions": { "b": "remplacé $\\sin 0=0$ au numérateur sans voir la forme indéterminée $\\frac00$." },
+      "explanation": ["C'est une limite de référence du cours.", "Elle correspond au nombre dérivé de $\\sin$ en $0$ : $\\cos 0=1$."],
+      "verify": "limit(sin(x)/x, x, 0) == 1"
+    },
+    {
+      "id": "p-tr-1", "level": "tc", "skill": "trigo", "difficulty": "easy", "language": "fr",
+      "text": "Pour tout réel $x$, que vaut $\\cos^2x+\\sin^2x$ ?",
+      "options": [
+        { "id": "a", "text": "$1$" }, { "id": "b", "text": "$0$" },
+        { "id": "c", "text": "$2$" }, { "id": "d", "text": "$\\cos 2x$" }
+      ],
+      "answer": "a",
+      "misconceptions": { "d": "confondu avec $\\cos^2x-\\sin^2x=\\cos2x$." },
+      "explanation": ["Le point $(\\cos x\\,;\\,\\sin x)$ est sur le cercle de rayon $1$.", "Par Pythagore : $\\cos^2x+\\sin^2x=1$."],
+      "verify": "simplify(cos(x)**2 + sin(x)**2) == 1"
+    },
+    {
+      "id": "p-tr-2", "level": "1bac", "skill": "trigo", "difficulty": "medium", "language": "fr",
+      "text": "Résoudre dans $\\mathbb{R}$ l'équation $\\sin x=0$.",
+      "options": [
+        { "id": "a", "text": "$x=k\\pi,\\ k\\in\\mathbb{Z}$" }, { "id": "b", "text": "$x=2k\\pi,\\ k\\in\\mathbb{Z}$" },
+        { "id": "c", "text": "$x=\\dfrac{\\pi}{2}+k\\pi,\\ k\\in\\mathbb{Z}$" }, { "id": "d", "text": "$x=0$" }
+      ],
+      "answer": "a",
+      "misconceptions": { "b": "oublié les solutions $\\pi+2k\\pi$.", "c": "donné les solutions de $\\cos x=0$.", "d": "oublié la périodicité." },
+      "explanation": ["Sur le cercle, $\\sin x=0$ aux points d'abscisses $0$ et $\\pi$.", "Donc $x=k\\pi$, $k\\in\\mathbb{Z}$."],
+      "verify": "solveset(sin(x), x, Interval.Ropen(0, 2*pi)) == FiniteSet(0, pi)"
+    },
+    {
+      "id": "p-fg-1", "level": "tc", "skill": "fonctions-graphe", "difficulty": "easy", "language": "fr",
+      "text": "Soit $f(x)=2(x-3)^2+1$. Quel est le minimum de $f$ sur $\\mathbb{R}$ ?",
+      "options": [
+        { "id": "a", "text": "$1$" }, { "id": "b", "text": "$3$" },
+        { "id": "c", "text": "$-3$" }, { "id": "d", "text": "$2$" }
+      ],
+      "answer": "a",
+      "misconceptions": { "b": "donné l'abscisse $x=3$ du minimum au lieu de sa valeur.", "c": "fait une erreur de signe sur l'abscisse.", "d": "pris le coefficient $a=2$." },
+      "explanation": ["$2(x-3)^2\\geq0$, donc $f(x)\\geq1$.", "L'égalité a lieu en $x=3$ : le minimum est $1$."],
+      "verify": "minimum(2*(x-3)**2 + 1, x, S.Reals) == 1"
+    }
+  ]
+}

@@ -1,0 +1,639 @@
+{
+  "_warning": "INVENTED DEMO CONTENT ONLY. Used by the in-browser mock (DEMO mode). Real exam questions and answer keys must NEVER be committed to this public repository: they live only in Supabase.",
+  "exam": {
+    "id": "demo",
+    "title": { "fr": "Contrôle de démonstration", "en": "Demo test" },
+    "language": "fr",
+    "durationMinutes": 30,
+    "penalty": 0.25
+  },
+  "questions": [
+    {
+      "id": "d1",
+      "skill": "second-degre",
+      "difficulty": "easy",
+      "points": 2.5,
+      "text": "Résoudre dans $\\mathbb{R}$ l'équation $x^2-5x+6=0$.",
+      "options": [
+        { "id": "a", "text": "$S=\\{2\\,;\\,3\\}$" },
+        { "id": "b", "text": "$S=\\{-2\\,;\\,-3\\}$" },
+        { "id": "c", "text": "$S=\\{1\\,;\\,6\\}$" },
+        { "id": "d", "text": "$S=\\{-1\\,;\\,6\\}$" },
+        { "id": "e", "text": "$S=\\varnothing$" },
+        { "id": "f", "text": "$S=\\{5\\,;\\,6\\}$" }
+      ],
+      "answer": "a",
+      "misconceptions": {
+        "b": "fait une erreur de signe : les solutions sont $2$ et $3$, pas leurs opposés.",
+        "c": "cherché deux nombres de produit $6$ sans vérifier que leur somme vaut $5$.",
+        "d": "confondu avec l'équation $x^2-5x-6=0$ (signe de $c$).",
+        "e": "mal calculé le discriminant : ici $\\Delta=25-24=1>0$.",
+        "f": "pris les coefficients de l'équation pour des solutions."
+      },
+      "explanation": [
+        "On calcule $\\Delta=b^2-4ac=(-5)^2-4\\times1\\times6=1$.",
+        "$\\Delta>0$ : deux solutions $x_1=\\dfrac{5-1}{2}=2$ et $x_2=\\dfrac{5+1}{2}=3$.",
+        "Vérification : $2+3=5$ et $2\\times3=6$."
+      ],
+      "hint": "Calcule le discriminant $\\Delta=b^2-4ac$.",
+      "verify": "solveset(x**2-5*x+6, x, S.Reals) == FiniteSet(2, 3)",
+      "miniBank": [
+        {
+          "id": "d1-1", "skill": "second-degre", "difficulty": "easy",
+          "text": "Résoudre dans $\\mathbb{R}$ : $x^2-9=0$.",
+          "options": [
+            { "id": "a", "text": "$\\{-3\\,;\\,3\\}$" }, { "id": "b", "text": "$\\{3\\}$" },
+            { "id": "c", "text": "$\\{9\\}$" }, { "id": "d", "text": "$\\{-9\\,;\\,9\\}$" }
+          ],
+          "answer": "a",
+          "misconceptions": { "b": "oublié la solution négative : $(-3)^2=9$ aussi.", "d": "oublié de prendre la racine carrée." },
+          "explanation": ["$x^2=9$ donc $x=3$ ou $x=-3$."],
+          "verify": "solveset(x**2-9, x, S.Reals) == FiniteSet(-3, 3)"
+        },
+        {
+          "id": "d1-2", "skill": "second-degre", "difficulty": "medium",
+          "text": "Que vaut le discriminant de $2x^2+3x-2$ ?",
+          "options": [
+            { "id": "a", "text": "$25$" }, { "id": "b", "text": "$-7$" },
+            { "id": "c", "text": "$1$" }, { "id": "d", "text": "$5$" }
+          ],
+          "answer": "a",
+          "misconceptions": { "b": "fait une erreur de signe : $-4ac=-4\\times2\\times(-2)=+16$.", "c": "calculé $4ac$ avec $c=+2$ au lieu de $c=-2$.", "d": "donné $\\sqrt{\\Delta}$ au lieu de $\\Delta$." },
+          "explanation": ["$\\Delta=b^2-4ac=3^2-4\\times2\\times(-2)=9+16=25$."],
+          "verify": "3**2 - 4*2*(-2) == 25"
+        },
+        {
+          "id": "d1-3", "skill": "second-degre", "difficulty": "hard",
+          "text": "Résoudre dans $\\mathbb{R}$ : $2x^2+3x-2=0$.",
+          "options": [
+            { "id": "a", "text": "$\\left\\{-2\\,;\\,\\tfrac12\\right\\}$" }, { "id": "b", "text": "$\\left\\{2\\,;\\,-\\tfrac12\\right\\}$" },
+            { "id": "c", "text": "$\\{-4\\,;\\,1\\}$" }, { "id": "d", "text": "$\\varnothing$" }
+          ],
+          "answer": "a",
+          "misconceptions": { "b": "fait une erreur de signe sur $-b$.", "c": "divisé par $a$ au lieu de $2a$.", "d": "cru que $\\Delta<0$ alors que $\\Delta=25$." },
+          "explanation": ["$\\Delta=25$, $\\sqrt{\\Delta}=5$.", "$x_1=\\dfrac{-3-5}{4}=-2$ et $x_2=\\dfrac{-3+5}{4}=\\dfrac12$."],
+          "verify": "solveset(2*x**2+3*x-2, x, S.Reals) == FiniteSet(-2, Rational(1, 2))"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "skill": "derivation",
+      "difficulty": "easy",
+      "points": 2.5,
+      "text": "Soit $f(x)=3x^2-4x+1$. Que vaut $f'(x)$ ?",
+      "options": [
+        { "id": "a", "text": "$6x-4$" },
+        { "id": "b", "text": "$6x-3$" },
+        { "id": "c", "text": "$3x-4$" },
+        { "id": "d", "text": "$6x+4$" },
+        { "id": "e", "text": "$6x^2-4x$" },
+        { "id": "f", "text": "$3x^2-4$" }
+      ],
+      "answer": "a",
+      "misconceptions": {
+        "b": "dérivé la constante $1$ en $1$ : la dérivée d'une constante est $0$.",
+        "c": "oublié de multiplier par l'exposant : $(x^2)'=2x$.",
+        "d": "fait une erreur de signe sur $-4x$.",
+        "e": "multiplié par l'exposant sans baisser la puissance.",
+        "f": "dérivé seulement le terme en $x$."
+      },
+      "explanation": [
+        "On dérive terme à terme : $(3x^2)'=3\\times2x=6x$.",
+        "$(-4x)'=-4$ et $(1)'=0$.",
+        "Donc $f'(x)=6x-4$."
+      ],
+      "hint": "Utilise $(x^n)'=nx^{n-1}$ terme par terme.",
+      "verify": "simplify(diff(3*x**2-4*x+1, x) - (6*x-4)) == 0",
+      "miniBank": [
+        {
+          "id": "d2-1", "skill": "derivation", "difficulty": "easy",
+          "text": "Que vaut la dérivée de $f(x)=x^3$ ?",
+          "options": [
+            { "id": "a", "text": "$3x^2$" }, { "id": "b", "text": "$x^2$" },
+            { "id": "c", "text": "$3x^3$" }, { "id": "d", "text": "$3x$" }
+          ],
+          "answer": "a",
+          "misconceptions": { "b": "oublié le facteur $3$ devant.", "c": "pas baissé l'exposant de $1$." },
+          "explanation": ["$(x^n)'=nx^{n-1}$ avec $n=3$ : $(x^3)'=3x^2$."],
+          "verify": "diff(x**3, x) == 3*x**2"
+        },
+        {
+          "id": "d2-2", "skill": "derivation", "difficulty": "medium",
+          "text": "Que vaut la dérivée de $f(x)=5x^2+2x-7$ ?",
+          "options": [
+            { "id": "a", "text": "$10x+2$" }, { "id": "b", "text": "$10x-5$" },
+            { "id": "c", "text": "$5x+2$" }, { "id": "d", "text": "$10x$" }
+          ],
+          "answer": "a",
+          "misconceptions": { "b": "dérivé la constante $-7$ au lieu de la remplacer par $0$.", "c": "oublié de multiplier par l'exposant $2$.", "d": "oublié la dérivée de $2x$." },
+          "explanation": ["$(5x^2)'=10x$, $(2x)'=2$, $(-7)'=0$.", "Donc $f'(x)=10x+2$."],
+          "verify": "diff(5*x**2+2*x-7, x) == 10*x+2"
+        },
+        {
+          "id": "d2-3", "skill": "derivation", "difficulty": "hard",
+          "text": "Soit $f(x)=x^3-3x$. Pour quelles valeurs de $x$ a-t-on $f'(x)=0$ ?",
+          "options": [
+            { "id": "a", "text": "$x=-1$ ou $x=1$" }, { "id": "b", "text": "$x=0$ ou $x=\\pm\\sqrt3$" },
+            { "id": "c", "text": "$x=1$ uniquement" }, { "id": "d", "text": "$x=3$" }
+          ],
+          "answer": "a",
+          "misconceptions": { "b": "résolu $f(x)=0$ au lieu de $f'(x)=0$.", "c": "oublié la solution négative de $x^2=1$." },
+          "explanation": ["$f'(x)=3x^2-3=3(x^2-1)$.", "$f'(x)=0\\iff x^2=1\\iff x=-1$ ou $x=1$."],
+          "verify": "solveset(diff(x**3-3*x, x), x, S.Reals) == FiniteSet(-1, 1)"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "skill": "suites",
+      "difficulty": "easy",
+      "points": 2.5,
+      "text": "$(u_n)$ est une suite arithmétique de premier terme $u_0=2$ et de raison $r=3$. Que vaut $u_{10}$ ?",
+      "options": [
+        { "id": "a", "text": "$32$" },
+        { "id": "b", "text": "$35$" },
+        { "id": "c", "text": "$29$" },
+        { "id": "d", "text": "$2\\times3^{10}$" },
+        { "id": "e", "text": "$30$" },
+        { "id": "f", "text": "$23$" }
+      ],
+      "answer": "a",
+      "misconceptions": {
+        "b": "calculé $u_{11}$ : on utilise $u_n=u_0+nr$ avec $n=10$.",
+        "c": "utilisé $u_0+(n-1)r$, formule valable quand le premier terme est $u_1$.",
+        "d": "confondu suite arithmétique et suite géométrique.",
+        "e": "oublié d'ajouter le premier terme $u_0$."
+      },
+      "explanation": [
+        "Pour une suite arithmétique : $u_n=u_0+nr$.",
+        "$u_{10}=2+10\\times3=32$."
+      ],
+      "hint": "Le premier terme est $u_0$, pas $u_1$.",
+      "verify": "2 + 10*3 == 32",
+      "miniBank": [
+        {
+          "id": "d3-1", "skill": "suites", "difficulty": "easy",
+          "text": "$(u_n)$ est arithmétique avec $u_0=5$ et $r=2$. Que vaut $u_1$ ?",
+          "options": [
+            { "id": "a", "text": "$7$" }, { "id": "b", "text": "$10$" },
+            { "id": "c", "text": "$3$" }, { "id": "d", "text": "$5$" }
+          ],
+          "answer": "a",
+          "misconceptions": { "b": "multiplié par la raison (suite géométrique) au lieu de l'ajouter.", "c": "soustrait la raison au lieu de l'ajouter." },
+          "explanation": ["$u_1=u_0+r=5+2=7$."],
+          "verify": "5 + 2 == 7"
+        },
+        {
+          "id": "d3-2", "skill": "suites", "difficulty": "medium",
+          "text": "$(u_n)$ est arithmétique avec $u_0=1$ et $r=4$. Que vaut $u_{20}$ ?",
+          "options": [
+            { "id": "a", "text": "$81$" }, { "id": "b", "text": "$85$" },
+            { "id": "c", "text": "$77$" }, { "id": "d", "text": "$80$" }
+          ],
+          "answer": "a",
+          "misconceptions": { "b": "calculé $u_{21}$.", "c": "utilisé $(n-1)r$ alors que le premier terme est $u_0$.", "d": "oublié d'ajouter $u_0$." },
+          "explanation": ["$u_{20}=u_0+20r=1+80=81$."],
+          "verify": "1 + 20*4 == 81"
+        },
+        {
+          "id": "d3-3", "skill": "suites", "difficulty": "hard",
+          "text": "$(u_n)$ est arithmétique avec $u_3=11$ et $u_7=23$. Que vaut sa raison $r$ ?",
+          "options": [
+            { "id": "a", "text": "$3$" }, { "id": "b", "text": "$4$" },
+            { "id": "c", "text": "$12$" }, { "id": "d", "text": "$\\tfrac{23}{11}$" }
+          ],
+          "answer": "a",
+          "misconceptions": { "b": "divisé par $3$ : entre $u_3$ et $u_7$ il y a $4$ écarts, donc $u_7-u_3=4r$.", "c": "oublié de diviser par le nombre d'écarts.", "d": "calculé un quotient, comme pour une suite géométrique." },
+          "explanation": ["$u_7=u_3+4r$, donc $4r=23-11=12$.", "$r=3$."],
+          "verify": "Rational(23-11, 7-3) == 3"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "skill": "limites",
+      "difficulty": "medium",
+      "points": 2.5,
+      "text": "Calculer $\\displaystyle\\lim_{x\\to+\\infty}\\frac{2x^2+1}{x^2-3}$.",
+      "options": [
+        { "id": "a", "text": "$2$" },
+        { "id": "b", "text": "$+\\infty$" },
+        { "id": "c", "text": "$0$" },
+        { "id": "d", "text": "$-\\dfrac{1}{3}$" },
+        { "id": "e", "text": "$1$" },
+        { "id": "f", "text": "La limite n'existe pas." }
+      ],
+      "answer": "a",
+      "misconceptions": {
+        "b": "conclu que le numérateur l'emporte : les termes dominants $2x^2$ et $x^2$ sont de même degré.",
+        "c": "cru que le dénominateur l'emporte.",
+        "d": "calculé la valeur en $x=0$ au lieu de la limite en $+\\infty$.",
+        "e": "oublié les coefficients des termes dominants.",
+        "f": "vu une forme indéterminée sans la lever : on factorise par $x^2$."
+      },
+      "explanation": [
+        "Forme indéterminée $\\dfrac{\\infty}{\\infty}$ : on factorise par $x^2$.",
+        "$\\dfrac{2x^2+1}{x^2-3}=\\dfrac{2+\\frac{1}{x^2}}{1-\\frac{3}{x^2}}$.",
+        "Quand $x\\to+\\infty$, $\\dfrac{1}{x^2}\\to0$ : la limite vaut $\\dfrac{2}{1}=2$."
+      ],
+      "hint": "Garde seulement les termes de plus haut degré.",
+      "verify": "limit((2*x**2+1)/(x**2-3), x, oo) == 2",
+      "miniBank": [
+        {
+          "id": "d4-1", "skill": "limites", "difficulty": "easy",
+          "text": "Que vaut $\\displaystyle\\lim_{x\\to+\\infty}\\frac{1}{x}$ ?",
+          "options": [
+            { "id": "a", "text": "$0$" }, { "id": "b", "text": "$+\\infty$" },
+            { "id": "c", "text": "$1$" }, { "id": "d", "text": "$-\\infty$" }
+          ],
+          "answer": "a",
+          "misconceptions": { "b": "confondu la limite de $x$ et celle de $\\frac{1}{x}$." },
+          "explanation": ["Quand $x$ devient très grand, $\\frac{1}{x}$ devient très petit : la limite est $0$."],
+          "verify": "limit(1/x, x, oo) == 0"
+        },
+        {
+          "id": "d4-2", "skill": "limites", "difficulty": "easy",
+          "text": "Que vaut $\\displaystyle\\lim_{x\\to+\\infty}\\frac{3x+1}{x+5}$ ?",
+          "options": [
+            { "id": "a", "text": "$3$" }, { "id": "b", "text": "$\\tfrac15$" },
+            { "id": "c", "text": "$+\\infty$" }, { "id": "d", "text": "$1$" }
+          ],
+          "answer": "a",
+          "misconceptions": { "b": "calculé la valeur en $x=0$.", "c": "regardé seulement le numérateur.", "d": "oublié le coefficient $3$." },
+          "explanation": ["Termes dominants : $\\dfrac{3x}{x}=3$."],
+          "verify": "limit((3*x+1)/(x+5), x, oo) == 3"
+        },
+        {
+          "id": "d4-3", "skill": "limites", "difficulty": "medium",
+          "text": "Que vaut $\\displaystyle\\lim_{x\\to+\\infty}\\frac{x^2+1}{x^3}$ ?",
+          "options": [
+            { "id": "a", "text": "$0$" }, { "id": "b", "text": "$1$" },
+            { "id": "c", "text": "$+\\infty$" }, { "id": "d", "text": "$\\tfrac13$" }
+          ],
+          "answer": "a",
+          "misconceptions": { "b": "comparé les coefficients sans regarder les degrés.", "c": "inversé : c'est le dénominateur qui a le plus haut degré." },
+          "explanation": ["Termes dominants : $\\dfrac{x^2}{x^3}=\\dfrac{1}{x}\\to0$."],
+          "verify": "limit((x**2+1)/x**3, x, oo) == 0"
+        },
+        {
+          "id": "d4-4", "skill": "limites", "difficulty": "hard",
+          "text": "Que vaut $\\displaystyle\\lim_{x\\to-\\infty}\\frac{4x^3-x}{2x^2+1}$ ?",
+          "options": [
+            { "id": "a", "text": "$-\\infty$" }, { "id": "b", "text": "$+\\infty$" },
+            { "id": "c", "text": "$2$" }, { "id": "d", "text": "$0$" }
+          ],
+          "answer": "a",
+          "misconceptions": { "b": "oublié que $x\\to-\\infty$ : $2x$ tend vers $-\\infty$.", "c": "comparé les coefficients alors que les degrés sont différents." },
+          "explanation": ["Termes dominants : $\\dfrac{4x^3}{2x^2}=2x$.", "Quand $x\\to-\\infty$, $2x\\to-\\infty$."],
+          "verify": "limit((4*x**3-x)/(2*x**2+1), x, -oo) == -oo"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "skill": "trigo",
+      "difficulty": "medium",
+      "points": 2.5,
+      "text": "Résoudre dans $[0\\,;\\,2\\pi[$ l'équation $\\cos x=\\dfrac12$.",
+      "options": [
+        { "id": "a", "text": "$\\left\\{\\dfrac{\\pi}{3}\\,;\\,\\dfrac{5\\pi}{3}\\right\\}$" },
+        { "id": "b", "text": "$\\left\\{\\dfrac{\\pi}{6}\\,;\\,\\dfrac{5\\pi}{6}\\right\\}$" },
+        { "id": "c", "text": "$\\left\\{\\dfrac{\\pi}{3}\\,;\\,\\dfrac{2\\pi}{3}\\right\\}$" },
+        { "id": "d", "text": "$\\left\\{\\dfrac{\\pi}{3}\\right\\}$" },
+        { "id": "e", "text": "$\\left\\{-\\dfrac{\\pi}{3}\\,;\\,\\dfrac{\\pi}{3}\\right\\}$" },
+        { "id": "f", "text": "$\\left\\{\\dfrac{\\pi}{6}\\,;\\,\\dfrac{11\\pi}{6}\\right\\}$" }
+      ],
+      "answer": "a",
+      "misconceptions": {
+        "b": "résolu $\\sin x=\\frac12$ au lieu de $\\cos x=\\frac12$.",
+        "c": "utilisé la symétrie du sinus ($\\pi-a$) au lieu de celle du cosinus ($-a$).",
+        "d": "oublié la deuxième solution sur le cercle.",
+        "e": "pas ramené $-\\frac{\\pi}{3}$ dans l'intervalle $[0\\,;\\,2\\pi[$.",
+        "f": "confondu les valeurs remarquables : $\\cos\\frac{\\pi}{6}=\\frac{\\sqrt3}{2}$."
+      },
+      "explanation": [
+        "$\\cos\\dfrac{\\pi}{3}=\\dfrac12$, donc l'équation s'écrit $\\cos x=\\cos\\dfrac{\\pi}{3}$.",
+        "$x=\\dfrac{\\pi}{3}+2k\\pi$ ou $x=-\\dfrac{\\pi}{3}+2k\\pi$.",
+        "Dans $[0\\,;\\,2\\pi[$ : $x=\\dfrac{\\pi}{3}$ et $x=2\\pi-\\dfrac{\\pi}{3}=\\dfrac{5\\pi}{3}$."
+      ],
+      "hint": "Place $\\frac12$ sur l'axe des cosinus du cercle trigonométrique.",
+      "verify": "solveset(cos(x) - Rational(1, 2), x, Interval.Ropen(0, 2*pi)) == FiniteSet(pi/3, 5*pi/3)",
+      "miniBank": [
+        {
+          "id": "d5-1", "skill": "trigo", "difficulty": "easy",
+          "text": "Que vaut $\\cos\\dfrac{\\pi}{3}$ ?",
+          "options": [
+            { "id": "a", "text": "$\\dfrac12$" }, { "id": "b", "text": "$\\dfrac{\\sqrt3}{2}$" },
+            { "id": "c", "text": "$\\dfrac{\\sqrt2}{2}$" }, { "id": "d", "text": "$1$" }
+          ],
+          "answer": "a",
+          "misconceptions": { "b": "confondu avec $\\sin\\frac{\\pi}{3}$ (ou $\\cos\\frac{\\pi}{6}$).", "c": "donné la valeur pour $\\frac{\\pi}{4}$." },
+          "explanation": ["Valeur remarquable : $\\cos\\dfrac{\\pi}{3}=\\dfrac12$."],
+          "verify": "cos(pi/3) == Rational(1, 2)"
+        },
+        {
+          "id": "d5-2", "skill": "trigo", "difficulty": "easy",
+          "text": "Que vaut $\\sin\\dfrac{\\pi}{6}$ ?",
+          "options": [
+            { "id": "a", "text": "$\\dfrac12$" }, { "id": "b", "text": "$\\dfrac{\\sqrt3}{2}$" },
+            { "id": "c", "text": "$0$" }, { "id": "d", "text": "$\\dfrac{\\sqrt2}{2}$" }
+          ],
+          "answer": "a",
+          "misconceptions": { "b": "confondu avec $\\cos\\frac{\\pi}{6}$." },
+          "explanation": ["Valeur remarquable : $\\sin\\dfrac{\\pi}{6}=\\dfrac12$."],
+          "verify": "sin(pi/6) == Rational(1, 2)"
+        },
+        {
+          "id": "d5-3", "skill": "trigo", "difficulty": "medium",
+          "text": "Résoudre dans $[0\\,;\\,2\\pi[$ : $\\sin x=\\dfrac12$.",
+          "options": [
+            { "id": "a", "text": "$\\left\\{\\dfrac{\\pi}{6}\\,;\\,\\dfrac{5\\pi}{6}\\right\\}$" }, { "id": "b", "text": "$\\left\\{\\dfrac{\\pi}{6}\\,;\\,\\dfrac{11\\pi}{6}\\right\\}$" },
+            { "id": "c", "text": "$\\left\\{\\dfrac{\\pi}{3}\\,;\\,\\dfrac{2\\pi}{3}\\right\\}$" }, { "id": "d", "text": "$\\left\\{\\dfrac{\\pi}{6}\\right\\}$" }
+          ],
+          "answer": "a",
+          "misconceptions": { "b": "utilisé la symétrie du cosinus ($-a$) pour un sinus.", "c": "confondu les valeurs remarquables de $\\frac{\\pi}{3}$ et $\\frac{\\pi}{6}$.", "d": "oublié la deuxième solution $\\pi-\\frac{\\pi}{6}$." },
+          "explanation": ["$\\sin x=\\sin\\dfrac{\\pi}{6}$ : $x=\\dfrac{\\pi}{6}$ ou $x=\\pi-\\dfrac{\\pi}{6}=\\dfrac{5\\pi}{6}$."],
+          "verify": "solveset(sin(x) - Rational(1, 2), x, Interval.Ropen(0, 2*pi)) == FiniteSet(pi/6, 5*pi/6)"
+        },
+        {
+          "id": "d5-4", "skill": "trigo", "difficulty": "hard",
+          "text": "Résoudre dans $[0\\,;\\,2\\pi[$ : $\\cos x=-\\dfrac{\\sqrt2}{2}$.",
+          "options": [
+            { "id": "a", "text": "$\\left\\{\\dfrac{3\\pi}{4}\\,;\\,\\dfrac{5\\pi}{4}\\right\\}$" }, { "id": "b", "text": "$\\left\\{\\dfrac{\\pi}{4}\\,;\\,\\dfrac{7\\pi}{4}\\right\\}$" },
+            { "id": "c", "text": "$\\left\\{\\dfrac{\\pi}{4}\\,;\\,\\dfrac{3\\pi}{4}\\right\\}$" }, { "id": "d", "text": "$\\left\\{-\\dfrac{3\\pi}{4}\\,;\\,\\dfrac{3\\pi}{4}\\right\\}$" }
+          ],
+          "answer": "a",
+          "misconceptions": { "b": "oublié le signe moins : ce sont les solutions de $\\cos x=\\frac{\\sqrt2}{2}$.", "c": "utilisé la symétrie du sinus.", "d": "pas ramené $-\\frac{3\\pi}{4}$ dans $[0\\,;\\,2\\pi[$." },
+          "explanation": ["$-\\dfrac{\\sqrt2}{2}=\\cos\\dfrac{3\\pi}{4}$.", "$x=\\dfrac{3\\pi}{4}$ ou $x=2\\pi-\\dfrac{3\\pi}{4}=\\dfrac{5\\pi}{4}$."],
+          "verify": "solveset(cos(x) + sqrt(2)/2, x, Interval.Ropen(0, 2*pi)) == FiniteSet(3*pi/4, 5*pi/4)"
+        }
+      ]
+    },
+    {
+      "id": "d6",
+      "skill": "fonctions-graphe",
+      "difficulty": "medium",
+      "points": 2.5,
+      "text": "La courbe ci-dessous représente une fonction $f$ définie sur $[-1\\,;\\,3]$. Quel est le minimum de $f$ sur cet intervalle ?",
+      "figure": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 360' font-family='sans-serif' font-size='13'><title>Courbe d'une parabole tournée vers le haut sur l'intervalle [-1 ; 3]</title><g stroke='#d9ddec' stroke-width='1'><line x1='0' y1='0' x2='0' y2='360'/><line x1='60' y1='0' x2='60' y2='360'/><line x1='180' y1='0' x2='180' y2='360'/><line x1='240' y1='0' x2='240' y2='360'/><line x1='300' y1='0' x2='300' y2='360'/><line x1='0' y1='60' x2='360' y2='60'/><line x1='0' y1='120' x2='360' y2='120'/><line x1='0' y1='240' x2='360' y2='240'/><line x1='0' y1='300' x2='360' y2='300'/></g><g stroke='#151933' stroke-width='1.6' fill='#151933'><line x1='0' y1='180' x2='352' y2='180'/><polygon points='358,180 348,175 348,185'/><line x1='120' y1='360' x2='120' y2='8'/><polygon points='120,2 115,12 125,12'/></g><g fill='#151933'><text x='60' y='198' text-anchor='middle'>−1</text><text x='180' y='198' text-anchor='middle'>1</text><text x='240' y='198' text-anchor='middle'>2</text><text x='300' y='198' text-anchor='middle'>3</text><text x='110' y='64' text-anchor='end'>2</text><text x='110' y='124' text-anchor='end'>1</text><text x='110' y='244' text-anchor='end'>−1</text><text x='110' y='304' text-anchor='end'>−2</text><text x='110' y='196' text-anchor='end'>0</text><text x='350' y='170' text-anchor='end' font-style='italic'>x</text><text x='132' y='16' font-style='italic'>y</text></g><path d='M60,60 Q180,540 300,60' fill='none' stroke='#4338ca' stroke-width='3.5' stroke-linecap='round'/><g fill='#4338ca'><circle cx='60' cy='60' r='4.5'/><circle cx='300' cy='60' r='4.5'/></g><text x='292' y='48' fill='#4338ca' font-weight='bold' font-style='italic'>𝒞f</text></svg>",
+      "figureAlt": "Parabole tournée vers le haut, passant par les points (−1 ; 2), (0 ; −1), (1 ; −2), (2 ; −1) et (3 ; 2).",
+      "options": [
+        { "id": "a", "text": "$-2$" },
+        { "id": "b", "text": "$1$" },
+        { "id": "c", "text": "$-1$" },
+        { "id": "d", "text": "$2$" },
+        { "id": "e", "text": "$0$" },
+        { "id": "f", "text": "$-3$" }
+      ],
+      "answer": "a",
+      "misconceptions": {
+        "b": "donné l'abscisse du point le plus bas ($x=1$) au lieu de sa valeur $f(1)$.",
+        "c": "lu la valeur en $x=0$ (ou $x=2$) au lieu du point le plus bas.",
+        "d": "donné le maximum au lieu du minimum.",
+        "e": "confondu le minimum avec l'ordonnée de l'origine."
+      },
+      "explanation": [
+        "Le minimum est la plus petite valeur prise par $f(x)$ : on cherche le point le plus bas de la courbe.",
+        "Le point le plus bas a pour coordonnées $(1\\,;\\,-2)$.",
+        "Le minimum de $f$ est donc $-2$, atteint en $x=1$."
+      ],
+      "hint": "Le minimum se lit sur l'axe des ordonnées.",
+      "verify": "minimum((x-1)**2 - 2, x, Interval(-1, 3)) == -2",
+      "miniBank": [
+        {
+          "id": "d6-1", "skill": "fonctions-graphe", "difficulty": "easy",
+          "text": "Soit $f(x)=(x-1)^2-2$. Que vaut $f(0)$ ?",
+          "options": [
+            { "id": "a", "text": "$-1$" }, { "id": "b", "text": "$-3$" },
+            { "id": "c", "text": "$1$" }, { "id": "d", "text": "$-2$" }
+          ],
+          "answer": "a",
+          "misconceptions": { "b": "calculé $-1^2$ au lieu de $(-1)^2=1$.", "d": "confondu $f(0)$ avec le minimum $f(1)$." },
+          "explanation": ["$f(0)=(0-1)^2-2=1-2=-1$."],
+          "verify": "((x-1)**2 - 2).subs(x, 0) == -1"
+        },
+        {
+          "id": "d6-2", "skill": "fonctions-graphe", "difficulty": "medium",
+          "text": "Soit $f(x)=(x+2)^2+3$. Quel est le minimum de $f$ sur $\\mathbb{R}$ ?",
+          "options": [
+            { "id": "a", "text": "$3$" }, { "id": "b", "text": "$-2$" },
+            { "id": "c", "text": "$2$" }, { "id": "d", "text": "$7$" }
+          ],
+          "answer": "a",
+          "misconceptions": { "b": "donné l'abscisse $x=-2$ où le minimum est atteint.", "c": "fait une erreur de signe sur l'abscisse.", "d": "calculé $f(0)$." },
+          "explanation": ["$(x+2)^2\\geq0$, donc $f(x)\\geq3$.", "L'égalité a lieu pour $x=-2$ : le minimum est $3$."],
+          "verify": "minimum((x+2)**2 + 3, x, S.Reals) == 3"
+        },
+        {
+          "id": "d6-4", "skill": "fonctions-graphe", "difficulty": "medium",
+          "text": "Soit $f(x)=3(x-2)^2-5$. Quel est le minimum de $f$ sur $\\mathbb{R}$ ?",
+          "options": [
+            { "id": "a", "text": "$-5$" }, { "id": "b", "text": "$2$" },
+            { "id": "c", "text": "$3$" }, { "id": "d", "text": "$7$" }
+          ],
+          "answer": "a",
+          "misconceptions": { "b": "donné l'abscisse $x=2$ au lieu de la valeur du minimum.", "c": "pris le coefficient $a=3$.", "d": "calculé $f(0)$." },
+          "explanation": ["$3(x-2)^2\\geq0$, donc $f(x)\\geq-5$.", "L'égalité a lieu en $x=2$ : le minimum est $-5$."],
+          "verify": "minimum(3*(x-2)**2 - 5, x, S.Reals) == -5"
+        },
+        {
+          "id": "d6-3", "skill": "fonctions-graphe", "difficulty": "hard",
+          "text": "Soit $f(x)=x^2-4x+1$. Quel est le minimum de $f$ sur $\\mathbb{R}$ ?",
+          "options": [
+            { "id": "a", "text": "$-3$" }, { "id": "b", "text": "$2$" },
+            { "id": "c", "text": "$1$" }, { "id": "d", "text": "$-4$" }
+          ],
+          "answer": "a",
+          "misconceptions": { "b": "donné l'abscisse $x=2$ au lieu de $f(2)$.", "c": "donné $f(0)$, le terme constant.", "d": "pris le coefficient de $x$." },
+          "explanation": ["Forme canonique : $x^2-4x+1=(x-2)^2-3$.", "Le minimum est $-3$, atteint en $x=2$."],
+          "verify": "minimum(x**2 - 4*x + 1, x, S.Reals) == -3"
+        }
+      ]
+    },
+    {
+      "id": "d7",
+      "skill": "derivation",
+      "difficulty": "hard",
+      "points": 2.5,
+      "text": "Soit $f(x)=\\dfrac{2x+1}{x-1}$ définie sur $\\mathbb{R}\\setminus\\{1\\}$. Que vaut $f'(x)$ ?",
+      "options": [
+        { "id": "a", "text": "$\\dfrac{-3}{(x-1)^2}$" },
+        { "id": "b", "text": "$\\dfrac{3}{(x-1)^2}$" },
+        { "id": "c", "text": "$2$" },
+        { "id": "d", "text": "$\\dfrac{4x-1}{(x-1)^2}$" },
+        { "id": "e", "text": "$\\dfrac{-3}{x-1}$" },
+        { "id": "f", "text": "$\\dfrac{-1}{(x-1)^2}$" }
+      ],
+      "answer": "a",
+      "misconceptions": {
+        "b": "inversé l'ordre dans $u'v-uv'$ (erreur de signe).",
+        "c": "dérivé numérateur et dénominateur séparément : $\\left(\\frac{u}{v}\\right)'\\neq\\frac{u'}{v'}$.",
+        "d": "utilisé $u'v+uv'$ (formule du produit) au lieu de $u'v-uv'$.",
+        "e": "oublié de mettre le dénominateur au carré.",
+        "f": "fait une erreur de calcul dans $2(x-1)-(2x+1)$, qui vaut $-3$."
+      },
+      "explanation": [
+        "On pose $u=2x+1$ et $v=x-1$ : $u'=2$ et $v'=1$.",
+        "$f'=\\dfrac{u'v-uv'}{v^2}=\\dfrac{2(x-1)-(2x+1)\\times1}{(x-1)^2}$.",
+        "$2x-2-2x-1=-3$, donc $f'(x)=\\dfrac{-3}{(x-1)^2}$."
+      ],
+      "hint": "Utilise $\\left(\\frac{u}{v}\\right)'=\\frac{u'v-uv'}{v^2}$.",
+      "verify": "simplify(diff((2*x+1)/(x-1), x) - (-3/(x-1)**2)) == 0",
+      "miniBank": [
+        {
+          "id": "d7-1", "skill": "derivation", "difficulty": "easy",
+          "text": "Que vaut la dérivée de $f(x)=\\dfrac{1}{x}$ sur $]0\\,;+\\infty[$ ?",
+          "options": [
+            { "id": "a", "text": "$-\\dfrac{1}{x^2}$" }, { "id": "b", "text": "$\\dfrac{1}{x^2}$" },
+            { "id": "c", "text": "$\\ln x$" }, { "id": "d", "text": "$0$" }
+          ],
+          "answer": "a",
+          "misconceptions": { "b": "oublié le signe moins.", "c": "confondu dérivée et primitive." },
+          "explanation": ["$\\left(\\dfrac1x\\right)'=-\\dfrac{1}{x^2}$ (formule du cours, ou $(x^{-1})'=-x^{-2}$)."],
+          "verify": "diff(1/x, x) == -1/x**2"
+        },
+        {
+          "id": "d7-2", "skill": "derivation", "difficulty": "medium",
+          "text": "On pose $u=3x$ et $v=x+2$. Que vaut $u'v-uv'$ ?",
+          "options": [
+            { "id": "a", "text": "$6$" }, { "id": "b", "text": "$6x+6$" },
+            { "id": "c", "text": "$-6$" }, { "id": "d", "text": "$3$" }
+          ],
+          "answer": "a",
+          "misconceptions": { "b": "calculé $u'v+uv'$.", "c": "calculé $uv'-u'v$ (ordre inversé)." },
+          "explanation": ["$u'=3$, $v'=1$.", "$u'v-uv'=3(x+2)-3x=6$."],
+          "verify": "expand(3*(x+2) - 3*x*1) == 6"
+        },
+        {
+          "id": "d7-3", "skill": "derivation", "difficulty": "medium",
+          "text": "Que vaut la dérivée de $f(x)=\\dfrac{x}{x+1}$ ?",
+          "options": [
+            { "id": "a", "text": "$\\dfrac{1}{(x+1)^2}$" }, { "id": "b", "text": "$\\dfrac{-1}{(x+1)^2}$" },
+            { "id": "c", "text": "$1$" }, { "id": "d", "text": "$\\dfrac{2x+1}{(x+1)^2}$" }
+          ],
+          "answer": "a",
+          "misconceptions": { "b": "inversé l'ordre dans $u'v-uv'$.", "c": "calculé $\\frac{u'}{v'}$.", "d": "utilisé $u'v+uv'$." },
+          "explanation": ["$u=x$, $v=x+1$, $u'=v'=1$.", "$f'(x)=\\dfrac{(x+1)-x}{(x+1)^2}=\\dfrac{1}{(x+1)^2}$."],
+          "verify": "simplify(diff(x/(x+1), x) - 1/(x+1)**2) == 0"
+        },
+        {
+          "id": "d7-4", "skill": "derivation", "difficulty": "hard",
+          "text": "Que vaut la dérivée de $f(x)=\\dfrac{x^2}{x-2}$ ?",
+          "options": [
+            { "id": "a", "text": "$\\dfrac{x^2-4x}{(x-2)^2}$" }, { "id": "b", "text": "$\\dfrac{3x^2-4x}{(x-2)^2}$" },
+            { "id": "c", "text": "$2x$" }, { "id": "d", "text": "$\\dfrac{x^2-4x}{x-2}$" }
+          ],
+          "answer": "a",
+          "misconceptions": { "b": "utilisé $u'v+uv'$.", "c": "calculé $\\frac{u'}{v'}$.", "d": "oublié de mettre le dénominateur au carré." },
+          "explanation": ["$u=x^2$, $v=x-2$ : $u'=2x$, $v'=1$.", "$f'(x)=\\dfrac{2x(x-2)-x^2}{(x-2)^2}=\\dfrac{x^2-4x}{(x-2)^2}$."],
+          "verify": "simplify(diff(x**2/(x-2), x) - (x**2-4*x)/(x-2)**2) == 0"
+        },
+        {
+          "id": "d7-5", "skill": "derivation", "difficulty": "hard",
+          "text": "Soit $f(x)=\\dfrac{2x+1}{x-1}$. Quel est le signe de $f'(x)$ sur $]1\\,;+\\infty[$ ?",
+          "options": [
+            { "id": "a", "text": "Négatif : $f$ est décroissante." }, { "id": "b", "text": "Positif : $f$ est croissante." },
+            { "id": "c", "text": "Il change de signe en $x=2$." }, { "id": "d", "text": "Nul." }
+          ],
+          "answer": "a",
+          "misconceptions": { "b": "fait une erreur de signe dans $u'v-uv'$.", "c": "cherché un zéro de $f'$ qui n'existe pas : le numérateur vaut toujours $-3$." },
+          "explanation": ["$f'(x)=\\dfrac{-3}{(x-1)^2}$.", "Le numérateur est négatif et le dénominateur positif : $f'(x)<0$."],
+          "verify": "solveset(diff((2*x+1)/(x-1), x) >= 0, x, Interval.open(1, oo)) == S.EmptySet"
+        }
+      ]
+    },
+    {
+      "id": "d8",
+      "skill": "suites",
+      "difficulty": "hard",
+      "points": 2.5,
+      "text": "Calculer $S=1+2+2^2+\\dots+2^{9}$.",
+      "options": [
+        { "id": "a", "text": "$1023$" },
+        { "id": "b", "text": "$1024$" },
+        { "id": "c", "text": "$2047$" },
+        { "id": "d", "text": "$511$" },
+        { "id": "e", "text": "$512$" },
+        { "id": "f", "text": "$45$" }
+      ],
+      "answer": "a",
+      "misconceptions": {
+        "b": "oublié le $-1$ dans $\\dfrac{q^{n+1}-1}{q-1}$.",
+        "c": "compté un terme de trop : la somme va de $2^0$ à $2^9$, soit $10$ termes.",
+        "d": "compté un terme de moins.",
+        "e": "donné seulement le dernier terme $2^9$.",
+        "f": "additionné les exposants $0+1+\\dots+9$ au lieu des puissances."
+      },
+      "explanation": [
+        "C'est une somme géométrique de raison $q=2$ et de premier terme $1$, avec $10$ termes ($2^0$ à $2^9$).",
+        "$S=\\dfrac{2^{10}-1}{2-1}$.",
+        "$S=1024-1=1023$."
+      ],
+      "hint": "Compte bien le nombre de termes.",
+      "verify": "summation(2**k, (k, 0, 9)) == 1023",
+      "miniBank": [
+        {
+          "id": "d8-1", "skill": "suites", "difficulty": "easy",
+          "text": "$(v_n)$ est géométrique avec $v_0=3$ et $q=2$. Que vaut $v_1$ ?",
+          "options": [
+            { "id": "a", "text": "$6$" }, { "id": "b", "text": "$5$" },
+            { "id": "c", "text": "$9$" }, { "id": "d", "text": "$1{,}5$" }
+          ],
+          "answer": "a",
+          "misconceptions": { "b": "ajouté la raison, comme pour une suite arithmétique.", "c": "élevé au carré.", "d": "divisé par la raison." },
+          "explanation": ["$v_1=v_0\\times q=3\\times2=6$."],
+          "verify": "3*2 == 6"
+        },
+        {
+          "id": "d8-2", "skill": "suites", "difficulty": "easy",
+          "text": "$(v_n)$ est géométrique avec $v_0=1$ et $q=3$. Que vaut $v_4$ ?",
+          "options": [
+            { "id": "a", "text": "$81$" }, { "id": "b", "text": "$27$" },
+            { "id": "c", "text": "$12$" }, { "id": "d", "text": "$13$" }
+          ],
+          "answer": "a",
+          "misconceptions": { "b": "calculé $v_3$.", "c": "multiplié $4\\times3$ au lieu de calculer $3^4$.", "d": "utilisé la formule arithmétique $v_0+4q$." },
+          "explanation": ["$v_4=v_0\\,q^4=3^4=81$."],
+          "verify": "3**4 == 81"
+        },
+        {
+          "id": "d8-3", "skill": "suites", "difficulty": "medium",
+          "text": "Combien de termes compte la somme $1+3+3^2+\\dots+3^{6}$ ?",
+          "options": [
+            { "id": "a", "text": "$7$" }, { "id": "b", "text": "$6$" },
+            { "id": "c", "text": "$3$" }, { "id": "d", "text": "$18$" }
+          ],
+          "answer": "a",
+          "misconceptions": { "b": "oublié le premier terme $3^0=1$." },
+          "explanation": ["Les exposants vont de $0$ à $6$ : il y a $6-0+1=7$ termes."],
+          "verify": "len(range(0, 7)) == 7"
+        },
+        {
+          "id": "d8-4", "skill": "suites", "difficulty": "medium",
+          "text": "Calculer $1+3+3^2+3^3$.",
+          "options": [
+            { "id": "a", "text": "$40$" }, { "id": "b", "text": "$81$" },
+            { "id": "c", "text": "$27$" }, { "id": "d", "text": "$39$" }
+          ],
+          "answer": "a",
+          "misconceptions": { "b": "confondu la somme avec $3^4$.", "c": "donné seulement le dernier terme." },
+          "explanation": ["$1+3+9+27=40$.", "Avec la formule : $\\dfrac{3^4-1}{3-1}=\\dfrac{80}{2}=40$."],
+          "verify": "summation(3**k, (k, 0, 3)) == 40"
+        },
+        {
+          "id": "d8-5", "skill": "suites", "difficulty": "hard",
+          "text": "Calculer $1+\\dfrac12+\\dfrac14+\\dots+\\dfrac{1}{2^{5}}$.",
+          "options": [
+            { "id": "a", "text": "$\\dfrac{63}{32}$" }, { "id": "b", "text": "$2$" },
+            { "id": "c", "text": "$\\dfrac{31}{16}$" }, { "id": "d", "text": "$\\dfrac{127}{64}$" }
+          ],
+          "answer": "a",
+          "misconceptions": { "b": "donné la limite de la somme infinie au lieu de la somme finie.", "c": "compté un terme de moins.", "d": "compté un terme de trop." },
+          "explanation": ["Somme géométrique de raison $q=\\frac12$ avec $6$ termes.", "$S=\\dfrac{1-\\left(\\frac12\\right)^6}{1-\\frac12}=2\\left(1-\\dfrac{1}{64}\\right)=\\dfrac{63}{32}$."],
+          "verify": "summation(Rational(1, 2)**k, (k, 0, 5)) == Rational(63, 32)"
+        }
+      ]
+    }
+  ]
+}
