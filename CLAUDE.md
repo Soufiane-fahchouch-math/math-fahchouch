@@ -1,0 +1,19 @@
+# CLAUDE.md — Math Contrôle · Fahchouch
+
+Read `SPEC.md` first (the master brief). It holds every product, design and security decision plus the build steps. Do not change decisions without asking.
+
+## How to work
+- Start in **plan mode**. Plan one build step at a time, wait for approval, then implement and test before the next.
+- Keep it **100% free**: GitHub Pages + Supabase free plan. No paid service, no credit card.
+- The user is a teacher, not a developer, and speaks Moroccan Darija. Explain anything he must do (accounts, keys, dashboards) in simple language, one action at a time. Site UI and exam content stay in **French**.
+- After each step, give a short checklist for him to test on phone and computer.
+
+## Always
+- The repo is PUBLIC: never commit **exam** questions, answers, student data, `service_role` key, DB password or `.env`. Only the public **practice bank** (SPEC 6c) may live in the repo. Only the public `anon` key in front-end code.
+- Grade on the server; never send the answer key to the browser during an exam. RLS on every table, with tests.
+- Server time is the source of truth; client timer/leave-tab are UX only.
+- Mobile-first design, light + dark mode, accessible, KaTeX for math.
+- **i18n from day one**: French default, English selectable, all texts in locale files, RTL-ready layout. Exam content language is set per exam.
+- The site must stay easy to modify and extend for years: modular code, versioned SQL migrations, tests, `CHANGELOG.md`, and keep `SPEC.md` and this file updated whenever something changes.
+- Verify math content programmatically where possible; AI-generated content is a **draft** until the teacher approves.
+- Remind the teacher that the free plan has no automatic backups (Excel export after each exam).
