@@ -60,6 +60,7 @@ async function renderHome() {
   return h('div', { class: 'container stack-lg' },
     h('div', null, h('h1', null, t('courses.title')), h('p', { class: 'muted' }, t('courses.intro'))),
     offlineStatus(),
+    h('a', { class: 'search-box search-link', href: '#/search' }, icon('zoom'), h('span', { class: 'muted' }, t('search.placeholder'))),
     ...sections);
 }
 

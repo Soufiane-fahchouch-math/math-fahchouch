@@ -105,3 +105,29 @@ describe('courses: text & progress', () => {
     assert.equal(p.favorites.f, undefined);
   });
 });
+
+import { normalize, buildIndex, searchIndex } from '../src/courses/search.js';
+
+describe('courses: search', () => {
+  const lesson = {
+    title: 'Suites arithmétiques', summary: 'Définition et somme',
+    paragraphs: [
+      { id: 'definition', number: 1, title: 'Définition', blocks: [{ type: 'text', text: 'La **raison** $r$ : $u_{n+1}=u_n+r$' }], exercises: [] },
+      { id: 'somme', number: 2, title: 'Somme des termes', blocks: [{ type: 'box', variant: 'theorem', text: '$\\dfrac{n(n+1)}{2}$' }], exercises: [{ question: 'Calculer 1+2+…+100' }] },
+    ],
+  };
+  const index = buildIndex([{ key: 'k', href: '#/lesson/x', matiereLabel: 'Maths', chapterLabel: 'Suites', lesson }]);
+  test('normalize removes accents, LaTeX commands and symbols', () => {
+    assert.equal(normalize('Définition de $\\dfrac{a}{b}$'), 'definition de a b');
+  });
+  test('accent-insensitive, all words must match, title first', () => {
+    const r = searchIndex(index, 'definition');
+    assert.equal(r[0].title, '§1 Définition');
+    assert.equal(searchIndex(index, 'raison somme').length, 0);
+    assert.equal(searchIndex(index, 'raison')[0].paragraphId, 'definition');
+    assert.ok(searchIndex(index, 'SUITES ARITH').some((e) => e.type === 'lesson'));
+  });
+  test('short queries return nothing', () => {
+    assert.deepEqual(searchIndex(index, 'a'), []);
+  });
+});

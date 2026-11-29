@@ -252,6 +252,25 @@ export default {
     print: 'Imprimer / PDF',
   },
 
+  search: {
+    title: 'Rechercher dans les cours',
+    label: 'Rechercher',
+    placeholder: 'Ex. : suite arithmétique, somme, raison…',
+    hint: 'Tape au moins 2 lettres.',
+    results_one: '{count} résultat',
+    results_other: '{count} résultats',
+    none: 'Aucun résultat pour « {q} ».',
+    lesson: 'Leçon',
+    paragraph: 'Paragraphe',
+  },
+
+  favorites: {
+    title: 'Mes favoris',
+    empty: 'Aucun favori pour l\'instant. Touche ☆ dans une leçon ou un paragraphe pour l\'ajouter.',
+    add: 'Ajouter aux favoris',
+    remove: 'Retirer des favoris',
+  },
+
   difficulty: { easy: 'Facile', medium: 'Moyen', hard: 'Difficile' },
 
   public: {

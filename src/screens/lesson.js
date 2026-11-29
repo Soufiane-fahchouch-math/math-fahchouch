@@ -17,7 +17,7 @@ import { paragraphControls, lessonHeaderExtras, lessonProgressBar, tocMark } fro
 let currentTitle = '';
 export function title() { return currentTitle || t('courses.title'); }
 
-export async function render({ params }) {
+export async function render({ params, query }) {
   const { f, n, m, c, l } = params;
   const [mat, idx] = await Promise.all([findMatiere(f, n, m), loadMatiere(f, n, m)]);
   const chapter = (idx.chapters || []).find((ch) => ch.id === c);
@@ -29,6 +29,7 @@ export async function render({ params }) {
   updateProgress((p) => { p.lastLesson = { key, title: lesson.title, at: Date.now() }; });
   const progress = loadProgress();
   const stats = lessonStats(lesson);
+  lesson.paragraphs.forEach((p) => { p._lessonTitle = lesson.title; });
 
   // previous / next lesson in the whole matière
   const flat = (idx.chapters || []).flatMap((ch) => (ch.lessons || []).map((x) => ({ ch, x })));
@@ -56,6 +57,10 @@ export async function render({ params }) {
       paragraphControls(key, p));
   };
 
+  if (query?.p) {
+    // deep link from search / favorites: scroll to the paragraph once rendered
+    setTimeout(() => document.getElementById(`para-${query.p}`)?.scrollIntoView({ block: 'start' }), 120);
+  }
   return h('div', { class: 'container stack-lg lesson-page' },
     breadcrumb([
       { label: t('courses.title'), href: '#/courses' },

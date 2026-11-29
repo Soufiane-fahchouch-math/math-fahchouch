@@ -36,7 +36,9 @@ function renderHeader(pathname = '/') {
       h('span', { class: 'brand-mark', 'aria-hidden': 'true' }, '∑'),
       h('span', { class: 'brand-text' }, SETTINGS.site.name.split(SETTINGS.site.separator)
         .flatMap((part, i) => (i ? [h('span', { class: 'dot' }, SETTINGS.site.separator), part] : [part])))),
-    h('div', { class: 'header-actions' }, inExam ? null : langSelect, themeBtn)));
+    h('div', { class: 'header-actions' },
+      inExam ? null : h('a', { class: 'btn btn-ghost btn-icon btn-sm', href: '#/search', 'aria-label': t('search.title'), title: t('search.title') }, icon('zoom')),
+      inExam ? null : langSelect, themeBtn)));
 }
 
 async function renderDemoBanner(api) {

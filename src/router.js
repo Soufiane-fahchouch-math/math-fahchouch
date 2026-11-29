@@ -24,6 +24,7 @@ const ROUTES = [
   { path: '/courses/:f/:n/:m', load: () => import('./screens/courses.js') },
   { path: '/lesson/:f/:n/:m/:c/:l', load: () => import('./screens/lesson.js') },
   { path: '/fiche/:f/:n/:m/:c', load: () => import('./screens/fiche.js') },
+  { path: '/search', load: () => import('./screens/search.js') },
 ];
 
 function match(pathname) {

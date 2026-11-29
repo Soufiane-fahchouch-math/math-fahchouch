@@ -250,6 +250,25 @@ export default {
     print: 'Print / PDF',
   },
 
+  search: {
+    title: 'Search the courses',
+    label: 'Search',
+    placeholder: 'E.g. arithmetic sequence, sum, common difference…',
+    hint: 'Type at least 2 letters.',
+    results_one: '{count} result',
+    results_other: '{count} results',
+    none: 'No result for "{q}".',
+    lesson: 'Lesson',
+    paragraph: 'Paragraph',
+  },
+
+  favorites: {
+    title: 'My favourites',
+    empty: 'No favourites yet. Tap ☆ in a lesson or paragraph to add it.',
+    add: 'Add to favourites',
+    remove: 'Remove from favourites',
+  },
+
   difficulty: { easy: 'Easy', medium: 'Medium', hard: 'Hard' },
 
   public: {

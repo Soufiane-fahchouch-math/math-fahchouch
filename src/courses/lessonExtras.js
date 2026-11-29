@@ -9,7 +9,7 @@ import { h, clear } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { t } from '../i18n/i18n.js';
 import { progressBar } from '../ui/components.js';
-import { loadProgress, updateProgress, setParagraphState, lessonProgress, itemKey, UNDERSTOOD, NOT_UNDERSTOOD } from './progress.js';
+import { loadProgress, updateProgress, setParagraphState, lessonProgress, itemKey, toggleFavorite, UNDERSTOOD, NOT_UNDERSTOOD } from './progress.js';
 
 export const PROGRESS_EVENT = 'mcf:progress';
 const emit = () => window.dispatchEvent(new Event(PROGRESS_EVENT));
@@ -41,10 +41,27 @@ export function paragraphControls(lessonK, paragraph) {
     clear(wrap).append(
       h('span', { class: 'muted' }, t('courses.paraState')),
       btn(UNDERSTOOD, t('courses.understood'), 'check'),
-      btn(NOT_UNDERSTOOD, t('courses.notUnderstood'), 'alert'));
+      btn(NOT_UNDERSTOOD, t('courses.notUnderstood'), 'alert'),
+      favoriteButton(key, () => ({ type: 'paragraph', title: `§${paragraph.number} ${paragraph.title}`, context: paragraph._lessonTitle || '', href: `#/lesson/${lessonK}?p=${paragraph.id}` })));
   }
   render();
   return wrap;
+}
+
+/** ☆ / ★ toggle stored on the device. */
+export function favoriteButton(key, info) {
+  const btn = h('button', { type: 'button', class: 'btn btn-ghost btn-sm fav-btn' });
+  const render = () => {
+    const on = !!loadProgress().favorites[key];
+    btn.setAttribute('aria-pressed', String(on));
+    btn.setAttribute('aria-label', on ? t('favorites.remove') : t('favorites.add'));
+    btn.title = btn.getAttribute('aria-label');
+    btn.textContent = on ? '★' : '☆';
+    btn.classList.toggle('on', on);
+  };
+  btn.addEventListener('click', () => { updateProgress((p) => toggleFavorite(p, key, info())); render(); emit(); });
+  render();
+  return btn;
 }
 
 /** Lesson progress bar (§ understood / total), refreshed on every change. */
@@ -64,6 +81,6 @@ export function tocMark(lessonK, paragraph) {
 }
 
 /** Buttons shown in the lesson header. */
-export function lessonHeaderExtras(/* lessonKey, lesson, path */) {
-  return [];
+export function lessonHeaderExtras(lessonK, lesson) {
+  return [favoriteButton(lessonK, () => ({ type: 'lesson', title: lesson.title, context: '', href: `#/lesson/${lessonK}` }))];
 }

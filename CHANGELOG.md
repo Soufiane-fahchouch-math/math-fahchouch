@@ -28,6 +28,7 @@ Toutes les modifications notables du projet. Format : date — résumé.
 
 ### 2026-11-29
 - **B0** Nom du site uniquement dans `src/config/settings.js` (`SETTINGS.site`) ; injecté au déploiement dans `index.html`, le manifest et le guide de style.
+- **B7** Recherche dans tous les cours (sur l'appareil, sans accents ni commandes LaTeX, fonctionne hors ligne), icône loupe dans l'en-tête ; favoris ☆ sur les leçons et les paragraphes (sur l'appareil), liste « Mes favoris » ; liens directs vers un paragraphe.
 - **B6** Fiches résumé par chapitre (`fiche.json`, schéma `mcf-fiche/1`, validées) : page imprimable / PDF, lien depuis la liste des chapitres et les leçons, disponibles hors ligne. Fiche démo pour « Suites numériques ».
 - **B5** « Compris / Pas compris » sous chaque § (sur l'appareil) ; barre de progression de la leçon, ✓ / ? dans le sommaire, % compris par leçon dans la liste des chapitres ; carte « Mes cours » sur l'accueil (progression, Continuer, À revoir).
 - **B3–B4** Écrans Cours : accueil des cours (filière → niveau → matière), page matière (chapitres → leçons), page leçon (sommaire des §, blocs colorés, QCM : indice → valider → correction détaillée + erreur type, résultat gardé sur l'appareil), entrée « Cours » sur l'accueil. Hors ligne : tous les fichiers de l'appli et des cours sont mis en cache à la première visite (testé serveur coupé). Les contrôles restent en ligne uniquement. L'appli reste utilisable si la couche de données ne démarre pas.
