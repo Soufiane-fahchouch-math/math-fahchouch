@@ -76,7 +76,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   padding-inline: var(--space-4);
 }
 .container.wide { max-inline-size: var(--wide-max); }
-main { padding-block: var(--space-5) var(--space-12); }
+main { padding-block: var(--space-5) var(--space-12); overflow-x: clip; }
 
 .stack > * + * { margin-block-start: var(--space-4); }
 .stack-sm > * + * { margin-block-start: var(--space-2); }

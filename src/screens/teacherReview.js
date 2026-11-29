@@ -59,7 +59,10 @@ function draftDetails(q) {
 
 function editDialog(api, draft, onSaved) {
   const q = structuredClone(draft.question);
-  const opts = q.options || [];
+  // Always offer 6 choice slots (a–f) so missing choices can be added here.
+  const existing = Array.isArray(q.options) ? q.options : [];
+  const ids = 'abcdef'.split('');
+  const opts = existing.slice(0, 6).concat(ids.filter((id) => !existing.some((o) => o.id === id)).slice(0, Math.max(0, 6 - existing.length)).map((id) => ({ id, text: '' })));
   const text = field({ label: t('teacher.queue.fText'), multiline: true, value: q.text || '' });
   const optionFields = opts.map((o, i) => field({ label: t('teacher.queue.fOption', { id: LETTERS[i] }), value: o.text || '' }));
   const answer = field({ label: t('teacher.queue.fAnswer'), value: q.answer, options: opts.map((o, i) => ({ value: o.id, label: LETTERS[i] })) });
@@ -86,7 +89,7 @@ function editDialog(api, draft, onSaved) {
       const updated = {
         ...q,
         text: text.control.value.trim(),
-        options: opts.map((o, i) => ({ ...o, text: optionFields[i].control.value.trim() })),
+        options: opts.map((o, i) => ({ ...o, text: optionFields[i].control.value.trim() })).filter((o) => o.text),
         answer: answer.control.value,
         difficulty: difficulty.control.value,
         skill: skill.control.value.trim(),

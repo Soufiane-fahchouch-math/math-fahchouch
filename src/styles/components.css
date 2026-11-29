@@ -210,7 +210,8 @@
 .modal-foot { display: flex; gap: var(--space-3); justify-content: flex-end; flex-wrap: wrap; padding: 0 var(--space-6) var(--space-6); }
 
 /* ── Tabs ── */
-.tabs { display: grid; gap: var(--space-4); }
+.tabs { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); }
+.tabs > * { min-inline-size: 0; }
 .tablist {
   display: flex; gap: var(--space-1); padding: var(--space-1); overflow-x: auto;
   background: var(--surface-2); border-radius: var(--radius-md); scrollbar-width: none;
