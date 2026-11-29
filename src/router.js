@@ -6,6 +6,7 @@
 import { h, clear } from './ui/dom.js';
 import { t } from './i18n/i18n.js';
 import { notice } from './ui/components.js';
+import { SETTINGS } from './config/settings.js';
 
 const ROUTES = [
   { path: '/', load: () => import('./screens/home.js') },
@@ -63,7 +64,7 @@ export function startRouter({ outlet, api, onRoute }) {
       if (id !== renderId) return; // a newer navigation happened meanwhile
       clear(outlet).append(node);
       const title = mod.title?.(ctx);
-      document.title = title ? `${title} · ${t('app.name')}` : t('app.name');
+      document.title = title ? `${title} · ${SETTINGS.site.name}` : SETTINGS.site.name;
       const heading = outlet.querySelector('h1');
       if (heading && document.activeElement !== document.body) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
       window.scrollTo(0, 0);

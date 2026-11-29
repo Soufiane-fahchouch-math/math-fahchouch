@@ -12,7 +12,7 @@ Constraints: 100% free (GitHub Pages + Supabase free plan, no credit card, no pa
 - Back end: **Supabase free plan**: Postgres + Auth + Row Level Security + RPC / Edge Functions.
 - Math: **KaTeX** (LaTeX). Figures/curves: inline SVG or images in Supabase Storage.
 - Framework: keep it simple and deployable on GitHub Pages without paid tools (decide in the plan: plain JS or a small build tool).
-- Site name: **"Math Contrôle · Fahchouch"**.
+- Site name: **"Math Contrôle · Fahchouch"**, written only in `src/config/settings.js` (`SETTINGS.site`).
 
 ## 3. Security rules (non-negotiable)
 - The repo is PUBLIC. Never commit: **exam** questions, options, correct answers, student data, `service_role` key, DB password, `.env`. Set `.gitignore` in the first commit. The ONLY question content allowed in the repo is the **public practice bank** (section 6c), which is public by design.

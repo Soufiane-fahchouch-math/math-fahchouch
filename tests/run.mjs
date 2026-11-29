@@ -2,6 +2,7 @@
 import './all.js';
 import './templates.node.test.js'; // Node only (reads files)
 import './sql.node.test.js'; // Node only (reads SQL files)
+import './site.node.test.js'; // Node only
 import { runAll } from './harness.js';
 
 const { passed, failed, results } = await runAll();

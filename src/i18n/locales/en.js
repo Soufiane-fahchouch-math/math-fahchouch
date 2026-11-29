@@ -3,7 +3,6 @@ export default {
   meta: { code: 'en', name: 'English', dir: 'ltr', intl: 'en-GB' },
 
   app: {
-    name: 'Math Contrôle · Fahchouch',
     tagline: 'Online maths tests and personal practice',
   },
 

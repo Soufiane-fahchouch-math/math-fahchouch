@@ -17,3 +17,5 @@ Read `SPEC.md` first (the master brief). It holds every product, design and secu
 - The site must stay easy to modify and extend for years: modular code, versioned SQL migrations, tests, `CHANGELOG.md`, and keep `SPEC.md` and this file updated whenever something changes.
 - Verify math content programmatically where possible; AI-generated content is a **draft** until the teacher approves.
 - Remind the teacher that the free plan has no automatic backups (Excel export after each exam).
+- The site name is written ONLY in `src/config/settings.js` (`SETTINGS.site`); static files use `%SITE_NAME%` placeholders filled at deploy (`tools/apply-site-settings.mjs`).
+- Courses are DATA: adding a filière, niveau, matière, chapter or lesson must only need JSON files in `courses/` (see `docs/GUIDE_COURS.md`), never code changes.

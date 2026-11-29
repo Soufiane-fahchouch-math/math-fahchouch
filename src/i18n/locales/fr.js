@@ -5,7 +5,6 @@ export default {
   meta: { code: 'fr', name: 'Français', dir: 'ltr', intl: 'fr-FR' },
 
   app: {
-    name: 'Math Contrôle · Fahchouch',
     tagline: 'Contrôles de maths en ligne et entraînement personnalisé',
   },
 

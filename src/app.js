@@ -6,6 +6,7 @@ import { icon } from './ui/icons.js';
 import { confirmDialog, toast } from './ui/components.js';
 import { getApi, isDemo } from './api/index.js';
 import { startRouter } from './router.js';
+import { SETTINGS } from './config/settings.js';
 
 initLang();
 applyTheme();
@@ -30,9 +31,10 @@ function renderHeader(pathname = '/') {
   }, icon(themeIcon));
 
   clear(header).append(h('div', { class: 'container wide bar' },
-    h('a', { class: 'brand', href: inExam ? undefined : '#/', 'aria-label': t('app.name') },
+    h('a', { class: 'brand', href: inExam ? undefined : '#/', 'aria-label': SETTINGS.site.name },
       h('span', { class: 'brand-mark', 'aria-hidden': 'true' }, '∑'),
-      h('span', { class: 'brand-text' }, 'Math Contrôle', h('span', { class: 'dot' }, ' · '), 'Fahchouch')),
+      h('span', { class: 'brand-text' }, SETTINGS.site.name.split(SETTINGS.site.separator)
+        .flatMap((part, i) => (i ? [h('span', { class: 'dot' }, SETTINGS.site.separator), part] : [part])))),
     h('div', { class: 'header-actions' }, inExam ? null : langSelect, themeBtn)));
 }
 

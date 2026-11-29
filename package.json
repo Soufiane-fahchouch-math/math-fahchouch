@@ -2,7 +2,7 @@
   "name": "math-fahchouch",
   "version": "0.1.0",
   "private": true,
-  "description": "Math Contrôle · Fahchouch — contrôles QCM chronométrés et entraînement (site statique, sans build).",
+  "description": "Contrôles QCM chronométrés et entraînement (site statique, sans build).",
   "type": "module",
   "scripts": {
     "test": "node tests/run.mjs",

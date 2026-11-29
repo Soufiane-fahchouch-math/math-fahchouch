@@ -6,6 +6,22 @@
 // in sync. A value set on a specific exam always wins over these.
 // ─────────────────────────────────────────────────────────────
 export const SETTINGS = Object.freeze({
+  /** Site identity — the ONLY place where the site name is written.
+   *  index.html, manifest.webmanifest and styleguide/index.html get it at deploy time
+   *  (tools/apply-site-settings.mjs); the app reads it from here. */
+  site: Object.freeze({
+    name: 'Math Contrôle · Fahchouch',
+    shortName: 'Math Contrôle',
+    /** The header shows the name split on " · " with a coloured dot. */
+    separator: ' · ',
+    themeColor: '#4338ca',
+    backgroundColor: '#f5f6fb',
+    description: Object.freeze({
+      fr: 'Contrôles de maths en ligne, cours, corrections détaillées et entraînement personnalisé.',
+      en: 'Online maths tests, courses, detailed corrections and personal practice.',
+    }),
+  }),
+
   exam: Object.freeze({
     /** Wrong answer = − penalty × question points (0.25 = a quarter). */
     defaultPenalty: 0.25,

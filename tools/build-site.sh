@@ -11,6 +11,9 @@ cp index.html manifest.webmanifest sw.js _site/
 cp -r src assets styleguide practice-bank demo _site/
 touch _site/.nojekyll
 
+# Site name & description come ONLY from src/config/settings.js
+node tools/apply-site-settings.mjs _site
+
 URL="${SUPABASE_URL:-}"
 KEY="${SUPABASE_ANON_KEY:-}"
 

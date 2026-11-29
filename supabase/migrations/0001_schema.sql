@@ -1,5 +1,5 @@
 -- ════════════════════════════════════════════════════════════════
--- 0001_schema.sql — Math Contrôle · Fahchouch — TABLES
+-- 0001_schema.sql — TABLES
 -- Status: written, NOT yet executed (waiting for the Supabase project).
 -- Run the migrations IN ORDER in the Supabase SQL editor:
 --   0001_schema.sql → 0002_rls.sql → 0003_functions.sql
