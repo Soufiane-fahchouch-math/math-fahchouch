@@ -179,3 +179,16 @@
 .toc-mark.understood { color: var(--success-text); }
 .toc-mark.not_understood { color: var(--danger-text); }
 .home-progress-wrap { margin-block-end: var(--space-6); }
+.fiche-grid { display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
+@media (min-width: 900px) { .fiche-grid { grid-template-columns: repeat(2, 1fr); } }
+.fiche-section h2 { font-size: var(--text-lg); color: var(--accent-text); }
+
+/* ── Print (fiches, lessons) ── */
+@media print {
+  #demo-slot, .app-header, .no-print, .lesson-nav, .breadcrumb, .font-ctrl, .para-state, .toast-region { display: none !important; }
+  body { background: #fff !important; color: #000; }
+  .card, .course-box { box-shadow: none !important; break-inside: avoid; border-color: #bbb; }
+  .fiche-grid { grid-template-columns: 1fr 1fr; }
+  main { padding: 0; }
+}
+.fiche-page h1.math-content { font-size: clamp(1.4rem, 4.5vw, 1.9rem); }

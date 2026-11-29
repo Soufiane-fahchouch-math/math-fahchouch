@@ -1,0 +1,36 @@
+{
+  "schema": "mcf-fiche/1",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "suites",
+  "language": "fr",
+  "title": "Suites numériques — l'essentiel (fiche de démonstration)",
+  "sections": [
+    {
+      "title": "Suites arithmétiques",
+      "items": [
+        "Définition : $u_{n+1}=u_n+r$ pour tout $n$ ($r$ = raison).",
+        "Terme général : $\\boxed{u_n=u_0+nr}$ et $u_n=u_p+(n-p)r$.",
+        "Somme : $u_0+\\dots+u_n=(n+1)\\times\\dfrac{u_0+u_n}{2}$.",
+        "Cas particulier : $1+2+\\dots+n=\\dfrac{n(n+1)}{2}$."
+      ]
+    },
+    {
+      "title": "Méthodes",
+      "items": [
+        "Montrer qu'une suite est arithmétique : calculer $u_{n+1}-u_n$ et vérifier que c'est une constante.",
+        "Trouver la raison à partir de deux termes : $r=\\dfrac{u_n-u_p}{n-p}$.",
+        "Compter les termes de $u_p$ à $u_n$ : il y en a $n-p+1$."
+      ]
+    },
+    {
+      "title": "Erreurs fréquentes",
+      "items": [
+        "Confondre « on ajoute $r$ » (arithmétique) et « on multiplie par $q$ » (géométrique).",
+        "Utiliser $u_0+(n-1)r$ alors que le premier terme est $u_0$ (cette formule est pour $u_1$).",
+        "Oublier de diviser par $2$ dans la formule de la somme."
+      ]
+    }
+  ]
+}

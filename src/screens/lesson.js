@@ -82,6 +82,8 @@ export async function render({ params }) {
     h('div', { class: 'stack-lg', lang: lesson.language }, lesson.paragraphs.map(paragraph)),
     h('nav', { class: 'lesson-nav row between', 'aria-label': t('courses.lessonNav') },
       prev ? button(t('courses.previous'), { variant: 'outline', iconName: 'arrowLeft', href: link(prev) }) : h('span'),
-      button(t('courses.backToChapters'), { variant: 'ghost', iconName: 'book', href: `#/courses/${f}/${n}/${m}` }),
+      h('div', { class: 'row' },
+        button(t('courses.backToChapters'), { variant: 'ghost', iconName: 'book', href: `#/courses/${f}/${n}/${m}` }),
+        chapter.fiche ? button(t('courses.fiche'), { variant: 'ghost', iconName: 'file', href: `#/fiche/${f}/${n}/${m}/${c}` }) : null),
       next ? button(t('courses.next'), { variant: 'primary', iconEnd: 'arrowRight', href: link(next) }) : h('span')));
 }

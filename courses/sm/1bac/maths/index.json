@@ -8,6 +8,7 @@
       "id": "suites",
       "number": 1,
       "title": { "fr": "Suites numériques", "en": "Sequences" },
+      "fiche": "suites/fiche.json",
       "lessons": [
         {
           "id": "suites-arithmetiques",

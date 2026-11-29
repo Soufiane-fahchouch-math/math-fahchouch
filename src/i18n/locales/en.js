@@ -246,6 +246,8 @@ export default {
     homeStats: '{solved} of {exercises} questions solved · {started} of {lessons} lesson(s) started',
     continue: 'Continue',
     toReview: 'To review',
+    noFiche: 'No summary sheet for this chapter yet.',
+    print: 'Print / PDF',
   },
 
   difficulty: { easy: 'Easy', medium: 'Medium', hard: 'Hard' },

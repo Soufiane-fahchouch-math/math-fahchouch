@@ -248,6 +248,8 @@ export default {
     homeStats: '{solved} QCM réussis sur {exercises} · {started} leçon(s) commencée(s) sur {lessons}',
     continue: 'Continuer',
     toReview: 'À revoir',
+    noFiche: 'Pas encore de fiche résumé pour ce chapitre.',
+    print: 'Imprimer / PDF',
   },
 
   difficulty: { easy: 'Facile', medium: 'Moyen', hard: 'Difficile' },
