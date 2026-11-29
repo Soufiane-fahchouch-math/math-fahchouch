@@ -27,6 +27,8 @@ Toutes les modifications notables du projet. Format : date — résumé.
 ## [Unreleased]
 
 ### 2026-11-29
+- **B0** Nom du site uniquement dans `src/config/settings.js` (`SETTINGS.site`) ; injecté au déploiement dans `index.html`, le manifest et le guide de style.
+- **B1–B2** Section Cours — données : `courses/catalog.json` (Filière → Niveau → Matière), `index.json` par matière (chapitres → leçons), une leçon = un JSON `mcf-lesson/1` (§ → blocs KaTeX + QCM à 6 choix, difficulté, indice, correction détaillée). Schéma JSON pour l'agent, modèle, validateur (`node tools/validate-courses.mjs`, aussi avant chaque déploiement), guide `docs/GUIDE_COURS.md`, leçon démo inventée (1BAC SM, suites arithmétiques, 3 §, 6 QCM vérifiés par SymPy). Maths 1BAC SM et 2BAC SM au catalogue.
 - **A1** Revue navigateur : entraînement, entraînement libre, tableau de bord, file d'import. Corrigé : la fenêtre « Modifier » propose toujours 6 choix ; les onglets professeur ne débordent plus sur téléphone.
 - **A2** Migrations SQL Supabase (écrites, non exécutées) : 17 tables, RLS partout, fonctions serveur (notation, minuteur, règles, rescoring, file de révision), `cfg()` = valeurs réglables synchronisées avec `settings.js` (test automatique).
 - **A3** Tests d'isolation RLS en SQL + `docs/SUPABASE_SETUP.md`.

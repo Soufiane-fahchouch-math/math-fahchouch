@@ -1,0 +1,212 @@
+// ─────────────────────────────────────────────────────────────
+// COURSES — data model and validation (pure, tested).
+//
+// Structure (all JSON files in courses/, see docs/GUIDE_COURS.md):
+//   courses/catalog.json                      Filière → Niveau → Matière
+//   courses/<f>/<n>/<m>/index.json            Chapitres → Leçons
+//   courses/<f>/<n>/<m>/<chapitre>/<leçon>.json   one lesson:
+//        Paragraphes (§) → blocs de cours + exercices QCM (6 choix)
+//   courses/<f>/<n>/<m>/<chapitre>/fiche.json (optional chapter summary)
+// Adding a subject / level / lesson = adding JSON files. No code change.
+// ─────────────────────────────────────────────────────────────
+import { mathIsBalanced } from './questionImport.js';
+
+export const SCHEMAS = Object.freeze({
+  catalog: 'mcf-catalog/1',
+  matiere: 'mcf-matiere/1',
+  lesson: 'mcf-lesson/1',
+  fiche: 'mcf-fiche/1',
+});
+export const BLOCK_TYPES = ['text', 'box', 'list', 'figure'];
+export const BOX_VARIANTS = ['definition', 'theorem', 'property', 'method', 'example', 'remark', 'warning'];
+export const DIFFICULTIES = ['easy', 'medium', 'hard'];
+export const OPTIONS_PER_EXERCISE = 6;
+const ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const LANGS = ['fr', 'en', 'ar'];
+
+const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
+const nonEmpty = (v) => typeof v === 'string' && v.trim() !== '';
+
+/** Translated label {fr, en…}: at least French. */
+function checkLabel(label, where, errors) {
+  if (!isObj(label) || !nonEmpty(label.fr)) errors.push(`${where}: label.fr manquant`);
+}
+function checkMath(text, where, errors) {
+  if (nonEmpty(text) && !mathIsBalanced(text)) errors.push(`${where}: formule LaTeX non fermée (un « $ » manque)`);
+}
+function checkSvg(svg, where, errors) {
+  if (!nonEmpty(svg)) { errors.push(`${where}: svg manquant`); return; }
+  if (!/^\s*<svg[\s>]/i.test(svg)) errors.push(`${where}: la figure doit commencer par <svg`);
+  if (/<script|on\w+\s*=|javascript:|<foreignObject/i.test(svg)) errors.push(`${where}: SVG interdit (script ou événement)`);
+}
+function checkIdUnique(id, seen, where, errors) {
+  if (!nonEmpty(id) || !ID_RE.test(id)) errors.push(`${where}: id invalide « ${id} » (minuscules, chiffres, tirets)`);
+  else if (seen.has(id)) errors.push(`${where}: id en double « ${id} »`);
+  else seen.add(id);
+}
+
+// ── catalog ─────────────────────────────────────────────────
+export function validateCatalog(cat) {
+  const errors = [];
+  if (!isObj(cat) || cat.schema !== SCHEMAS.catalog) return [`catalog: schema doit être « ${SCHEMAS.catalog} »`];
+  if (!Array.isArray(cat.filieres) || !cat.filieres.length) errors.push('catalog: aucune filière');
+  const seenF = new Set();
+  (cat.filieres || []).forEach((f, i) => {
+    const wf = `filière[${i}]`;
+    checkIdUnique(f.id, seenF, wf, errors);
+    checkLabel(f.label, wf, errors);
+    const seenN = new Set();
+    (f.niveaux || []).forEach((n, j) => {
+      const wn = `${wf}.niveau[${j}]`;
+      checkIdUnique(n.id, seenN, wn, errors);
+      checkLabel(n.label, wn, errors);
+      const seenM = new Set();
+      (n.matieres || []).forEach((m, k) => {
+        const wm = `${wn}.matière[${k}]`;
+        checkIdUnique(m.id, seenM, wm, errors);
+        checkLabel(m.label, wm, errors);
+        const expected = `${f.id}/${n.id}/${m.id}/index.json`;
+        if (m.index !== expected) errors.push(`${wm}: index doit être « ${expected} »`);
+      });
+    });
+  });
+  return errors;
+}
+
+/** Flat list of matières with their path, e.g. for the courses home. */
+export function listMatieres(cat) {
+  return (cat.filieres || []).flatMap((f) => (f.niveaux || []).flatMap((n) => (n.matieres || []).map((m) => ({
+    filiere: f, niveau: n, matiere: m, key: `${f.id}/${n.id}/${m.id}`,
+  }))));
+}
+
+// ── matière index ───────────────────────────────────────────
+export function validateMatiereIndex(idx, { filiere, niveau, matiere } = {}) {
+  const errors = [];
+  if (!isObj(idx) || idx.schema !== SCHEMAS.matiere) return [`index: schema doit être « ${SCHEMAS.matiere} »`];
+  if (filiere && idx.filiere !== filiere) errors.push(`index: filiere « ${idx.filiere} » ≠ dossier « ${filiere} »`);
+  if (niveau && idx.niveau !== niveau) errors.push(`index: niveau « ${idx.niveau} » ≠ dossier « ${niveau} »`);
+  if (matiere && idx.matiere !== matiere) errors.push(`index: matiere « ${idx.matiere} » ≠ dossier « ${matiere} »`);
+  if (!Array.isArray(idx.chapters)) errors.push('index: chapters doit être une liste');
+  const seenC = new Set();
+  (idx.chapters || []).forEach((c, i) => {
+    const wc = `chapitre[${i}]`;
+    checkIdUnique(c.id, seenC, wc, errors);
+    checkLabel(c.title, `${wc}.title`, errors);
+    if (!Number.isInteger(c.number)) errors.push(`${wc}: number entier manquant`);
+    const seenL = new Set();
+    (c.lessons || []).forEach((l, j) => {
+      const wl = `${wc}.leçon[${j}]`;
+      checkIdUnique(l.id, seenL, wl, errors);
+      checkLabel(l.title, `${wl}.title`, errors);
+      if (l.file !== `${c.id}/${l.id}.json`) errors.push(`${wl}: file doit être « ${c.id}/${l.id}.json »`);
+    });
+    if (c.fiche !== undefined && c.fiche !== `${c.id}/fiche.json`) errors.push(`${wc}: fiche doit être « ${c.id}/fiche.json »`);
+  });
+  return errors;
+}
+
+// ── lesson ──────────────────────────────────────────────────
+export function validateExercise(ex, where) {
+  const errors = [];
+  if (!isObj(ex)) return [`${where}: exercice illisible`];
+  if (!DIFFICULTIES.includes(ex.difficulty)) errors.push(`${where}: difficulty doit être easy, medium ou hard`);
+  if (!nonEmpty(ex.question)) errors.push(`${where}: question manquante`);
+  checkMath(ex.question, `${where}.question`, errors);
+  const opts = Array.isArray(ex.options) ? ex.options : [];
+  if (opts.length !== OPTIONS_PER_EXERCISE) errors.push(`${where}: il faut exactement ${OPTIONS_PER_EXERCISE} choix (trouvé ${opts.length})`);
+  const ids = opts.map((o) => o?.id);
+  if (new Set(ids).size !== ids.length) errors.push(`${where}: deux choix ont le même id`);
+  opts.forEach((o, i) => {
+    if (!nonEmpty(o?.text)) errors.push(`${where}.choix[${i}]: texte vide`);
+    checkMath(o?.text, `${where}.choix[${i}]`, errors);
+  });
+  const texts = opts.map((o) => String(o?.text || '').replace(/\s+/g, ''));
+  if (new Set(texts).size !== texts.length) errors.push(`${where}: deux choix ont le même texte`);
+  if (!ids.includes(ex.answer)) errors.push(`${where}: answer « ${ex.answer} » n'est pas parmi les choix`);
+  if (!nonEmpty(ex.hint)) errors.push(`${where}: hint (indice) manquant`);
+  checkMath(ex.hint, `${where}.hint`, errors);
+  if (!Array.isArray(ex.correction) || !ex.correction.length || !ex.correction.every(nonEmpty)) errors.push(`${where}: correction détaillée manquante (liste d'étapes)`);
+  (ex.correction || []).forEach((s, i) => checkMath(s, `${where}.correction[${i}]`, errors));
+  if (ex.misconceptions !== undefined) {
+    if (!isObj(ex.misconceptions)) errors.push(`${where}: misconceptions doit être un objet`);
+    else Object.keys(ex.misconceptions).forEach((k) => {
+      if (k === ex.answer) errors.push(`${where}: « erreur type » sur la bonne réponse`);
+      if (!ids.includes(k)) errors.push(`${where}: erreur type sur un choix inexistant « ${k} »`);
+    });
+  }
+  if (ex.figure !== undefined && ex.figure !== null) checkSvg(ex.figure?.svg ?? ex.figure, `${where}.figure`, errors);
+  return errors;
+}
+
+function validateBlock(b, where) {
+  const errors = [];
+  if (!isObj(b) || !BLOCK_TYPES.includes(b.type)) return [`${where}: type de bloc inconnu « ${b?.type} » (${BLOCK_TYPES.join(', ')})`];
+  if (b.type === 'text') { if (!nonEmpty(b.text)) errors.push(`${where}: texte vide`); checkMath(b.text, where, errors); }
+  if (b.type === 'box') {
+    if (!BOX_VARIANTS.includes(b.variant)) errors.push(`${where}: variant doit être ${BOX_VARIANTS.join(', ')}`);
+    if (!nonEmpty(b.text)) errors.push(`${where}: texte vide`);
+    checkMath(b.text, where, errors);
+  }
+  if (b.type === 'list') {
+    if (!Array.isArray(b.items) || !b.items.length || !b.items.every(nonEmpty)) errors.push(`${where}: items manquants`);
+    (b.items || []).forEach((it, i) => checkMath(it, `${where}.items[${i}]`, errors));
+  }
+  if (b.type === 'figure') checkSvg(b.svg, where, errors);
+  return errors;
+}
+
+export function validateLesson(lesson, { filiere, niveau, matiere, chapter, id } = {}) {
+  const errors = [];
+  if (!isObj(lesson) || lesson.schema !== SCHEMAS.lesson) return [`leçon: schema doit être « ${SCHEMAS.lesson} »`];
+  const expect = { filiere, niveau, matiere, chapter, id };
+  Object.entries(expect).forEach(([k, v]) => { if (v && lesson[k] !== v) errors.push(`leçon: ${k} « ${lesson[k]} » ≠ attendu « ${v} »`); });
+  if (!ID_RE.test(lesson.id || '')) errors.push('leçon: id invalide');
+  if (!LANGS.includes(lesson.language)) errors.push(`leçon: language doit être ${LANGS.join(', ')}`);
+  if (!nonEmpty(lesson.title)) errors.push('leçon: title manquant');
+  checkMath(lesson.title, 'leçon.title', errors);
+  if (lesson.objectives !== undefined && (!Array.isArray(lesson.objectives) || !lesson.objectives.every(nonEmpty))) errors.push('leçon: objectives doit être une liste de textes');
+  if (lesson.review !== undefined && !['draft', 'approved'].includes(lesson.review?.status)) errors.push('leçon: review.status doit être draft ou approved');
+  const paras = Array.isArray(lesson.paragraphs) ? lesson.paragraphs : [];
+  if (!paras.length) errors.push('leçon: aucun paragraphe');
+  const seenP = new Set();
+  const seenEx = new Set();
+  paras.forEach((p, i) => {
+    const wp = `§${i + 1}`;
+    checkIdUnique(p.id, seenP, wp, errors);
+    if (p.number !== i + 1) errors.push(`${wp}: number doit être ${i + 1}`);
+    if (!nonEmpty(p.title)) errors.push(`${wp}: title manquant`);
+    checkMath(p.title, `${wp}.title`, errors);
+    if (!Array.isArray(p.blocks) || !p.blocks.length) errors.push(`${wp}: aucun bloc de cours`);
+    (p.blocks || []).forEach((b, j) => errors.push(...validateBlock(b, `${wp}.bloc[${j + 1}]`)));
+    if (!Array.isArray(p.exercises)) errors.push(`${wp}: exercises doit être une liste (même vide)`);
+    (p.exercises || []).forEach((ex, j) => {
+      const we = `${wp}.exercice[${j + 1}]`;
+      checkIdUnique(ex?.id, seenEx, we, errors);
+      errors.push(...validateExercise(ex, we));
+    });
+  });
+  return errors;
+}
+
+// ── fiche (chapter summary) ─────────────────────────────────
+export function validateFiche(fiche, { filiere, niveau, matiere, chapter } = {}) {
+  const errors = [];
+  if (!isObj(fiche) || fiche.schema !== SCHEMAS.fiche) return [`fiche: schema doit être « ${SCHEMAS.fiche} »`];
+  Object.entries({ filiere, niveau, matiere, chapter }).forEach(([k, v]) => { if (v && fiche[k] !== v) errors.push(`fiche: ${k} « ${fiche[k]} » ≠ attendu « ${v} »`); });
+  if (!nonEmpty(fiche.title)) errors.push('fiche: title manquant');
+  if (!Array.isArray(fiche.sections) || !fiche.sections.length) errors.push('fiche: aucune section');
+  (fiche.sections || []).forEach((s, i) => {
+    const ws = `fiche.section[${i + 1}]`;
+    if (!nonEmpty(s.title)) errors.push(`${ws}: title manquant`);
+    if (!Array.isArray(s.items) || !s.items.length || !s.items.every(nonEmpty)) errors.push(`${ws}: items manquants`);
+    (s.items || []).forEach((it, j) => checkMath(it, `${ws}.items[${j + 1}]`, errors));
+  });
+  return errors;
+}
+
+/** Counts used by the UI (lesson size). */
+export function lessonStats(lesson) {
+  const paragraphs = lesson.paragraphs || [];
+  return { paragraphs: paragraphs.length, exercises: paragraphs.reduce((n, p) => n + (p.exercises || []).length, 0) };
+}

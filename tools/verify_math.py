@@ -84,6 +84,17 @@ def main():
         if q["skill"] not in skill_ids:
             errors.append(f"demo/{q['id']}: unknown skill {q['skill']}")
 
+    # Course lessons (courses/**/<lesson>.json): every QCM may carry a "verify" expression.
+    for path in sorted((ROOT / "courses").rglob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if data.get("schema") != "mcf-lesson/1":
+            continue
+        rel = path.relative_to(ROOT).as_posix()
+        for para in data.get("paragraphs", []):
+            for ex in para.get("exercises", []):
+                if ex.get("verify"):
+                    check_item({**ex, "explanation": ex.get("correction")}, f"{rel}/{ex.get('id')}", exam=True)
+
     if errors:
         print("MATH / CONTENT CHECK FAILED:")
         for e in errors:

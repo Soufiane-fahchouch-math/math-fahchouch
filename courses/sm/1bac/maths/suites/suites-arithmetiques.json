@@ -1,0 +1,204 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "suites-arithmetiques",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "suites",
+  "language": "fr",
+  "title": "Suites arithmétiques",
+  "summary": "Leçon de démonstration (contenu inventé) : définition, terme général et somme des termes d'une suite arithmétique.",
+  "objectives": [
+    "Reconnaître une suite arithmétique et trouver sa raison.",
+    "Calculer un terme quelconque avec $u_n=u_0+nr$.",
+    "Calculer une somme de termes consécutifs."
+  ],
+  "prerequisites": ["Calcul littéral", "Notion de suite"],
+  "estimatedMinutes": 25,
+  "review": { "status": "approved", "by": "demo", "date": "2026-11-29" },
+  "source": { "generator": "demo-handwritten", "generatedAt": "2026-11-29" },
+  "paragraphs": [
+    {
+      "id": "definition",
+      "number": 1,
+      "title": "Définition",
+      "blocks": [
+        { "type": "text", "text": "Une suite arithmétique est une suite où l'on passe d'un terme au suivant en ajoutant **toujours le même nombre**." },
+        { "type": "box", "variant": "definition", "title": "Définition", "text": "La suite $(u_n)$ est **arithmétique** s'il existe un réel $r$ tel que, pour tout $n\\in\\mathbb{N}$ :\n$$u_{n+1}=u_n+r$$\nLe réel $r$ s'appelle la **raison** de la suite." },
+        { "type": "box", "variant": "method", "title": "Méthode", "text": "Pour montrer qu'une suite est arithmétique, on calcule $u_{n+1}-u_n$ et on vérifie que le résultat **ne dépend pas de $n$**." },
+        { "type": "box", "variant": "example", "title": "Exemple", "text": "Si $u_n=3n+1$, alors $u_{n+1}-u_n=3(n+1)+1-(3n+1)=3$ : la suite est arithmétique de raison $3$." }
+      ],
+      "exercises": [
+        {
+          "id": "definition-q1",
+          "difficulty": "easy",
+          "question": "Parmi ces suites, laquelle est arithmétique ?",
+          "options": [
+            { "id": "a", "text": "$u_n=5n-2$" },
+            { "id": "b", "text": "$u_n=n^2$" },
+            { "id": "c", "text": "$u_n=2^n$" },
+            { "id": "d", "text": "$u_n=\\dfrac{1}{n+1}$" },
+            { "id": "e", "text": "$u_n=(-1)^n$" },
+            { "id": "f", "text": "$u_n=n^3-n$" }
+          ],
+          "answer": "a",
+          "hint": "Calcule $u_{n+1}-u_n$ : pour une suite arithmétique, le résultat est une constante.",
+          "correction": [
+            "Pour $u_n=5n-2$ : $u_{n+1}-u_n=5(n+1)-2-(5n-2)=5$.",
+            "La différence vaut toujours $5$ : la suite est arithmétique de raison $5$.",
+            "Pour les autres suites, $u_{n+1}-u_n$ dépend de $n$ (par exemple $(n+1)^2-n^2=2n+1$)."
+          ],
+          "misconceptions": {
+            "b": "confondu « la suite augmente » et « la suite augmente toujours du même nombre ».",
+            "c": "confondu suite arithmétique (on ajoute) et suite géométrique (on multiplie)."
+          },
+          "verify": "simplify((5*(n+1)-2) - (5*n-2)) == 5 and simplify((n+1)**2 - n**2) == 2*n+1"
+        },
+        {
+          "id": "definition-q2",
+          "difficulty": "medium",
+          "question": "La suite $(u_n)$ vérifie $u_{n+1}=u_n-4$ pour tout $n$. Quelle est sa raison ?",
+          "options": [
+            { "id": "a", "text": "$-4$" },
+            { "id": "b", "text": "$4$" },
+            { "id": "c", "text": "$\\dfrac14$" },
+            { "id": "d", "text": "$-\\dfrac14$" },
+            { "id": "e", "text": "$0$" },
+            { "id": "f", "text": "On ne peut pas savoir sans $u_0$." }
+          ],
+          "answer": "a",
+          "hint": "Compare $u_{n+1}=u_n-4$ avec $u_{n+1}=u_n+r$.",
+          "correction": [
+            "On écrit $u_{n+1}=u_n+(-4)$.",
+            "Par identification avec $u_{n+1}=u_n+r$, la raison est $r=-4$."
+          ],
+          "misconceptions": {
+            "b": "oublié le signe : on retire $4$, donc $r=-4$.",
+            "f": "pensé que la raison dépend du premier terme : elle se lit directement sur la relation."
+          },
+          "verify": "Integer(-4) == -4"
+        }
+      ]
+    },
+    {
+      "id": "terme-general",
+      "number": 2,
+      "title": "Terme général",
+      "blocks": [
+        { "type": "box", "variant": "theorem", "title": "Propriété", "text": "Si $(u_n)$ est arithmétique de raison $r$, alors pour tous entiers $n$ et $p$ :\n$$u_n=u_0+nr \\qquad\\text{et}\\qquad u_n=u_p+(n-p)r$$" },
+        { "type": "text", "text": "Ainsi, pour passer de $u_p$ à $u_n$, on ajoute $n-p$ fois la raison." },
+        { "type": "box", "variant": "warning", "title": "Attention", "text": "Si le premier terme est $u_1$ (et non $u_0$), la formule devient $u_n=u_1+(n-1)r$." }
+      ],
+      "exercises": [
+        {
+          "id": "terme-general-q1",
+          "difficulty": "easy",
+          "question": "$(u_n)$ est arithmétique avec $u_0=7$ et $r=-2$. Que vaut $u_5$ ?",
+          "options": [
+            { "id": "a", "text": "$-3$" },
+            { "id": "b", "text": "$17$" },
+            { "id": "c", "text": "$-1$" },
+            { "id": "d", "text": "$5$" },
+            { "id": "e", "text": "$-5$" },
+            { "id": "f", "text": "$3$" }
+          ],
+          "answer": "a",
+          "hint": "Utilise $u_n=u_0+nr$ avec $n=5$.",
+          "correction": [
+            "$u_5=u_0+5r=7+5\\times(-2)$.",
+            "$u_5=7-10=-3$."
+          ],
+          "misconceptions": {
+            "b": "oublié que la raison est négative.",
+            "c": "calculé $u_4$ au lieu de $u_5$."
+          },
+          "verify": "7 + 5*(-2) == -3"
+        },
+        {
+          "id": "terme-general-q2",
+          "difficulty": "hard",
+          "question": "$(u_n)$ est arithmétique avec $u_4=10$ et $u_9=25$. Que vaut $u_0$ ?",
+          "options": [
+            { "id": "a", "text": "$-2$" },
+            { "id": "b", "text": "$3$" },
+            { "id": "c", "text": "$10$" },
+            { "id": "d", "text": "$1$" },
+            { "id": "e", "text": "$-5$" },
+            { "id": "f", "text": "$2$" }
+          ],
+          "answer": "a",
+          "hint": "Trouve d'abord la raison avec $u_9=u_4+(9-4)r$.",
+          "correction": [
+            "$u_9=u_4+5r$, donc $25=10+5r$ et $r=3$.",
+            "$u_4=u_0+4r$, donc $u_0=10-4\\times3=-2$."
+          ],
+          "misconceptions": {
+            "b": "donné la raison $r$ au lieu de $u_0$.",
+            "d": "divisé par le mauvais nombre d'écarts."
+          },
+          "verify": "Rational(25 - 10, 9 - 4) == 3 and 10 - 4*3 == -2"
+        }
+      ]
+    },
+    {
+      "id": "somme",
+      "number": 3,
+      "title": "Somme de termes consécutifs",
+      "blocks": [
+        { "type": "box", "variant": "theorem", "title": "Propriété", "text": "Pour une suite arithmétique :\n$$u_0+u_1+\\dots+u_n=(n+1)\\times\\frac{u_0+u_n}{2}$$\nEn mots : **nombre de termes** × **moyenne du premier et du dernier terme**." },
+        { "type": "box", "variant": "property", "title": "Cas particulier", "text": "$$1+2+\\dots+n=\\frac{n(n+1)}{2}$$" },
+        { "type": "list", "items": ["Compter les termes : de $u_p$ à $u_n$, il y en a $n-p+1$.", "Repérer le premier et le dernier terme.", "Appliquer la formule."] }
+      ],
+      "exercises": [
+        {
+          "id": "somme-q1",
+          "difficulty": "easy",
+          "question": "Que vaut $1+2+3+\\dots+100$ ?",
+          "options": [
+            { "id": "a", "text": "$5050$" },
+            { "id": "b", "text": "$5000$" },
+            { "id": "c", "text": "$10100$" },
+            { "id": "d", "text": "$4950$" },
+            { "id": "e", "text": "$100$" },
+            { "id": "f", "text": "$5150$" }
+          ],
+          "answer": "a",
+          "hint": "Utilise $1+2+\\dots+n=\\dfrac{n(n+1)}{2}$ avec $n=100$.",
+          "correction": [
+            "$1+2+\\dots+100=\\dfrac{100\\times101}{2}$.",
+            "$=\\dfrac{10100}{2}=5050$."
+          ],
+          "misconceptions": {
+            "c": "oublié de diviser par $2$.",
+            "d": "compté seulement jusqu'à $99$."
+          },
+          "verify": "summation(k, (k, 1, 100)) == 5050"
+        },
+        {
+          "id": "somme-q2",
+          "difficulty": "medium",
+          "question": "Calculer $S=3+7+11+\\dots+43$.",
+          "options": [
+            { "id": "a", "text": "$253$" },
+            { "id": "b", "text": "$230$" },
+            { "id": "c", "text": "$506$" },
+            { "id": "d", "text": "$250$" },
+            { "id": "e", "text": "$43$" },
+            { "id": "f", "text": "$264$" }
+          ],
+          "answer": "a",
+          "hint": "C'est une suite arithmétique de raison $4$ : compte d'abord le nombre de termes.",
+          "correction": [
+            "Les termes sont $3+4k$ pour $k=0,1,\\dots,10$ : il y a $11$ termes ($43=3+4\\times10$).",
+            "$S=11\\times\\dfrac{3+43}{2}=11\\times23=253$."
+          ],
+          "misconceptions": {
+            "b": "compté $10$ termes au lieu de $11$.",
+            "c": "oublié de diviser par $2$."
+          },
+          "verify": "summation(3 + 4*k, (k, 0, 10)) == 253"
+        }
+      ]
+    }
+  ]
+}

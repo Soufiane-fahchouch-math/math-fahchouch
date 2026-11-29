@@ -29,6 +29,8 @@ jobs:
           node-version: 20
       - name: Unit tests (no dependencies)
         run: node tests/run.mjs
+      - name: Validate courses (structure, lessons, QCM)
+        run: node tools/validate-courses.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

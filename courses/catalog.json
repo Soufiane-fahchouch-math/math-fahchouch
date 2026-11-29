@@ -1,0 +1,36 @@
+{
+  "schema": "mcf-catalog/1",
+  "_note": "Course catalogue: Filière → Niveau → Matière. To add a subject or a level, add an entry here and its index.json file. No code change. Guide: docs/GUIDE_COURS.md",
+  "filieres": [
+    {
+      "id": "sm",
+      "label": { "fr": "Sciences Mathématiques", "en": "Mathematical Sciences" },
+      "niveaux": [
+        {
+          "id": "1bac",
+          "label": { "fr": "1re année Bac SM", "en": "1st year Bac SM" },
+          "matieres": [
+            {
+              "id": "maths",
+              "label": { "fr": "Mathématiques", "en": "Mathematics" },
+              "icon": "∑",
+              "index": "sm/1bac/maths/index.json"
+            }
+          ]
+        },
+        {
+          "id": "2bac",
+          "label": { "fr": "2e année Bac SM", "en": "2nd year Bac SM" },
+          "matieres": [
+            {
+              "id": "maths",
+              "label": { "fr": "Mathématiques", "en": "Mathematics" },
+              "icon": "∑",
+              "index": "sm/2bac/maths/index.json"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

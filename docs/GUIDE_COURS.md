@@ -1,0 +1,137 @@
+# Guide : ajouter des cours
+
+Les cours sont **uniquement des fichiers JSON** dans le dossier `courses/`. Ajouter une leçon, un chapitre, une matière (Physique-Chimie…) ou un niveau **ne demande aucune modification du code**.
+
+> Les cours sont publics (comme la banque d'entraînement). **Jamais de questions de contrôle ici.**
+
+## 1. L'organisation
+
+```
+Filière → Niveau → Matière → Chapitre → Leçon → Paragraphe (§) → QCM
+```
+
+```
+courses/
+  catalog.json                         ← liste des filières, niveaux, matières
+  sm/                                  ← filière (Sciences Mathématiques)
+    1bac/                              ← niveau
+      maths/                           ← matière
+        index.json                     ← chapitres et leçons de la matière
+        suites/                        ← un dossier par chapitre
+          suites-arithmetiques.json    ← une leçon = un fichier
+          fiche.json                   ← (facultatif) fiche résumé du chapitre
+    2bac/maths/index.json
+  schema/lesson.schema.json            ← schéma officiel d'une leçon (pour l'agent)
+```
+
+Les **identifiants** (`id`) : minuscules, chiffres et tirets, sans accent (`suites-arithmetiques`, `1bac`, `pc`).
+
+## 2. Ajouter une leçon (cas le plus fréquent)
+
+1. Créez le fichier `courses/<filière>/<niveau>/<matière>/<chapitre>/<id-leçon>.json` (partez de `templates/lesson-template.json`).
+2. Ajoutez la leçon dans `index.json` de la matière :
+   ```json
+   { "id": "suites-geometriques", "number": 2,
+     "title": { "fr": "Suites géométriques", "en": "Geometric sequences" },
+     "file": "suites/suites-geometriques.json" }
+   ```
+3. Vérifiez : `node tools/validate-courses.mjs` → doit afficher **✓ Cours valides**.
+
+## 3. Ajouter un chapitre / une matière / un niveau / une filière
+
+- **Chapitre** : dans `index.json`, ajoutez `{ "id": "limites", "number": 2, "title": {…}, "lessons": [ … ] }` et créez le dossier `limites/`.
+- **Matière** (ex. Physique-Chimie en 1BAC SM) : dans `catalog.json`, sous le niveau, ajoutez
+  `{ "id": "pc", "label": { "fr": "Physique-Chimie", "en": "Physics-Chemistry" }, "icon": "⚛", "index": "sm/1bac/pc/index.json" }`
+  puis créez `courses/sm/1bac/pc/index.json` (même forme que celui des maths, `"chapters": []` au début).
+- **Niveau** ou **filière** : même principe dans `catalog.json`, puis les dossiers et `index.json` correspondants.
+
+## 4. Le fichier d'une leçon
+
+| Champ | Obligatoire | Contenu |
+|---|---|---|
+| `schema` | oui | toujours `"mcf-lesson/1"` |
+| `id`, `filiere`, `niveau`, `matiere`, `chapter` | oui | doivent correspondre au chemin du fichier |
+| `language` | oui | `fr` (ou `en`, `ar`) |
+| `title` | oui | titre de la leçon |
+| `summary`, `objectives`, `prerequisites`, `estimatedMinutes` | non | présentation |
+| `review` | conseillé | `{"status": "draft"}` tant que vous n'avez pas relu ; `"approved"` après relecture |
+| `paragraphs` | oui | la liste des § (voir ci-dessous) |
+
+### Un paragraphe (§)
+
+```json
+{ "id": "definition", "number": 1, "title": "Définition",
+  "blocks": [ … ], "exercises": [ … ] }
+```
+
+`number` = 1, 2, 3… dans l'ordre.
+
+### Les blocs de cours
+
+| `type` | Champs | Affichage |
+|---|---|---|
+| `text` | `text` | paragraphe normal |
+| `box` | `variant`, `title`, `text` | encadré coloré. `variant` : `definition`, `theorem`, `property`, `method`, `example`, `remark`, `warning` |
+| `list` | `items` (liste de textes) | liste à puces |
+| `figure` | `svg`, `alt` | figure (agrandissable) |
+
+**Écriture des textes** : maths entre `$…$` (dans la ligne) ou `$$…$$` (centré, défile si trop long). `**mot**` = gras. `\n` = retour à la ligne. Dans un fichier JSON, chaque `\` s'écrit `\\` (`$\\frac{1}{2}$`).
+
+### Les exercices (QCM)
+
+```json
+{ "id": "definition-q1", "difficulty": "easy",
+  "question": "Quelle est la raison de … ?",
+  "options": [ {"id":"a","text":"…"}, {"id":"b","text":"…"}, {"id":"c","text":"…"},
+               {"id":"d","text":"…"}, {"id":"e","text":"…"}, {"id":"f","text":"…"} ],
+  "answer": "a",
+  "hint": "Indice affiché à la demande, avant de répondre.",
+  "correction": ["Étape 1…", "Étape 2…"],
+  "misconceptions": { "b": "confondu … (complète « Tu as probablement… »)" },
+  "verify": "summation(k, (k, 1, 100)) == 5050" }
+```
+
+- **Exactement 6 choix**, ids `a` à `f`, textes tous différents. Mettez la bonne réponse où vous voulez : l'ordre est mélangé à l'affichage.
+- `difficulty` : `easy`, `medium`, `hard`.
+- `hint` (indice) et `correction` (étapes détaillées) sont **obligatoires**.
+- `misconceptions` (facultatif) : jamais sur la bonne réponse.
+- `verify` (facultatif, conseillé) : une expression SymPy vraie si la bonne réponse est juste. Vérifiée par `python tools/verify_math.py`.
+
+L'élève : choisit → peut demander l'**indice** → **Valider** → voit juste/faux, l'erreur type et la **correction détaillée**. Les QCM des cours ne comptent pas dans les notes.
+
+## 5. Fiche résumé d'un chapitre (facultatif)
+
+`courses/…/<chapitre>/fiche.json`, et `"fiche": "<chapitre>/fiche.json"` dans le chapitre de `index.json` :
+
+```json
+{ "schema": "mcf-fiche/1", "filiere": "sm", "niveau": "1bac", "matiere": "maths", "chapter": "suites",
+  "title": "Suites — l'essentiel",
+  "sections": [ { "title": "Suites arithmétiques", "items": ["$u_n=u_0+nr$", "…"] } ] }
+```
+
+## 6. Vérifier avant de publier
+
+```powershell
+node tools/validate-courses.mjs
+```
+
+```powershell
+node tools/validate-courses.mjs chemin\vers\ma-lecon.json
+```
+
+```powershell
+python tools/verify_math.py
+```
+
+Ces vérifications tournent aussi automatiquement sur GitHub : un fichier faux **bloque la mise en ligne** (le site actuel reste en ligne).
+
+## 7. Consigne à donner à votre agent externe
+
+> Génère une leçon de mathématiques au format JSON **mcf-lesson/1** (schéma : `courses/schema/lesson.schema.json`, exemple : `courses/sm/1bac/maths/suites/suites-arithmetiques.json`).
+> Niveau : **[1BAC SM / 2BAC SM]**, chapitre : **[id]**, leçon : **[id]**, langue : français.
+> Chaque paragraphe : blocs de cours (`text`, `box`, `list`), puis 2 à 4 QCM.
+> Chaque QCM : exactement 6 choix (`a`–`f`), une seule bonne réponse, `difficulty`, `hint`, `correction` en étapes, `misconceptions` pour les mauvais choix typiques, et `verify` (expression SymPy) quand c'est possible.
+> Maths en LaTeX entre `$…$`, antislash doublé dans le JSON. Mets `"review": {"status": "draft"}`.
+> Réponds uniquement avec le JSON.
+
+Une leçon générée par IA reste un **brouillon** : elle s'affiche avec la mention « en relecture » tant que `review.status` n'est pas `approved`. Relisez, puis passez-la à `approved`.

@@ -1,0 +1,47 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "nom-de-la-lecon",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "nom-du-chapitre",
+  "language": "fr",
+  "title": "Titre de la leçon",
+  "summary": "Une ou deux phrases qui résument la leçon.",
+  "objectives": ["Premier objectif.", "Deuxième objectif."],
+  "prerequisites": ["Notion nécessaire avant la leçon"],
+  "estimatedMinutes": 30,
+  "review": { "status": "draft", "by": "", "date": "" },
+  "source": { "generator": "nom-de-l-agent", "generatedAt": "AAAA-MM-JJ" },
+  "paragraphs": [
+    {
+      "id": "premier-paragraphe",
+      "number": 1,
+      "title": "Titre du paragraphe 1",
+      "blocks": [
+        { "type": "text", "text": "Texte du cours. Maths en ligne : $f(x)=x^2$. Mot important en **gras**." },
+        { "type": "box", "variant": "definition", "title": "Définition", "text": "Énoncé encadré.\n$$\\lim_{x\\to+\\infty}\\frac{1}{x}=0$$" },
+        { "type": "list", "items": ["Première étape.", "Deuxième étape."] }
+      ],
+      "exercises": [
+        {
+          "id": "premier-paragraphe-q1",
+          "difficulty": "easy",
+          "question": "Énoncé du QCM avec $x$ ?",
+          "options": [
+            { "id": "a", "text": "Bonne réponse" },
+            { "id": "b", "text": "Choix B" },
+            { "id": "c", "text": "Choix C" },
+            { "id": "d", "text": "Choix D" },
+            { "id": "e", "text": "Choix E" },
+            { "id": "f", "text": "Choix F" }
+          ],
+          "answer": "a",
+          "hint": "Un indice qui aide sans donner la réponse.",
+          "correction": ["Étape 1 de la correction.", "Étape 2 : conclusion."],
+          "misconceptions": { "b": "confondu … et … (erreur typique liée au choix B)." }
+        }
+      ]
+    }
+  ]
+}

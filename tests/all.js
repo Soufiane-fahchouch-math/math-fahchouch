@@ -2,3 +2,4 @@
 import './scoring.test.js';
 import './logic.test.js';
 import './data.test.js';
+import './courses.test.js';

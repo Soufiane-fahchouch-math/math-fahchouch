@@ -1,0 +1,21 @@
+{
+  "schema": "mcf-matiere/1",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapters": [
+    {
+      "id": "suites",
+      "number": 1,
+      "title": { "fr": "Suites numériques", "en": "Sequences" },
+      "lessons": [
+        {
+          "id": "suites-arithmetiques",
+          "number": 1,
+          "title": { "fr": "Suites arithmétiques (leçon de démonstration)", "en": "Arithmetic sequences (demo lesson)" },
+          "file": "suites/suites-arithmetiques.json"
+        }
+      ]
+    }
+  ]
+}

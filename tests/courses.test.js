@@ -1,0 +1,74 @@
+import { describe, test, assert } from './harness.js';
+import { validateCatalog, validateMatiereIndex, validateLesson, validateExercise, validateFiche, listMatieres, lessonStats } from '../src/lib/courses.js';
+
+const opt = (ids = 'abcdef') => ids.split('').map((id, i) => ({ id, text: `$${i + 1}$` }));
+const exercise = (over = {}) => ({ id: 'p1-q1', difficulty: 'easy', question: 'Combien ?', options: opt(), answer: 'a', hint: 'Indice', correction: ['Étape'], ...over });
+const lesson = (over = {}) => ({
+  schema: 'mcf-lesson/1', id: 'l1', filiere: 'sm', niveau: '1bac', matiere: 'maths', chapter: 'ch', language: 'fr', title: 'Leçon',
+  paragraphs: [{ id: 'p1', number: 1, title: 'Def', blocks: [{ type: 'text', text: 'Cours $x$' }], exercises: [exercise()] }],
+  ...over,
+});
+
+describe('courses: catalog & index', () => {
+  const catalog = { schema: 'mcf-catalog/1', filieres: [{ id: 'sm', label: { fr: 'SM' }, niveaux: [{ id: '1bac', label: { fr: '1' }, matieres: [{ id: 'maths', label: { fr: 'M' }, index: 'sm/1bac/maths/index.json' }] }] }] };
+  test('valid catalog, flat list of matières', () => {
+    assert.deepEqual(validateCatalog(catalog), []);
+    assert.equal(listMatieres(catalog)[0].key, 'sm/1bac/maths');
+  });
+  test('adding Physique-Chimie is data only (new entry validates)', () => {
+    const withPc = structuredClone(catalog);
+    withPc.filieres[0].niveaux[0].matieres.push({ id: 'pc', label: { fr: 'Physique-Chimie' }, index: 'sm/1bac/pc/index.json' });
+    assert.deepEqual(validateCatalog(withPc), []);
+    assert.equal(listMatieres(withPc).length, 2);
+  });
+  test('catalog errors: wrong index path, duplicate id, missing label', () => {
+    const bad = structuredClone(catalog);
+    bad.filieres[0].niveaux[0].matieres.push({ id: 'maths', label: {}, index: 'x.json' });
+    const e = validateCatalog(bad).join('\n');
+    ['id en double', 'label.fr manquant', 'index doit être'].forEach((s) => assert.ok(e.includes(s), s));
+  });
+  test('index: file path must follow chapter/lesson ids', () => {
+    const idx = { schema: 'mcf-matiere/1', filiere: 'sm', niveau: '1bac', matiere: 'maths', chapters: [{ id: 'ch', number: 1, title: { fr: 'C' }, lessons: [{ id: 'l1', title: { fr: 'L' }, file: 'ch/l1.json' }] }] };
+    assert.deepEqual(validateMatiereIndex(idx, { filiere: 'sm', niveau: '1bac', matiere: 'maths' }), []);
+    idx.chapters[0].lessons[0].file = 'autre/l1.json';
+    assert.ok(validateMatiereIndex(idx).some((e) => e.includes('file doit être')));
+  });
+});
+
+describe('courses: lesson validation', () => {
+  test('a correct lesson has no error; stats', () => {
+    assert.deepEqual(validateLesson(lesson(), { chapter: 'ch', id: 'l1' }), []);
+    assert.deepEqual(lessonStats(lesson()), { paragraphs: 1, exercises: 1 });
+  });
+  test('QCM must have exactly 6 options, a valid answer, hint and correction', () => {
+    const e = validateExercise(exercise({ options: opt('abcde'), answer: 'z', hint: '', correction: [] }), 'q').join('\n');
+    ['exactement 6 choix', "n'est pas parmi les choix", 'hint', 'correction détaillée'].forEach((s) => assert.ok(e.includes(s), s));
+  });
+  test('duplicate option texts, misconception on the right answer, bad difficulty', () => {
+    const o = opt(); o[1].text = o[0].text;
+    const e = validateExercise(exercise({ options: o, misconceptions: { a: 'x' }, difficulty: 'expert' }), 'q').join('\n');
+    ['même texte', 'bonne réponse', 'difficulty'].forEach((s) => assert.ok(e.includes(s), s));
+  });
+  test('unclosed LaTeX is caught everywhere (block, question, option)', () => {
+    const l = lesson();
+    l.paragraphs[0].blocks[0].text = 'Soit $f(x';
+    l.paragraphs[0].exercises[0].question = 'Que vaut $x ?';
+    assert.ok(validateLesson(l).filter((e) => e.includes('LaTeX')).length >= 2);
+  });
+  test('path consistency, paragraph numbering, unique ids, unknown block type', () => {
+    const l = lesson({ chapter: 'autre' });
+    l.paragraphs.push({ id: 'p1', number: 5, title: 'B', blocks: [{ type: 'video', url: 'x' }], exercises: [exercise()] });
+    const e = validateLesson(l, { chapter: 'ch' }).join('\n');
+    ['chapter', 'number doit être 2', 'id en double', 'type de bloc inconnu'].forEach((s) => assert.ok(e.includes(s), s));
+  });
+  test('SVG with script is refused', () => {
+    const l = lesson();
+    l.paragraphs[0].blocks.push({ type: 'figure', svg: '<svg><script>alert(1)</script></svg>' });
+    assert.ok(validateLesson(l).some((e) => e.includes('SVG interdit')));
+  });
+  test('fiche validation', () => {
+    const f = { schema: 'mcf-fiche/1', filiere: 'sm', niveau: '1bac', matiere: 'maths', chapter: 'ch', title: 'Fiche', sections: [{ title: 'S', items: ['$a$'] }] };
+    assert.deepEqual(validateFiche(f, { chapter: 'ch' }), []);
+    assert.ok(validateFiche({ ...f, sections: [] }).length > 0);
+  });
+});
