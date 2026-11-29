@@ -5,6 +5,7 @@ import './sql.node.test.js'; // Node only (reads SQL files)
 import './site.node.test.js'; // Node only
 import './courses.node.test.js'; // Node only (reads courses/)
 import './sw.node.test.js'; // Node only
+import './ci.node.test.js'; // Node only (CI scripts exist and are committed)
 import { runAll } from './harness.js';
 
 const { passed, failed, results } = await runAll();
