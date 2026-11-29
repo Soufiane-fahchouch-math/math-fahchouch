@@ -127,3 +127,49 @@
 .swatch { border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border); font-size: var(--text-xs); }
 .swatch i { display: block; block-size: 44px; }
 .swatch span { display: block; padding: 4px 6px; background: var(--surface); }
+
+/* ── Courses ── */
+.breadcrumb ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); font-size: var(--text-sm); color: var(--text-muted); }
+.breadcrumb li + li::before { content: "\203A"; margin-inline-end: var(--space-2); color: var(--border-strong); }
+[dir="rtl"] .breadcrumb li + li::before { content: "\2039"; }
+.breadcrumb a { color: var(--primary-text); text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+.offline-status { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); }
+.course-card { display: flex; align-items: center; gap: var(--space-4); }
+.course-card h3 { margin: 0; }
+.course-card p { margin: 0 0 var(--space-2); }
+.course-card .icon-tile { font-size: 26px; font-weight: 700; }
+.home-entries .entry h2 { font-size: var(--text-lg); }
+.lesson-list { list-style: none; margin: 0; padding: 0; }
+.lesson-list li + li { border-block-start: 1px solid var(--border); }
+.lesson-link { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-1); min-block-size: var(--tap); color: var(--text); text-decoration: none; border-radius: var(--radius-sm); }
+.lesson-link:hover { background: var(--surface-2); }
+.lesson-num { inline-size: 32px; block-size: 32px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--primary-soft); color: var(--primary-text); font-weight: var(--weight-bold); font-size: var(--text-sm); }
+.lesson-head h1 { font-size: clamp(1.5rem, 5vw, 2.1rem); margin: 0; }
+.lesson-toc { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.toc-chip { border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); border-radius: var(--radius-pill); padding: var(--space-1) var(--space-3); min-block-size: 36px; cursor: pointer; font-size: var(--text-sm); }
+.toc-chip:hover { border-color: var(--primary); color: var(--primary-text); }
+.lesson-para { scroll-margin-block-start: calc(var(--header-h) + var(--demo-h, 0px) + 16px); }
+.lesson-para > * + * { margin-block-start: var(--space-4); }
+.para-title { display: flex; align-items: baseline; gap: var(--space-3); font-size: var(--text-xl); }
+.para-num { color: var(--primary-text); font-weight: 800; }
+.course-blocks .math-content, .course-text { font-size: calc(var(--text-md) * var(--content-scale)); }
+.course-text { margin: 0; }
+.course-list { margin: 0; padding-inline-start: var(--space-6); font-size: calc(var(--text-md) * var(--content-scale)); }
+.course-list li + li { margin-block-start: var(--space-1); }
+.course-box { border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); border-inline-start: 5px solid var(--box-c, var(--primary)); background: var(--box-bg, var(--primary-soft)); }
+.course-box-title { display: flex; align-items: center; gap: var(--space-2); font-weight: var(--weight-bold); color: var(--box-t, var(--primary-text)); margin-block-end: var(--space-2); }
+.box-definition { --box-c: var(--primary); --box-bg: var(--primary-soft); --box-t: var(--primary-text); }
+.box-theorem, .box-property { --box-c: var(--accent); --box-bg: var(--accent-soft); --box-t: var(--accent-text); }
+.box-method { --box-c: var(--info); --box-bg: var(--info-soft); --box-t: var(--info-text); }
+.box-example { --box-c: var(--success); --box-bg: var(--success-soft); --box-t: var(--success-text); }
+.box-remark { --box-c: var(--border-strong); --box-bg: var(--surface-2); --box-t: var(--text); }
+.box-warning { --box-c: var(--warning); --box-bg: var(--warning-soft); --box-t: var(--warning-text); }
+.para-exercises { border-block-start: 1px dashed var(--border-strong); padding-block-start: var(--space-4); }
+.para-exercises .card-title .badge { margin-inline-start: var(--space-1); }
+.qcm > * + * { margin-block-start: var(--space-3); }
+.qcm .question-card { box-shadow: none; background: var(--surface-2); border-color: transparent; }
+.qcm .question-head h4 { margin: 0; font-size: var(--text-md); color: var(--primary-text); }
+.qcm h5 { margin: 0; font-size: var(--text-md); }
+.lesson-nav { padding-block: var(--space-4); }
+.para-title .math-content { font-size: inherit; }

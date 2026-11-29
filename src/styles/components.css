@@ -259,7 +259,8 @@
   padding-block: var(--space-1); -webkit-overflow-scrolling: touch;
 }
 .katex-display > .katex { white-space: nowrap; }
-.math-inline { white-space: nowrap; display: inline-block; max-inline-size: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; padding-block: 0.2em; scrollbar-width: thin; }
+.math-inline { white-space: nowrap; display: inline-block; max-inline-size: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; padding-block: 0.2em; scrollbar-width: none; }
+.math-inline::-webkit-scrollbar { display: none; }
 .tex-fallback { font-family: var(--font-mono); background: var(--surface-2); padding: 0 4px; border-radius: 4px; }
 /* math is always left-to-right, even in RTL pages */
 .katex { direction: ltr; unicode-bidi: isolate; }

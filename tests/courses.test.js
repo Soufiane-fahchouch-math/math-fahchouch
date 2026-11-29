@@ -72,3 +72,36 @@ describe('courses: lesson validation', () => {
     assert.ok(validateFiche({ ...f, sections: [] }).length > 0);
   });
 });
+
+import { splitBold } from '../src/ui/math.js';
+import { emptyProgress, recordExercise, setParagraphState, lessonProgress, overallProgress, toggleFavorite, toReview, itemKey, UNDERSTOOD, NOT_UNDERSTOOD } from '../src/courses/progress.js';
+
+describe('courses: text & progress', () => {
+  test('**bold** may contain math', () => {
+    assert.deepEqual(splitBold('a **b $x$** c'), [{ bold: false, value: 'a ' }, { bold: true, value: 'b $x$' }, { bold: false, value: ' c' }]);
+  });
+  test('exercise results and lesson progress', () => {
+    const p = emptyProgress();
+    const L = 'sm/1bac/maths/ch/l1';
+    const lesson = { paragraphs: [{ id: 'p1', exercises: [{ id: 'q1' }, { id: 'q2' }] }, { id: 'p2', exercises: [] }] };
+    recordExercise(p, itemKey(L, 'q1'), false);
+    recordExercise(p, itemKey(L, 'q1'), true);
+    assert.deepEqual({ ok: p.exercises[itemKey(L, 'q1')].ok, tries: p.exercises[itemKey(L, 'q1')].tries, firstOk: p.exercises[itemKey(L, 'q1')].firstOk }, { ok: true, tries: 2, firstOk: false });
+    setParagraphState(p, itemKey(L, 'p1'), UNDERSTOOD);
+    setParagraphState(p, itemKey(L, 'p2'), NOT_UNDERSTOOD, 5);
+    const lp = lessonProgress(p, L, lesson);
+    assert.deepEqual([lp.understood, lp.notUnderstood, lp.solved, lp.exercises, lp.percent], [1, 1, 1, 2, 50]);
+    assert.equal(overallProgress(p, [{ key: L, lesson }]).started, 1);
+    assert.equal(toReview(p)[0].key, itemKey(L, 'p2'));
+  });
+  test('clicking the same § state twice clears it; favorites toggle', () => {
+    const p = emptyProgress();
+    setParagraphState(p, 'k', UNDERSTOOD);
+    setParagraphState(p, 'k', UNDERSTOOD);
+    assert.equal(p.paragraphs.k, undefined);
+    toggleFavorite(p, 'f', { title: 'T' });
+    assert.equal(p.favorites.f.title, 'T');
+    toggleFavorite(p, 'f', {});
+    assert.equal(p.favorites.f, undefined);
+  });
+});

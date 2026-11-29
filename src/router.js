@@ -19,6 +19,10 @@ const ROUTES = [
   { path: '/train/:skill', load: () => import('./screens/practice.js') },
   { path: '/teacher', load: () => import('./screens/teacher.js') },
   { path: '/styleguide', load: () => import('./screens/styleguide.js') },
+  // Courses (static files, work offline after the first visit)
+  { path: '/courses', load: () => import('./screens/courses.js') },
+  { path: '/courses/:f/:n/:m', load: () => import('./screens/courses.js') },
+  { path: '/lesson/:f/:n/:m/:c/:l', load: () => import('./screens/lesson.js') },
 ];
 
 function match(pathname) {

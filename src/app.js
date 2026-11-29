@@ -4,12 +4,13 @@ import { applyTheme, cycleTheme, getPref } from './ui/prefs.js';
 import { h, clear } from './ui/dom.js';
 import { icon } from './ui/icons.js';
 import { confirmDialog, toast } from './ui/components.js';
-import { getApi, isDemo } from './api/index.js';
+import { getApi, isDemo, unavailableApi } from './api/index.js';
 import { startRouter } from './router.js';
 import { SETTINGS } from './config/settings.js';
 
 initLang();
 applyTheme();
+document.title = SETTINGS.site.name;
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => applyTheme());
 
 const header = document.getElementById('app-header');
@@ -39,7 +40,7 @@ function renderHeader(pathname = '/') {
 }
 
 async function renderDemoBanner(api) {
-  if (!isDemo()) return;
+  if (!isDemo() || api.mode !== 'demo') return;
   document.body.classList.add('has-demo');
   const offline = h('input', { type: 'checkbox', checked: api.isSimulatedOffline(), onChange: (e) => { api.setSimulatedOffline(e.target.checked); window.dispatchEvent(new Event(e.target.checked ? 'offline' : 'online')); } });
   const banner = h('div', { class: 'demo-banner', role: 'note' },
@@ -67,9 +68,10 @@ async function main() {
   try {
     api = await getApi();
   } catch (err) {
-    console.error(err);
-    outlet.textContent = t('errors.config');
-    return;
+    // Data layer unavailable (offline, or not configured). Courses and the public
+    // space still work from cached files; anything needing data shows a clear message.
+    console.warn('data layer unavailable', err);
+    api = unavailableApi(navigator.onLine ? 'config' : 'network');
   }
   await renderDemoBanner(api);
   let currentPath = '/';

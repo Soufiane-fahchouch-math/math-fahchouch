@@ -5,7 +5,7 @@
 // SUPABASE_URL repository variable exists, and deletes demo/ from the
 // published site — so demo data cannot reach production by mistake.
 import config from '../../config.js';
-import { ApiError } from './contract.js';
+import { ApiError, API_METHODS, loadPublicBank } from './contract.js';
 
 let apiPromise = null;
 
@@ -28,4 +28,18 @@ async function load() {
     return createMockApi();
   }
   throw new ApiError('config', `Unknown dataMode: ${config.dataMode}`);
+}
+
+/**
+ * Stand-in used when the data layer cannot start (e.g. offline first load of the
+ * mock, or Supabase unreachable). Every call fails with a clear code; sessions
+ * read as "not signed in"; the public bank (static files) still works.
+ */
+export function unavailableApi(code = 'network') {
+  const api = { mode: 'unavailable' };
+  for (const name of API_METHODS) api[name] = async () => { throw new ApiError(code); };
+  api.getStudentSession = async () => null;
+  api.getTeacherSession = async () => null;
+  api.getPublicBank = () => loadPublicBank('');
+  return api;
 }

@@ -1,11 +1,18 @@
 // ─────────────────────────────────────────────────────────────
-// SERVICE WORKER — makes the site installable and usable offline.
+// SERVICE WORKER — installable site + offline reading.
 //  • Site files: network first (always fresh when online), cache as fallback.
+//    Every app file is precached so the COURSES work offline after the first visit.
+//  • Course files (courses/*.json): also stored in the 'mcf-courses' cache by
+//    the courses page (src/courses/repo.js → prefetchAllCourses).
 //  • KaTeX from the CDN (pinned version): cache first (never changes).
-//  • Supabase / any API call: NEVER cached (exam data must stay live).
-// Bump CACHE_VERSION when the list of core files changes.
+//  • EXAMS are ONLINE ONLY: Supabase / API calls are never cached, and the
+//    exam screens refuse to start without network.
+// Bump CACHE_VERSION when the list below changes (a test checks the list).
 // ─────────────────────────────────────────────────────────────
-const CACHE_VERSION = 'mcf-v1';
+const CACHE_VERSION = 'mcf-v2';
+const COURSES_CACHE = 'mcf-courses';
+const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
+
 const CORE = [
   './',
   'index.html',
@@ -13,21 +20,71 @@ const CORE = [
   'config.js',
   'assets/icons/icon.svg',
   'assets/icons/icon-192.png',
+  'practice-bank/skills.json',
+  'practice-bank/bank.json',
+  'courses/catalog.json',
+  // app modules (keep in sync with src/: tests/sw.node.test.js fails otherwise)
+  'src/api/contract.js',
+  'src/api/index.js',
+  'src/api/mock.js',
+  'src/api/supabase.js',
   'src/app.js',
+  'src/config/settings.js',
+  'src/courses/lessonExtras.js',
+  'src/courses/progress.js',
+  'src/courses/repo.js',
+  'src/i18n/i18n.js',
+  'src/i18n/locales/en.js',
+  'src/i18n/locales/fr.js',
+  'src/i18n/locales/index.js',
+  'src/lib/courses.js',
+  'src/lib/csv.js',
+  'src/lib/encouragement.js',
+  'src/lib/leaveTab.js',
+  'src/lib/mastery.js',
+  'src/lib/offlineQueue.js',
+  'src/lib/questionImport.js',
+  'src/lib/rescoring.js',
+  'src/lib/scoring.js',
+  'src/lib/shuffle.js',
+  'src/lib/stats.js',
+  'src/lib/timer.js',
   'src/router.js',
-  'src/styles/tokens.css',
+  'src/screens/courses.js',
+  'src/screens/exam.js',
+  'src/screens/examNotice.js',
+  'src/screens/home.js',
+  'src/screens/lesson.js',
+  'src/screens/login.js',
+  'src/screens/practice.js',
+  'src/screens/publicPractice.js',
+  'src/screens/result.js',
+  'src/screens/studentHome.js',
+  'src/screens/styleguide.js',
+  'src/screens/teacher.js',
+  'src/screens/teacherReview.js',
   'src/styles/base.css',
   'src/styles/components.css',
   'src/styles/screens.css',
-  'practice-bank/skills.json',
-  'practice-bank/bank.json',
+  'src/styles/tokens.css',
+  'src/ui/components.js',
+  'src/ui/courseBlocks.js',
+  'src/ui/dom.js',
+  'src/ui/icons.js',
+  'src/ui/math.js',
+  'src/ui/practiceRunner.js',
+  'src/ui/prefs.js',
+  'src/ui/qcmCard.js',
+  'src/ui/question.js',
+  // maths rendering
+  `${KATEX}katex.min.css`,
+  `${KATEX}katex.min.js`,
 ];
-const CDN_PREFIX = 'https://cdn.jsdelivr.net/npm/katex@';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_VERSION)
-      .then((cache) => Promise.allSettled(CORE.map((url) => cache.add(url))))
+      .then((cache) => Promise.allSettled(CORE.map((url) => cache.add(new Request(url, { cache: 'no-cache' })))))
       .then(() => self.skipWaiting()),
   );
 });
@@ -35,34 +92,43 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_VERSION).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_VERSION && k !== COURSES_CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
+
+function isApiCall(url) {
+  return url.hostname.endsWith('supabase.co') || url.pathname.includes('/rest/v1/') || url.pathname.includes('/auth/v1/') || url.pathname.includes('/functions/v1/');
+}
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.hostname.endsWith('supabase.co') || url.pathname.includes('/rest/v1/') || url.pathname.includes('/auth/v1/')) return;
+  if (isApiCall(url)) return; // exams & accounts: always live, never cached
 
-  if (req.url.startsWith(CDN_PREFIX)) {
+  if (req.url.startsWith(KATEX)) {
     event.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => {
-      if (res.ok || res.type === 'opaque') caches.open(CACHE_VERSION).then((c) => c.put(req, res.clone()));
+      if (res.ok || res.type === 'opaque') { const copy = res.clone(); caches.open(CACHE_VERSION).then((c) => c.put(req, copy)); }
       return res;
     })));
     return;
   }
 
   if (url.origin !== self.location.origin) return;
+  const isCourse = url.pathname.includes('/courses/');
   event.respondWith(
     // cache: 'no-cache' = always ask the server if the file changed (cheap 304),
     // so a new version of the site is visible right after deployment.
     fetch(req, { cache: 'no-cache' })
       .then((res) => {
-        if (res.ok) { const copy = res.clone(); caches.open(CACHE_VERSION).then((c) => c.put(req, copy)); }
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(isCourse ? COURSES_CACHE : CACHE_VERSION).then((c) => c.put(req, copy));
+        }
         return res;
       })
-      .catch(() => caches.match(req).then((hit) => hit || (req.mode === 'navigate' ? caches.match('index.html') : Response.error()))),
+      .catch(() => caches.match(req, { ignoreSearch: true })
+        .then((hit) => hit || (req.mode === 'navigate' ? caches.match('index.html') : Response.error()))),
   );
 });

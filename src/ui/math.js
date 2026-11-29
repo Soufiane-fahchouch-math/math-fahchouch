@@ -50,18 +50,32 @@ function renderTex(tex, display) {
   return host;
 }
 
-/** Returns a fragment with text and rendered math. Newlines become line breaks. */
-export function renderMath(text) {
-  const frag = document.createDocumentFragment();
+/** Splits "**bold**" regions (they may contain $math$). Pure, testable. */
+export function splitBold(input) {
+  return String(input ?? '').split(/\*\*([\s\S]+?)\*\*/g)
+    .map((value, i) => ({ bold: i % 2 === 1, value }))
+    .filter((p) => p.value !== '');
+}
+
+function appendMath(target, text) {
   for (const seg of splitMath(text)) {
     if (seg.type === 'text') {
       seg.value.split('\n').forEach((line, idx) => {
-        if (idx > 0) frag.append(document.createElement('br'));
-        if (line) frag.append(document.createTextNode(line));
+        if (idx > 0) target.append(document.createElement('br'));
+        if (line) target.append(document.createTextNode(line));
       });
     } else {
-      frag.append(renderTex(seg.value, seg.type === 'display'));
+      target.append(renderTex(seg.value, seg.type === 'display'));
     }
+  }
+}
+
+/** Returns a fragment with text, **bold** and rendered math. Newlines become line breaks. */
+export function renderMath(text) {
+  const frag = document.createDocumentFragment();
+  for (const part of splitBold(text)) {
+    if (part.bold) { const strong = h('strong'); appendMath(strong, part.value); frag.append(strong); }
+    else appendMath(frag, part.value);
   }
   return frag;
 }

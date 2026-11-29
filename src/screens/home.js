@@ -1,4 +1,4 @@
-// Home: two clear entries — public practice and class space (SPEC 6c).
+// Home: clear entries — courses, public practice and class space (SPEC 6c).
 import { h } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { t } from '../i18n/i18n.js';
@@ -20,9 +20,10 @@ export async function render({ api }) {
     h('section', { class: 'hero' },
       h('h1', null, h('span', { class: 'grad' }, t('home.title'))),
       h('p', null, t('home.subtitle'))),
-    h('div', { class: 'grid-2' },
+    h('div', { class: 'grid-3 home-entries' },
+      entry({ href: '#/courses', icon: 'school', title: t('courses.homeTitle'), text: t('courses.homeText'), cta: t('courses.homeCta') }),
       entry({ href: '#/practice', icon: 'book', accent: true, title: t('home.freeTitle'), text: t('home.freeText'), cta: t('home.freeCta') }),
-      entry({ href: classHref, icon: 'school', hero: true, title: t('home.classTitle'), text: t('home.classText'), cta: session ? t('student.hello', { name: session.student.name.split(' ')[0] }) : t('home.classCta') })),
+      entry({ href: classHref, icon: 'users', hero: true, title: t('home.classTitle'), text: t('home.classText'), cta: session ? t('student.hello', { name: session.student.name.split(' ')[0] }) : t('home.classCta') })),
     h('div', { class: 'features' },
       h('span', null, icon('check'), t('home.f1')),
       h('span', null, icon('check'), t('home.f2')),

@@ -27,6 +27,9 @@ export async function render({ api, params, query, navigate, onCleanup }) {
   const preview = query.preview === '1';
   if (!preview && !(await api.getStudentSession())) { navigate('/class', { replace: true }); return h('div'); }
 
+  // Exams are ONLINE ONLY: never start from a cached page without network.
+  if (!navigator.onLine) throw Object.assign(new Error('offline'), { code: 'exam_online' });
+
   // ── start or resume the attempt, measuring the clock offset ──
   let payload;
   const sentAt = Date.now();

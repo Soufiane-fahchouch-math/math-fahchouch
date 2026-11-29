@@ -8,6 +8,8 @@ export function title() { return t('notice.title'); }
 
 export async function render({ api, params, query, navigate }) {
   const preview = query.preview === '1';
+  // Exams are ONLINE ONLY (courses work offline, exams never do).
+  if (!navigator.onLine) throw Object.assign(new Error('offline'), { code: 'exam_online' });
   if (!preview && !(await api.getStudentSession())) { navigate('/class', { replace: true }); return h('div'); }
   const intro = await api.getExamIntro(params.id, { preview });
   if (intro.status === 'done') { navigate(`/result/${intro.id}`, { replace: true }); return h('div'); }
