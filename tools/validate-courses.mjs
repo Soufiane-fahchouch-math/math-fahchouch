@@ -5,7 +5,7 @@
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { validateCatalog, validateMatiereIndex, validateLesson, validateFiche, validateExamCatalog, listMatieres, lessonStats } from '../src/lib/courses.js';
+import { validateCatalog, validateMatiereIndex, validateLesson, validateFiche, validateExamCatalog, validatePaper, paperStats, listMatieres, lessonStats } from '../src/lib/courses.js';
 
 const ROOT = fileURLToPath(new URL('../courses/', import.meta.url));
 
@@ -20,7 +20,7 @@ function walk(dir) {
 /** Validates the whole tree. Returns { errors, warnings, counts }. */
 export function validateCoursesTree(root = ROOT) {
   const errors = []; const warnings = [];
-  const counts = { matieres: 0, chapters: 0, lessons: 0, paragraphs: 0, exercises: 0, fiches: 0 };
+  const counts = { matieres: 0, chapters: 0, lessons: 0, paragraphs: 0, exercises: 0, fiches: 0, papers: 0 };
   const referenced = new Set([join(root, 'catalog.json')]);
   const catalog = readJson(join(root, 'catalog.json'), errors);
   if (!catalog) return { errors, warnings, counts };
@@ -64,11 +64,25 @@ export function validateCoursesTree(root = ROOT) {
   const examCat = join(root, 'examens', 'catalog.json');
   if (existsSync(examCat)) {
     const ec = readJson(examCat, errors);
-    if (ec) errors.push(...validateExamCatalog(ec).map((e) => `examens/catalog.json: ${e}`));
+    if (ec) {
+      errors.push(...validateExamCatalog(ec).map((e) => `examens/catalog.json: ${e}`));
+      for (const e of ec.exams || []) {
+        if (!e.file) continue;
+        const pp = join(root, 'examens', e.file);
+        const rel = `examens/${e.file}`;
+        if (!existsSync(pp)) { errors.push(`${rel}: fichier du sujet manquant`); continue; }
+        const paper = readJson(pp, errors);
+        if (!paper) continue;
+        counts.papers += 1;
+        counts.exercises += paperStats(paper).questions;
+        errors.push(...validatePaper(paper, { id: e.id, year: e.year }).map((x) => `${rel}: ${x}`));
+        if (paper.review?.status !== 'approved') warnings.push(`${rel}: brouillon (review.status = draft) — affiché avec la mention « en relecture »`);
+      }
+    }
   }
   // Files present but not listed anywhere (forgotten in index.json?)
   for (const f of walk(root)) {
-    if (!f.endsWith('.json') || referenced.has(f) || f.includes(`${sep}schema${sep}`) || f.includes(`${sep}examens${sep}`)) continue;
+    if (!f.endsWith('.json') || referenced.has(f) || f.includes(`${sep}schema${sep}`) || f.includes(`${sep}examens${sep}`)) continue; // examens: checked through its catalog
     warnings.push(`${relative(root, f).split(sep).join('/')}: fichier non référencé dans un index.json`);
   }
   return { errors, warnings, counts };
@@ -80,7 +94,7 @@ if (process.argv[1] && process.argv[1].endsWith('validate-courses.mjs')) {
   if (single) {
     errors = [];
     const lesson = readJson(single, errors);
-    if (lesson) errors.push(...(lesson.schema === 'mcf-fiche/1' ? validateFiche(lesson) : validateLesson(lesson)));
+    if (lesson) errors.push(...(lesson.schema === 'mcf-fiche/1' ? validateFiche(lesson) : lesson.schema === 'mcf-sujet/1' ? validatePaper(lesson) : validateLesson(lesson)));
   } else {
     ({ errors, warnings, counts } = validateCoursesTree());
   }
@@ -91,6 +105,6 @@ if (process.argv[1] && process.argv[1].endsWith('validate-courses.mjs')) {
     process.exit(1);
   }
   console.log(counts
-    ? `✓ Cours valides : ${counts.matieres} matière(s), ${counts.chapters} chapitre(s), ${counts.lessons} leçon(s), ${counts.paragraphs} §, ${counts.exercises} QCM, ${counts.fiches} fiche(s).`
+    ? `✓ Cours valides : ${counts.matieres} matière(s), ${counts.chapters} chapitre(s), ${counts.lessons} leçon(s), ${counts.paragraphs} §, ${counts.exercises} QCM, ${counts.fiches} fiche(s), ${counts.papers} sujet(s) type bac.`
     : '✓ Fichier valide.');
 }

@@ -1,7 +1,7 @@
 // Node only: the real courses/ folder and the template must always be valid.
 import { readFileSync } from 'node:fs';
 import { describe, test, assert } from './harness.js';
-import { validateLesson } from '../src/lib/courses.js';
+import { validateLesson, validatePaper } from '../src/lib/courses.js';
 import { validateCoursesTree } from '../tools/validate-courses.mjs';
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
@@ -15,6 +15,13 @@ describe('courses folder', () => {
   });
   test('the lesson template is valid', () => {
     assert.deepEqual(validateLesson(read('templates/lesson-template.json')), []);
+  });
+  test('the bac-style paper template is valid', () => {
+    assert.deepEqual(validatePaper(read('templates/sujet-template.json')), []);
+  });
+  test('the demo bac-style paper is published as own work (never an official paper)', () => {
+    const cat = read('courses/examens/catalog.json');
+    cat.exams.filter((e) => e.published).forEach((e) => assert.ok(['own-work', 'permission', 'public-domain'].includes(e.license.status), e.id));
   });
   test('the JSON Schema for the agent agrees with the validator (6 options, required fields)', () => {
     const schema = read('courses/schema/lesson.schema.json');

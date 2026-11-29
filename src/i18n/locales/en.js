@@ -263,10 +263,19 @@ export default {
   },
 
   exams: {
-    title: 'National exams',
-    intro: 'Baccalaureate exam papers, by year.',
-    preparing: 'In preparation: papers will be added once publication rights are checked.',
-    session: { normale: 'Regular session', rattrapage: 'Make-up session' },
+    title: 'Bac-style papers',
+    intro: 'Original papers by the teacher, in the style of the baccalaureate, by year.',
+    notOfficial: 'Original papers written by the teacher in the bac style: they are not official ministry papers.',
+    preparing: 'The first papers are coming soon.',
+    session: { entrainement: 'Practice paper', normale: 'Regular session', rattrapage: 'Make-up session' },
+    exercise: 'Exercise {n}',
+    exercises_one: '{count} exercise',
+    exercises_other: '{count} exercises',
+    score: 'Score on this device: {ok} / {total} questions solved',
+    startTimer: 'Time me ({n} min)',
+    stopTimer: 'Stop the timer',
+    timeUp: 'Time is up! You can keep going to practise.',
+    backToList: 'All papers',
   },
 
   favorites: {

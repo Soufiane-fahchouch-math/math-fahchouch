@@ -198,3 +198,5 @@
 .search-link { text-decoration: none; }
 .fav-btn { font-size: 1.25rem; line-height: 1; color: var(--text-muted); }
 .fav-btn.on { color: #d97706; }
+.paper-page h1.math-content { font-size: clamp(1.4rem, 4.5vw, 1.9rem); }
+.paper-score { margin: 0; font-weight: 700; }

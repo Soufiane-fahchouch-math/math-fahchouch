@@ -1,0 +1,47 @@
+{
+  "schema": "mcf-sujet/1",
+  "id": "type-bac-2026-02",
+  "filiere": "sm",
+  "niveau": "2bac",
+  "matiere": "maths",
+  "year": 2026,
+  "language": "fr",
+  "title": "Sujet type bac n°2",
+  "durationMinutes": 120,
+  "instructions": [
+    "Sujet original rédigé dans le style du baccalauréat : ce n'est pas un sujet officiel.",
+    "Pour chaque question, une seule réponse est juste."
+  ],
+  "review": { "status": "draft", "by": "", "date": "" },
+  "source": { "generator": "nom-de-l-agent-ou-professeur", "generatedAt": "AAAA-MM-JJ" },
+  "exercises": [
+    {
+      "id": "ex1",
+      "number": 1,
+      "title": "Titre de l'exercice 1",
+      "points": 5,
+      "statement": [
+        { "type": "text", "text": "Énoncé commun de l'exercice, maths entre $…$ : soit $f(x)=x^2$." }
+      ],
+      "questions": [
+        {
+          "id": "ex1-q1",
+          "difficulty": "medium",
+          "question": "Question 1 sur l'énoncé ?",
+          "options": [
+            { "id": "a", "text": "Bonne réponse" },
+            { "id": "b", "text": "Choix B" },
+            { "id": "c", "text": "Choix C" },
+            { "id": "d", "text": "Choix D" },
+            { "id": "e", "text": "Choix E" },
+            { "id": "f", "text": "Choix F" }
+          ],
+          "answer": "a",
+          "hint": "Indice qui aide sans donner la réponse.",
+          "correction": ["Étape 1.", "Étape 2 : conclusion."],
+          "misconceptions": { "b": "confondu … et …." }
+        }
+      ]
+    }
+  ]
+}

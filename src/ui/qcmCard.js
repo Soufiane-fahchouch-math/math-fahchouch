@@ -16,7 +16,7 @@ const DIFF_VARIANT = { easy: 'success', medium: 'warning', hard: 'danger' };
  * @param {number} number    1, 2, 3… inside the paragraph
  * @param {{previous?: {ok:boolean}, onResult?: (correct:boolean)=>void}} opts
  */
-export function qcmCard(ex, number, { previous, onResult } = {}) {
+export function qcmCard(ex, number, { previous, onResult, heading = t('courses.exercise', { n: number }) } = {}) {
   const root = h('div', { class: 'qcm' });
 
   function render() {
@@ -28,7 +28,7 @@ export function qcmCard(ex, number, { previous, onResult } = {}) {
       previous ? badge(previous.ok ? t('courses.doneOk') : t('courses.doneKo'), previous.ok ? 'success' : '', previous.ok ? 'check' : null) : null,
     ];
     let view = questionView({ q, number, extraHead, headingTag: 'h4', onChange: (v) => { selected = v; validate.disabled = false; } });
-    view.querySelector('.question-head h4').textContent = t('courses.exercise', { n: number });
+    view.querySelector('.question-head h4').textContent = heading;
 
     const hintBox = h('div', { hidden: true }, notice(mathEl('span', ex.hint), 'info', 'bulb'));
     const hintBtn = button(t('practice.hint'), {

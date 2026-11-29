@@ -87,11 +87,15 @@ def main():
     # Course lessons (courses/**/<lesson>.json): every QCM may carry a "verify" expression.
     for path in sorted((ROOT / "courses").rglob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
-        if data.get("schema") != "mcf-lesson/1":
-            continue
         rel = path.relative_to(ROOT).as_posix()
-        for para in data.get("paragraphs", []):
-            for ex in para.get("exercises", []):
+        if data.get("schema") == "mcf-lesson/1":
+            groups = [p.get("exercises", []) for p in data.get("paragraphs", [])]
+        elif data.get("schema") == "mcf-sujet/1":  # bac-style papers
+            groups = [e.get("questions", []) for e in data.get("exercises", [])]
+        else:
+            continue
+        for qcms in groups:
+            for ex in qcms:
                 if ex.get("verify"):
                     check_item({**ex, "explanation": ex.get("correction")}, f"{rel}/{ex.get('id')}", exam=True)
 

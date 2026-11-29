@@ -16,6 +16,7 @@ export const SCHEMAS = Object.freeze({
   matiere: 'mcf-matiere/1',
   lesson: 'mcf-lesson/1',
   fiche: 'mcf-fiche/1',
+  paper: 'mcf-sujet/1',
 });
 export const BLOCK_TYPES = ['text', 'box', 'list', 'figure'];
 export const BOX_VARIANTS = ['definition', 'theorem', 'property', 'method', 'example', 'remark', 'warning'];
@@ -208,6 +209,8 @@ export function validateFiche(fiche, { filiere, niveau, matiere, chapter } = {})
 // ── national exams catalogue (structure only for now) ───────
 export const EXAM_LICENSES_OK = ['permission', 'own-work', 'public-domain'];
 export const EXAM_LICENSES = [...EXAM_LICENSES_OK, 'unknown'];
+/** 'entrainement' = the teacher's own bac-style paper (not an official session). */
+export const EXAM_SESSIONS = ['entrainement', 'normale', 'rattrapage'];
 
 /**
  * An exam may be SHOWN only if published AND its right to publish is clear.
@@ -227,7 +230,7 @@ export function validateExamCatalog(cat) {
     checkIdUnique(e?.id, seen, w, errors);
     ['filiere', 'niveau', 'matiere'].forEach((k) => { if (!ID_RE.test(e?.[k] || '')) errors.push(`${w}: ${k} invalide`); });
     if (!Number.isInteger(e?.year) || e.year < 1990 || e.year > 2100) errors.push(`${w}: year invalide`);
-    if (!['normale', 'rattrapage'].includes(e?.session)) errors.push(`${w}: session doit être normale ou rattrapage`);
+    if (!EXAM_SESSIONS.includes(e?.session)) errors.push(`${w}: session doit être ${EXAM_SESSIONS.join(', ')}`);
     if (!nonEmpty(e?.title)) errors.push(`${w}: title manquant`);
     if (!EXAM_LICENSES.includes(e?.license?.status)) errors.push(`${w}: license.status doit être ${EXAM_LICENSES.join(', ')}`);
     if (e?.published === true && !isExamPublishable(e)) errors.push(`${w}: publié sans droit de publication clair (license.status = « ${e?.license?.status} »)`);
@@ -235,6 +238,48 @@ export function validateExamCatalog(cat) {
     if (e?.published === true && e?.file !== `${e.year}/${e.id}.json`) errors.push(`${w}: file doit être « ${e?.year}/${e?.id}.json »`);
   });
   return errors;
+}
+
+// ── bac-style paper (own work of the teacher) ───────────────
+/**
+ * One paper = one JSON file courses/examens/<year>/<id>.json (schema mcf-sujet/1):
+ * metadata + exercises; each exercise = statement blocks + QCM questions
+ * (same QCM format as the lessons: 6 choices, hint, detailed correction).
+ */
+export function validatePaper(paper, { id, year } = {}) {
+  const errors = [];
+  if (!isObj(paper) || paper.schema !== SCHEMAS.paper) return [`sujet: schema doit être « ${SCHEMAS.paper} »`];
+  if (id && paper.id !== id) errors.push(`sujet: id « ${paper.id} » ≠ attendu « ${id} »`);
+  if (year && paper.year !== year) errors.push(`sujet: year « ${paper.year} » ≠ attendu « ${year} »`);
+  ['filiere', 'niveau', 'matiere'].forEach((k) => { if (!ID_RE.test(paper[k] || '')) errors.push(`sujet: ${k} invalide`); });
+  if (!LANGS.includes(paper.language)) errors.push(`sujet: language doit être ${LANGS.join(', ')}`);
+  if (!nonEmpty(paper.title)) errors.push('sujet: title manquant');
+  if (paper.durationMinutes !== undefined && !(Number.isInteger(paper.durationMinutes) && paper.durationMinutes > 0)) errors.push('sujet: durationMinutes doit être un entier > 0');
+  if (paper.review !== undefined && !['draft', 'approved'].includes(paper.review?.status)) errors.push('sujet: review.status doit être draft ou approved');
+  const exs = Array.isArray(paper.exercises) ? paper.exercises : [];
+  if (!exs.length) errors.push('sujet: aucun exercice');
+  const seenE = new Set(); const seenQ = new Set();
+  exs.forEach((ex, i) => {
+    const we = `exercice ${i + 1}`;
+    checkIdUnique(ex?.id, seenE, we, errors);
+    if (ex?.number !== i + 1) errors.push(`${we}: number doit être ${i + 1}`);
+    if (!nonEmpty(ex?.title)) errors.push(`${we}: title manquant`);
+    if (ex?.points !== undefined && !(Number(ex.points) > 0)) errors.push(`${we}: points doit être > 0`);
+    (ex?.statement || []).forEach((b, j) => errors.push(...validateBlock(b, `${we}.énoncé[${j + 1}]`)));
+    const qs = Array.isArray(ex?.questions) ? ex.questions : [];
+    if (!qs.length) errors.push(`${we}: aucune question`);
+    qs.forEach((q, j) => {
+      const wq = `${we}.question[${j + 1}]`;
+      checkIdUnique(q?.id, seenQ, wq, errors);
+      errors.push(...validateExercise(q, wq));
+    });
+  });
+  return errors;
+}
+
+export function paperStats(paper) {
+  const exercises = paper.exercises || [];
+  return { exercises: exercises.length, questions: exercises.reduce((n, e) => n + (e.questions || []).length, 0), points: exercises.reduce((n, e) => n + (Number(e.points) || 0), 0) };
 }
 
 /** Counts used by the UI (lesson size). */

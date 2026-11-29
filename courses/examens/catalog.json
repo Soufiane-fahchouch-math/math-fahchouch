@@ -1,5 +1,19 @@
 {
   "schema": "mcf-examens/1",
-  "_note": "National exams by year. STRUCTURE ONLY for now: no exam is published. Ministry exams must NOT be published without the teacher's decision on copyright (see docs/GUIDE_COURS.md §7). An entry is shown only if published = true AND license.status is 'permission', 'own-work' or 'public-domain'.",
-  "exams": []
+  "_note": "Bac-style papers by year. The teacher publishes his OWN original papers (license.status = own-work, session = entrainement). Official ministry papers are NOT published (copyright, see docs/GUIDE_COURS.md §7). An entry is shown only if published = true AND license.status is 'permission', 'own-work' or 'public-domain'.",
+  "exams": [
+    {
+      "id": "type-bac-2026-01-demo",
+      "filiere": "sm",
+      "niveau": "2bac",
+      "matiere": "maths",
+      "year": 2026,
+      "session": "entrainement",
+      "title": "Sujet type bac n°1 (démonstration)",
+      "source": { "name": "Sujet original du professeur (démo inventée)" },
+      "license": { "status": "own-work", "note": "Sujet original rédigé dans le style du bac, pas un sujet officiel du ministère." },
+      "published": true,
+      "file": "2026/type-bac-2026-01-demo.json"
+    }
+  ]
 }

@@ -125,23 +125,34 @@ python tools/verify_math.py
 
 Ces vérifications tournent aussi automatiquement sur GitHub : un fichier faux **bloque la mise en ligne** (le site actuel reste en ligne).
 
-## 7. Examens nationaux (structure prête, rien de publié)
+## 7. Sujets type bac (vos sujets originaux)
 
-Le fichier `courses/examens/catalog.json` liste les sujets par année. **Aujourd'hui il est vide, volontairement.**
+**Décision (29/11/2026)** : le site publie **vos propres sujets**, rédigés dans le style du bac. Les sujets officiels du ministère **ne sont pas publiés** (droits d'auteur). Le site affiche toujours la mention « ce ne sont pas des sujets officiels ».
 
-> ⚖️ **Droits d'auteur** : les sujets du baccalauréat sont produits par le Ministère de l'Éducation nationale. Leur republication sur un site public n'est pas automatiquement autorisée. **Rien n'est publié sans votre décision.** Avant d'ajouter un sujet : vérifiez la licence ou demandez l'autorisation, ou rédigez vos propres sujets « type bac ».
+### Ajouter un sujet
 
-Une entrée n'est affichée que si `"published": true` **et** si `license.status` vaut `permission`, `own-work` (votre propre sujet) ou `public-domain`. Avec `"unknown"`, le validateur **refuse** la publication.
+1. Copiez `templates/sujet-template.json` vers `courses/examens/<année>/<id>.json` (ex. `courses/examens/2026/type-bac-2026-02.json`).
+2. Remplissez : `title`, `durationMinutes`, `instructions`, puis les `exercises`. Chaque exercice : `title`, `points`, un `statement` (blocs de cours : `text`, `box`, `list`, `figure`) et des `questions` **au même format que les QCM des leçons** (6 choix, `hint`, `correction`, `misconceptions`, `verify`).
+3. Ajoutez l'entrée dans `courses/examens/catalog.json` :
+   ```json
+   { "id": "type-bac-2026-02", "filiere": "sm", "niveau": "2bac", "matiere": "maths",
+     "year": 2026, "session": "entrainement", "title": "Sujet type bac n°2",
+     "source": { "name": "Sujet original du professeur" },
+     "license": { "status": "own-work", "note": "Sujet original, pas un sujet officiel." },
+     "published": true, "file": "2026/type-bac-2026-02.json" }
+   ```
+4. Vérifiez : `node tools/validate-courses.mjs` puis `python tools/verify_math.py`.
+5. Après relecture, passez `review.status` à `approved` (sinon la mention « en relecture » s'affiche).
 
-```json
-{ "id": "bac-2025-sm-maths-normale", "filiere": "sm", "niveau": "2bac", "matiere": "maths",
-  "year": 2025, "session": "normale", "title": "Bac 2025 — Maths SM (session normale)",
-  "source": { "name": "…", "url": "…" },
-  "license": { "status": "unknown", "note": "à vérifier" },
-  "published": false, "file": "2025/bac-2025-sm-maths-normale.json" }
-```
+L'élève voit le sujet dans **Cours → Sujets type bac** : énoncé, QCM avec indice et correction détaillée, score sur son appareil et un chrono facultatif (pour s'entraîner, rien n'est noté).
+
+### Garde-fou droits d'auteur
+
+Une entrée n'est affichée que si `"published": true` **et** si `license.status` vaut `own-work` (votre sujet), `permission` ou `public-domain`. Avec `"unknown"`, le validateur **refuse** la publication. Ne mettez jamais un sujet officiel en `own-work`.
 
 ## 8. Consigne à donner à votre agent externe
+
+*(Pour un sujet type bac : même consigne, mais format **mcf-sujet/1**, modèle `templates/sujet-template.json`, exemple `courses/examens/2026/type-bac-2026-01-demo.json`, avec des exercices = énoncé + QCM.)*
 
 > Génère une leçon de mathématiques au format JSON **mcf-lesson/1** (schéma : `courses/schema/lesson.schema.json`, exemple : `courses/sm/1bac/maths/suites/suites-arithmetiques.json`).
 > Niveau : **[1BAC SM / 2BAC SM]**, chapitre : **[id]**, leçon : **[id]**, langue : français.

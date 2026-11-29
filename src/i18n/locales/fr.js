@@ -265,10 +265,19 @@ export default {
   },
 
   exams: {
-    title: 'Examens nationaux',
-    intro: 'Les sujets du baccalauréat, classés par année.',
-    preparing: 'En préparation : les sujets seront ajoutés après vérification des droits de publication.',
-    session: { normale: 'Session normale', rattrapage: 'Session de rattrapage' },
+    title: 'Sujets type bac',
+    intro: 'Des sujets originaux du professeur, dans le style du baccalauréat, classés par année.',
+    notOfficial: 'Sujets originaux rédigés par le professeur dans le style du bac : ce ne sont pas des sujets officiels du ministère.',
+    preparing: 'Les premiers sujets arrivent bientôt.',
+    session: { entrainement: 'Sujet d\'entraînement', normale: 'Session normale', rattrapage: 'Session de rattrapage' },
+    exercise: 'Exercice {n}',
+    exercises_one: '{count} exercice',
+    exercises_other: '{count} exercices',
+    score: 'Score sur cet appareil : {ok} / {total} questions réussies',
+    startTimer: 'Me chronométrer ({n} min)',
+    stopTimer: 'Arrêter le chrono',
+    timeUp: 'Temps écoulé ! Tu peux continuer pour t\'entraîner.',
+    backToList: 'Tous les sujets',
   },
 
   favorites: {
