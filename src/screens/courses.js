@@ -61,7 +61,11 @@ async function renderHome() {
     h('div', null, h('h1', null, t('courses.title')), h('p', { class: 'muted' }, t('courses.intro'))),
     offlineStatus(),
     h('a', { class: 'search-box search-link', href: '#/search' }, icon('zoom'), h('span', { class: 'muted' }, t('search.placeholder'))),
-    ...sections);
+    ...sections,
+    h('a', { class: 'card card-link course-card', href: '#/examens' },
+      h('span', { class: 'icon-tile accent' }, icon('calendar')),
+      h('div', { class: 'grow' }, h('h3', null, t('exams.title')), h('p', { class: 'muted' }, t('exams.intro'))),
+      icon('arrowRight')));
 }
 
 async function renderMatiere({ f, n, m }) {

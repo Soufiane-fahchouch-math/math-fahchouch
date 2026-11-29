@@ -131,3 +131,22 @@ describe('courses: search', () => {
     assert.deepEqual(searchIndex(index, 'a'), []);
   });
 });
+
+import { validateExamCatalog, isExamPublishable } from '../src/lib/courses.js';
+
+describe('courses: national exams (copyright guard)', () => {
+  const exam = (over = {}) => ({ id: 'bac-2025-sm', filiere: 'sm', niveau: '2bac', matiere: 'maths', year: 2025, session: 'normale', title: 'Bac 2025', license: { status: 'unknown' }, published: false, ...over });
+  test('an unpublished entry with unknown rights is valid (structure only)', () => {
+    assert.deepEqual(validateExamCatalog({ schema: 'mcf-examens/1', exams: [exam()] }), []);
+    assert.ok(!isExamPublishable(exam()));
+  });
+  test('publishing with unknown rights is REFUSED by the validator', () => {
+    const e = validateExamCatalog({ schema: 'mcf-examens/1', exams: [exam({ published: true, source: { name: 'X' }, file: '2025/bac-2025-sm.json' })] });
+    assert.ok(e.some((x) => x.includes('sans droit de publication')));
+  });
+  test('own work with a source can be published', () => {
+    const ok = exam({ published: true, license: { status: 'own-work' }, source: { name: 'Prof' }, file: '2025/bac-2025-sm.json' });
+    assert.deepEqual(validateExamCatalog({ schema: 'mcf-examens/1', exams: [ok] }), []);
+    assert.ok(isExamPublishable(ok));
+  });
+});

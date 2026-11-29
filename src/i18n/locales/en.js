@@ -262,6 +262,13 @@ export default {
     paragraph: 'Paragraph',
   },
 
+  exams: {
+    title: 'National exams',
+    intro: 'Baccalaureate exam papers, by year.',
+    preparing: 'In preparation: papers will be added once publication rights are checked.',
+    session: { normale: 'Regular session', rattrapage: 'Make-up session' },
+  },
+
   favorites: {
     title: 'My favourites',
     empty: 'No favourites yet. Tap ☆ in a lesson or paragraph to add it.',

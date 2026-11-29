@@ -264,6 +264,13 @@ export default {
     paragraph: 'Paragraphe',
   },
 
+  exams: {
+    title: 'Examens nationaux',
+    intro: 'Les sujets du baccalauréat, classés par année.',
+    preparing: 'En préparation : les sujets seront ajoutés après vérification des droits de publication.',
+    session: { normale: 'Session normale', rattrapage: 'Session de rattrapage' },
+  },
+
   favorites: {
     title: 'Mes favoris',
     empty: 'Aucun favori pour l\'instant. Touche ☆ dans une leçon ou un paragraphe pour l\'ajouter.',

@@ -5,7 +5,7 @@
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { validateCatalog, validateMatiereIndex, validateLesson, validateFiche, listMatieres, lessonStats } from '../src/lib/courses.js';
+import { validateCatalog, validateMatiereIndex, validateLesson, validateFiche, validateExamCatalog, listMatieres, lessonStats } from '../src/lib/courses.js';
 
 const ROOT = fileURLToPath(new URL('../courses/', import.meta.url));
 
@@ -59,6 +59,12 @@ export function validateCoursesTree(root = ROOT) {
         if (fiche) { counts.fiches += 1; errors.push(...validateFiche(fiche, { filiere: filiere.id, niveau: niveau.id, matiere: matiere.id, chapter: ch.id }).map((e) => `${rel}: ${e}`)); }
       }
     }
+  }
+  // National exams catalogue (structure only; publishing rules enforced)
+  const examCat = join(root, 'examens', 'catalog.json');
+  if (existsSync(examCat)) {
+    const ec = readJson(examCat, errors);
+    if (ec) errors.push(...validateExamCatalog(ec).map((e) => `examens/catalog.json: ${e}`));
   }
   // Files present but not listed anywhere (forgotten in index.json?)
   for (const f of walk(root)) {

@@ -125,7 +125,23 @@ python tools/verify_math.py
 
 Ces vérifications tournent aussi automatiquement sur GitHub : un fichier faux **bloque la mise en ligne** (le site actuel reste en ligne).
 
-## 7. Consigne à donner à votre agent externe
+## 7. Examens nationaux (structure prête, rien de publié)
+
+Le fichier `courses/examens/catalog.json` liste les sujets par année. **Aujourd'hui il est vide, volontairement.**
+
+> ⚖️ **Droits d'auteur** : les sujets du baccalauréat sont produits par le Ministère de l'Éducation nationale. Leur republication sur un site public n'est pas automatiquement autorisée. **Rien n'est publié sans votre décision.** Avant d'ajouter un sujet : vérifiez la licence ou demandez l'autorisation, ou rédigez vos propres sujets « type bac ».
+
+Une entrée n'est affichée que si `"published": true` **et** si `license.status` vaut `permission`, `own-work` (votre propre sujet) ou `public-domain`. Avec `"unknown"`, le validateur **refuse** la publication.
+
+```json
+{ "id": "bac-2025-sm-maths-normale", "filiere": "sm", "niveau": "2bac", "matiere": "maths",
+  "year": 2025, "session": "normale", "title": "Bac 2025 — Maths SM (session normale)",
+  "source": { "name": "…", "url": "…" },
+  "license": { "status": "unknown", "note": "à vérifier" },
+  "published": false, "file": "2025/bac-2025-sm-maths-normale.json" }
+```
+
+## 8. Consigne à donner à votre agent externe
 
 > Génère une leçon de mathématiques au format JSON **mcf-lesson/1** (schéma : `courses/schema/lesson.schema.json`, exemple : `courses/sm/1bac/maths/suites/suites-arithmetiques.json`).
 > Niveau : **[1BAC SM / 2BAC SM]**, chapitre : **[id]**, leçon : **[id]**, langue : français.

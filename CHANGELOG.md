@@ -12,6 +12,7 @@ Toutes les modifications notables du projet. Format : date — résumé.
 - Écrans : accueil, entraînement libre (public), connexion classe, consigne, contrôle, résultat + corrections, espace élève, entraînement personnalisé, tableau de bord professeur (accueil, résultats, contrôles, révision/rescoring, maîtrise, import & révision des questions).
 - PWA (installable, hors-ligne), modèle d'import CSV/JSON + guide.
 - Fichiers Supabase écrits (migrations, RLS, fonctions, tests) + guide d'installation.
+- **Section Cours** : Filière → Niveau → Matière → Chapitre → Leçon → § → QCM, uniquement en fichiers JSON (`courses/`), schéma + modèle + validateur + guide `docs/GUIDE_COURS.md` ; écrans cours / leçon / fiche / recherche / favoris / examens nationaux ; progression « compris / pas compris » sur l'appareil ; hors ligne après la première visite. 1 leçon démo inventée (1BAC SM), 2BAC SM vide.
 
 **Mocked** (DEMO only, `src/api/mock.js`, loud red banner, never shipped once `SUPABASE_URL` exists):
 - Toutes les données de classe : élèves fictifs, contrôles, tentatives, notes, signalements, file de révision.
@@ -22,12 +23,14 @@ Toutes les modifications notables du projet. Format : date — résumé.
 2. Activer les connexions anonymes, créer le compte professeur, l'ajouter à `teachers`.
 3. Écrire `src/api/supabase.js` (même contrat que le mock, appels RPC), puis ajouter les variables `SUPABASE_URL` / `SUPABASE_ANON_KEY` sur GitHub.
 4. Activer le workflow keep-alive.
-5. Reste du SPEC non commencé : constructeur de contrôles (formulaire), gestion des classes dans le tableau de bord, promotion d'une question vers la banque publique, classement (désactivé par défaut).
+5. Cours : ajouter les vraies leçons (agent externe → `node tools/validate-courses.mjs` → relecture → `review.status: approved`). Examens nationaux : décider des droits avant toute publication ; la page de lecture d'un sujet sera faite avec le premier sujet autorisé.
+6. Reste du SPEC non commencé : constructeur de contrôles (formulaire), gestion des classes dans le tableau de bord, promotion d'une question vers la banque publique, classement (désactivé par défaut).
 
 ## [Unreleased]
 
 ### 2026-11-29
 - **B0** Nom du site uniquement dans `src/config/settings.js` (`SETTINGS.site`) ; injecté au déploiement dans `index.html`, le manifest et le guide de style.
+- **B8** Examens nationaux : structure seulement (`courses/examens/catalog.json` vide, écran « En préparation »). Garde-fou droits d'auteur : le validateur refuse de publier un sujet sans `license.status` clair (`permission`, `own-work`, `public-domain`). Aucun sujet du ministère publié.
 - **B7** Recherche dans tous les cours (sur l'appareil, sans accents ni commandes LaTeX, fonctionne hors ligne), icône loupe dans l'en-tête ; favoris ☆ sur les leçons et les paragraphes (sur l'appareil), liste « Mes favoris » ; liens directs vers un paragraphe.
 - **B6** Fiches résumé par chapitre (`fiche.json`, schéma `mcf-fiche/1`, validées) : page imprimable / PDF, lien depuis la liste des chapitres et les leçons, disponibles hors ligne. Fiche démo pour « Suites numériques ».
 - **B5** « Compris / Pas compris » sous chaque § (sur l'appareil) ; barre de progression de la leçon, ✓ / ? dans le sommaire, % compris par leçon dans la liste des chapitres ; carte « Mes cours » sur l'accueil (progression, Continuer, À revoir).

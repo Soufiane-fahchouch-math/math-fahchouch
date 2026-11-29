@@ -29,6 +29,7 @@ export const loadCatalog = () => getJson('catalog.json');
 export const loadMatiere = (f, n, m) => getJson(`${f}/${n}/${m}/index.json`);
 export const loadLesson = (f, n, m, file) => getJson(`${f}/${n}/${m}/${file}`);
 export const loadFiche = (f, n, m, file) => getJson(`${f}/${n}/${m}/${file}`);
+export const loadExamCatalog = () => getJson('examens/catalog.json');
 
 /** Finds a matière in the catalog (labels for titles and breadcrumbs). */
 export async function findMatiere(f, n, m) {
@@ -41,7 +42,7 @@ export async function findMatiere(f, n, m) {
 /** Every course file path (catalog, indexes, lessons, fiches). */
 export async function allCourseFiles() {
   const cat = await loadCatalog();
-  const files = ['catalog.json'];
+  const files = ['catalog.json', 'examens/catalog.json'];
   for (const { key } of listMatieres(cat)) {
     const [f, n, m] = key.split('/');
     files.push(`${key}/index.json`);

@@ -1,0 +1,5 @@
+{
+  "schema": "mcf-examens/1",
+  "_note": "National exams by year. STRUCTURE ONLY for now: no exam is published. Ministry exams must NOT be published without the teacher's decision on copyright (see docs/GUIDE_COURS.md §7). An entry is shown only if published = true AND license.status is 'permission', 'own-work' or 'public-domain'.",
+  "exams": []
+}

@@ -205,6 +205,38 @@ export function validateFiche(fiche, { filiere, niveau, matiere, chapter } = {})
   return errors;
 }
 
+// ── national exams catalogue (structure only for now) ───────
+export const EXAM_LICENSES_OK = ['permission', 'own-work', 'public-domain'];
+export const EXAM_LICENSES = [...EXAM_LICENSES_OK, 'unknown'];
+
+/**
+ * An exam may be SHOWN only if published AND its right to publish is clear.
+ * Ministry exams stay unpublished until the teacher decides (copyright).
+ */
+export function isExamPublishable(e) {
+  return e?.published === true && EXAM_LICENSES_OK.includes(e?.license?.status);
+}
+
+export function validateExamCatalog(cat) {
+  const errors = [];
+  if (!isObj(cat) || cat.schema !== 'mcf-examens/1') return ['examens: schema doit être « mcf-examens/1 »'];
+  if (!Array.isArray(cat.exams)) return ['examens: exams doit être une liste'];
+  const seen = new Set();
+  cat.exams.forEach((e, i) => {
+    const w = `examen[${i}]`;
+    checkIdUnique(e?.id, seen, w, errors);
+    ['filiere', 'niveau', 'matiere'].forEach((k) => { if (!ID_RE.test(e?.[k] || '')) errors.push(`${w}: ${k} invalide`); });
+    if (!Number.isInteger(e?.year) || e.year < 1990 || e.year > 2100) errors.push(`${w}: year invalide`);
+    if (!['normale', 'rattrapage'].includes(e?.session)) errors.push(`${w}: session doit être normale ou rattrapage`);
+    if (!nonEmpty(e?.title)) errors.push(`${w}: title manquant`);
+    if (!EXAM_LICENSES.includes(e?.license?.status)) errors.push(`${w}: license.status doit être ${EXAM_LICENSES.join(', ')}`);
+    if (e?.published === true && !isExamPublishable(e)) errors.push(`${w}: publié sans droit de publication clair (license.status = « ${e?.license?.status} »)`);
+    if (e?.published === true && !nonEmpty(e?.source?.name)) errors.push(`${w}: source.name obligatoire pour publier`);
+    if (e?.published === true && e?.file !== `${e.year}/${e.id}.json`) errors.push(`${w}: file doit être « ${e?.year}/${e?.id}.json »`);
+  });
+  return errors;
+}
+
 /** Counts used by the UI (lesson size). */
 export function lessonStats(lesson) {
   const paragraphs = lesson.paragraphs || [];
