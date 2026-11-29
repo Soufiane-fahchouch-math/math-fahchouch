@@ -2,12 +2,42 @@
 
 Toutes les modifications notables du projet. Format : date — résumé.
 
-## [Unreleased] — 2026-11-28 (session téléphone, sans Supabase)
+## Where we stopped (2026-11-29)
 
-### Added
-- Squelette du projet : structure de dossiers, `.gitignore` (secrets, `.env`, exports, bases locales), `README.md`, ce fichier.
-- Choix technique : site statique sans build (HTML + modules ES + CSS), publié par GitHub Pages.
-- Workflow `deploy.yml` : tests → construction de `_site/` → publication GitHub Pages (aucun secret requis).
-- Workflow `keep-alive.yml` : écrit mais **désactivé** jusqu'à l'existence de Supabase.
-- Garde-fous : `tools/build-site.sh` refuse de publier une clé `service_role` ; `tools/check-no-secrets.sh`.
-- Nom du dépôt : `math-fahchouch` (base GitHub Pages `/math-fahchouch/`).
+**Done** (works locally on DEMO data, phone + computer, light + dark, FR + EN):
+- Site statique sans build (HTML + modules ES), déployé par GitHub Actions sur GitHub Pages (`/math-fahchouch/`).
+- Design system + guide de style (`/styleguide/`), KaTeX, figures SVG avec zoom, taille du texte +/−.
+- i18n : français par défaut, anglais, prêt pour l'arabe (RTL).
+- Logique pure testée (note /20, pénalité, mélange, minuteur, sortie d'onglet, maîtrise, rescoring, CSV, file hors-ligne, stats, import).
+- Écrans : accueil, entraînement libre (public), connexion classe, consigne, contrôle, résultat + corrections, espace élève, entraînement personnalisé, tableau de bord professeur (accueil, résultats, contrôles, révision/rescoring, maîtrise, import & révision des questions).
+- PWA (installable, hors-ligne), modèle d'import CSV/JSON + guide.
+- Fichiers Supabase écrits (migrations, RLS, fonctions, tests) + guide d'installation.
+
+**Mocked** (DEMO only, `src/api/mock.js`, loud red banner, never shipped once `SUPABASE_URL` exists):
+- Toutes les données de classe : élèves fictifs, contrôles, tentatives, notes, signalements, file de révision.
+- Le « serveur » tourne dans le navigateur avec les mêmes règles que le SQL.
+
+**Waiting for Supabase** (needs the teacher's project — see `docs/SUPABASE_SETUP.md`):
+1. Créer le projet, exécuter `0001` → `0002` → `0003`, puis `supabase/tests/rls_isolation_test.sql` (doit afficher `ALL RLS TESTS PASSED`). *Le SQL n'a encore jamais été exécuté : des corrections de syntaxe peuvent être nécessaires au premier lancement.*
+2. Activer les connexions anonymes, créer le compte professeur, l'ajouter à `teachers`.
+3. Écrire `src/api/supabase.js` (même contrat que le mock, appels RPC), puis ajouter les variables `SUPABASE_URL` / `SUPABASE_ANON_KEY` sur GitHub.
+4. Activer le workflow keep-alive.
+5. Reste du SPEC non commencé : constructeur de contrôles (formulaire), gestion des classes dans le tableau de bord, promotion d'une question vers la banque publique, classement (désactivé par défaut).
+
+## [Unreleased]
+
+### 2026-11-29
+- **A1** Revue navigateur : entraînement, entraînement libre, tableau de bord, file d'import. Corrigé : la fenêtre « Modifier » propose toujours 6 choix ; les onglets professeur ne débordent plus sur téléphone.
+- **A2** Migrations SQL Supabase (écrites, non exécutées) : 17 tables, RLS partout, fonctions serveur (notation, minuteur, règles, rescoring, file de révision), `cfg()` = valeurs réglables synchronisées avec `settings.js` (test automatique).
+- **A3** Tests d'isolation RLS en SQL + `docs/SUPABASE_SETUP.md`.
+
+### 2026-11-28 — session téléphone, sans Supabase
+- Squelette, `.gitignore`, workflows (déploiement ; keep-alive désactivé), garde-fous secrets.
+- Design system, composants, guide de style ; i18n FR/EN RTL-ready.
+- Logique pure + tests (Node et navigateur) ; `src/config/settings.js` = toutes les valeurs réglables.
+- Contenu démo inventé : contrôle de 8 questions (mini-banques 3/4/5, figure SVG), banque publique de 13 questions ; vérification SymPy (`tools/verify_math.py`).
+- Couche de données (contrat + mock + emplacement Supabase) et tous les écrans.
+- File d'import & révision des questions (SPEC §7) : rapport de vérification, aperçu élève, approuver / modifier / rejeter.
+- PWA (manifest, service worker, icônes), modèle d'import + guide, serveur local sans cache (`tools/serve.py`).
+- Corrections après tests sur téléphone (bandeau démo, barre du contrôle, grille flottante, couleurs des corrections, etc.).
+- Dépôt renommé `math-fahchouch`.
