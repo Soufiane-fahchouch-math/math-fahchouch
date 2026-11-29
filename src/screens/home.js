@@ -3,12 +3,14 @@ import { h } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { t } from '../i18n/i18n.js';
 import { button } from '../ui/components.js';
+import { courseProgressCard } from '../courses/homeProgress.js';
 
 export function title() { return ''; }
 
 export async function render({ api }) {
   const session = await api.getStudentSession();
   const classHref = session ? '#/student' : '#/class';
+  const progressCard = await courseProgressCard();
 
   const entry = (opts) => h('a', { class: ['card card-lg card-link entry', opts.hero && 'card-hero hero-card'], href: opts.href },
     h('span', { class: ['icon-tile', opts.accent && 'accent'] }, icon(opts.icon)),
@@ -20,6 +22,7 @@ export async function render({ api }) {
     h('section', { class: 'hero' },
       h('h1', null, h('span', { class: 'grad' }, t('home.title'))),
       h('p', null, t('home.subtitle'))),
+    progressCard ? h('div', { class: 'home-progress-wrap' }, progressCard) : null,
     h('div', { class: 'grid-3 home-entries' },
       entry({ href: '#/courses', icon: 'school', title: t('courses.homeTitle'), text: t('courses.homeText'), cta: t('courses.homeCta') }),
       entry({ href: '#/practice', icon: 'book', accent: true, title: t('home.freeTitle'), text: t('home.freeText'), cta: t('home.freeCta') }),

@@ -6,7 +6,8 @@ import { icon } from '../ui/icons.js';
 import { t, getLang } from '../i18n/i18n.js';
 import { card, badge, emptyState, notice } from '../ui/components.js';
 import { listMatieres } from '../lib/courses.js';
-import { loadCatalog, loadMatiere, findMatiere, prefetchAllCourses } from '../courses/repo.js';
+import { loadCatalog, loadMatiere, loadLesson, findMatiere, prefetchAllCourses } from '../courses/repo.js';
+import { loadProgress, lessonProgress, lessonKey } from '../courses/progress.js';
 
 export const label = (obj) => obj?.[getLang()] || obj?.fr || '';
 
@@ -65,12 +66,21 @@ async function renderHome() {
 async function renderMatiere({ f, n, m }) {
   const [mat, idx] = await Promise.all([findMatiere(f, n, m), loadMatiere(f, n, m)]);
   const chapters = (idx.chapters || []).slice().sort((a, b) => a.number - b.number);
+  const progress = loadProgress();
+  const pct = new Map();
+  await Promise.all(chapters.flatMap((ch) => (ch.lessons || []).map(async (l) => {
+    try {
+      const lesson = await loadLesson(f, n, m, l.file);
+      pct.set(`${ch.id}/${l.id}`, lessonProgress(progress, lessonKey(f, n, m, ch.id, l.id), lesson));
+    } catch { /* not cached offline */ }
+  })));
 
   const chapterCard = (ch) => card(h('div', { class: 'stack-sm' },
     h('ol', { class: 'lesson-list' }, (ch.lessons || []).map((l) => h('li', null,
       h('a', { class: 'lesson-link', href: `#/lesson/${f}/${n}/${m}/${ch.id}/${l.id}` },
         h('span', { class: 'lesson-num' }, String(l.number ?? '')),
         h('span', { class: 'grow' }, label(l.title)),
+        pct.get(`${ch.id}/${l.id}`)?.understood ? badge(t('courses.percentUnderstood', { n: pct.get(`${ch.id}/${l.id}`).percent }), 'success') : null,
         icon('arrowRight'))))),
     ch.fiche ? h('a', { class: 'btn btn-outline btn-sm', href: `#/fiche/${f}/${n}/${m}/${ch.id}` }, icon('file'), t('courses.fiche')) : null),
   { title: `${t('courses.chapter', { n: ch.number })} · ${label(ch.title)}`, titleIcon: 'book', attrs: { id: `chapter-${ch.id}` } });

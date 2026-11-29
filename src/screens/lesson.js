@@ -12,7 +12,7 @@ import { lessonStats } from '../lib/courses.js';
 import { findMatiere, loadMatiere, loadLesson } from '../courses/repo.js';
 import { lessonKey, itemKey, loadProgress, updateProgress, recordExercise } from '../courses/progress.js';
 import { breadcrumb, label } from './courses.js';
-import { paragraphControls, lessonHeaderExtras } from '../courses/lessonExtras.js';
+import { paragraphControls, lessonHeaderExtras, lessonProgressBar, tocMark } from '../courses/lessonExtras.js';
 
 let currentTitle = '';
 export function title() { return currentTitle || t('courses.title'); }
@@ -40,7 +40,7 @@ export async function render({ params }) {
     lesson.paragraphs.map((p) => h('button', {
       type: 'button', class: 'toc-chip',
       onClick: () => document.getElementById(`para-${p.id}`)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }),
-    }, `§${p.number} `, p.title)));
+    }, tocMark(key, p), `§${p.number} `, p.title)));
 
   const paragraph = (p) => {
     const exercises = p.exercises || [];
@@ -73,6 +73,7 @@ export async function render({ params }) {
         badge(t('courses.paragraphs', { count: stats.paragraphs }), 'primary'),
         badge(t('courses.exercises', { count: stats.exercises }), 'accent'),
         lesson.estimatedMinutes ? badge(t('courses.minutes', { n: lesson.estimatedMinutes }), '', 'clock') : null),
+      lessonProgressBar(key, lesson),
       lesson.objectives?.length ? h('div', { class: 'card card-flat' },
         h('h2', { class: 'card-title' }, icon('target'), t('courses.objectives')),
         h('ul', { class: 'course-list' }, lesson.objectives.map((o) => mathEl('li', o)))) : null,

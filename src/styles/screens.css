@@ -173,3 +173,9 @@
 .qcm h5 { margin: 0; font-size: var(--text-md); }
 .lesson-nav { padding-block: var(--space-4); }
 .para-title .math-content { font-size: inherit; }
+.para-state { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding-block-start: var(--space-3); border-block-start: 1px solid var(--border); }
+.para-state .muted { font-size: var(--text-sm); margin-inline-end: var(--space-1); }
+.toc-mark { font-weight: 800; margin-inline-end: 2px; }
+.toc-mark.understood { color: var(--success-text); }
+.toc-mark.not_understood { color: var(--danger-text); }
+.home-progress-wrap { margin-block-end: var(--space-6); }

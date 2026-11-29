@@ -9,7 +9,7 @@
 //    exam screens refuse to start without network.
 // Bump CACHE_VERSION when the list below changes (a test checks the list).
 // ─────────────────────────────────────────────────────────────
-const CACHE_VERSION = 'mcf-v2';
+const CACHE_VERSION = 'mcf-v3';
 const COURSES_CACHE = 'mcf-courses';
 const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 
@@ -30,6 +30,7 @@ const CORE = [
   'src/api/supabase.js',
   'src/app.js',
   'src/config/settings.js',
+  'src/courses/homeProgress.js',
   'src/courses/lessonExtras.js',
   'src/courses/progress.js',
   'src/courses/repo.js',
