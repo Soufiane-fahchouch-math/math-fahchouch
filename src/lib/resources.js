@@ -50,6 +50,7 @@ export function validateResources(cat) {
     if (!nonEmpty(it?.niveau) || !ID_RE.test(it.niveau)) errors.push(`${w}: niveau invalide (ex. 1bac, 2bac, tc)`);
     if (!DATE_RE.test(it?.date || '')) errors.push(`${w}: date doit être AAAA-MM-JJ`);
     checkTarget(it, w, errors);
+    if (it?.demo !== undefined && typeof it.demo !== 'boolean') errors.push(`${w}: demo doit être true ou false`);
     if (it?.type === 'devoir') {
       if (!DATE_RE.test(it?.dueDate || '')) errors.push(`${w}: dueDate (date de remise) doit être AAAA-MM-JJ`);
       if (it?.correction !== undefined) {
@@ -60,6 +61,20 @@ export function validateResources(cat) {
     }
   });
   return errors;
+}
+
+/**
+ * RULE: a correction file is never committed before its release date.
+ *   'too_early' : the file is in the repo but today < availableFrom  → CI error
+ *   'missing'   : the date has come and the file is still not there   → warning
+ * @param {string} today  "AAAA-MM-JJ" (local date)
+ */
+export function correctionFileProblem(item, fileExists, today) {
+  const c = item?.correction;
+  if (!c?.file || !DATE_RE.test(c.availableFrom || '')) return null;
+  if (fileExists && today < c.availableFrom) return 'too_early';
+  if (!fileExists && today >= c.availableFrom) return 'missing';
+  return null;
 }
 
 /** Devoir status at time `now`: 'open' (to hand in) or 'closed'; days left. */

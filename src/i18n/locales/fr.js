@@ -116,6 +116,20 @@ export default {
 
   devoirs: {
     title: 'Devoirs',
+    intro: 'Prépare ton prochain devoir : un test mélangé sur les chapitres du devoir, ou les questions à travailler avant un devoir maison. Sans minuteur, sans note.',
+    empty: 'Aucun devoir annoncé pour l\'instant.',
+    type: { devoir: 'Préparer le devoir', 'devoir-maison': 'Préparer le devoir maison' },
+    demo: 'démo',
+    demoNotice: 'Exemple de démonstration : ce devoir n\'existe pas vraiment.',
+    past: 'passé',
+    devoirIntro: 'Test d\'entraînement de {count} questions tirées des chapitres du devoir. Pas de minuteur, pas de note : seulement pour te préparer.',
+    newTest: 'Nouveau tirage',
+    back: 'Retour aux devoirs',
+    maisonIntro: 'Avant de chercher le devoir maison, travaille ces sous-parties : elles contiennent les méthodes dont tu auras besoin.',
+    preliminary: 'Questions préliminaires',
+    subject: 'Le sujet du devoir maison',
+    subjectText: 'Le sujet (et plus tard sa correction, à sa date) se trouve dans les Ressources.',
+    toResources: 'Ouvrir les Ressources',
   },
 
   login: {

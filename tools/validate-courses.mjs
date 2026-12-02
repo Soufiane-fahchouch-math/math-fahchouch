@@ -6,7 +6,8 @@ import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateCatalog, validateMatiereIndex, validateLesson, validateFiche, validateExamCatalog, validatePaper, paperStats, listMatieres, lessonStats } from '../src/lib/courses.js';
-import { validateResources } from '../src/lib/resources.js';
+import { validateResources, correctionFileProblem } from '../src/lib/resources.js';
+import { validateDevoirs, todayStr } from '../src/lib/devoirs.js';
 import { indexProgramme, validateProgramme } from '../src/lib/programme.js';
 
 const ROOT = fileURLToPath(new URL('../courses/', import.meta.url));
@@ -112,8 +113,8 @@ export function validateCoursesTree(root = ROOT, programmeDir = PROGRAMME_DIR) {
 
 const RES_ROOT = fileURLToPath(new URL('../resources/', import.meta.url));
 
-/** resources/catalog.json: rules + every PDF it names must exist. */
-export function validateResourcesTree(root = RES_ROOT) {
+/** resources/catalog.json: rules + every PDF it names must exist (a correction: only from its date, never before). */
+export function validateResourcesTree(root = RES_ROOT, today = todayStr()) {
   const errors = []; const warnings = [];
   const catPath = join(root, 'catalog.json');
   if (!existsSync(catPath)) return { errors, warnings, count: 0 };
@@ -122,7 +123,14 @@ export function validateResourcesTree(root = RES_ROOT) {
   errors.push(...validateResources(cat).map((e) => `resources/catalog.json: ${e}`));
   const listed = new Set();
   for (const it of cat.items || []) {
-    for (const target of [it, it.correction].filter(Boolean)) {
+    if (it.correction?.file) {
+      const p = join(root, it.correction.file);
+      listed.add(p);
+      const problem = correctionFileProblem(it, existsSync(p), today);
+      if (problem === 'too_early') errors.push(`resources/${it.correction.file}: correction présente AVANT sa date (${it.correction.availableFrom}). Retirez-la du dépôt et ajoutez-la ce jour-là.`);
+      if (problem === 'missing') warnings.push(`resources/${it.correction.file}: la date de la correction est passée, mais le fichier n'est pas encore ajouté (${it.id})`);
+    }
+    for (const target of [it].filter(Boolean)) {
       if (!target.file) continue;
       listed.add(join(root, target.file));
       if (!existsSync(join(root, target.file))) errors.push(`resources/${target.file}: fichier PDF manquant (${it.id})`);
@@ -132,6 +140,38 @@ export function validateResourcesTree(root = RES_ROOT) {
   if (existsSync(join(root, 'files'))) {
     for (const f of walk(join(root, 'files'))) if (!listed.has(f)) warnings.push(`resources/${relative(root, f).split(sep).join('/')}: fichier non listé dans catalog.json`);
   }
+  return { errors, warnings, count: (cat.items || []).length };
+}
+
+const DEV_ROOT = fileURLToPath(new URL('../devoirs/', import.meta.url));
+
+/** devoirs/catalog.json: chapters, sous-parties and resources it points to must exist. */
+export function validateDevoirsTree(root = DEV_ROOT, coursesRoot = ROOT, resRoot = RES_ROOT) {
+  const errors = []; const warnings = [];
+  const catPath = join(root, 'catalog.json');
+  if (!existsSync(catPath)) return { errors, warnings, count: 0 };
+  const cat = readJson(catPath, errors);
+  if (!cat) return { errors, warnings, count: 0 };
+  const chapters = new Set(); const sousParties = new Set();
+  const catalog = readJson(join(coursesRoot, 'catalog.json'), errors);
+  for (const { filiere, niveau, matiere } of catalog ? listMatieres(catalog) : []) {
+    const idxPath = join(coursesRoot, matiere.index);
+    if (!existsSync(idxPath)) continue;
+    const idx = readJson(idxPath, errors);
+    const base = `${filiere.id}/${niveau.id}/${matiere.id}`;
+    for (const ch of idx?.chapters || []) {
+      if (ch.mode !== 'entrainement') continue;
+      chapters.add(`${base}/${ch.id}`);
+      for (const l of ch.lessons || []) {
+        const p = join(coursesRoot, filiere.id, niveau.id, matiere.id, l.file || '');
+        const lesson = existsSync(p) ? readJson(p, errors) : null;
+        (lesson?.paragraphs || []).forEach((para) => sousParties.add(`${base}/${ch.id}/${l.id}#${para.id}`));
+      }
+    }
+  }
+  const res = existsSync(join(resRoot, 'catalog.json')) ? readJson(join(resRoot, 'catalog.json'), errors) : null;
+  const resourceIds = new Set((res?.items || []).map((x) => x.id));
+  errors.push(...validateDevoirs(cat, { chapters, sousParties, resourceIds }).map((e) => `devoirs/catalog.json: ${e}`));
   return { errors, warnings, count: (cat.items || []).length };
 }
 
@@ -148,6 +188,8 @@ if (process.argv[1] && process.argv[1].endsWith('validate-courses.mjs')) {
     ({ errors, warnings, counts } = validateCoursesTree());
     const r = validateResourcesTree();
     errors.push(...r.errors); warnings.push(...r.warnings); counts.resources = r.count;
+    const d = validateDevoirsTree();
+    errors.push(...d.errors); warnings.push(...d.warnings); counts.devoirs = d.count;
   }
   warnings.forEach((w) => console.log(`  ⚠ ${w}`));
   if (errors.length) {
@@ -156,6 +198,6 @@ if (process.argv[1] && process.argv[1].endsWith('validate-courses.mjs')) {
     process.exit(1);
   }
   console.log(counts
-    ? `✓ Cours valides : ${counts.matieres} matière(s), ${counts.chapters} chapitre(s), ${counts.lessons} leçon(s), ${counts.paragraphs} §, ${counts.exercises} QCM, ${counts.problems} exercice(s) de méthode, ${counts.fiches} fiche(s), ${counts.papers} sujet(s) type bac, ${counts.resources} ressource(s).`
+    ? `✓ Cours valides : ${counts.matieres} matière(s), ${counts.chapters} chapitre(s), ${counts.lessons} leçon(s), ${counts.paragraphs} §, ${counts.exercises} QCM, ${counts.problems} exercice(s) de méthode, ${counts.fiches} fiche(s), ${counts.papers} sujet(s) type bac, ${counts.resources} ressource(s), ${counts.devoirs} devoir(s).`
     : '✓ Fichier valide.');
 }

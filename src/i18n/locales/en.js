@@ -114,6 +114,20 @@ export default {
 
   devoirs: {
     title: 'Homework',
+    intro: 'Get ready for your next test: a mixed practice test on its chapters, or the questions to work on before a homework assignment. No timer, no mark.',
+    empty: 'No test announced yet.',
+    type: { devoir: 'Prepare the test', 'devoir-maison': 'Prepare the homework' },
+    demo: 'demo',
+    demoNotice: 'Demo example: this test does not really exist.',
+    past: 'past',
+    devoirIntro: 'Practice test of {count} questions drawn from the chapters of the test. No timer, no mark: only to get ready.',
+    newTest: 'New draw',
+    back: 'Back to homework',
+    maisonIntro: 'Before working on the homework, practise these sub-parts: they contain the methods you will need.',
+    preliminary: 'Preliminary questions',
+    subject: 'The homework subject',
+    subjectText: 'The subject (and later its correction, on its date) is in Resources.',
+    toResources: 'Open Resources',
   },
 
   login: {

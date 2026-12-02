@@ -24,6 +24,7 @@ const CORE = [
   'practice-bank/bank.json',
   'courses/catalog.json',
   'resources/catalog.json',
+  'devoirs/catalog.json',
   // app modules (keep in sync with src/: tests/sw.node.test.js fails otherwise)
   'src/api/contract.js',
   'src/api/index.js',
@@ -43,6 +44,7 @@ const CORE = [
   'src/lib/controlDemo.js',
   'src/lib/courses.js',
   'src/lib/csv.js',
+  'src/lib/devoirs.js',
   'src/lib/encouragement.js',
   'src/lib/leaveTab.js',
   'src/lib/mastery.js',
@@ -59,6 +61,7 @@ const CORE = [
   'src/router.js',
   'src/screens/controlDemo.js',
   'src/screens/courses.js',
+  'src/screens/devoirs.js',
   'src/screens/exam.js',
   'src/screens/examNotice.js',
   'src/screens/fiche.js',

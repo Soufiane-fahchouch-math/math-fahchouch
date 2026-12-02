@@ -1,0 +1,33 @@
+{
+  "schema": "mcf-devoirs/1",
+  "_note": "Préparer un devoir. type 'devoir' = test mélangé tiré des chapitres d'entraînement (pas de minuteur, pas de note). type 'devoir-maison' = sous-parties à préparer + lien vers la ressource. PUBLIC : jamais de question de contrôle ni de correction ici. Guide : docs/GUIDE_RESSOURCES.md",
+  "items": [
+    {
+      "id": "devoir-1-ensembles-demo",
+      "type": "devoir",
+      "filiere": "sm",
+      "niveau": "1bac",
+      "matiere": "maths",
+      "title": "Devoir surveillé n°1 — Ensembles et applications (démo)",
+      "date": "2026-12-15",
+      "chapters": ["ensembles-applications"],
+      "count": 12,
+      "demo": true
+    },
+    {
+      "id": "dm-1-applications-demo",
+      "type": "devoir-maison",
+      "filiere": "sm",
+      "niveau": "1bac",
+      "matiere": "maths",
+      "title": "Devoir maison n°1 — Applications (démo)",
+      "date": "2026-12-18",
+      "preliminary": [
+        "ensembles-applications/partie-2-applications#p2-image-reciproque",
+        "ensembles-applications/partie-3-injection-surjection-bijection#p3-injective",
+        "ensembles-applications/partie-3-injection-surjection-bijection#p3-bijective"
+      ],
+      "demo": true
+    }
+  ]
+}

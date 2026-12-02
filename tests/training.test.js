@@ -95,3 +95,44 @@ describe('contrôle: demo code only', () => {
     assert.ok(!isDemoCode(''));
   });
 });
+
+import { validateDevoirs, sortDevoirs, parsePrelim, todayStr } from '../src/lib/devoirs.js';
+import { correctionFileProblem } from '../src/lib/resources.js';
+
+describe('devoirs: préparer le devoir / le devoir maison', () => {
+  const known = { chapters: new Set(['sm/1bac/maths/ens']), sousParties: new Set(['sm/1bac/maths/ens/p1#s1']), resourceIds: new Set(['dm-1']) };
+  const base = { filiere: 'sm', niveau: '1bac', matiere: 'maths', date: '2026-12-15' };
+  const cat = (items) => ({ schema: 'mcf-devoirs/1', items });
+  test('valid devoir and devoir maison', () => {
+    assert.deepEqual(validateDevoirs(cat([
+      { id: 'd1', type: 'devoir', title: 'DS 1', chapters: ['ens'], count: 10, ...base },
+      { id: 'd2', type: 'devoir-maison', title: 'DM 1', preliminary: ['ens/p1#s1'], resource: 'dm-1', demo: true, ...base },
+    ]), known), []);
+  });
+  test('unknown chapter / sous-partie / resource, bad count, bad reference', () => {
+    const e = validateDevoirs(cat([
+      { id: 'd1', type: 'devoir', title: 'DS', chapters: ['autre'], count: 0, ...base },
+      { id: 'd2', type: 'devoir-maison', title: 'DM', preliminary: ['ens/p1#s9', 'mauvais'], resource: 'x', ...base },
+    ]), known).join('\n');
+    ['chapitre d\'entraînement inconnu', 'count', 'sous-partie inconnue', 'doit être « chapitre/partie#sous-partie »', 'resource « x »'].forEach((s) => assert.ok(e.includes(s), s));
+  });
+  test('upcoming first, then past; references parse; local date', () => {
+    const sorted = sortDevoirs([{ id: 'a', date: '2026-12-01' }, { id: 'b', date: '2026-12-20' }, { id: 'c', date: '2026-12-10' }], '2026-12-05');
+    assert.deepEqual(sorted.map((d) => d.id), ['c', 'b', 'a']);
+    assert.deepEqual(parsePrelim('ens/p1#s1'), { chapter: 'ens', lessonId: 'p1', paraId: 's1' });
+    assert.equal(todayStr(new Date(2026, 0, 5)), '2026-01-05');
+  });
+});
+
+describe('resources: a correction is never committed before its date', () => {
+  const dm = { correction: { availableFrom: '2026-12-21', file: 'files/1bac/c.pdf' } };
+  test('file present before the date → too_early (CI fails)', () => {
+    assert.equal(correctionFileProblem(dm, true, '2026-12-02'), 'too_early');
+    assert.equal(correctionFileProblem(dm, false, '2026-12-02'), null);
+  });
+  test('on / after the date: present is fine, absent is a reminder', () => {
+    assert.equal(correctionFileProblem(dm, true, '2026-12-21'), null);
+    assert.equal(correctionFileProblem(dm, false, '2026-12-22'), 'missing');
+    assert.equal(correctionFileProblem({ correction: { availableFrom: '2026-12-21', url: 'https://x' } }, false, '2026-12-02'), null);
+  });
+});
