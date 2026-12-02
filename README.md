@@ -30,6 +30,7 @@ Puis ouvrir `http://localhost:8080/`. Pages utiles :
 |---|---|
 | `/#/` | Accueil (Entraînement libre / Espace classe) |
 | `/#/courses` | Cours (leçons, QCM, fiches, recherche) — guide : [`docs/GUIDE_COURS.md`](docs/GUIDE_COURS.md) |
+| `/#/ressources` | Ressources : PDF et devoirs maison — guide : [`docs/GUIDE_RESSOURCES.md`](docs/GUIDE_RESSOURCES.md) |
 | `/#/class` | Connexion élève — code de classe démo : **DEMO-1BAC** |
 | `/#/teacher` | Tableau de bord professeur (démo : n'importe quel e-mail + mot de passe) |
 | `/styleguide/` | Guide de style (tous les composants, clair et sombre) |
@@ -72,6 +73,7 @@ src/ui/               composants (boutons, cartes, maths, icônes…)
 src/screens/          un fichier par écran
 src/styles/           design (couleurs, espacements, composants)
 practice-bank/        banque PUBLIQUE d'entraînement (JSON)
+resources/            RESSOURCES : catalog.json + PDF (fiches, devoirs maison)
 courses/              COURS (JSON) : catalogue, chapitres, leçons, fiches, examens nationaux
 demo/                 contrôle de DÉMO inventé (jamais de vraies questions)
 templates/ docs/      modèle d'import de questions + guides

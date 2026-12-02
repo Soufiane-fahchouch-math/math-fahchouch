@@ -6,6 +6,12 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["tools/serve.py", "8080"],
       "port": 8080
+    },
+    {
+      "name": "site-drive",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["G:/My Drive/APP PC/math-fahchouch/tools/serve.py", "8081"],
+      "port": 8081
     }
   ]
 }

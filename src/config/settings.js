@@ -16,6 +16,11 @@ export const SETTINGS = Object.freeze({
     separator: ' · ',
     themeColor: '#4338ca',
     backgroundColor: '#f5f6fb',
+    /** Author shown on the home page (small card) and in the footer. */
+    author: Object.freeze({
+      name: 'Soufiane Fahchouch',
+      email: 'soufiane.fahchouch@gmail.com',
+    }),
     description: Object.freeze({
       fr: 'Contrôles de maths en ligne, cours, corrections détaillées et entraînement personnalisé.',
       en: 'Online maths tests, courses, detailed corrections and personal practice.',

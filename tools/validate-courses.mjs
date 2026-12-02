@@ -6,6 +6,7 @@ import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateCatalog, validateMatiereIndex, validateLesson, validateFiche, validateExamCatalog, validatePaper, paperStats, listMatieres, lessonStats } from '../src/lib/courses.js';
+import { validateResources } from '../src/lib/resources.js';
 
 const ROOT = fileURLToPath(new URL('../courses/', import.meta.url));
 
@@ -88,6 +89,31 @@ export function validateCoursesTree(root = ROOT) {
   return { errors, warnings, counts };
 }
 
+const RES_ROOT = fileURLToPath(new URL('../resources/', import.meta.url));
+
+/** resources/catalog.json: rules + every PDF it names must exist. */
+export function validateResourcesTree(root = RES_ROOT) {
+  const errors = []; const warnings = [];
+  const catPath = join(root, 'catalog.json');
+  if (!existsSync(catPath)) return { errors, warnings, count: 0 };
+  const cat = readJson(catPath, errors);
+  if (!cat) return { errors, warnings, count: 0 };
+  errors.push(...validateResources(cat).map((e) => `resources/catalog.json: ${e}`));
+  const listed = new Set();
+  for (const it of cat.items || []) {
+    for (const target of [it, it.correction].filter(Boolean)) {
+      if (!target.file) continue;
+      listed.add(join(root, target.file));
+      if (!existsSync(join(root, target.file))) errors.push(`resources/${target.file}: fichier PDF manquant (${it.id})`);
+      else if (statSync(join(root, target.file)).size > 20 * 1024 * 1024) warnings.push(`resources/${target.file}: plus de 20 Mo — mieux vaut un lien Google Drive`);
+    }
+  }
+  if (existsSync(join(root, 'files'))) {
+    for (const f of walk(join(root, 'files'))) if (!listed.has(f)) warnings.push(`resources/${relative(root, f).split(sep).join('/')}: fichier non listé dans catalog.json`);
+  }
+  return { errors, warnings, count: (cat.items || []).length };
+}
+
 if (process.argv[1] && process.argv[1].endsWith('validate-courses.mjs')) {
   const single = process.argv[2];
   let errors; let warnings = []; let counts = null;
@@ -97,6 +123,8 @@ if (process.argv[1] && process.argv[1].endsWith('validate-courses.mjs')) {
     if (lesson) errors.push(...(lesson.schema === 'mcf-fiche/1' ? validateFiche(lesson) : lesson.schema === 'mcf-sujet/1' ? validatePaper(lesson) : validateLesson(lesson)));
   } else {
     ({ errors, warnings, counts } = validateCoursesTree());
+    const r = validateResourcesTree();
+    errors.push(...r.errors); warnings.push(...r.warnings); counts.resources = r.count;
   }
   warnings.forEach((w) => console.log(`  ⚠ ${w}`));
   if (errors.length) {
@@ -105,6 +133,6 @@ if (process.argv[1] && process.argv[1].endsWith('validate-courses.mjs')) {
     process.exit(1);
   }
   console.log(counts
-    ? `✓ Cours valides : ${counts.matieres} matière(s), ${counts.chapters} chapitre(s), ${counts.lessons} leçon(s), ${counts.paragraphs} §, ${counts.exercises} QCM, ${counts.fiches} fiche(s), ${counts.papers} sujet(s) type bac.`
+    ? `✓ Cours valides : ${counts.matieres} matière(s), ${counts.chapters} chapitre(s), ${counts.lessons} leçon(s), ${counts.paragraphs} §, ${counts.exercises} QCM, ${counts.fiches} fiche(s), ${counts.papers} sujet(s) type bac, ${counts.resources} ressource(s).`
     : '✓ Fichier valide.');
 }

@@ -1,0 +1,89 @@
+# Guide : ajouter des PDF et des devoirs maison
+
+Page du site : **Ressources** (`#/ressources`), et les 3 derniers ajouts s'affichent sur l'accueil (« Nouveautés »).
+
+Tout se règle dans **un seul fichier** : `resources/catalog.json` — une entrée par document.
+
+> ⚠️ Le site est **public** : tout ce que vous mettez ici est visible par tout le monde. **Jamais de sujets ni de corrections de contrôles.**
+
+---
+
+## Méthode 1 (la plus simple) : un lien Google Drive
+
+1. Mettez le PDF dans votre Google Drive.
+2. Clic droit → **Partager** → « Accès général » : **Tous les utilisateurs disposant du lien** → **Copier le lien**.
+3. Ajoutez une entrée dans `resources/catalog.json` avec `"url"` :
+
+```json
+{
+  "id": "serie-2-limites",
+  "type": "pdf",
+  "niveau": "2bac",
+  "title": "Série n°2 — Limites",
+  "description": "15 exercices corrigés.",
+  "date": "2026-12-05",
+  "url": "https://drive.google.com/file/d/…/view?usp=sharing"
+}
+```
+
+Avantage : pas de limite de taille, vous pouvez remplacer le fichier dans Drive sans toucher au site.
+
+## Méthode 2 : le PDF dans le site
+
+1. Copiez le PDF dans `resources/files/<niveau>/` (ex. `resources/files/1bac/serie-2-limites.pdf`).
+   **Nom de fichier sans espaces ni accents** (tirets à la place).
+2. Ajoutez l'entrée avec `"file": "files/1bac/serie-2-limites.pdf"` (au lieu de `"url"`).
+3. Gardez les fichiers légers (moins de 20 Mo ; au-delà, utilisez un lien Drive).
+
+Avantage : le document marche aussi **hors ligne** une fois ouvert.
+
+## Un devoir maison
+
+Même chose, avec `"type": "devoir"`, une **date de remise** et, si vous voulez, une **correction** qui s'affiche à partir d'une date :
+
+```json
+{
+  "id": "devoir-2-limites",
+  "type": "devoir",
+  "niveau": "2bac",
+  "title": "Devoir maison n°2 — Limites",
+  "description": "À rendre en classe.",
+  "date": "2026-12-05",
+  "dueDate": "2026-12-15",
+  "url": "https://drive.google.com/file/d/…(sujet)…/view",
+  "correction": {
+    "availableFrom": "2026-12-16",
+    "url": "https://drive.google.com/file/d/…(correction)…/view"
+  }
+}
+```
+
+- Avant `dueDate`, l'élève voit « À rendre le … (encore N j) ».
+- Le bouton **Correction** reste verrouillé jusqu'à `availableFrom` (qui doit être **après** `dueDate`).
+- 🔒 **Important** : le verrou n'est qu'un affichage. Un fichier déjà en ligne peut être trouvé par un élève curieux. Donc :
+  ajoutez la correction **seulement le jour venu**, ou mettez un lien Drive et ne le **partagez** qu'à partir de cette date.
+
+## Les champs
+
+| Champ | Obligatoire | Contenu |
+|---|---|---|
+| `id` | oui | code unique : minuscules, chiffres, tirets (`devoir-2-limites`) |
+| `type` | oui | `pdf` (document), `devoir` (devoir maison), `lien` (vidéo, dossier Drive…) |
+| `niveau` | oui | `tc`, `1bac`, `2bac`… |
+| `title` | oui | titre affiché |
+| `description` | non | une phrase |
+| `date` | oui | date d'ajout `AAAA-MM-JJ` (badge « Nouveau » pendant 7 jours) |
+| `file` **ou** `url` | oui (un seul) | `files/…/nom.pdf` ou un lien `https://…` |
+| `dueDate` | devoir | date de remise `AAAA-MM-JJ` |
+| `correction` | non | `{ "availableFrom": "AAAA-MM-JJ", "file" ou "url" }` |
+| `chapter`, `filiere`, `matiere` | non | pour plus tard (classement) |
+
+## Vérifier puis publier
+
+```powershell
+node tools/validate-courses.mjs
+```
+
+Il vérifie aussi `resources/catalog.json` : date mal écrite, fichier PDF introuvable, correction avant la date de remise… Une erreur **bloque la mise en ligne** (le site actuel reste en ligne).
+
+Pour publier : demandez simplement à Claude « ajoute ce PDF / ce devoir » (il fait le fichier, vérifie et pousse), ou sur GitHub : dépôt → dossier → **Add file → Upload files**, puis modifiez `catalog.json` avec le crayon ✏️.

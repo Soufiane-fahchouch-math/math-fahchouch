@@ -200,3 +200,62 @@
 .fav-btn.on { color: #d97706; }
 .paper-page h1.math-content { font-size: clamp(1.4rem, 4.5vw, 1.9rem); }
 .paper-score { margin: 0; font-weight: 700; }
+
+/* ── Home: hero, author card, math backdrop ── */
+.home-hero { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--radius-xl); padding-inline: var(--space-4); }
+.home-hero h1 { font-size: clamp(2.1rem, 8vw, 3.6rem); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; margin-block-start: var(--space-5); }
+.math-backdrop { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.math-backdrop span {
+  position: absolute; font-weight: 700; color: var(--primary-text); opacity: 0.09;
+  font-size: calc(1.4rem + (var(--i) * 0.13rem));
+  animation: float-sym calc(9s + var(--i) * 0.7s) ease-in-out infinite alternate;
+}
+@keyframes float-sym { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(-18px) rotate(6deg); } }
+
+.author-card {
+  display: inline-flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+  border-radius: var(--radius-pill); background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 1px solid var(--border); box-shadow: var(--shadow-md); backdrop-filter: blur(8px);
+  margin-block-end: var(--space-5); max-inline-size: 100%; text-align: start;
+}
+@media (min-width: 900px) {
+  .author-card { position: absolute; inset-block-start: var(--space-4); inset-inline-end: var(--space-4); margin: 0; }
+  .home-hero { padding-block-start: 6.5rem; }
+}
+.author-avatar {
+  position: relative; inline-size: 48px; block-size: 48px; border-radius: 50%; flex: none; display: grid; place-items: center;
+  background: conic-gradient(from var(--ring-angle, 0deg), #4338ca, #7c3aed, #0f766e, #5eead4, #4338ca);
+  animation: ring-spin 6s linear infinite;
+}
+.author-avatar > span {
+  inline-size: 40px; block-size: 40px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--surface); color: var(--primary-text); font-weight: 800; font-size: 0.95rem; letter-spacing: 0.02em;
+}
+@property --ring-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes ring-spin { to { --ring-angle: 360deg; } }
+.author-text { display: grid; line-height: 1.25; min-inline-size: 0; }
+.author-role { font-size: var(--text-xs); color: var(--accent-text); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+.author-name { font-size: var(--text-md); }
+.author-mail { display: inline-flex; align-items: center; gap: 4px; font-size: var(--text-xs); color: var(--text-muted); text-decoration: none; overflow-wrap: anywhere; }
+.author-mail:hover { color: var(--primary-text); text-decoration: underline; }
+.home-latest h2 { display: inline-flex; align-items: center; gap: var(--space-2); margin: 0; }
+
+/* ── Resources ── */
+.chip-row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.toc-chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+.resource-card { display: flex; gap: var(--space-4); align-items: flex-start; }
+.resource-card h3 { margin: 0; font-size: var(--text-lg); }
+.resource-card p { margin: 0; }
+.resource-body { flex: 1; min-inline-size: 0; }
+.resource-icon { inline-size: 48px; block-size: 48px; border-radius: 14px; flex: none; display: grid; place-items: center; font-size: 22px; background: var(--primary-soft); color: var(--primary-text); }
+.type-devoir .resource-icon { background: var(--warning-soft); color: var(--warning-text); }
+.type-lien .resource-icon { background: var(--accent-soft); color: var(--accent-text); }
+.resource-card.is-open { border-inline-start: 4px solid var(--warning); }
+.due { display: flex; align-items: center; gap: 4px; font-weight: 700; font-size: var(--text-sm); }
+.due-open { color: var(--warning-text); }
+.due-closed { color: var(--text-muted); }
+.btn[aria-disabled="true"] { opacity: 0.7; cursor: default; }
+@media (max-width: 480px) { .resource-icon { display: none; } }
+@media (prefers-reduced-motion: reduce) { .author-avatar, .math-backdrop span { animation: none !important; } }

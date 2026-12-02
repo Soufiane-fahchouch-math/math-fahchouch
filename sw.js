@@ -9,7 +9,7 @@
 //    exam screens refuse to start without network.
 // Bump CACHE_VERSION when the list below changes (a test checks the list).
 // ─────────────────────────────────────────────────────────────
-const CACHE_VERSION = 'mcf-v7';
+const CACHE_VERSION = 'mcf-v8';
 const COURSES_CACHE = 'mcf-courses';
 const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 
@@ -23,6 +23,7 @@ const CORE = [
   'practice-bank/skills.json',
   'practice-bank/bank.json',
   'courses/catalog.json',
+  'resources/catalog.json',
   // app modules (keep in sync with src/: tests/sw.node.test.js fails otherwise)
   'src/api/contract.js',
   'src/api/index.js',
@@ -46,6 +47,7 @@ const CORE = [
   'src/lib/mastery.js',
   'src/lib/offlineQueue.js',
   'src/lib/questionImport.js',
+  'src/lib/resources.js',
   'src/lib/rescoring.js',
   'src/lib/scoring.js',
   'src/lib/shuffle.js',
@@ -63,6 +65,7 @@ const CORE = [
   'src/screens/paper.js',
   'src/screens/practice.js',
   'src/screens/publicPractice.js',
+  'src/screens/resources.js',
   'src/screens/result.js',
   'src/screens/search.js',
   'src/screens/studentHome.js',

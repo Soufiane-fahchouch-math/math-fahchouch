@@ -25,6 +25,7 @@ const ROUTES = [
   { path: '/lesson/:f/:n/:m/:c/:l', load: () => import('./screens/lesson.js') },
   { path: '/fiche/:f/:n/:m/:c', load: () => import('./screens/fiche.js') },
   { path: '/search', load: () => import('./screens/search.js') },
+  { path: '/ressources', load: () => import('./screens/resources.js') },
   { path: '/examens', load: () => import('./screens/nationalExams.js') },
   { path: '/sujet/:year/:id', load: () => import('./screens/paper.js') },
 ];

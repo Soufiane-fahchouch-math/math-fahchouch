@@ -28,6 +28,12 @@ Toutes les modifications notables du projet. Format : date — résumé.
 
 ## [Unreleased]
 
+### 2026-12-02
+- Projet déplacé dans Google Drive (`G:\My Drive\APP PC\math-fahchouch`). La base git reste sur le disque local (`C:\Users\PC\.git-repos\`) car Google Drive abîme les dossiers `.git` ; le dossier Drive contient un petit fichier `.git` qui pointe vers elle.
+- **Accueil** : carte du professeur (nom, rôle, e-mail, anneau animé), symboles mathématiques flottants, boutons « Voir les cours » / « Ressources », 4 entrées, section « Nouveautés ».
+- **Ressources** : PDF et devoirs maison (`resources/catalog.json`, fichier dans le site ou lien Google Drive), filtres niveau/type, date de remise, correction verrouillée jusqu'à sa date, badge « Nouveau ». Validation (dans `node tools/validate-courses.mjs`), tests, guide `docs/GUIDE_RESSOURCES.md`. Démo : 1 fiche + 1 devoir avec correction.
+- `tools/serve.py` : requêtes en parallèle (rapide même depuis Drive) et nom du site injecté en local.
+
 ### 2026-11-29
 - **Sujets type bac** (décision du professeur : ses propres sujets, pas les sujets officiels). Format `mcf-sujet/1` (exercices = énoncé + QCM au format des leçons), modèle `templates/sujet-template.json`, validation (structure + garde-fou licence) et vérification SymPy, page « Sujets type bac » + page d'un sujet (mention « pas un sujet officiel », QCM avec indice et correction, score sur l'appareil, chrono facultatif, hors ligne). Sujet démo inventé n°1 (2BAC SM, 2 exercices, 7 QCM). Section 6e ajoutée au SPEC, règle ajoutée à CLAUDE.md.
 - **B0** Nom du site uniquement dans `src/config/settings.js` (`SETTINGS.site`) ; injecté au déploiement dans `index.html`, le manifest et le guide de style.

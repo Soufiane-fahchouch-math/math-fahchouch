@@ -1,0 +1,35 @@
+{
+  "schema": "mcf-ressources/1",
+  "_note": "PDF documents and devoirs maison. One entry per resource. File in the repo (resources/files/...) OR a Google Drive link (url). PUBLIC: never put exam questions or exam answers here. Guide: docs/GUIDE_RESSOURCES.md",
+  "items": [
+    {
+      "id": "devoir-1-suites-demo",
+      "type": "devoir",
+      "filiere": "sm",
+      "niveau": "1bac",
+      "matiere": "maths",
+      "chapter": "suites",
+      "title": "Devoir maison n°1 — Suites (démo)",
+      "description": "Exemple inventé : 2 exercices sur les suites arithmétiques.",
+      "date": "2026-12-02",
+      "dueDate": "2026-12-20",
+      "file": "files/1bac/devoir-1-suites-demo.pdf",
+      "correction": {
+        "availableFrom": "2026-12-21",
+        "file": "files/1bac/devoir-1-suites-demo-correction.pdf"
+      }
+    },
+    {
+      "id": "fiche-suites-demo",
+      "type": "pdf",
+      "filiere": "sm",
+      "niveau": "1bac",
+      "matiere": "maths",
+      "chapter": "suites",
+      "title": "Fiche résumé — Suites arithmétiques (démo)",
+      "description": "Exemple inventé : les formules essentielles sur une page.",
+      "date": "2026-12-02",
+      "file": "files/1bac/fiche-suites-demo.pdf"
+    }
+  ]
+}

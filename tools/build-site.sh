@@ -8,7 +8,7 @@ mkdir -p _site
 
 # Only what the browser needs. supabase/, tests/, docs/, tools/ are NOT published.
 cp index.html manifest.webmanifest sw.js _site/
-cp -r src assets styleguide practice-bank courses demo _site/
+cp -r src assets styleguide practice-bank courses resources demo _site/
 touch _site/.nojekyll
 
 # Site name & description come ONLY from src/config/settings.js
