@@ -26,6 +26,7 @@
       "exercises": [
         {
           "id": "premier-paragraphe-q1",
+          "capacites": ["1bac.limites.c1"],
           "difficulty": "easy",
           "question": "Énoncé du QCM avec $x$ ?",
           "options": [

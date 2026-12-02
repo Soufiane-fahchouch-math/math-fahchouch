@@ -26,6 +26,7 @@
       "questions": [
         {
           "id": "ex1-q1",
+          "capacites": ["2bac.suites.c3"],
           "difficulty": "medium",
           "question": "Question 1 sur l'énoncé ?",
           "options": [

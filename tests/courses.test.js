@@ -2,7 +2,7 @@ import { describe, test, assert } from './harness.js';
 import { validateCatalog, validateMatiereIndex, validateLesson, validateExercise, validateFiche, listMatieres, lessonStats } from '../src/lib/courses.js';
 
 const opt = (ids = 'abcdef') => ids.split('').map((id, i) => ({ id, text: `$${i + 1}$` }));
-const exercise = (over = {}) => ({ id: 'p1-q1', difficulty: 'easy', question: 'Combien ?', options: opt(), answer: 'a', hint: 'Indice', correction: ['Étape'], ...over });
+const exercise = (over = {}) => ({ id: 'p1-q1', capacites: ['1bac.suites.c3'], difficulty: 'easy', question: 'Combien ?', options: opt(), answer: 'a', hint: 'Indice', correction: ['Étape'], ...over });
 const lesson = (over = {}) => ({
   schema: 'mcf-lesson/1', id: 'l1', filiere: 'sm', niveau: '1bac', matiere: 'maths', chapter: 'ch', language: 'fr', title: 'Leçon',
   paragraphs: [{ id: 'p1', number: 1, title: 'Def', blocks: [{ type: 'text', text: 'Cours $x$' }], exercises: [exercise()] }],
@@ -148,5 +148,28 @@ describe('courses: national exams (copyright guard)', () => {
     const ok = exam({ published: true, license: { status: 'own-work' }, source: { name: 'Prof' }, file: '2025/bac-2025-sm.json' });
     assert.deepEqual(validateExamCatalog({ schema: 'mcf-examens/1', exams: [ok] }), []);
     assert.ok(isExamPublishable(ok));
+  });
+});
+
+describe('courses: capacités of the official programme', () => {
+  const index = new Map([['1bac.suites.c3', {}], ['1bac.suites.c4', {}]]);
+  test('every QCM must name at least one capacité', () => {
+    assert.ok(validateExercise(exercise({ capacites: undefined }), 'q').some((e) => e.includes('capacites manquantes')));
+    assert.ok(validateExercise(exercise({ capacites: [] }), 'q').some((e) => e.includes('capacites vide')));
+  });
+  test('ids are checked: format, niveau of the lesson, existence in the programme', () => {
+    const l = lesson();
+    l.paragraphs[0].exercises = [
+      exercise({ id: 'a1', capacites: ['suites'] }),
+      exercise({ id: 'a2', capacites: ['2bac.suites.c3'] }),
+      exercise({ id: 'a3', capacites: ['1bac.suites.c9'] }),
+      exercise({ id: 'a4', capacites: ['1bac.suites.c4', '1bac.suites.c4'] }),
+    ];
+    const e = validateLesson(l, {}, { capacites: index }).join('\n');
+    ['invalide « suites »', "n'est pas du niveau 1bac", 'inconnue « 1bac.suites.c9 »', 'en double'].forEach((s) => assert.ok(e.includes(s), s));
+  });
+  test('a lesson whose capacités all exist is valid; lesson-level list is optional', () => {
+    assert.deepEqual(validateLesson(lesson({ capacites: ['1bac.suites.c4'] }), {}, { capacites: index }), []);
+    assert.ok(validateLesson(lesson({ capacites: ['1bac.x.c1'] }), {}, { capacites: index }).some((e) => e.startsWith('leçon:')));
   });
 });

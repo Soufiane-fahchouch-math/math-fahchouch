@@ -2,6 +2,11 @@
 
 Toutes les modifications notables du projet. Format : date — résumé.
 
+## 2026-12-02
+- **Dossier privé `sources-private/`** (`orientations/`, `cours/`, `programme/`) : ignoré par git ; `tools/check-repo-safety.sh` fait échouer la CI si un fichier de ce dossier est suivi par git. Le fichier des capacités (traduction des orientations officielles) y vit et n'est jamais publié : en CI, le validateur vérifie seulement la forme et le niveau des codes ; la vérification complète (le code existe dans le programme) se fait sur l'ordinateur du professeur.
+- **Capacités sur chaque QCM** : champ `capacites` (codes du programme officiel, ex. `2bac.integrale.c3`). Obligatoire pour les QCM des leçons et des sujets type bac (validateur + schéma JSON) ; conseillé pour l'import des questions de contrôle (colonne CSV `capacites`, séparateur `|`, avertissement `no_capacites` si absent) et la banque d'entraînement. Le validateur refuse un code inconnu, mal écrit ou d'un autre niveau. Nouveau module `src/lib/programme.js`, migration `0004_capacites.sql` (colonnes `capacites` sur `questions` et `practice_items`, copiées à l'approbation d'un brouillon). Leçon, sujet, modèles et banque de démo étiquetés. 112 tests OK.
+- Ajout de `sources-private/programme/tawjihat-sm-maths.json` : programme officiel, capacités attendues (144, avec ids) et orientations pédagogiques de maths 1BAC et 2BAC SM, traduits en français depuis le document du ministère. Base obligatoire de tout cours, QCM et contrôle (règle ajoutée dans `CLAUDE.md`).
+
 ## Where we stopped (2026-11-29)
 
 **Done** (works locally on DEMO data, phone + computer, light + dark, FR + EN):

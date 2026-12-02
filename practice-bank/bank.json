@@ -51,7 +51,7 @@
       "verify": "solveset(x**2 + 2*x + 5, x, S.Reals) == S.EmptySet"
     },
     {
-      "id": "p-dv-1", "level": "1bac", "skill": "derivation", "difficulty": "easy", "language": "fr",
+      "id": "p-dv-1", "level": "1bac", "skill": "derivation", "capacites": ["1bac.derivation.c3"], "difficulty": "easy", "language": "fr",
       "text": "Que vaut la dérivée de $f(x)=4x^3$ ?",
       "options": [
         { "id": "a", "text": "$12x^2$" }, { "id": "b", "text": "$4x^2$" },
@@ -63,7 +63,7 @@
       "verify": "diff(4*x**3, x) == 12*x**2"
     },
     {
-      "id": "p-dv-2", "level": "1bac", "skill": "derivation", "difficulty": "hard", "language": "fr",
+      "id": "p-dv-2", "level": "1bac", "skill": "derivation", "capacites": ["1bac.derivation.c5"], "difficulty": "hard", "language": "fr",
       "text": "Quelle est l'équation de la tangente à la courbe de $f(x)=x^2$ au point d'abscisse $1$ ?",
       "options": [
         { "id": "a", "text": "$y=2x-1$" }, { "id": "b", "text": "$y=2x+1$" },
@@ -75,7 +75,7 @@
       "verify": "expand(diff(x**2, x).subs(x, 1)*(x-1) + 1) == 2*x - 1"
     },
     {
-      "id": "p-su-1", "level": "1bac", "skill": "suites", "difficulty": "easy", "language": "fr",
+      "id": "p-su-1", "level": "1bac", "skill": "suites", "capacites": ["1bac.suites.c6"], "difficulty": "easy", "language": "fr",
       "text": "$(u_n)$ est arithmétique avec $u_0=10$ et $r=-2$. Que vaut $u_5$ ?",
       "options": [
         { "id": "a", "text": "$0$" }, { "id": "b", "text": "$20$" },
@@ -87,7 +87,7 @@
       "verify": "10 + 5*(-2) == 0"
     },
     {
-      "id": "p-su-2", "level": "2bac", "skill": "suites", "difficulty": "medium", "language": "fr",
+      "id": "p-su-2", "level": "2bac", "skill": "suites", "capacites": ["2bac.suites.c3"], "difficulty": "medium", "language": "fr",
       "text": "$(u_n)$ est géométrique avec $u_0=5$ et $q=\\dfrac12$. Que vaut $\\displaystyle\\lim_{n\\to+\\infty}u_n$ ?",
       "options": [
         { "id": "a", "text": "$0$" }, { "id": "b", "text": "$+\\infty$" },
@@ -99,7 +99,7 @@
       "verify": "limit(5*Rational(1, 2)**n, n, oo) == 0"
     },
     {
-      "id": "p-li-1", "level": "1bac", "skill": "limites", "difficulty": "easy", "language": "fr",
+      "id": "p-li-1", "level": "1bac", "skill": "limites", "capacites": ["1bac.limites.c1"], "difficulty": "easy", "language": "fr",
       "text": "Que vaut $\\displaystyle\\lim_{x\\to+\\infty}(x^2-3x)$ ?",
       "options": [
         { "id": "a", "text": "$+\\infty$" }, { "id": "b", "text": "$-\\infty$" },
@@ -135,7 +135,7 @@
       "verify": "simplify(cos(x)**2 + sin(x)**2) == 1"
     },
     {
-      "id": "p-tr-2", "level": "1bac", "skill": "trigo", "difficulty": "medium", "language": "fr",
+      "id": "p-tr-2", "level": "1bac", "skill": "trigo", "capacites": ["1bac.trigo.c2"], "difficulty": "medium", "language": "fr",
       "text": "Résoudre dans $\\mathbb{R}$ l'équation $\\sin x=0$.",
       "options": [
         { "id": "a", "text": "$x=k\\pi,\\ k\\in\\mathbb{Z}$" }, { "id": "b", "text": "$x=2k\\pi,\\ k\\in\\mathbb{Z}$" },

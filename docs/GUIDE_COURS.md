@@ -80,7 +80,7 @@ Les **identifiants** (`id`) : minuscules, chiffres et tirets, sans accent (`suit
 ### Les exercices (QCM)
 
 ```json
-{ "id": "definition-q1", "difficulty": "easy",
+{ "id": "definition-q1", "capacites": ["1bac.suites.c3"], "difficulty": "easy",
   "question": "Quelle est la raison de … ?",
   "options": [ {"id":"a","text":"…"}, {"id":"b","text":"…"}, {"id":"c","text":"…"},
                {"id":"d","text":"…"}, {"id":"e","text":"…"}, {"id":"f","text":"…"} ],
@@ -92,6 +92,8 @@ Les **identifiants** (`id`) : minuscules, chiffres et tirets, sans accent (`suit
 ```
 
 - **Exactement 6 choix**, ids `a` à `f`, textes tous différents. Mettez la bonne réponse où vous voulez : l'ordre est mélangé à l'affichage.
+- `capacites` (**obligatoire**) : les capacités attendues du programme officiel que le QCM vérifie, par leur code, par ex. `["1bac.suites.c3"]`. Les codes sont dans `sources-private/programme/tawjihat-sm-maths.json` (fichier privé, sur votre ordinateur seulement) (une capacité = `niveau.chapitre.cN`). Le code doit être du **même niveau** que la leçon et exister dans le programme, sinon le validateur refuse. On peut aussi mettre `capacites` au niveau de la leçon (facultatif) pour dire ce qu'elle couvre.
+- Ne jamais poser une question sur un point marqué `horsProgramme` dans ce fichier.
 - `difficulty` : `easy`, `medium`, `hard`.
 - `hint` (indice) et `correction` (étapes détaillées) sont **obligatoires**.
 - `misconceptions` (facultatif) : jamais sur la bonne réponse.
@@ -157,7 +159,7 @@ Une entrée n'est affichée que si `"published": true` **et** si `license.status
 > Génère une leçon de mathématiques au format JSON **mcf-lesson/1** (schéma : `courses/schema/lesson.schema.json`, exemple : `courses/sm/1bac/maths/suites/suites-arithmetiques.json`).
 > Niveau : **[1BAC SM / 2BAC SM]**, chapitre : **[id]**, leçon : **[id]**, langue : français.
 > Chaque paragraphe : blocs de cours (`text`, `box`, `list`), puis 2 à 4 QCM.
-> Chaque QCM : exactement 6 choix (`a`–`f`), une seule bonne réponse, `difficulty`, `hint`, `correction` en étapes, `misconceptions` pour les mauvais choix typiques, et `verify` (expression SymPy) quand c'est possible.
+> Chaque QCM : `capacites` (codes de `sources-private/programme/tawjihat-sm-maths.json`, même niveau, rien de hors programme), exactement 6 choix (`a`–`f`), une seule bonne réponse, `difficulty`, `hint`, `correction` en étapes, `misconceptions` pour les mauvais choix typiques, et `verify` (expression SymPy) quand c'est possible.
 > Maths en LaTeX entre `$…$`, antislash doublé dans le JSON. Mets `"review": {"status": "draft"}`.
 > Réponds uniquement avec le JSON.
 

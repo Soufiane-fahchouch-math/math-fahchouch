@@ -10,6 +10,7 @@
 // Adding a subject / level / lesson = adding JSON files. No code change.
 // ─────────────────────────────────────────────────────────────
 import { mathIsBalanced } from './questionImport.js';
+import { checkCapacites } from './programme.js';
 
 export const SCHEMAS = Object.freeze({
   catalog: 'mcf-catalog/1',
@@ -108,9 +109,15 @@ export function validateMatiereIndex(idx, { filiere, niveau, matiere } = {}) {
 }
 
 // ── lesson ──────────────────────────────────────────────────
-export function validateExercise(ex, where) {
+/**
+ * @param {{capacites?:Map|null, niveau?:string}} prog — programme index of the
+ *   content's filière/matière (null = no programme known: format check only).
+ *   Every QCM must name the capacités it targets (`capacites`).
+ */
+export function validateExercise(ex, where, prog = {}) {
   const errors = [];
   if (!isObj(ex)) return [`${where}: exercice illisible`];
+  errors.push(...checkCapacites(ex.capacites, { where, required: true, index: prog.capacites, niveau: prog.niveau }));
   if (!DIFFICULTIES.includes(ex.difficulty)) errors.push(`${where}: difficulty doit être easy, medium ou hard`);
   if (!nonEmpty(ex.question)) errors.push(`${where}: question manquante`);
   checkMath(ex.question, `${where}.question`, errors);
@@ -157,7 +164,7 @@ function validateBlock(b, where) {
   return errors;
 }
 
-export function validateLesson(lesson, { filiere, niveau, matiere, chapter, id } = {}) {
+export function validateLesson(lesson, { filiere, niveau, matiere, chapter, id } = {}, prog = {}) {
   const errors = [];
   if (!isObj(lesson) || lesson.schema !== SCHEMAS.lesson) return [`leçon: schema doit être « ${SCHEMAS.lesson} »`];
   const expect = { filiere, niveau, matiere, chapter, id };
@@ -168,6 +175,8 @@ export function validateLesson(lesson, { filiere, niveau, matiere, chapter, id }
   checkMath(lesson.title, 'leçon.title', errors);
   if (lesson.objectives !== undefined && (!Array.isArray(lesson.objectives) || !lesson.objectives.every(nonEmpty))) errors.push('leçon: objectives doit être une liste de textes');
   if (lesson.review !== undefined && !['draft', 'approved'].includes(lesson.review?.status)) errors.push('leçon: review.status doit être draft ou approved');
+  const lp = { capacites: prog.capacites ?? null, niveau: lesson.niveau };
+  errors.push(...checkCapacites(lesson.capacites, { where: 'leçon', index: lp.capacites, niveau: lp.niveau }));
   const paras = Array.isArray(lesson.paragraphs) ? lesson.paragraphs : [];
   if (!paras.length) errors.push('leçon: aucun paragraphe');
   const seenP = new Set();
@@ -184,7 +193,7 @@ export function validateLesson(lesson, { filiere, niveau, matiere, chapter, id }
     (p.exercises || []).forEach((ex, j) => {
       const we = `${wp}.exercice[${j + 1}]`;
       checkIdUnique(ex?.id, seenEx, we, errors);
-      errors.push(...validateExercise(ex, we));
+      errors.push(...validateExercise(ex, we, lp));
     });
   });
   return errors;
@@ -246,7 +255,7 @@ export function validateExamCatalog(cat) {
  * metadata + exercises; each exercise = statement blocks + QCM questions
  * (same QCM format as the lessons: 6 choices, hint, detailed correction).
  */
-export function validatePaper(paper, { id, year } = {}) {
+export function validatePaper(paper, { id, year } = {}, prog = {}) {
   const errors = [];
   if (!isObj(paper) || paper.schema !== SCHEMAS.paper) return [`sujet: schema doit être « ${SCHEMAS.paper} »`];
   if (id && paper.id !== id) errors.push(`sujet: id « ${paper.id} » ≠ attendu « ${id} »`);
@@ -256,6 +265,7 @@ export function validatePaper(paper, { id, year } = {}) {
   if (!nonEmpty(paper.title)) errors.push('sujet: title manquant');
   if (paper.durationMinutes !== undefined && !(Number.isInteger(paper.durationMinutes) && paper.durationMinutes > 0)) errors.push('sujet: durationMinutes doit être un entier > 0');
   if (paper.review !== undefined && !['draft', 'approved'].includes(paper.review?.status)) errors.push('sujet: review.status doit être draft ou approved');
+  const pp = { capacites: prog.capacites ?? null, niveau: paper.niveau };
   const exs = Array.isArray(paper.exercises) ? paper.exercises : [];
   if (!exs.length) errors.push('sujet: aucun exercice');
   const seenE = new Set(); const seenQ = new Set();
@@ -271,7 +281,7 @@ export function validatePaper(paper, { id, year } = {}) {
     qs.forEach((q, j) => {
       const wq = `${we}.question[${j + 1}]`;
       checkIdUnique(q?.id, seenQ, wq, errors);
-      errors.push(...validateExercise(q, wq));
+      errors.push(...validateExercise(q, wq, pp));
     });
   });
   return errors;

@@ -6,6 +6,7 @@
 import { DIFFICULTIES } from './mastery.js';
 import { SETTINGS } from '../config/settings.js';
 import { splitMath } from '../ui/math.js';
+import { CAPACITE_ID_RE, capaciteNiveau } from './programme.js';
 
 const LETTERS = ['a', 'b', 'c', 'd', 'e', 'f'];
 
@@ -47,6 +48,7 @@ export function csvRowToQuestion(row) {
     id: row.id || undefined,
     level: row.level || undefined,
     skill: row.skill,
+    capacites: row.capacites ? row.capacites.split('|').map((s) => s.trim()).filter(Boolean) : undefined,
     difficulty: row.difficulty,
     points: row.points ? Number(String(row.points).replace(',', '.')) : 1,
     language: row.language || 'fr',
@@ -68,16 +70,18 @@ export function mathIsBalanced(text) {
 
 /**
  * @param {object} q
- * @param {{mode?:'exam'|'practice', skills?:string[]}} opts
+ * @param {{mode?:'exam'|'practice', skills?:string[], capacites?:Iterable<string>|Map<string,unknown>}} opts
+ *   capacites — known capacité ids of the official programme (optional).
  * @returns {string[]} list of error codes with details ("" if valid)
  */
-export function validateQuestion(q, { mode = 'exam', skills } = {}) {
+export function validateQuestion(q, { mode = 'exam', skills, capacites } = {}) {
   const errors = [];
   if (!q || typeof q !== 'object') return ['not_an_object'];
   if (!q.text || !String(q.text).trim()) errors.push('text_missing');
   else if (!mathIsBalanced(q.text)) errors.push('text_math_unbalanced');
   if (!q.skill) errors.push('skill_missing');
   else if (skills && !skills.includes(q.skill)) errors.push(`skill_unknown:${q.skill}`);
+  errors.push(...capaciteErrors(q, capacites));
   if (!DIFFICULTIES.includes(q.difficulty)) errors.push('difficulty_invalid');
   if (!(Number(q.points) > 0)) errors.push('points_invalid');
   const opts = Array.isArray(q.options) ? q.options : [];
@@ -102,6 +106,25 @@ export function validateQuestion(q, { mode = 'exam', skills } = {}) {
 }
 
 /**
+ * Optional `capacites` list (ids of the official programme, e.g. "2bac.integrale.c3").
+ * Wrong format, a capacité of another niveau than `level`, or an id unknown
+ * to the given programme are blocking errors.
+ */
+function capaciteErrors(q, known) {
+  if (q.capacites === undefined || q.capacites === null) return [];
+  if (!Array.isArray(q.capacites)) return ['capacites_not_list'];
+  const set = known ? new Set(known instanceof Map ? known.keys() : known) : null;
+  const errors = [];
+  for (const id of q.capacites) {
+    if (!CAPACITE_ID_RE.test(String(id))) errors.push(`capacite_invalid:${id}`);
+    else if (q.level && q.level !== 'tc' && capaciteNiveau(id) !== q.level) errors.push(`capacite_niveau:${id}`);
+    else if (set && !set.has(id)) errors.push(`capacite_unknown:${id}`);
+  }
+  if (new Set(q.capacites).size !== q.capacites.length) errors.push('capacite_duplicate');
+  return errors;
+}
+
+/**
  * Groups CSV rows into questions: a row whose "parent" column holds the id
  * of another row becomes an item of that question's mini-bank.
  */
@@ -116,7 +139,7 @@ export function csvRowsToQuestions(rows) {
   });
   children.forEach(({ parent, q }) => {
     const host = byId.get(parent);
-    if (host) (host.miniBank ??= []).push({ ...q, skill: q.skill || host.skill });
+    if (host) (host.miniBank ??= []).push({ ...q, skill: q.skill || host.skill, capacites: q.capacites ?? host.capacites });
     else questions.push({ ...q, _orphanParent: parent });
   });
   return questions;
@@ -136,8 +159,8 @@ export function parseImportText(text, filename = '') {
  * Full review of one draft: blocking ERRORS (must be fixed before approval)
  * and WARNINGS (allowed, but worth a look).
  */
-export function validateDraft(q, { skills, miniBankSizes = SETTINGS.practice.miniBankSize } = {}) {
-  const errors = validateQuestion(q, { mode: 'exam', skills });
+export function validateDraft(q, { skills, capacites, miniBankSizes = SETTINGS.practice.miniBankSize } = {}) {
+  const errors = validateQuestion(q, { mode: 'exam', skills, capacites });
   const warnings = [];
   if (q?._orphanParent) errors.push(`minibank_parent_unknown:${q._orphanParent}`);
   const wrongIds = (q?.options || []).map((o) => o.id).filter((id) => id !== q.answer);
@@ -147,10 +170,11 @@ export function validateDraft(q, { skills, miniBankSizes = SETTINGS.practice.min
   const expected = miniBankSizes[q?.difficulty];
   if (expected !== undefined && bank.length !== expected) warnings.push(`minibank_size:${bank.length}/${expected}`);
   bank.forEach((item, i) => {
-    validateQuestion({ points: 1, ...item, skill: item.skill || q.skill }, { mode: 'practice', skills })
+    validateQuestion({ points: 1, level: q.level, ...item, skill: item.skill || q.skill }, { mode: 'practice', skills, capacites })
       .forEach((e) => errors.push(`minibank[${i + 1}]:${e}`));
   });
   if (!q?.hint) warnings.push('no_hint');
+  if (!Array.isArray(q?.capacites) || !q.capacites.length) warnings.push('no_capacites');
   return { errors, warnings };
 }
 

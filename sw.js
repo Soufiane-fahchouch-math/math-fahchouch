@@ -46,6 +46,7 @@ const CORE = [
   'src/lib/leaveTab.js',
   'src/lib/mastery.js',
   'src/lib/offlineQueue.js',
+  'src/lib/programme.js',
   'src/lib/questionImport.js',
   'src/lib/resources.js',
   'src/lib/rescoring.js',

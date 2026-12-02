@@ -27,6 +27,7 @@
       "questions": [
         {
           "id": "ex1-q1",
+          "capacites": ["2bac.suites.c1"],
           "difficulty": "easy",
           "question": "Que vaut $u_1$ ?",
           "options": [
@@ -41,6 +42,7 @@
         },
         {
           "id": "ex1-q2",
+          "capacites": ["2bac.suites.c1"],
           "difficulty": "medium",
           "question": "La suite $(v_n)$ est :",
           "options": [
@@ -63,6 +65,7 @@
         },
         {
           "id": "ex1-q3",
+          "capacites": ["2bac.suites.c1", "2bac.suites.c3"],
           "difficulty": "medium",
           "question": "Que vaut $\\displaystyle\\lim_{n\\to+\\infty}u_n$ ?",
           "options": [
@@ -92,6 +95,7 @@
       "questions": [
         {
           "id": "ex2-q1",
+          "capacites": ["2bac.derivation.c1"],
           "difficulty": "easy",
           "question": "Pour tout $x>0$, $f'(x)=$",
           "options": [
@@ -106,6 +110,7 @@
         },
         {
           "id": "ex2-q2",
+          "capacites": ["2bac.derivation.c2", "2bac.ln.c5"],
           "difficulty": "medium",
           "question": "Le minimum de $f$ sur $]0\\,;+\\infty[$ vaut :",
           "options": [
@@ -123,6 +128,7 @@
         },
         {
           "id": "ex2-q3",
+          "capacites": ["2bac.ln.c4"],
           "difficulty": "medium",
           "question": "Que vaut $\\displaystyle\\lim_{x\\to0^+}f(x)$ ?",
           "options": [
@@ -137,6 +143,7 @@
         },
         {
           "id": "ex2-q4",
+          "capacites": ["2bac.continuite.c4", "2bac.continuite.c6"],
           "difficulty": "hard",
           "question": "Combien de solutions l'équation $\\ln x=x-2$ admet-elle sur $]0\\,;+\\infty[$ ?",
           "options": [

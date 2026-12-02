@@ -5,6 +5,7 @@
   "niveau": "1bac",
   "matiere": "maths",
   "chapter": "suites",
+  "capacites": ["1bac.suites.c3", "1bac.suites.c4", "1bac.suites.c6"],
   "language": "fr",
   "title": "Suites arithmétiques",
   "summary": "Leçon de démonstration (contenu inventé) : définition, terme général et somme des termes d'une suite arithmétique.",
@@ -31,6 +32,7 @@
       "exercises": [
         {
           "id": "definition-q1",
+          "capacites": ["1bac.suites.c3"],
           "difficulty": "easy",
           "question": "Parmi ces suites, laquelle est arithmétique ?",
           "options": [
@@ -56,6 +58,7 @@
         },
         {
           "id": "definition-q2",
+          "capacites": ["1bac.suites.c3"],
           "difficulty": "medium",
           "question": "La suite $(u_n)$ vérifie $u_{n+1}=u_n-4$ pour tout $n$. Quelle est sa raison ?",
           "options": [
@@ -92,6 +95,7 @@
       "exercises": [
         {
           "id": "terme-general-q1",
+          "capacites": ["1bac.suites.c6"],
           "difficulty": "easy",
           "question": "$(u_n)$ est arithmétique avec $u_0=7$ et $r=-2$. Que vaut $u_5$ ?",
           "options": [
@@ -116,6 +120,7 @@
         },
         {
           "id": "terme-general-q2",
+          "capacites": ["1bac.suites.c6"],
           "difficulty": "hard",
           "question": "$(u_n)$ est arithmétique avec $u_4=10$ et $u_9=25$. Que vaut $u_0$ ?",
           "options": [
@@ -152,6 +157,7 @@
       "exercises": [
         {
           "id": "somme-q1",
+          "capacites": ["1bac.suites.c4"],
           "difficulty": "easy",
           "question": "Que vaut $1+2+3+\\dots+100$ ?",
           "options": [
@@ -176,6 +182,7 @@
         },
         {
           "id": "somme-q2",
+          "capacites": ["1bac.suites.c4"],
           "difficulty": "medium",
           "question": "Calculer $S=3+7+11+\\dots+43$.",
           "options": [

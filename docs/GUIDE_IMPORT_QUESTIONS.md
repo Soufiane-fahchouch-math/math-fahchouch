@@ -20,6 +20,7 @@ Les deux contiennent un **exemple inventé** à remplacer.
 | `id` | Un code court unique | `ch3-q1` |
 | `level` | `tc`, `1bac` ou `2bac` | `1bac` |
 | `skill` | Code de la compétence (voir `practice-bank/skills.json`) | `derivation` |
+| `capacites` | Conseillé : capacités du programme officiel visées (codes de `sources-private/programme/tawjihat-sm-maths.json`), séparées par `\|`. Même niveau que `level`. | `1bac.derivation.c3 \| 1bac.derivation.c4` |
 | `difficulty` | `easy`, `medium` ou `hard` | `easy` |
 | `points` | Points de la question | `2.5` |
 | `text` | L'énoncé, maths entre `$…$` | `Soit $f(x)=x^2$…` |

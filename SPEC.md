@@ -103,7 +103,7 @@ Constraints: 100% free (GitHub Pages + Supabase free plan, no credit card, no pa
 - Student leaderboard: **off by default**.
 
 ## 8. Question model and practice
-- Question fields: LaTeX text, 6 options (each wrong option may have a **misconception note**), correct option, points, **skill/lesson tag**, **difficulty (easy/medium/hard)**, step-by-step explanation, hint, optional figure, link to the skill's **"Rappel de cours"** card.
+- Question fields: LaTeX text, 6 options (each wrong option may have a **misconception note**), correct option, points, **skill/lesson tag**, **capacités** (ids of the official programme's capacités attendues, `sources-private/programme/tawjihat-sm-maths.json`; required for course/bac-style QCMs, recommended for exam imports), **difficulty (easy/medium/hard)**, step-by-step explanation, hint, optional figure, link to the skill's **"Rappel de cours"** card.
 - Reusable **question bank** per lesson/skill.
 - **Practice after the exam** (no grade impact): for each wrong question → explanation → **mini-bank** of similar questions from easier to harder. Mini-bank size: **easy 3, medium 4, hard 5**.
 - Skill **mastered** when the student gets 2 of 3 practice questions right; optional simple badge "Compétence maîtrisée". Practice is optional.

@@ -12,7 +12,7 @@ const tables = [...all.matchAll(/create table public\.(\w+)/g)].map((m) => m[1])
 
 describe('sql migrations', () => {
   test('migrations are numbered and ordered', () => {
-    assert.deepEqual(files, ['0001_schema.sql', '0002_rls.sql', '0003_functions.sql']);
+    assert.deepEqual(files, ['0001_schema.sql', '0002_rls.sql', '0003_functions.sql', '0004_capacites.sql']);
   });
   test('EVERY table has Row Level Security enabled', () => {
     assert.ok(tables.length >= 15, `found ${tables.length} tables`);

@@ -19,6 +19,7 @@
     "objectives": { "type": "array", "items": { "type": "string", "minLength": 1 } },
     "prerequisites": { "type": "array", "items": { "type": "string", "minLength": 1 } },
     "estimatedMinutes": { "type": "integer", "minimum": 1 },
+    "capacites": { "$ref": "#/$defs/capacites", "description": "Optional: capacités of the official programme covered by the whole lesson" },
     "review": {
       "type": "object",
       "description": "AI-generated content stays 'draft' until the teacher approves it.",
@@ -37,6 +38,11 @@
   },
   "$defs": {
     "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "capacites": {
+      "type": "array", "uniqueItems": true,
+      "description": "Ids of capacités attendues from the official programme (sources-private/programme/*.json), e.g. 2bac.integrale.c3. The id starts with the lesson niveau. tools/validate-courses.mjs checks that every id exists.",
+      "items": { "type": "string", "pattern": "^[a-z0-9]+\\.[a-z0-9]+(-[a-z0-9]+)*\\.c[1-9][0-9]*$" }
+    },
     "paragraph": {
       "type": "object",
       "required": ["id", "number", "title", "blocks", "exercises"],
@@ -65,10 +71,11 @@
     },
     "exercise": {
       "type": "object",
-      "required": ["id", "difficulty", "question", "options", "answer", "hint", "correction"],
+      "required": ["id", "capacites", "difficulty", "question", "options", "answer", "hint", "correction"],
       "additionalProperties": false,
       "properties": {
         "id": { "$ref": "#/$defs/id" },
+        "capacites": { "$ref": "#/$defs/capacites", "minItems": 1 },
         "difficulty": { "enum": ["easy", "medium", "hard"] },
         "question": { "type": "string", "minLength": 1 },
         "figure": { "type": "object", "required": ["svg"], "properties": { "svg": { "type": "string" }, "alt": { "type": "string" } } },

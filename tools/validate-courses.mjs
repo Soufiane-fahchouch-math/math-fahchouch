@@ -7,8 +7,27 @@ import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateCatalog, validateMatiereIndex, validateLesson, validateFiche, validateExamCatalog, validatePaper, paperStats, listMatieres, lessonStats } from '../src/lib/courses.js';
 import { validateResources } from '../src/lib/resources.js';
+import { indexProgramme, validateProgramme } from '../src/lib/programme.js';
 
 const ROOT = fileURLToPath(new URL('../courses/', import.meta.url));
+const PROGRAMME_DIR = fileURLToPath(new URL('../sources-private/programme/', import.meta.url));
+
+/**
+ * Official programmes (sources-private/programme/*.json — PRIVATE, absent in CI: then only format + niveau are checked, schema mcf-programme/1), keyed "filiere/matiere".
+ * Returns { byKey: Map<key, Map<capaciteId, info>>, errors }.
+ */
+export function loadProgrammes(dir = PROGRAMME_DIR) {
+  const byKey = new Map(); const errors = [];
+  if (!existsSync(dir)) return { byKey, errors };
+  for (const f of readdirSync(dir).filter((x) => x.endsWith('.json'))) {
+    const prog = readJson(join(dir, f), errors);
+    if (!prog) continue;
+    errors.push(...validateProgramme(prog).map((e) => `sources-private/programme/${f}: ${e}`));
+    byKey.set(`${prog.filiere}/${prog.matiere}`, indexProgramme(prog));
+  }
+  return { byKey, errors };
+}
+const progFor = (byKey, filiere, matiere) => ({ capacites: byKey.get(`${filiere}/${matiere}`) ?? null });
 
 function readJson(path, errors) {
   try { return JSON.parse(readFileSync(path, 'utf8')); } catch (e) { errors.push(`${path}: JSON illisible (${e.message})`); return null; }
@@ -19,8 +38,10 @@ function walk(dir) {
 }
 
 /** Validates the whole tree. Returns { errors, warnings, counts }. */
-export function validateCoursesTree(root = ROOT) {
+export function validateCoursesTree(root = ROOT, programmeDir = PROGRAMME_DIR) {
   const errors = []; const warnings = [];
+  const programmes = loadProgrammes(programmeDir);
+  errors.push(...programmes.errors);
   const counts = { matieres: 0, chapters: 0, lessons: 0, paragraphs: 0, exercises: 0, fiches: 0, papers: 0 };
   const referenced = new Set([join(root, 'catalog.json')]);
   const catalog = readJson(join(root, 'catalog.json'), errors);
@@ -48,7 +69,7 @@ export function validateCoursesTree(root = ROOT) {
         counts.lessons += 1;
         const st = lessonStats(lesson);
         counts.paragraphs += st.paragraphs; counts.exercises += st.exercises;
-        errors.push(...validateLesson(lesson, { filiere: filiere.id, niveau: niveau.id, matiere: matiere.id, chapter: ch.id, id: l.id }).map((e) => `${rel}: ${e}`));
+        errors.push(...validateLesson(lesson, { filiere: filiere.id, niveau: niveau.id, matiere: matiere.id, chapter: ch.id, id: l.id }, progFor(programmes.byKey, filiere.id, matiere.id)).map((e) => `${rel}: ${e}`));
         if (lesson.review?.status !== 'approved') warnings.push(`${rel}: brouillon (review.status = draft) — affiché avec la mention « en relecture »`);
       }
       if (ch.fiche) {
@@ -76,7 +97,7 @@ export function validateCoursesTree(root = ROOT) {
         if (!paper) continue;
         counts.papers += 1;
         counts.exercises += paperStats(paper).questions;
-        errors.push(...validatePaper(paper, { id: e.id, year: e.year }).map((x) => `${rel}: ${x}`));
+        errors.push(...validatePaper(paper, { id: e.id, year: e.year }, progFor(programmes.byKey, paper.filiere, paper.matiere)).map((x) => `${rel}: ${x}`));
         if (paper.review?.status !== 'approved') warnings.push(`${rel}: brouillon (review.status = draft) — affiché avec la mention « en relecture »`);
       }
     }
@@ -120,7 +141,9 @@ if (process.argv[1] && process.argv[1].endsWith('validate-courses.mjs')) {
   if (single) {
     errors = [];
     const lesson = readJson(single, errors);
-    if (lesson) errors.push(...(lesson.schema === 'mcf-fiche/1' ? validateFiche(lesson) : lesson.schema === 'mcf-sujet/1' ? validatePaper(lesson) : validateLesson(lesson)));
+    const { byKey } = loadProgrammes();
+    const prog = lesson ? progFor(byKey, lesson.filiere, lesson.matiere) : {};
+    if (lesson) errors.push(...(lesson.schema === 'mcf-fiche/1' ? validateFiche(lesson) : lesson.schema === 'mcf-sujet/1' ? validatePaper(lesson, {}, prog) : validateLesson(lesson, {}, prog)));
   } else {
     ({ errors, warnings, counts } = validateCoursesTree());
     const r = validateResourcesTree();

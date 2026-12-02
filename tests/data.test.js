@@ -174,3 +174,23 @@ describe('api contract', () => {
     API_METHODS.forEach((m) => assert.equal(typeof api[m], 'function', m));
   });
 });
+
+describe('question import: capacités', () => {
+  const base = csvRowToQuestion(parseCsv('id;level;skill;capacites;difficulty;text;option_a;option_b;option_c;option_d;option_e;option_f;answer;explanation\n'
+    + 'c1;1bac;derivation;1bac.derivation.c3 | 1bac.derivation.c4;easy;Q ?;$1$;$2$;$3$;$4$;$5$;$6$;a;E\n')[0]);
+  test('CSV column "capacites" is split on "|"', () => {
+    assert.deepEqual(base.capacites, ['1bac.derivation.c3', '1bac.derivation.c4']);
+    assert.deepEqual(validateQuestion(base, { capacites: ['1bac.derivation.c3', '1bac.derivation.c4'] }), []);
+  });
+  test('optional, but checked when given', () => {
+    assert.deepEqual(validateQuestion({ ...base, capacites: undefined }), []);
+    const e = validateQuestion({ ...base, capacites: ['derivation', '2bac.ln.c1', '1bac.derivation.c99'] }, { capacites: ['1bac.derivation.c3'] });
+    ['capacite_invalid:derivation', 'capacite_niveau:2bac.ln.c1', 'capacite_unknown:1bac.derivation.c99'].forEach((c) => assert.ok(e.includes(c), c));
+  });
+  test('every capacité error code has a French and English message', () => {
+    ['capacites_not_list', 'capacite_invalid', 'capacite_niveau', 'capacite_unknown', 'capacite_duplicate', 'no_capacites'].forEach((k) => {
+      assert.ok(JSON.stringify(LOCALES.fr).includes(`"${k}"`), `fr ${k}`);
+      assert.ok(JSON.stringify(LOCALES.en).includes(`"${k}"`), `en ${k}`);
+    });
+  });
+});

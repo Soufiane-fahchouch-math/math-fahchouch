@@ -2,7 +2,7 @@ import { describe, test, assert } from './harness.js';
 import { validatePaper, paperStats } from '../src/lib/courses.js';
 
 const q = (id) => ({
-  id, difficulty: 'easy', question: 'Q ?',
+  id, capacites: ['2bac.suites.c3'], difficulty: 'easy', question: 'Q ?',
   options: 'abcdef'.split('').map((o, i) => ({ id: o, text: `$${i}$` })),
   answer: 'a', hint: 'H', correction: ['C'],
 });

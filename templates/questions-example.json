@@ -5,6 +5,7 @@
       "id": "t2",
       "level": "1bac",
       "skill": "limites",
+      "capacites": ["1bac.limites.c1"],
       "difficulty": "medium",
       "points": 2.5,
       "language": "fr",
