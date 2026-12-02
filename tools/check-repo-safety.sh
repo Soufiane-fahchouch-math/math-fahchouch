@@ -17,4 +17,9 @@ if git grep -nE 'postgres(ql)?://[^:/\s]+:[^@\s]+@' -- ':!docs/*' ':!*.md' ; the
   echo "::error::A database URL with a password is committed."; fail=1
 fi
 
+# Private sources (orientations, the teacher's course PDFs) must never be tracked
+if git ls-files -- 'sources-private' 'sources-private/**' | grep . ; then
+  echo "::error::Files under sources-private/ are tracked by git. Remove them: git rm -r --cached sources-private"; fail=1
+fi
+
 exit $fail

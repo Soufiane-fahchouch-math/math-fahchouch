@@ -10,6 +10,8 @@ supabase/.temp/
 
 # ─── Real exam content / student data must never live in this repo ───
 private/
+# Private sources: official pedagogical orientations + the teacher's own course PDFs
+sources-private/
 exports/
 *.xlsx
 *.xls

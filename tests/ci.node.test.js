@@ -30,3 +30,12 @@ describe('CI workflows', () => {
     });
   }
 });
+
+describe('private sources stay private', () => {
+  test('.gitignore hides sources-private/ and CI fails if a file in it is tracked', () => {
+    const ignore = readFileSync(join(root, '.gitignore'), 'utf8').split(/\r?\n/);
+    assert.ok(ignore.includes('sources-private/'), '.gitignore must contain sources-private/');
+    const safety = readFileSync(join(root, 'tools/check-repo-safety.sh'), 'utf8');
+    assert.ok(/git ls-files[^\n]*sources-private/.test(safety), 'check-repo-safety.sh must check sources-private/');
+  });
+});
