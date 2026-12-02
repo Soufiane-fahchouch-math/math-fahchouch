@@ -18,8 +18,9 @@ from sympy import *  # noqa: F401,F403  (names used inside "verify" expressions)
 
 ROOT = Path(__file__).resolve().parent.parent
 x, n, k = sympy.symbols("x n k", real=True)
+y = sympy.Symbol("y", real=True)
 NAMESPACE = {name: getattr(sympy, name) for name in dir(sympy) if not name.startswith("_")}
-NAMESPACE.update({"x": x, "n": n, "k": k, "len": len, "range": range})
+NAMESPACE.update({"x": x, "y": y, "n": n, "k": k, "len": len, "range": range})
 MINI_BANK_SIZE = {"easy": 3, "medium": 4, "hard": 5}
 
 errors = []
@@ -49,6 +50,17 @@ def check_item(item, where, exam=False):
     try:
         result = eval(expr, {"__builtins__": {}}, NAMESPACE)  # trusted repo content
         if not bool(result):
+            errors.append(f"{where}: verify is FALSE -> {expr}")
+        checked += 1
+    except Exception as exc:  # noqa: BLE001
+        errors.append(f"{where}: verify crashed ({exc}) -> {expr}")
+
+
+def check_expr(expr, where):
+    """A bare verify expression (proof exercises have no options)."""
+    global checked
+    try:
+        if not bool(eval(expr, {"__builtins__": {}}, NAMESPACE)):  # trusted repo content
             errors.append(f"{where}: verify is FALSE -> {expr}")
         checked += 1
     except Exception as exc:  # noqa: BLE001
@@ -94,6 +106,11 @@ def main():
             groups = [e.get("questions", []) for e in data.get("exercises", [])]
         else:
             continue
+        if data.get("schema") == "mcf-lesson/1":
+            for para in data.get("paragraphs", []):
+                for pb in para.get("problems", []):
+                    if pb.get("verify"):
+                        check_expr(pb["verify"], f"{rel}/{pb.get('id')}")
         for qcms in groups:
             for ex in qcms:
                 if ex.get("verify"):

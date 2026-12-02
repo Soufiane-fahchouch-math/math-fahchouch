@@ -4,91 +4,483 @@
   "title": "Leçon — mcf-lesson/1",
   "description": "One lesson = one JSON file: metadata, paragraphs (§) with course blocks (KaTeX between $…$), and QCM exercises (6 choices) under each paragraph. The real check is `node tools/validate-courses.mjs` (it also checks LaTeX, duplicates, paths). Guide: docs/GUIDE_COURS.md",
   "type": "object",
-  "required": ["schema", "id", "filiere", "niveau", "matiere", "chapter", "language", "title", "paragraphs"],
+  "required": [
+    "schema",
+    "id",
+    "filiere",
+    "niveau",
+    "matiere",
+    "chapter",
+    "language",
+    "title",
+    "paragraphs"
+  ],
   "additionalProperties": false,
   "properties": {
-    "schema": { "const": "mcf-lesson/1" },
-    "id": { "$ref": "#/$defs/id", "description": "Same as the file name without .json" },
-    "filiere": { "$ref": "#/$defs/id", "examples": ["sm"] },
-    "niveau": { "$ref": "#/$defs/id", "examples": ["1bac", "2bac"] },
-    "matiere": { "$ref": "#/$defs/id", "examples": ["maths", "pc"] },
-    "chapter": { "$ref": "#/$defs/id", "description": "Chapter id = folder name" },
-    "language": { "enum": ["fr", "en", "ar"] },
-    "title": { "type": "string", "minLength": 1 },
-    "summary": { "type": "string" },
-    "objectives": { "type": "array", "items": { "type": "string", "minLength": 1 } },
-    "prerequisites": { "type": "array", "items": { "type": "string", "minLength": 1 } },
-    "estimatedMinutes": { "type": "integer", "minimum": 1 },
-    "capacites": { "$ref": "#/$defs/capacites", "description": "Optional: capacités of the official programme covered by the whole lesson" },
+    "schema": {
+      "const": "mcf-lesson/1"
+    },
+    "id": {
+      "$ref": "#/$defs/id",
+      "description": "Same as the file name without .json"
+    },
+    "filiere": {
+      "$ref": "#/$defs/id",
+      "examples": [
+        "sm"
+      ]
+    },
+    "niveau": {
+      "$ref": "#/$defs/id",
+      "examples": [
+        "1bac",
+        "2bac"
+      ]
+    },
+    "matiere": {
+      "$ref": "#/$defs/id",
+      "examples": [
+        "maths",
+        "pc"
+      ]
+    },
+    "chapter": {
+      "$ref": "#/$defs/id",
+      "description": "Chapter id = folder name"
+    },
+    "language": {
+      "enum": [
+        "fr",
+        "en",
+        "ar"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string"
+    },
+    "objectives": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "estimatedMinutes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "capacites": {
+      "$ref": "#/$defs/capacites",
+      "description": "Optional: capacités of the official programme covered by the whole lesson"
+    },
     "review": {
       "type": "object",
       "description": "AI-generated content stays 'draft' until the teacher approves it.",
-      "required": ["status"],
+      "required": [
+        "status"
+      ],
       "properties": {
-        "status": { "enum": ["draft", "approved"] },
-        "by": { "type": "string" },
-        "date": { "type": "string" }
+        "status": {
+          "enum": [
+            "draft",
+            "approved"
+          ]
+        },
+        "by": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        }
       }
     },
     "source": {
       "type": "object",
-      "properties": { "generator": { "type": "string" }, "generatedAt": { "type": "string" } }
+      "properties": {
+        "generator": {
+          "type": "string"
+        },
+        "generatedAt": {
+          "type": "string"
+        }
+      }
     },
-    "paragraphs": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/paragraph" } }
+    "paragraphs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/paragraph"
+      }
+    },
+    "mode": {
+      "enum": [
+        "cours",
+        "entrainement"
+      ],
+      "default": "cours",
+      "description": "Same as the chapter mode in index.json. 'entrainement' = practice chapter: lesson = Partie, paragraph = Sous-partie, course blocks optional and NEVER shown, every Sous-partie starts with ≥ 1 QCM, every item has origin."
+    }
   },
   "$defs": {
-    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
     "capacites": {
-      "type": "array", "uniqueItems": true,
+      "type": "array",
+      "uniqueItems": true,
       "description": "Ids of capacités attendues from the official programme (sources-private/programme/*.json), e.g. 2bac.integrale.c3. The id starts with the lesson niveau. tools/validate-courses.mjs checks that every id exists.",
-      "items": { "type": "string", "pattern": "^[a-z0-9]+\\.[a-z0-9]+(-[a-z0-9]+)*\\.c[1-9][0-9]*$" }
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+\\.[a-z0-9]+(-[a-z0-9]+)*\\.c[1-9][0-9]*$"
+      }
     },
     "paragraph": {
       "type": "object",
-      "required": ["id", "number", "title", "blocks", "exercises"],
+      "required": [
+        "id",
+        "number",
+        "title",
+        "exercises"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "number": { "type": "integer", "minimum": 1, "description": "1, 2, 3… in order" },
-        "title": { "type": "string", "minLength": 1 },
-        "blocks": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/block" } },
-        "exercises": { "type": "array", "items": { "$ref": "#/$defs/exercise" } }
-      }
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "number": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "1, 2, 3… in order"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "exercises": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/exercise"
+          }
+        },
+        "problems": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/problem"
+          },
+          "description": "Proof exercises (method + correction shown on request)."
+        }
+      },
+      "description": "blocks are required in 'cours' mode, optional (and never shown) in 'entrainement' mode."
     },
     "block": {
       "oneOf": [
-        { "type": "object", "required": ["type", "text"], "additionalProperties": false,
-          "properties": { "type": { "const": "text" }, "text": { "type": "string", "minLength": 1 } } },
-        { "type": "object", "required": ["type", "variant", "text"], "additionalProperties": false,
-          "properties": { "type": { "const": "box" },
-            "variant": { "enum": ["definition", "theorem", "property", "method", "example", "remark", "warning"] },
-            "title": { "type": "string" }, "text": { "type": "string", "minLength": 1 } } },
-        { "type": "object", "required": ["type", "items"], "additionalProperties": false,
-          "properties": { "type": { "const": "list" }, "items": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } } } },
-        { "type": "object", "required": ["type", "svg"], "additionalProperties": false,
-          "properties": { "type": { "const": "figure" }, "svg": { "type": "string", "pattern": "^\\s*<svg" }, "alt": { "type": "string" } } }
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "text"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "text"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "variant",
+            "text"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "box"
+            },
+            "variant": {
+              "enum": [
+                "definition",
+                "theorem",
+                "property",
+                "method",
+                "example",
+                "remark",
+                "warning"
+              ]
+            },
+            "title": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "items"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "list"
+            },
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "svg"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "figure"
+            },
+            "svg": {
+              "type": "string",
+              "pattern": "^\\s*<svg"
+            },
+            "alt": {
+              "type": "string"
+            }
+          }
+        }
       ]
     },
     "exercise": {
       "type": "object",
-      "required": ["id", "capacites", "difficulty", "question", "options", "answer", "hint", "correction"],
+      "required": [
+        "id",
+        "capacites",
+        "difficulty",
+        "question",
+        "options",
+        "answer",
+        "hint",
+        "correction"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "capacites": { "$ref": "#/$defs/capacites", "minItems": 1 },
-        "difficulty": { "enum": ["easy", "medium", "hard"] },
-        "question": { "type": "string", "minLength": 1 },
-        "figure": { "type": "object", "required": ["svg"], "properties": { "svg": { "type": "string" }, "alt": { "type": "string" } } },
-        "options": {
-          "type": "array", "minItems": 6, "maxItems": 6,
-          "items": { "type": "object", "required": ["id", "text"], "additionalProperties": false,
-            "properties": { "id": { "enum": ["a", "b", "c", "d", "e", "f"] }, "text": { "type": "string", "minLength": 1 } } }
+        "id": {
+          "$ref": "#/$defs/id"
         },
-        "answer": { "enum": ["a", "b", "c", "d", "e", "f"] },
-        "hint": { "type": "string", "minLength": 1 },
-        "correction": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
-        "misconceptions": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Optional: wrong option id → typical mistake (completes « Tu as probablement… »)" },
-        "verify": { "type": "string", "description": "Optional SymPy expression that must be True (checked by tools/verify_math.py)" }
+        "capacites": {
+          "$ref": "#/$defs/capacites",
+          "minItems": 1
+        },
+        "difficulty": {
+          "enum": [
+            "easy",
+            "medium",
+            "hard"
+          ]
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "figure": {
+          "type": "object",
+          "required": [
+            "svg"
+          ],
+          "properties": {
+            "svg": {
+              "type": "string"
+            },
+            "alt": {
+              "type": "string"
+            }
+          }
+        },
+        "options": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "enum": [
+                  "a",
+                  "b",
+                  "c",
+                  "d",
+                  "e",
+                  "f"
+                ]
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "answer": {
+          "enum": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ]
+        },
+        "hint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "correction": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "misconceptions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Optional: wrong option id → typical mistake (completes « Tu as probablement… »)"
+        },
+        "verify": {
+          "type": "string",
+          "description": "Optional SymPy expression that must be True (checked by tools/verify_math.py)"
+        },
+        "origin": {
+          "$ref": "#/$defs/origin"
+        },
+        "review": {
+          "$ref": "#/$defs/review"
+        }
+      }
+    },
+    "origin": {
+      "enum": [
+        "new",
+        "prof"
+      ],
+      "description": "'new' = written for the site (draft until approved), 'prof' = written by the teacher. Questions copied from a PDF are refused."
+    },
+    "review": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "draft",
+            "approved"
+          ]
+        },
+        "by": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        }
+      }
+    },
+    "problem": {
+      "type": "object",
+      "required": [
+        "id",
+        "capacites",
+        "title",
+        "statement",
+        "method",
+        "correction"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "capacites": {
+          "$ref": "#/$defs/capacites",
+          "minItems": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "method": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Proof method, step by step (shown on « Voir la méthode »)"
+        },
+        "correction": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Detailed correction in the teacher's style (▶ Étape, But, {justification})"
+        },
+        "verify": {
+          "type": "string"
+        },
+        "origin": {
+          "$ref": "#/$defs/origin"
+        },
+        "review": {
+          "$ref": "#/$defs/review"
+        }
       }
     }
   }

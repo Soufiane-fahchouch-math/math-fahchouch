@@ -101,6 +101,26 @@ Les **identifiants** (`id`) : minuscules, chiffres et tirets, sans accent (`suit
 
 L'élève : choisit → peut demander l'**indice** → **Valider** → voit juste/faux, l'erreur type et la **correction détaillée**. Les QCM des cours ne comptent pas dans les notes.
 
+## 4 bis. Chapitre d'entraînement (sans texte de cours)
+
+Un chapitre peut être un **chapitre d'entraînement** : l'élève ne lit aucun cours, il s'entraîne directement.
+
+- Dans `index.json`, ajoutez `"mode": "entrainement"` au chapitre. Chaque leçon du chapitre porte aussi `"mode": "entrainement"`.
+- Une **leçon = une Partie** et un **paragraphe = une Sous-partie**.
+- `blocks` est facultatif : s'il existe, il n'est **jamais affiché** (on peut y garder des notes pour l'auteur).
+- Chaque Sous-partie commence par **au moins un QCM** (6 choix a–f, une seule bonne réponse, indice, correction détaillée). Le bouton « Passer » est ajouté automatiquement.
+- `problems` (facultatif) : petits exercices de démonstration, affichés après les QCM :
+  ```json
+  { "id": "sp1-m1", "capacites": ["1bac.applications.c2"], "title": "Montrer qu'une application est injective",
+    "statement": "Soit $f$ … Montrer que $f$ est injective.",
+    "method": ["Soient $x, y \in E$.", "On suppose que $f(x)=f(y)$ …"],
+    "correction": ["▶ Étape 1 : …"], "origin": "new", "review": { "status": "draft" } }
+  ```
+  L'élève voit l'énoncé, puis « Voir la méthode », puis « Voir la correction ».
+- `origin` est **obligatoire** sur chaque QCM et chaque exercice d'un chapitre d'entraînement : `"new"` (écrit pour le site) ou `"prof"` (écrit par le professeur). Une question copiée d'un PDF est refusée : toutes les questions doivent être nouvelles.
+- `review.status` peut être mis sur chaque question : `"draft"` (à relire) ou `"approved"`.
+- `verify` (facultatif) : expression SymPy vraie pour la bonne réponse, vérifiée par `python tools/verify_math.py` (variables `x`, `y`, `n`, `k`).
+
 ## 5. Fiche résumé d'un chapitre (facultatif)
 
 `courses/…/<chapitre>/fiche.json`, et `"fiche": "<chapitre>/fiche.json"` dans le chapitre de `index.json` :

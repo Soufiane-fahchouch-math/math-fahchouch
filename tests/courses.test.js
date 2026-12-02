@@ -173,3 +173,42 @@ describe('courses: capacités of the official programme', () => {
     assert.ok(validateLesson(lesson({ capacites: ['1bac.x.c1'] }), {}, { capacites: index }).some((e) => e.startsWith('leçon:')));
   });
 });
+
+describe('courses: practice chapters (mode entrainement)', () => {
+  const problem = (over = {}) => ({ id: 'p1-m1', capacites: ['1bac.suites.c3'], title: 'Montrer', statement: 'Montrer que $A \subset B$.', method: ['Soit $x \in A$.'], correction: ['▶ Étape 1 : …'], origin: 'new', review: { status: 'draft' }, ...over });
+  const practice = (over = {}) => lesson({
+    mode: 'entrainement',
+    paragraphs: [{ id: 'p1', number: 1, title: 'Sous-partie', exercises: [exercise({ origin: 'new', review: { status: 'draft' } })], problems: [problem()] }],
+    ...over,
+  });
+  test('no course blocks needed; problems counted', () => {
+    assert.deepEqual(validateLesson(practice(), { mode: 'entrainement' }), []);
+    assert.deepEqual(lessonStats(practice()), { paragraphs: 1, exercises: 1, problems: 1 });
+  });
+  test('a cours chapter still needs blocks; lesson mode must match the chapter', () => {
+    const l = practice(); delete l.mode;
+    const e = validateLesson(l, { mode: 'entrainement' }).join('\n');
+    ['aucun bloc de cours', 'mode « cours » ≠ mode du chapitre'].forEach((s) => assert.ok(e.includes(s), s));
+  });
+  test('every Sous-partie starts with a QCM; origin required; PDF copies refused', () => {
+    const l = practice();
+    l.paragraphs[0].exercises[0].origin = 'pdf';
+    l.paragraphs.push({ id: 'p2', number: 2, title: 'Vide', exercises: [] });
+    const e = validateLesson(l).join('\n');
+    ['au moins un QCM', 'origin doit être'].forEach((s) => assert.ok(e.includes(s), s));
+    const l2 = practice(); delete l2.paragraphs[0].exercises[0].origin;
+    assert.ok(validateLesson(l2).some((x) => x.includes('origin manquant')));
+  });
+  test('problem: statement, method, correction, capacités, LaTeX; unique ids with QCMs', () => {
+    const l = practice();
+    l.paragraphs[0].problems = [problem({ id: 'p1-q1', statement: 'Soit $x', method: [], capacites: [] , review: { status: 'ok' } })];
+    const e = validateLesson(l).join('\n');
+    ['id en double', 'LaTeX', 'method manquant', 'capacites vide', 'review.status'].forEach((s) => assert.ok(e.includes(s), s));
+  });
+  test('index: chapter mode is cours or entrainement', () => {
+    const idx = { schema: 'mcf-matiere/1', filiere: 'sm', niveau: '1bac', matiere: 'maths', chapters: [{ id: 'ch', number: 1, mode: 'quiz', title: { fr: 'C' }, lessons: [] }] };
+    assert.ok(validateMatiereIndex(idx).some((e) => e.includes('mode doit être')));
+    idx.chapters[0].mode = 'entrainement';
+    assert.deepEqual(validateMatiereIndex(idx), []);
+  });
+});

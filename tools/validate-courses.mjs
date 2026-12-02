@@ -42,7 +42,7 @@ export function validateCoursesTree(root = ROOT, programmeDir = PROGRAMME_DIR) {
   const errors = []; const warnings = [];
   const programmes = loadProgrammes(programmeDir);
   errors.push(...programmes.errors);
-  const counts = { matieres: 0, chapters: 0, lessons: 0, paragraphs: 0, exercises: 0, fiches: 0, papers: 0 };
+  const counts = { matieres: 0, chapters: 0, lessons: 0, paragraphs: 0, exercises: 0, problems: 0, fiches: 0, papers: 0 };
   const referenced = new Set([join(root, 'catalog.json')]);
   const catalog = readJson(join(root, 'catalog.json'), errors);
   if (!catalog) return { errors, warnings, counts };
@@ -68,8 +68,8 @@ export function validateCoursesTree(root = ROOT, programmeDir = PROGRAMME_DIR) {
         if (!lesson) continue;
         counts.lessons += 1;
         const st = lessonStats(lesson);
-        counts.paragraphs += st.paragraphs; counts.exercises += st.exercises;
-        errors.push(...validateLesson(lesson, { filiere: filiere.id, niveau: niveau.id, matiere: matiere.id, chapter: ch.id, id: l.id }, progFor(programmes.byKey, filiere.id, matiere.id)).map((e) => `${rel}: ${e}`));
+        counts.paragraphs += st.paragraphs; counts.exercises += st.exercises; counts.problems += st.problems || 0;
+        errors.push(...validateLesson(lesson, { filiere: filiere.id, niveau: niveau.id, matiere: matiere.id, chapter: ch.id, id: l.id, mode: ch.mode ?? 'cours' }, progFor(programmes.byKey, filiere.id, matiere.id)).map((e) => `${rel}: ${e}`));
         if (lesson.review?.status !== 'approved') warnings.push(`${rel}: brouillon (review.status = draft) — affiché avec la mention « en relecture »`);
       }
       if (ch.fiche) {
@@ -156,6 +156,6 @@ if (process.argv[1] && process.argv[1].endsWith('validate-courses.mjs')) {
     process.exit(1);
   }
   console.log(counts
-    ? `✓ Cours valides : ${counts.matieres} matière(s), ${counts.chapters} chapitre(s), ${counts.lessons} leçon(s), ${counts.paragraphs} §, ${counts.exercises} QCM, ${counts.fiches} fiche(s), ${counts.papers} sujet(s) type bac, ${counts.resources} ressource(s).`
+    ? `✓ Cours valides : ${counts.matieres} matière(s), ${counts.chapters} chapitre(s), ${counts.lessons} leçon(s), ${counts.paragraphs} §, ${counts.exercises} QCM, ${counts.problems} exercice(s) de méthode, ${counts.fiches} fiche(s), ${counts.papers} sujet(s) type bac, ${counts.resources} ressource(s).`
     : '✓ Fichier valide.');
 }

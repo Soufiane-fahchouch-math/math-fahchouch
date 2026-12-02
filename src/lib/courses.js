@@ -23,6 +23,13 @@ export const BLOCK_TYPES = ['text', 'box', 'list', 'figure'];
 export const BOX_VARIANTS = ['definition', 'theorem', 'property', 'method', 'example', 'remark', 'warning'];
 export const DIFFICULTIES = ['easy', 'medium', 'hard'];
 export const OPTIONS_PER_EXERCISE = 6;
+/** Chapter modes: 'cours' = paragraphs show course blocks; 'entrainement' = practice only
+ *  (lesson = Partie, paragraph = Sous-partie, course blocks optional and never shown). */
+export const CHAPTER_MODES = ['cours', 'entrainement'];
+/** Where a question comes from. Every question must be NEW (never copied from a PDF):
+ *  'new' = written for the site (draft until the teacher approves), 'prof' = written by the teacher himself. */
+export const ORIGINS = ['new', 'prof'];
+const REVIEW = ['draft', 'approved'];
 const ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const LANGS = ['fr', 'en', 'ar'];
 
@@ -96,6 +103,7 @@ export function validateMatiereIndex(idx, { filiere, niveau, matiere } = {}) {
     checkIdUnique(c.id, seenC, wc, errors);
     checkLabel(c.title, `${wc}.title`, errors);
     if (!Number.isInteger(c.number)) errors.push(`${wc}: number entier manquant`);
+    if (c.mode !== undefined && !CHAPTER_MODES.includes(c.mode)) errors.push(`${wc}: mode doit être ${CHAPTER_MODES.join(' ou ')}`);
     const seenL = new Set();
     (c.lessons || []).forEach((l, j) => {
       const wl = `${wc}.leçon[${j}]`;
@@ -144,6 +152,34 @@ export function validateExercise(ex, where, prog = {}) {
     });
   }
   if (ex.figure !== undefined && ex.figure !== null) checkSvg(ex.figure?.svg ?? ex.figure, `${where}.figure`, errors);
+  checkOriginReview(ex, where, errors, prog.practice);
+  return errors;
+}
+
+/** origin (required in practice chapters) + optional per-item review status. */
+function checkOriginReview(item, where, errors, required) {
+  if (item.origin === undefined) { if (required) errors.push(`${where}: origin manquant (« new » ou « prof » ; jamais une question copiée d'un PDF)`); }
+  else if (!ORIGINS.includes(item.origin)) errors.push(`${where}: origin doit être ${ORIGINS.join(' ou ')} (les questions copiées d'un PDF sont refusées)`);
+  if (item.review !== undefined && !REVIEW.includes(item.review?.status)) errors.push(`${where}: review.status doit être draft ou approved`);
+}
+
+/**
+ * Proof exercise ("exercice de méthode") under a Sous-partie: statement,
+ * method steps (shown on request) and detailed correction (shown on request).
+ */
+export function validateProblem(pb, where, prog = {}) {
+  const errors = [];
+  if (!isObj(pb)) return [`${where}: exercice illisible`];
+  errors.push(...checkCapacites(pb.capacites, { where, required: true, index: prog.capacites, niveau: prog.niveau }));
+  if (!nonEmpty(pb.title)) errors.push(`${where}: title manquant`);
+  if (!nonEmpty(pb.statement)) errors.push(`${where}: statement (énoncé) manquant`);
+  checkMath(pb.title, `${where}.title`, errors);
+  checkMath(pb.statement, `${where}.statement`, errors);
+  for (const k of ['method', 'correction']) {
+    if (!Array.isArray(pb[k]) || !pb[k].length || !pb[k].every(nonEmpty)) errors.push(`${where}: ${k} manquant (liste d'étapes)`);
+    (pb[k] || []).forEach((s, i) => checkMath(s, `${where}.${k}[${i}]`, errors));
+  }
+  checkOriginReview(pb, where, errors, prog.practice);
   return errors;
 }
 
@@ -164,10 +200,14 @@ function validateBlock(b, where) {
   return errors;
 }
 
-export function validateLesson(lesson, { filiere, niveau, matiere, chapter, id } = {}, prog = {}) {
+export function validateLesson(lesson, { filiere, niveau, matiere, chapter, id, mode } = {}, prog = {}) {
   const errors = [];
   if (!isObj(lesson) || lesson.schema !== SCHEMAS.lesson) return [`leçon: schema doit être « ${SCHEMAS.lesson} »`];
   const expect = { filiere, niveau, matiere, chapter, id };
+  const lessonMode = lesson.mode ?? 'cours';
+  if (!CHAPTER_MODES.includes(lessonMode)) errors.push(`leçon: mode doit être ${CHAPTER_MODES.join(' ou ')}`);
+  if (mode && lessonMode !== mode) errors.push(`leçon: mode « ${lessonMode} » ≠ mode du chapitre « ${mode} »`);
+  const practice = lessonMode === 'entrainement';
   Object.entries(expect).forEach(([k, v]) => { if (v && lesson[k] !== v) errors.push(`leçon: ${k} « ${lesson[k]} » ≠ attendu « ${v} »`); });
   if (!ID_RE.test(lesson.id || '')) errors.push('leçon: id invalide');
   if (!LANGS.includes(lesson.language)) errors.push(`leçon: language doit être ${LANGS.join(', ')}`);
@@ -175,7 +215,7 @@ export function validateLesson(lesson, { filiere, niveau, matiere, chapter, id }
   checkMath(lesson.title, 'leçon.title', errors);
   if (lesson.objectives !== undefined && (!Array.isArray(lesson.objectives) || !lesson.objectives.every(nonEmpty))) errors.push('leçon: objectives doit être une liste de textes');
   if (lesson.review !== undefined && !['draft', 'approved'].includes(lesson.review?.status)) errors.push('leçon: review.status doit être draft ou approved');
-  const lp = { capacites: prog.capacites ?? null, niveau: lesson.niveau };
+  const lp = { capacites: prog.capacites ?? null, niveau: lesson.niveau, practice };
   errors.push(...checkCapacites(lesson.capacites, { where: 'leçon', index: lp.capacites, niveau: lp.niveau }));
   const paras = Array.isArray(lesson.paragraphs) ? lesson.paragraphs : [];
   if (!paras.length) errors.push('leçon: aucun paragraphe');
@@ -187,13 +227,21 @@ export function validateLesson(lesson, { filiere, niveau, matiere, chapter, id }
     if (p.number !== i + 1) errors.push(`${wp}: number doit être ${i + 1}`);
     if (!nonEmpty(p.title)) errors.push(`${wp}: title manquant`);
     checkMath(p.title, `${wp}.title`, errors);
-    if (!Array.isArray(p.blocks) || !p.blocks.length) errors.push(`${wp}: aucun bloc de cours`);
-    (p.blocks || []).forEach((b, j) => errors.push(...validateBlock(b, `${wp}.bloc[${j + 1}]`)));
+    if (!practice && (!Array.isArray(p.blocks) || !p.blocks.length)) errors.push(`${wp}: aucun bloc de cours`);
+    if (p.blocks !== undefined && !Array.isArray(p.blocks)) errors.push(`${wp}: blocks doit être une liste`);
+    (Array.isArray(p.blocks) ? p.blocks : []).forEach((b, j) => errors.push(...validateBlock(b, `${wp}.bloc[${j + 1}]`)));
     if (!Array.isArray(p.exercises)) errors.push(`${wp}: exercises doit être une liste (même vide)`);
+    else if (practice && !p.exercises.length) errors.push(`${wp}: une sous-partie d'entraînement commence par au moins un QCM`);
     (p.exercises || []).forEach((ex, j) => {
       const we = `${wp}.exercice[${j + 1}]`;
       checkIdUnique(ex?.id, seenEx, we, errors);
       errors.push(...validateExercise(ex, we, lp));
+    });
+    if (p.problems !== undefined && !Array.isArray(p.problems)) errors.push(`${wp}: problems doit être une liste`);
+    (Array.isArray(p.problems) ? p.problems : []).forEach((pb, j) => {
+      const we = `${wp}.méthode[${j + 1}]`;
+      checkIdUnique(pb?.id, seenEx, we, errors);
+      errors.push(...validateProblem(pb, we, lp));
     });
   });
   return errors;
@@ -295,5 +343,7 @@ export function paperStats(paper) {
 /** Counts used by the UI (lesson size). */
 export function lessonStats(lesson) {
   const paragraphs = lesson.paragraphs || [];
-  return { paragraphs: paragraphs.length, exercises: paragraphs.reduce((n, p) => n + (p.exercises || []).length, 0) };
+  const stats = { paragraphs: paragraphs.length, exercises: paragraphs.reduce((n, p) => n + (p.exercises || []).length, 0) };
+  const problems = paragraphs.reduce((n, p) => n + (p.problems || []).length, 0);
+  return problems ? { ...stats, problems } : stats;
 }
