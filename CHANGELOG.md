@@ -31,6 +31,13 @@ Toutes les modifications notables du projet. Format : date — résumé.
 
 ## [Unreleased]
 
+### 2026-12-02 — Partie 2 (Applications) : audit et améliorations des brouillons
+- La Partie 2 était déjà écrite (`drafts/`, jamais publiée). Audit : style de la Partie 1, 6 choix, indice, correction, `verify` SymPy. Tout reste `draft` (0 question approuvée).
+- +2 QCM : `p2-2-q5` (f(A∩B) ≠ f(A)∩f(B), exemple x²), `p2-3-q5` (image réciproque quand B contient des valeurs négatives). Partie 2 : 14 QCM + 2 exercices de méthode.
+- +14 notes d'erreur fréquente sur des options fausses qui n'en avaient pas ; `p2-1-q1` a maintenant une vérification SymPy (domaine de définition).
+- `tools/verify_math.py` : `continuous_domain` disponible dans les expressions `verify`.
+- Parties 3, 4 et Devoirs : pas touchés.
+
 ### 2026-12-02 — phase A : navigation, cadenas, approbation question par question
 - **Navigation** : Accueil (niveaux) → Niveau (semestres) → Semestre (Entraînement / Contrôle démo) → chapitres du semestre → chapitre → Partie / Sous-partie. Nouveaux écrans `semestre.js`, `soon.js` ; routes `/niveau/:f/:n/:s`, `/niveau/:f/:n/:s/entrainement`, `/controle/:f/:n/:s`.
 - **Cadenas en données** : `"locked": true` sur un niveau ou un semestre (`courses/catalog.json`) ; `"semestre"` sur chaque chapitre d'entraînement (`index.json`). Validateur, tests, guide `GUIDE_COURS.md` §3 bis.

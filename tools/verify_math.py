@@ -20,8 +20,9 @@ ROOT = Path(__file__).resolve().parent.parent
 x, n, k = sympy.symbols("x n k", real=True)
 y = sympy.Symbol("y", real=True)
 NAMESPACE = {name: getattr(sympy, name) for name in dir(sympy) if not name.startswith("_")}
-from sympy.calculus.util import function_range  # noqa: E402
+from sympy.calculus.util import continuous_domain, function_range  # noqa: E402
 NAMESPACE["function_range"] = function_range
+NAMESPACE["continuous_domain"] = continuous_domain
 NAMESPACE.update({"x": x, "y": y, "n": n, "k": k, "len": len, "range": range})
 MINI_BANK_SIZE = {"easy": 3, "medium": 4, "hard": 5}
 

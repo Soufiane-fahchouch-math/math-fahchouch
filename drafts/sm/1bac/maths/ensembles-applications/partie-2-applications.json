@@ -75,7 +75,8 @@
           "origin": "new",
           "review": {
             "status": "draft"
-          }
+          },
+          "verify": "continuous_domain(x**2 - 5*x, x, S.Reals) == S.Reals and continuous_domain(1/(x - 2), x, S.Reals) != S.Reals and continuous_domain(sqrt(x - 1), x, S.Reals) != S.Reals and continuous_domain(x/(x**2 - 9), x, S.Reals) != S.Reals and continuous_domain(sqrt(4 - x**2), x, S.Reals) != S.Reals and continuous_domain(tan(x), x, S.Reals) != S.Reals"
         },
         {
           "id": "p2-1-q2",
@@ -124,7 +125,8 @@
             "a": "$h$ n'a pas le même ensemble de départ : $\\mathbb{R}^+\\neq\\mathbb{R}$.",
             "b": "Développe : $(x+1)^2-(x-1)^2=4x$, donc $f$ et $g$ ont la même expression.",
             "d": "Développe : $(x+1)^2-(x-1)^2=4x$.",
-            "e": "Même expression ne suffit pas : $g$ et $h$ n'ont pas le même ensemble de départ."
+            "e": "Même expression ne suffit pas : $g$ et $h$ n'ont pas le même ensemble de départ.",
+            "f": "Développe : $f(x)=4x=g(x)$, donc $f$ et $g$ sont égales."
           },
           "verify": "expand((x + 1)**2 - (x - 1)**2 - 4*x) == 0",
           "origin": "new",
@@ -177,7 +179,10 @@
           ],
           "misconceptions": {
             "a": "Pour $x\\le 2$, $2x-4\\le 0$ : $|2x-4|=4-2x$, pas $2x-4$.",
-            "d": "Attention au signe : $4-2x+x=4-x$, pas $4-3x$."
+            "d": "Attention au signe : $4-2x+x=4-x$, pas $4-3x$.",
+            "c": "Le signe est faux : pour $x\\le2$, $|2x-4|=4-2x$, donc $x$ s'ajoute avec $+$ et non $4+x$.",
+            "e": "Tu as pris $|2x-4|=-2x-4$ : $-(2x-4)=-2x+4$.",
+            "f": "Ce serait pour $x\\ge2$ ; ici $2x-4\\le0$."
           },
           "verify": "FiniteSet(*[Abs(2*t - 4) + t - (4 - t) for t in [-5, -1, 0, 1, 2]]) == FiniteSet(0)",
           "origin": "new",
@@ -229,7 +234,10 @@
           ],
           "misconceptions": {
             "b": "$x^2+5x+6=(x+2)(x+3)$ : après simplification il reste $x+3$.",
-            "d": "On a oublié de diviser par $x+2$ : $h(1)=12$ mais $f(1)=4$."
+            "d": "On a oublié de diviser par $x+2$ : $h(1)=12$ mais $f(1)=4$.",
+            "c": "Après simplification il reste $x+3$ : le signe de $3$ est $+$.",
+            "e": "$6=2\times3$ est le produit des racines, pas ce qui reste après simplification.",
+            "f": "Pour $x\neq-2$, $f(x)=x+3$ : le coefficient de $x$ est $1$."
           },
           "verify": "cancel((x**2 + 5*x + 6)/(x + 2)) == x + 3",
           "origin": "new",
@@ -286,7 +294,9 @@
           "misconceptions": {
             "a": "$f(A)$ contient les images, pas les éléments de $A$.",
             "b": "Tu as oublié l'image de $1$ : $f(1)=2$.",
-            "c": "Ce sont les images par $x\\mapsto3x+1$ : attention au signe."
+            "c": "Ce sont les images par $x\\mapsto3x+1$ : attention au signe.",
+            "d": "Tu as calculé $f(x)=3x+1$ : $f(0)=-1$, pas $1$.",
+            "e": "Tu as ajouté $1$ au lieu de le retrancher : $f(0)=-1$."
           },
           "verify": "imageset(Lambda(x, 3*x - 1), FiniteSet(0, 1, 2)) == FiniteSet(-1, 2, 5)",
           "origin": "new",
@@ -339,7 +349,9 @@
           "misconceptions": {
             "a": "Ce n'est pas $[f(1);f(4)]$ : $f$ n'est pas monotone sur $[1;4]$, son minimum $-4$ est atteint en $2$.",
             "b": "$f(4)=0$ : le maximum est $0$.",
-            "f": "On n'obtient pas seulement $f(1)$ et $f(4)$ : toutes les images des réels de $[1;4]$."
+            "f": "On n'obtient pas seulement $f(1)$ et $f(4)$ : toutes les images des réels de $[1;4]$.",
+            "c": "$[1;4]$ est l'intervalle de départ $A$, pas $f(A)$.",
+            "d": "$f(4)=0$ : les images sont majorées, ce n'est pas $[-4;+\\infty[$."
           },
           "verify": "function_range(x**2 - 4*x, x, Interval(1, 4)) == Interval(-4, 0)",
           "origin": "new",
@@ -393,7 +405,9 @@
           "misconceptions": {
             "a": "$[f(0);f(-3)]=[1;4]$ oublie que $f(-1)=0$ : on ne peut pas élever au carré un encadrement qui contient $0$.",
             "c": "$[-2;1]$ est l'encadrement de $x+1$, pas de $(x+1)^2$.",
-            "f": "$0=f(-1)$ est atteint : $0\\in f([-3;0])$."
+            "f": "$0=f(-1)$ est atteint : $0\\in f([-3;0])$.",
+            "b": "Tu as calculé $f([-1;0])$ seulement ; $f(-3)=4$ est aussi atteint.",
+            "e": "$9=(-3)^2$ : on élève $-3$ au carré, mais $f(-3)=(-3+1)^2=4$."
           },
           "verify": "function_range((x + 1)**2, x, Interval(-3, 0)) == Interval(0, 4)",
           "origin": "new",
@@ -447,9 +461,66 @@
             "a": "$f(x)\\le 1$ pour tout $x$ car $1-f(x)=\\frac{(x-1)^2}{x^2+1}\\ge0$.",
             "b": "$1=f(1)$ et $-1=f(-1)$ sont atteints.",
             "d": "$f(-1)=-1$ : les images négatives existent.",
-            "f": "$0=f(0)$."
+            "f": "$0=f(0)$.",
+            "e": "$f(1)=1$ est le maximum : $2x\\le x^2+1$ car $(x-1)^2\\ge0$."
           },
           "verify": "function_range(2*x/(x**2 + 1), x, S.Reals) == Interval(-1, 1)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "p2-2-q5",
+          "capacites": [
+            "1bac.applications.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f:\\mathbb{R}\to\\mathbb{R}$, $f(x)=x^2$, $A=[-2;0]$ et $B=[0;2]$. Quelle ligne donne correctement $f(A\\cap B)$ et $f(A)\\cap f(B)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f(A\\cap B)=\\{0\\}$ et $f(A)\\cap f(B)=\\{0\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$f(A\\cap B)=[0;4]$ et $f(A)\\cap f(B)=\\{0\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$f(A\\cap B)=\\emptyset$ et $f(A)\\cap f(B)=[0;4]$"
+            },
+            {
+              "id": "d",
+              "text": "$f(A\\cap B)=[0;4]$ et $f(A)\\cap f(B)=[0;4]$"
+            },
+            {
+              "id": "e",
+              "text": "$f(A\\cap B)=\\{0\\}$ et $f(A)\\cap f(B)=[0;4]$"
+            },
+            {
+              "id": "f",
+              "text": "$f(A\\cap B)=\\{0;4\\}$ et $f(A)\\cap f(B)=[0;4]$"
+            }
+          ],
+          "answer": "e",
+          "hint": "Calcule d'abord $A\\cap B$, puis $f(A)$ et $f(B)$ séparément.",
+          "correction": [
+            "On a : $A\\cap B=[-2;0]\\cap[0;2]=\\{0\\}$",
+            "Alors : $f(A\\cap B)=\\{f(0)\\}=\\{0\\}$",
+            "Soit $x\\in[-2;0]$ : $0\\le x^2\\le 4$, et tout $y\\in[0;4]$ a l'antécédent $-\\sqrt y\\in[-2;0]$. Donc $f(A)=[0;4]$",
+            "De même, avec l'antécédent $\\sqrt y\\in[0;2]$ : $f(B)=[0;4]$",
+            "Alors : $f(A)\\cap f(B)=[0;4]$",
+            "Donc : $\boxed{f(A\\cap B)=\\{0\\} \text{ et } f(A)\\cap f(B)=[0;4]}$ $\\quad\\{\text{ici } f(A\\cap B)\neq f(A)\\cap f(B)\\}$"
+          ],
+          "misconceptions": {
+            "a": "Tu as supposé $f(A)\\cap f(B)=f(A\\cap B)$ : $f(-2)=f(2)=4$ donne des éléments communs à $f(A)$ et $f(B)$ sans antécédent commun.",
+            "b": "Tu as inversé les deux ensembles.",
+            "c": "$A\\cap B=\\{0\\}$ n'est pas vide : $f(A\\cap B)=\\{0\\}$.",
+            "d": "$f(A\\cap B)$ est l'image de $\\{0\\}$ seulement, pas de $[-2;2]$.",
+            "f": "$A\\cap B=\\{0\\}$ : on ne prend l'image que de $0$."
+          },
+          "verify": "imageset(Lambda(x, x**2), Intersection(Interval(-2, 0), Interval(0, 2))) == FiniteSet(0) and Intersection(function_range(x**2, x, Interval(-2, 0)), function_range(x**2, x, Interval(0, 2))) == Interval(0, 4)",
           "origin": "new",
           "review": {
             "status": "draft"
@@ -649,7 +720,9 @@
           "misconceptions": {
             "a": "$f(-1)=-1$, pas $-2$ : $-1$ est l'antécédent de $-1$.",
             "b": "$\\{0;-2\\}$ est l'ensemble des antécédents de $0$.",
-            "c": "$f(-2)=0\\neq-2$."
+            "c": "$f(-2)=0\\neq-2$.",
+            "d": "$f(1)=3$, pas $-2$.",
+            "e": "$f(x)=-2$ n'a aucune solution : $\\mathbb{R}$ serait l'ensemble des antécédents de tout réel."
           },
           "verify": "solveset(x**2 + 2*x + 2, x, S.Reals) == S.EmptySet",
           "origin": "new",
@@ -702,9 +775,66 @@
           "misconceptions": {
             "a": "Tu as oublié les réels $x<1$ : $f(0)=1\\in[0;2]$.",
             "b": "$[0;2]$ est l'ensemble d'arrivée considéré ; on cherche les antécédents.",
-            "f": "Les inégalités sont larges : $f(-1)=f(3)=2\\in[0;2]$."
+            "f": "Les inégalités sont larges : $f(-1)=f(3)=2\\in[0;2]$.",
+            "c": "Centre faux : $|x-1|\\le2$ donne $x-1\\in[-2;2]$, donc $x\\in[-1;3]$.",
+            "d": "Tu n'as gardé que $f(x)\\in[0;1]$ ou $x\\in[0;1]$ : $f(3)=2\\in[0;2]$ aussi."
           },
           "verify": "solveset(Abs(x - 1) <= 2, x, S.Reals) == Interval(-1, 3)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "p2-3-q5",
+          "capacites": [
+            "1bac.applications.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f:\\mathbb{R}\to\\mathbb{R}$, $f(x)=x^2$. Déterminer $f^{-1}([-1;4])$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$[-1;2]$"
+            },
+            {
+              "id": "b",
+              "text": "$[0;2]$"
+            },
+            {
+              "id": "c",
+              "text": "$[-1;4]$"
+            },
+            {
+              "id": "d",
+              "text": "$[0;4]$"
+            },
+            {
+              "id": "e",
+              "text": "$[-2;2]$"
+            },
+            {
+              "id": "f",
+              "text": "$\\emptyset$"
+            }
+          ],
+          "answer": "e",
+          "hint": "$x\\in f^{-1}([-1;4]) \\iff -1\\le x^2\\le 4$ : la première inégalité est-elle une vraie condition ?",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "$x\\in f^{-1}([-1;4]) \\iff -1\\le x^2\\le 4$ $\\quad\\{f(x)=x^2\\}$",
+            "$\\iff x^2\\le 4$ $\\quad\\{x^2\\ge 0>-1 \text{ pour tout } x\\}$",
+            "$\\iff |x|\\le 2 \\iff -2\\le x\\le 2$",
+            "Donc : $\boxed{f^{-1}([-1;4])=[-2;2]}$"
+          ],
+          "misconceptions": {
+            "a": "Tu as gardé $-1$ comme borne de $x$ : la condition $-1\\le x^2$ est toujours vraie et ne limite pas $x$.",
+            "b": "Tu as oublié les négatifs : $f(-2)=4\\in[-1;4]$.",
+            "c": "$[-1;4]$ est la partie $B$ elle-même : on cherche les antécédents de ses éléments.",
+            "d": "$[0;4]=f([-2;2])$ est une image directe, pas l'image réciproque.",
+            "f": "$f(0)=0\\in[-1;4]$ : l'image réciproque n'est pas vide."
+          },
+          "verify": "Intersection(solveset(x**2 >= -1, x, S.Reals), solveset(x**2 <= 4, x, S.Reals)) == Interval(-2, 2)",
           "origin": "new",
           "review": {
             "status": "draft"
