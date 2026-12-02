@@ -1,5 +1,5 @@
 import { describe, test, assert } from './harness.js';
-import { validateCatalog, validateMatiereIndex, validateLesson, validateExercise, validateFiche, listMatieres, lessonStats, isLocked, semestresOf, chaptersOfSemestre, approvedOnly, paraCount } from '../src/lib/courses.js';
+import { validateCatalog, validateMatiereIndex, validateLesson, validateExercise, validateFiche, listMatieres, lessonStats, isLocked, isControleLocked, semestresOf, chaptersOfSemestre, approvedOnly, paraCount } from '../src/lib/courses.js';
 
 const opt = (ids = 'abcdef') => ids.split('').map((id, i) => ({ id, text: `$${i + 1}$` }));
 const exercise = (over = {}) => ({ id: 'p1-q1', capacites: ['1bac.suites.c3'], difficulty: 'easy', question: 'Combien ?', options: opt(), answer: 'a', hint: 'Indice', correction: ['Étape'], ...over });
@@ -227,6 +227,11 @@ describe('courses: locks and semesters are data', () => {
     assert.ok(validateCatalog(c).some((e) => e.includes('locked doit être true ou false')));
     const d = cat(); d.filieres[0].niveaux[0].semestres[1].id = 's1';
     assert.ok(validateCatalog(d).some((e) => e.includes('double')));
+  });
+  test('isControleLocked closes only the Contrôle card of a semester', () => {
+    assert.equal(isControleLocked({ id: 's1', controleLocked: true }), true);
+    assert.equal(isControleLocked({ id: 's1' }), false);
+    assert.equal(isLocked({ id: 's1', controleLocked: true }), false);
   });
   test('isLocked / semestresOf / chaptersOfSemestre', () => {
     const niv = cat().filieres[0].niveaux;

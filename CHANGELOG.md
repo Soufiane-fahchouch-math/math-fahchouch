@@ -31,6 +31,9 @@ Toutes les modifications notables du projet. Format : date — résumé.
 
 ## [Unreleased]
 
+### 2026-12-02 — Contrôle verrouillé
+- `"controleLocked": true` sur un semestre (`courses/catalog.json`) : la carte Contrôle devient grisée avec cadenas et « Bientôt disponible », non cliquable ; l'adresse directe `#/controle/…` affiche aussi « Bientôt disponible ». Activé pour le Semestre 1 de 1ère Bac SM (et 2ème Bac SM). Retirer la ligne pour rouvrir la démo (code `DEMO`). Service worker `mcf-v13`.
+
 ### 2026-12-02 — Partie 2 (Applications) : audit et améliorations des brouillons
 - La Partie 2 était déjà écrite (`drafts/`, jamais publiée). Audit : style de la Partie 1, 6 choix, indice, correction, `verify` SymPy. Tout reste `draft` (0 question approuvée).
 - +2 QCM : `p2-2-q5` (f(A∩B) ≠ f(A)∩f(B), exemple x²), `p2-3-q5` (image réciproque quand B contient des valeurs négatives). Partie 2 : 14 QCM + 2 exercices de méthode.

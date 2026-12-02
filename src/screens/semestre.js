@@ -7,7 +7,7 @@ import { icon } from '../ui/icons.js';
 import { t } from '../i18n/i18n.js';
 import { badge, notice, emptyState } from '../ui/components.js';
 import { loadMatiere } from '../courses/repo.js';
-import { isLocked, chaptersOfSemestre } from '../lib/courses.js';
+import { isLocked, isControleLocked, chaptersOfSemestre } from '../lib/courses.js';
 import { breadcrumb, label } from './courses.js';
 import { levelInfo } from './niveau.js';
 import { soonPage } from './soon.js';
@@ -47,11 +47,17 @@ async function renderCards({ f, n, s }, niv, sem) {
     h('div', null, h('h1', null, label(sem.label)), h('p', { class: 'muted' }, label(niv.label))),
     h('div', { class: 'grid-2 home-entries' },
       train,
-      h('a', { class: 'card card-lg card-link entry', href: `#/controle/${f}/${n}/${s}` },
-        h('span', { class: 'icon-tile accent' }, icon('lock')),
-        h('h2', null, t('level.examTitle'), ' ', badge(t('level.demo'), 'warning')),
-        h('p', null, t('level.examText')),
-        h('span', { class: 'btn btn-outline' }, t('level.examCta'), icon('arrowRight')))));
+      isControleLocked(sem)
+        ? h('div', { class: 'card card-lg entry is-disabled', 'aria-disabled': 'true' },
+          h('span', { class: 'icon-tile accent' }, icon('lock')),
+          h('h2', null, t('level.examTitle')),
+          h('p', null, t('level.soonText')),
+          badge(t('level.soon'), '', 'lock'))
+        : h('a', { class: 'card card-lg card-link entry', href: `#/controle/${f}/${n}/${s}` },
+          h('span', { class: 'icon-tile accent' }, icon('lock')),
+          h('h2', null, t('level.examTitle'), ' ', badge(t('level.demo'), 'warning')),
+          h('p', null, t('level.examText')),
+          h('span', { class: 'btn btn-outline' }, t('level.examCta'), icon('arrowRight')))));
 }
 
 async function renderTraining({ f, n, s }, niv, sem) {

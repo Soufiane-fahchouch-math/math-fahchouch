@@ -114,6 +114,8 @@ export const paraCount = (p) => (p.exercises || []).length + (p.problems || []).
 // ── locks & semesters (data, not code) ──────────────────────
 /** A level or a semester with "locked": true is shown with a padlock and « Bientôt disponible », and cannot be opened. */
 export const isLocked = (x) => x?.locked === true;
+/** A semester with "controleLocked": true keeps its Contrôle card closed (padlock + « Bientôt disponible »). */
+export const isControleLocked = (sem) => sem?.controleLocked === true;
 export const semestresOf = (niveau) => (Array.isArray(niveau?.semestres) ? niveau.semestres : []);
 /** Practice chapters of one semester (field "semestre" of each chapter in index.json). */
 export const chaptersOfSemestre = (idx, semestreId) => (idx?.chapters || [])

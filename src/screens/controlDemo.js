@@ -10,7 +10,7 @@ import { breadcrumb, label } from './courses.js';
 import { levelInfo } from './niveau.js';
 import { semesterHref } from './semestre.js';
 import { soonPage } from './soon.js';
-import { isLocked } from '../lib/courses.js';
+import { isLocked, isControleLocked } from '../lib/courses.js';
 import { DEMO_CODE, isDemoCode } from '../lib/controlDemo.js';
 
 let currentTitle = '';
@@ -20,7 +20,7 @@ export async function render({ params }) {
   const { f, n, s } = params;
   const { niv, sem } = await levelInfo(f, n, s);
   currentTitle = `${t('level.examTitle')} · ${label(niv.label)}`;
-  if (isLocked(niv) || isLocked(sem)) return soonPage({ titleText: `${label(niv.label)} · ${label(sem.label)}` });
+  if (isLocked(niv) || isLocked(sem) || isControleLocked(sem)) return soonPage({ titleText: `${label(niv.label)} · ${label(sem.label)}` });
   const back = semesterHref(f, n, s);
   const out = h('div', { 'aria-live': 'polite' });
   const codeField = field({ label: t('control.codeLabel'), name: 'code', hint: t('control.codeHint', { code: DEMO_CODE }), autocomplete: 'off', attrs: { autocapitalize: 'characters', spellcheck: 'false' } });

@@ -1,6 +1,6 @@
 {
   "schema": "mcf-catalog/1",
-  "_note": "Course catalogue: Filière → Niveau → Matière. To add a subject or a level, add an entry here and its index.json file. No code change. Guide: docs/GUIDE_COURS.md Lock a level or a semester with \"locked\": true (padlock, « Bientôt disponible », not clickable); remove it to open.",
+  "_note": "Course catalogue: Filière → Niveau → Matière. To add a subject or a level, add an entry here and its index.json file. No code change. Guide: docs/GUIDE_COURS.md Lock a level or a semester with \"locked\": true (padlock, « Bientôt disponible », not clickable); remove it to open. \"controleLocked\": true on a semester closes only its Contrôle card.",
   "filieres": [
     {
       "id": "sm",
@@ -21,7 +21,8 @@
               "label": {
                 "fr": "Semestre 1",
                 "en": "Semester 1"
-              }
+              },
+              "controleLocked": true
             },
             {
               "id": "s2",
@@ -57,7 +58,8 @@
               "label": {
                 "fr": "Semestre 1",
                 "en": "Semester 1"
-              }
+              },
+              "controleLocked": true
             },
             {
               "id": "s2",
