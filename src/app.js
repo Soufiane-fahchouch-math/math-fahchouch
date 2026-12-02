@@ -7,6 +7,7 @@ import { confirmDialog, toast } from './ui/components.js';
 import { getApi, isDemo, unavailableApi } from './api/index.js';
 import { startRouter } from './router.js';
 import { SETTINGS } from './config/settings.js';
+import { resourcesLocked, resourcesLink } from './screens/resources.js';
 
 initLang();
 applyTheme();
@@ -19,13 +20,14 @@ const outlet = document.getElementById('main');
 const footer = document.getElementById('app-footer');
 
 /** Footer: teacher name · Ressources · « Signaler une erreur » (e-mail from settings.js, one value). */
-function renderFooter() {
+async function renderFooter() {
   if (!footer) return;
   const { name, email } = SETTINGS.site.author;
+  const locked = await resourcesLocked();
   footer.setAttribute('aria-label', t('footer.label'));
   clear(footer).append(h('div', { class: 'container wide row footer-row' },
     h('span', null, `© ${new Date().getFullYear()} ${name}`),
-    h('a', { href: '#/ressources' }, t('footer.resources')),
+    resourcesLink(locked, { text: t('footer.resources') }),
     email ? h('a', { href: `mailto:${email}?subject=${encodeURIComponent(t('footer.reportSubject', { site: SETTINGS.site.name }))}` }, t('footer.report')) : null));
 }
 

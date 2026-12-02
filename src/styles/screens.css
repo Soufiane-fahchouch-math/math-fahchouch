@@ -273,3 +273,7 @@
 .app-footer .footer-row { gap: 16px; flex-wrap: wrap; justify-content: center; }
 .app-footer a { color: inherit; }
 .training-report { font-size: .85rem; }
+
+/* Locked link (Ressources "locked": true): padlock, not clickable */
+.is-locked-link { display: inline-flex; align-items: center; gap: 4px; opacity: .75; cursor: not-allowed; }
+.is-locked-link small { font-size: .8em; }

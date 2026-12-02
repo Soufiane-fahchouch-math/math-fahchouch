@@ -1,6 +1,7 @@
 {
   "schema": "mcf-ressources/1",
-  "_note": "PDF documents and devoirs maison. One entry per resource. File in the repo (resources/files/...) OR a Google Drive link (url). PUBLIC: never put exam questions or exam answers here. Guide: docs/GUIDE_RESSOURCES.md",
+  "locked": true,
+  "_note": "PDF documents and devoirs maison. One entry per resource. File in the repo (resources/files/...) OR a Google Drive link (url). PUBLIC: never put exam questions or exam answers here. Guide: docs/GUIDE_RESSOURCES.md. \"locked\": true = Ressources page closed (padlock + Bientôt disponible); remove it to open. Items with \"demo\": true are never shown to students.",
   "items": [
     {
       "id": "devoir-1-suites-demo",

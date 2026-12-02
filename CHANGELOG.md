@@ -14,7 +14,7 @@ Toutes les modifications notables du projet. Format : date — résumé.
 - 1ère Bac SM → Semestre 1 (ouvert) / Semestre 2 (verrouillé) → Entraînement (ouvert) / Contrôle 🔒 (démo, code `DEMO`).
 - Entraînement → « Ensembles et applications » → **Partie 1 seulement** : ses 4 sous-parties affichent « Bientôt disponible » tant que le professeur n'a approuvé aucune question.
 - Moteur d'entraînement prêt : QCM 6 choix, Passer, indice, correction, erreur fréquente, exercices de méthode (méthode → correction), progression sur l'appareil (✓, dernier score, Reprendre, Refaire), « Signaler une erreur » par e-mail.
-- Espace professeur / classe fermé (« Bientôt disponible », aucun lien). Ressources : les éléments `demo: true` sont cachés (la page est vide pour l'instant).
+- Espace professeur / classe fermé (« Bientôt disponible », aucun lien). Ressources verrouillé (`"locked": true` dans `resources/catalog.json`) ; les éléments `demo: true` sont toujours cachés.
 
 **À relire par le professeur (dans cet ordre)** — page locale `tools/review.html` (voir `docs/GUIDE_RELECTURE.md`) :
 1. Partie 1, sous-partie 1 « Extension, compréhension, P(E) » : `p1-1-q1` … (style des corrections et des erreurs fréquentes).
@@ -39,10 +39,10 @@ Toutes les modifications notables du projet. Format : date — résumé.
 - **Phase A** : seule la Partie 1 (Ensembles) est dans le site ; Parties 2–4 et Devoirs attendent la phase B.
 - **Accueil** : seulement barre du professeur + niveaux + pied de page (« Nouveautés », hero, liens et carte de progression retirés). Pied de page : nom · Ressources · Signaler une erreur.
 - **E-mail** : `soufiane.fahchouch.1@gmail.com` (une seule valeur dans `settings.js`), utilisé par la barre, le pied de page et « Signaler une erreur » (lien sur chaque question).
-- **Ressources** : les éléments `demo: true` ne sont jamais montrés aux élèves.
+- **Ressources verrouillé** : `"locked": true` dans `resources/catalog.json` (cadenas + « Bientôt disponible » partout, adresse directe → « Bientôt disponible ») ; les éléments `demo: true` ne sont jamais montrés aux élèves et leurs fichiers ne sont pas déployés.
 - **Espace professeur / classe fermé** : routes → « Bientôt disponible », aucun lien ; SPEC : futur espace = Supabase Auth un seul compte + RLS + MFA.
 - Correctif : `devoirs/` n'était pas copié par `build-site.sh` (ajouté).
-- Tests : 153 OK. Service worker `mcf-v11`.
+- Tests : 153 OK. Service worker `mcf-v12`.
 
 ### 2026-12-02 — entraînement « Ensembles et applications » (avant les décisions de phase A)
 - Mode `entrainement` (schéma, validateur, guide), moteur d'entraînement, progression sur l'appareil, devoirs, bandeau démo compact, barre du professeur, garde des corrections (fichier de correction interdit avant sa date), « Ecole Mabchour » retiré.

@@ -35,10 +35,16 @@ function checkTarget(t, where, errors) {
   if (hasUrl && !/^https:\/\//.test(t.url)) errors.push(`${where}: url doit commencer par https://`);
 }
 
+/** "locked": true → the Ressources page is closed (padlock + « Bientôt disponible »). */
+export const isResourcesLocked = (cat) => cat?.locked === true;
+/** What students may see: never an item marked "demo": true. */
+export const visibleResources = (cat) => (cat?.items || []).filter((it) => it.demo !== true);
+
 export function validateResources(cat) {
   const errors = [];
   if (!isObj(cat) || cat.schema !== 'mcf-ressources/1') return ['ressources: schema doit être « mcf-ressources/1 »'];
   if (!Array.isArray(cat.items)) return ['ressources: items doit être une liste'];
+  if (cat.locked !== undefined && typeof cat.locked !== 'boolean') errors.push('ressources: locked doit être true ou false');
   const seen = new Set();
   cat.items.forEach((it, i) => {
     const w = `ressource[${i + 1}]${it?.id ? ` (${it.id})` : ''}`;

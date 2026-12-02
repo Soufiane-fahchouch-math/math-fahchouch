@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { describe, test, assert } from './harness.js';
 import { itemHash, itemKey, itemState, publishLesson, resolveKey, validateApproved, emptyApproved, stableStringify } from '../tools/approval.mjs';
 import { visibleDevoirs } from '../src/lib/devoirs.js';
+import { visibleResources, isResourcesLocked, validateResources } from '../src/lib/resources.js';
 
 const ex = (id, over = {}) => ({ id, question: `Q ${id}`, options: [{ id: 'a', text: '1' }], answer: 'a', review: { status: 'draft' }, ...over });
 const draft = () => ({ schema: 'mcf-lesson/1', id: 'partie-1', mode: 'entrainement', review: { status: 'draft' }, paragraphs: [
@@ -73,9 +74,22 @@ describe('closed teacher space and demo content', () => {
       assert.ok(!/#\/(teacher|class|student)\b/.test(src), f);
     }
   });
-  test('demo resources are filtered out for students', () => {
-    const src = readFileSync(new URL('../src/screens/resources.js', import.meta.url), 'utf8');
-    assert.ok(src.includes("filter((it) => it.demo !== true)"));
+  test('demo resources are never shown to students', () => {
+    const cat = { schema: 'mcf-ressources/1', items: [{ id: 'a', demo: true }, { id: 'b' }, { id: 'c', demo: false }] };
+    assert.deepEqual(visibleResources(cat).map((x) => x.id), ['b', 'c']);
+  });
+  test('Ressources lock is one data flag ("locked": true), checked by the validator', () => {
+    assert.equal(isResourcesLocked({ locked: true }), true);
+    assert.equal(isResourcesLocked({}), false);
+    assert.ok(validateResources({ schema: 'mcf-ressources/1', locked: 'oui', items: [] }).some((e) => e.includes('locked doit être true ou false')));
+    assert.deepEqual(validateResources({ schema: 'mcf-ressources/1', locked: true, items: [] }), []);
+    const screen = readFileSync(new URL('../src/screens/resources.js', import.meta.url), 'utf8');
+    assert.ok(screen.includes('if (isResourcesLocked(cat)) return soonPage('), 'locked page → « Bientôt disponible »');
+    const app = readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
+    assert.ok(app.includes('resourcesLink(locked'), 'footer link follows the lock');
+    for (const f of ['home.js', 'semestre.js', 'training.js', 'niveau.js']) {
+      assert.ok(!readFileSync(new URL(`../src/screens/${f}`, import.meta.url), 'utf8').includes("'#/ressources'"), `${f} must use resourcesLink`);
+    }
   });
   test('visibleDevoirs keeps the devoirs of one level', () => {
     const items = [{ id: 'a', niveau: '1bac' }, { id: 'b', niveau: '2bac' }];

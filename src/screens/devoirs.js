@@ -14,6 +14,7 @@ import { buildMixedSteps, newSession, resumeCursor, spScope } from '../lib/pract
 import { newSeed } from '../lib/shuffle.js';
 import { loadProgress, updateProgress, saveSession, chapterKey, spKey } from '../courses/progress.js';
 import { trainingRunner } from '../ui/trainingRunner.js';
+import { resourcesLocked, resourcesLink } from './resources.js';
 
 let currentTitle = '';
 export function title() { return currentTitle || t('devoirs.title'); }
@@ -78,6 +79,7 @@ async function renderDevoir(d) {
 
 async function renderMaison(d) {
   const p = loadProgress();
+  const resLocked = await resourcesLocked();
   const groups = new Map();
   d.preliminary.forEach((ref) => { const r = parsePrelim(ref); if (!groups.has(r.chapter)) groups.set(r.chapter, []); groups.get(r.chapter).push(r); });
   const rows = [];
@@ -103,7 +105,7 @@ async function renderMaison(d) {
     h('section', { class: 'card stack-sm' },
       h('h2', { class: 'card-title' }, icon('file'), t('devoirs.subject')),
       h('p', null, t('devoirs.subjectText')),
-      button(t('devoirs.toResources'), { variant: 'outline', iconName: 'file', href: '#/ressources' })),
+      resLocked ? resourcesLink(true, { text: t('devoirs.toResources') }) : button(t('devoirs.toResources'), { variant: 'outline', iconName: 'file', href: '#/ressources' })),
   ];
 }
 

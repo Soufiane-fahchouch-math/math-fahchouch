@@ -1,24 +1,45 @@
 // RESOURCES (#/ressources): PDF documents and devoirs maison from
 // resources/catalog.json. Devoirs show their due date; the correction button
 // unlocks on correction.availableFrom. Guide: docs/GUIDE_RESSOURCES.md
+// "locked": true in resources/catalog.json → the page is closed: every link shows a
+// padlock + « Bientôt disponible » (not clickable) and #/ressources shows « Bientôt disponible ».
+// Items marked "demo": true are NEVER shown to students.
 import { h, clear } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { t, formatDateTime } from '../i18n/i18n.js';
 import { badge, emptyState, notice } from '../ui/components.js';
-import { validateResources, sortResources, filterResources, devoirStatus, isNew, startOfDay, endOfDay } from '../lib/resources.js';
+import { validateResources, visibleResources, isResourcesLocked, sortResources, filterResources, devoirStatus, isNew, startOfDay, endOfDay } from '../lib/resources.js';
 import { getPref, setPref } from '../ui/prefs.js';
+import { soonPage } from './soon.js';
 
 export function title() { return t('resources.title'); }
 
-export async function loadResources() {
+export async function loadResourcesCatalog() {
   const url = 'resources/catalog.json';
   let res;
   try { res = await fetch(url); } catch { res = await caches?.match?.(new URL(url, location.href).href); }
   if (!res || !res.ok) throw Object.assign(new Error('resources missing'), { code: res ? 'not_found' : 'network' });
   const cat = await res.json();
   if (validateResources(cat).length) console.warn('resources/catalog.json has errors', validateResources(cat));
-  // Items marked "demo": true are NEVER shown to students (only real documents).
-  return (cat.items || []).filter((it) => it.demo !== true);
+  return cat;
+}
+
+export async function loadResources() {
+  return visibleResources(await loadResourcesCatalog());
+}
+
+/** True when the Ressources page is closed ("locked": true), or when the catalogue cannot be read. */
+export async function resourcesLocked() {
+  try { return isResourcesLocked(await loadResourcesCatalog()); } catch { return true; }
+}
+
+/** Link to Ressources, or — when locked — a padlock + « Bientôt disponible » that does nothing. */
+export function resourcesLink(locked, { text = t('resources.title'), className = '', iconName = null } = {}) {
+  if (locked) {
+    return h('span', { class: ['is-locked-link', className], 'aria-disabled': 'true', title: t('level.soon') },
+      icon('lock'), ' ', text, ' · ', h('small', null, t('level.soon')));
+  }
+  return h('a', { class: className || null, href: '#/ressources' }, iconName ? icon(iconName) : null, iconName ? ' ' : null, text);
 }
 
 const TYPE_ICON = { pdf: 'file', devoir: 'pencil', lien: 'globe' };
@@ -55,7 +76,9 @@ export function resourceCard(it, now = Date.now()) {
 }
 
 export async function render() {
-  const items = await loadResources();
+  const cat = await loadResourcesCatalog().catch(() => ({ locked: true }));
+  if (isResourcesLocked(cat)) return soonPage({ titleText: t('resources.title') });
+  const items = visibleResources(cat);
   const niveaux = [...new Set(items.map((i) => i.niveau))].sort();
   const state = getPref('resourceFilters', { niveau: '', type: '' });
   const list = h('div', { class: 'stack', 'aria-live': 'polite' });

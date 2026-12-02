@@ -1,6 +1,10 @@
 # Guide : ajouter des PDF et des devoirs maison
 
-Page du site : **Ressources** (`#/ressources`), et les 3 derniers ajouts s'affichent sur l'accueil (« Nouveautés »).
+Page du site : **Ressources** (`#/ressources`), lien dans le pied de page. (L'accueil n'affiche plus de « Nouveautés ».)
+
+**Page fermée pour l'instant** : `"locked": true` en haut de `resources/catalog.json`. Partout où la page est citée, on voit un cadenas et « Bientôt disponible », sans pouvoir cliquer ; l'adresse `#/ressources` affiche « Bientôt disponible ». **Pour ouvrir la page : supprimez la ligne `"locked": true,`** (ou mettez `false`).
+
+**Éléments de démonstration** : une entrée avec `"demo": true` n'est **jamais** montrée aux élèves, et son fichier n'est pas mis en ligne.
 
 Tout se règle dans **un seul fichier** : `resources/catalog.json` — une entrée par document.
 
