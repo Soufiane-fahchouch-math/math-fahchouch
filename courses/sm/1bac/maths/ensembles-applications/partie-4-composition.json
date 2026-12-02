@@ -1,0 +1,440 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-4-composition",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "ensembles-applications",
+  "mode": "entrainement",
+  "language": "fr",
+  "title": "Partie 4 — Composition",
+  "summary": "Composée de deux applications, décomposition, réciproque d'une composée.",
+  "capacites": [
+    "1bac.applications.c3"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "Claude (questions nouvelles, méthode du professeur)",
+    "generatedAt": "2026-12-02"
+  },
+  "paragraphs": [
+    {
+      "id": "p4-composee",
+      "number": 1,
+      "title": "Composée de deux applications",
+      "exercises": [
+        {
+          "id": "p4-1-q1",
+          "capacites": [
+            "1bac.applications.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Soient $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=2x+1$ et $g:\\mathbb{R}\\to\\mathbb{R}$, $g(x)=x^2$. Pour tout $x\\in\\mathbb{R}$, $(g\\circ f)(x)=$",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2x^2+1$"
+            },
+            {
+              "id": "b",
+              "text": "$x^2+2x+1$"
+            },
+            {
+              "id": "c",
+              "text": "$4x^2+1$"
+            },
+            {
+              "id": "d",
+              "text": "$(2x+1)^2$"
+            },
+            {
+              "id": "e",
+              "text": "$(2x+1)x^2$"
+            },
+            {
+              "id": "f",
+              "text": "$2x^2$"
+            }
+          ],
+          "answer": "d",
+          "hint": "$(g\\circ f)(x)=g\\big(f(x)\\big)$ : on applique d'abord $f$, puis $g$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "On a : $(g\\circ f)(x)=g\\big(f(x)\\big)=g(2x+1)=(2x+1)^2$",
+            "Donc : $\\boxed{(g\\circ f)(x)=(2x+1)^2}$"
+          ],
+          "misconceptions": {
+            "a": "$2x^2+1=f(g(x))=(f\\circ g)(x)$ : tu as appliqué $g$ en premier.",
+            "b": "$x^2+2x+1=(x+1)^2$ : on remplace $x$ par $2x+1$ dans $g$, cela donne $(2x+1)^2$.",
+            "c": "$(2x+1)^2=4x^2+4x+1$ : n'oublie pas le double produit.",
+            "e": "La composée n'est pas le produit $f(x)\\times g(x)$."
+          },
+          "verify": "expand((2*x + 1)**2 - (x**2).subs(x, 2*x + 1)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "p4-1-q2",
+          "capacites": [
+            "1bac.applications.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Avec les mêmes $f(x)=2x+1$ et $g(x)=x^2$, quelle affirmation est vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f\\circ g=g\\circ f$"
+            },
+            {
+              "id": "b",
+              "text": "$(f\\circ g)(1)=9$"
+            },
+            {
+              "id": "c",
+              "text": "$(f\\circ g)(1)=3$ et $(g\\circ f)(1)=9$, donc $f\\circ g\\neq g\\circ f$"
+            },
+            {
+              "id": "d",
+              "text": "$(g\\circ f)(x)=2x^2+1$"
+            },
+            {
+              "id": "e",
+              "text": "$(f\\circ g)(1)=(g\\circ f)(1)=3$"
+            },
+            {
+              "id": "f",
+              "text": "$f\\circ g$ n'est pas définie"
+            }
+          ],
+          "answer": "c",
+          "hint": "Calcule $(f\\circ g)(1)=f\\big(g(1)\\big)$ et $(g\\circ f)(1)=g\\big(f(1)\\big)$.",
+          "correction": [
+            "On a : $(f\\circ g)(1)=f\\big(g(1)\\big)=f(1)=3$",
+            "On a : $(g\\circ f)(1)=g\\big(f(1)\\big)=g(3)=9$",
+            "Or : $3\\neq9$",
+            "Donc : $\\boxed{f\\circ g\\neq g\\circ f}$ $\\quad\\{\\text{la composition n'est pas commutative}\\}$"
+          ],
+          "misconceptions": {
+            "a": "Un seul contre-exemple suffit : $(f\\circ g)(1)=3\\neq9=(g\\circ f)(1)$.",
+            "b": "$(f\\circ g)(1)=f(g(1))=f(1)=3$.",
+            "d": "$2x^2+1=(f\\circ g)(x)$, pas $(g\\circ f)(x)$.",
+            "f": "$g(\\mathbb{R})\\subset\\mathbb{R}$ : $f\\circ g$ est bien définie sur $\\mathbb{R}$."
+          },
+          "verify": "(2*x**2 + 1).subs(x, 1) == 3 and ((2*x + 1)**2).subs(x, 1) == 9",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "p4-1-q3",
+          "capacites": [
+            "1bac.applications.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Soient $f(x)=x-3$ et $g(x)=\\sqrt x$. Sur quel ensemble la composée $g\\circ f$ est-elle définie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\mathbb{R}$"
+            },
+            {
+              "id": "b",
+              "text": "$[3;+\\infty[$"
+            },
+            {
+              "id": "c",
+              "text": "$[0;+\\infty[$"
+            },
+            {
+              "id": "d",
+              "text": "$]-\\infty;3]$"
+            },
+            {
+              "id": "e",
+              "text": "$]3;+\\infty[$"
+            },
+            {
+              "id": "f",
+              "text": "$[-3;+\\infty[$"
+            }
+          ],
+          "answer": "b",
+          "hint": "$g\\big(f(x)\\big)$ existe si et seulement si $f(x)$ est dans l'ensemble de départ de $g$, c'est-à-dire $f(x)\\ge0$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "$(g\\circ f)(x)=\\sqrt{x-3}$ existe $\\iff f(x)\\ge 0$ $\\quad\\{\\text{il faut } f(x)\\in[0;+\\infty[\\}$",
+            "$\\iff x-3\\ge 0 \\iff x\\ge 3$",
+            "Donc : $\\boxed{g\\circ f \\text{ est définie sur } [3;+\\infty[}$"
+          ],
+          "misconceptions": {
+            "c": "Il faut $f(x)\\ge0$, et non $x\\ge0$.",
+            "d": "$x-3\\ge0$ donne $x\\ge3$ : attention au sens de l'inégalité.",
+            "e": "$\\sqrt0=0$ existe : $3$ est dans l'ensemble.",
+            "f": "$x-3\\ge0 \\iff x\\ge3$, pas $x\\ge-3$."
+          },
+          "verify": "solveset(x - 3 >= 0, x, S.Reals) == Interval(3, oo)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "p4-1-q4",
+          "capacites": [
+            "1bac.applications.c3",
+            "1bac.applications.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Si $f:E\\to F$ et $g:F\\to G$ sont bijectives, alors $g\\circ f$ est bijective et $(g\\circ f)^{-1}=$",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f^{-1}\\circ g^{-1}$"
+            },
+            {
+              "id": "b",
+              "text": "$g^{-1}\\circ f^{-1}$"
+            },
+            {
+              "id": "c",
+              "text": "$g\\circ f$"
+            },
+            {
+              "id": "d",
+              "text": "$f\\circ g$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{1}{g\\circ f}$"
+            },
+            {
+              "id": "f",
+              "text": "$f^{-1}\\circ g$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pour revenir en arrière, on défait d'abord la DERNIÈRE opération ($g$), puis la première ($f$).",
+          "correction": [
+            "On a : $(f^{-1}\\circ g^{-1})\\circ(g\\circ f)=f^{-1}\\circ(g^{-1}\\circ g)\\circ f=f^{-1}\\circ f=\\mathrm{Id}_E$ $\\quad\\{\\text{associativité}\\}$",
+            "De même : $(g\\circ f)\\circ(f^{-1}\\circ g^{-1})=\\mathrm{Id}_G$",
+            "Donc : $\\boxed{(g\\circ f)^{-1}=f^{-1}\\circ g^{-1}}$"
+          ],
+          "misconceptions": {
+            "b": "L'ordre s'inverse : on défait $g$ d'abord, donc $g^{-1}$ s'applique en premier, à droite.",
+            "e": "$f^{-1}$ est la bijection réciproque, pas l'inverse $\\frac1f$."
+          },
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4-decomposer",
+      "number": 2,
+      "title": "Décomposer une application",
+      "exercises": [
+        {
+          "id": "p4-2-q1",
+          "capacites": [
+            "1bac.applications.c3"
+          ],
+          "difficulty": "easy",
+          "question": "On veut écrire $k:\\mathbb{R}\\to\\mathbb{R}$, $k(x)=\\sqrt{x^2+4}$ sous la forme $k=g\\circ f$. On peut prendre :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f(x)=\\sqrt x$ et $g(x)=x^2+4$"
+            },
+            {
+              "id": "b",
+              "text": "$f(x)=x^2$ et $g(x)=\\sqrt x+4$"
+            },
+            {
+              "id": "c",
+              "text": "$f(x)=x+4$ et $g(x)=\\sqrt{x^2}$"
+            },
+            {
+              "id": "d",
+              "text": "$f(x)=x^2+2$ et $g(x)=\\sqrt x+2$"
+            },
+            {
+              "id": "e",
+              "text": "$f(x)=\\sqrt x$ et $g(x)=x+4$"
+            },
+            {
+              "id": "f",
+              "text": "$f(x)=x^2+4$ et $g(x)=\\sqrt x$"
+            }
+          ],
+          "answer": "f",
+          "hint": "Dans $k=g\\circ f$, la fonction $f$ s'applique en premier : que calcule-t-on d'abord dans $\\sqrt{x^2+4}$ ?",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. Avec $f(x)=x^2+4$ et $g(x)=\\sqrt x$ :",
+            "$(g\\circ f)(x)=g\\big(f(x)\\big)=\\sqrt{x^2+4}=k(x)$ $\\quad\\{f(x)\\ge 4>0\\}$",
+            "Donc : $\\boxed{k=g\\circ f \\text{ avec } f(x)=x^2+4,\\ g(x)=\\sqrt x}$"
+          ],
+          "misconceptions": {
+            "a": "Cela donne $(g\\circ f)(x)=(\\sqrt x)^2+4=x+4$ : l'ordre est inversé.",
+            "b": "$g(f(x))=\\sqrt{x^2}+4=|x|+4\\neq\\sqrt{x^2+4}$.",
+            "c": "$g(f(x))=\\sqrt{(x+4)^2}=|x+4|$.",
+            "d": "$\\sqrt{x^2+2}+2\\neq\\sqrt{x^2+4}$ : la racine d'une somme n'est pas la somme des racines."
+          },
+          "verify": "sqrt(x**2 + 4) == sqrt(x).subs(x, x**2 + 4)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "p4-2-q2",
+          "capacites": [
+            "1bac.applications.c3",
+            "1bac.applications.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Si $f:E\\to F$ et $g:F\\to G$ sont injectives, alors $g\\circ f$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "surjective"
+            },
+            {
+              "id": "b",
+              "text": "bijective"
+            },
+            {
+              "id": "c",
+              "text": "non injective"
+            },
+            {
+              "id": "d",
+              "text": "constante"
+            },
+            {
+              "id": "e",
+              "text": "injective"
+            },
+            {
+              "id": "f",
+              "text": "on ne peut rien dire"
+            }
+          ],
+          "answer": "e",
+          "hint": "Suppose $(g\\circ f)(x)=(g\\circ f)(y)$ et utilise successivement l'injectivité de $g$ puis de $f$.",
+          "correction": [
+            "Soient $x,y\\in E$. On suppose que : $g\\big(f(x)\\big)=g\\big(f(y)\\big)$",
+            "Alors : $f(x)=f(y)$ $\\quad\\{g \\text{ injective}\\}$",
+            "Alors : $x=y$ $\\quad\\{f \\text{ injective}\\}$",
+            "Donc : $\\boxed{g\\circ f \\text{ est injective}}$"
+          ],
+          "misconceptions": {
+            "a": "Surjective demanderait que $f$ et $g$ soient surjectives.",
+            "b": "Il faudrait aussi la surjectivité de $f$ et de $g$.",
+            "f": "On peut conclure : la composée de deux injections est une injection."
+          },
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "p4-2-q3",
+          "capacites": [
+            "1bac.applications.c3",
+            "1bac.applications.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Soient $h:[1;+\\infty[\\to[0;+\\infty[$, $h(x)=x-1$ et $f:[0;+\\infty[\\to[0;+\\infty[$, $f(x)=x^2$, toutes deux bijectives. Alors $k=f\\circ h$ est bijective et $k^{-1}(y)=$",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\sqrt{y+1}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\sqrt y-1$"
+            },
+            {
+              "id": "c",
+              "text": "$\\sqrt{y-1}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\sqrt y+1$"
+            },
+            {
+              "id": "e",
+              "text": "$(y+1)^2$"
+            },
+            {
+              "id": "f",
+              "text": "$y^2+1$"
+            }
+          ],
+          "answer": "d",
+          "hint": "$k^{-1}=(f\\circ h)^{-1}=h^{-1}\\circ f^{-1}$ avec $f^{-1}(y)=\\sqrt y$ et $h^{-1}(y)=y+1$.",
+          "correction": [
+            "On a : $f$ et $h$ sont bijectives, alors $k=f\\circ h$ est bijective $\\quad\\{\\text{composée de deux bijections}\\}$",
+            "On a : $k^{-1}=(f\\circ h)^{-1}=h^{-1}\\circ f^{-1}$",
+            "Soit $y\\in[0;+\\infty[$ : $f^{-1}(y)=\\sqrt y$ et $h^{-1}(y)=y+1$",
+            "Alors : $k^{-1}(y)=h^{-1}\\big(\\sqrt y\\big)=\\sqrt y+1$",
+            "Donc : $\\boxed{k^{-1}(y)=\\sqrt y+1}$"
+          ],
+          "misconceptions": {
+            "a": "C'est $f^{-1}\\circ h^{-1}$ : l'ordre est inversé. On applique d'abord $f^{-1}$.",
+            "b": "$h^{-1}(y)=y+1$ : on ajoute $1$.",
+            "c": "L'ordre est inversé et le signe aussi.",
+            "e": "Vérifie toujours : $k\\big(k^{-1}(y)\\big)$ doit être égal à $y$."
+          },
+          "verify": "simplify(((x - 1)**2).subs(x, sqrt(y) + 1) - y) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p4-2-m1",
+          "capacites": [
+            "1bac.applications.c3",
+            "1bac.applications.c2",
+            "1bac.logique.c3"
+          ],
+          "title": "Décomposer pour montrer qu'une application est bijective",
+          "statement": "On considère $h:[-1;+\\infty[\\to[0;+\\infty[$, $h(x)=x+1$ ; $f:[0;+\\infty[\\to[2;+\\infty[$, $f(x)=x^2+2$ (on admet que $f$ est bijective et que $f^{-1}(y)=\\sqrt{y-2}$) ; et $g:[-1;+\\infty[\\to[2;+\\infty[$, $g(x)=x^2+2x+3$. (a) Montrer que $g=f\\circ h$. (b) Montrer que $h$ est bijective. (c) En déduire que $g$ est bijective et déterminer $g^{-1}$.",
+          "method": [
+            "(a) Vérifie que $f\\circ h$ et $g$ ont le même départ, la même arrivée et la même expression.",
+            "(b) Méthode habituelle : $h$ à valeurs dans $[0;+\\infty[$, puis résoudre $h(x)=y$.",
+            "(c) Une composée de deux bijections est une bijection, et $(f\\circ h)^{-1}=h^{-1}\\circ f^{-1}$."
+          ],
+          "correction": [
+            "(a) Soit $x\\in[-1;+\\infty[$. On a : $h(x)=x+1\\ge0$, donc $(f\\circ h)(x)$ existe",
+            "$(f\\circ h)(x)=f(x+1)=(x+1)^2+2=x^2+2x+3=g(x)$",
+            "Or : $f\\circ h$ et $g$ ont le même ensemble de départ $[-1;+\\infty[$ et le même ensemble d'arrivée $[2;+\\infty[$",
+            "Donc : $\\boxed{g=f\\circ h}$",
+            "(b) ▶ Étape 1 : soit $x\\ge-1$ ; on a $h(x)=x+1\\ge0$, donc $h([-1;+\\infty[)\\subset[0;+\\infty[$",
+            "▶ Étape 2 : soit $y\\ge0$. $h(x)=y \\iff x=y-1$, et $y-1\\ge-1$ $\\quad\\{y\\ge0\\}$",
+            "Alors : chaque $y\\ge0$ a un unique antécédent ; $\\boxed{h \\text{ est bijective et } h^{-1}(y)=y-1}$",
+            "(c) On a : $f$ et $h$ sont bijectives, alors $g=f\\circ h$ est bijective $\\quad\\{\\text{composée de deux bijections}\\}$",
+            "On a : $g^{-1}=(f\\circ h)^{-1}=h^{-1}\\circ f^{-1}$",
+            "Soit $y\\in[2;+\\infty[$ : $g^{-1}(y)=h^{-1}\\big(\\sqrt{y-2}\\big)=\\sqrt{y-2}-1$",
+            "Donc : $\\boxed{g^{-1}:[2;+\\infty[\\to[-1;+\\infty[,\\ y\\mapsto\\sqrt{y-2}-1}$"
+          ],
+          "verify": "expand(((x + 1)**2 + 2) - (x**2 + 2*x + 3)) == 0 and simplify((x**2 + 2*x + 3).subs(x, sqrt(y - 2) - 1) - y) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

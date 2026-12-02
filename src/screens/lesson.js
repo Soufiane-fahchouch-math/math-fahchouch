@@ -47,7 +47,7 @@ export async function render({ params, query }) {
     const exercises = p.exercises || [];
     return h('section', { class: 'card lesson-para', id: `para-${p.id}`, 'aria-labelledby': `para-h-${p.id}` },
       h('h2', { class: 'para-title', id: `para-h-${p.id}` }, h('span', { class: 'para-num' }, `§${p.number}`), mathEl('span', p.title)),
-      renderBlocks(p.blocks),
+      lesson.mode === 'entrainement' ? null : renderBlocks(p.blocks || []),
       exercises.length ? h('div', { class: 'stack para-exercises' },
         h('h3', { class: 'card-title' }, icon('target'), t('courses.exercisesTitle'), badge(String(exercises.length), 'primary')),
         exercises.map((ex, i) => qcmCard(ex, i + 1, {
