@@ -4,11 +4,20 @@
 import { h, clear } from './dom.js';
 import { icon } from './icons.js';
 import { t } from '../i18n/i18n.js';
-import { button, badge, notice, progressBar } from './components.js';
+import { button, notice, progressBar } from './components.js';
 import { mathEl } from './math.js';
 import { explanationSteps } from './question.js';
 import { qcmCard } from './qcmCard.js';
 import { recordAnswer, advance, isFinished, scoreFor, questionCounter } from '../lib/practiceSession.js';
+import { SETTINGS } from '../config/settings.js';
+
+/** « Signaler une erreur »: e-mail to the teacher (address: settings.js, one value). */
+export function reportLink(ref) {
+  const email = SETTINGS.site.author.email;
+  if (!email) return null;
+  const subject = encodeURIComponent(t('training.reportSubject', { ref }));
+  return h('a', { class: 'btn btn-ghost btn-sm training-report', href: `mailto:${email}?subject=${subject}` }, icon('mail'), t('training.report'));
+}
 
 /**
  * @param {object} o
@@ -19,6 +28,7 @@ import { recordAnswer, advance, isFinished, scoreFor, questionCounter } from '..
  * @param {(step:object, score:object)=>void} [o.onSummary]  end of a Sous-partie
  * @param {(session:object)=>void} o.onFinish
  * @param {string} o.backHref, o.backLabel
+ * @param {(step:object)=>string} [o.reportRef]  reference put in the « Signaler une erreur » e-mail
  */
 export function trainingRunner(o) {
   const { steps, session } = o;
@@ -34,9 +44,7 @@ export function trainingRunner(o) {
 
   function qcmView(step) {
     const ex = step.ex;
-    const draft = ex.review?.status === 'draft' ? badge(t('training.draft'), 'warning', 'pencil') : null;
     return h('div', { class: 'stack-sm' },
-      draft,
       qcmCard(ex, questionCounter(steps, session.cursor).current, {
         heading: t('training.question', { n: questionCounter(steps, session.cursor).current }),
         onResult: (ok) => { recordAnswer(session, step, ok ? 'ok' : 'ko'); o.onSave(session); },
@@ -60,7 +68,7 @@ export function trainingRunner(o) {
     return h('section', { class: 'card stack training-problem' },
       h('div', { class: 'row between' },
         h('h3', { class: 'card-title' }, icon('pencil'), t('training.proof')),
-        pb.review?.status === 'draft' ? badge(t('training.draft'), 'warning') : null),
+        null),
       mathEl('h4', pb.title),
       mathEl('p', pb.statement),
       h('p', { class: 'muted' }, t('training.proofTip')),
@@ -105,7 +113,8 @@ export function trainingRunner(o) {
         button(t('training.stop'), { variant: 'ghost', size: 'sm', iconName: 'x', href: o.backHref })),
       bar,
       context(step),
-      step.kind === 'qcm' ? qcmView(step) : step.kind === 'problem' ? problemView(step) : summaryView(step));
+      step.kind === 'qcm' ? qcmView(step) : step.kind === 'problem' ? problemView(step) : summaryView(step),
+      step.kind !== 'summary' && o.reportRef ? h('p', { class: 'end' }, reportLink(o.reportRef(step))) : null);
     root.querySelector('h2, h3, h4')?.scrollIntoView?.({ block: 'nearest' });
   }
 

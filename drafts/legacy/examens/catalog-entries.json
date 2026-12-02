@@ -1,0 +1,23 @@
+{
+  "_note": "Entrée du sujet de démonstration (brouillon) retirée du site.",
+  "exams": [
+    {
+      "id": "type-bac-2026-01-demo",
+      "filiere": "sm",
+      "niveau": "2bac",
+      "matiere": "maths",
+      "year": 2026,
+      "session": "entrainement",
+      "title": "Sujet type bac n°1 (démonstration)",
+      "source": {
+        "name": "Sujet original du professeur (démo inventée)"
+      },
+      "license": {
+        "status": "own-work",
+        "note": "Sujet original rédigé dans le style du bac, pas un sujet officiel du ministère."
+      },
+      "published": true,
+      "file": "2026/type-bac-2026-01-demo.json"
+    }
+  ]
+}

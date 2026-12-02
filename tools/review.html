@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relecture des questions (local) · Math Contrôle</title>
+  <!-- LOCAL ONLY: open with « python tools/serve.py » then http://localhost:8080/tools/review.html
+       tools/ is NEVER deployed (tools/build-site.sh). -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="../src/styles/tokens.css">
+  <link rel="stylesheet" href="../src/styles/base.css">
+  <link rel="stylesheet" href="../src/styles/components.css">
+  <style>
+    body { padding: 16px; }
+    .wrap { max-width: 900px; margin: 0 auto; display: grid; gap: 16px; }
+    .item { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; display: grid; gap: 8px; background: var(--surface); }
+    .item.approved { border-color: #16a34a; }
+    .item.stale { border-color: #d97706; }
+    .opts { margin: 0; padding-inline-start: 0; list-style: none; display: grid; gap: 4px; }
+    .opts li { padding: 4px 8px; border-radius: 8px; }
+    .opts li.ok { background: color-mix(in srgb, #16a34a 18%, transparent); font-weight: 600; }
+    .note { font-size: .9rem; color: var(--text-muted); }
+    .bar { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 8px 0; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; border-bottom: 1px solid var(--border); }
+    .st { font-size: .8rem; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--border); }
+    .st.approved { background: #dcfce7; color: #14532d; } .st.stale { background: #fef3c7; color: #78350f; } .st.draft { background: var(--surface-2); }
+    code { font-size: .8rem; }
+    h2 { margin-top: 24px; } h3 { margin: 12px 0 0; }
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Relecture des questions — local</h1>
+  <p class="note">Seules les questions <b>approuvées</b> sont publiées aux élèves. Une question modifiée après son approbation repasse « à relire ». Après vos approbations : commit + push (voir docs/GUIDE_RELECTURE.md).</p>
+  <div class="bar">
+    <label><input type="checkbox" id="only"> À relire seulement</label>
+    <span id="count" class="note"></span>
+  </div>
+  <div id="out">Chargement…</div>
+</main>
+<script type="module">
+import { h, clear } from '../src/ui/dom.js';
+import { mathEl } from '../src/ui/math.js';
+
+const out = document.getElementById('out');
+const only = document.getElementById('only');
+const LABEL = { approved: '✓ approuvée', stale: '⚠ modifiée depuis l\'approbation', draft: 'à relire' };
+let state = null; const lessons = new Map();
+
+async function api(path, body) {
+  const res = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || res.statusText);
+  return data;
+}
+
+const steps = (arr = []) => h('ol', null, arr.map((s) => mathEl('li', s)));
+
+function itemCard(file, it, kind, st) {
+  const key = `${file.path}#${it.id}`;
+  const btn = h('button', { class: `btn btn-sm ${st === 'approved' ? 'btn-outline' : 'btn-primary'}`, type: 'button', onClick: async () => {
+    btn.disabled = true;
+    try { state = await api('/__review/set', { key, approve: st !== 'approved' }); draw(); } catch (e) { alert(e.message); btn.disabled = false; }
+  } }, st === 'approved' ? 'Retirer l\'approbation' : 'Approuver');
+  const head = h('div', { class: 'row between' },
+    h('span', null, h('b', null, kind === 'qcm' ? 'QCM ' : 'Exercice de méthode '), h('code', null, it.id), ' · ', (it.capacites || []).join(', '), it.difficulty ? ` · ${it.difficulty}` : ''),
+    h('span', { class: `st ${st}` }, LABEL[st]));
+  const body = kind === 'qcm' ? [
+    mathEl('p', it.question),
+    h('ul', { class: 'opts' }, (it.options || []).map((o) => h('li', { class: o.id === it.answer ? 'ok' : '' }, `${o.id}) `, mathEl('span', o.text), o.id === it.answer ? ' ✓' : '',
+      it.misconceptions?.[o.id] ? h('div', { class: 'note' }, 'Erreur fréquente : ', mathEl('span', it.misconceptions[o.id])) : null))),
+    it.hint ? h('p', { class: 'note' }, 'Indice : ', mathEl('span', it.hint)) : null,
+    h('div', null, h('b', null, 'Correction'), steps(it.correction)),
+  ] : [
+    mathEl('h4', it.title), mathEl('p', it.statement),
+    h('div', null, h('b', null, 'Méthode'), steps(it.method)),
+    h('div', null, h('b', null, 'Correction'), steps(it.correction)),
+  ];
+  return h('section', { class: `item ${st}` }, head, ...body,
+    it.verify ? h('p', { class: 'note' }, 'Vérification SymPy : ', h('code', null, it.verify)) : null,
+    h('div', null, btn));
+}
+
+function draw() {
+  let total = 0; let ok = 0;
+  clear(out);
+  for (const f of state.files) {
+    const lesson = lessons.get(f.file);
+    out.append(h('h2', null, mathEl('span', f.title), ' ', h('span', { class: 'st' }, f.inSite ? 'dans le site' : 'pas encore dans le site (phase suivante)')));
+    for (const p of lesson.paragraphs || []) {
+      const items = [...(p.exercises || []).map((x) => ['qcm', x]), ...(p.problems || []).map((x) => ['problem', x])];
+      const shown = items.filter(([, x]) => !only.checked || f.items[x.id] !== 'approved');
+      items.forEach(([, x]) => { total += 1; if (f.items[x.id] === 'approved') ok += 1; });
+      if (!shown.length) continue;
+      out.append(mathEl('h3', `${p.number}. ${p.title}`));
+      shown.forEach(([kind, x]) => out.append(itemCard(f, x, kind, f.items[x.id])));
+    }
+  }
+  document.getElementById('count').textContent = `${ok} / ${total} approuvée(s)`;
+}
+
+try {
+  state = await api('/__review/state');
+  await Promise.all(state.files.map(async (f) => lessons.set(f.file, await (await fetch(`../drafts/${f.file}`)).json())));
+  only.addEventListener('change', draw);
+  draw();
+} catch (e) {
+  out.textContent = `Impossible de charger : ${e.message}. Ouvrir avec « python tools/serve.py » puis http://localhost:8080/tools/review.html`;
+}
+</script>
+</body>
+</html>

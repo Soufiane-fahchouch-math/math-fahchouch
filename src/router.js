@@ -10,20 +10,26 @@ import { SETTINGS } from './config/settings.js';
 
 const ROUTES = [
   { path: '/', load: () => import('./screens/home.js') },
-  { path: '/practice', load: () => import('./screens/publicPractice.js') },
-  { path: '/class', load: () => import('./screens/login.js') },
-  { path: '/student', load: () => import('./screens/studentHome.js') },
-  { path: '/exam/:id/start', load: () => import('./screens/examNotice.js') },
-  { path: '/exam/:id', load: () => import('./screens/exam.js') },
-  { path: '/result/:id', load: () => import('./screens/result.js') },
-  { path: '/train/:skill', load: () => import('./screens/practice.js') },
-  { path: '/teacher', load: () => import('./screens/teacher.js') },
+  // Teacher / class space: CLOSED in this phase → « Bientôt disponible », no link anywhere.
+  // The screens (login.js, studentHome.js, exam*.js, result.js, practice.js, publicPractice.js,
+  // teacher.js) are kept for later. The real teacher space needs Supabase Auth with ONE
+  // allowed account, enforced server-side by RLS, plus MFA (SPEC.md).
+  { path: '/practice', load: () => import('./screens/soon.js') },
+  { path: '/class', load: () => import('./screens/soon.js') },
+  { path: '/student', load: () => import('./screens/soon.js') },
+  { path: '/exam/:id/start', load: () => import('./screens/soon.js') },
+  { path: '/exam/:id', load: () => import('./screens/soon.js') },
+  { path: '/result/:id', load: () => import('./screens/soon.js') },
+  { path: '/train/:skill', load: () => import('./screens/soon.js') },
+  { path: '/teacher', load: () => import('./screens/soon.js') },
   { path: '/styleguide', load: () => import('./screens/styleguide.js') },
   // Courses (static files, work offline after the first visit)
-  // Level → Entraînement (open) / Contrôle (demo code screen only for now)
+  // Home (levels) → level (semesters) → semester (Entraînement / Contrôle 🔒 demo)
+  // Locks are data: "locked": true on a level or a semester in courses/catalog.json.
   { path: '/niveau/:f/:n', load: () => import('./screens/niveau.js') },
-  { path: '/controle/:f/:n', load: () => import('./screens/controlDemo.js') },
-  { path: '/entrainement/:f/:n/:m', load: () => import('./screens/training.js') },
+  { path: '/niveau/:f/:n/:s', load: () => import('./screens/semestre.js') },
+  { path: '/niveau/:f/:n/:s/entrainement', load: () => import('./screens/semestre.js') },
+  { path: '/controle/:f/:n/:s', load: () => import('./screens/controlDemo.js') },
   { path: '/entrainement/:f/:n/:m/:c', load: () => import('./screens/training.js') },
   { path: '/entrainement/:f/:n/:m/:c/run', load: () => import('./screens/training.js') },
   { path: '/devoirs', load: () => import('./screens/devoirs.js') },

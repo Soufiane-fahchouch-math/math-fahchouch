@@ -6,10 +6,23 @@ set -euo pipefail
 rm -rf _site
 mkdir -p _site
 
-# Only what the browser needs. supabase/, tests/, docs/, tools/ are NOT published.
+# Only what the browser needs. supabase/, tests/, docs/, tools/ and drafts/ are NOT published.
 cp index.html manifest.webmanifest sw.js _site/
-cp -r src assets styleguide practice-bank courses resources demo _site/
+cp -r src assets styleguide practice-bank courses resources devoirs demo _site/
+
+# Safety: a question that is not approved by the teacher is NEVER published.
+if grep -rlE '"status": *"draft"' _site/courses _site/devoirs; then
+  echo "::error::A draft (review.status = draft) is in the published folder. Run: node tools/publish-approved.mjs"
+  exit 1
+fi
 touch _site/.nojekyll
+
+# Demo resources (demo: true) are never shown to students: their files are not published either.
+node -e '
+const fs = require("fs"); const cat = JSON.parse(fs.readFileSync("_site/resources/catalog.json", "utf8"));
+for (const it of cat.items || []) if (it.demo === true) for (const f of [it.file, it.correction && it.correction.file]) {
+  if (f && !/^https?:/.test(f)) fs.rmSync("_site/resources/" + f, { force: true });
+}'
 
 # Site name & description come ONLY from src/config/settings.js
 node tools/apply-site-settings.mjs _site

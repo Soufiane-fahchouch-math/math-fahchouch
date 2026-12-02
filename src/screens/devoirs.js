@@ -9,7 +9,7 @@ import { button, badge, notice, emptyState } from '../ui/components.js';
 import { mathEl } from '../ui/math.js';
 import { breadcrumb } from './courses.js';
 import { loadPracticeChapter } from './training.js';
-import { sortDevoirs, todayStr, parsePrelim } from '../lib/devoirs.js';
+import { sortDevoirs, todayStr, parsePrelim, visibleDevoirs } from '../lib/devoirs.js';
 import { buildMixedSteps, newSession, resumeCursor, spScope } from '../lib/practiceSession.js';
 import { newSeed } from '../lib/shuffle.js';
 import { loadProgress, updateProgress, saveSession, chapterKey, spKey } from '../courses/progress.js';
@@ -43,7 +43,7 @@ function devoirCard(d, today) {
 }
 
 async function renderList() {
-  const items = await loadDevoirs();
+  const items = visibleDevoirs(await loadDevoirs());
   const today = todayStr();
   currentTitle = t('devoirs.title');
   return h('div', { class: 'container stack-lg' },

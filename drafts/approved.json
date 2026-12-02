@@ -1,0 +1,5 @@
+{
+  "schema": "mcf-approved/1",
+  "_note": "Questions approuvées par le professeur (une par une). Ne pas modifier à la main : utiliser tools/review.html ou « node tools/publish-approved.mjs --approve <id> ». Guide : docs/GUIDE_RELECTURE.md",
+  "approved": {}
+}

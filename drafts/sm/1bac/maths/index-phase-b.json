@@ -1,0 +1,32 @@
+{
+  "_note": "Parties 2 à 4 (phase B) : à ajouter dans courses/sm/1bac/maths/index.json quand le professeur dit « continue ».",
+  "lessons": [
+    {
+      "id": "partie-2-applications",
+      "number": 2,
+      "title": {
+        "fr": "Applications, images directe et réciproque",
+        "en": "Maps, direct and inverse images"
+      },
+      "file": "ensembles-applications/partie-2-applications.json"
+    },
+    {
+      "id": "partie-3-injection-surjection-bijection",
+      "number": 3,
+      "title": {
+        "fr": "Injection, surjection, bijection",
+        "en": "Injections, surjections, bijections"
+      },
+      "file": "ensembles-applications/partie-3-injection-surjection-bijection.json"
+    },
+    {
+      "id": "partie-4-composition",
+      "number": 4,
+      "title": {
+        "fr": "Composition",
+        "en": "Composition"
+      },
+      "file": "ensembles-applications/partie-4-composition.json"
+    }
+  ]
+}

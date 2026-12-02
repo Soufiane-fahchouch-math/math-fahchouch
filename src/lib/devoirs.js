@@ -61,6 +61,9 @@ export function validateDevoirs(cat, known = {}) {
   return errors;
 }
 
+/** Devoirs of a level (all levels when niveau is omitted). */
+export const visibleDevoirs = (items, niveau) => (items || []).filter((d) => !niveau || d.niveau === niveau);
+
 /** Upcoming first (closest date), then past ones (most recent first). */
 export function sortDevoirs(items, today) {
   const up = items.filter((d) => d.date >= today).sort((a, b) => a.date.localeCompare(b.date));

@@ -45,6 +45,19 @@ Les **identifiants** (`id`) : minuscules, chiffres et tirets, sans accent (`suit
   puis créez `courses/sm/1bac/pc/index.json` (même forme que celui des maths, `"chapters": []` au début).
 - **Niveau** ou **filière** : même principe dans `catalog.json`, puis les dossiers et `index.json` correspondants.
 
+## 3 bis. Semestres et cadenas (données, pas de code)
+
+- **Semestres d'un niveau** (`catalog.json`, sous le niveau) :
+  ```json
+  "semestres": [
+    { "id": "s1", "label": { "fr": "Semestre 1", "en": "Semester 1" } },
+    { "id": "s2", "label": { "fr": "Semestre 2", "en": "Semester 2" }, "locked": true }
+  ]
+  ```
+- **Cadenas** : `"locked": true` sur un **niveau** ou un **semestre** → cadenas + « Bientôt disponible », on ne peut pas l'ouvrir (même en tapant l'adresse). Pour ouvrir : **supprimez** `"locked": true` (ou mettez `false`). C'est tout.
+- **Semestre d'un chapitre** : dans `index.json`, chaque chapitre d'entraînement porte `"semestre": "s1"` (obligatoire, doit exister dans les `semestres` du niveau). Pour déplacer un chapitre vers le semestre 2 : changez seulement cette valeur. La progression des élèves est gardée (elle ne dépend pas du semestre).
+- Le **Contrôle** reste une démonstration (code `DEMO` affiché à l'écran). Jamais un vrai code dans le dépôt.
+
 ## 4. Le fichier d'une leçon
 
 | Champ | Obligatoire | Contenu |
@@ -119,7 +132,8 @@ Un chapitre peut être un **chapitre d'entraînement** : l'élève ne lit aucun 
   L'élève voit l'énoncé, puis « Voir la méthode », puis « Voir la correction ».
 - `origin` est **obligatoire** sur chaque QCM et chaque exercice d'un chapitre d'entraînement : `"new"` (écrit pour le site) ou `"prof"` (écrit par le professeur). Une question copiée d'un PDF est refusée : toutes les questions doivent être nouvelles.
 - `misconceptions` : dans un chapitre d'entraînement, chaque erreur type est une **phrase complète** (affichée après « Erreur fréquente : »).
-- `review.status` peut être mis sur chaque question : `"draft"` (à relire) ou `"approved"`.
+- **Brouillons et approbation** : les fichiers des Parties s'écrivent dans **`drafts/`** (jamais publié), avec `"review": { "status": "draft" }` sur chaque question. Le professeur approuve **question par question** (`tools/review.html` ou `node tools/publish-approved.mjs --approve <id>`), puis `node tools/publish-approved.mjs` génère `courses/` avec **les questions approuvées seulement**. Une sous-partie sans question approuvée affiche « Bientôt disponible ». Dans `drafts/`, chaque sous-partie a au moins un QCM ; dans `courses/`, toute question non approuvée est refusée par la CI. Guide complet : `docs/GUIDE_RELECTURE.md`.
+- `"semestre": "s1"` est obligatoire sur un chapitre d'entraînement (voir §3 bis).
 - `verify` (facultatif) : expression SymPy vraie pour la bonne réponse, vérifiée par `python tools/verify_math.py` (variables `x`, `y`, `n`, `k`).
 
 ## 5. Fiche résumé d'un chapitre (facultatif)

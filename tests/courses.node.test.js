@@ -2,7 +2,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { describe, test, assert } from './harness.js';
 import { validateLesson, validatePaper } from '../src/lib/courses.js';
-import { validateCoursesTree } from '../tools/validate-courses.mjs';
+import { validateCoursesTree, validateDraftsTree } from '../tools/validate-courses.mjs';
 import { validateProgramme, indexProgramme } from '../src/lib/programme.js';
 import { validateQuestion } from '../src/lib/questionImport.js';
 
@@ -13,7 +13,12 @@ describe('courses folder', () => {
     const { errors, counts } = validateCoursesTree();
     assert.deepEqual(errors, []);
     assert.ok(counts.matieres >= 2, 'Maths 1BAC SM and 2BAC SM expected');
-    assert.ok(counts.lessons >= 1 && counts.exercises >= 1);
+    assert.ok(counts.lessons >= 1);
+  });
+  test('drafts/ is valid and courses/ holds exactly the approved questions (no draft published)', async () => {
+    const { errors, counts } = await validateDraftsTree();
+    assert.deepEqual(errors, []);
+    assert.ok(counts.items >= 1, 'draft questions expected in drafts/');
   });
   test('the lesson template is valid', () => {
     assert.deepEqual(validateLesson(read('templates/lesson-template.json')), []);
@@ -21,7 +26,7 @@ describe('courses folder', () => {
   test('the bac-style paper template is valid', () => {
     assert.deepEqual(validatePaper(read('templates/sujet-template.json')), []);
   });
-  test('the demo bac-style paper is published as own work (never an official paper)', () => {
+  test('published bac-style papers are own work (never an official paper)', () => {
     const cat = read('courses/examens/catalog.json');
     cat.exams.filter((e) => e.published).forEach((e) => assert.ok(['own-work', 'permission', 'public-domain'].includes(e.license.status), e.id));
   });

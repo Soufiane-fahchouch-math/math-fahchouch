@@ -98,8 +98,9 @@ def main():
         if q["skill"] not in skill_ids:
             errors.append(f"demo/{q['id']}: unknown skill {q['skill']}")
 
-    # Course lessons (courses/**/<lesson>.json): every QCM may carry a "verify" expression.
-    for path in sorted((ROOT / "courses").rglob("*.json")):
+    # Course lessons: courses/** (published, approved only) AND drafts/** (all questions,
+    # never deployed): every QCM may carry a "verify" expression.
+    for path in sorted(list((ROOT / "courses").rglob("*.json")) + list((ROOT / "drafts").rglob("*.json"))):
         data = json.loads(path.read_text(encoding="utf-8"))
         rel = path.relative_to(ROOT).as_posix()
         if data.get("schema") == "mcf-lesson/1":

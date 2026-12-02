@@ -2,9 +2,16 @@
   • tells the browser not to cache (every change is visible on reload),
   • handles several requests at once (fast enough even from a Google Drive folder),
   • fills the %SITE_NAME% placeholders from src/config/settings.js, like the deploy step.
+  • LOCAL review page tools/review.html (approve questions one by one):
+      GET  /__review/state   state of every draft question
+      POST /__review/set     {"key": "...#id", "approve": true|false} → updates drafts/approved.json
+                             and regenerates courses/ (approved questions only)
+    Only from this computer (127.0.0.1, Host and Origin checked). Never deployed.
 Run:  python tools/serve.py        then open http://localhost:8080/"""
 import http.server
+import json
 import re
+import subprocess
 import socketserver
 import sys
 from pathlib import Path
@@ -38,8 +45,51 @@ class DevHandler(http.server.SimpleHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         super().end_headers()
 
+    def _local_only(self):
+        host = (self.headers.get("Host") or "").split(":")[0]
+        origin = self.headers.get("Origin")
+        ok_host = host in ("localhost", "127.0.0.1")
+        ok_origin = origin is None or re.match(r"^http://(localhost|127\.0\.0\.1):\d+$", origin)
+        return ok_host and ok_origin
+
+    def _json(self, code, obj):
+        data = json.dumps(obj).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def _node(self, *args):
+        return subprocess.run(["node", "tools/publish-approved.mjs", *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+
+    def do_POST(self):
+        if self.path != "/__review/set" or not self._local_only():
+            return self._json(403, {"error": "interdit"})
+        if self.headers.get("Content-Type", "").split(";")[0] != "application/json":
+            return self._json(415, {"error": "JSON attendu"})
+        try:
+            body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
+            key = str(body["key"])
+            if not re.match(r"^[a-z0-9/-]+#[a-z0-9-]+$", key):
+                raise ValueError("clé invalide")
+        except Exception as exc:  # noqa: BLE001
+            return self._json(400, {"error": str(exc)})
+        r = self._node("--approve" if body.get("approve") else "--unapprove", key)
+        if r.returncode != 0:
+            return self._json(500, {"error": (r.stderr or r.stdout).strip()})
+        s = self._node("--state")
+        return self._json(200, json.loads(s.stdout))
+
     def do_GET(self):
         path = self.path.split("?", 1)[0]
+        if path == "/__review/state":
+            if not self._local_only():
+                return self._json(403, {"error": "interdit"})
+            r = self._node("--state")
+            if r.returncode != 0:
+                return self._json(500, {"error": (r.stderr or r.stdout).strip()})
+            return self._json(200, json.loads(r.stdout))
         if path in PLACEHOLDER_FILES:
             file = ROOT / (path.strip("/") or "index.html")
             if file.is_dir():

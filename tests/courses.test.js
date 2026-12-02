@@ -1,5 +1,5 @@
 import { describe, test, assert } from './harness.js';
-import { validateCatalog, validateMatiereIndex, validateLesson, validateExercise, validateFiche, listMatieres, lessonStats } from '../src/lib/courses.js';
+import { validateCatalog, validateMatiereIndex, validateLesson, validateExercise, validateFiche, listMatieres, lessonStats, isLocked, semestresOf, chaptersOfSemestre, approvedOnly, paraCount } from '../src/lib/courses.js';
 
 const opt = (ids = 'abcdef') => ids.split('').map((id, i) => ({ id, text: `$${i + 1}$` }));
 const exercise = (over = {}) => ({ id: 'p1-q1', capacites: ['1bac.suites.c3'], difficulty: 'easy', question: 'Combien ?', options: opt(), answer: 'a', hint: 'Indice', correction: ['Étape'], ...over });
@@ -209,6 +209,52 @@ describe('courses: practice chapters (mode entrainement)', () => {
     const idx = { schema: 'mcf-matiere/1', filiere: 'sm', niveau: '1bac', matiere: 'maths', chapters: [{ id: 'ch', number: 1, mode: 'quiz', title: { fr: 'C' }, lessons: [] }] };
     assert.ok(validateMatiereIndex(idx).some((e) => e.includes('mode doit être')));
     idx.chapters[0].mode = 'entrainement';
+    assert.ok(validateMatiereIndex(idx).some((e) => e.includes('semestre manquant')), 'a practice chapter needs its semester');
+    idx.chapters[0].semestre = 's1';
     assert.deepEqual(validateMatiereIndex(idx), []);
+    assert.ok(validateMatiereIndex(idx, { semestres: ['s2'] }).some((e) => e.includes('absent de catalog.json')));
+    assert.deepEqual(validateMatiereIndex(idx, { semestres: ['s1', 's2'] }), []);
+  });
+});
+
+describe('courses: locks and semesters are data', () => {
+  const cat = () => ({ schema: 'mcf-catalog/1', filieres: [{ id: 'sm', label: { fr: 'SM' }, niveaux: [
+    { id: '1bac', label: { fr: '1' }, semestres: [{ id: 's1', label: { fr: 'S1' } }, { id: 's2', label: { fr: 'S2' }, locked: true }], matieres: [{ id: 'maths', label: { fr: 'M' }, index: 'sm/1bac/maths/index.json' }] },
+    { id: '2bac', label: { fr: '2' }, locked: true, matieres: [] }] }] });
+  test('locked: true on a level or a semester is valid; anything else is refused', () => {
+    assert.deepEqual(validateCatalog(cat()), []);
+    const c = cat(); c.filieres[0].niveaux[1].locked = 'yes';
+    assert.ok(validateCatalog(c).some((e) => e.includes('locked doit être true ou false')));
+    const d = cat(); d.filieres[0].niveaux[0].semestres[1].id = 's1';
+    assert.ok(validateCatalog(d).some((e) => e.includes('double')));
+  });
+  test('isLocked / semestresOf / chaptersOfSemestre', () => {
+    const niv = cat().filieres[0].niveaux;
+    assert.equal(isLocked(niv[0]), false);
+    assert.equal(isLocked(niv[1]), true);
+    assert.deepEqual(semestresOf(niv[0]).map((s) => [s.id, isLocked(s)]), [['s1', false], ['s2', true]]);
+    assert.deepEqual(semestresOf(niv[1]), []);
+    const idx = { chapters: [{ id: 'b', number: 2, mode: 'entrainement', semestre: 's1' }, { id: 'a', number: 1, mode: 'entrainement', semestre: 's1' }, { id: 'c', number: 3, mode: 'entrainement', semestre: 's2' }, { id: 'd', number: 4, semestre: 's1' }] };
+    assert.deepEqual(chaptersOfSemestre(idx, 's1').map((c) => c.id), ['a', 'b']);
+  });
+});
+
+describe('courses: a draft is never published to students', () => {
+  const ok = { status: 'approved' }; const dr = { status: 'draft' };
+  const lesson = (items, review = ok) => ({ schema: 'mcf-lesson/1', id: 'partie-1', filiere: 'sm', niveau: '1bac', matiere: 'maths', chapter: 'ch', mode: 'entrainement', language: 'fr', title: 'P', review,
+    paragraphs: [{ id: 'sp1', number: 1, title: 'A', exercises: items }, { id: 'sp2', number: 2, title: 'B', exercises: [] }] });
+  const ex = (id, review) => ({ id, capacites: ['1bac.ensembles.c1'], difficulty: 'easy', question: 'Q ?', options: opt(), answer: 'a', hint: 'h', correction: ['c'], origin: 'new', review });
+  test('published (courses/): every question approved, empty Sous-parties allowed', () => {
+    assert.deepEqual(validateLesson(lesson([ex('q1', ok)]), { mode: 'entrainement', published: true }), []);
+    assert.ok(validateLesson(lesson([ex('q1', dr)]), { mode: 'entrainement', published: true }).some((e) => e.includes('non approuvée')));
+    assert.ok(validateLesson(lesson([ex('q1', ok)], dr), { mode: 'entrainement', published: true }).some((e) => e.includes('brouillon')));
+  });
+  test('drafts (drafts/): at least one QCM per Sous-partie', () => {
+    assert.ok(validateLesson(lesson([ex('q1', dr)], dr), { mode: 'entrainement' }).some((e) => e.includes('au moins un QCM')));
+  });
+  test('approvedOnly drops every non-approved question (second safety net)', () => {
+    const l = approvedOnly(lesson([ex('q1', ok), ex('q2', dr), ex('q3', undefined)]));
+    assert.deepEqual(l.paragraphs[0].exercises.map((e) => e.id), ['q1']);
+    assert.equal(paraCount(l.paragraphs[1]), 0);
   });
 });

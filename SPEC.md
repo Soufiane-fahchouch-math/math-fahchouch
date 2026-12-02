@@ -25,7 +25,7 @@ Constraints: 100% free (GitHub Pages + Supabase free plan, no credit card, no pa
 
 ## 4. Roles and login
 - **Students**: enter a **class code** (one per class, given by the teacher at exam time) + **email** + **name**. Email is fixed after the first entry (teacher can correct it); the student may edit their own name. Progress is tied to email. One attempt per exam per student.
-- **Teacher/admin**: Supabase Auth email + password.
+- **Teacher/admin**: Supabase Auth email + password. **Decision 2026-12-02:** the real teacher space requires Supabase Auth with a **single allowed account** (the teacher's email), enforced **server-side by RLS**, plus **MFA**. No student data is ever shown without that. Until then the teacher/class routes show « Bientôt disponible » and nothing links to them (see 6g).
 - Login page has one line: only name and email are collected, for assessment purposes.
 - Keep all data; teacher exports Excel at the end of each school year. (Free plan has no automatic backups: remind the teacher to export after each exam.)
 
@@ -70,7 +70,7 @@ Constraints: 100% free (GitHub Pages + Supabase free plan, no credit card, no pa
 - The two banks are **separate**: the public practice bank is static content (e.g. JSON/Markdown files served by GitHub Pages, no Supabase load, free and light); exam questions live only in Supabase. The teacher can promote an exam question to the public bank after the exam, never before.
 - Public content uses the same skill tags and difficulty as the private bank, so teacher's students can also use the public space for extra practice.
 - No user-generated content or comments in the public space (no moderation burden). A "report a mistake" button is allowed (see 6d).
-- Home page offers two clear entries: "Entraînement libre" (public) and "Espace classe" (class code).
+- ~~Home page offers two clear entries: "Entraînement libre" (public) and "Espace classe" (class code).~~ Replaced on 2026-12-02 by the navigation in 6g.
 
 ## 6d. Quality features (included from the first versions)
 - **Error diagnosis (misconception-based distractors):** each wrong option can carry a short note naming the typical mistake it represents (e.g. sign error, confusing derivative and function). After the exam, when a student picked that option, show "Tu as probablement…". The teacher dashboard aggregates the most frequent misconceptions per class. In the public space the note shows right after answering.
@@ -79,9 +79,35 @@ Constraints: 100% free (GitHub Pages + Supabase free plan, no credit card, no pa
 - **Light + resilient:** installable **PWA**, small pages (no heavy fonts, images, or video; aim for very low data usage), and **offline-tolerant**: answers are queued on the device and synced when the connection returns, always bounded by the server timer.
 - Data model must leave room for later features (parameterized questions with changing numbers, spaced revision of weak skills, 5-minute "flash" quizzes, pre-exam revision paths, numeric/expression answers, interactive graphs, student progress sheet, Arabic UI). Do not build these yet.
 
-## 6f. Home page & resources (decision 2026-12-02)
-- Home page shows the teacher's card: name, role and **email** (`SETTINGS.site.author`), small, eye-catching, **home page only**.
+## 6f. Home page & resources (decision 2026-12-02, updated the same day — see 6g)
+- Home page shows a **compact one-line teacher bar**: name · role « Professeur de mathématiques, enseignement public » · ✉ (`SETTINGS.site.author`). No school name, phone or address anywhere.
+- **Email**: `soufiane.fahchouch.1@gmail.com`, a **single value** in `src/config/settings.js` (`SETTINGS.site.author.email`), used by the teacher bar, the footer and every « Signaler une erreur » link. Empty value → no mail link. (The old address remains in old git history only.)
 - **Ressources** section: PDF documents and devoirs maison listed in `resources/catalog.json` (file in the repo or Google Drive link). Devoirs have a due date; their correction unlocks on a date (display only: add the correction file on that date). Public: never exam material. Guide: `docs/GUIDE_RESSOURCES.md`.
+
+## 6g. Navigation, locks, practice and approval (decisions 2026-12-02)
+**Navigation.** Home (teacher bar + levels + footer, nothing else) → Level → Semester → two cards:
+- **Entraînement**: open, no code, no account; leads to the chapters of that semester → chapter page (whole chapter, or one Partie / Sous-partie) → Devoirs.
+- **Contrôle 🔒**: code screen, **DEMO only** (demo code `DEMO` shown on screen, nothing real behind it). **Never a real code in the repo.** No Supabase, timer, score, login or exam system in this phase.
+- Levels: « 1ère Bac Sciences Mathématiques » (open), « 2ème Bac Sciences Mathématiques » (**locked**). Semesters: « Semestre 1 » (open), « Semestre 2 » (**locked**). « Ensembles et applications » = Semestre 1 of 1ère Bac SM.
+- **Locks are data, not code**: `"locked": true` on a level or a semester in `courses/catalog.json` → padlock + « Bientôt disponible », not clickable (typing the URL also shows « Bientôt disponible »). Remove the field to open.
+- **The semester is data**: field `"semestre": "s1"` on each practice chapter in `index.json` (required for practice chapters; must exist in the level's `semestres`). Moving a chapter = changing that value. Progress keys (`f/n/m/chapter/partie#sous-partie`) do **not** include the semester, so moving a chapter keeps students' progress.
+- Footer: teacher name · Ressources · « Signaler une erreur » (mailto).
+- Removed from home: « Nouveautés », hero, links grid, progress card. The Ressources page stays (via the footer); **items with `demo: true` are never shown to students**.
+- **Teacher / class space**: closed in this phase. Routes `/teacher`, `/class`, `/student`, `/exam…`, `/result…`, `/practice`, `/train…` show « Bientôt disponible »; their code is kept for later; no link anywhere.
+
+**Entraînement (practice chapters, `"mode": "entrainement"`).** No course text: lesson = Partie, paragraph = Sous-partie, `blocks` never shown. Each Sous-partie: QCMs (6 options a–f, one correct, « Passer », hint on request, detailed correction in the teacher's style, misconception note as a full sentence after « Erreur fréquente : »), then short proof exercises (statement → « Voir la méthode » → « Voir la correction »). Every question cites its capacités (Tawjihat) and is **new** (`origin: new|prof`; nothing copied from the teacher's PDFs or official papers). Progress on the device only: done mark ✓, last score, Reprendre, Refaire (reshuffled). No timer, no grade /20.
+
+**Approval — a draft is NEVER published to students.**
+- `drafts/` holds every question (drafts included); it is **never deployed** (`tools/build-site.sh` does not copy it, and refuses to build if `"status": "draft"` appears in the published folder).
+- The teacher approves **question by question** on the local page `tools/review.html` (opened with `python tools/serve.py`, never deployed) or with `node tools/publish-approved.mjs --approve <id>`. Approvals live in `drafts/approved.json` with a fingerprint of the question: a question changed after approval goes back to « à relire ».
+- `node tools/publish-approved.mjs` regenerates `courses/` with **approved questions only**. A Sous-partie with no approved question shows « Bientôt disponible ».
+- Enforced by CI: the validator refuses any non-approved question/lesson/paper in `courses/`, and `publish-approved.mjs --check` fails if `courses/` differs from the approved version. The student screens also drop any non-approved question (second safety net).
+- Old demo content that was a draft (the « Suites » demo lesson, the demo bac-style paper, the demo devoirs) was moved to `drafts/legacy/` (not published).
+- Guide: `docs/GUIDE_RELECTURE.md`.
+
+**Phases.** Phase A (done 2026-12-02): navigation, locks, practice engine, progress, approval workflow, **Partie 1 (Ensembles) only** in the site (17 QCM + 2 proof exercises, all waiting for approval). Phase B (after the teacher says « continue »): Parties 2–4 (drafts already written before this decision, kept in `drafts/`, not in the site: `drafts/sm/1bac/maths/index-phase-b.json`) and Devoirs (« Préparer le devoir » mixed test, « Préparer le devoir maison » preliminary Sous-parties + Ressources link; engine done, data in `drafts/legacy/devoirs-phase-b.json`).
+
+**Corrections and resources.** A correction file is never committed before its release date (validator: file present before `availableFrom` → error). Private sources (`sources-private/`) are reference only: their text is never copied into the site or any pushed file.
 
 ## 6e. Courses ("Cours" section)
 - Structure: **Filière → Niveau → Matière → Chapitre → Leçon → Paragraphe (§) → QCM** under each §. Starts with Maths 1BAC SM and 2BAC SM. Adding Physique-Chimie or any level needs **data files only** (`courses/`), no code change.

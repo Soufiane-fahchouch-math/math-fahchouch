@@ -31,6 +31,8 @@ jobs:
         run: node tests/run.mjs
       - name: Validate courses (structure, lessons, QCM)
         run: node tools/validate-courses.mjs
+      - name: Only teacher-approved questions are published (no draft)
+        run: node tools/publish-approved.mjs --check
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

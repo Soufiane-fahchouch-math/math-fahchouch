@@ -7,31 +7,45 @@ Toutes les modifications notables du projet. Format : date — résumé.
 - **Capacités sur chaque QCM** : champ `capacites` (codes du programme officiel, ex. `2bac.integrale.c3`). Obligatoire pour les QCM des leçons et des sujets type bac (validateur + schéma JSON) ; conseillé pour l'import des questions de contrôle (colonne CSV `capacites`, séparateur `|`, avertissement `no_capacites` si absent) et la banque d'entraînement. Le validateur refuse un code inconnu, mal écrit ou d'un autre niveau. Nouveau module `src/lib/programme.js`, migration `0004_capacites.sql` (colonnes `capacites` sur `questions` et `practice_items`, copiées à l'approbation d'un brouillon). Leçon, sujet, modèles et banque de démo étiquetés. 112 tests OK.
 - Ajout de `sources-private/programme/tawjihat-sm-maths.json` : programme officiel, capacités attendues (144, avec ids) et orientations pédagogiques de maths 1BAC et 2BAC SM, traduits en français depuis le document du ministère. Base obligatoire de tout cours, QCM et contrôle (règle ajoutée dans `CLAUDE.md`).
 
-## Where we stopped (2026-11-29)
+## Where we stopped (2026-12-02, fin de la phase A)
 
-**Done** (works locally on DEMO data, phone + computer, light + dark, FR + EN):
-- Site statique sans build (HTML + modules ES), déployé par GitHub Actions sur GitHub Pages (`/math-fahchouch/`).
-- Design system + guide de style (`/styleguide/`), KaTeX, figures SVG avec zoom, taille du texte +/−.
-- i18n : français par défaut, anglais, prêt pour l'arabe (RTL).
-- Logique pure testée (note /20, pénalité, mélange, minuteur, sortie d'onglet, maîtrise, rescoring, CSV, file hors-ligne, stats, import).
-- Écrans : accueil, entraînement libre (public), connexion classe, consigne, contrôle, résultat + corrections, espace élève, entraînement personnalisé, tableau de bord professeur (accueil, résultats, contrôles, révision/rescoring, maîtrise, import & révision des questions).
-- PWA (installable, hors-ligne), modèle d'import CSV/JSON + guide.
-- Fichiers Supabase écrits (migrations, RLS, fonctions, tests) + guide d'installation.
-- **Section Cours** : Filière → Niveau → Matière → Chapitre → Leçon → § → QCM, uniquement en fichiers JSON (`courses/`), schéma + modèle + validateur + guide `docs/GUIDE_COURS.md` ; écrans cours / leçon / fiche / recherche / favoris / examens nationaux ; progression « compris / pas compris » sur l'appareil ; hors ligne après la première visite. 1 leçon démo inventée (1BAC SM), 2BAC SM vide.
+**En ligne** (https://soufiane-fahchouch-math.github.io/math-fahchouch/) :
+- Accueil : barre du professeur (une ligne) + niveaux + pied de page. « 2ème Bac SM » verrouillé (cadenas, « Bientôt disponible »).
+- 1ère Bac SM → Semestre 1 (ouvert) / Semestre 2 (verrouillé) → Entraînement (ouvert) / Contrôle 🔒 (démo, code `DEMO`).
+- Entraînement → « Ensembles et applications » → **Partie 1 seulement** : ses 4 sous-parties affichent « Bientôt disponible » tant que le professeur n'a approuvé aucune question.
+- Moteur d'entraînement prêt : QCM 6 choix, Passer, indice, correction, erreur fréquente, exercices de méthode (méthode → correction), progression sur l'appareil (✓, dernier score, Reprendre, Refaire), « Signaler une erreur » par e-mail.
+- Espace professeur / classe fermé (« Bientôt disponible », aucun lien). Ressources : les éléments `demo: true` sont cachés (la page est vide pour l'instant).
 
-**Mocked** (DEMO only, `src/api/mock.js`, loud red banner, never shipped once `SUPABASE_URL` exists):
-- Toutes les données de classe : élèves fictifs, contrôles, tentatives, notes, signalements, file de révision.
-- Le « serveur » tourne dans le navigateur avec les mêmes règles que le SQL.
+**À relire par le professeur (dans cet ordre)** — page locale `tools/review.html` (voir `docs/GUIDE_RELECTURE.md`) :
+1. Partie 1, sous-partie 1 « Extension, compréhension, P(E) » : `p1-1-q1` … (style des corrections et des erreurs fréquentes).
+2. Les 2 exercices de méthode de la Partie 1 (rédaction « Soit x ∈ A … »).
+3. Le reste de la Partie 1 (17 QCM + 2 exercices au total).
+4. Points à vérifier dans ses sources : PDF Ensembles p.19 (la figure montre 1 segment, le texte en annonce 5) ; différence symétrique laissée de côté ; annotations manuscrites pp.7–9 traitées comme des notes ; Tawjihat : Ensembles et Applications sont 2 chapitres (réunis ici comme demandé) ; égalité / restriction / prolongement sans capacité dédiée (QCM rattachés à `1bac.logique.c1`).
 
-**Waiting for Supabase** (needs the teacher's project — see `docs/SUPABASE_SETUP.md`):
-1. Créer le projet, exécuter `0001` → `0002` → `0003`, puis `supabase/tests/rls_isolation_test.sql` (doit afficher `ALL RLS TESTS PASSED`). *Le SQL n'a encore jamais été exécuté : des corrections de syntaxe peuvent être nécessaires au premier lancement.*
-2. Activer les connexions anonymes, créer le compte professeur, l'ajouter à `teachers`.
-3. Écrire `src/api/supabase.js` (même contrat que le mock, appels RPC), puis ajouter les variables `SUPABASE_URL` / `SUPABASE_ANON_KEY` sur GitHub.
-4. Activer le workflow keep-alive.
-5. Cours : ajouter les vraies leçons (agent externe → `node tools/validate-courses.mjs` → relecture → `review.status: approved`). Sujets type bac : rédiger les vrais sujets (modèle `templates/sujet-template.json`), puis `review.status: approved`. Aucun sujet officiel du ministère.
-6. Reste du SPEC non commencé : constructeur de contrôles (formulaire), gestion des classes dans le tableau de bord, promotion d'une question vers la banque publique, classement (désactivé par défaut).
+**Ensuite (phase B, quand le professeur dit « continue »)** :
+- Parties 2 à 4 (brouillons déjà écrits dans `drafts/`, pas dans le site : `drafts/sm/1bac/maths/index-phase-b.json`) et Devoirs (moteur prêt, données dans `drafts/legacy/devoirs-phase-b.json`).
+- Puis les autres chapitres du Semestre 1, selon les Tawjihat.
+- Plus tard : Supabase (contrôles réels, espace professeur avec un seul compte autorisé + RLS + MFA). Rappel : le plan gratuit n'a pas de sauvegarde automatique (export Excel après chaque contrôle).
+
+**Toujours en attente de Supabase** (voir `docs/SUPABASE_SETUP.md`) : créer le projet, exécuter les migrations et `supabase/tests/rls_isolation_test.sql`, écrire `src/api/supabase.js`, variables `SUPABASE_URL` / `SUPABASE_ANON_KEY`, keep-alive. Le SQL n'a encore jamais été exécuté.
 
 ## [Unreleased]
+
+### 2026-12-02 — phase A : navigation, cadenas, approbation question par question
+- **Navigation** : Accueil (niveaux) → Niveau (semestres) → Semestre (Entraînement / Contrôle démo) → chapitres du semestre → chapitre → Partie / Sous-partie. Nouveaux écrans `semestre.js`, `soon.js` ; routes `/niveau/:f/:n/:s`, `/niveau/:f/:n/:s/entrainement`, `/controle/:f/:n/:s`.
+- **Cadenas en données** : `"locked": true` sur un niveau ou un semestre (`courses/catalog.json`) ; `"semestre"` sur chaque chapitre d'entraînement (`index.json`). Validateur, tests, guide `GUIDE_COURS.md` §3 bis.
+- **Un brouillon n'est jamais publié** : questions dans `drafts/` (jamais déployé), approbation une par une (`tools/review.html` + `tools/serve.py`, ou `node tools/publish-approved.mjs --approve <id>`), empreinte par question (modifiée → à relire), `courses/` régénéré avec les questions approuvées seulement. CI : validateur, `publish-approved.mjs --check`, garde dans `build-site.sh`. Les écrans élèves filtrent aussi les non-approuvées. Guide `docs/GUIDE_RELECTURE.md`.
+- Ancien contenu brouillon retiré du site vers `drafts/legacy/` (leçon démo Suites, sujet type bac démo, devoirs démo).
+- **Phase A** : seule la Partie 1 (Ensembles) est dans le site ; Parties 2–4 et Devoirs attendent la phase B.
+- **Accueil** : seulement barre du professeur + niveaux + pied de page (« Nouveautés », hero, liens et carte de progression retirés). Pied de page : nom · Ressources · Signaler une erreur.
+- **E-mail** : `soufiane.fahchouch.1@gmail.com` (une seule valeur dans `settings.js`), utilisé par la barre, le pied de page et « Signaler une erreur » (lien sur chaque question).
+- **Ressources** : les éléments `demo: true` ne sont jamais montrés aux élèves.
+- **Espace professeur / classe fermé** : routes → « Bientôt disponible », aucun lien ; SPEC : futur espace = Supabase Auth un seul compte + RLS + MFA.
+- Correctif : `devoirs/` n'était pas copié par `build-site.sh` (ajouté).
+- Tests : 153 OK. Service worker `mcf-v11`.
+
+### 2026-12-02 — entraînement « Ensembles et applications » (avant les décisions de phase A)
+- Mode `entrainement` (schéma, validateur, guide), moteur d'entraînement, progression sur l'appareil, devoirs, bandeau démo compact, barre du professeur, garde des corrections (fichier de correction interdit avant sa date), « Ecole Mabchour » retiré.
 
 ### 2026-12-02
 - Projet déplacé dans Google Drive (`G:\My Drive\APP PC\math-fahchouch`). La base git reste sur le disque local (`C:\Users\PC\.git-repos\`) car Google Drive abîme les dossiers `.git` ; le dossier Drive contient un petit fichier `.git` qui pointe vers elle.

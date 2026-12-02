@@ -37,6 +37,7 @@ export function buildSteps(parts, scope = SCOPE_ALL, seed = null) {
     if (sc.type !== 'all' && sc.lessonId !== id) continue;
     for (const para of lesson.paragraphs || []) {
       if (sc.type === 'sp' && sc.paraId !== para.id) continue;
+      if (!(para.exercises || []).length && !(para.problems || []).length) continue; // « Bientôt disponible »
       const qcms = seed ? shuffle(para.exercises || [], `${seed}|${id}|${para.id}`) : (para.exercises || []);
       qcms.forEach((ex) => steps.push({ kind: 'qcm', lessonId: id, para, ex }));
       (para.problems || []).forEach((pb) => steps.push({ kind: 'problem', lessonId: id, para, pb }));

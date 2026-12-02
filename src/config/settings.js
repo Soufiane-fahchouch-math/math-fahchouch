@@ -19,7 +19,7 @@ export const SETTINGS = Object.freeze({
     /** Author shown on the home page (small card) and in the footer. */
     author: Object.freeze({
       name: 'Soufiane Fahchouch',
-      email: 'soufiane.fahchouch@gmail.com',
+      email: 'soufiane.fahchouch.1@gmail.com',
     }),
     description: Object.freeze({
       fr: 'Contrôles de maths en ligne, cours, corrections détaillées et entraînement personnalisé.',

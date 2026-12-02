@@ -69,6 +69,15 @@ export function validateCatalog(cat) {
       const wn = `${wf}.niveau[${j}]`;
       checkIdUnique(n.id, seenN, wn, errors);
       checkLabel(n.label, wn, errors);
+      checkLocked(n, wn, errors);
+      if (n.semestres !== undefined && !Array.isArray(n.semestres)) errors.push(`${wn}: semestres doit être une liste`);
+      const seenS = new Set();
+      (Array.isArray(n.semestres) ? n.semestres : []).forEach((s, k) => {
+        const ws = `${wn}.semestre[${k}]`;
+        checkIdUnique(s?.id, seenS, ws, errors);
+        checkLabel(s?.label, ws, errors);
+        checkLocked(s, ws, errors);
+      });
       const seenM = new Set();
       (n.matieres || []).forEach((m, k) => {
         const wm = `${wn}.matière[${k}]`;
@@ -82,6 +91,35 @@ export function validateCatalog(cat) {
   return errors;
 }
 
+function checkLocked(x, where, errors) {
+  if (x?.locked !== undefined && typeof x.locked !== 'boolean') errors.push(`${where}: locked doit être true ou false`);
+}
+
+// ── student view: approved questions only ───────────────────
+export const isApproved = (item) => item?.review?.status === 'approved';
+/** Second safety net on the student site: drops any question that is not approved. */
+export function approvedOnly(lesson) {
+  return {
+    ...lesson,
+    paragraphs: (lesson.paragraphs || []).map((p) => ({
+      ...p,
+      exercises: (p.exercises || []).filter(isApproved),
+      ...(p.problems !== undefined ? { problems: p.problems.filter(isApproved) } : {}),
+    })),
+  };
+}
+/** Number of questions (QCM + proof exercises) a Sous-partie offers to students. */
+export const paraCount = (p) => (p.exercises || []).length + (p.problems || []).length;
+
+// ── locks & semesters (data, not code) ──────────────────────
+/** A level or a semester with "locked": true is shown with a padlock and « Bientôt disponible », and cannot be opened. */
+export const isLocked = (x) => x?.locked === true;
+export const semestresOf = (niveau) => (Array.isArray(niveau?.semestres) ? niveau.semestres : []);
+/** Practice chapters of one semester (field "semestre" of each chapter in index.json). */
+export const chaptersOfSemestre = (idx, semestreId) => (idx?.chapters || [])
+  .filter((c) => c.mode === 'entrainement' && c.semestre === semestreId)
+  .sort((a, b) => a.number - b.number);
+
 /** Flat list of matières with their path, e.g. for the courses home. */
 export function listMatieres(cat) {
   return (cat.filieres || []).flatMap((f) => (f.niveaux || []).flatMap((n) => (n.matieres || []).map((m) => ({
@@ -90,7 +128,9 @@ export function listMatieres(cat) {
 }
 
 // ── matière index ───────────────────────────────────────────
-export function validateMatiereIndex(idx, { filiere, niveau, matiere } = {}) {
+const ID_RE_SEM = /^[a-z0-9-]+$/;
+/** @param semestres — ids of the level's semesters in catalog.json (optional: then only the format is checked). */
+export function validateMatiereIndex(idx, { filiere, niveau, matiere, semestres } = {}) {
   const errors = [];
   if (!isObj(idx) || idx.schema !== SCHEMAS.matiere) return [`index: schema doit être « ${SCHEMAS.matiere} »`];
   if (filiere && idx.filiere !== filiere) errors.push(`index: filiere « ${idx.filiere} » ≠ dossier « ${filiere} »`);
@@ -104,6 +144,9 @@ export function validateMatiereIndex(idx, { filiere, niveau, matiere } = {}) {
     checkLabel(c.title, `${wc}.title`, errors);
     if (!Number.isInteger(c.number)) errors.push(`${wc}: number entier manquant`);
     if (c.mode !== undefined && !CHAPTER_MODES.includes(c.mode)) errors.push(`${wc}: mode doit être ${CHAPTER_MODES.join(' ou ')}`);
+    if (c.semestre !== undefined && !ID_RE_SEM.test(String(c.semestre))) errors.push(`${wc}: semestre invalide (ex. « s1 »)`);
+    if (c.mode === 'entrainement' && c.semestre === undefined) errors.push(`${wc}: semestre manquant (ex. « s1 ») pour un chapitre d'entraînement`);
+    if (semestres && c.semestre !== undefined && !semestres.includes(c.semestre)) errors.push(`${wc}: semestre « ${c.semestre} » absent de catalog.json (${semestres.join(', ') || 'aucun'})`);
     const seenL = new Set();
     (c.lessons || []).forEach((l, j) => {
       const wl = `${wc}.leçon[${j}]`;
@@ -200,7 +243,12 @@ function validateBlock(b, where) {
   return errors;
 }
 
-export function validateLesson(lesson, { filiere, niveau, matiere, chapter, id, mode } = {}, prog = {}) {
+/**
+ * @param published — true for courses/ (what students see): every question must be
+ *   review.status "approved" (a draft is NEVER published) and a Sous-partie may be
+ *   empty (« Bientôt disponible »). false for drafts/: at least one QCM per Sous-partie.
+ */
+export function validateLesson(lesson, { filiere, niveau, matiere, chapter, id, mode, published = false } = {}, prog = {}) {
   const errors = [];
   if (!isObj(lesson) || lesson.schema !== SCHEMAS.lesson) return [`leçon: schema doit être « ${SCHEMAS.lesson} »`];
   const expect = { filiere, niveau, matiere, chapter, id };
@@ -215,6 +263,7 @@ export function validateLesson(lesson, { filiere, niveau, matiere, chapter, id, 
   checkMath(lesson.title, 'leçon.title', errors);
   if (lesson.objectives !== undefined && (!Array.isArray(lesson.objectives) || !lesson.objectives.every(nonEmpty))) errors.push('leçon: objectives doit être une liste de textes');
   if (lesson.review !== undefined && !['draft', 'approved'].includes(lesson.review?.status)) errors.push('leçon: review.status doit être draft ou approved');
+  if (published && lesson.review?.status !== 'approved') errors.push('leçon: brouillon dans courses/ — un brouillon n\'est jamais publié aux élèves (review.status doit être approved)');
   const lp = { capacites: prog.capacites ?? null, niveau: lesson.niveau, practice };
   errors.push(...checkCapacites(lesson.capacites, { where: 'leçon', index: lp.capacites, niveau: lp.niveau }));
   const paras = Array.isArray(lesson.paragraphs) ? lesson.paragraphs : [];
@@ -231,17 +280,19 @@ export function validateLesson(lesson, { filiere, niveau, matiere, chapter, id, 
     if (p.blocks !== undefined && !Array.isArray(p.blocks)) errors.push(`${wp}: blocks doit être une liste`);
     (Array.isArray(p.blocks) ? p.blocks : []).forEach((b, j) => errors.push(...validateBlock(b, `${wp}.bloc[${j + 1}]`)));
     if (!Array.isArray(p.exercises)) errors.push(`${wp}: exercises doit être une liste (même vide)`);
-    else if (practice && !p.exercises.length) errors.push(`${wp}: une sous-partie d'entraînement commence par au moins un QCM`);
+    else if (practice && !published && !p.exercises.length) errors.push(`${wp}: une sous-partie d'entraînement commence par au moins un QCM`);
     (p.exercises || []).forEach((ex, j) => {
       const we = `${wp}.exercice[${j + 1}]`;
       checkIdUnique(ex?.id, seenEx, we, errors);
       errors.push(...validateExercise(ex, we, lp));
+      if (published && ex?.review?.status !== 'approved') errors.push(`${we}: question « ${ex?.id} » non approuvée dans courses/ — un brouillon n'est jamais publié aux élèves`);
     });
     if (p.problems !== undefined && !Array.isArray(p.problems)) errors.push(`${wp}: problems doit être une liste`);
     (Array.isArray(p.problems) ? p.problems : []).forEach((pb, j) => {
       const we = `${wp}.méthode[${j + 1}]`;
       checkIdUnique(pb?.id, seenEx, we, errors);
       errors.push(...validateProblem(pb, we, lp));
+      if (published && pb?.review?.status !== 'approved') errors.push(`${we}: exercice « ${pb?.id} » non approuvé dans courses/ — un brouillon n'est jamais publié aux élèves`);
     });
   });
   return errors;

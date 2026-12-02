@@ -16,6 +16,18 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => ap
 const header = document.getElementById('app-header');
 const demoSlot = document.getElementById('demo-slot');
 const outlet = document.getElementById('main');
+const footer = document.getElementById('app-footer');
+
+/** Footer: teacher name · Ressources · « Signaler une erreur » (e-mail from settings.js, one value). */
+function renderFooter() {
+  if (!footer) return;
+  const { name, email } = SETTINGS.site.author;
+  footer.setAttribute('aria-label', t('footer.label'));
+  clear(footer).append(h('div', { class: 'container wide row footer-row' },
+    h('span', null, `© ${new Date().getFullYear()} ${name}`),
+    h('a', { href: '#/ressources' }, t('footer.resources')),
+    email ? h('a', { href: `mailto:${email}?subject=${encodeURIComponent(t('footer.reportSubject', { site: SETTINGS.site.name }))}` }, t('footer.report')) : null));
+}
 
 function renderHeader(pathname = '/') {
   const inExam = /^\/exam\/[^/]+$/.test(pathname);
@@ -80,11 +92,13 @@ async function main() {
     api = unavailableApi(navigator.onLine ? 'config' : 'network');
   }
   await renderDemoBanner(api);
+  renderFooter();
   let currentPath = '/';
   const router = startRouter({ outlet, api, onRoute: (p) => { currentPath = p; renderHeader(p); } });
   onLangChange(() => {
     renderHeader(currentPath);
     renderDemoBanner(api);
+    renderFooter();
     document.querySelector('.skip-link').textContent = t('common.skipLink');
     // Do not re-render the exam page (would restart its timers); everything else re-renders.
     if (!/^\/exam\/[^/]+$/.test(currentPath)) router.rerender();

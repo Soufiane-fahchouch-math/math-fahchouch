@@ -8,6 +8,7 @@
       "id": "ensembles-applications",
       "number": 1,
       "mode": "entrainement",
+      "semestre": "s1",
       "title": {
         "fr": "Ensembles et applications",
         "en": "Sets and maps"
@@ -21,53 +22,6 @@
             "en": "Sets"
           },
           "file": "ensembles-applications/partie-1-ensembles.json"
-        },
-        {
-          "id": "partie-2-applications",
-          "number": 2,
-          "title": {
-            "fr": "Applications, images directe et réciproque",
-            "en": "Maps, direct and inverse images"
-          },
-          "file": "ensembles-applications/partie-2-applications.json"
-        },
-        {
-          "id": "partie-3-injection-surjection-bijection",
-          "number": 3,
-          "title": {
-            "fr": "Injection, surjection, bijection",
-            "en": "Injections, surjections, bijections"
-          },
-          "file": "ensembles-applications/partie-3-injection-surjection-bijection.json"
-        },
-        {
-          "id": "partie-4-composition",
-          "number": 4,
-          "title": {
-            "fr": "Composition",
-            "en": "Composition"
-          },
-          "file": "ensembles-applications/partie-4-composition.json"
-        }
-      ]
-    },
-    {
-      "id": "suites",
-      "number": 2,
-      "title": {
-        "fr": "Suites numériques",
-        "en": "Sequences"
-      },
-      "fiche": "suites/fiche.json",
-      "lessons": [
-        {
-          "id": "suites-arithmetiques",
-          "number": 1,
-          "title": {
-            "fr": "Suites arithmétiques (leçon de démonstration)",
-            "en": "Arithmetic sequences (demo lesson)"
-          },
-          "file": "suites/suites-arithmetiques.json"
         }
       ]
     }

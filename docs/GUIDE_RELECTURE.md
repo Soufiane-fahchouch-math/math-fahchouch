@@ -1,0 +1,52 @@
+# Guide : relire et approuver les questions (une par une)
+
+**Règle :** les élèves ne voient **que** les questions que vous avez approuvées. Un brouillon n'est **jamais** publié (la CI bloque le déploiement sinon).
+
+## Où sont les questions ?
+
+| Dossier | Contenu | Publié aux élèves ? |
+|---|---|---|
+| `drafts/…/partie-1-ensembles.json` | toutes les questions (brouillons compris) | **non, jamais** |
+| `drafts/approved.json` | la liste des questions que vous avez approuvées | non |
+| `courses/…/partie-1-ensembles.json` | **généré** : questions approuvées seulement | oui |
+
+Ne modifiez jamais `courses/…/partie-*.json` à la main : il est régénéré.
+
+## Approuver avec la page de relecture (le plus simple)
+
+1. Dans le dossier du projet, lancez : `python tools/serve.py`
+2. Ouvrez **http://localhost:8080/tools/review.html** (cette page n'existe que sur votre ordinateur, elle n'est jamais mise en ligne).
+3. Pour chaque question : lisez l'énoncé, les 6 choix (la bonne réponse est en vert ✓), l'indice, les erreurs fréquentes et la correction. Si tout est juste : **Approuver**. Sinon : notez l'id (ex. `p1-1-q3`) et ce qu'il faut corriger, et demandez la correction.
+4. Case « À relire seulement » : cache ce qui est déjà approuvé.
+5. Chaque clic met à jour `drafts/approved.json` et régénère `courses/` automatiquement.
+6. Pour mettre en ligne : commit + push (ou demandez-le à Claude). Le site se met à jour en ~2 minutes.
+
+## Approuver en ligne de commande (autre possibilité)
+
+```
+node tools/publish-approved.mjs --list                 état de chaque question
+node tools/publish-approved.mjs --approve p1-1-q1      approuver (plusieurs ids possibles)
+node tools/publish-approved.mjs --unapprove p1-1-q1    retirer l'approbation
+node tools/publish-approved.mjs                        régénérer courses/
+```
+
+## Une question modifiée après approbation
+
+L'approbation garde une « empreinte » de la question. Si la question change ensuite (texte, choix, correction…), elle repasse **« à relire »** et disparaît du site jusqu'à votre nouvelle approbation. Vous ne publiez donc jamais un texte que vous n'avez pas lu.
+
+## Une sous-partie sans question approuvée
+
+Elle reste visible avec la mention **« Bientôt disponible »**. Un chapitre sans aucune question approuvée affiche aussi « Bientôt disponible ».
+
+## Ajouter une Partie au site
+
+Les Parties affichées sont celles listées dans `courses/<filière>/<niveau>/<matière>/index.json`. Pour en ajouter une : ajoutez son entrée dans `lessons` (son fichier doit exister dans `drafts/`), puis lancez `node tools/publish-approved.mjs`.
+
+## Vérifications (CI)
+
+- `node tools/validate-courses.mjs` : refuse toute question non approuvée dans `courses/`, vérifie les brouillons (`drafts/`) avec toutes les règles.
+- `node tools/publish-approved.mjs --check` : échoue si `courses/` n'est pas exactement la version approuvée.
+- `python tools/verify_math.py` : vérifie les calculs (SymPy) des brouillons et des questions publiées.
+- Le déploiement (`tools/build-site.sh`) ne copie jamais `drafts/` ni `tools/`.
+
+**Rappel :** le plan gratuit n'a pas de sauvegarde automatique. Le dépôt GitHub garde l'historique de `drafts/` et de `drafts/approved.json`.

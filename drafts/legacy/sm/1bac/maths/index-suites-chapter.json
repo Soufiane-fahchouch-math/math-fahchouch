@@ -1,0 +1,25 @@
+{
+  "_note": "Ancienne leçon de démonstration (mode cours, brouillon) retirée du site : un brouillon n'est jamais publié.",
+  "chapters": [
+    {
+      "id": "suites",
+      "number": 2,
+      "title": {
+        "fr": "Suites numériques",
+        "en": "Sequences"
+      },
+      "fiche": "suites/fiche.json",
+      "lessons": [
+        {
+          "id": "suites-arithmetiques",
+          "number": 1,
+          "title": {
+            "fr": "Suites arithmétiques (leçon de démonstration)",
+            "en": "Arithmetic sequences (demo lesson)"
+          },
+          "file": "suites/suites-arithmetiques.json"
+        }
+      ]
+    }
+  ]
+}

@@ -261,3 +261,15 @@
 .btn[aria-disabled="true"] { opacity: 0.7; cursor: default; }
 @media (max-width: 480px) { .resource-icon { display: none; } }
 @media (prefers-reduced-motion: reduce) { .math-backdrop span { animation: none !important; } }
+/* ── Locks (level / semester "locked": true) and « Bientôt disponible » ── */
+.entry.is-locked { opacity: .75; cursor: not-allowed; }
+.entry.is-locked .icon-tile { background: var(--surface-2, var(--bg)); color: var(--text-muted, inherit); }
+.training-sp.is-soon { opacity: .7; }
+.soon-page { padding-block: var(--space-6, 48px); justify-items: center; }
+.soon-page .icon-tile { margin-inline: auto; }
+
+/* ── Footer (teacher name · Ressources · Signaler une erreur) ── */
+.app-footer { border-top: 1px solid var(--border); margin-top: var(--space-6, 48px); padding-block: 16px; font-size: .9rem; color: var(--text-muted, inherit); }
+.app-footer .footer-row { gap: 16px; flex-wrap: wrap; justify-content: center; }
+.app-footer a { color: inherit; }
+.training-report { font-size: .85rem; }

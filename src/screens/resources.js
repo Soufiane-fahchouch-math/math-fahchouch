@@ -17,7 +17,8 @@ export async function loadResources() {
   if (!res || !res.ok) throw Object.assign(new Error('resources missing'), { code: res ? 'not_found' : 'network' });
   const cat = await res.json();
   if (validateResources(cat).length) console.warn('resources/catalog.json has errors', validateResources(cat));
-  return cat.items || [];
+  // Items marked "demo": true are NEVER shown to students (only real documents).
+  return (cat.items || []).filter((it) => it.demo !== true);
 }
 
 const TYPE_ICON = { pdf: 'file', devoir: 'pencil', lien: 'globe' };
@@ -40,8 +41,7 @@ export function resourceCard(it, now = Date.now()) {
       h('div', { class: 'row' },
         badge(t(`resources.type.${it.type}`), it.type === 'devoir' ? 'warning' : it.type === 'pdf' ? 'primary' : 'accent'),
         badge(it.niveau.toUpperCase()),
-        isNew(it, now) ? badge(t('resources.new'), 'success', 'sparkles') : null,
-        it.demo ? badge(t('resources.demo'), 'warning') : null),
+        isNew(it, now) ? badge(t('resources.new'), 'success', 'sparkles') : null),
       h('h3', null, it.title),
       it.description ? h('p', { class: 'muted' }, it.description) : null,
       st ? h('p', { class: ['due', st.open ? 'due-open' : 'due-closed'] }, icon('calendar'), ' ',

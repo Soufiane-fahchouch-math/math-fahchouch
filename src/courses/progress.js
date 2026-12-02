@@ -113,7 +113,8 @@ export function saveSession(p, key, session, info = {}, at = Date.now()) {
 
 /** Status of a Partie: Sous-parties done / total, and the score summed over the last attempts. */
 export function partieStatus(p, chapterK, lessonId, lesson) {
-  const paras = lesson.paragraphs || [];
+  // Only Sous-parties that offer questions count (an empty one shows « Bientôt disponible »).
+  const paras = (lesson.paragraphs || []).filter((para) => (para.exercises || []).length + (para.problems || []).length > 0);
   const rows = paras.map((para) => p.practice?.[spKey(chapterK, lessonId, para.id)]).filter(Boolean);
   const ok = rows.reduce((n, r) => n + r.last.ok, 0);
   const asked = rows.reduce((n, r) => n + r.last.total, 0);

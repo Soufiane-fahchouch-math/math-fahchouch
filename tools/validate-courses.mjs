@@ -56,7 +56,7 @@ export function validateCoursesTree(root = ROOT, programmeDir = PROGRAMME_DIR) {
     const idx = readJson(idxPath, errors);
     if (!idx) continue;
     counts.matieres += 1;
-    errors.push(...validateMatiereIndex(idx, { filiere: filiere.id, niveau: niveau.id, matiere: matiere.id }).map((e) => `${matiere.index}: ${e}`));
+    errors.push(...validateMatiereIndex(idx, { filiere: filiere.id, niveau: niveau.id, matiere: matiere.id, semestres: Array.isArray(niveau.semestres) ? niveau.semestres.map((s) => s.id) : undefined }).map((e) => `${matiere.index}: ${e}`));
     const base = join(root, filiere.id, niveau.id, matiere.id);
     for (const ch of idx.chapters || []) {
       counts.chapters += 1;
@@ -70,8 +70,7 @@ export function validateCoursesTree(root = ROOT, programmeDir = PROGRAMME_DIR) {
         counts.lessons += 1;
         const st = lessonStats(lesson);
         counts.paragraphs += st.paragraphs; counts.exercises += st.exercises; counts.problems += st.problems || 0;
-        errors.push(...validateLesson(lesson, { filiere: filiere.id, niveau: niveau.id, matiere: matiere.id, chapter: ch.id, id: l.id, mode: ch.mode ?? 'cours' }, progFor(programmes.byKey, filiere.id, matiere.id)).map((e) => `${rel}: ${e}`));
-        if (lesson.review?.status !== 'approved') warnings.push(`${rel}: brouillon (review.status = draft) — affiché avec la mention « en relecture »`);
+        errors.push(...validateLesson(lesson, { filiere: filiere.id, niveau: niveau.id, matiere: matiere.id, chapter: ch.id, id: l.id, mode: ch.mode ?? 'cours', published: true }, progFor(programmes.byKey, filiere.id, matiere.id)).map((e) => `${rel}: ${e}`));
       }
       if (ch.fiche) {
         const fp = join(base, ch.fiche);
@@ -99,7 +98,7 @@ export function validateCoursesTree(root = ROOT, programmeDir = PROGRAMME_DIR) {
         counts.papers += 1;
         counts.exercises += paperStats(paper).questions;
         errors.push(...validatePaper(paper, { id: e.id, year: e.year }, progFor(programmes.byKey, paper.filiere, paper.matiere)).map((x) => `${rel}: ${x}`));
-        if (paper.review?.status !== 'approved') warnings.push(`${rel}: brouillon (review.status = draft) — affiché avec la mention « en relecture »`);
+        if (e.published === true && paper.review?.status !== 'approved') errors.push(`${rel}: sujet publié mais brouillon — un brouillon n'est jamais publié aux élèves (review.status doit être approved)`);
       }
     }
   }
@@ -141,6 +140,31 @@ export function validateResourcesTree(root = RES_ROOT, today = todayStr()) {
     for (const f of walk(join(root, 'files'))) if (!listed.has(f)) warnings.push(`resources/${relative(root, f).split(sep).join('/')}: fichier non listé dans catalog.json`);
   }
   return { errors, warnings, count: (cat.items || []).length };
+}
+
+const DRAFTS_ROOT = fileURLToPath(new URL('../drafts/', import.meta.url));
+
+/**
+ * drafts/ (NEVER deployed): every practice lesson with full rules (≥ 1 QCM per
+ * Sous-partie, capacités, origin/review), and courses/ must be EXACTLY the
+ * approved version of it (tools/publish-approved.mjs --check): no draft slips in.
+ */
+export async function validateDraftsTree(root = DRAFTS_ROOT, programmeDir = PROGRAMME_DIR) {
+  const errors = []; const warnings = [];
+  const { draftLessons, check, loadApproved } = await import('./publish-approved.mjs');
+  const programmes = loadProgrammes(programmeDir);
+  let drafts = [];
+  try { drafts = draftLessons(root); } catch (e) { return { errors: [`drafts/: ${e.message}`], warnings, counts: { lessons: 0, items: 0, approved: 0 } }; }
+  const counts = { lessons: drafts.length, items: 0, approved: 0 };
+  for (const d of drafts) {
+    const [f, n, m, c] = d.file.split('/');
+    const l = d.lesson;
+    errors.push(...validateLesson(l, { filiere: f, niveau: n, matiere: m, chapter: c, id: d.file.split('/').pop().replace(/\.json$/, ''), mode: 'entrainement' }, progFor(programmes.byKey, f, m)).map((e) => `drafts/${d.file}: ${e}`));
+    const st = lessonStats(l); counts.items += st.exercises + (st.problems || 0);
+  }
+  counts.approved = Object.keys(loadApproved(join(root, 'approved.json')).approved || {}).length;
+  errors.push(...check({ drafts: root, approved: loadApproved(join(root, 'approved.json')) }));
+  return { errors, warnings, counts };
 }
 
 const DEV_ROOT = fileURLToPath(new URL('../devoirs/', import.meta.url));
@@ -190,6 +214,8 @@ if (process.argv[1] && process.argv[1].endsWith('validate-courses.mjs')) {
     errors.push(...r.errors); warnings.push(...r.warnings); counts.resources = r.count;
     const d = validateDevoirsTree();
     errors.push(...d.errors); warnings.push(...d.warnings); counts.devoirs = d.count;
+    const dr = await validateDraftsTree();
+    errors.push(...dr.errors); warnings.push(...dr.warnings); counts.drafts = dr.counts;
   }
   warnings.forEach((w) => console.log(`  ⚠ ${w}`));
   if (errors.length) {
@@ -198,6 +224,7 @@ if (process.argv[1] && process.argv[1].endsWith('validate-courses.mjs')) {
     process.exit(1);
   }
   console.log(counts
-    ? `✓ Cours valides : ${counts.matieres} matière(s), ${counts.chapters} chapitre(s), ${counts.lessons} leçon(s), ${counts.paragraphs} §, ${counts.exercises} QCM, ${counts.problems} exercice(s) de méthode, ${counts.fiches} fiche(s), ${counts.papers} sujet(s) type bac, ${counts.resources} ressource(s), ${counts.devoirs} devoir(s).`
+    ? `✓ Cours valides : ${counts.matieres} matière(s), ${counts.chapters} chapitre(s), ${counts.lessons} leçon(s), ${counts.paragraphs} §, ${counts.exercises} QCM, ${counts.problems} exercice(s) de méthode, ${counts.fiches} fiche(s), ${counts.papers} sujet(s) type bac, ${counts.resources} ressource(s), ${counts.devoirs} devoir(s).
+✓ Brouillons (drafts/, jamais publiés) : ${counts.drafts.lessons} partie(s), ${counts.drafts.items} question(s), ${counts.drafts.approved} approuvée(s) par le professeur.`
     : '✓ Fichier valide.');
 }
