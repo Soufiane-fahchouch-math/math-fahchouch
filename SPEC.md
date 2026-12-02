@@ -3,7 +3,7 @@
 > Single source of truth for Claude Code. Read it fully, then work **step by step** through "Build steps". Do not change a decision without asking the teacher.
 
 ## 1. Big goal
-Build a **free, safe, good-looking** web platform where a Moroccan high-school maths teacher (Soufiane Fahchouch, Ecole Mabchour) runs timed multiple-choice exams ("contrôles") for any class. Students take the exam at home on phone or computer, see their score /20 immediately, get corrections after the window closes, and then **practice personally on the skills they missed**. Reusable every year for every class, built once and improved gradually.
+Build a **free, safe, good-looking** web platform where a Moroccan high-school maths teacher (Soufiane Fahchouch, public education) runs timed multiple-choice exams ("contrôles") for any class. Students take the exam at home on phone or computer, see their score /20 immediately, get corrections after the window closes, and then **practice personally on the skills they missed**. Reusable every year for every class, built once and improved gradually.
 
 Constraints: 100% free (GitHub Pages + Supabase free plan, no credit card, no paid service), secure, UI in **French by default with an English option** (i18n from day one), long-lived and easy to modify (see sections 6b and 12), teacher communicates in Moroccan Darija (explain actions to him simply, one at a time).
 

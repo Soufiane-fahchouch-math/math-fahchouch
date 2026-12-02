@@ -40,7 +40,8 @@ export function resourceCard(it, now = Date.now()) {
       h('div', { class: 'row' },
         badge(t(`resources.type.${it.type}`), it.type === 'devoir' ? 'warning' : it.type === 'pdf' ? 'primary' : 'accent'),
         badge(it.niveau.toUpperCase()),
-        isNew(it, now) ? badge(t('resources.new'), 'success', 'sparkles') : null),
+        isNew(it, now) ? badge(t('resources.new'), 'success', 'sparkles') : null,
+        it.demo ? badge(t('resources.demo'), 'warning') : null),
       h('h3', null, it.title),
       it.description ? h('p', { class: 'muted' }, it.description) : null,
       st ? h('p', { class: ['due', st.open ? 'due-open' : 'due-closed'] }, icon('calendar'), ' ',
@@ -77,6 +78,7 @@ export async function render() {
 
   return h('div', { class: 'container stack-lg' },
     h('div', null, h('h1', null, t('resources.title')), h('p', { class: 'muted' }, t('resources.intro'))),
+    notice(t('resources.noKey'), 'info', 'info'),
     bar,
     list,
     !navigator.onLine ? notice(t('resources.offline'), 'info', 'wifiOff') : null);

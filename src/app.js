@@ -45,8 +45,12 @@ async function renderDemoBanner(api) {
   if (!isDemo() || api.mode !== 'demo') return;
   document.body.classList.add('has-demo');
   const offline = h('input', { type: 'checkbox', checked: api.isSimulatedOffline(), onChange: (e) => { api.setSimulatedOffline(e.target.checked); window.dispatchEvent(new Event(e.target.checked ? 'offline' : 'online')); } });
+  // Phone: one short line « ⚠ DÉMO » + a ⋯ button that opens the tools; desktop: everything visible.
+  const more = h('button', { type: 'button', class: 'demo-more', 'aria-expanded': 'false', 'aria-label': t('demo.tools'), title: t('demo.tools'),
+    onClick: () => { const open = banner.classList.toggle('open'); more.setAttribute('aria-expanded', String(open)); } }, '⋯');
   const banner = h('div', { class: 'demo-banner', role: 'note' },
-    h('span', null, '⚠ ', t('demo.banner')),
+    h('span', { class: 'demo-text' }, '⚠ ', h('span', { class: 'demo-long' }, t('demo.banner')), h('span', { class: 'demo-short' }, t('demo.short'))),
+    more,
     h('span', { class: 'demo-tools' },
       h('label', { title: t('demo.offline') }, offline, icon('wifiOff'), h('span', { class: 'tool-label' }, t('demo.offline'))),
       h('button', { type: 'button', onClick: async () => {

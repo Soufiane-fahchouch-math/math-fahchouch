@@ -20,6 +20,8 @@ export default {
 
   demo: {
     banner: 'DEMO DATA — nothing is sent to a server',
+    short: 'DEMO · nothing is sent',
+    tools: 'Demo tools',
     reset: 'Reset demo',
     resetConfirm: 'Erase all demo data on this device and start again?',
     offline: 'Simulate network loss',
@@ -296,6 +298,8 @@ export default {
     homeText: 'Summary sheets, exercise sets and homework as PDF, with their corrections.',
     homeCta: 'See the resources',
     type: { pdf: 'PDF document', devoir: 'Homework', lien: 'Link' },
+    demo: 'demo',
+    noKey: 'No test answer key here: only work documents, and the correction of a homework from its date. Items marked “demo” are invented examples.',
     typePlural: { pdf: 'PDF documents', devoir: 'Homework', lien: 'Links' },
     open: 'Open',
     openSubject: 'Open the homework',

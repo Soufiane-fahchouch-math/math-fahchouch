@@ -22,6 +22,8 @@ export default {
 
   demo: {
     banner: 'DONNÉES DE DÉMO — rien n\'est envoyé à un serveur',
+    short: 'DÉMO · rien n\'est envoyé',
+    tools: 'Outils de la démo',
     reset: 'Réinitialiser la démo',
     resetConfirm: 'Effacer toutes les données de démo sur cet appareil et recommencer ?',
     offline: 'Simuler une coupure réseau',
@@ -299,6 +301,8 @@ export default {
     homeCta: 'Voir les ressources',
     type: { pdf: 'Document PDF', devoir: 'Devoir maison', lien: 'Lien' },
     typePlural: { pdf: 'Documents PDF', devoir: 'Devoirs maison', lien: 'Liens' },
+    demo: 'démo',
+    noKey: 'Aucun corrigé de contrôle ici : seulement des documents de travail, et la correction d\'un devoir maison à partir de sa date. Les éléments marqués « démo » sont des exemples inventés.',
     open: 'Ouvrir',
     openSubject: 'Ouvrir le sujet',
     openLink: 'Ouvrir le lien',

@@ -16,9 +16,14 @@
   color: #fff; font-weight: var(--weight-bold); font-size: var(--text-sm); text-align: center;
 }
 .demo-banner .demo-tools { display: inline-flex; gap: var(--space-2); align-items: center; font-weight: var(--weight-medium); }
+.demo-banner .demo-short, .demo-banner .demo-more { display: none; }
 @media (max-width: 560px) {
-  .demo-banner { font-size: var(--text-xs); }
-  .demo-banner .tool-label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  .demo-banner { font-size: var(--text-xs); justify-content: space-between; flex-wrap: wrap; }
+  .demo-banner .demo-long { display: none; }
+  .demo-banner .demo-short { display: inline; }
+  .demo-banner .demo-more { display: inline-flex; padding: 0 10px; min-block-size: 28px; font-size: var(--text-md); line-height: 1; }
+  .demo-banner .demo-tools { display: none; inline-size: 100%; justify-content: center; padding-block-end: var(--space-1); }
+  .demo-banner.open .demo-tools { display: inline-flex; }
 }
 .demo-banner button, .demo-banner label {
   color: #fff; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.5);
