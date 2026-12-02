@@ -118,6 +118,7 @@ Un chapitre peut être un **chapitre d'entraînement** : l'élève ne lit aucun 
   ```
   L'élève voit l'énoncé, puis « Voir la méthode », puis « Voir la correction ».
 - `origin` est **obligatoire** sur chaque QCM et chaque exercice d'un chapitre d'entraînement : `"new"` (écrit pour le site) ou `"prof"` (écrit par le professeur). Une question copiée d'un PDF est refusée : toutes les questions doivent être nouvelles.
+- `misconceptions` : dans un chapitre d'entraînement, chaque erreur type est une **phrase complète** (affichée après « Erreur fréquente : »).
 - `review.status` peut être mis sur chaque question : `"draft"` (à relire) ou `"approved"`.
 - `verify` (facultatif) : expression SymPy vraie pour la bonne réponse, vérifiée par `python tools/verify_math.py` (variables `x`, `y`, `n`, `k`).
 

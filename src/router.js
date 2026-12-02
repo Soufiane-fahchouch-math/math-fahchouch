@@ -20,6 +20,12 @@ const ROUTES = [
   { path: '/teacher', load: () => import('./screens/teacher.js') },
   { path: '/styleguide', load: () => import('./screens/styleguide.js') },
   // Courses (static files, work offline after the first visit)
+  // Level → Entraînement (open) / Contrôle (demo code screen only for now)
+  { path: '/niveau/:f/:n', load: () => import('./screens/niveau.js') },
+  { path: '/controle/:f/:n', load: () => import('./screens/controlDemo.js') },
+  { path: '/entrainement/:f/:n/:m', load: () => import('./screens/training.js') },
+  { path: '/entrainement/:f/:n/:m/:c', load: () => import('./screens/training.js') },
+  { path: '/entrainement/:f/:n/:m/:c/run', load: () => import('./screens/training.js') },
   { path: '/courses', load: () => import('./screens/courses.js') },
   { path: '/courses/:f/:n/:m', load: () => import('./screens/courses.js') },
   { path: '/lesson/:f/:n/:m/:c/:l', load: () => import('./screens/lesson.js') },

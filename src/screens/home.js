@@ -1,29 +1,28 @@
-// Home: hero with the teacher's card (name + email, from settings.js),
-// course progress, the main entries (Cours, Ressources, Entraînement libre,
-// Espace classe) and the latest resources.
+// Home: compact teacher bar, level choice (→ Entraînement / Contrôle),
+// « Reprendre » card, links (Ressources, Devoirs, Sujets type bac) and the
+// latest resources. Name, role and e-mail come from settings.js.
 import { h } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { t } from '../i18n/i18n.js';
 import { button } from '../ui/components.js';
-import { courseProgressCard } from '../courses/homeProgress.js';
+import { practiceProgressCard } from '../courses/homeProgress.js';
 import { loadResources, resourceCard } from './resources.js';
 import { sortResources } from '../lib/resources.js';
+import { loadCatalog } from '../courses/repo.js';
+import { label } from './courses.js';
 import { SETTINGS } from '../config/settings.js';
 
 export function title() { return ''; }
 
 const SYMBOLS = ['∑', 'π', '∫', '√', 'Δ', '∞', 'f′', 'ℝ', 'lim', 'θ', 'eˣ', '≤'];
 
-/** Small, eye-catching author card: animated gradient ring, name, email. */
-function authorCard() {
+/** One-line teacher bar: name · role · mail icon (hidden if no e-mail in settings.js). */
+export function teacherBar() {
   const { name, email } = SETTINGS.site.author;
-  const initials = name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
-  return h('aside', { class: 'author-card', 'aria-label': t('home.authorLabel') },
-    h('span', { class: 'author-avatar', 'aria-hidden': 'true' }, h('span', null, initials)),
-    h('span', { class: 'author-text' },
-      h('span', { class: 'author-role' }, t('home.authorRole')),
-      h('strong', { class: 'author-name' }, name),
-      h('a', { class: 'author-mail', href: `mailto:${email}` }, icon('mail'), email)));
+  return h('aside', { class: 'teacher-bar', 'aria-label': t('home.authorLabel') },
+    h('strong', null, name),
+    h('span', { class: 'teacher-role', title: t('home.authorRole') }, t('home.authorRole')),
+    email ? h('a', { class: 'btn btn-ghost btn-icon btn-sm', href: `mailto:${email}`, 'aria-label': t('home.mailLabel', { name }), title: t('home.mailLabel', { name }) }, icon('mail')) : null);
 }
 
 function mathBackdrop() {
@@ -31,36 +30,33 @@ function mathBackdrop() {
     SYMBOLS.map((s, i) => h('span', { style: { '--i': String(i), left: `${(i * 8 + 3) % 94}%`, top: `${((i * 37) % 78) + 6}%` } }, s)));
 }
 
-export async function render({ api }) {
-  const session = await api.getStudentSession();
-  const classHref = session ? '#/student' : '#/class';
-  const [progressCard, resources] = await Promise.all([
-    courseProgressCard(),
+export async function render() {
+  const [progressCard, resources, catalog] = await Promise.all([
+    practiceProgressCard().catch(() => null),
     loadResources().catch(() => []),
+    loadCatalog().catch(() => ({ filieres: [] })),
   ]);
   const latest = sortResources(resources).slice(0, 3);
-
-  const entry = (opts) => h('a', { class: ['card card-lg card-link entry', opts.hero && 'card-hero hero-card'], href: opts.href },
-    h('span', { class: ['icon-tile', opts.accent && 'accent'] }, icon(opts.icon)),
-    h('h2', null, opts.title),
-    h('p', null, opts.text),
-    h('span', { class: ['btn', opts.hero ? 'btn-primary' : 'btn-outline'] }, opts.cta, icon('arrowRight')));
+  const levels = (catalog.filieres || []).flatMap((fil) => (fil.niveaux || []).map((niv) => ({ fil, niv })));
 
   return h('div', { class: 'container wide home' },
+    teacherBar(),
     h('section', { class: 'hero home-hero' },
       mathBackdrop(),
-      authorCard(),
       h('h1', null, h('span', { class: 'grad' }, t('home.title'))),
-      h('p', null, t('home.subtitle')),
-      h('div', { class: 'hero-actions' },
-        button(t('courses.homeCta'), { variant: 'primary', size: 'lg', iconName: 'book', href: '#/courses' }),
-        button(t('resources.title'), { variant: 'outline', size: 'lg', iconName: 'file', href: '#/ressources' }))),
+      h('p', null, t('home.subtitle'))),
     progressCard ? h('div', { class: 'home-progress-wrap' }, progressCard) : null,
-    h('div', { class: 'grid-2 home-entries' },
-      entry({ href: '#/courses', icon: 'school', title: t('courses.homeTitle'), text: t('courses.homeText'), cta: t('courses.homeCta') }),
-      entry({ href: '#/ressources', icon: 'file', accent: true, title: t('resources.title'), text: t('resources.homeText'), cta: t('resources.homeCta') }),
-      entry({ href: '#/practice', icon: 'target', accent: true, title: t('home.freeTitle'), text: t('home.freeText'), cta: t('home.freeCta') }),
-      entry({ href: classHref, icon: 'users', hero: true, title: t('home.classTitle'), text: t('home.classText'), cta: session ? t('student.hello', { name: session.student.name.split(' ')[0] }) : t('home.classCta') })),
+    h('section', { class: 'stack' },
+      h('h2', null, t('home.chooseLevel')),
+      h('div', { class: 'grid-2 home-entries' }, levels.map(({ fil, niv }, i) => h('a', { class: ['card card-lg card-link entry', i === 0 && 'card-hero hero-card'], href: `#/niveau/${fil.id}/${niv.id}` },
+        h('span', { class: ['icon-tile', i > 0 && 'accent'] }, icon('school')),
+        h('h2', null, label(niv.label)),
+        h('p', null, t('home.levelText')),
+        h('span', { class: ['btn', i === 0 ? 'btn-primary' : 'btn-outline'] }, t('home.levelCta'), icon('arrowRight')))))),
+    h('nav', { class: 'home-links row', 'aria-label': t('home.linksLabel') },
+      button(t('resources.title'), { variant: 'outline', iconName: 'file', href: '#/ressources' }),
+      button(t('devoirs.title'), { variant: 'outline', iconName: 'calendar', href: '#/devoirs' }),
+      button(t('exams.title'), { variant: 'outline', iconName: 'book', href: '#/examens' })),
     latest.length ? h('section', { class: 'stack home-latest' },
       h('div', { class: 'row between' },
         h('h2', null, icon('sparkles'), ' ', t('home.latest')),
@@ -69,6 +65,5 @@ export async function render({ api }) {
     h('div', { class: 'features' },
       h('span', null, icon('check'), t('home.f1')),
       h('span', null, icon('check'), t('home.f2')),
-      h('span', null, icon('check'), t('home.f3'))),
-    h('p', { class: 'center' }, button(t('home.teacherLink'), { variant: 'ghost', size: 'sm', iconName: 'user', href: '#/teacher' })));
+      h('span', null, icon('check'), t('home.f3'))));
 }

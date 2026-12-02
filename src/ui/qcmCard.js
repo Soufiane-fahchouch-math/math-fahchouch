@@ -14,9 +14,10 @@ const DIFF_VARIANT = { easy: 'success', medium: 'warning', hard: 'danger' };
 /**
  * @param {object} ex        exercise from the lesson JSON
  * @param {number} number    1, 2, 3… inside the paragraph
- * @param {{previous?: {ok:boolean}, onResult?: (correct:boolean)=>void}} opts
+ * @param {{previous?: {ok:boolean}, onResult?: (correct:boolean)=>void, onSkip?: ()=>void, onNext?: ()=>void, nextLabel?: string}} opts
+ *   onSkip → adds a « Passer » button; onNext → adds a « Suivant » button after the correction (Entraînement).
  */
-export function qcmCard(ex, number, { previous, onResult, heading = t('courses.exercise', { n: number }) } = {}) {
+export function qcmCard(ex, number, { previous, onResult, onSkip, onNext, nextLabel = t('common.next'), misconceptionLabel, heading = t('courses.exercise', { n: number }) } = {}) {
   const root = h('div', { class: 'qcm' });
 
   function render() {
@@ -51,13 +52,17 @@ export function qcmCard(ex, number, { previous, onResult, heading = t('courses.e
       actions.remove();
       append(clear(feedback), [
         h('div', { class: ['feedback', ok ? 'ok' : 'ko'] }, icon(ok ? 'check' : 'x'), ok ? t('practice.correct') : t('practice.wrong')),
-        ok ? null : misconceptionNote(ex.misconceptions?.[selected]),
+        ok ? null : misconceptionNote(ex.misconceptions?.[selected], misconceptionLabel),
         h('div', { class: 'card card-flat stack-sm' }, h('h5', null, t('courses.correction')), explanationSteps(ex.correction)),
-        h('div', { class: 'row end' }, button(t('courses.retry'), { variant: 'outline', size: 'sm', iconName: 'rotate', onClick: render })),
+        h('div', { class: ['row', onNext ? 'between' : 'end'] },
+          button(t('courses.retry'), { variant: 'outline', size: 'sm', iconName: 'rotate', onClick: render }),
+          onNext ? button(nextLabel, { variant: 'primary', iconEnd: 'arrowRight', onClick: onNext }) : null),
       ]);
+      if (onNext) feedback.querySelector('.btn-primary')?.focus({ preventScroll: true });
     });
 
-    const actions = h('div', { class: 'row between' }, hintBtn, validate);
+    const skipBtn = onSkip ? button(t('training.skip'), { variant: 'ghost', iconEnd: 'arrowRight', onClick: onSkip }) : null;
+    const actions = h('div', { class: 'row between' }, hintBtn, h('div', { class: 'row' }, skipBtn, validate));
     root.append(view, hintBox, actions, feedback);
   }
 

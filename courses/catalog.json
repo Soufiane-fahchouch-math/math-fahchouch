@@ -8,7 +8,7 @@
       "niveaux": [
         {
           "id": "1bac",
-          "label": { "fr": "1re année Bac SM", "en": "1st year Bac SM" },
+          "label": { "fr": "1ère Bac Sciences Mathématiques", "en": "1st year Bac — Mathematical Sciences" },
           "matieres": [
             {
               "id": "maths",
@@ -20,7 +20,7 @@
         },
         {
           "id": "2bac",
-          "label": { "fr": "2e année Bac SM", "en": "2nd year Bac SM" },
+          "label": { "fr": "2ème Bac Sciences Mathématiques", "en": "2nd year Bac — Mathematical Sciences" },
           "matieres": [
             {
               "id": "maths",

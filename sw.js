@@ -9,7 +9,7 @@
 //    exam screens refuse to start without network.
 // Bump CACHE_VERSION when the list below changes (a test checks the list).
 // ─────────────────────────────────────────────────────────────
-const CACHE_VERSION = 'mcf-v9';
+const CACHE_VERSION = 'mcf-v10';
 const COURSES_CACHE = 'mcf-courses';
 const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 
@@ -40,12 +40,14 @@ const CORE = [
   'src/i18n/locales/en.js',
   'src/i18n/locales/fr.js',
   'src/i18n/locales/index.js',
+  'src/lib/controlDemo.js',
   'src/lib/courses.js',
   'src/lib/csv.js',
   'src/lib/encouragement.js',
   'src/lib/leaveTab.js',
   'src/lib/mastery.js',
   'src/lib/offlineQueue.js',
+  'src/lib/practiceSession.js',
   'src/lib/programme.js',
   'src/lib/questionImport.js',
   'src/lib/resources.js',
@@ -55,6 +57,7 @@ const CORE = [
   'src/lib/stats.js',
   'src/lib/timer.js',
   'src/router.js',
+  'src/screens/controlDemo.js',
   'src/screens/courses.js',
   'src/screens/exam.js',
   'src/screens/examNotice.js',
@@ -62,6 +65,7 @@ const CORE = [
   'src/screens/home.js',
   'src/screens/lesson.js',
   'src/screens/login.js',
+  'src/screens/niveau.js',
   'src/screens/nationalExams.js',
   'src/screens/paper.js',
   'src/screens/practice.js',
@@ -73,6 +77,7 @@ const CORE = [
   'src/screens/styleguide.js',
   'src/screens/teacher.js',
   'src/screens/teacherReview.js',
+  'src/screens/training.js',
   'src/styles/base.css',
   'src/styles/components.css',
   'src/styles/screens.css',
@@ -86,6 +91,7 @@ const CORE = [
   'src/ui/prefs.js',
   'src/ui/qcmCard.js',
   'src/ui/question.js',
+  'src/ui/trainingRunner.js',
   // maths rendering
   `${KATEX}katex.min.css`,
   `${KATEX}katex.min.js`,

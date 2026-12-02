@@ -2,13 +2,15 @@
 //   • exercises: result of each QCM  (key "<lesson>#<exerciseId>")
 //   • paragraphs: "understood" / "not_understood" per §  (key "<lesson>#<paragraphId>")
 //   • favorites: lessons and paragraphs marked with a star
+//   • practice: Entraînement result per Sous-partie (key "<f/n/m/c/partie>#<sous-partie>")
+//   • sessions: unfinished Entraînement sessions, to « Reprendre » (key = session key)
 // Pure helpers take/return plain objects so they can be tested in Node.
 
 const KEY = 'mcf.courseProgress.v1';
 export const UNDERSTOOD = 'understood';
 export const NOT_UNDERSTOOD = 'not_understood';
 
-export const emptyProgress = () => ({ exercises: {}, paragraphs: {}, favorites: {}, lastLesson: null });
+export const emptyProgress = () => ({ exercises: {}, paragraphs: {}, favorites: {}, lastLesson: null, practice: {}, sessions: {}, lastPractice: null });
 
 export function lessonKey(f, n, m, c, l) { return `${f}/${n}/${m}/${c}/${l}`; }
 export function itemKey(lessonK, id) { return `${lessonK}#${id}`; }
@@ -86,4 +88,34 @@ export function toReview(p) {
     .filter(([, v]) => v.state === NOT_UNDERSTOOD)
     .sort((a, b) => b[1].at - a[1].at)
     .map(([key, v]) => ({ key, ...v }));
+}
+
+// ── Entraînement (practice chapters) ─────────────────────────
+export function chapterKey(f, n, m, c) { return `${f}/${n}/${m}/${c}`; }
+export function spKey(chapterK, lessonId, paraId) { return `${chapterK}/${lessonId}#${paraId}`; }
+export function sessionKey(chapterK, scope) { return `${chapterK}?${scope}`; }
+
+/** End of a Sous-partie: done mark + last score {ok, ko, skipped, total}. */
+export function recordPractice(p, key, score, at = Date.now()) {
+  p.practice = p.practice || {};
+  p.practice[key] = { done: true, last: { ok: score.ok, ko: score.ko, skipped: score.skipped, total: score.total }, at };
+  return p;
+}
+
+/** Saves (or clears with null) an unfinished session: {scope, seed, cursor, results, …}. */
+export function saveSession(p, key, session, info = {}, at = Date.now()) {
+  p.sessions = p.sessions || {};
+  if (!session) { delete p.sessions[key]; return p; }
+  p.sessions[key] = { scope: session.scope, seed: session.seed, cursor: session.cursor, results: session.results, ...info, at };
+  if (info.href) p.lastPractice = { key, href: info.href, title: info.title || '', at };
+  return p;
+}
+
+/** Status of a Partie: Sous-parties done / total, and the score summed over the last attempts. */
+export function partieStatus(p, chapterK, lessonId, lesson) {
+  const paras = lesson.paragraphs || [];
+  const rows = paras.map((para) => p.practice?.[spKey(chapterK, lessonId, para.id)]).filter(Boolean);
+  const ok = rows.reduce((n, r) => n + r.last.ok, 0);
+  const asked = rows.reduce((n, r) => n + r.last.total, 0);
+  return { done: rows.length, total: paras.length, complete: paras.length > 0 && rows.length === paras.length, ok, asked };
 }

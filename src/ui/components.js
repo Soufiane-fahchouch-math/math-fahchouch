@@ -274,10 +274,10 @@ export function rappelCard(skill) {
 }
 
 // ── Misconception note ("Tu as probablement…") ───────────────
-export function misconceptionNote(text) {
+export function misconceptionNote(text, label = t('practice.probably')) {
   if (!text) return null;
   return h('div', { class: 'misconception', role: 'note' },
-    h('strong', null, t('practice.probably')), ' ', mathEl('span', text));
+    h('strong', null, label), ' ', mathEl('span', text));
 }
 
 // ── Score ring /20 ───────────────────────────────────────────

@@ -44,8 +44,9 @@ async function renderHome() {
   const sections = cat.filieres.map((fil) => h('section', { class: 'stack' },
     h('h2', null, label(fil.label)),
     h('div', { class: 'grid-2' }, mats.map((x, i) => ({ x, idx: indexes[i] })).filter(({ x }) => x.filiere.id === fil.id).map(({ x, idx }) => {
-      const chapters = idx?.chapters?.length || 0;
-      const lessons = (idx?.chapters || []).reduce((s, c) => s + (c.lessons || []).length, 0);
+      const courseChapters = (idx?.chapters || []).filter((ch) => ch.mode !== 'entrainement');
+      const chapters = courseChapters.length;
+      const lessons = courseChapters.reduce((s, c) => s + (c.lessons || []).length, 0);
       return h('a', { class: 'card card-link course-card', href: `#/courses/${x.key}` },
         h('span', { class: 'icon-tile' }, x.matiere.icon || '∑'),
         h('div', { class: 'grow' },
@@ -70,7 +71,8 @@ async function renderHome() {
 
 async function renderMatiere({ f, n, m }) {
   const [mat, idx] = await Promise.all([findMatiere(f, n, m), loadMatiere(f, n, m)]);
-  const chapters = (idx.chapters || []).slice().sort((a, b) => a.number - b.number);
+  // Practice chapters (mode « entrainement ») live in #/entrainement, not here.
+  const chapters = (idx.chapters || []).filter((ch) => ch.mode !== 'entrainement').sort((a, b) => a.number - b.number);
   const progress = loadProgress();
   const pct = new Map();
   await Promise.all(chapters.flatMap((ch) => (ch.lessons || []).map(async (l) => {

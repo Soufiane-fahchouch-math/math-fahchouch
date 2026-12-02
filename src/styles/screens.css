@@ -213,33 +213,35 @@
 }
 @keyframes float-sym { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(-18px) rotate(6deg); } }
 
-.author-card {
-  display: inline-flex; align-items: center; gap: var(--space-3);
-  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
-  border-radius: var(--radius-pill); background: color-mix(in srgb, var(--surface) 88%, transparent);
-  border: 1px solid var(--border); box-shadow: var(--shadow-md); backdrop-filter: blur(8px);
-  margin-block-end: var(--space-5); max-inline-size: 100%; text-align: start;
+/* Compact teacher bar (one line): name · role · mail icon */
+.teacher-bar {
+  display: flex; align-items: center; gap: var(--space-2); flex-wrap: nowrap; white-space: nowrap;
+  padding: var(--space-2) var(--space-3); margin-block-end: var(--space-3);
+  border: 1px solid var(--border); border-radius: var(--radius-pill); background: var(--surface);
+  font-size: var(--text-sm); inline-size: fit-content; max-inline-size: 100%;
 }
-@media (min-width: 900px) {
-  .author-card { position: absolute; inset-block-start: var(--space-4); inset-inline-end: var(--space-4); margin: 0; }
-  .home-hero { padding-block-start: 6.5rem; }
+.teacher-bar strong { color: var(--primary-text); }
+.teacher-role { color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; min-inline-size: 0; }
+@media (max-width: 480px) { .teacher-bar { font-size: var(--text-xs); } }
+.teacher-role::before { content: '·'; margin-inline-end: var(--space-2); }
+.teacher-bar .btn { min-block-size: 32px; min-inline-size: 32px; }
+.home-links { flex-wrap: wrap; justify-content: center; }
+
+/* ── Entraînement ── */
+.entry.is-disabled { opacity: 0.75; }
+.training-sp { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-2) var(--space-3); padding-block: var(--space-2); border-block-end: 1px solid var(--border); }
+.training-sp:last-child { border-block-end: 0; }
+.training-sps { list-style: none; padding: 0; margin: 0; }
+.training-actions { flex-wrap: wrap; gap: var(--space-2); }
+.training-head { align-items: center; }
+.training-context { margin: 0; }
+.training-summary .icon-tile { margin-inline: auto; }
+.training-score { font-size: var(--text-xl); font-weight: 800; color: var(--primary-text); margin: 0; }
+.training-problem h4 { margin: 0; }
+@media (max-width: 560px) {
+  .training-sp { grid-template-columns: auto 1fr; }
+  .training-sp .training-actions { grid-column: 2; justify-content: flex-end; }
 }
-.author-avatar {
-  position: relative; inline-size: 48px; block-size: 48px; border-radius: 50%; flex: none; display: grid; place-items: center;
-  background: conic-gradient(from var(--ring-angle, 0deg), #4338ca, #7c3aed, #0f766e, #5eead4, #4338ca);
-  animation: ring-spin 6s linear infinite;
-}
-.author-avatar > span {
-  inline-size: 40px; block-size: 40px; border-radius: 50%; display: grid; place-items: center;
-  background: var(--surface); color: var(--primary-text); font-weight: 800; font-size: 0.95rem; letter-spacing: 0.02em;
-}
-@property --ring-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-@keyframes ring-spin { to { --ring-angle: 360deg; } }
-.author-text { display: grid; line-height: 1.25; min-inline-size: 0; }
-.author-role { font-size: var(--text-xs); color: var(--accent-text); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
-.author-name { font-size: var(--text-md); }
-.author-mail { display: inline-flex; align-items: center; gap: 4px; font-size: var(--text-xs); color: var(--text-muted); text-decoration: none; overflow-wrap: anywhere; }
-.author-mail:hover { color: var(--primary-text); text-decoration: underline; }
 .home-latest h2 { display: inline-flex; align-items: center; gap: var(--space-2); margin: 0; }
 
 /* ── Resources ── */
@@ -258,4 +260,4 @@
 .due-closed { color: var(--text-muted); }
 .btn[aria-disabled="true"] { opacity: 0.7; cursor: default; }
 @media (max-width: 480px) { .resource-icon { display: none; } }
-@media (prefers-reduced-motion: reduce) { .author-avatar, .math-backdrop span { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .math-backdrop span { animation: none !important; } }

@@ -42,3 +42,20 @@ export async function courseProgressCard() {
     review.length ? h('div', null, h('h3', { class: 'card-title' }, icon('alert'), t('courses.toReview')), h('ul', { class: 'lesson-list' }, review)) : null),
   { title: t('courses.homeProgressTitle'), titleIcon: 'trend', className: 'home-progress' });
 }
+
+/**
+ * « Mon entraînement » card: Sous-parties done, last scores and « Reprendre »
+ * (the last unfinished session). Device only. Null when nothing started.
+ */
+export async function practiceProgressCard() {
+  const p = loadProgress();
+  const done = Object.entries(p.practice || {});
+  const last = p.lastPractice && p.sessions?.[p.lastPractice.key] ? p.lastPractice : null;
+  if (!done.length && !last) return null;
+  const ok = done.reduce((s, [, r]) => s + r.last.ok, 0);
+  const total = done.reduce((s, [, r]) => s + r.last.total, 0);
+  return card(h('div', { class: 'stack-sm' },
+    h('p', null, t('training.homeStats', { count: done.length, ok, total })),
+    last ? button(`${t('training.resume')} : ${last.title}`, { variant: 'primary', iconEnd: 'arrowRight', href: last.href }) : null),
+  { title: t('training.homeTitle'), titleIcon: 'trend', className: 'home-progress' });
+}
