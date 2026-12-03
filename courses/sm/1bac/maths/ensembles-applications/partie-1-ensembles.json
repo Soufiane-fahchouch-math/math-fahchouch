@@ -25,13 +25,336 @@
       "id": "p1-extension",
       "number": 1,
       "title": "Extension, compréhension, $\\mathcal{P}(E)$",
-      "exercises": []
+      "exercises": [
+        {
+          "id": "p1-1-q1",
+          "capacites": [
+            "1bac.ensembles.c1"
+          ],
+          "difficulty": "easy",
+          "question": "On considère $A=\\{x\\in\\mathbb{Z} \\mid x^2<5\\}$. Écrire $A$ en extension.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\{0;1;2\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\{-1;0;1\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\{-2;-1;0;1;2\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$[-\\sqrt5;\\sqrt5]$"
+            },
+            {
+              "id": "e",
+              "text": "$\\{-2;-1;1;2\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\{-2;2\\}$"
+            }
+          ],
+          "answer": "c",
+          "hint": "Cherche les entiers relatifs $x$ tels que $x^2<5$ : essaie $x=0$, $x=\\pm1$, $x=\\pm2$, $x=\\pm3$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{Z}$.",
+            "On a : $x^2<5 \\iff |x|<\\sqrt5 \\iff -\\sqrt5<x<\\sqrt5$ $\\quad\\{\\sqrt{x^2}=|x|\\}$",
+            "Or : $2<\\sqrt5<3$ $\\quad\\{4<5<9\\}$",
+            "Alors : $x\\in\\{-2;-1;0;1;2\\}$ $\\quad\\{x \\text{ est un entier}\\}$",
+            "Donc : $\\boxed{A=\\{-2;-1;0;1;2\\}}$"
+          ],
+          "misconceptions": {
+            "a": "Tu as oublié les entiers négatifs : $(-1)^2=1<5$ et $(-2)^2=4<5$.",
+            "b": "$2^2=4<5$ : les entiers $2$ et $-2$ sont aussi dans $A$.",
+            "d": "$x$ est un entier relatif : $A$ ne contient que des entiers, ce n'est pas un intervalle.",
+            "e": "$0$ vérifie $0^2=0<5$ : il est dans $A$."
+          },
+          "verify": "FiniteSet(*[i for i in range(-5, 6) if i**2 < 5]) == FiniteSet(-2, -1, 0, 1, 2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "p1-1-q2",
+          "capacites": [
+            "1bac.ensembles.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Quelle écriture en compréhension définit l'ensemble $B=\\{1;4;9;16;25\\}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\{n^2 \\mid n\\in\\mathbb{N},\\ n\\le 5\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\{n^2 \\mid n\\in\\mathbb{N}^*,\\ n\\le 5\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\{2n-1 \\mid n\\in\\mathbb{N}^*,\\ n\\le 5\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\{n^2 \\mid n\\in\\mathbb{N}^*,\\ n<5\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\{x\\in\\mathbb{R} \\mid 1\\le x\\le 25\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\{n^2+1 \\mid n\\in\\mathbb{N},\\ n\\le 4\\}$"
+            }
+          ],
+          "answer": "b",
+          "hint": "Remarque que $1=1^2$, $4=2^2$, … : quels entiers faut-il élever au carré ?",
+          "correction": [
+            "On a : $1=1^2$, $4=2^2$, $9=3^2$, $16=4^2$, $25=5^2$",
+            "Alors : les éléments de $B$ sont les carrés $n^2$ des entiers $n$ tels que $1\\le n\\le 5$",
+            "Donc : $\\boxed{B=\\{n^2 \\mid n\\in\\mathbb{N}^*,\\ n\\le 5\\}}$"
+          ],
+          "misconceptions": {
+            "a": "Avec $n\\in\\mathbb{N}$, on obtient aussi $0^2=0$, qui n'est pas dans $B$.",
+            "c": "$\\{2n-1\\}$ donne les impairs $1;3;5;7;9$, pas les carrés.",
+            "d": "Avec $n<5$, l'élément $25=5^2$ manque.",
+            "e": "Cet ensemble est un intervalle : il contient par exemple $2$, qui n'est pas dans $B$."
+          },
+          "verify": "FiniteSet(*[m**2 for m in range(1, 6)]) == FiniteSet(1, 4, 9, 16, 25)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "p1-1-q3",
+          "capacites": [
+            "1bac.ensembles.c1",
+            "1bac.logique.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $E=\\{1;2\\}$. Quelle affirmation est vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\{1\\}\\in\\mathcal{P}(E)$"
+            },
+            {
+              "id": "b",
+              "text": "$1\\in\\mathcal{P}(E)$"
+            },
+            {
+              "id": "c",
+              "text": "$\\{1\\}\\subset\\mathcal{P}(E)$"
+            },
+            {
+              "id": "d",
+              "text": "$\\emptyset\\notin\\mathcal{P}(E)$"
+            },
+            {
+              "id": "e",
+              "text": "$\\mathcal{P}(E)=\\{\\{1\\};\\{2\\}\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\mathcal{P}(E)$ a $3$ éléments"
+            }
+          ],
+          "answer": "a",
+          "hint": "Les éléments de $\\mathcal{P}(E)$ sont les parties de $E$ : ce sont des ensembles, pas des nombres.",
+          "correction": [
+            "Les parties de $E$ sont : $\\emptyset$, $\\{1\\}$, $\\{2\\}$ et $E$",
+            "Donc : $\\mathcal{P}(E)=\\{\\emptyset;\\{1\\};\\{2\\};\\{1;2\\}\\}$ $\\quad\\{4 \\text{ éléments}\\}$",
+            "On a : $\\{1\\}\\subset E$",
+            "Alors : $\\boxed{\\{1\\}\\in\\mathcal{P}(E)}$"
+          ],
+          "misconceptions": {
+            "b": "$1$ est un élément de $E$, pas une partie de $E$ : $1\\notin\\mathcal{P}(E)$.",
+            "c": "$\\{1\\}\\subset\\mathcal{P}(E)$ voudrait dire $1\\in\\mathcal{P}(E)$, ce qui est faux.",
+            "d": "$\\emptyset$ est une partie de tout ensemble : $\\emptyset\\in\\mathcal{P}(E)$.",
+            "e": "Tu as oublié $\\emptyset$ et $E$ lui-même.",
+            "f": "Il y a $4$ parties : $\\emptyset$, $\\{1\\}$, $\\{2\\}$, $E$."
+          },
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "p1-1-q4",
+          "capacites": [
+            "1bac.ensembles.c1"
+          ],
+          "difficulty": "hard",
+          "question": "On considère $C=\\{x\\in\\mathbb{R} \\mid x^2-3x+2\\le 0\\}$. Alors :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$C=\\{1;2\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$C=]1;2[$"
+            },
+            {
+              "id": "c",
+              "text": "$C=]-\\infty;1]\\cup[2;+\\infty[$"
+            },
+            {
+              "id": "d",
+              "text": "$C=[-2;-1]$"
+            },
+            {
+              "id": "e",
+              "text": "$C=\\mathbb{R}$"
+            },
+            {
+              "id": "f",
+              "text": "$C=[1;2]$"
+            }
+          ],
+          "answer": "f",
+          "hint": "Factorise $x^2-3x+2$, puis étudie le signe du trinôme.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "$x\\in C \\iff x^2-3x+2\\le 0$",
+            "$\\iff (x-1)(x-2)\\le 0$ $\\quad\\{1 \\text{ et } 2 \\text{ sont les racines}\\}$",
+            "$\\iff 1\\le x\\le 2$ $\\quad\\{\\text{un trinôme est du signe opposé à } a \\text{ entre les racines}\\}$",
+            "Donc : $\\boxed{C=[1;2]}$"
+          ],
+          "misconceptions": {
+            "a": "$\\{1;2\\}$ sont les solutions de l'équation $=0$ ; l'inéquation $\\le 0$ donne tout l'intervalle entre les racines.",
+            "b": "L'inégalité est large : $1$ et $2$ appartiennent à $C$.",
+            "c": "C'est l'ensemble où le trinôme est positif ($\\ge 0$), pas négatif.",
+            "d": "Attention aux signes : les racines sont $1$ et $2$, pas $-1$ et $-2$."
+          },
+          "verify": "solveset(x**2 - 3*x + 2 <= 0, x, S.Reals) == Interval(1, 2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
     },
     {
       "id": "p1-inclusion",
       "number": 2,
       "title": "Inclusion et égalité",
-      "exercises": [],
+      "exercises": [
+        {
+          "id": "p1-2-q1",
+          "capacites": [
+            "1bac.ensembles.c2",
+            "1bac.logique.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Quelle est la négation de « $A\\subset B$ » ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(\\forall x\\in A) : x\\notin B$"
+            },
+            {
+              "id": "b",
+              "text": "$(\\exists x\\in B) : x\\notin A$"
+            },
+            {
+              "id": "c",
+              "text": "$B\\subset A$"
+            },
+            {
+              "id": "d",
+              "text": "$(\\forall x\\notin A) : x\\notin B$"
+            },
+            {
+              "id": "e",
+              "text": "$(\\exists x\\in A) : x\\notin B$"
+            },
+            {
+              "id": "f",
+              "text": "$A\\cap B=\\emptyset$"
+            }
+          ],
+          "answer": "e",
+          "hint": "Écris d'abord $A\\subset B$ avec un quantificateur, puis nie la phrase.",
+          "correction": [
+            "On a : $A\\subset B \\iff (\\forall x\\in A) : x\\in B$",
+            "La négation de « $\\forall$ » est « $\\exists$ » et la négation de « $x\\in B$ » est « $x\\notin B$ »",
+            "Donc : $\\boxed{A\\not\\subset B \\iff (\\exists x\\in A) : x\\notin B}$"
+          ],
+          "misconceptions": {
+            "a": "La négation de « pour tout » est « il existe » : il suffit d'UN élément de $A$ hors de $B$.",
+            "b": "Tu as échangé les rôles de $A$ et $B$.",
+            "c": "« $A\\not\\subset B$ » ne veut pas dire « $B\\subset A$ » : les deux peuvent être faux en même temps.",
+            "f": "$A\\cap B=\\emptyset$ est beaucoup plus fort : aucun élément commun."
+          },
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "p1-2-q2",
+          "capacites": [
+            "1bac.ensembles.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soient $A=\\{x\\in\\mathbb{R} \\mid |x-2|\\le 1\\}$ et $B=[0;4]$. Quelle affirmation est vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$A=B$"
+            },
+            {
+              "id": "b",
+              "text": "$B\\subset A$"
+            },
+            {
+              "id": "c",
+              "text": "$A\\cap B=\\emptyset$"
+            },
+            {
+              "id": "d",
+              "text": "$A\\subsetneq B$"
+            },
+            {
+              "id": "e",
+              "text": "$A\\not\\subset B$"
+            },
+            {
+              "id": "f",
+              "text": "$A=]1;3[$"
+            }
+          ],
+          "answer": "d",
+          "hint": "Écris $A$ sous forme d'intervalle : $|x-a|\\le r \\iff a-r\\le x\\le a+r$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "$x\\in A \\iff |x-2|\\le 1 \\iff -1\\le x-2\\le 1 \\iff 1\\le x\\le 3$",
+            "Alors : $A=[1;3]$",
+            "On a : $[1;3]\\subset[0;4]$, donc $A\\subset B$",
+            "Or : $0\\in B$ et $0\\notin A$",
+            "Donc : $\\boxed{A\\subsetneq B}$"
+          ],
+          "misconceptions": {
+            "a": "$0\\in B$ mais $0\\notin A$ : les deux ensembles ne sont pas égaux.",
+            "b": "$0\\in B$ et $0\\notin A$, donc $B\\not\\subset A$.",
+            "e": "Tout élément de $[1;3]$ est dans $[0;4]$ : $A\\subset B$.",
+            "f": "L'inégalité $|x-2|\\le 1$ est large : $1$ et $3$ sont dans $A$."
+          },
+          "verify": "solveset(Abs(x - 2) <= 1, x, S.Reals) == Interval(1, 3) and Interval(1, 3).is_subset(Interval(0, 4)) and Interval(1, 3) != Interval(0, 4)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
       "problems": []
     },
     {

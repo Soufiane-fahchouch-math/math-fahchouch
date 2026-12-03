@@ -8,7 +8,8 @@ Toutes les modifications notables du projet. Format : date — résumé.
 - **Correction de contenu** : le QCM `f4-3-q3` ($f(x)=\tan\frac{x}{2}$) demandait « une période » alors que $2\pi$ **et** $4\pi$ en sont : deux bonnes réponses. L'énoncé demande maintenant « la plus petite période strictement positive » (vérifié avec SymPy). Relecture complète des 48 QCM et des 7 exercices de méthode du chapitre : rien d'autre à corriger.
 - **Parties 2, 3 et 4 d'« Ensembles et applications » enfin listées** dans `courses/sm/1bac/maths/index.json`. Elles existaient en brouillon depuis le début mais n'étaient pas listées : `tools/publish-approved.mjs` n'écrit que les Parties listées, donc les questions que le professeur y aurait approuvées **ne seraient jamais arrivées sur le site**. Le chapitre affiche maintenant ses 4 Parties (0 question publiée : tout est encore en relecture).
 - **Nouveau garde-fou** : un test refuse qu'une Partie présente dans `drafts/` soit absente de `index.json`, pour que ce piège ne puisse plus revenir.
-- Service worker `mcf-v16`. 169 tests Node + 8 tests Python OK, 167 vérifications SymPy OK.
+- **Premières questions visibles par les élèves** : le professeur a approuvé 6 QCM de la Partie 1 d'« Ensembles et applications » (sous-parties 1.1 Extension/compréhension et 1.2 Inclusion), approbations du 2026-12-02 enregistrées dans `drafts/approved.json` et publiées sur sa demande le 2026-12-03. Les 13 autres questions de la Partie 1 restent en relecture, comme les 94 autres du dépôt.
+- Service worker `mcf-v17`. 169 tests Node + 8 tests Python OK, 167 vérifications SymPy OK.
 
 ## 2026-12-02
 - **Dossier privé `sources-private/`** (`orientations/`, `cours/`, `programme/`) : ignoré par git ; `tools/check-repo-safety.sh` fait échouer la CI si un fichier de ce dossier est suivi par git. Le fichier des capacités (traduction des orientations officielles) y vit et n'est jamais publié : en CI, le validateur vérifie seulement la forme et le niveau des codes ; la vérification complète (le code existe dans le programme) se fait sur l'ordinateur du professeur.
@@ -20,10 +21,10 @@ Toutes les modifications notables du projet. Format : date — résumé.
 **En ligne** (https://soufiane-fahchouch-math.github.io/math-fahchouch/) :
 - Accueil : barre du professeur (une ligne) + niveaux + pied de page. « 2ème Bac SM » verrouillé.
 - 1ère Bac SM → Semestre 1 (ouvert) / Semestre 2 (verrouillé) → **Entraînement** (ouvert) et **Contrôle verrouillé** (« Bientôt disponible », `"controleLocked": true`).
-- Entraînement, Semestre 1 : **2 chapitres**. « Ensembles et applications » est ouvert avec ses **4 Parties** ; toutes ses sous-parties affichent « Bientôt disponible » tant que le professeur n'a rien approuvé. « Les fonctions numériques » (4 Parties) est **verrouillé** (`"locked": true`) : cadenas, pas de lien, rien d'envoyé ; le professeur le relit avec `python tools/serve.py --drafts`.
+- Entraînement, Semestre 1 : **2 chapitres**. « Ensembles et applications » est ouvert avec ses **4 Parties** ; **6 QCM sont en ligne** (1.1 Extension/compréhension : 4 ; 1.2 Inclusion : 2), les autres sous-parties affichent « Bientôt disponible » tant que le professeur n'a pas approuvé. « Les fonctions numériques » (4 Parties) est **verrouillé** (`"locked": true`) : cadenas, pas de lien, rien d'envoyé ; le professeur le relit avec `python tools/serve.py --drafts`.
 - Espace professeur / classe fermé. Ressources verrouillé.
 
-**Brouillons prêts à relire** — 113 questions, toutes les Parties listées, 0 approuvée dans le dépôt (page locale `tools/review.html`, voir `docs/GUIDE_RELECTURE.md`) :
+**Brouillons prêts à relire** — 113 questions écrites, toutes les Parties listées, **6 approuvées et en ligne** (Partie 1 d'Ensembles), 107 à relire (page locale `tools/review.html`, voir `docs/GUIDE_RELECTURE.md`) :
 - « Ensembles et applications » : Parties 1 à 4 (58 questions).
 - « Les fonctions numériques » : Parties 1 à 4 (55 questions, écrites le 2026-12-03 d'après le polycopié Ch04 du professeur).
 - Pour tout lire comme un élève : `python tools/serve.py --drafts` puis http://localhost:8090/ (badge « brouillon » + identifiant sur chaque question ; rien n'est approuvé dans ce mode).

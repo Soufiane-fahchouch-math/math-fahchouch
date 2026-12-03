@@ -1,5 +1,30 @@
 {
   "schema": "mcf-approved/1",
   "_note": "Questions approuvées par le professeur (une par une). Ne pas modifier à la main : utiliser tools/review.html ou « node tools/publish-approved.mjs --approve <id> ». Guide : docs/GUIDE_RELECTURE.md",
-  "approved": {}
+  "approved": {
+    "sm/1bac/maths/ensembles-applications/partie-1-ensembles#p1-1-q1": {
+      "hash": "4b8f11a785dd0c3a",
+      "at": "2026-12-02"
+    },
+    "sm/1bac/maths/ensembles-applications/partie-1-ensembles#p1-1-q2": {
+      "hash": "e8c982e2f0e3ca16",
+      "at": "2026-12-02"
+    },
+    "sm/1bac/maths/ensembles-applications/partie-1-ensembles#p1-1-q3": {
+      "hash": "6b14bbc5a37f02fb",
+      "at": "2026-12-02"
+    },
+    "sm/1bac/maths/ensembles-applications/partie-1-ensembles#p1-1-q4": {
+      "hash": "fb1d1b39cc59c5d8",
+      "at": "2026-12-02"
+    },
+    "sm/1bac/maths/ensembles-applications/partie-1-ensembles#p1-2-q1": {
+      "hash": "2a23dc39f67f7a41",
+      "at": "2026-12-02"
+    },
+    "sm/1bac/maths/ensembles-applications/partie-1-ensembles#p1-2-q2": {
+      "hash": "9620ab4816e8efc7",
+      "at": "2026-12-02"
+    }
+  }
 }
