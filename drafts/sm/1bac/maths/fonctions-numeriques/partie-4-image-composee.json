@@ -1,0 +1,1017 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-4-image-composee",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "fonctions-numeriques",
+  "mode": "entrainement",
+  "language": "fr",
+  "title": "Partie 4 — Image d'un intervalle, composée, périodicité, partie entière",
+  "summary": "$f(I)$, $g\\circ f$ et ses variations, fonctions périodiques et fonction partie entière.",
+  "capacites": [
+    "1bac.fonctions.c1",
+    "1bac.fonctions.c2",
+    "1bac.fonctions.c4",
+    "1bac.fonctions.c6"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "Claude (questions nouvelles, méthode du professeur)",
+    "generatedAt": "2026-12-03"
+  },
+  "paragraphs": [
+    {
+      "id": "f4-image",
+      "number": 1,
+      "title": "Image d'un intervalle par une fonction",
+      "exercises": [
+        {
+          "id": "f4-1-q1",
+          "capacites": [
+            "1bac.fonctions.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f$ définie sur $\\mathbb{R}$ par $f(x)=2x+1$. Déterminer $f\\big([1;4]\\big)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$[1;4]$"
+            },
+            {
+              "id": "b",
+              "text": "$[3;9]$"
+            },
+            {
+              "id": "c",
+              "text": "$[2;8]$"
+            },
+            {
+              "id": "d",
+              "text": "$[9;3]$"
+            },
+            {
+              "id": "e",
+              "text": "$\\{3;9\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$[1;9]$"
+            }
+          ],
+          "answer": "b",
+          "hint": "$f$ est croissante : l'image de $[a;b]$ est $[f(a);f(b)]$.",
+          "correction": [
+            "On a : $f(x)=2x+1$ est strictement croissante sur $\\mathbb{R}$ $\\quad\\{\\text{coefficient } 2>0\\}$",
+            "Alors : $f\\big([1;4]\\big)=[f(1);f(4)]$ $\\quad\\{f \\text{ croissante sur } [1;4]\\}$",
+            "On a : $f(1)=3$ et $f(4)=9$",
+            "Donc : $\\boxed{f\\big([1;4]\\big)=[3;9]}$"
+          ],
+          "misconceptions": {
+            "a": "$[1;4]$ est l'intervalle de DÉPART ; on cherche l'ensemble des images.",
+            "c": "Tu as oublié le $+1$ : $f(1)=2+1=3$ et $f(4)=8+1=9$.",
+            "d": "Un intervalle s'écrit toujours de la plus petite à la plus grande valeur : $[3;9]$.",
+            "e": "$f$ prend TOUTES les valeurs entre $3$ et $9$, pas seulement les deux bornes.",
+            "f": "La plus petite image est $f(1)=3$, pas $1$."
+          },
+          "verify": "function_range(2*x + 1, x, Interval(1, 4)) == Interval(3, 9)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f4-1-q2",
+          "capacites": [
+            "1bac.fonctions.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f$ définie sur $\\mathbb{R}$ par $f(x)=-3x+2$. Déterminer $f\\big([-1;2]\\big)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$[5;-4]$"
+            },
+            {
+              "id": "b",
+              "text": "$[-4;5]$"
+            },
+            {
+              "id": "c",
+              "text": "$[-1;2]$"
+            },
+            {
+              "id": "d",
+              "text": "$[-3;2]$"
+            },
+            {
+              "id": "e",
+              "text": "$[1;8]$"
+            },
+            {
+              "id": "f",
+              "text": "$[-4;2]$"
+            }
+          ],
+          "answer": "b",
+          "hint": "Ici $f$ est décroissante : les bornes s'échangent, $f([a;b])=[f(b);f(a)]$.",
+          "correction": [
+            "On a : $f(x)=-3x+2$ est strictement décroissante sur $\\mathbb{R}$ $\\quad\\{\\text{coefficient } -3<0\\}$",
+            "Alors : $f\\big([-1;2]\\big)=[f(2);f(-1)]$ $\\quad\\{f \\text{ décroissante : les bornes s'échangent}\\}$",
+            "On a : $f(2)=-6+2=-4$ et $f(-1)=3+2=5$",
+            "Donc : $\\boxed{f\\big([-1;2]\\big)=[-4;5]}$"
+          ],
+          "misconceptions": {
+            "a": "L'écriture est à l'envers : un intervalle va de la plus petite à la plus grande valeur.",
+            "c": "$[-1;2]$ est l'intervalle de départ, pas son image.",
+            "d": "$-3$ est le coefficient de $x$, pas une image : $f(2)=-4$.",
+            "e": "Tu as oublié le signe $-$ : $f(2)=-3\\times 2+2=-4$.",
+            "f": "La plus grande image est $f(-1)=5$, pas $2$ : $f$ décroît, donc le maximum est en $-1$."
+          },
+          "verify": "function_range(-3*x + 2, x, Interval(-1, 2)) == Interval(-4, 5)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f4-1-q3",
+          "capacites": [
+            "1bac.fonctions.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f$ définie sur $\\mathbb{R}$ par $f(x)=x^2-4x+1$. Déterminer $f\\big([0;3]\\big)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$[1;-2]$"
+            },
+            {
+              "id": "b",
+              "text": "$[-2;1]$"
+            },
+            {
+              "id": "c",
+              "text": "$[-3;1]$"
+            },
+            {
+              "id": "d",
+              "text": "$[0;3]$"
+            },
+            {
+              "id": "e",
+              "text": "$[-3;-2]$"
+            },
+            {
+              "id": "f",
+              "text": "$[1;3]$"
+            }
+          ],
+          "answer": "c",
+          "hint": "$f$ n'est pas monotone sur $[0;3]$ : son sommet est en $x=2$, qui appartient à $[0;3]$.",
+          "correction": [
+            "On a : $a=1>0$ et $-\\dfrac{b}{2a}=2$",
+            "Alors : $f$ est décroissante sur $[0;2]$ et croissante sur $[2;3]$",
+            "On a : $[0;3]=[0;2]\\cup[2;3]$",
+            "On a : $f(0)=1$, $f(2)=4-8+1=-3$ et $f(3)=9-12+1=-2$",
+            "Alors : $f\\big([0;2]\\big)=[f(2);f(0)]=[-3;1]$ et $f\\big([2;3]\\big)=[f(2);f(3)]=[-3;-2]$",
+            "Donc : $f\\big([0;3]\\big)=[-3;1]\\cup[-3;-2]$ $\\quad\\{f(A\\cup B)=f(A)\\cup f(B)\\}$",
+            "D'où : $\\boxed{f\\big([0;3]\\big)=[-3;1]}$"
+          ],
+          "misconceptions": {
+            "a": "L'écriture est à l'envers, et le minimum est $f(2)=-3$, pas $-2$.",
+            "b": "Tu as pris $[f(3);f(0)]$ : mais $f$ n'est pas monotone sur $[0;3]$, son minimum est $f(2)=-3$.",
+            "d": "$[0;3]$ est l'intervalle de départ, pas son image.",
+            "e": "C'est $f\\big([2;3]\\big)$ seulement : il manque la partie $[0;2]$, où $f$ monte jusqu'à $f(0)=1$.",
+            "f": "$f(2)=-3$ : les images descendent bien en dessous de $1$."
+          },
+          "verify": "function_range(x**2 - 4*x + 1, x, Interval(0, 3)) == Interval(-3, 1)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f4-1-q4",
+          "capacites": [
+            "1bac.fonctions.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $g$ définie par $g(x)=\\dfrac{x+5}{x+1}$. Déterminer $g\\big([1;4]\\big)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\left[\\dfrac95;3\\right]$"
+            },
+            {
+              "id": "b",
+              "text": "$\\left[3;\\dfrac95\\right]$"
+            },
+            {
+              "id": "c",
+              "text": "$[1;4]$"
+            },
+            {
+              "id": "d",
+              "text": "$\\left[1;\\dfrac95\\right]$"
+            },
+            {
+              "id": "e",
+              "text": "$[3;5]$"
+            },
+            {
+              "id": "f",
+              "text": "$\\left[\\dfrac95;5\\right]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $ad-bc$ pour connaître le sens de variation, puis les images des bornes.",
+          "correction": [
+            "On a : $a=1$, $b=5$, $c=1$, $d=1$ et $ad-bc=1-5=-4<0$",
+            "Alors : $g$ est strictement décroissante sur $]-1;+\\infty[$, donc sur $[1;4]$ $\\quad\\{[1;4]\\subset\\,]-1;+\\infty[\\,\\}$",
+            "Alors : $g\\big([1;4]\\big)=[g(4);g(1)]$ $\\quad\\{g \\text{ décroissante : les bornes s'échangent}\\}$",
+            "On a : $g(4)=\\dfrac{9}{5}$ et $g(1)=\\dfrac{6}{2}=3$",
+            "Donc : $\\boxed{g\\big([1;4]\\big)=\\left[\\dfrac95;3\\right]}$"
+          ],
+          "misconceptions": {
+            "b": "L'écriture est à l'envers : $\\dfrac95<3$.",
+            "c": "$[1;4]$ est l'intervalle de départ, pas son image.",
+            "d": "$g(1)=\\dfrac{1+5}{1+1}=3$, pas $1$.",
+            "e": "$5$ serait $g(0)$, mais $0\\notin[1;4]$ ; sur $[1;4]$ la plus petite image est $g(4)=\\dfrac95$.",
+            "f": "$g$ est décroissante : la plus grande image est $g(1)=3$, pas $5$."
+          },
+          "verify": "function_range((x + 5)/(x + 1), x, Interval(1, 4)) == Interval(Rational(9, 5), 3)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "f4-1-m1",
+          "capacites": [
+            "1bac.fonctions.c2"
+          ],
+          "title": "Déterminer l'image d'un intervalle par double inclusion",
+          "statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=x^2+2x$. Déterminer $f\\big([-1;2]\\big)$.",
+          "method": [
+            "▶ Étape 1 : encadrer $f(x)$ pour $x\\in[-1;2]$, afin d'obtenir un ensemble qui CONTIENT $f([-1;2])$. Écris $f(x)=(x+1)^2-1$.",
+            "▶ Étape 2 : montrer que tout $y$ de cet ensemble a un antécédent dans $[-1;2]$ : on résout $f(x)=y$ d'inconnue $x$.",
+            "On vérifie que la solution trouvée appartient bien à $[-1;2]$, puis on conclut par double inclusion."
+          ],
+          "correction": [
+            "▶ Étape 1 : encadrer $f(x)$",
+            "But : trouver un ensemble qui contient $f\\big([-1;2]\\big)$",
+            "Soit $x\\in[-1;2]$.",
+            "On a : $f(x)=(x+1)^2-1$ $\\quad\\{\\text{forme canonique}\\}$",
+            "$-1\\leq x\\leq 2 \\implies 0\\leq x+1\\leq 3 \\implies 0\\leq (x+1)^2\\leq 9 \\implies -1\\leq f(x)\\leq 8$",
+            "On en déduit : $\\boxed{f\\big([-1;2]\\big)\\subset[-1;8]}$",
+            "▶ Étape 2 : montrer que tout $y\\in[-1;8]$ a un antécédent dans $[-1;2]$",
+            "Soit $y\\in[-1;8]$. Cherchons $x\\in[-1;2]$ tel que $f(x)=y$.",
+            "$f(x)=y \\iff (x+1)^2=y+1 \\iff x+1=\\sqrt{y+1}$ $\\quad\\{x+1\\geq 0 \\text{ et } y+1\\geq 0\\}$",
+            "On trouve : $\\boxed{x=-1+\\sqrt{y+1}}$",
+            "Alors : $f(x)=y$ $\\quad\\{\\text{lecture des } \\iff \\text{ de bas en haut}\\}$",
+            "On vérifie que $x\\in[-1;2]$ : $0\\leq y+1\\leq 9$, donc $0\\leq\\sqrt{y+1}\\leq 3$, puis $-1\\leq x\\leq 2$",
+            "Donc : $[-1;8]\\subset f\\big([-1;2]\\big)$",
+            "D'où : $\\boxed{f\\big([-1;2]\\big)=[-1;8]}$"
+          ],
+          "verify": "function_range(x**2 + 2*x, x, Interval(-1, 2)) == Interval(-1, 8)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f4-composee",
+      "number": 2,
+      "title": "Composée de deux fonctions",
+      "exercises": [
+        {
+          "id": "f4-2-q1",
+          "capacites": [
+            "1bac.fonctions.c4"
+          ],
+          "difficulty": "easy",
+          "question": "Soient $f$ et $g$ définies sur $\\mathbb{R}$ par $f(x)=x+3$ et $g(x)=x^2$. Alors $(g\\circ f)(x)$ vaut :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x^2+3$"
+            },
+            {
+              "id": "b",
+              "text": "$x^2+6x+9$"
+            },
+            {
+              "id": "c",
+              "text": "$x^3+3$"
+            },
+            {
+              "id": "d",
+              "text": "$x^2+9$"
+            },
+            {
+              "id": "e",
+              "text": "$3x^2$"
+            },
+            {
+              "id": "f",
+              "text": "$x^2+3x$"
+            }
+          ],
+          "answer": "b",
+          "hint": "$(g\\circ f)(x)=g\\big(f(x)\\big)$ : on remplace $x$ par $f(x)$ DANS $g$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "On a : $(g\\circ f)(x)=g\\big(f(x)\\big)$ $\\quad\\{\\text{définition de la composée}\\}$",
+            "Alors : $(g\\circ f)(x)=\\big(f(x)\\big)^2=(x+3)^2$",
+            "Donc : $\\boxed{(g\\circ f)(x)=x^2+6x+9}$"
+          ],
+          "misconceptions": {
+            "a": "$x^2+3$ est $(f\\circ g)(x)$ : on a composé dans l'autre sens.",
+            "c": "$g$ élève au carré, pas au cube.",
+            "d": "$(x+3)^2\\neq x^2+9$ : il manque le double produit $6x$.",
+            "e": "On ne multiplie pas par $3$ : on ajoute $3$ AVANT d'élever au carré.",
+            "f": "On remplace $x$ par $x+3$ dans $x^2$, ce qui donne $(x+3)^2$."
+          },
+          "verify": "expand((x + 3)**2) == x**2 + 6*x + 9",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f4-2-q2",
+          "capacites": [
+            "1bac.fonctions.c4"
+          ],
+          "difficulty": "medium",
+          "question": "On pose $h(x)=\\sqrt{3x-2}$. Écrire $h$ comme composée de deux fonctions.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$h=u\\circ v$ avec $u(x)=3x-2$ et $v(x)=\\sqrt{x}$"
+            },
+            {
+              "id": "b",
+              "text": "$h=v\\circ u$ avec $u(x)=3x-2$ et $v(x)=\\sqrt{x}$"
+            },
+            {
+              "id": "c",
+              "text": "$h=v\\circ u$ avec $u(x)=\\sqrt{x}$ et $v(x)=3x-2$"
+            },
+            {
+              "id": "d",
+              "text": "$h=v\\circ u$ avec $u(x)=3x-2$ et $v(x)=x^2$"
+            },
+            {
+              "id": "e",
+              "text": "$h=u\\times v$ avec $u(x)=3x-2$ et $v(x)=\\sqrt{x}$"
+            },
+            {
+              "id": "f",
+              "text": "$h$ ne peut pas s'écrire comme une composée"
+            }
+          ],
+          "answer": "b",
+          "hint": "Quelle opération fait-on en PREMIER quand on calcule $h(x)$ ? C'est celle de la fonction la plus à droite.",
+          "correction": [
+            "Soit $x\\in D_h$.",
+            "On a : $x\\in D_h \\iff 3x-2\\geq 0 \\iff x\\geq\\dfrac23$, donc $D_h=\\left[\\dfrac23;+\\infty\\right[$",
+            "On pose : $u(x)=3x-2$ et $v(x)=\\sqrt{x}$",
+            "Alors : $v\\big(u(x)\\big)=\\sqrt{3x-2}=h(x)$ $\\quad\\{\\text{on calcule } 3x-2 \\text{, puis sa racine}\\}$",
+            "Donc : $\\boxed{h=v\\circ u}$"
+          ],
+          "misconceptions": {
+            "a": "$u\\circ v$ donnerait $u\\big(v(x)\\big)=3\\sqrt{x}-2$, ce qui n'est pas $h$.",
+            "c": "$v\\circ u$ avec ces $u$ et $v$ donne $3\\sqrt{x}-2$ : l'ordre est inversé.",
+            "d": "$v\\big(u(x)\\big)=(3x-2)^2$ : $v$ doit être la racine carrée, pas le carré.",
+            "e": "Une composée n'est pas un produit : $u(x)\\times v(x)=(3x-2)\\sqrt{x}$.",
+            "f": "Toute fonction de ce type se décompose : ici une fonction affine suivie de la racine carrée."
+          },
+          "verify": "continuous_domain(sqrt(3*x - 2), x, S.Reals) == Interval(Rational(2, 3), oo)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f4-2-q3",
+          "capacites": [
+            "1bac.fonctions.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soient $f(x)=x^2-3$ et $g(x)=\\dfrac1x$. Déterminer $D_{g\\circ f}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\mathbb{R}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\mathbb{R}\\setminus\\{3\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\mathbb{R}\\setminus\\{0\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\mathbb{R}\\setminus\\{-\\sqrt3;\\sqrt3\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\mathbb{R}\\setminus\\{-3;3\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$[\\sqrt3;+\\infty[$"
+            }
+          ],
+          "answer": "d",
+          "hint": "$x\\in D_{g\\circ f} \\iff x\\in D_f$ et $f(x)\\in D_g$ : il faut donc $f(x)\\neq 0$.",
+          "correction": [
+            "On a : $D_f=\\mathbb{R}$ et $D_g=\\mathbb{R}\\setminus\\{0\\}$",
+            "Soit $x\\in\\mathbb{R}$.",
+            "$x\\in D_{g\\circ f} \\iff x\\in D_f \\text{ et } f(x)\\in D_g$ $\\quad\\{\\text{définition}\\}$",
+            "$\\iff f(x)\\neq 0$",
+            "$\\iff x^2-3\\neq 0$",
+            "$\\iff x\\neq\\sqrt3 \\text{ et } x\\neq -\\sqrt3$",
+            "Donc : $\\boxed{D_{g\\circ f}=\\mathbb{R}\\setminus\\{-\\sqrt3;\\sqrt3\\}}$"
+          ],
+          "misconceptions": {
+            "a": "$f(\\sqrt3)=0$, et $g$ n'est pas définie en $0$ : $\\sqrt3\\notin D_{g\\circ f}$.",
+            "b": "On résout $f(x)=0$, c'est-à-dire $x^2=3$, et non $x=3$.",
+            "c": "C'est $D_g$ : la condition porte sur $f(x)$, pas sur $x$.",
+            "e": "$x^2=3$ donne $x=\\pm\\sqrt3$, pas $x=\\pm 3$.",
+            "f": "Il n'y a pas de racine carrée ici : rien n'impose $x\\geq\\sqrt3$."
+          },
+          "verify": "solveset(x**2 - 3, x, S.Reals) == FiniteSet(-sqrt(3), sqrt(3))",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f4-2-q4",
+          "capacites": [
+            "1bac.fonctions.c4"
+          ],
+          "difficulty": "hard",
+          "question": "Soient $f(x)=x^2-4x$ et $g(x)=-3x+1$. Quel est le sens de variation de $g\\circ f$ sur $[2;+\\infty[$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "strictement croissante, car $f$ et $g$ sont croissantes"
+            },
+            {
+              "id": "b",
+              "text": "strictement décroissante, car $f$ est croissante sur $[2;+\\infty[$ et $g$ est décroissante"
+            },
+            {
+              "id": "c",
+              "text": "strictement croissante, car $f$ et $g$ sont décroissantes"
+            },
+            {
+              "id": "d",
+              "text": "strictement décroissante, car $f$ et $g$ sont décroissantes"
+            },
+            {
+              "id": "e",
+              "text": "constante"
+            },
+            {
+              "id": "f",
+              "text": "on ne peut pas conclure sans calculer $(g\\circ f)(x)$"
+            }
+          ],
+          "answer": "b",
+          "hint": "Sens CONTRAIRES $\\Rightarrow$ la composée décroît ; MÊME sens $\\Rightarrow$ elle croît.",
+          "correction": [
+            "On a : $f(x)=x^2-4x$ avec $a=1>0$ et $-\\dfrac{b}{2a}=2$",
+            "Alors : $f$ est strictement croissante sur $[2;+\\infty[$",
+            "On a : $f\\big([2;+\\infty[\\big)=[-4;+\\infty[\\subset\\mathbb{R}=D_g$ $\\quad\\{f(2)=-4\\}$",
+            "On a : $g(x)=-3x+1$ est strictement décroissante sur $\\mathbb{R}$ $\\quad\\{\\text{coefficient } -3<0\\}$",
+            "Alors : $f$ et $g$ ont des sens de variations contraires",
+            "D'où : $\\boxed{g\\circ f \\text{ est strictement décroissante sur } [2;+\\infty[}$ $\\quad\\{\\text{propriété de la composée}\\}$"
+          ],
+          "misconceptions": {
+            "a": "$g$ est décroissante : son coefficient est $-3<0$.",
+            "c": "$f$ est croissante sur $[2;+\\infty[$ : le sommet de la parabole est en $2$.",
+            "d": "Si les deux étaient décroissantes, la composée serait CROISSANTE (deux fois « contraire »).",
+            "e": "$(g\\circ f)(2)=13$ et $(g\\circ f)(4)=1$ : la composée n'est pas constante.",
+            "f": "La propriété des sens de variation permet de conclure sans calculer $(g\\circ f)(x)$."
+          },
+          "verify": "function_range(x**2 - 4*x, x, Interval(2, oo)) == Interval(-4, oo) and simplify(diff(-3*x + 1, x) + 3) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "f4-2-m1",
+          "capacites": [
+            "1bac.fonctions.c4"
+          ],
+          "title": "Étudier les variations d'une composée",
+          "statement": "Soient $f(x)=\\sqrt{x+1}$ et $g(x)=x^2-2x+3$. Déterminer $D_{g\\circ f}$, puis $(g\\circ f)(x)$, et étudier les variations de $h=g\\circ f$ sur $[-1;0]$ et sur $[0;+\\infty[$.",
+          "method": [
+            "▶ Étape 1 : déterminer $D_{g\\circ f}=\\{x\\in D_f \\text{ tels que } f(x)\\in D_g\\}$, puis calculer $(g\\circ f)(x)=g\\big(f(x)\\big)$ en remplaçant $x$ par $f(x)$ dans $g$.",
+            "▶ Étape 2 : écrire $g$ sous forme canonique pour connaître ses variations, et repérer sur quel intervalle $f(x)$ se trouve.",
+            "▶ Étape 3 : appliquer la règle des sens de variation : même sens $\\Rightarrow$ croissante ; sens contraires $\\Rightarrow$ décroissante.",
+            "Pense à utiliser $\\big(\\sqrt{x+1}\\big)^2=x+1$ pour simplifier."
+          ],
+          "correction": [
+            "▶ Étape 1 : domaine et expression",
+            "Soit $x\\in\\mathbb{R}$.",
+            "$x\\in D_f \\iff x+1\\geq 0 \\iff x\\geq -1$, donc $D_f=[-1;+\\infty[$",
+            "On a : $D_g=\\mathbb{R}$ $\\quad\\{\\text{polynôme}\\}$",
+            "$x\\in D_{g\\circ f} \\iff x\\in D_f \\text{ et } f(x)\\in\\mathbb{R} \\iff x\\geq -1$",
+            "Donc : $D_{g\\circ f}=[-1;+\\infty[$",
+            "Soit $x\\in[-1;+\\infty[$.",
+            "$(g\\circ f)(x)=\\big(f(x)\\big)^2-2f(x)+3=(x+1)-2\\sqrt{x+1}+3$ $\\quad\\{\\big(\\sqrt{x+1}\\big)^2=x+1\\}$",
+            "Alors : $\\boxed{h(x)=x+4-2\\sqrt{x+1}}$",
+            "▶ Étape 2 : variations de $g$ et position de $f(x)$",
+            "On a : $g(x)=(x-1)^2+2$ $\\quad\\{\\text{forme canonique}\\}$",
+            "Alors : $g$ est décroissante sur $]-\\infty;1]$ et croissante sur $[1;+\\infty[$",
+            "On a : $f$ est strictement croissante sur $[-1;+\\infty[$ $\\quad\\{\\text{propriété de } x\\mapsto\\sqrt{x+a}\\}$",
+            "Soit $x\\in[-1;0]$ : $0\\leq x+1\\leq 1$, donc $0\\leq\\sqrt{x+1}\\leq 1$, c'est-à-dire $f(x)\\in[0;1]$",
+            "Soit $x\\in[0;+\\infty[$ : $x+1\\geq 1$, donc $\\sqrt{x+1}\\geq 1$, c'est-à-dire $f(x)\\in[1;+\\infty[$",
+            "▶ Étape 3 : conclure",
+            "Sur $[-1;0]$ : $f$ est croissante et $g$ est décroissante sur $[0;1]\\subset\\,]-\\infty;1]$, de sens contraires",
+            "Donc : $h$ est strictement décroissante sur $[-1;0]$",
+            "Sur $[0;+\\infty[$ : $f$ est croissante et $g$ est croissante sur $[1;+\\infty[$, de même sens",
+            "Alors : $h$ est strictement croissante sur $[0;+\\infty[$",
+            "On a : $h(0)=0+4-2=2$",
+            "D'où : $\\boxed{2 \\text{ est la valeur minimale de } h \\text{ sur } [-1;+\\infty[}$"
+          ],
+          "verify": "simplify((sqrt(x + 1))**2 - 2*sqrt(x + 1) + 3 - (x + 4 - 2*sqrt(x + 1))) == 0 and minimum(x + 4 - 2*sqrt(x + 1), x, Interval(-1, oo)) == 2",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f4-periodique",
+      "number": 3,
+      "title": "Fonction périodique",
+      "exercises": [
+        {
+          "id": "f4-3-q1",
+          "capacites": [
+            "1bac.fonctions.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f$ définie sur $\\mathbb{R}$ par $f(x)=\\cos(x)+2$. Une période de $f$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\pi$"
+            },
+            {
+              "id": "b",
+              "text": "$2\\pi$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{\\pi}{2}$"
+            },
+            {
+              "id": "d",
+              "text": "$2$"
+            },
+            {
+              "id": "e",
+              "text": "$1$"
+            },
+            {
+              "id": "f",
+              "text": "$f$ n'est pas périodique"
+            }
+          ],
+          "answer": "b",
+          "hint": "Ajouter une constante ne change pas la période : celle de $\\cos$ est $2\\pi$.",
+          "correction": [
+            "On a : $D_f=\\mathbb{R}$",
+            "Soit $x\\in\\mathbb{R}$.",
+            "On a : $x+2\\pi\\in\\mathbb{R}$ et",
+            "$f(x+2\\pi)=\\cos(x+2\\pi)+2=\\cos(x)+2$ $\\quad\\{\\cos \\text{ est } 2\\pi\\text{-périodique}\\}$",
+            "Alors : $f(x+2\\pi)=f(x)$",
+            "Donc : $\\boxed{f \\text{ est périodique de période } 2\\pi}$"
+          ],
+          "misconceptions": {
+            "a": "$\\cos(x+\\pi)=-\\cos(x)$ : par exemple $f(0)=3$ et $f(\\pi)=1$.",
+            "c": "$f(0)=3$ et $f\\left(\\dfrac{\\pi}{2}\\right)=2$ : ces valeurs sont différentes.",
+            "d": "Le $+2$ est ajouté aux IMAGES ; il ne donne pas la période.",
+            "e": "$\\cos(x+1)\\neq\\cos(x)$ en général : $\\cos(0)=1$ et $\\cos(1)\\approx 0{,}54$.",
+            "f": "$f$ est bien périodique : $\\cos$ l'est, et ajouter $2$ ne change rien."
+          },
+          "verify": "simplify(cos(x + 2*pi) + 2 - (cos(x) + 2)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f4-3-q2",
+          "capacites": [
+            "1bac.fonctions.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f$ définie sur $\\mathbb{R}$ par $f(x)=\\sin(4x)$. La plus petite période strictement positive de $f$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2\\pi$"
+            },
+            {
+              "id": "b",
+              "text": "$\\pi$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{\\pi}{2}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{\\pi}{4}$"
+            },
+            {
+              "id": "e",
+              "text": "$8\\pi$"
+            },
+            {
+              "id": "f",
+              "text": "$4$"
+            }
+          ],
+          "answer": "c",
+          "hint": "Cherche $T>0$ tel que $4(x+T)=4x+2\\pi$ : le coefficient $4$ divise la période.",
+          "correction": [
+            "On a : $D_f=\\mathbb{R}$",
+            "Soit $x\\in\\mathbb{R}$.",
+            "On a : $x+\\dfrac{\\pi}{2}\\in\\mathbb{R}$ et",
+            "$f\\left(x+\\dfrac{\\pi}{2}\\right)=\\sin\\left(4x+2\\pi\\right)$ $\\quad\\{4\\times\\dfrac{\\pi}{2}=2\\pi\\}$",
+            "Alors : $f\\left(x+\\dfrac{\\pi}{2}\\right)=\\sin(4x)=f(x)$ $\\quad\\{\\sin \\text{ est } 2\\pi\\text{-périodique}\\}$",
+            "Donc : $\\boxed{f \\text{ est périodique de période } \\dfrac{\\pi}{2}}$"
+          ],
+          "misconceptions": {
+            "a": "$2\\pi$ est bien une période, mais pas la plus petite : $\\dfrac{\\pi}{2}$ convient déjà.",
+            "b": "$\\pi$ est aussi une période, mais $\\dfrac{\\pi}{2}$ est plus petite.",
+            "d": "$4\\times\\dfrac{\\pi}{4}=\\pi$, et $\\sin(4x+\\pi)=-\\sin(4x)\\neq f(x)$.",
+            "e": "On DIVISE par le coefficient de $x$ : $\\dfrac{2\\pi}{4}=\\dfrac{\\pi}{2}$.",
+            "f": "La période d'une fonction trigonométrique s'exprime avec $\\pi$ ici : $\\sin(4x+4)\\neq\\sin(4x)$."
+          },
+          "verify": "simplify(sin(4*(x + pi/2)) - sin(4*x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f4-3-q3",
+          "capacites": [
+            "1bac.fonctions.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f$ définie par $f(x)=\\tan\\left(\\dfrac{x}{2}\\right)$. Une période de $f$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\pi$"
+            },
+            {
+              "id": "b",
+              "text": "$2\\pi$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{\\pi}{2}$"
+            },
+            {
+              "id": "d",
+              "text": "$4\\pi$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{\\pi}{4}$"
+            },
+            {
+              "id": "f",
+              "text": "$2$"
+            }
+          ],
+          "answer": "b",
+          "hint": "Attention : la période de $\\tan$ est $\\pi$ (et non $2\\pi$). Cherche $T$ tel que $\\dfrac{T}{2}=\\pi$.",
+          "correction": [
+            "Soit $x\\in D_f$.",
+            "On a : $x+2\\pi\\in D_f$ et",
+            "$f(x+2\\pi)=\\tan\\left(\\dfrac{x+2\\pi}{2}\\right)=\\tan\\left(\\dfrac{x}{2}+\\pi\\right)$",
+            "Alors : $f(x+2\\pi)=\\tan\\left(\\dfrac{x}{2}\\right)=f(x)$ $\\quad\\{\\tan \\text{ est } \\pi\\text{-périodique}\\}$",
+            "Donc : $\\boxed{f \\text{ est périodique de période } 2\\pi}$"
+          ],
+          "misconceptions": {
+            "a": "$\\pi$ serait la période si l'argument était $x$ ; ici $\\dfrac{x+\\pi}{2}=\\dfrac{x}{2}+\\dfrac{\\pi}{2}$, ce qui ne convient pas.",
+            "c": "$\\dfrac{x}{2}$ augmenterait seulement de $\\dfrac{\\pi}{4}$ : trop peu.",
+            "d": "$4\\pi$ est bien une période (c'est $2\\times 2\\pi$), mais ce n'est pas la plus petite.",
+            "e": "Beaucoup trop petit : $\\dfrac{x}{2}$ n'augmenterait que de $\\dfrac{\\pi}{8}$.",
+            "f": "La période de $\\tan$ s'exprime avec $\\pi$ : il faut $\\dfrac{T}{2}=\\pi$, donc $T=2\\pi$."
+          },
+          "verify": "simplify(tan((x + 2*pi)/2) - tan(x/2)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f4-3-q4",
+          "capacites": [
+            "1bac.fonctions.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f$ définie sur $\\mathbb{R}$ par $f(x)=|\\cos(3x)|$. La plus petite période strictement positive de $f$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{2\\pi}{3}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{\\pi}{3}$"
+            },
+            {
+              "id": "c",
+              "text": "$2\\pi$"
+            },
+            {
+              "id": "d",
+              "text": "$\\pi$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{\\pi}{6}$"
+            },
+            {
+              "id": "f",
+              "text": "$3\\pi$"
+            }
+          ],
+          "answer": "b",
+          "hint": "La valeur absolue DIVISE la période par $2$ : $|\\cos(t+\\pi)|=|-\\cos t|=|\\cos t|$.",
+          "correction": [
+            "On a : $D_f=\\mathbb{R}$",
+            "Soit $x\\in\\mathbb{R}$.",
+            "On a : $x+\\dfrac{\\pi}{3}\\in\\mathbb{R}$ et",
+            "$f\\left(x+\\dfrac{\\pi}{3}\\right)=\\big|\\cos\\left(3x+\\pi\\right)\\big|$ $\\quad\\{3\\times\\dfrac{\\pi}{3}=\\pi\\}$",
+            "Alors : $f\\left(x+\\dfrac{\\pi}{3}\\right)=\\big|-\\cos(3x)\\big|=\\big|\\cos(3x)\\big|$ $\\quad\\{\\cos(t+\\pi)=-\\cos t \\text{ et } |-a|=|a|\\}$",
+            "Donc : $\\boxed{f \\text{ est périodique de période } \\dfrac{\\pi}{3}}$"
+          ],
+          "misconceptions": {
+            "a": "$\\dfrac{2\\pi}{3}$ est la période de $x\\mapsto\\cos(3x)$ ; la valeur absolue la divise par $2$.",
+            "c": "$2\\pi$ est une période, mais très loin d'être la plus petite.",
+            "d": "Tu as oublié le coefficient $3$ : il faut diviser par $3$.",
+            "e": "$3\\times\\dfrac{\\pi}{6}=\\dfrac{\\pi}{2}$, et $\\big|\\cos\\left(3x+\\dfrac{\\pi}{2}\\right)\\big|=\\big|\\sin(3x)\\big|\\neq f(x)$.",
+            "f": "On DIVISE par le coefficient de $x$, on ne multiplie pas."
+          },
+          "verify": "FiniteSet(*[simplify(Abs(cos(3*(t + pi/3))) - Abs(cos(3*t))) for t in [0, pi/7, 1, 2]]) == FiniteSet(0)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f4-partie-entiere",
+      "number": 4,
+      "title": "Fonction partie entière",
+      "exercises": [
+        {
+          "id": "f4-4-q1",
+          "capacites": [
+            "1bac.fonctions.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Calculer $E(-3{,}4)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-3$"
+            },
+            {
+              "id": "b",
+              "text": "$-4$"
+            },
+            {
+              "id": "c",
+              "text": "$3$"
+            },
+            {
+              "id": "d",
+              "text": "$4$"
+            },
+            {
+              "id": "e",
+              "text": "$-3{,}4$"
+            },
+            {
+              "id": "f",
+              "text": "$0$"
+            }
+          ],
+          "answer": "b",
+          "hint": "$E(x)$ est le plus grand ENTIER inférieur ou égal à $x$ : place $-3{,}4$ entre deux entiers.",
+          "correction": [
+            "On a : $-4\\leq -3{,}4<-3$",
+            "Alors : $E(-3{,}4)=-4$ $\\quad\\{E(x)=m \\iff m\\in\\mathbb{Z} \\text{ et } m\\leq x<m+1\\}$",
+            "Donc : $\\boxed{E(-3{,}4)=-4}$"
+          ],
+          "misconceptions": {
+            "a": "Erreur fréquente avec les négatifs : $-3>-3{,}4$, donc $-3$ n'est pas inférieur à $-3{,}4$.",
+            "c": "On ne supprime pas le signe : $E(-3{,}4)$ est négatif.",
+            "d": "Le signe est faux, et on ne prend pas la valeur absolue.",
+            "e": "$E(x)$ est toujours un ENTIER : $-3{,}4$ n'en est pas un.",
+            "f": "$E(x)$ vaut $0$ seulement pour $x\\in[0;1[$."
+          },
+          "verify": "floor(Rational(-17, 5)) == -4",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f4-4-q2",
+          "capacites": [
+            "1bac.fonctions.c6"
+          ],
+          "difficulty": "medium",
+          "question": "Résoudre dans $\\mathbb{R}$ l'équation $E(x)=2$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\{2\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$[2;3[$"
+            },
+            {
+              "id": "c",
+              "text": "$]2;3[$"
+            },
+            {
+              "id": "d",
+              "text": "$[1;2[$"
+            },
+            {
+              "id": "e",
+              "text": "$[2;3]$"
+            },
+            {
+              "id": "f",
+              "text": "$[2;+\\infty[$"
+            }
+          ],
+          "answer": "b",
+          "hint": "Utilise la définition : $E(x)=m \\iff m\\leq x<m+1$. Fais bien attention aux crochets.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "$E(x)=2 \\iff 2\\leq x<3$ $\\quad\\{E(x)=m \\iff m\\in\\mathbb{Z} \\text{ et } m\\leq x<m+1\\}$",
+            "Donc : $\\boxed{S=[2;3[}$"
+          ],
+          "misconceptions": {
+            "a": "$E(2{,}7)=2$ aussi : il y a une infinité de solutions, pas une seule.",
+            "c": "$2$ est solution : $E(2)=2$ car $2$ est un entier.",
+            "d": "Sur $[1;2[$ on a $E(x)=1$, pas $2$.",
+            "e": "$3$ n'est pas solution : $E(3)=3$, pas $2$.",
+            "f": "$E(5)=5\\neq 2$ : l'intervalle s'arrête avant $3$."
+          },
+          "verify": "floor(2) == 2 and floor(Rational(29, 10)) == 2 and floor(3) == 3",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f4-4-q3",
+          "capacites": [
+            "1bac.fonctions.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $x$ un réel tel que $E(x)=-3$. Alors $E(x+7)$ vaut :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$7$"
+            },
+            {
+              "id": "b",
+              "text": "$4$"
+            },
+            {
+              "id": "c",
+              "text": "$-10$"
+            },
+            {
+              "id": "d",
+              "text": "$3$"
+            },
+            {
+              "id": "e",
+              "text": "$10$"
+            },
+            {
+              "id": "f",
+              "text": "on ne peut pas savoir"
+            }
+          ],
+          "answer": "b",
+          "hint": "Utilise la propriété $E(x+n)=E(x)+n$, valable pour tout entier $n$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$ tel que $E(x)=-3$.",
+            "On a : $7\\in\\mathbb{Z}$",
+            "Alors : $E(x+7)=E(x)+7$ $\\quad\\{E(x+n)=E(x)+n \\text{ pour tout } n\\in\\mathbb{Z}\\}$",
+            "Donc : $E(x+7)=-3+7=4$",
+            "D'où : $\\boxed{E(x+7)=4}$"
+          ],
+          "misconceptions": {
+            "a": "Tu as oublié $E(x)=-3$ : il faut ajouter $7$ à $-3$.",
+            "c": "Attention au signe : on AJOUTE $7$, donc $-3+7=4$.",
+            "d": "Attention au signe de $E(x)$ : c'est $-3$, donc $E(x)+7=-3+7=4$.",
+            "e": "$E(x)=-3$, donc $E(x)+7=4$, et non $3+7$.",
+            "f": "La propriété $E(x+n)=E(x)+n$ permet de conclure sans connaître $x$."
+          },
+          "verify": "floor(Rational(-5, 2)) == -3 and floor(Rational(-5, 2) + 7) == 4",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f4-4-q4",
+          "capacites": [
+            "1bac.fonctions.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f$ définie sur $\\mathbb{R}$ par $f(x)=x-E(x)$. Calculer $f(-2{,}3)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-0{,}3$"
+            },
+            {
+              "id": "b",
+              "text": "$0{,}3$"
+            },
+            {
+              "id": "c",
+              "text": "$0{,}7$"
+            },
+            {
+              "id": "d",
+              "text": "$-0{,}7$"
+            },
+            {
+              "id": "e",
+              "text": "$0$"
+            },
+            {
+              "id": "f",
+              "text": "$-2{,}3$"
+            }
+          ],
+          "answer": "c",
+          "hint": "Calcule d'abord $E(-2{,}3)$, puis soustrais. Pour les négatifs, $E$ descend : $E(-2{,}3)=-3$.",
+          "correction": [
+            "On a : $-3\\leq -2{,}3<-2$",
+            "Alors : $E(-2{,}3)=-3$ $\\quad\\{E(x)=m \\iff m\\leq x<m+1\\}$",
+            "On a : $f(-2{,}3)=-2{,}3-(-3)=-2{,}3+3$",
+            "Donc : $\\boxed{f(-2{,}3)=0{,}7}$",
+            "Remarque : pour tout réel $x$, $0\\leq f(x)<1$ $\\quad\\{E(x)\\leq x<E(x)+1\\}$"
+          ],
+          "misconceptions": {
+            "a": "$f(x)=x-E(x)$ est toujours positif ou nul, car $E(x)\\leq x$.",
+            "b": "Tu as pris $E(-2{,}3)=-2$ : mais $-2>-2{,}3$, donc $-2$ ne convient pas.",
+            "d": "Double erreur de signe : $-2{,}3-(-3)=+0{,}7$.",
+            "e": "$f(x)=0$ seulement si $x$ est un entier ; $-2{,}3$ n'en est pas un.",
+            "f": "Tu as oublié de soustraire $E(x)$ : $f(-2{,}3)=-2{,}3-(-3)$."
+          },
+          "verify": "Rational(-23, 10) - floor(Rational(-23, 10)) == Rational(7, 10)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -7,29 +7,43 @@ Toutes les modifications notables du projet. Format : date — résumé.
 - **Capacités sur chaque QCM** : champ `capacites` (codes du programme officiel, ex. `2bac.integrale.c3`). Obligatoire pour les QCM des leçons et des sujets type bac (validateur + schéma JSON) ; conseillé pour l'import des questions de contrôle (colonne CSV `capacites`, séparateur `|`, avertissement `no_capacites` si absent) et la banque d'entraînement. Le validateur refuse un code inconnu, mal écrit ou d'un autre niveau. Nouveau module `src/lib/programme.js`, migration `0004_capacites.sql` (colonnes `capacites` sur `questions` et `practice_items`, copiées à l'approbation d'un brouillon). Leçon, sujet, modèles et banque de démo étiquetés. 112 tests OK.
 - Ajout de `sources-private/programme/tawjihat-sm-maths.json` : programme officiel, capacités attendues (144, avec ids) et orientations pédagogiques de maths 1BAC et 2BAC SM, traduits en français depuis le document du ministère. Base obligatoire de tout cours, QCM et contrôle (règle ajoutée dans `CLAUDE.md`).
 
-## Where we stopped (2026-12-02, fin de la phase A)
+## Where we stopped (2026-12-03)
 
 **En ligne** (https://soufiane-fahchouch-math.github.io/math-fahchouch/) :
-- Accueil : barre du professeur (une ligne) + niveaux + pied de page. « 2ème Bac SM » verrouillé (cadenas, « Bientôt disponible »).
-- 1ère Bac SM → Semestre 1 (ouvert) / Semestre 2 (verrouillé) → Entraînement (ouvert) / Contrôle 🔒 (démo, code `DEMO`).
-- Entraînement → « Ensembles et applications » → **Partie 1 seulement** : ses 4 sous-parties affichent « Bientôt disponible » tant que le professeur n'a approuvé aucune question.
-- Moteur d'entraînement prêt : QCM 6 choix, Passer, indice, correction, erreur fréquente, exercices de méthode (méthode → correction), progression sur l'appareil (✓, dernier score, Reprendre, Refaire), « Signaler une erreur » par e-mail.
-- Espace professeur / classe fermé (« Bientôt disponible », aucun lien). Ressources verrouillé (`"locked": true` dans `resources/catalog.json`) ; les éléments `demo: true` sont toujours cachés.
+- Accueil : barre du professeur (une ligne) + niveaux + pied de page. « 2ème Bac SM » verrouillé.
+- 1ère Bac SM → Semestre 1 (ouvert) / Semestre 2 (verrouillé) → **Entraînement** (ouvert) et **Contrôle verrouillé** (« Bientôt disponible », `"controleLocked": true`).
+- Entraînement, Semestre 1 : **2 chapitres**, « Ensembles et applications » (4 Parties) et « Les fonctions numériques » (4 Parties). Toutes les sous-parties affichent « Bientôt disponible » tant que le professeur n'a rien approuvé.
+- Espace professeur / classe fermé. Ressources verrouillé.
 
-**À relire par le professeur (dans cet ordre)** — page locale `tools/review.html` (voir `docs/GUIDE_RELECTURE.md`) :
-1. Partie 1, sous-partie 1 « Extension, compréhension, P(E) » : `p1-1-q1` … (style des corrections et des erreurs fréquentes).
-2. Les 2 exercices de méthode de la Partie 1 (rédaction « Soit x ∈ A … »).
-3. Le reste de la Partie 1 (17 QCM + 2 exercices au total).
-4. Points à vérifier dans ses sources : PDF Ensembles p.19 (la figure montre 1 segment, le texte en annonce 5) ; différence symétrique laissée de côté ; annotations manuscrites pp.7–9 traitées comme des notes ; Tawjihat : Ensembles et Applications sont 2 chapitres (réunis ici comme demandé) ; égalité / restriction / prolongement sans capacité dédiée (QCM rattachés à `1bac.logique.c1`).
+**Brouillons prêts à relire** — 113 questions, 0 approuvée (page locale `tools/review.html`, voir `docs/GUIDE_RELECTURE.md`) :
+- « Ensembles et applications » : Parties 1 à 4 (58 questions).
+- « Les fonctions numériques » : Parties 1 à 4 (55 questions, écrites le 2026-12-03 d'après le polycopié Ch04 du professeur).
+- Pour tout lire comme un élève : `python tools/serve.py --drafts` puis http://localhost:8090/ (badge « brouillon » + identifiant sur chaque question ; rien n'est approuvé dans ce mode).
 
-**Ensuite (phase B, quand le professeur dit « continue »)** :
-- Parties 2 à 4 (brouillons déjà écrits dans `drafts/`, pas dans le site : `drafts/sm/1bac/maths/index-phase-b.json`) et Devoirs (moteur prêt, données dans `drafts/legacy/devoirs-phase-b.json`).
-- Puis les autres chapitres du Semestre 1, selon les Tawjihat.
+**Points à vérifier par le professeur dans ses sources** :
+- Ensembles : PDF p.19 (la figure montre 1 segment, le texte en annonce 5) ; différence symétrique laissée de côté ; annotations manuscrites pp.7–9 traitées comme des notes ; Tawjihat : Ensembles et Applications sont 2 chapitres (réunis ici comme demandé) ; égalité / restriction / prolongement sans capacité dédiée (rattachés à `1bac.logique.c1`).
+- Fonctions : $D_f$ rattaché à `1bac.fonctions.c6` et la parité à `1bac.fonctions.c1`, faute de capacité dédiée dans les Tawjihat ; $f(E(x))$ et $E(f(x))$ laissés de côté (hors programme) ; pas de limites (pas encore vues).
+
+**Ensuite** :
+- Relecture et approbation question par question, puis les autres chapitres du Semestre 1 selon les Tawjihat.
+- Devoirs : moteur prêt, données en attente dans `drafts/legacy/devoirs-phase-b.json`.
 - Plus tard : Supabase (contrôles réels, espace professeur avec un seul compte autorisé + RLS + MFA). Rappel : le plan gratuit n'a pas de sauvegarde automatique (export Excel après chaque contrôle).
 
 **Toujours en attente de Supabase** (voir `docs/SUPABASE_SETUP.md`) : créer le projet, exécuter les migrations et `supabase/tests/rls_isolation_test.sql`, écrire `src/api/supabase.js`, variables `SUPABASE_URL` / `SUPABASE_ANON_KEY`, keep-alive. Le SQL n'a encore jamais été exécuté.
 
 ## [Unreleased]
+
+### 2026-12-03 — nouveau chapitre « Les fonctions numériques » (1BAC SM, Semestre 1)
+- Chapitre n°2 du Semestre 1, après « Ensembles et applications ». **Tout en brouillon** (`drafts/sm/1bac/maths/fonctions-numeriques/`, 0 approuvée) : les 4 Parties affichent « Bientôt disponible » tant que le professeur n'a rien approuvé.
+- **48 QCM + 7 exercices de méthode**, dans le style des brouillons d'« Ensembles » : 6 choix, indice, correction rédigée, erreur fréquente sur chaque choix faux, vérification SymPy sur chaque question.
+  - Partie 1 — Ensemble de définition et parité (8 QCM + 2 méthodes).
+  - Partie 2 — Variations, majorants et extremums (8 QCM + 2 méthodes).
+  - Partie 3 — Trinôme, homographique, résolution graphique/algébrique, $\sqrt{x+a}$, $ax^3$, $f+c$, $cf$ (16 QCM + 1 méthode).
+  - Partie 4 — Image d'un intervalle, composée, périodicité, partie entière (16 QCM + 2 méthodes).
+- Suit le polycopié du professeur (`sources-private/cours/Ch04_…`, jamais poussé) section par section, et les Tawjihat (`1bac.fonctions.c1` à `c6`). Questions **nouvelles** (`origin: new`), rien de copié du PDF.
+- Hors programme, laissé de côté : $x\mapsto f(E(x))$ et $x\mapsto E(f(x))$ (Tawjihat), et les limites (pas encore vues).
+- Capacités : $D_f$ rattaché à `1bac.fonctions.c6` (on y résout des équations/inéquations) et la parité à `1bac.fonctions.c1` — les Tawjihat n'ont pas de capacité dédiée à ces deux points.
+- Vérifications : validateur, 167 expressions SymPy vraies, 160 tests, tout le LaTeX rendu par KaTeX sans erreur.
 
 ### 2026-12-03 — aperçu local des brouillons
 - `python tools/serve.py --drafts` → http://localhost:8090/ : le vrai site avec TOUTES les questions (Parties 1 à 4), badge « brouillon » + identifiant sur chaque question, bandeau « MODE BROUILLONS ». Lecture seule, aucune approbation, refusé dans la CI. Code : `tools/draft_preview.py`, `tools/draft-preview/` (jamais déployés).

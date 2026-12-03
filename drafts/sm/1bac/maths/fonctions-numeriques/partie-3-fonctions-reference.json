@@ -1,0 +1,985 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-3-fonctions-reference",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "fonctions-numeriques",
+  "mode": "entrainement",
+  "language": "fr",
+  "title": "Partie 3 — Trinôme, homographique et résolutions",
+  "summary": "$ax^2+bx+c$, $\\dfrac{ax+b}{cx+d}$, résolution graphique et algébrique, $\\sqrt{x+a}$, $ax^3$, $f+c$ et $cf$.",
+  "capacites": [
+    "1bac.fonctions.c2",
+    "1bac.fonctions.c3",
+    "1bac.fonctions.c5",
+    "1bac.fonctions.c6"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "Claude (questions nouvelles, méthode du professeur)",
+    "generatedAt": "2026-12-03"
+  },
+  "paragraphs": [
+    {
+      "id": "f3-trinome",
+      "number": 1,
+      "title": "La fonction $x\\mapsto ax^2+bx+c$",
+      "exercises": [
+        {
+          "id": "f3-1-q1",
+          "capacites": [
+            "1bac.fonctions.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f$ définie sur $\\mathbb{R}$ par $f(x)=x^2-4x+1$. Le sommet de la parabole $(\\mathcal{C}_f)$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\Omega(2;-3)$"
+            },
+            {
+              "id": "b",
+              "text": "$\\Omega(-2;13)$"
+            },
+            {
+              "id": "c",
+              "text": "$\\Omega(2;3)$"
+            },
+            {
+              "id": "d",
+              "text": "$\\Omega(4;1)$"
+            },
+            {
+              "id": "e",
+              "text": "$\\Omega(-2;-3)$"
+            },
+            {
+              "id": "f",
+              "text": "$\\Omega(1;-2)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "L'abscisse du sommet est $-\\dfrac{b}{2a}$ ; son ordonnée est l'image de cette abscisse.",
+          "correction": [
+            "On a : $a=1$, $b=-4$ et $c=1$",
+            "Alors : $-\\dfrac{b}{2a}=-\\dfrac{-4}{2}=2$",
+            "On a : $f(2)=4-8+1=-3$",
+            "Donc : $\\boxed{\\Omega(2;-3)}$ $\\quad\\{\\text{et l'axe de symétrie est la droite } x=2\\}$"
+          ],
+          "misconceptions": {
+            "b": "Attention au signe : $-\\dfrac{b}{2a}=-\\dfrac{-4}{2}=+2$.",
+            "c": "L'ordonnée est $f(2)=4-8+1=-3$, pas $+3$.",
+            "d": "$4$ est la valeur de $-b$, pas de $-\\dfrac{b}{2a}$ : il faut diviser par $2a=2$.",
+            "e": "Double erreur de signe : $-\\dfrac{b}{2a}=2$ et $f(2)=-3$.",
+            "f": "Tu as pris $a$ et $b$ comme coordonnées : le sommet se calcule avec $-\\dfrac{b}{2a}$."
+          },
+          "verify": "solveset(diff(x**2 - 4*x + 1, x), x, S.Reals) == FiniteSet(2) and (x**2 - 4*x + 1).subs(x, 2) == -3",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f3-1-q2",
+          "capacites": [
+            "1bac.fonctions.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f$ définie sur $\\mathbb{R}$ par $f(x)=-2x^2+8x-5$. La valeur maximale de $f$ sur $\\mathbb{R}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2$"
+            },
+            {
+              "id": "b",
+              "text": "$-5$"
+            },
+            {
+              "id": "c",
+              "text": "$3$"
+            },
+            {
+              "id": "d",
+              "text": "$8$"
+            },
+            {
+              "id": "e",
+              "text": "$-3$"
+            },
+            {
+              "id": "f",
+              "text": "$f$ n'a pas de maximum"
+            }
+          ],
+          "answer": "c",
+          "hint": "Ici $a=-2<0$ : la parabole est tournée vers le bas, le sommet donne donc un maximum.",
+          "correction": [
+            "On a : $a=-2<0$ et $b=8$",
+            "Alors : $-\\dfrac{b}{2a}=-\\dfrac{8}{-4}=2$",
+            "On a : $f(2)=-8+16-5=3$",
+            "Donc : $(\\forall x\\in\\mathbb{R}) : f(x)\\leq 3$ et $f(2)=3$ $\\quad\\{a<0 \\text{ : le sommet est un maximum}\\}$",
+            "D'où : $\\boxed{3 \\text{ est la valeur maximale de } f \\text{ sur } \\mathbb{R}}$"
+          ],
+          "misconceptions": {
+            "a": "$2$ est l'ABSCISSE du sommet ; le maximum est son ordonnée $f(2)$.",
+            "b": "$-5=f(0)$ : c'est l'ordonnée à l'origine, pas le maximum.",
+            "d": "$8$ est le coefficient $b$, pas une valeur de $f$.",
+            "e": "Attention au signe : $f(2)=-2\\times 4+16-5=3$.",
+            "f": "Comme $a<0$, la parabole admet bien un maximum, atteint au sommet."
+          },
+          "verify": "maximum(-2*x**2 + 8*x - 5, x, S.Reals) == 3",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f3-1-q3",
+          "capacites": [
+            "1bac.fonctions.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f$ définie sur $\\mathbb{R}$ par $f(x)=3x^2+12x+7$. Quel est son tableau de variations ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "strictement croissante sur $]-\\infty;-2]$, puis strictement décroissante sur $[-2;+\\infty[$"
+            },
+            {
+              "id": "b",
+              "text": "strictement décroissante sur $]-\\infty;-2]$, puis strictement croissante sur $[-2;+\\infty[$"
+            },
+            {
+              "id": "c",
+              "text": "strictement décroissante sur $]-\\infty;2]$, puis strictement croissante sur $[2;+\\infty[$"
+            },
+            {
+              "id": "d",
+              "text": "strictement croissante sur $\\mathbb{R}$"
+            },
+            {
+              "id": "e",
+              "text": "strictement décroissante sur $]-\\infty;-5]$, puis strictement croissante sur $[-5;+\\infty[$"
+            },
+            {
+              "id": "f",
+              "text": "strictement décroissante sur $\\mathbb{R}$"
+            }
+          ],
+          "answer": "b",
+          "hint": "Le changement de sens se fait en $-\\dfrac{b}{2a}$. Quel est le signe de $a$ ?",
+          "correction": [
+            "On a : $a=3>0$ et $b=12$",
+            "Alors : $-\\dfrac{b}{2a}=-\\dfrac{12}{6}=-2$",
+            "On a : $a>0$ $\\quad\\{\\text{la parabole est tournée vers le haut}\\}$",
+            "Donc : $f$ est strictement décroissante sur $]-\\infty;-2]$ et strictement croissante sur $[-2;+\\infty[$",
+            "On a : $f(-2)=12-24+7=-5$",
+            "D'où : $\\boxed{-5 \\text{ est la valeur minimale de } f \\text{ sur } \\mathbb{R}}$"
+          ],
+          "misconceptions": {
+            "a": "C'est le cas $a<0$ ; ici $a=3>0$, donc $f$ décroît puis croît.",
+            "c": "Attention au signe : $-\\dfrac{b}{2a}=-2$, pas $2$.",
+            "d": "$f(-3)=27-36+7=-2$ et $f(-2)=-5$ : $f$ décroît entre $-3$ et $-2$.",
+            "e": "$-5$ est la valeur MINIMALE $f(-2)$, pas l'abscisse du sommet.",
+            "f": "$f(0)=7>f(-2)=-5$ : $f$ croît après $-2$."
+          },
+          "verify": "minimum(3*x**2 + 12*x + 7, x, S.Reals) == -5 and solveset(diff(3*x**2 + 12*x + 7, x), x, S.Reals) == FiniteSet(-2)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f3-1-q4",
+          "capacites": [
+            "1bac.fonctions.c6"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f$ définie sur $\\mathbb{R}$ par $f(x)=x^2-x-6$. Les points d'intersection de $(\\mathcal{C}_f)$ avec les axes du repère sont :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$A(2;0)$, $A'(-3;0)$ et $B(0;-6)$"
+            },
+            {
+              "id": "b",
+              "text": "$A(-2;0)$, $A'(3;0)$ et $B(0;-6)$"
+            },
+            {
+              "id": "c",
+              "text": "$A(-2;0)$ et $A'(3;0)$ seulement"
+            },
+            {
+              "id": "d",
+              "text": "$A(-2;0)$, $A'(3;0)$ et $B(0;6)$"
+            },
+            {
+              "id": "e",
+              "text": "$A(6;0)$ et $B(0;-6)$"
+            },
+            {
+              "id": "f",
+              "text": "$A(1;0)$, $A'(-6;0)$ et $B(0;-6)$"
+            }
+          ],
+          "answer": "b",
+          "hint": "Avec l'axe des abscisses : résous $f(x)=0$. Avec l'axe des ordonnées : calcule $f(0)$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "$f(x)=0 \\iff x^2-x-6=0$",
+            "$\\iff (x+2)(x-3)=0$ $\\quad\\{\\text{somme des racines } 1 \\text{, produit } -6\\}$",
+            "$\\iff x=-2 \\text{ ou } x=3$",
+            "Alors : $(\\mathcal{C}_f)\\cap(Ox)=\\{A(-2;0)\\,;\\,A'(3;0)\\}$",
+            "On a : $f(0)=-6$",
+            "D'où : $\\boxed{(\\mathcal{C}_f)\\cap(Oy)=\\{B(0;-6)\\}}$"
+          ],
+          "misconceptions": {
+            "a": "Tu as inversé les signes des racines : $(x+2)(x-3)=x^2-x-6$, donc les racines sont $-2$ et $3$.",
+            "c": "Il manque l'intersection avec l'axe des ordonnées : $f(0)=-6$.",
+            "d": "$f(0)=0-0-6=-6$, pas $+6$.",
+            "e": "$f(6)=36-6-6=24\\neq 0$ : $6$ n'est pas une racine.",
+            "f": "$f(1)=1-1-6=-6\\neq 0$ : $1$ n'est pas une racine."
+          },
+          "verify": "solveset(x**2 - x - 6, x, S.Reals) == FiniteSet(-2, 3) and (x**2 - x - 6).subs(x, 0) == -6",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f3-homographique",
+      "number": 2,
+      "title": "La fonction homographique $x\\mapsto\\dfrac{ax+b}{cx+d}$",
+      "exercises": [
+        {
+          "id": "f3-2-q1",
+          "capacites": [
+            "1bac.fonctions.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $g$ définie par $g(x)=\\dfrac{3x-1}{x-2}$. Les asymptotes de $(\\mathcal{C}_g)$ sont les droites :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x=3$ et $y=2$"
+            },
+            {
+              "id": "b",
+              "text": "$x=2$ et $y=3$"
+            },
+            {
+              "id": "c",
+              "text": "$x=-2$ et $y=3$"
+            },
+            {
+              "id": "d",
+              "text": "$x=2$ et $y=-1$"
+            },
+            {
+              "id": "e",
+              "text": "$x=\\dfrac13$ et $y=2$"
+            },
+            {
+              "id": "f",
+              "text": "$x=0$ et $y=0$"
+            }
+          ],
+          "answer": "b",
+          "hint": "Les asymptotes sont $x=-\\dfrac{d}{c}$ (la valeur interdite) et $y=\\dfrac{a}{c}$.",
+          "correction": [
+            "On a : $a=3$, $b=-1$, $c=1$ et $d=-2$",
+            "Alors : $-\\dfrac{d}{c}=2$ et $\\dfrac{a}{c}=3$",
+            "On a : $D_g=\\mathbb{R}\\setminus\\{2\\}$ $\\quad\\{x-2\\neq 0\\}$",
+            "Donc : $\\boxed{(\\mathcal{C}_g) \\text{ a pour asymptotes } x=2 \\text{ et } y=3}$",
+            "Par suite : $(\\mathcal{C}_g)$ est une hyperbole de centre $\\Omega(2;3)$"
+          ],
+          "misconceptions": {
+            "a": "Tu as échangé les deux : l'asymptote verticale est la valeur interdite $x=2$.",
+            "c": "La valeur interdite est $x=2$ (celle qui annule $x-2$), pas $-2$.",
+            "d": "$\\dfrac{a}{c}=\\dfrac31=3$ ; $-1$ est le coefficient $b$.",
+            "e": "$\\dfrac13$ n'intervient pas : la valeur interdite vient du dénominateur.",
+            "f": "Ce sont les asymptotes de $x\\mapsto\\dfrac1x$, pas celles de $g$."
+          },
+          "verify": "continuous_domain((3*x - 1)/(x - 2), x, S.Reals) == Union(Interval.open(-oo, 2), Interval.open(2, oo))",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f3-2-q2",
+          "capacites": [
+            "1bac.fonctions.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $g$ définie par $g(x)=\\dfrac{x+4}{x-2}$. Quel est le sens de variation de $g$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "strictement croissante sur $]-\\infty;2[$ et sur $]2;+\\infty[$"
+            },
+            {
+              "id": "b",
+              "text": "strictement décroissante sur $]-\\infty;2[$ et sur $]2;+\\infty[$"
+            },
+            {
+              "id": "c",
+              "text": "strictement croissante sur $\\mathbb{R}\\setminus\\{2\\}$ tout entier"
+            },
+            {
+              "id": "d",
+              "text": "strictement décroissante sur $]-\\infty;2[$ et croissante sur $]2;+\\infty[$"
+            },
+            {
+              "id": "e",
+              "text": "constante sur chaque intervalle"
+            },
+            {
+              "id": "f",
+              "text": "strictement croissante sur $]-\\infty;-4[$ et décroissante ailleurs"
+            }
+          ],
+          "answer": "b",
+          "hint": "Calcule $ad-bc$ : s'il est négatif, $g$ décroît sur chacun des deux intervalles.",
+          "correction": [
+            "On a : $a=1$, $b=4$, $c=1$ et $d=-2$",
+            "Alors : $ad-bc=1\\times(-2)-4\\times 1=-6<0$",
+            "On a : $D_g=\\mathbb{R}\\setminus\\{2\\}$",
+            "Donc : $\\boxed{g \\text{ est strictement décroissante sur } ]-\\infty;2[ \\text{ et sur } ]2;+\\infty[}$ $\\quad\\{ad-bc<0\\}$"
+          ],
+          "misconceptions": {
+            "a": "$ad-bc=-6<0$ : c'est le cas décroissant.",
+            "c": "Attention : on ne dit JAMAIS « sur $\\mathbb{R}\\setminus\\{2\\}$ » d'un seul bloc ; il faut parler de chaque intervalle séparément.",
+            "d": "Une fonction homographique a le MÊME sens sur les deux intervalles, donné par le signe de $ad-bc$.",
+            "e": "$g(0)=-2$ et $g(1)=-5$ : $g$ n'est pas constante.",
+            "f": "$-4$ est la racine du numérateur ; elle ne change pas le sens de variation."
+          },
+          "verify": "simplify(diff((x + 4)/(x - 2), x) + 6/(x - 2)**2) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f3-2-q3",
+          "capacites": [
+            "1bac.fonctions.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $g$ définie par $g(x)=\\dfrac{3x+5}{x+1}$. Pour tout $x\\in D_g$, $g(x)$ s'écrit aussi :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3+\\dfrac{2}{x+1}$"
+            },
+            {
+              "id": "b",
+              "text": "$3+\\dfrac{5}{x+1}$"
+            },
+            {
+              "id": "c",
+              "text": "$3-\\dfrac{2}{x+1}$"
+            },
+            {
+              "id": "d",
+              "text": "$1+\\dfrac{2}{x+1}$"
+            },
+            {
+              "id": "e",
+              "text": "$3+\\dfrac{8}{x+1}$"
+            },
+            {
+              "id": "f",
+              "text": "$5+\\dfrac{3}{x+1}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris le numérateur en faisant apparaître $x+1$ : $3x+5=3(x+1)+\\ldots$",
+          "correction": [
+            "Soit $x\\in D_g=\\mathbb{R}\\setminus\\{-1\\}$.",
+            "On a : $3x+5=3(x+1)+2$ $\\quad\\{3(x+1)=3x+3 \\text{, il reste } 2\\}$",
+            "Alors : $g(x)=\\dfrac{3(x+1)+2}{x+1}=3+\\dfrac{2}{x+1}$",
+            "Donc : $\\boxed{g(x)=3+\\dfrac{2}{x+1} \\text{, pour tout } x\\in D_g}$",
+            "Par suite : $(\\mathcal{C}_g)$ est une hyperbole de centre $\\Omega(-1;3)$"
+          ],
+          "misconceptions": {
+            "b": "Vérifie : $3(x+1)+5=3x+8\\neq 3x+5$. Le reste est $2$.",
+            "c": "Le reste est $+2$ : $3(x+1)+2=3x+5$.",
+            "d": "Le quotient est $\\dfrac{a}{c}=3$, pas $1$ : regarde le coefficient de $x$.",
+            "e": "$8$ serait le reste si le numérateur était $3x+11$.",
+            "f": "Tu as échangé le quotient et le reste : le quotient est $3$."
+          },
+          "verify": "simplify((3*x + 5)/(x + 1) - (3 + 2/(x + 1))) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f3-2-q4",
+          "capacites": [
+            "1bac.fonctions.c6"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $g$ définie par $g(x)=\\dfrac{2x-6}{x+2}$. Le centre de $(\\mathcal{C}_g)$ et ses points d'intersection avec les axes sont :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\Omega(-2;2)$, $A(3;0)$ et $B(0;-3)$"
+            },
+            {
+              "id": "b",
+              "text": "$\\Omega(2;-2)$, $A(3;0)$ et $B(0;-3)$"
+            },
+            {
+              "id": "c",
+              "text": "$\\Omega(-2;2)$, $A(-3;0)$ et $B(0;3)$"
+            },
+            {
+              "id": "d",
+              "text": "$\\Omega(-2;2)$, $A(3;0)$ et $B(0;3)$"
+            },
+            {
+              "id": "e",
+              "text": "$\\Omega(2;2)$, $A(6;0)$ et $B(0;-3)$"
+            },
+            {
+              "id": "f",
+              "text": "$\\Omega(-2;2)$ et $A(3;0)$ seulement"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le centre est $\\Omega\\left(-\\dfrac{d}{c};\\dfrac{a}{c}\\right)$. Pour $(Ox)$ : $g(x)=0$ donne un numérateur nul.",
+          "correction": [
+            "On a : $a=2$, $b=-6$, $c=1$ et $d=2$",
+            "Alors : $-\\dfrac{d}{c}=-2$ et $\\dfrac{a}{c}=2$, donc le centre est $\\Omega(-2;2)$",
+            "Soit $x\\in D_g=\\mathbb{R}\\setminus\\{-2\\}$.",
+            "$g(x)=0 \\iff 2x-6=0$ $\\quad\\{\\text{un quotient est nul si et seulement si son numérateur est nul}\\}$",
+            "$\\iff x=3$",
+            "On a : $g(0)=\\dfrac{-6}{2}=-3$",
+            "D'où : $\\boxed{\\Omega(-2;2),\\ (\\mathcal{C}_g)\\cap(Ox)=\\{A(3;0)\\},\\ (\\mathcal{C}_g)\\cap(Oy)=\\{B(0;-3)\\}}$"
+          ],
+          "misconceptions": {
+            "b": "Attention aux signes du centre : $-\\dfrac{d}{c}=-2$ et $\\dfrac{a}{c}=2$.",
+            "c": "$2x-6=0$ donne $x=3$, et $g(0)=-3$.",
+            "d": "$g(0)=\\dfrac{0-6}{0+2}=-3$, pas $+3$.",
+            "e": "Le centre a pour abscisse la valeur interdite $-2$, et $g(6)=\\dfrac{6}{8}\\neq 0$.",
+            "f": "Il manque le point d'intersection avec l'axe des ordonnées : $B(0;-3)$."
+          },
+          "verify": "simplify((2*x - 6)/(x + 2) - (2 - 10/(x + 2))) == 0 and solveset(Eq((2*x - 6)/(x + 2), 0), x, S.Reals) == FiniteSet(3)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f3-equations",
+      "number": 3,
+      "title": "Résolution graphique et algébrique d'équations et d'inéquations",
+      "exercises": [
+        {
+          "id": "f3-3-q1",
+          "capacites": [
+            "1bac.fonctions.c5"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f$ définie sur $\\mathbb{R}$ par $f(x)=x^2-4$. Les solutions de $f(x)=0$ se lisent sur $(\\mathcal{C}_f)$ comme :",
+          "options": [
+            {
+              "id": "a",
+              "text": "les ordonnées des points de $(\\mathcal{C}_f)$"
+            },
+            {
+              "id": "b",
+              "text": "les abscisses des points d'intersection de $(\\mathcal{C}_f)$ avec l'axe des abscisses, soit $\\{-2;2\\}$"
+            },
+            {
+              "id": "c",
+              "text": "l'abscisse du point d'intersection avec l'axe des ordonnées, soit $\\{-4\\}$"
+            },
+            {
+              "id": "d",
+              "text": "les abscisses des points d'intersection avec la droite $y=4$, soit $\\{-2\\sqrt2;2\\sqrt2\\}$"
+            },
+            {
+              "id": "e",
+              "text": "l'abscisse du sommet, soit $\\{0\\}$"
+            },
+            {
+              "id": "f",
+              "text": "les intervalles où $(\\mathcal{C}_f)$ est au-dessus de l'axe des abscisses"
+            }
+          ],
+          "answer": "b",
+          "hint": "$f(x)=0$ signifie que l'ordonnée du point vaut $0$ : le point est sur l'axe des abscisses.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "$f(x)=0 \\iff x^2-4=0$",
+            "$\\iff (x-2)(x+2)=0$",
+            "$\\iff x=2 \\text{ ou } x=-2$",
+            "Donc : $\\boxed{S=\\{-2;2\\}}$",
+            "Graphiquement : ce sont les abscisses des points d'intersection de $(\\mathcal{C}_f)$ avec l'axe des abscisses"
+          ],
+          "misconceptions": {
+            "a": "On cherche des valeurs de $x$ : ce sont des abscisses, pas des ordonnées.",
+            "c": "$-4=f(0)$ est l'ordonnée à l'origine ; elle répond à « que vaut $f(0)$ ? », pas à « $f(x)=0$ ».",
+            "d": "La droite $y=4$ correspond à l'équation $f(x)=4$, pas $f(x)=0$.",
+            "e": "Le sommet donne l'extremum, pas les solutions de $f(x)=0$.",
+            "f": "Les intervalles répondent à une INÉQUATION ($f(x)>0$) ; ici on résout une équation."
+          },
+          "verify": "solveset(x**2 - 4, x, S.Reals) == FiniteSet(-2, 2)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f3-3-q2",
+          "capacites": [
+            "1bac.fonctions.c5"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f$ définie sur $\\mathbb{R}$ par $f(x)=x^2-4$. Résoudre $f(x)\\leq 5$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$[-3;3]$"
+            },
+            {
+              "id": "b",
+              "text": "$]-\\infty;-3]\\cup[3;+\\infty[$"
+            },
+            {
+              "id": "c",
+              "text": "$[-2;2]$"
+            },
+            {
+              "id": "d",
+              "text": "$[0;9]$"
+            },
+            {
+              "id": "e",
+              "text": "$]-3;3[$"
+            },
+            {
+              "id": "f",
+              "text": "$[-9;9]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Graphiquement : où $(\\mathcal{C}_f)$ est-elle au-dessous de la droite $y=5$ ?",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "$f(x)\\leq 5 \\iff x^2-4\\leq 5$",
+            "$\\iff x^2-9\\leq 0$",
+            "$\\iff (x-3)(x+3)\\leq 0$",
+            "$\\iff -3\\leq x\\leq 3$ $\\quad\\{\\text{signe du trinôme : entre les racines}\\}$",
+            "Donc : $\\boxed{S=[-3;3]}$",
+            "Interprétation : $(\\mathcal{C}_f)$ est au-dessous de la droite $y=5$ sur $[-3;3]$"
+          ],
+          "misconceptions": {
+            "b": "Le trinôme $x^2-9$ est NÉGATIF entre ses racines : tu as pris l'extérieur.",
+            "c": "$[-2;2]$ répond à $f(x)\\leq 0$, pas à $f(x)\\leq 5$.",
+            "d": "$[0;9]$ est un ensemble d'images, pas de valeurs de $x$.",
+            "e": "L'inégalité est large : $f(3)=5\\leq 5$, donc $3$ est solution.",
+            "f": "Tu n'as pas pris la racine carrée : $x^2\\leq 9$ donne $|x|\\leq 3$."
+          },
+          "verify": "solveset(x**2 - 4 <= 5, x, S.Reals) == Interval(-3, 3)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f3-3-q3",
+          "capacites": [
+            "1bac.fonctions.c5"
+          ],
+          "difficulty": "medium",
+          "question": "Soient $f(x)=x^2-4$ et $g(x)=3x$ définies sur $\\mathbb{R}$. Les abscisses des points d'intersection de $(\\mathcal{C}_f)$ et $(\\mathcal{C}_g)$ sont :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\{-1;4\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\{1;-4\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\{-2;2\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\{0;3\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\{-3;4\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\{4\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Les points communs vérifient $f(x)=g(x)$ : étudie $f(x)-g(x)$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "$f(x)=g(x) \\iff x^2-4=3x$",
+            "$\\iff x^2-3x-4=0$",
+            "$\\iff (x+1)(x-4)=0$ $\\quad\\{\\text{somme des racines } 3 \\text{, produit } -4\\}$",
+            "$\\iff x=-1 \\text{ ou } x=4$",
+            "Donc : $\\boxed{S=\\{-1;4\\}}$"
+          ],
+          "misconceptions": {
+            "b": "Attention aux signes : $(x+1)(x-4)=x^2-3x-4$, donc les racines sont $-1$ et $4$.",
+            "c": "$\\{-2;2\\}$ résout $f(x)=0$, pas $f(x)=g(x)$.",
+            "d": "$f(0)=-4$ et $g(0)=0$ : $0$ n'est pas solution.",
+            "e": "$f(-3)=5$ et $g(-3)=-9$ : $-3$ n'est pas solution.",
+            "f": "Il y a une deuxième solution : $f(-1)=-3=g(-1)$."
+          },
+          "verify": "solveset(Eq(x**2 - 4, 3*x), x, S.Reals) == FiniteSet(-1, 4)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f3-3-q4",
+          "capacites": [
+            "1bac.fonctions.c5"
+          ],
+          "difficulty": "hard",
+          "question": "Soient $f(x)=x^2-4$ et $g(x)=3x$. Résoudre $f(x)\\geq g(x)$ et interpréter graphiquement.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$[-1;4]$ : $(\\mathcal{C}_f)$ est au-dessus de $(\\mathcal{C}_g)$ sur $[-1;4]$"
+            },
+            {
+              "id": "b",
+              "text": "$]-\\infty;-1]\\cup[4;+\\infty[$ : $(\\mathcal{C}_f)$ est au-dessus de $(\\mathcal{C}_g)$ sur ces intervalles"
+            },
+            {
+              "id": "c",
+              "text": "$]-\\infty;-1]\\cup[4;+\\infty[$ : $(\\mathcal{C}_f)$ est au-dessous de $(\\mathcal{C}_g)$ sur ces intervalles"
+            },
+            {
+              "id": "d",
+              "text": "$[-2;2]$ : $(\\mathcal{C}_f)$ est au-dessus de l'axe des abscisses"
+            },
+            {
+              "id": "e",
+              "text": "$\\{-1;4\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$]-1;4[$ : $(\\mathcal{C}_f)$ est au-dessus de $(\\mathcal{C}_g)$"
+            }
+          ],
+          "answer": "b",
+          "hint": "Étudie le signe de $f(x)-g(x)=x^2-3x-4$ ; « au-dessus » veut dire $f(x)\\geq g(x)$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "$f(x)\\geq g(x) \\iff f(x)-g(x)\\geq 0$",
+            "$\\iff x^2-3x-4\\geq 0$",
+            "$\\iff (x+1)(x-4)\\geq 0$",
+            "$\\iff x\\leq -1 \\text{ ou } x\\geq 4$ $\\quad\\{\\text{signe du trinôme : à l'extérieur des racines}\\}$",
+            "Donc : $\\boxed{S=]-\\infty;-1]\\cup[4;+\\infty[}$",
+            "Interprétation : $(\\mathcal{C}_f)$ est au-dessus de $(\\mathcal{C}_g)$ sur $]-\\infty;-1]$ et sur $[4;+\\infty[$"
+          ],
+          "misconceptions": {
+            "a": "Entre les racines, le trinôme est négatif : sur $[-1;4]$ on a $f(x)\\leq g(x)$.",
+            "c": "L'ensemble est juste, mais « au-dessus » correspond à $f(x)\\geq g(x)$, donc à $(\\mathcal{C}_f)$ au-dessus.",
+            "d": "$[-2;2]$ répond à $f(x)\\geq 0$, c'est-à-dire la position par rapport à l'axe des abscisses.",
+            "e": "$\\{-1;4\\}$ résout l'ÉQUATION $f(x)=g(x)$ ; ici l'inégalité donne des intervalles.",
+            "f": "Double erreur : c'est l'extérieur des racines, et les inégalités sont larges."
+          },
+          "verify": "solveset(x**2 - 4 >= 3*x, x, S.Reals) == Union(Interval(-oo, -1), Interval(4, oo))",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "f3-3-m1",
+          "capacites": [
+            "1bac.fonctions.c6"
+          ],
+          "title": "Résoudre une inéquation avec un tableau de signes",
+          "statement": "Soient $f$ et $g$ définies par $f(x)=x+2$ et $g(x)=\\dfrac{4}{x-1}$. Résoudre l'inéquation $f(x)\\geq g(x)$, puis interpréter le résultat graphiquement.",
+          "method": [
+            "▶ Étape 1 : se ramener à une seule fraction. Écris $f(x)-g(x)$ au même dénominateur, puis factorise le numérateur.",
+            "▶ Étape 2 : dresser le tableau de signes de chaque facteur, sans oublier la valeur interdite $x=1$ (double barre).",
+            "Attention : on ne multiplie JAMAIS les deux membres par $x-1$, car son signe change.",
+            "Conclure par l'ensemble des solutions, puis dire où $(\\mathcal{C}_f)$ est au-dessus de $(\\mathcal{C}_g)$."
+          ],
+          "correction": [
+            "▶ Étape 1 : une seule fraction",
+            "Soit $x\\in\\mathbb{R}\\setminus\\{1\\}$.",
+            "On a : $f(x)-g(x)=\\dfrac{(x+2)(x-1)-4}{x-1}$ $\\quad\\{\\text{même dénominateur}\\}$",
+            "Alors : $(x+2)(x-1)-4=x^2+x-2-4=x^2+x-6$",
+            "Donc : $f(x)-g(x)=\\dfrac{(x+3)(x-2)}{x-1}$ $\\quad\\{\\text{somme des racines } -1 \\text{, produit } -6\\}$",
+            "▶ Étape 2 : tableau de signes de $\\dfrac{(x+3)(x-2)}{x-1}$",
+            "$x+3$ est négatif sur $]-\\infty;-3[$ et positif sur $]-3;+\\infty[$",
+            "$x-2$ est négatif sur $]-\\infty;2[$ et positif sur $]2;+\\infty[$",
+            "$x-1$ est négatif sur $]-\\infty;1[$ et positif sur $]1;+\\infty[$",
+            "Le quotient est donc : négatif sur $]-\\infty;-3[$, positif sur $]-3;1[$, négatif sur $]1;2[$, positif sur $]2;+\\infty[$",
+            "On a : $f(x)-g(x)\\geq 0 \\iff x\\in[-3;1[\\cup[2;+\\infty[$ $\\quad\\{-3 \\text{ et } 2 \\text{ annulent le numérateur} \\text{ ; } 1 \\text{ est interdit}\\}$",
+            "D'où : $\\boxed{S=[-3;1[\\cup[2;+\\infty[}$",
+            "Interprétation : $(\\mathcal{C}_f)$ est au-dessus de $(\\mathcal{C}_g)$ sur $[-3;1[$ et sur $[2;+\\infty[$"
+          ],
+          "verify": "simplify((x + 2) - 4/(x - 1) - (x + 3)*(x - 2)/(x - 1)) == 0 and solveset((x + 3)*(x - 2)/(x - 1) >= 0, x, S.Reals) == Union(Interval.Ropen(-3, 1), Interval(2, oo))",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f3-reference",
+      "number": 4,
+      "title": "Les fonctions $x\\mapsto\\sqrt{x+a}$, $x\\mapsto ax^3$, $x\\mapsto f(x)+c$ et $x\\mapsto cf(x)$",
+      "exercises": [
+        {
+          "id": "f3-4-q1",
+          "capacites": [
+            "1bac.fonctions.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f$ définie par $f(x)=\\sqrt{x+6}$. Alors :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$D_f=[-6;+\\infty[$ et $f$ est strictement croissante sur $D_f$"
+            },
+            {
+              "id": "b",
+              "text": "$D_f=[6;+\\infty[$ et $f$ est strictement croissante sur $D_f$"
+            },
+            {
+              "id": "c",
+              "text": "$D_f=[-6;+\\infty[$ et $f$ est strictement décroissante sur $D_f$"
+            },
+            {
+              "id": "d",
+              "text": "$D_f=\\mathbb{R}$ et $f$ est strictement croissante sur $\\mathbb{R}$"
+            },
+            {
+              "id": "e",
+              "text": "$D_f=]-6;+\\infty[$ et $f$ est strictement croissante sur $D_f$"
+            },
+            {
+              "id": "f",
+              "text": "$D_f=[-6;+\\infty[$ et $f$ est paire"
+            }
+          ],
+          "answer": "a",
+          "hint": "Sous la racine : $x+6\\geq 0$. La fonction racine carrée est toujours croissante.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "$x\\in D_f \\iff x+6\\geq 0 \\iff x\\geq -6$",
+            "Donc : $D_f=[-6;+\\infty[$",
+            "On a : $f(x)=\\sqrt{x+a}$ avec $a=6$",
+            "D'où : $\\boxed{f \\text{ est strictement croissante sur } [-6;+\\infty[}$ $\\quad\\{\\text{propriété de } x\\mapsto\\sqrt{x+a}\\}$",
+            "De plus : $(\\mathcal{C}_f)$ a pour origine le point $(-6;0)$"
+          ],
+          "misconceptions": {
+            "b": "Attention au signe : $x+6\\geq 0$ donne $x\\geq -6$, pas $x\\geq 6$.",
+            "c": "La racine carrée est croissante : si $x$ augmente, $\\sqrt{x+6}$ augmente aussi.",
+            "d": "$f(-7)=\\sqrt{-1}$ n'existe pas : $D_f\\neq\\mathbb{R}$.",
+            "e": "$-6$ appartient à $D_f$ : $f(-6)=\\sqrt{0}=0$ existe.",
+            "f": "$D_f$ n'est pas symétrique par rapport à $0$ : $f$ n'est ni paire ni impaire."
+          },
+          "verify": "continuous_domain(sqrt(x + 6), x, S.Reals) == Interval(-6, oo)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f3-4-q2",
+          "capacites": [
+            "1bac.fonctions.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $g$ définie sur $\\mathbb{R}$ par $g(x)=-5x^3$. Alors :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$g$ est paire et strictement croissante sur $\\mathbb{R}$"
+            },
+            {
+              "id": "b",
+              "text": "$g$ est impaire et strictement croissante sur $\\mathbb{R}$"
+            },
+            {
+              "id": "c",
+              "text": "$g$ est impaire et strictement décroissante sur $\\mathbb{R}$"
+            },
+            {
+              "id": "d",
+              "text": "$g$ est impaire, décroissante sur $\\mathbb{R}^{-}$ et croissante sur $\\mathbb{R}^{+}$"
+            },
+            {
+              "id": "e",
+              "text": "$g$ est paire et strictement décroissante sur $\\mathbb{R}$"
+            },
+            {
+              "id": "f",
+              "text": "$g$ n'est ni paire ni impaire"
+            }
+          ],
+          "answer": "c",
+          "hint": "Pour $x\\mapsto ax^3$, le sens de variation est donné par le signe de $a$.",
+          "correction": [
+            "On a : $D_g=\\mathbb{R}$ est symétrique par rapport à $0$",
+            "Soit $x\\in\\mathbb{R}$.",
+            "On a : $g(-x)=-5(-x)^3=5x^3=-g(x)$",
+            "Donc : $g$ est impaire",
+            "On a : $g(x)=ax^3$ avec $a=-5<0$",
+            "D'où : $\\boxed{g \\text{ est impaire et strictement décroissante sur } \\mathbb{R}}$ $\\quad\\{\\text{propriété de } x\\mapsto ax^3\\}$"
+          ],
+          "misconceptions": {
+            "a": "$g(-1)=5$ et $g(1)=-5$ : ces valeurs sont opposées, donc $g$ est impaire, pas paire.",
+            "b": "$a=-5<0$ : $g$ est décroissante. Par exemple $g(0)=0>g(1)=-5$.",
+            "d": "C'est le comportement d'une parabole ; $x\\mapsto ax^3$ garde le même sens sur tout $\\mathbb{R}$.",
+            "e": "Deux erreurs : $g$ est impaire (pas paire), même si elle est bien décroissante.",
+            "f": "$g(-x)=-g(x)$ pour tout $x$ : $g$ est impaire."
+          },
+          "verify": "simplify(-5*(-x)**3 + (-5*x**3)) == 0 and simplify(diff(-5*x**3, x) + 15*x**2) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f3-4-q3",
+          "capacites": [
+            "1bac.fonctions.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $h$ définie par $h(x)=\\sqrt{x-3}+4$. Alors :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$h$ est croissante sur $[3;+\\infty[$ et $4$ est sa valeur minimale"
+            },
+            {
+              "id": "b",
+              "text": "$h$ est croissante sur $[3;+\\infty[$ et $0$ est sa valeur minimale"
+            },
+            {
+              "id": "c",
+              "text": "$h$ est décroissante sur $[3;+\\infty[$ et $4$ est sa valeur maximale"
+            },
+            {
+              "id": "d",
+              "text": "$h$ est croissante sur $[-3;+\\infty[$ et $4$ est sa valeur minimale"
+            },
+            {
+              "id": "e",
+              "text": "$h$ est croissante sur $[3;+\\infty[$ et $7$ est sa valeur minimale"
+            },
+            {
+              "id": "f",
+              "text": "$h$ est croissante sur $[3;+\\infty[$ et n'a pas d'extremum"
+            }
+          ],
+          "answer": "a",
+          "hint": "Ajouter une constante $c$ ne change pas le sens de variation ; cela déplace seulement les valeurs.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$ : $x\\in D_h \\iff x-3\\geq 0 \\iff x\\geq 3$, donc $D_h=[3;+\\infty[$",
+            "On a : $x\\mapsto\\sqrt{x-3}$ est strictement croissante sur $[3;+\\infty[$ $\\quad\\{\\text{propriété de } x\\mapsto\\sqrt{x+a} \\text{ avec } a=-3\\}$",
+            "Or : $h(x)=\\sqrt{x-3}+4$ a les mêmes variations $\\quad\\{f+c \\text{ a les mêmes variations que } f\\}$",
+            "Alors : $h$ est strictement croissante sur $[3;+\\infty[$",
+            "On a : $h(3)=\\sqrt{0}+4=4$",
+            "D'où : $\\boxed{4 \\text{ est la valeur minimale de } h \\text{ sur } [3;+\\infty[}$"
+          ],
+          "misconceptions": {
+            "b": "$0$ est le minimum de $\\sqrt{x-3}$ ; en ajoutant $4$, le minimum devient $4$.",
+            "c": "Ajouter $+4$ ne change pas le sens : $h$ reste croissante.",
+            "d": "$x-3\\geq 0$ donne $x\\geq 3$, pas $x\\geq -3$.",
+            "e": "$h(3)=\\sqrt{0}+4=4$ ; $7$ serait $h(12)$.",
+            "f": "Le minimum est atteint à la borne : $h(3)=4$."
+          },
+          "verify": "minimum(sqrt(x - 3) + 4, x, Interval(3, oo)) == 4",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f3-4-q4",
+          "capacites": [
+            "1bac.fonctions.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $k$ définie par $k(x)=-2\\sqrt{x+1}$. Alors :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$k$ est croissante sur $[-1;+\\infty[$ et $0$ est son minimum"
+            },
+            {
+              "id": "b",
+              "text": "$k$ est décroissante sur $[-1;+\\infty[$ et $0$ est son maximum"
+            },
+            {
+              "id": "c",
+              "text": "$k$ est décroissante sur $[-1;+\\infty[$ et $-2$ est son maximum"
+            },
+            {
+              "id": "d",
+              "text": "$k$ est décroissante sur $[1;+\\infty[$ et $0$ est son maximum"
+            },
+            {
+              "id": "e",
+              "text": "$k$ est décroissante sur $[-1;+\\infty[$ et n'a pas d'extremum"
+            },
+            {
+              "id": "f",
+              "text": "$k$ est croissante sur $[-1;+\\infty[$ et $-2$ est son minimum"
+            }
+          ],
+          "answer": "b",
+          "hint": "Multiplier par $c=-2<0$ inverse le sens de variation. Que vaut $k(-1)$ ?",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$ : $x\\in D_k \\iff x+1\\geq 0 \\iff x\\geq -1$, donc $D_k=[-1;+\\infty[$",
+            "On a : $x\\mapsto\\sqrt{x+1}$ est strictement croissante sur $[-1;+\\infty[$",
+            "Or : $k(x)=c\\,\\sqrt{x+1}$ avec $c=-2<0$",
+            "Alors : $k$ a des variations contraires $\\quad\\{cf \\text{ avec } c<0 \\text{ : variations contraires}\\}$",
+            "Donc : $k$ est strictement décroissante sur $[-1;+\\infty[$",
+            "On a : $k(-1)=-2\\times 0=0$",
+            "D'où : $\\boxed{0 \\text{ est la valeur maximale de } k \\text{ sur } [-1;+\\infty[}$ $\\quad\\{k \\text{ décroît à partir de } -1\\}$"
+          ],
+          "misconceptions": {
+            "a": "$c=-2<0$ inverse le sens : $k$ est décroissante, et $0$ devient son maximum.",
+            "c": "$-2$ est le coefficient $c$, pas une valeur de $k$ : $k(-1)=-2\\times\\sqrt{0}=0$.",
+            "d": "$x+1\\geq 0$ donne $x\\geq -1$, pas $x\\geq 1$.",
+            "e": "L'extremum est atteint à la borne : $k(-1)=0$ est le maximum.",
+            "f": "Deux erreurs : $c<0$ donne décroissante, et $k(-1)=0$."
+          },
+          "verify": "maximum(-2*sqrt(x + 1), x, Interval(-1, oo)) == 0 and continuous_domain(-2*sqrt(x + 1), x, S.Reals) == Interval(-1, oo)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

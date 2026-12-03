@@ -1,0 +1,53 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-4-image-composee",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "fonctions-numeriques",
+  "mode": "entrainement",
+  "language": "fr",
+  "title": "Partie 4 — Image d'un intervalle, composée, périodicité, partie entière",
+  "summary": "$f(I)$, $g\\circ f$ et ses variations, fonctions périodiques et fonction partie entière.",
+  "capacites": [
+    "1bac.fonctions.c1",
+    "1bac.fonctions.c2",
+    "1bac.fonctions.c4",
+    "1bac.fonctions.c6"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "Claude (questions nouvelles, méthode du professeur)",
+    "generatedAt": "2026-12-03"
+  },
+  "paragraphs": [
+    {
+      "id": "f4-image",
+      "number": 1,
+      "title": "Image d'un intervalle par une fonction",
+      "exercises": [],
+      "problems": []
+    },
+    {
+      "id": "f4-composee",
+      "number": 2,
+      "title": "Composée de deux fonctions",
+      "exercises": [],
+      "problems": []
+    },
+    {
+      "id": "f4-periodique",
+      "number": 3,
+      "title": "Fonction périodique",
+      "exercises": []
+    },
+    {
+      "id": "f4-partie-entiere",
+      "number": 4,
+      "title": "Fonction partie entière",
+      "exercises": []
+    }
+  ]
+}

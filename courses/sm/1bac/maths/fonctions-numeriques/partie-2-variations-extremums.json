@@ -1,0 +1,39 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-2-variations-extremums",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "fonctions-numeriques",
+  "mode": "entrainement",
+  "language": "fr",
+  "title": "Partie 2 — Variations, majorants et extremums",
+  "summary": "Taux de variation, monotonie, fonction majorée, minorée, bornée et extremums.",
+  "capacites": [
+    "1bac.fonctions.c1",
+    "1bac.fonctions.c2"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "Claude (questions nouvelles, méthode du professeur)",
+    "generatedAt": "2026-12-03"
+  },
+  "paragraphs": [
+    {
+      "id": "f2-taux",
+      "number": 1,
+      "title": "Taux de variation et monotonie",
+      "exercises": [],
+      "problems": []
+    },
+    {
+      "id": "f2-bornes",
+      "number": 2,
+      "title": "Fonction majorée, minorée, bornée et extremums",
+      "exercises": [],
+      "problems": []
+    }
+  ]
+}

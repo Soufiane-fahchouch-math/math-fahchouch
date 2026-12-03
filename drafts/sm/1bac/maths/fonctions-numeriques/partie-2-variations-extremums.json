@@ -1,0 +1,554 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-2-variations-extremums",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "fonctions-numeriques",
+  "mode": "entrainement",
+  "language": "fr",
+  "title": "Partie 2 — Variations, majorants et extremums",
+  "summary": "Taux de variation, monotonie, fonction majorée, minorée, bornée et extremums.",
+  "capacites": [
+    "1bac.fonctions.c1",
+    "1bac.fonctions.c2"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "Claude (questions nouvelles, méthode du professeur)",
+    "generatedAt": "2026-12-03"
+  },
+  "paragraphs": [
+    {
+      "id": "f2-taux",
+      "number": 1,
+      "title": "Taux de variation et monotonie",
+      "exercises": [
+        {
+          "id": "f2-1-q1",
+          "capacites": [
+            "1bac.fonctions.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f$ définie sur $\\mathbb{R}$ par $f(x)=-3x+7$. Pour $x\\neq y$, le taux de variation $T=\\dfrac{f(x)-f(y)}{x-y}$ vaut :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3$"
+            },
+            {
+              "id": "b",
+              "text": "$-3$"
+            },
+            {
+              "id": "c",
+              "text": "$7$"
+            },
+            {
+              "id": "d",
+              "text": "$-3x+7$"
+            },
+            {
+              "id": "e",
+              "text": "$x+y$"
+            },
+            {
+              "id": "f",
+              "text": "$-3(x+y)$"
+            }
+          ],
+          "answer": "b",
+          "hint": "Calcule $f(x)-f(y)$ : le $+7$ disparaît.",
+          "correction": [
+            "Soient $x,y\\in\\mathbb{R}$ tels que $x\\neq y$.",
+            "On a : $f(x)-f(y)=(-3x+7)-(-3y+7)=-3x+3y$",
+            "Alors : $f(x)-f(y)=-3(x-y)$",
+            "Donc : $T=\\dfrac{-3(x-y)}{x-y}=-3$ $\\quad\\{x-y\\neq 0\\}$",
+            "D'où : $\\boxed{T=-3<0 \\text{, donc } f \\text{ est strictement décroissante sur } \\mathbb{R}}$"
+          ],
+          "misconceptions": {
+            "a": "Attention au signe : le coefficient de $x$ est $-3$.",
+            "c": "Le $+7$ se simplifie dans $f(x)-f(y)$ : il n'apparaît pas dans $T$.",
+            "d": "$T$ est un nombre qui dépend de $x$ et $y$, ce n'est pas $f(x)$.",
+            "e": "$x+y$ est le taux d'une fonction du second degré, pas d'une fonction affine.",
+            "f": "Le $(x-y)$ se simplifie : il ne reste que le coefficient $-3$."
+          },
+          "verify": "simplify(((-3*x + 7) - (-3*y + 7))/(x - y) + 3) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f2-1-q2",
+          "capacites": [
+            "1bac.fonctions.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f$ définie sur $\\mathbb{R}$ par $f(x)=x^2-6x$. Pour $x\\neq y$, le taux de variation $T$ vaut :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x+y$"
+            },
+            {
+              "id": "b",
+              "text": "$2x-6$"
+            },
+            {
+              "id": "c",
+              "text": "$x+y-6$"
+            },
+            {
+              "id": "d",
+              "text": "$x+y+6$"
+            },
+            {
+              "id": "e",
+              "text": "$x-y-6$"
+            },
+            {
+              "id": "f",
+              "text": "$(x-y)(x+y-6)$"
+            }
+          ],
+          "answer": "c",
+          "hint": "Utilise $x^2-y^2=(x-y)(x+y)$ et mets $(x-y)$ en facteur.",
+          "correction": [
+            "Soient $x,y\\in\\mathbb{R}$ tels que $x\\neq y$.",
+            "On a : $f(x)-f(y)=x^2-y^2-6x+6y$",
+            "Alors : $f(x)-f(y)=(x-y)(x+y)-6(x-y)$ $\\quad\\{x^2-y^2=(x-y)(x+y)\\}$",
+            "Donc : $f(x)-f(y)=(x-y)(x+y-6)$",
+            "D'où : $\\boxed{T=x+y-6}$ $\\quad\\{\\text{on simplifie par } x-y\\neq 0\\}$"
+          ],
+          "misconceptions": {
+            "a": "Tu as oublié le terme $-6x$ : il donne $-6$ dans $T$.",
+            "b": "$2x-6$ ne dépend que de $x$ : le taux de variation dépend de $x$ ET de $y$.",
+            "d": "Attention au signe : $-6x+6y=-6(x-y)$ donne $-6$, pas $+6$.",
+            "e": "La factorisation donne $x+y$, pas $x-y$ : $x^2-y^2=(x-y)(x+y)$.",
+            "f": "Il reste à diviser par $x-y$ : $T=\\dfrac{f(x)-f(y)}{x-y}$."
+          },
+          "verify": "simplify(((x**2 - 6*x) - (y**2 - 6*y))/(x - y) - (x + y - 6)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f2-1-q3",
+          "capacites": [
+            "1bac.fonctions.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=x^2-6x$, dont le taux de variation est $T=x+y-6$. Que peut-on en déduire ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f$ est strictement croissante sur $\\mathbb{R}$"
+            },
+            {
+              "id": "b",
+              "text": "$f$ est strictement décroissante sur $\\mathbb{R}$"
+            },
+            {
+              "id": "c",
+              "text": "$f$ est strictement croissante sur $[3;+\\infty[$ et strictement décroissante sur $]-\\infty;3]$"
+            },
+            {
+              "id": "d",
+              "text": "$f$ est strictement décroissante sur $[3;+\\infty[$ et strictement croissante sur $]-\\infty;3]$"
+            },
+            {
+              "id": "e",
+              "text": "$f$ est strictement croissante sur $[6;+\\infty[$ et strictement décroissante sur $]-\\infty;6]$"
+            },
+            {
+              "id": "f",
+              "text": "$f$ est constante sur $\\mathbb{R}$"
+            }
+          ],
+          "answer": "c",
+          "hint": "Sur $[3;+\\infty[$, prends $x\\geq 3$ et $y\\geq 3$ : quel est le signe de $x+y-6$ ?",
+          "correction": [
+            "Soient $x,y\\in[3;+\\infty[$ tels que $x\\neq y$.",
+            "On a : $x\\geq 3$ et $y\\geq 3$, et $x\\neq y$",
+            "Alors : $x+y>6$, donc $T=x+y-6>0$",
+            "Donc : $f$ est strictement croissante sur $[3;+\\infty[$",
+            "Soient $x,y\\in]-\\infty;3]$ tels que $x\\neq y$.",
+            "On a : $x\\leq 3$ et $y\\leq 3$, et $x\\neq y$, donc $x+y<6$ et $T<0$",
+            "D'où : $\\boxed{f \\text{ est strictement croissante sur } [3;+\\infty[ \\text{ et strictement décroissante sur } ]-\\infty;3]}$"
+          ],
+          "misconceptions": {
+            "a": "$T$ change de signe : pour $x=0$ et $y=1$, $T=-5<0$.",
+            "b": "$T$ change de signe : pour $x=4$ et $y=5$, $T=3>0$.",
+            "d": "Tu as inversé : $T>0$ (croissante) quand $x+y>6$, c'est-à-dire à droite de $3$.",
+            "e": "Le changement de signe de $x+y-6$ se fait en $x=y=3$, pas en $6$.",
+            "f": "$f(0)=0$ et $f(1)=-5$ : $f$ n'est pas constante."
+          },
+          "verify": "minimum(x**2 - 6*x, x, S.Reals) == -9 and solveset(diff(x**2 - 6*x, x), x, S.Reals) == FiniteSet(3)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f2-1-q4",
+          "capacites": [
+            "1bac.fonctions.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f$ définie sur $]-3;+\\infty[$ par $f(x)=\\dfrac{2x}{x+3}$. Pour $x\\neq y$, le taux de variation $T$ vaut :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{2}{(x+3)(y+3)}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{6}{(x+3)(y+3)}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{-6}{(x+3)(y+3)}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{2(x+y)}{(x+3)(y+3)}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{6}{x+3}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{2xy}{(x+3)(y+3)}$"
+            }
+          ],
+          "answer": "b",
+          "hint": "Mets au même dénominateur, développe le numérateur : les termes en $xy$ se simplifient.",
+          "correction": [
+            "Soient $x,y\\in]-3;+\\infty[$ tels que $x\\neq y$.",
+            "On a : $f(x)-f(y)=\\dfrac{2x(y+3)-2y(x+3)}{(x+3)(y+3)}$ $\\quad\\{\\text{même dénominateur}\\}$",
+            "Alors : $2x(y+3)-2y(x+3)=2xy+6x-2xy-6y=6(x-y)$",
+            "Donc : $f(x)-f(y)=\\dfrac{6(x-y)}{(x+3)(y+3)}$",
+            "D'où : $\\boxed{T=\\dfrac{6}{(x+3)(y+3)}>0}$ $\\quad\\{x+3>0 \\text{ et } y+3>0\\}$",
+            "Par suite : $f$ est strictement croissante sur $]-3;+\\infty[$"
+          ],
+          "misconceptions": {
+            "a": "Le facteur est $6$ : $2x\\cdot 3-2y\\cdot 3=6(x-y)$.",
+            "c": "Attention au signe : $2xy+6x-2xy-6y=6(x-y)$, donc $T>0$.",
+            "d": "Les termes en $xy$ se simplifient : il ne reste pas de $x+y$.",
+            "e": "Il reste les DEUX dénominateurs : $(x+3)$ et $(y+3)$.",
+            "f": "$2xy-2xy=0$ : le produit $xy$ disparaît du numérateur."
+          },
+          "verify": "simplify((2*x/(x + 3) - 2*y/(y + 3))/(x - y) - 6/((x + 3)*(y + 3))) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "f2-1-m1",
+          "capacites": [
+            "1bac.fonctions.c1"
+          ],
+          "title": "Montrer une monotonie avec le taux de variation",
+          "statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=x^2+4x$. Montrer que $f$ est strictement décroissante sur $]-\\infty;-2]$.",
+          "method": [
+            "▶ Étape 1 : calculer $T=\\dfrac{f(x)-f(y)}{x-y}$ pour $x\\neq y$, en mettant $(x-y)$ en facteur dans $f(x)-f(y)$.",
+            "▶ Étape 2 : prendre $x$ et $y$ dans $]-\\infty;-2]$ avec $x\\neq y$, et montrer que $T<0$.",
+            "Rédige en commençant par « Soient $x,y\\in\\,]-\\infty;-2]$ tels que $x\\neq y$ », et conclus avec la propriété : $T<0$ donne strictement décroissante."
+          ],
+          "correction": [
+            "▶ Étape 1 : calculer le taux de variation",
+            "Soient $x,y\\in\\mathbb{R}$ tels que $x\\neq y$.",
+            "On a : $f(x)-f(y)=x^2-y^2+4x-4y$",
+            "Alors : $f(x)-f(y)=(x-y)(x+y)+4(x-y)=(x-y)(x+y+4)$",
+            "Donc : $\\boxed{T=x+y+4}$ $\\quad\\{\\text{on simplifie par } x-y\\neq 0\\}$",
+            "▶ Étape 2 : étudier le signe de $T$ sur $]-\\infty;-2]$",
+            "Soient $x,y\\in\\,]-\\infty;-2]$ tels que $x\\neq y$.",
+            "On a : $x\\leq -2$ et $y\\leq -2$, et $x\\neq y$",
+            "Alors : $x+y<-4$ $\\quad\\{\\text{les deux sont} \\leq -2 \\text{ et ne sont pas tous deux égaux à } -2\\}$",
+            "Donc : $T=x+y+4<0$",
+            "D'où : $\\boxed{f \\text{ est strictement décroissante sur } ]-\\infty;-2]}$ $\\quad\\{\\text{propriété du taux de variation}\\}$"
+          ],
+          "verify": "simplify(((x**2 + 4*x) - (y**2 + 4*y))/(x - y) - (x + y + 4)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f2-bornes",
+      "number": 2,
+      "title": "Fonction majorée, minorée, bornée et extremums",
+      "exercises": [
+        {
+          "id": "f2-2-q1",
+          "capacites": [
+            "1bac.fonctions.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f$ définie sur $\\mathbb{R}$ par $f(x)=5-x^2$. Quelle affirmation est vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$5$ est la valeur maximale de $f$ sur $\\mathbb{R}$"
+            },
+            {
+              "id": "b",
+              "text": "$5$ est la valeur minimale de $f$ sur $\\mathbb{R}$"
+            },
+            {
+              "id": "c",
+              "text": "$f$ est minorée par $0$ sur $\\mathbb{R}$"
+            },
+            {
+              "id": "d",
+              "text": "$f$ est bornée sur $\\mathbb{R}$"
+            },
+            {
+              "id": "e",
+              "text": "$f$ n'a pas d'extremum sur $\\mathbb{R}$"
+            },
+            {
+              "id": "f",
+              "text": "$0$ est la valeur maximale de $f$ sur $\\mathbb{R}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pour tout $x$, $x^2\\geq 0$. Que vaut $f(0)$ ?",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "On a : $x^2\\geq 0$, donc $-x^2\\leq 0$",
+            "Alors : $5-x^2\\leq 5$, c'est-à-dire $f(x)\\leq 5$",
+            "Donc : $(\\forall x\\in\\mathbb{R}) : f(x)\\leq 5$",
+            "On a : $f(0)=5$, donc l'équation $f(x)=5$ admet la solution $0\\in\\mathbb{R}$",
+            "D'où : $\\boxed{5 \\text{ est la valeur maximale de } f \\text{ sur } \\mathbb{R}}$ $\\quad\\{\\text{majorant atteint}\\}$"
+          ],
+          "misconceptions": {
+            "b": "$f(3)=-4<5$ : $5$ est au-dessus de toutes les images, c'est donc un maximum.",
+            "c": "$f(3)=-4<0$ : $f$ n'est pas minorée par $0$.",
+            "d": "$f$ est majorée mais pas minorée : $f(x)$ devient aussi petit qu'on veut quand $|x|$ grandit.",
+            "e": "$f(0)=5$ est atteint : c'est un extremum (le maximum).",
+            "f": "$f(0)=5>0$ : $0$ n'est même pas un majorant de $f$."
+          },
+          "verify": "maximum(5 - x**2, x, S.Reals) == 5",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f2-2-q2",
+          "capacites": [
+            "1bac.fonctions.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f$ définie par $f(x)=4+\\sqrt{x+1}$. Quelle affirmation est vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$4$ est la valeur maximale de $f$ sur $D_f$"
+            },
+            {
+              "id": "b",
+              "text": "$4$ est la valeur minimale de $f$ sur $D_f$"
+            },
+            {
+              "id": "c",
+              "text": "$f$ est bornée sur $D_f$"
+            },
+            {
+              "id": "d",
+              "text": "$f$ est minorée par $4$ mais $4$ n'est pas atteint"
+            },
+            {
+              "id": "e",
+              "text": "$5$ est la valeur minimale de $f$ sur $D_f$"
+            },
+            {
+              "id": "f",
+              "text": "$f$ est minorée par $0$ et $0$ est son minimum"
+            }
+          ],
+          "answer": "b",
+          "hint": "$D_f=[-1;+\\infty[$ et $\\sqrt{x+1}\\geq 0$. Que vaut $f(-1)$ ?",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$ : $x\\in D_f \\iff x+1\\geq 0 \\iff x\\geq -1$, donc $D_f=[-1;+\\infty[$",
+            "Soit $x\\in D_f$.",
+            "On a : $\\sqrt{x+1}\\geq 0$",
+            "Alors : $4+\\sqrt{x+1}\\geq 4$, c'est-à-dire $f(x)\\geq 4$",
+            "On a : $f(-1)=4+\\sqrt{0}=4$",
+            "Donc : l'équation $f(x)=4$ admet la solution $-1\\in D_f$",
+            "D'où : $\\boxed{4 \\text{ est la valeur minimale de } f \\text{ sur } D_f}$"
+          ],
+          "misconceptions": {
+            "a": "$f(3)=4+2=6>4$ : $4$ est en dessous des images, c'est donc un minimum.",
+            "c": "$f$ n'est pas majorée : $f(x)$ grandit sans limite quand $x$ grandit.",
+            "d": "$4$ est bien atteint : $f(-1)=4$ car $\\sqrt{0}=0$.",
+            "e": "$f(-1)=4<5$ : $5$ n'est pas un minorant.",
+            "f": "$0$ est un minorant, mais il n'est jamais atteint : $f(x)\\geq 4>0$."
+          },
+          "verify": "minimum(4 + sqrt(x + 1), x, Interval(-1, oo)) == 4",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f2-2-q3",
+          "capacites": [
+            "1bac.fonctions.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f$ définie sur $\\mathbb{R}$ par $f(x)=\\sqrt{x^2+9}$. Quelle affirmation est vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$9$ est la valeur minimale de $f$"
+            },
+            {
+              "id": "b",
+              "text": "$0$ est la valeur minimale de $f$"
+            },
+            {
+              "id": "c",
+              "text": "$3$ est la valeur minimale de $f$"
+            },
+            {
+              "id": "d",
+              "text": "$3$ est la valeur maximale de $f$"
+            },
+            {
+              "id": "e",
+              "text": "$f$ est minorée par $3$ mais $3$ n'est pas atteint"
+            },
+            {
+              "id": "f",
+              "text": "$f$ est bornée sur $\\mathbb{R}$"
+            }
+          ],
+          "answer": "c",
+          "hint": "Pars de $x^2\\geq 0$, ajoute $9$, puis prends la racine carrée (elle est croissante).",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "On a : $x^2\\geq 0$, donc $x^2+9\\geq 9$",
+            "Alors : $\\sqrt{x^2+9}\\geq\\sqrt{9}=3$ $\\quad\\{\\text{la racine carrée est croissante}\\}$",
+            "Donc : $(\\forall x\\in\\mathbb{R}) : f(x)\\geq 3$",
+            "On a : $f(0)=\\sqrt{9}=3$",
+            "Alors : l'équation $f(x)=3$ admet la solution $0\\in\\mathbb{R}$",
+            "D'où : $\\boxed{3 \\text{ est la valeur minimale de } f \\text{ sur } \\mathbb{R}}$"
+          ],
+          "misconceptions": {
+            "a": "$9$ est sous la racine : $f(0)=\\sqrt{9}=3$, pas $9$.",
+            "b": "$f(x)\\geq 3>0$ : $0$ n'est jamais atteint.",
+            "d": "$f(4)=5>3$ : $3$ est en dessous des images, c'est un minimum.",
+            "e": "$3$ est atteint en $0$ : $f(0)=\\sqrt{0+9}=3$.",
+            "f": "$f$ n'est pas majorée : $f(x)$ grandit sans limite avec $|x|$."
+          },
+          "verify": "minimum(sqrt(x**2 + 9), x, S.Reals) == 3",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f2-2-q4",
+          "capacites": [
+            "1bac.fonctions.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f$ définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{x^2-1}{x^2+1}$. Quelle affirmation est vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-1$ et $1$ sont les extremums de $f$"
+            },
+            {
+              "id": "b",
+              "text": "$1$ est la valeur maximale de $f$"
+            },
+            {
+              "id": "c",
+              "text": "$-1$ est la valeur minimale de $f$, et $1$ n'est pas la valeur maximale"
+            },
+            {
+              "id": "d",
+              "text": "$f$ n'est pas bornée sur $\\mathbb{R}$"
+            },
+            {
+              "id": "e",
+              "text": "$0$ est la valeur minimale de $f$"
+            },
+            {
+              "id": "f",
+              "text": "$-1$ est un minorant mais n'est pas atteint"
+            }
+          ],
+          "answer": "c",
+          "hint": "Calcule $f(x)+1$ et $1-f(x)$ : l'un s'annule pour une valeur de $x$, l'autre jamais.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "On a : $f(x)+1=\\dfrac{x^2-1+x^2+1}{x^2+1}=\\dfrac{2x^2}{x^2+1}\\geq 0$",
+            "Alors : $f(x)\\geq -1$, et $f(0)=\\dfrac{-1}{1}=-1$",
+            "Donc : $\\boxed{-1 \\text{ est la valeur minimale de } f}$ $\\quad\\{\\text{minorant atteint en } 0\\}$",
+            "On a : $1-f(x)=\\dfrac{x^2+1-x^2+1}{x^2+1}=\\dfrac{2}{x^2+1}>0$",
+            "Alors : $f(x)<1$ pour tout $x$, donc l'équation $f(x)=1$ n'a aucune solution",
+            "D'où : $\\boxed{1 \\text{ majore } f \\text{ mais n'est pas sa valeur maximale}}$"
+          ],
+          "misconceptions": {
+            "a": "$-1$ est bien atteint, mais $1$ ne l'est jamais : $1-f(x)=\\dfrac{2}{x^2+1}>0$.",
+            "b": "Une valeur maximale doit être ATTEINTE : $f(x)=1$ n'a pas de solution.",
+            "d": "$f$ est bornée : $-1\\leq f(x)<1$ pour tout $x$.",
+            "e": "$f(0)=-1<0$ : $0$ n'est pas un minorant.",
+            "f": "$-1$ est atteint : $f(0)=\\dfrac{0-1}{0+1}=-1$."
+          },
+          "verify": "minimum((x**2 - 1)/(x**2 + 1), x, S.Reals) == -1 and function_range((x**2 - 1)/(x**2 + 1), x, S.Reals) == Interval.Ropen(-1, 1)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "f2-2-m1",
+          "capacites": [
+            "1bac.fonctions.c2"
+          ],
+          "title": "Montrer qu'un réel est un extremum (majorer, puis atteindre)",
+          "statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{x}{x^2+9}$. Montrer que $\\dfrac16$ est la valeur maximale de $f$ sur $\\mathbb{R}$.",
+          "method": [
+            "▶ Étape 1 : montrer que $\\dfrac16$ majore $f$, en étudiant le signe de $\\dfrac16-f(x)$ (mets au même dénominateur et reconnais une identité remarquable).",
+            "▶ Étape 2 : montrer que $\\dfrac16$ est ATTEINT, c'est-à-dire que l'équation $f(x)=\\dfrac16$ a une solution dans $\\mathbb{R}$.",
+            "Les deux étapes sont nécessaires : un majorant qui n'est jamais atteint n'est pas une valeur maximale."
+          ],
+          "correction": [
+            "▶ Étape 1 : montrer que $f(x)\\leq\\dfrac16$",
+            "Soit $x\\in\\mathbb{R}$.",
+            "On a : $x^2+9\\geq 9>0$, donc $f$ est bien définie sur $\\mathbb{R}$",
+            "On a : $\\dfrac16-f(x)=\\dfrac{x^2+9-6x}{6(x^2+9)}$ $\\quad\\{\\text{même dénominateur}\\}$",
+            "Alors : $\\dfrac16-f(x)=\\dfrac{(x-3)^2}{6(x^2+9)}\\geq 0$ $\\quad\\{(x-3)^2\\geq 0 \\text{ et } 6(x^2+9)>0\\}$",
+            "Donc : $\\boxed{(\\forall x\\in\\mathbb{R}) : f(x)\\leq\\dfrac16}$",
+            "▶ Étape 2 : montrer que $\\dfrac16$ est atteint",
+            "On a : $f(3)=\\dfrac{3}{9+9}=\\dfrac{3}{18}=\\dfrac16$",
+            "Alors : l'équation $f(x)=\\dfrac16$ admet la solution $3\\in\\mathbb{R}$",
+            "D'où : $\\boxed{\\dfrac16 \\text{ est la valeur maximale de } f \\text{ sur } \\mathbb{R}}$ $\\quad\\{\\text{majorant atteint}\\}$"
+          ],
+          "verify": "maximum(x/(x**2 + 9), x, S.Reals) == Rational(1, 6) and minimum(x/(x**2 + 9), x, S.Reals) == Rational(-1, 6)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

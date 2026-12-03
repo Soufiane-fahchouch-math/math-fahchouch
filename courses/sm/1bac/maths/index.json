@@ -24,6 +24,54 @@
           "file": "ensembles-applications/partie-1-ensembles.json"
         }
       ]
+    },
+    {
+      "id": "fonctions-numeriques",
+      "number": 2,
+      "mode": "entrainement",
+      "semestre": "s1",
+      "title": {
+        "fr": "Les fonctions numériques",
+        "en": "Numerical functions"
+      },
+      "lessons": [
+        {
+          "id": "partie-1-domaine-parite",
+          "number": 1,
+          "title": {
+            "fr": "Ensemble de définition et parité",
+            "en": "Domain and parity"
+          },
+          "file": "fonctions-numeriques/partie-1-domaine-parite.json"
+        },
+        {
+          "id": "partie-2-variations-extremums",
+          "number": 2,
+          "title": {
+            "fr": "Variations, majorants et extremums",
+            "en": "Variations, bounds and extrema"
+          },
+          "file": "fonctions-numeriques/partie-2-variations-extremums.json"
+        },
+        {
+          "id": "partie-3-fonctions-reference",
+          "number": 3,
+          "title": {
+            "fr": "Trinôme, homographique et résolutions",
+            "en": "Quadratic, homographic and solving"
+          },
+          "file": "fonctions-numeriques/partie-3-fonctions-reference.json"
+        },
+        {
+          "id": "partie-4-image-composee",
+          "number": 4,
+          "title": {
+            "fr": "Image d'un intervalle, composée, périodicité, partie entière",
+            "en": "Image of an interval, composition, periodicity, floor"
+          },
+          "file": "fonctions-numeriques/partie-4-image-composee.json"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,52 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-3-fonctions-reference",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "fonctions-numeriques",
+  "mode": "entrainement",
+  "language": "fr",
+  "title": "Partie 3 — Trinôme, homographique et résolutions",
+  "summary": "$ax^2+bx+c$, $\\dfrac{ax+b}{cx+d}$, résolution graphique et algébrique, $\\sqrt{x+a}$, $ax^3$, $f+c$ et $cf$.",
+  "capacites": [
+    "1bac.fonctions.c2",
+    "1bac.fonctions.c3",
+    "1bac.fonctions.c5",
+    "1bac.fonctions.c6"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "Claude (questions nouvelles, méthode du professeur)",
+    "generatedAt": "2026-12-03"
+  },
+  "paragraphs": [
+    {
+      "id": "f3-trinome",
+      "number": 1,
+      "title": "La fonction $x\\mapsto ax^2+bx+c$",
+      "exercises": []
+    },
+    {
+      "id": "f3-homographique",
+      "number": 2,
+      "title": "La fonction homographique $x\\mapsto\\dfrac{ax+b}{cx+d}$",
+      "exercises": []
+    },
+    {
+      "id": "f3-equations",
+      "number": 3,
+      "title": "Résolution graphique et algébrique d'équations et d'inéquations",
+      "exercises": [],
+      "problems": []
+    },
+    {
+      "id": "f3-reference",
+      "number": 4,
+      "title": "Les fonctions $x\\mapsto\\sqrt{x+a}$, $x\\mapsto ax^3$, $x\\mapsto f(x)+c$ et $x\\mapsto cf(x)$",
+      "exercises": []
+    }
+  ]
+}

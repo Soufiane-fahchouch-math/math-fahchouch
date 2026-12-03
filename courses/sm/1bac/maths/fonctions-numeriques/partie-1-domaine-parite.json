@@ -1,0 +1,39 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-1-domaine-parite",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "fonctions-numeriques",
+  "mode": "entrainement",
+  "language": "fr",
+  "title": "Partie 1 — Ensemble de définition et parité",
+  "summary": "Déterminer $D_f$ (quotient, racine, les deux) et étudier la parité d'une fonction.",
+  "capacites": [
+    "1bac.fonctions.c1",
+    "1bac.fonctions.c6"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "Claude (questions nouvelles, méthode du professeur)",
+    "generatedAt": "2026-12-03"
+  },
+  "paragraphs": [
+    {
+      "id": "f1-domaine",
+      "number": 1,
+      "title": "Ensemble de définition d'une fonction numérique",
+      "exercises": [],
+      "problems": []
+    },
+    {
+      "id": "f1-parite",
+      "number": 2,
+      "title": "Fonction paire, fonction impaire",
+      "exercises": [],
+      "problems": []
+    }
+  ]
+}

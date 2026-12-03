@@ -1,0 +1,544 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-1-domaine-parite",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "fonctions-numeriques",
+  "mode": "entrainement",
+  "language": "fr",
+  "title": "Partie 1 — Ensemble de définition et parité",
+  "summary": "Déterminer $D_f$ (quotient, racine, les deux) et étudier la parité d'une fonction.",
+  "capacites": [
+    "1bac.fonctions.c1",
+    "1bac.fonctions.c6"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "Claude (questions nouvelles, méthode du professeur)",
+    "generatedAt": "2026-12-03"
+  },
+  "paragraphs": [
+    {
+      "id": "f1-domaine",
+      "number": 1,
+      "title": "Ensemble de définition d'une fonction numérique",
+      "exercises": [
+        {
+          "id": "f1-1-q1",
+          "capacites": [
+            "1bac.fonctions.c6"
+          ],
+          "difficulty": "easy",
+          "question": "Déterminer l'ensemble de définition de $f(x)=\\dfrac{2x+5}{x^2-16}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\mathbb{R}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\mathbb{R}\\setminus\\{4\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\mathbb{R}\\setminus\\{-4;4\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\mathbb{R}\\setminus\\{16\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$[4;+\\infty[$"
+            },
+            {
+              "id": "f",
+              "text": "$\\mathbb{R}\\setminus\\{-16;16\\}$"
+            }
+          ],
+          "answer": "c",
+          "hint": "Le dénominateur doit être différent de $0$ : résous $x^2-16=0$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "$x\\in D_f \\iff x^2-16\\neq 0$ $\\quad\\{\\text{le dénominateur doit être différent de } 0\\}$",
+            "$\\iff (x-4)(x+4)\\neq 0$ $\\quad\\{a^2-b^2=(a-b)(a+b)\\}$",
+            "$\\iff x\\neq 4 \\text{ et } x\\neq -4$",
+            "Donc : $\\boxed{D_f=\\mathbb{R}\\setminus\\{-4;4\\}}$"
+          ],
+          "misconceptions": {
+            "a": "$4$ et $-4$ annulent le dénominateur : ils n'ont pas d'image.",
+            "b": "Tu as oublié la racine négative : $(-4)^2-16=0$ aussi.",
+            "d": "On résout $x^2-16=0$, pas $x-16=0$ : les solutions sont $4$ et $-4$.",
+            "e": "Il n'y a pas de racine carrée ici : rien n'oblige $x$ à être positif.",
+            "f": "$x^2=16$ donne $x=\\pm 4$, pas $x=\\pm 16$."
+          },
+          "verify": "continuous_domain((2*x + 5)/(x**2 - 16), x, S.Reals) == Union(Interval.open(-oo, -4), Interval.open(-4, 4), Interval.open(4, oo))",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f1-1-q2",
+          "capacites": [
+            "1bac.fonctions.c6"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer l'ensemble de définition de $f(x)=\\sqrt{x^2-x-6}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$[-2;3]$"
+            },
+            {
+              "id": "b",
+              "text": "$\\mathbb{R}$"
+            },
+            {
+              "id": "c",
+              "text": "$]-\\infty;-2]\\cup[3;+\\infty[$"
+            },
+            {
+              "id": "d",
+              "text": "$[3;+\\infty[$"
+            },
+            {
+              "id": "e",
+              "text": "$]-\\infty;-3]\\cup[2;+\\infty[$"
+            },
+            {
+              "id": "f",
+              "text": "$\\mathbb{R}\\setminus\\{-2;3\\}$"
+            }
+          ],
+          "answer": "c",
+          "hint": "Ce qui est sous la racine doit être positif ou nul. Factorise $x^2-x-6$ : une racine évidente est $3$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "$x\\in D_f \\iff x^2-x-6\\geq 0$ $\\quad\\{\\text{sous la racine : positif ou nul}\\}$",
+            "$\\iff (x-3)(x+2)\\geq 0$ $\\quad\\{3 \\text{ est racine évidente et le produit des racines vaut } -6\\}$",
+            "$\\iff x\\leq -2 \\text{ ou } x\\geq 3$ $\\quad\\{\\text{signe du trinôme : à l'extérieur des racines}\\}$",
+            "Donc : $\\boxed{D_f=]-\\infty;-2]\\cup[3;+\\infty[}$"
+          ],
+          "misconceptions": {
+            "a": "Le trinôme est négatif entre les racines : sur $[-2;3]$ on aurait $x^2-x-6\\leq 0$.",
+            "b": "$x=0$ donne $-6<0$ : la racine n'existe pas, donc $D_f\\neq\\mathbb{R}$.",
+            "d": "Tu as oublié la partie à gauche : $x=-3$ donne $9+3-6=6\\geq 0$.",
+            "e": "Les racines de $x^2-x-6$ sont $-2$ et $3$, pas $-3$ et $2$.",
+            "f": "L'inégalité est large ($\\geq 0$) : $-2$ et $3$ ont une image, $f(-2)=f(3)=0$."
+          },
+          "verify": "continuous_domain(sqrt(x**2 - x - 6), x, S.Reals) == Union(Interval(-oo, -2), Interval(3, oo))",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f1-1-q3",
+          "capacites": [
+            "1bac.fonctions.c6"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer l'ensemble de définition de $f(x)=\\dfrac{\\sqrt{x+2}}{x-5}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$[-2;+\\infty[$"
+            },
+            {
+              "id": "b",
+              "text": "$[-2;5[\\cup]5;+\\infty[$"
+            },
+            {
+              "id": "c",
+              "text": "$]-2;5[$"
+            },
+            {
+              "id": "d",
+              "text": "$\\mathbb{R}\\setminus\\{5\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$[-2;5[$"
+            },
+            {
+              "id": "f",
+              "text": "$]5;+\\infty[$"
+            }
+          ],
+          "answer": "b",
+          "hint": "Il y a DEUX conditions en même temps : sous la racine $\\geq 0$ et dénominateur $\\neq 0$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "$x\\in D_f \\iff x+2\\geq 0 \\text{ et } x-5\\neq 0$ $\\quad\\{\\text{racine et dénominateur}\\}$",
+            "$\\iff x\\geq -2 \\text{ et } x\\neq 5$",
+            "Donc : $\\boxed{D_f=[-2;5[\\cup]5;+\\infty[}$"
+          ],
+          "misconceptions": {
+            "a": "Tu as oublié le dénominateur : $5$ annule $x-5$.",
+            "c": "$-2$ convient car $\\sqrt{0}=0$ existe, et les réels $>5$ conviennent aussi.",
+            "d": "Tu as oublié la racine : $x=-3$ donne $\\sqrt{-1}$, qui n'existe pas.",
+            "e": "Tu as oublié les réels plus grands que $5$ : $f(6)=\\dfrac{\\sqrt 8}{1}$ existe.",
+            "f": "Les réels de $[-2;5[$ conviennent aussi : $f(0)=\\dfrac{\\sqrt 2}{-5}$ existe."
+          },
+          "verify": "continuous_domain(sqrt(x + 2)/(x - 5), x, S.Reals) == Union(Interval.Ropen(-2, 5), Interval.open(5, oo))",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f1-1-q4",
+          "capacites": [
+            "1bac.fonctions.c6"
+          ],
+          "difficulty": "hard",
+          "question": "Déterminer l'ensemble de définition de $f(x)=\\sqrt{x+1}+\\dfrac{1}{\\sqrt{9-x^2}}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$[-1;3]$"
+            },
+            {
+              "id": "b",
+              "text": "$]-3;3[$"
+            },
+            {
+              "id": "c",
+              "text": "$[-1;3[$"
+            },
+            {
+              "id": "d",
+              "text": "$[-1;+\\infty[$"
+            },
+            {
+              "id": "e",
+              "text": "$]-1;3[$"
+            },
+            {
+              "id": "f",
+              "text": "$[-3;3]$"
+            }
+          ],
+          "answer": "c",
+          "hint": "Sous une racine AU DÉNOMINATEUR, l'inégalité devient stricte : $9-x^2>0$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "$x\\in D_f \\iff x+1\\geq 0 \\text{ et } 9-x^2>0$ $\\quad\\{\\text{racine au dénominateur : strictement positif}\\}$",
+            "$\\iff x\\geq -1 \\text{ et } (3-x)(3+x)>0$",
+            "$\\iff x\\geq -1 \\text{ et } -3<x<3$ $\\quad\\{\\text{signe du trinôme : entre les racines}\\}$",
+            "Donc : $\\boxed{D_f=[-1;3[}$"
+          ],
+          "misconceptions": {
+            "a": "$3$ annule $9-x^2$ : on diviserait par $0$, donc $3\\notin D_f$.",
+            "b": "Tu as oublié la première racine : $x=-2$ donne $\\sqrt{-1}$, qui n'existe pas.",
+            "d": "Tu as oublié le dénominateur : pour $x=4$, $9-16<0$.",
+            "e": "$-1$ convient : $\\sqrt{0}=0$ et $9-1=8>0$, donc $f(-1)=\\dfrac{1}{\\sqrt 8}$ existe.",
+            "f": "Il faut $x\\geq -1$, et $3$ et $-3$ annulent le dénominateur."
+          },
+          "verify": "continuous_domain(sqrt(x + 1) + 1/sqrt(9 - x**2), x, S.Reals) == Interval.Ropen(-1, 3)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "f1-1-m1",
+          "capacites": [
+            "1bac.fonctions.c6"
+          ],
+          "title": "Déterminer un ensemble de définition avec un quotient sous la racine",
+          "statement": "Déterminer l'ensemble de définition de la fonction $f$ définie par $f(x)=\\sqrt{\\dfrac{x-2}{x+1}}$.",
+          "method": [
+            "▶ Étape 1 : écrire les conditions. Sous la racine : $\\dfrac{x-2}{x+1}\\geq 0$ ; et le dénominateur $x+1$ doit être non nul.",
+            "▶ Étape 2 : un quotient a le même signe que le produit, donc $\\dfrac{x-2}{x+1}\\geq 0 \\iff (x-2)(x+1)\\geq 0$ (avec $x\\neq -1$).",
+            "Utilise le signe du trinôme (à l'extérieur des racines), puis retire la valeur interdite.",
+            "Commence par « Soit $x\\in\\mathbb{R}$ » et justifie chaque $\\iff$ entre accolades."
+          ],
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "$x\\in D_f \\iff \\dfrac{x-2}{x+1}\\geq 0 \\text{ et } x+1\\neq 0$ $\\quad\\{\\text{sous la racine : positif ou nul ; dénominateur non nul}\\}$",
+            "$\\iff (x-2)(x+1)\\geq 0 \\text{ et } x\\neq -1$ $\\quad\\{\\dfrac{x-2}{x+1} \\text{ et } (x-2)(x+1) \\text{ ont le même signe}\\}$",
+            "$\\iff \\big(x\\leq -1 \\text{ ou } x\\geq 2\\big) \\text{ et } x\\neq -1$ $\\quad\\{\\text{signe du trinôme : à l'extérieur des racines } -1 \\text{ et } 2\\}$",
+            "$\\iff x<-1 \\text{ ou } x\\geq 2$",
+            "D'où : $\\boxed{D_f=]-\\infty;-1[\\cup[2;+\\infty[}$"
+          ],
+          "verify": "solveset((x - 2)/(x + 1) >= 0, x, S.Reals) == Union(Interval.open(-oo, -1), Interval(2, oo))",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f1-parite",
+      "number": 2,
+      "title": "Fonction paire, fonction impaire",
+      "exercises": [
+        {
+          "id": "f1-2-q1",
+          "capacites": [
+            "1bac.fonctions.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Parmi ces fonctions définies sur $\\mathbb{R}$, laquelle est impaire ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto x^2+1$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto x^4$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto x^3-2x$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto x^3+1$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto |x|+x$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto \\sqrt{x^2+1}$"
+            }
+          ],
+          "answer": "c",
+          "hint": "$f$ est impaire si $f(-x)=-f(x)$ pour tout $x$ : remplace $x$ par $-x$ et compare.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "On a : $D_f=\\mathbb{R}$ est symétrique par rapport à $0$",
+            "On a : $f(-x)=(-x)^3-2(-x)=-x^3+2x$",
+            "Alors : $f(-x)=-(x^3-2x)=-f(x)$",
+            "Donc : $\\boxed{x\\mapsto x^3-2x \\text{ est impaire}}$"
+          ],
+          "misconceptions": {
+            "a": "Elle est paire : $(-x)^2+1=x^2+1=f(x)$.",
+            "b": "Elle est paire : $(-x)^4=x^4=f(x)$.",
+            "d": "Elle n'est ni paire ni impaire : $f(-1)=0$ et $-f(1)=-2$.",
+            "e": "Elle n'est ni paire ni impaire : $f(-1)=0$ et $-f(1)=-2$.",
+            "f": "Elle est paire : $\\sqrt{(-x)^2+1}=\\sqrt{x^2+1}=f(x)$."
+          },
+          "verify": "expand(((-x)**3 - 2*(-x)) + (x**3 - 2*x)) == 0 and ((-1)**3 + 1) != -(1**3 + 1) and (Abs(-1) + (-1)) != -(Abs(1) + 1)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f1-2-q2",
+          "capacites": [
+            "1bac.fonctions.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f$ définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{3x}{x^2+1}$. Quelle affirmation est vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f$ est paire"
+            },
+            {
+              "id": "b",
+              "text": "$f$ est impaire"
+            },
+            {
+              "id": "c",
+              "text": "$f$ n'est ni paire ni impaire"
+            },
+            {
+              "id": "d",
+              "text": "$f$ est à la fois paire et impaire"
+            },
+            {
+              "id": "e",
+              "text": "$f$ est impaire seulement sur $\\mathbb{R}^{+}$"
+            },
+            {
+              "id": "f",
+              "text": "on ne peut pas conclure car $D_f\\neq\\mathbb{R}$"
+            }
+          ],
+          "answer": "b",
+          "hint": "Vérifie d'abord que $D_f$ est symétrique par rapport à $0$, puis calcule $f(-x)$.",
+          "correction": [
+            "On a : $x^2+1\\geq 1>0$ pour tout $x$, donc $D_f=\\mathbb{R}$",
+            "Alors : $D_f$ est symétrique par rapport à $0$",
+            "Soit $x\\in D_f$.",
+            "On a : $f(-x)=\\dfrac{3(-x)}{(-x)^2+1}=\\dfrac{-3x}{x^2+1}=-f(x)$",
+            "Donc : $\\boxed{f \\text{ est impaire}}$"
+          ],
+          "misconceptions": {
+            "a": "$f(-1)=-\\dfrac32$ et $f(1)=\\dfrac32$ : ces deux valeurs sont opposées, pas égales.",
+            "c": "$f(-x)=-f(x)$ pour tout $x$ : $f$ est bien impaire.",
+            "d": "Une fonction paire ET impaire vérifie $f(x)=-f(x)$, donc $f=0$ : ce n'est pas le cas ici.",
+            "e": "La parité se lit sur tout $D_f$, qui doit être symétrique : $\\mathbb{R}^{+}$ ne l'est pas.",
+            "f": "$x^2+1$ ne s'annule jamais, donc $D_f=\\mathbb{R}$."
+          },
+          "verify": "simplify(3*(-x)/((-x)**2 + 1) + 3*x/(x**2 + 1)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f1-2-q3",
+          "capacites": [
+            "1bac.fonctions.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f$ définie par $f(x)=\\dfrac{2x}{\\sqrt{x+5}}$. Pourquoi $f$ n'est-elle ni paire ni impaire ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "parce que $f(0)=0$"
+            },
+            {
+              "id": "b",
+              "text": "parce que $f$ n'est pas un polynôme"
+            },
+            {
+              "id": "c",
+              "text": "parce que $D_f=]-5;+\\infty[$ n'est pas symétrique par rapport à $0$"
+            },
+            {
+              "id": "d",
+              "text": "parce que $f(-x)\\neq f(x)$"
+            },
+            {
+              "id": "e",
+              "text": "parce que $f$ n'est pas définie en $-5$"
+            },
+            {
+              "id": "f",
+              "text": "parce que le numérateur est impair et le dénominateur ne l'est pas"
+            }
+          ],
+          "answer": "c",
+          "hint": "Avant tout calcul de $f(-x)$, on vérifie TOUJOURS que $D_f$ est symétrique par rapport à $0$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "$x\\in D_f \\iff x+5>0$ $\\quad\\{\\text{racine au dénominateur : strictement positif}\\}$",
+            "$\\iff x>-5$",
+            "Donc : $D_f=]-5;+\\infty[$",
+            "On a : $6\\in D_f$ et $-6\\notin D_f$",
+            "Alors : $D_f$ n'est pas symétrique par rapport à $0$",
+            "D'où : $\\boxed{f \\text{ n'est ni paire ni impaire}}$ $\\quad\\{\\text{la première condition n'est pas vérifiée}\\}$"
+          ],
+          "misconceptions": {
+            "a": "$f(0)=0$ ne donne aucune conclusion : $x\\mapsto x^3$ est impaire et vaut aussi $0$ en $0$.",
+            "b": "Beaucoup de fonctions non polynomiales sont paires ou impaires, par exemple $x\\mapsto\\dfrac1x$.",
+            "d": "C'est le bon test pour « pas paire », mais ici on ne peut même pas le faire : $f(-x)$ n'existe pas toujours.",
+            "e": "Ce n'est pas seulement $-5$ : AUCUN réel $\\leq -5$ n'a d'image, et c'est cela qui casse la symétrie.",
+            "f": "Cette règle n'existe pas ; la parité se démontre avec $D_f$ puis $f(-x)$."
+          },
+          "verify": "continuous_domain(2*x/sqrt(x + 5), x, S.Reals) == Interval.open(-5, oo)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "f1-2-q4",
+          "capacites": [
+            "1bac.fonctions.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f$ définie sur $\\mathbb{R}$ par $f(x)=|x+2|-|x-2|$. Alors :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f$ est paire"
+            },
+            {
+              "id": "b",
+              "text": "$f$ est impaire"
+            },
+            {
+              "id": "c",
+              "text": "$f$ n'est ni paire ni impaire"
+            },
+            {
+              "id": "d",
+              "text": "$f$ est paire car $f$ ne contient que des valeurs absolues"
+            },
+            {
+              "id": "e",
+              "text": "$f$ est constante"
+            },
+            {
+              "id": "f",
+              "text": "$f$ est paire sur $[-2;2]$ et impaire ailleurs"
+            }
+          ],
+          "answer": "b",
+          "hint": "Calcule $f(-x)$ et utilise $|-a|=|a|$ : $|-x+2|=|x-2|$.",
+          "correction": [
+            "On a : $D_f=\\mathbb{R}$ est symétrique par rapport à $0$",
+            "Soit $x\\in\\mathbb{R}$.",
+            "On a : $f(-x)=|-x+2|-|-x-2|$",
+            "Alors : $f(-x)=|-(x-2)|-|-(x+2)|=|x-2|-|x+2|$ $\\quad\\{|-a|=|a|\\}$",
+            "Donc : $f(-x)=-\\big(|x+2|-|x-2|\\big)=-f(x)$",
+            "D'où : $\\boxed{f \\text{ est impaire}}$"
+          ],
+          "misconceptions": {
+            "a": "$f(1)=3-1=2$ et $f(-1)=1-3=-2$ : ces valeurs sont opposées, donc $f$ n'est pas paire.",
+            "c": "Le calcul donne $f(-x)=-f(x)$ pour tout $x$ : $f$ est impaire.",
+            "d": "Une valeur absolue ne rend pas une fonction paire : ici les deux valeurs absolues s'échangent.",
+            "e": "$f$ est constante seulement en dehors de $[-2;2]$ : $f(0)=0$ et $f(3)=4$.",
+            "f": "La parité se décide sur tout $D_f$ à la fois, pas morceau par morceau."
+          },
+          "verify": "simplify(Abs(-x + 2) - Abs(-x - 2) + (Abs(x + 2) - Abs(x - 2))) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "f1-2-m1",
+          "capacites": [
+            "1bac.fonctions.c1"
+          ],
+          "title": "Étudier la parité d'une fonction (les deux étapes)",
+          "statement": "Soit $f$ la fonction définie par $f(x)=\\dfrac{x}{x^2-9}$. Étudier la parité de $f$.",
+          "method": [
+            "▶ Étape 1 : déterminer $D_f$ et montrer qu'il est symétrique par rapport à $0$, c'est-à-dire que pour tout $x\\in D_f$, on a $-x\\in D_f$.",
+            "▶ Étape 2 : prendre $x\\in D_f$, calculer $f(-x)$ et le comparer à $f(x)$ puis à $-f(x)$.",
+            "Conclure : paire si $f(-x)=f(x)$, impaire si $f(-x)=-f(x)$.",
+            "Sans l'étape 1, la démonstration est fausse même si le calcul de l'étape 2 est juste."
+          ],
+          "correction": [
+            "▶ Étape 1 : déterminer $D_f$",
+            "Soit $x\\in\\mathbb{R}$.",
+            "$x\\in D_f \\iff x^2-9\\neq 0 \\iff x\\neq 3 \\text{ et } x\\neq -3$",
+            "Donc : $D_f=\\mathbb{R}\\setminus\\{-3;3\\}$",
+            "Soit $x\\in D_f$ : on a $x\\neq 3$ et $x\\neq -3$, donc $-x\\neq -3$ et $-x\\neq 3$, c'est-à-dire $-x\\in D_f$",
+            "Alors : $\\boxed{D_f \\text{ est symétrique par rapport à } 0}$",
+            "▶ Étape 2 : comparer $f(-x)$ et $f(x)$",
+            "Soit $x\\in D_f$.",
+            "On a : $f(-x)=\\dfrac{-x}{(-x)^2-9}=\\dfrac{-x}{x^2-9}$ $\\quad\\{(-x)^2=x^2\\}$",
+            "Alors : $f(-x)=-\\dfrac{x}{x^2-9}=-f(x)$",
+            "D'où : $\\boxed{f \\text{ est impaire}}$"
+          ],
+          "verify": "simplify((-x)/((-x)**2 - 9) + x/(x**2 - 9)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}
