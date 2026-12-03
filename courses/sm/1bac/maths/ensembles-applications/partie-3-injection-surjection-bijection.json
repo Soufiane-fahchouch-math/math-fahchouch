@@ -24,22 +24,748 @@
       "id": "p3-injective",
       "number": 1,
       "title": "Application injective",
-      "exercises": [],
-      "problems": []
+      "exercises": [
+        {
+          "id": "p3-1-q1",
+          "capacites": [
+            "1bac.applications.c2",
+            "1bac.logique.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Une application $f:E\\to F$ est injective si et seulement si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(\\forall x,y\\in E) : x=y\\Rightarrow f(x)=f(y)$"
+            },
+            {
+              "id": "b",
+              "text": "$(\\forall y\\in F)(\\exists x\\in E) : y=f(x)$"
+            },
+            {
+              "id": "c",
+              "text": "$(\\exists x,y\\in E) : f(x)=f(y) \\text{ et } x\\neq y$"
+            },
+            {
+              "id": "d",
+              "text": "$(\\forall x,y\\in E) : f(x)=f(y)\\Rightarrow x=y$"
+            },
+            {
+              "id": "e",
+              "text": "$(\\forall y\\in F)(\\exists! x\\in E) : y=f(x)$"
+            },
+            {
+              "id": "f",
+              "text": "$(\\forall x,y\\in E) : f(x)\\neq f(y)$"
+            }
+          ],
+          "answer": "d",
+          "hint": "Injective : tout élément de $F$ a AU PLUS un antécédent.",
+          "correction": [
+            "$f$ est injective si deux éléments qui ont la même image sont égaux",
+            "Donc : $\\boxed{f \\text{ injective} \\iff (\\forall x,y\\in E) : f(x)=f(y)\\Rightarrow x=y}$"
+          ],
+          "misconceptions": {
+            "a": "Cette implication est vraie pour toute application : c'est la définition d'une application.",
+            "b": "C'est la définition de « surjective ».",
+            "c": "C'est la négation : « $f$ n'est pas injective ».",
+            "e": "C'est la définition de « bijective ».",
+            "f": "Avec $x=y$ on aurait $f(x)\\neq f(x)$ : impossible."
+          },
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "p3-1-q2",
+          "capacites": [
+            "1bac.applications.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Laquelle de ces applications de $\\mathbb{R}$ dans $\\mathbb{R}$ n'est PAS injective ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto 5x-2$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto x^3$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto x^2-4x$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto -x+7$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto x^3+x$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto 2x+|x|$"
+            }
+          ],
+          "answer": "c",
+          "hint": "Cherche deux réels différents qui ont la même image.",
+          "correction": [
+            "Soit $f(x)=x^2-4x=x(x-4)$",
+            "On a : $f(0)=0$ et $f(4)=0$",
+            "Or : $0\\neq 4$",
+            "Donc : $\\boxed{x\\mapsto x^2-4x \\text{ n'est pas injective}}$",
+            "Les autres applications sont strictement monotones sur $\\mathbb{R}$, donc injectives"
+          ],
+          "misconceptions": {
+            "f": "$2x+|x|$ vaut $3x$ si $x\\ge0$ et $x$ si $x<0$ : elle est strictement croissante, donc injective."
+          },
+          "verify": "(x**2 - 4*x).subs(x, 0) == (x**2 - 4*x).subs(x, 4)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "p3-1-q3",
+          "capacites": [
+            "1bac.applications.c2",
+            "1bac.logique.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Pour démontrer qu'une application $f:E\\to F$ n'est pas injective, il suffit de :",
+          "options": [
+            {
+              "id": "a",
+              "text": "trouver un élément de $F$ sans antécédent"
+            },
+            {
+              "id": "b",
+              "text": "trouver $x\\neq y$ dans $E$ tels que $f(x)=f(y)$"
+            },
+            {
+              "id": "c",
+              "text": "trouver $x\\in E$ tel que $f(x)=0$"
+            },
+            {
+              "id": "d",
+              "text": "montrer que $f(E)\\neq F$"
+            },
+            {
+              "id": "e",
+              "text": "montrer que $f(x)\\neq f(y)$ pour certains $x\\neq y$"
+            },
+            {
+              "id": "f",
+              "text": "montrer que $E\\neq F$"
+            }
+          ],
+          "answer": "b",
+          "hint": "Écris la négation de « $(\\forall x,y\\in E) : f(x)=f(y)\\Rightarrow x=y$ ».",
+          "correction": [
+            "On a : $f$ non injective $\\iff (\\exists x,y\\in E) : f(x)=f(y) \\text{ et } x\\neq y$",
+            "Donc : $\\boxed{\\text{un contre-exemple suffit}}$"
+          ],
+          "misconceptions": {
+            "a": "Un élément sans antécédent montre que $f$ n'est pas surjective.",
+            "d": "$f(E)\\neq F$ veut dire « non surjective ».",
+            "e": "Deux images différentes ne contredisent pas l'injectivité."
+          },
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "p3-1-q4",
+          "capacites": [
+            "1bac.applications.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f(x)=x^2+2x$. Sur lequel de ces intervalles la restriction de $f$ est-elle injective ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$[-1;+\\infty[$"
+            },
+            {
+              "id": "b",
+              "text": "$[-2;+\\infty[$"
+            },
+            {
+              "id": "c",
+              "text": "$[-3;1]$"
+            },
+            {
+              "id": "d",
+              "text": "$\\mathbb{R}$"
+            },
+            {
+              "id": "e",
+              "text": "$]-\\infty;0]$"
+            },
+            {
+              "id": "f",
+              "text": "$[-2;0]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$f(x)=(x+1)^2-1$ : la courbe est symétrique par rapport à la droite $x=-1$.",
+          "correction": [
+            "Soient $x,y\\in[-1;+\\infty[$. On suppose que : $f(x)=f(y)$",
+            "$(x+1)^2-1=(y+1)^2-1 \\implies (x+1)^2=(y+1)^2 \\implies |x+1|=|y+1|$",
+            "Or : $x+1\\ge 0$ et $y+1\\ge 0$ $\\quad\\{x\\ge-1,\\ y\\ge-1\\}$",
+            "Alors : $x+1=y+1$, donc $x=y$",
+            "D'où : $\\boxed{\\text{la restriction de } f \\text{ à } [-1;+\\infty[ \\text{ est injective}}$",
+            "Pour les autres intervalles : $f(-2)=f(0)=0$ ou $f(-3)=f(1)=3$"
+          ],
+          "misconceptions": {
+            "b": "$-2$ et $0$ sont dans cet intervalle et $f(-2)=f(0)=0$.",
+            "c": "$f(-3)=f(1)=3$.",
+            "d": "$f(-2)=f(0)$.",
+            "e": "$-2$ et $0$ sont dans cet intervalle et $f(-2)=f(0)=0$.",
+            "f": "$f(-2)=f(0)=0$."
+          },
+          "verify": "(x**2 + 2*x).subs(x, -2) == (x**2 + 2*x).subs(x, 0) and solveset(diff(x**2 + 2*x, x) > 0, x, S.Reals) == Interval.open(-1, oo)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p3-1-m1",
+          "capacites": [
+            "1bac.applications.c2",
+            "1bac.logique.c3"
+          ],
+          "title": "Montrer qu'une application est injective",
+          "statement": "Soit $f:\\mathbb{R}^+\\to\\mathbb{R}$ définie par $f(x)=x+\\sqrt x$. Montrer que $f$ est injective.",
+          "method": [
+            "Soient $x,y\\in\\mathbb{R}^+$ ; on suppose que $f(x)=f(y)$.",
+            "Fais apparaître $\\sqrt x-\\sqrt y$ en facteur : $x-y=(\\sqrt x-\\sqrt y)(\\sqrt x+\\sqrt y)$.",
+            "Un produit est nul si et seulement si l'un des facteurs est nul : montre que l'autre facteur n'est jamais nul.",
+            "Conclus : $x=y$."
+          ],
+          "correction": [
+            "Soient $x,y\\in\\mathbb{R}^+$.",
+            "On suppose que : $f(x)=f(y)$",
+            "$x+\\sqrt x=y+\\sqrt y \\implies (x-y)+(\\sqrt x-\\sqrt y)=0$",
+            "$\\implies (\\sqrt x-\\sqrt y)(\\sqrt x+\\sqrt y)+(\\sqrt x-\\sqrt y)=0$ $\\quad\\{x-y=(\\sqrt x-\\sqrt y)(\\sqrt x+\\sqrt y)\\}$",
+            "$\\implies (\\sqrt x-\\sqrt y)(\\sqrt x+\\sqrt y+1)=0$",
+            "Or : $\\sqrt x+\\sqrt y+1\\ge 1>0$",
+            "Alors : $\\sqrt x=\\sqrt y$, donc $x=y$ $\\quad\\{x\\ge0,\\ y\\ge0\\}$",
+            "D'où : $\\boxed{f \\text{ est injective}}$"
+          ],
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
     },
     {
       "id": "p3-surjective",
       "number": 2,
       "title": "Application surjective",
-      "exercises": [],
-      "problems": []
+      "exercises": [
+        {
+          "id": "p3-2-q1",
+          "capacites": [
+            "1bac.applications.c2",
+            "1bac.logique.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Une application $f:E\\to F$ est surjective si et seulement si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f(E)\\subset F$"
+            },
+            {
+              "id": "b",
+              "text": "$f^{-1}(F)=E$"
+            },
+            {
+              "id": "c",
+              "text": "tout élément de $E$ a une image dans $F$"
+            },
+            {
+              "id": "d",
+              "text": "$(\\exists y\\in F)(\\forall x\\in E) : y\\neq f(x)$"
+            },
+            {
+              "id": "e",
+              "text": "$F\\subset E$"
+            },
+            {
+              "id": "f",
+              "text": "$f(E)=F$"
+            }
+          ],
+          "answer": "f",
+          "hint": "Surjective : tout élément de $F$ a AU MOINS un antécédent.",
+          "correction": [
+            "$f$ surjective $\\iff (\\forall y\\in F)(\\exists x\\in E) : y=f(x)$",
+            "$\\iff F\\subset f(E)$, et comme on a toujours $f(E)\\subset F$ :",
+            "$\\boxed{f \\text{ surjective} \\iff f(E)=F}$"
+          ],
+          "misconceptions": {
+            "a": "$f(E)\\subset F$ est vrai pour toute application de $E$ dans $F$.",
+            "b": "$f^{-1}(F)=E$ est toujours vrai.",
+            "c": "C'est la définition d'une application, pas de la surjectivité.",
+            "d": "C'est la négation : « $f$ n'est pas surjective »."
+          },
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "p3-2-q2",
+          "capacites": [
+            "1bac.applications.c2"
+          ],
+          "difficulty": "medium",
+          "question": "L'application $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x^2+1$ n'est pas surjective car :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f(1)=f(-1)$"
+            },
+            {
+              "id": "b",
+              "text": "$f$ n'est pas définie sur $\\mathbb{R}$"
+            },
+            {
+              "id": "c",
+              "text": "$f(0)=1$"
+            },
+            {
+              "id": "d",
+              "text": "$2$ n'a pas d'antécédent par $f$"
+            },
+            {
+              "id": "e",
+              "text": "$0$ n'a pas d'antécédent par $f$"
+            },
+            {
+              "id": "f",
+              "text": "$f$ est croissante sur $\\mathbb{R}^+$"
+            }
+          ],
+          "answer": "e",
+          "hint": "Cherche un réel $y$ tel que l'équation $x^2+1=y$ n'a pas de solution.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "$f(x)=0 \\iff x^2=-1$",
+            "Or : $x^2\\ge 0>-1$",
+            "Alors : $0\\in\\mathbb{R}$ n'a pas d'antécédent par $f$",
+            "Donc : $\\boxed{f \\text{ n'est pas surjective}}$"
+          ],
+          "misconceptions": {
+            "a": "$f(1)=f(-1)$ montre que $f$ n'est pas injective, pas qu'elle n'est pas surjective.",
+            "d": "$2=f(1)$ : $2$ a deux antécédents, $1$ et $-1$."
+          },
+          "verify": "solveset(x**2 + 1, x, S.Reals) == S.EmptySet",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "p3-2-q3",
+          "capacites": [
+            "1bac.applications.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Pour quel ensemble d'arrivée $F$ l'application $f:\\mathbb{R}\\to F$, $f(x)=4-x^2$ est-elle surjective ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\mathbb{R}$"
+            },
+            {
+              "id": "b",
+              "text": "$[4;+\\infty[$"
+            },
+            {
+              "id": "c",
+              "text": "$]-\\infty;4[$"
+            },
+            {
+              "id": "d",
+              "text": "$]-\\infty;4]$"
+            },
+            {
+              "id": "e",
+              "text": "$[0;4]$"
+            },
+            {
+              "id": "f",
+              "text": "$\\mathbb{R}^+$"
+            }
+          ],
+          "answer": "d",
+          "hint": "$f$ est surjective sur $F$ si $F=f(\\mathbb{R})$. Encadre $4-x^2$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On a : $x^2\\ge0$, alors $f(x)\\le 4$ ; donc $f(\\mathbb{R})\\subset]-\\infty;4]$",
+            "Soit $y\\le 4$ : $x=\\sqrt{4-y}$ vérifie $f(x)=4-(4-y)=y$ ; donc $]-\\infty;4]\\subset f(\\mathbb{R})$",
+            "Alors : $f(\\mathbb{R})=]-\\infty;4]$",
+            "Donc : $\\boxed{F=]-\\infty;4]}$"
+          ],
+          "misconceptions": {
+            "a": "$5$ n'a pas d'antécédent : $4-x^2=5$ donne $x^2=-1$.",
+            "c": "$4=f(0)$ est atteint.",
+            "e": "$-5=f(3)$ : les images négatives existent aussi."
+          },
+          "verify": "function_range(4 - x**2, x, S.Reals) == Interval(-oo, 4)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "p3-2-q4",
+          "capacites": [
+            "1bac.applications.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f:]3;+\\infty[\\to]2;+\\infty[$, $f(x)=\\dfrac{2x+1}{x-3}$. Pour $y\\in]2;+\\infty[$, la solution de $f(x)=y$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x=\\dfrac{3y-1}{y-2}$"
+            },
+            {
+              "id": "b",
+              "text": "$x=\\dfrac{y+1}{y-3}$"
+            },
+            {
+              "id": "c",
+              "text": "$x=\\dfrac{3y+1}{y-2}$"
+            },
+            {
+              "id": "d",
+              "text": "$x=\\dfrac{2y+1}{y-3}$"
+            },
+            {
+              "id": "e",
+              "text": "$x=\\dfrac{3y+1}{2-y}$"
+            },
+            {
+              "id": "f",
+              "text": "$x=\\dfrac{y-2}{3y+1}$"
+            }
+          ],
+          "answer": "c",
+          "hint": "Multiplie par $x-3\\neq0$, puis regroupe les termes en $x$.",
+          "correction": [
+            "Soit $x\\in]3;+\\infty[$.",
+            "$f(x)=y \\iff 2x+1=y(x-3)$ $\\quad\\{x-3\\neq0\\}$",
+            "$\\iff x(2-y)=-3y-1$",
+            "$\\iff x=\\dfrac{3y+1}{y-2}$ $\\quad\\{y\\neq2\\}$",
+            "On trouve : $\\boxed{x=\\dfrac{3y+1}{y-2}}$"
+          ],
+          "misconceptions": {
+            "a": "Attention au signe : $2x-yx=-3y-1$.",
+            "b": "Regroupe bien les termes en $x$ : $2x+1=yx-3y$ donne $x(2-y)=-3y-1$.",
+            "d": "Tu as remplacé $x$ par $y$ dans $f$ au lieu de résoudre $f(x)=y$.",
+            "e": "$x(2-y)=-(3y+1)$ donne $x=\\frac{3y+1}{y-2}$ : attention au signe."
+          },
+          "verify": "simplify(((2*x + 1)/(x - 3)).subs(x, (3*y + 1)/(y - 2)) - y) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p3-2-m1",
+          "capacites": [
+            "1bac.applications.c2",
+            "1bac.logique.c3"
+          ],
+          "title": "Montrer qu'une application est surjective",
+          "statement": "Soit $f:[2;+\\infty[\\to[-1;+\\infty[$ définie par $f(x)=x^2-4x+3$. Montrer que $f$ est surjective.",
+          "method": [
+            "▶ Étape 1 : vérifier que $f$ est à valeurs dans $[-1;+\\infty[$ (écris $f(x)=(x-2)^2-1$).",
+            "▶ Étape 2 : soit $y\\in[-1;+\\infty[$ ; cherche $x\\in[2;+\\infty[$ tel que $f(x)=y$ en résolvant l'équation.",
+            "Utilise $x-2\\ge0$ pour choisir la bonne racine, puis vérifie que $x\\in[2;+\\infty[$."
+          ],
+          "correction": [
+            "▶ Étape 1 : vérifier que $f$ est à valeurs dans $[-1;+\\infty[$",
+            "But : montrer que $f([2;+\\infty[)\\subset[-1;+\\infty[$",
+            "Soit $x\\in[2;+\\infty[$. On a : $f(x)=(x-2)^2-1$",
+            "Or : $(x-2)^2\\ge0$. Alors : $f(x)\\ge-1$",
+            "On en déduit : $\\boxed{f([2;+\\infty[)\\subset[-1;+\\infty[}$",
+            "▶ Étape 2 : montrer que tout $y\\in[-1;+\\infty[$ a un antécédent",
+            "Soit $y\\in[-1;+\\infty[$. Cherchons $x\\in[2;+\\infty[$ tel que $f(x)=y$.",
+            "$f(x)=y \\iff (x-2)^2=y+1 \\iff x-2=\\sqrt{y+1}$ $\\quad\\{x-2\\ge0 \\text{ et } y+1\\ge0\\}$",
+            "$\\iff x=2+\\sqrt{y+1}$",
+            "On trouve : $\\boxed{x=2+\\sqrt{y+1}}$",
+            "Alors : $f(x)=y$ $\\quad\\{\\text{lecture des } \\iff \\text{ de bas en haut}\\}$",
+            "On vérifie que $x\\in[2;+\\infty[$ : $\\sqrt{y+1}\\ge0$, donc $x\\ge2$",
+            "Ainsi : $(\\forall y\\ge-1)(\\exists x\\ge2) : f(x)=y$, d'où $\\boxed{f \\text{ est surjective}}$"
+          ],
+          "verify": "simplify(((x - 2)**2 - 1).subs(x, 2 + sqrt(y + 1)) - y) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
     },
     {
       "id": "p3-bijective",
       "number": 3,
       "title": "Application bijective, bijection réciproque",
-      "exercises": [],
-      "problems": []
+      "exercises": [
+        {
+          "id": "p3-3-q1",
+          "capacites": [
+            "1bac.applications.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Une application $f:E\\to F$ est bijective si et seulement si tout élément de $F$ admet :",
+          "options": [
+            {
+              "id": "a",
+              "text": "au moins un antécédent"
+            },
+            {
+              "id": "b",
+              "text": "exactement un antécédent"
+            },
+            {
+              "id": "c",
+              "text": "au plus un antécédent"
+            },
+            {
+              "id": "d",
+              "text": "une image dans $E$"
+            },
+            {
+              "id": "e",
+              "text": "au moins deux antécédents"
+            },
+            {
+              "id": "f",
+              "text": "un antécédent égal à lui-même"
+            }
+          ],
+          "answer": "b",
+          "hint": "Bijective = injective ET surjective.",
+          "correction": [
+            "Injective : au plus un antécédent ; surjective : au moins un antécédent",
+            "Donc : $\\boxed{f \\text{ bijective} \\iff (\\forall y\\in F)(\\exists! x\\in E) : y=f(x)}$"
+          ],
+          "misconceptions": {
+            "a": "« Au moins un » : c'est seulement « surjective ».",
+            "c": "« Au plus un » : c'est seulement « injective »."
+          },
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "p3-3-q2",
+          "capacites": [
+            "1bac.applications.c2"
+          ],
+          "difficulty": "medium",
+          "question": "L'application $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=5-2x$ est bijective. Sa bijection réciproque est définie par :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f^{-1}(y)=\\dfrac{5-y}{2}$"
+            },
+            {
+              "id": "b",
+              "text": "$f^{-1}(y)=\\dfrac{y-5}{2}$"
+            },
+            {
+              "id": "c",
+              "text": "$f^{-1}(y)=\\dfrac{1}{5-2y}$"
+            },
+            {
+              "id": "d",
+              "text": "$f^{-1}(y)=5+2y$"
+            },
+            {
+              "id": "e",
+              "text": "$f^{-1}(y)=\\dfrac{5+y}{2}$"
+            },
+            {
+              "id": "f",
+              "text": "$f^{-1}(y)=-2y+5$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Résous $f(x)=y$ d'inconnue $x$.",
+          "correction": [
+            "Soit $y\\in\\mathbb{R}$.",
+            "$f(x)=y \\iff 5-2x=y \\iff 2x=5-y \\iff x=\\dfrac{5-y}{2}$",
+            "Donc : $\\boxed{f^{-1}:\\mathbb{R}\\to\\mathbb{R},\\ y\\mapsto\\dfrac{5-y}{2}}$"
+          ],
+          "misconceptions": {
+            "b": "Erreur de signe : $5-2x=y$ donne $2x=5-y$.",
+            "c": "$f^{-1}$ n'est pas l'inverse $\\frac{1}{f}$ : on résout $f(x)=y$.",
+            "f": "C'est $f$ elle-même, écrite avec $y$."
+          },
+          "verify": "simplify((5 - 2*x).subs(x, (5 - y)/2) - y) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "p3-3-q3",
+          "capacites": [
+            "1bac.applications.c2"
+          ],
+          "difficulty": "medium",
+          "question": "L'application $f:[0;+\\infty[\\to[1;+\\infty[$, $f(x)=x^2+1$ est bijective. Alors $f^{-1}(y)=$",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\sqrt{y-1}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\sqrt y-1$"
+            },
+            {
+              "id": "c",
+              "text": "$y^2+1$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{1}{y^2+1}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\sqrt{y+1}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\sqrt{y-1}$"
+            }
+          ],
+          "answer": "f",
+          "hint": "Résous $x^2+1=y$ avec la condition $x\\ge0$.",
+          "correction": [
+            "Soit $y\\in[1;+\\infty[$.",
+            "$f(x)=y \\iff x^2=y-1 \\iff x=\\sqrt{y-1}$ $\\quad\\{x\\ge0 \\text{ et } y-1\\ge0\\}$",
+            "Donc : $\\boxed{f^{-1}(y)=\\sqrt{y-1}}$"
+          ],
+          "misconceptions": {
+            "a": "$x\\in[0;+\\infty[$ : on garde la racine positive.",
+            "b": "$\\sqrt{y-1}\\neq\\sqrt y-1$ : on résout $x^2=y-1$.",
+            "c": "C'est $f(y)$, pas $f^{-1}(y)$."
+          },
+          "verify": "simplify((x**2 + 1).subs(x, sqrt(y - 1)) - y) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "p3-3-q4",
+          "capacites": [
+            "1bac.applications.c2"
+          ],
+          "difficulty": "hard",
+          "question": "On admet que $f:]3;+\\infty[\\to]2;+\\infty[$, $f(x)=\\dfrac{2x+1}{x-3}$ est bijective et que $f^{-1}(y)=\\dfrac{3y+1}{y-2}$. La solution dans $]3;+\\infty[$ de l'équation $\\dfrac{2x+1}{x-3}=5$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$4$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{2}{3}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{3}{16}$"
+            },
+            {
+              "id": "d",
+              "text": "$-\\dfrac{16}{3}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{16}{3}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{11}{2}$"
+            }
+          ],
+          "answer": "e",
+          "hint": "$f(x)=5 \\iff x=f^{-1}(5)$, car $5\\in]2;+\\infty[$ et $f$ est bijective.",
+          "correction": [
+            "Soit $x\\in]3;+\\infty[$.",
+            "$\\dfrac{2x+1}{x-3}=5 \\iff f(x)=5$",
+            "$\\iff x=f^{-1}(5)$ $\\quad\\{5\\in]2;+\\infty[ \\text{ et } f \\text{ bijective}\\}$",
+            "$\\iff x=\\dfrac{3\\times5+1}{5-2}=\\dfrac{16}{3}$",
+            "Donc : $\\boxed{S=\\left\\{\\tfrac{16}{3}\\right\\}}$"
+          ],
+          "misconceptions": {
+            "a": "$f(4)=9\\neq5$ : vérifie ta réponse dans l'équation.",
+            "c": "$\\frac{16}{3}$ et non son inverse : $f^{-1}(5)=\\frac{16}{3}$.",
+            "d": "$-\\frac{16}{3}\\notin]3;+\\infty[$.",
+            "f": "$\\frac{11}{2}=f(5)$ : on cherche $f^{-1}(5)$, pas $f(5)$."
+          },
+          "verify": "solveset((2*x + 1)/(x - 3) - 5, x, Interval.open(3, oo)) == FiniteSet(Rational(16, 3))",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p3-3-m1",
+          "capacites": [
+            "1bac.applications.c2",
+            "1bac.logique.c3"
+          ],
+          "title": "Montrer qu'une application est bijective et déterminer sa réciproque",
+          "statement": "Soit $f:]-\\infty;0]\\to]0;1]$ définie par $f(x)=\\dfrac{1}{1+x^2}$. Montrer que $f$ est bijective, puis déterminer $f^{-1}$.",
+          "method": [
+            "▶ Étape 1 : vérifier que $f$ est à valeurs dans $]0;1]$ (encadre $1+x^2$).",
+            "▶ Étape 2 : pour $y\\in]0;1]$, résous $f(x)=y$ dans $]-\\infty;0]$ et montre qu'il y a une UNIQUE solution.",
+            "Utilise $x\\le0$ pour choisir le signe de la racine ; l'unique solution donne $f^{-1}(y)$."
+          ],
+          "correction": [
+            "▶ Étape 1 : vérifier que $f$ est à valeurs dans $]0;1]$",
+            "But : montrer que $f(]-\\infty;0])\\subset]0;1]$",
+            "Soit $x\\in]-\\infty;0]$. On a : $1+x^2\\ge 1$",
+            "Alors : $0<\\dfrac{1}{1+x^2}\\le 1$",
+            "On en déduit : $\\boxed{f(]-\\infty;0])\\subset]0;1]}$",
+            "▶ Étape 2 : montrer que tout $y\\in]0;1]$ a un unique antécédent",
+            "Soit $y\\in]0;1]$. Cherchons $x\\in]-\\infty;0]$ tel que $f(x)=y$.",
+            "$f(x)=y \\iff 1+x^2=\\dfrac1y \\iff x^2=\\dfrac{1-y}{y}$ $\\quad\\{y\\neq0\\}$",
+            "$\\iff x=-\\sqrt{\\dfrac{1-y}{y}}$ $\\quad\\{x\\le0 \\text{ et } \\tfrac{1-y}{y}\\ge0 \\text{ car } 0<y\\le1\\}$",
+            "On trouve : $\\boxed{x=-\\sqrt{\\dfrac{1-y}{y}}}$",
+            "Alors : $f(x)=y$ $\\quad\\{\\text{lecture des } \\iff \\text{ de bas en haut}\\}$ et $x\\le0$",
+            "Par suite : chaque $y\\in]0;1]$ admet un unique antécédent dans $]-\\infty;0]$.",
+            "Donc : $f$ est bijective et $\\boxed{f^{-1}:]0;1]\\to]-\\infty;0],\\ y\\mapsto-\\sqrt{\\dfrac{1-y}{y}}}$"
+          ],
+          "verify": "simplify((1/(1 + x**2)).subs(x, -sqrt((1 - y)/y)) - y) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
     }
   ]
 }

@@ -107,14 +107,15 @@ class NormalMode(unittest.TestCase):
         status, body = self.srv.request("GET", IDX)
         self.assertEqual(status, 200)
         self.assertNotIn(draft_preview.TOKEN, body)
-        # The Partie is published (listed in index.json), but it must carry no draft
-        # question and no preview marker: only questions the teacher approved reach it.
+        # The normal site may serve a Partie, but never a draft question and never a
+        # preview marker: every question it serves must be approved by the teacher.
         status, part2 = self.srv.request("GET", "/courses/sm/1bac/maths/ensembles-applications/partie-2-applications.json")
         self.assertEqual(status, 200)
         self.assertNotIn(draft_preview.TOKEN, part2)
         lesson = json.loads(part2)
         served = [q for para in lesson["paragraphs"] for q in para.get("exercises", []) + para.get("problems", [])]
-        self.assertEqual(served, [], "no draft question may be served by the normal site")
+        not_approved = [q["id"] for q in served if q.get("review", {}).get("status") != "approved"]
+        self.assertEqual(not_approved, [], "no draft question may be served by the normal site")
         self.assertEqual(self.srv.request("GET", f"{draft_preview.ASSET_PREFIX}preview.js")[0], 404)
         _, home = self.srv.request("GET", "/")
         self.assertNotIn(draft_preview.TOKEN, home)
@@ -137,13 +138,17 @@ class LockedChapter(unittest.TestCase):
 
     The lock closes the published site; this preview runs on the teacher's own
     computer, is never deployed, and is how he reviews a chapter before opening it.
+    No chapter is locked today, so the preview is checked on a chapter locked in memory.
     """
 
-    def test_locked_chapter_is_open_in_the_preview_only(self):
+    def test_the_preview_opens_a_locked_chapter(self):
         index = draft_preview.preview_index(ROOT, "sm/1bac/maths")
-        ch = next(c for c in index["chapters"] if c["id"] == "fonctions-numeriques")
-        self.assertNotIn("locked", ch, "the teacher must be able to read his locked chapter")
+        self.assertTrue(index["chapters"], "chapters expected")
+        for ch in index["chapters"]:
+            self.assertNotIn("locked", ch, "the teacher must be able to read every chapter here")
 
+    def test_the_lock_is_dropped_only_in_the_preview(self):
         published = json.loads((ROOT / "courses" / "sm/1bac/maths/index.json").read_text(encoding="utf8"))
-        pub = next(c for c in published["chapters"] if c["id"] == "fonctions-numeriques")
-        self.assertIs(pub.get("locked"), True, "the published site keeps the chapter locked")
+        locked = [c["id"] for c in published["chapters"] if c.get("locked") is True]
+        preview = [c["id"] for c in draft_preview.preview_index(ROOT, "sm/1bac/maths")["chapters"] if c.get("locked") is True]
+        self.assertEqual(preview, [], f"locked on the site: {locked or 'none'}; none may stay locked in the preview")

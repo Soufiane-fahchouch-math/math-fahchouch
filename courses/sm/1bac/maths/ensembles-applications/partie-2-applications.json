@@ -24,21 +24,854 @@
       "id": "p2-notion",
       "number": 1,
       "title": "Notion d'application, égalité, restriction et prolongement",
-      "exercises": []
+      "exercises": [
+        {
+          "id": "p2-1-q1",
+          "capacites": [
+            "1bac.logique.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Laquelle de ces formules définit une application de $\\mathbb{R}$ dans $\\mathbb{R}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto\\dfrac{1}{x-2}$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto\\sqrt{x-1}$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto\\dfrac{x}{x^2-9}$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto x^2-5x$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto\\sqrt{4-x^2}$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto\\tan x$"
+            }
+          ],
+          "answer": "d",
+          "hint": "Une application de $\\mathbb{R}$ dans $\\mathbb{R}$ associe à CHAQUE réel une image réelle unique : cherche une valeur interdite.",
+          "correction": [
+            "Pour tout $x\\in\\mathbb{R}$, $x^2-5x$ existe et est unique",
+            "Les autres formules ne sont pas définies partout : $x=2$, $x<1$, $x=\\pm3$, $|x|>2$, $x=\\frac{\\pi}{2}$",
+            "Donc : $\\boxed{x\\mapsto x^2-5x \\text{ est une application de } \\mathbb{R} \\text{ dans } \\mathbb{R}}$"
+          ],
+          "misconceptions": {
+            "a": "$2$ n'a pas d'image : on divise par $0$.",
+            "b": "$0$ n'a pas d'image : $\\sqrt{-1}$ n'existe pas.",
+            "c": "$3$ et $-3$ n'ont pas d'image.",
+            "e": "$3$ n'a pas d'image : $4-9<0$.",
+            "f": "$\\frac{\\pi}{2}$ n'a pas d'image."
+          },
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          },
+          "verify": "continuous_domain(x**2 - 5*x, x, S.Reals) == S.Reals and continuous_domain(1/(x - 2), x, S.Reals) != S.Reals and continuous_domain(sqrt(x - 1), x, S.Reals) != S.Reals and continuous_domain(x/(x**2 - 9), x, S.Reals) != S.Reals and continuous_domain(sqrt(4 - x**2), x, S.Reals) != S.Reals and continuous_domain(tan(x), x, S.Reals) != S.Reals"
+        },
+        {
+          "id": "p2-1-q2",
+          "capacites": [
+            "1bac.logique.c1"
+          ],
+          "difficulty": "medium",
+          "question": "On considère $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=(x+1)^2-(x-1)^2$ ; $g:\\mathbb{R}\\to\\mathbb{R}$, $g(x)=4x$ et $h:\\mathbb{R}^+\\to\\mathbb{R}$, $h(x)=4x$. Quelle affirmation est vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f=g=h$"
+            },
+            {
+              "id": "b",
+              "text": "$f=h$ et $f\\neq g$"
+            },
+            {
+              "id": "c",
+              "text": "$f=g$ et $f\\neq h$"
+            },
+            {
+              "id": "d",
+              "text": "$f\\neq g$"
+            },
+            {
+              "id": "e",
+              "text": "$g=h$"
+            },
+            {
+              "id": "f",
+              "text": "aucune n'est égale à une autre"
+            }
+          ],
+          "answer": "c",
+          "hint": "Deux applications sont égales si elles ont le même ensemble de départ, le même ensemble d'arrivée et la même expression.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "On a : $f(x)=(x^2+2x+1)-(x^2-2x+1)=4x=g(x)$",
+            "Or : $f$ et $g$ ont le même ensemble de départ $\\mathbb{R}$ et le même ensemble d'arrivée $\\mathbb{R}$",
+            "Donc : $f=g$",
+            "On a : $h$ a pour ensemble de départ $\\mathbb{R}^+\\neq\\mathbb{R}$ $\\quad\\{\\text{ensembles de départ différents}\\}$",
+            "D'où : $\\boxed{f=g \\text{ et } f\\neq h}$"
+          ],
+          "misconceptions": {
+            "a": "$h$ n'a pas le même ensemble de départ : $\\mathbb{R}^+\\neq\\mathbb{R}$.",
+            "b": "Développe : $(x+1)^2-(x-1)^2=4x$, donc $f$ et $g$ ont la même expression.",
+            "d": "Développe : $(x+1)^2-(x-1)^2=4x$.",
+            "e": "Même expression ne suffit pas : $g$ et $h$ n'ont pas le même ensemble de départ.",
+            "f": "Développe : $f(x)=4x=g(x)$, donc $f$ et $g$ sont égales."
+          },
+          "verify": "expand((x + 1)**2 - (x - 1)**2 - 4*x) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "p2-1-q3",
+          "capacites": [
+            "1bac.logique.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=|2x-4|+x$. L'expression de la restriction $g$ de $f$ à $]-\\infty;2]$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$g(x)=3x-4$"
+            },
+            {
+              "id": "b",
+              "text": "$g(x)=4-x$"
+            },
+            {
+              "id": "c",
+              "text": "$g(x)=x+4$"
+            },
+            {
+              "id": "d",
+              "text": "$g(x)=4-3x$"
+            },
+            {
+              "id": "e",
+              "text": "$g(x)=-x-4$"
+            },
+            {
+              "id": "f",
+              "text": "$g(x)=3x+4$"
+            }
+          ],
+          "answer": "b",
+          "hint": "Pour $x\\le 2$, quel est le signe de $2x-4$ ?",
+          "correction": [
+            "Soit $x\\in]-\\infty;2]$.",
+            "On a : $g(x)=f(x)=|2x-4|+x$",
+            "On a : $x\\le 2$, alors $2x-4\\le 0$",
+            "Donc : $|2x-4|=4-2x$",
+            "Par suite : $g(x)=4-2x+x=4-x$",
+            "On en déduit : $\\boxed{g:]-\\infty;2]\\to\\mathbb{R},\\ x\\mapsto 4-x}$"
+          ],
+          "misconceptions": {
+            "a": "Pour $x\\le 2$, $2x-4\\le 0$ : $|2x-4|=4-2x$, pas $2x-4$.",
+            "d": "Attention au signe : $4-2x+x=4-x$, pas $4-3x$.",
+            "c": "Le signe est faux : pour $x\\le2$, $|2x-4|=4-2x$, donc $x$ s'ajoute avec $+$ et non $4+x$.",
+            "e": "Tu as pris $|2x-4|=-2x-4$ : $-(2x-4)=-2x+4$.",
+            "f": "Ce serait pour $x\\ge2$ ; ici $2x-4\\le0$."
+          },
+          "verify": "FiniteSet(*[Abs(2*t - 4) + t - (4 - t) for t in [-5, -1, 0, 1, 2]]) == FiniteSet(0)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "p2-1-q4",
+          "capacites": [
+            "1bac.logique.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f:\\mathbb{R}\\setminus\\{-2\\}\\to\\mathbb{R}$, $f(x)=\\dfrac{x^2+5x+6}{x+2}$. Quelle application $h:\\mathbb{R}\\to\\mathbb{R}$ est un prolongement de $f$ à $\\mathbb{R}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$h(x)=x+3$"
+            },
+            {
+              "id": "b",
+              "text": "$h(x)=x+2$"
+            },
+            {
+              "id": "c",
+              "text": "$h(x)=x-3$"
+            },
+            {
+              "id": "d",
+              "text": "$h(x)=x^2+5x+6$"
+            },
+            {
+              "id": "e",
+              "text": "$h(x)=x+6$"
+            },
+            {
+              "id": "f",
+              "text": "$h(x)=3x+3$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Factorise $x^2+5x+6$ (une racine est $-2$), puis simplifie pour $x\\neq-2$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}\\setminus\\{-2\\}$.",
+            "On a : $f(x)=\\dfrac{(x+2)(x+3)}{x+2}=x+3$ $\\quad\\{x\\neq-2\\}$",
+            "Soit $h:\\mathbb{R}\\to\\mathbb{R},\\ x\\mapsto x+3$",
+            "On a : $\\mathbb{R}\\setminus\\{-2\\}\\subset\\mathbb{R}$ et $h(x)=f(x)$ pour tout $x\\in\\mathbb{R}\\setminus\\{-2\\}$",
+            "Donc : $\\boxed{h \\text{ est un prolongement de } f \\text{ à } \\mathbb{R}}$"
+          ],
+          "misconceptions": {
+            "b": "$x^2+5x+6=(x+2)(x+3)$ : après simplification il reste $x+3$.",
+            "d": "On a oublié de diviser par $x+2$ : $h(1)=12$ mais $f(1)=4$.",
+            "c": "Après simplification il reste $x+3$ : le signe de $3$ est $+$.",
+            "e": "$6=2\times3$ est le produit des racines, pas ce qui reste après simplification.",
+            "f": "Pour $x\neq-2$, $f(x)=x+3$ : le coefficient de $x$ est $1$."
+          },
+          "verify": "cancel((x**2 + 5*x + 6)/(x + 2)) == x + 3",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
     },
     {
       "id": "p2-image-directe",
       "number": 2,
       "title": "Image directe d'une partie",
-      "exercises": [],
-      "problems": []
+      "exercises": [
+        {
+          "id": "p2-2-q1",
+          "capacites": [
+            "1bac.applications.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=3x-1$ et $A=\\{0;1;2\\}$. Déterminer $f(A)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\{0;1;2\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\{-1;5\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\{1;4;7\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\{-1;2\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\{2;5;8\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\{-1;2;5\\}$"
+            }
+          ],
+          "answer": "f",
+          "hint": "$f(A)$ est l'ensemble des images des éléments de $A$ : calcule $f(0)$, $f(1)$, $f(2)$.",
+          "correction": [
+            "On a : $f(0)=-1$, $f(1)=2$, $f(2)=5$",
+            "Donc : $\\boxed{f(A)=\\{-1;2;5\\}}$"
+          ],
+          "misconceptions": {
+            "a": "$f(A)$ contient les images, pas les éléments de $A$.",
+            "b": "Tu as oublié l'image de $1$ : $f(1)=2$.",
+            "c": "Ce sont les images par $x\\mapsto3x+1$ : attention au signe.",
+            "d": "Tu as calculé $f(x)=3x+1$ : $f(0)=-1$, pas $1$.",
+            "e": "Tu as ajouté $1$ au lieu de le retrancher : $f(0)=-1$."
+          },
+          "verify": "imageset(Lambda(x, 3*x - 1), FiniteSet(0, 1, 2)) == FiniteSet(-1, 2, 5)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "p2-2-q2",
+          "capacites": [
+            "1bac.applications.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x^2-4x$. Déterminer $f([1;4])$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$[-3;0]$"
+            },
+            {
+              "id": "b",
+              "text": "$[-4;-3]$"
+            },
+            {
+              "id": "c",
+              "text": "$[1;4]$"
+            },
+            {
+              "id": "d",
+              "text": "$[-4;+\\infty[$"
+            },
+            {
+              "id": "e",
+              "text": "$[-4;0]$"
+            },
+            {
+              "id": "f",
+              "text": "$\\{-3;0\\}$"
+            }
+          ],
+          "answer": "e",
+          "hint": "Écris $f(x)=(x-2)^2-4$ ; attention, $2\\in[1;4]$.",
+          "correction": [
+            "Soit $x\\in[1;4]$.",
+            "On a : $f(x)=(x-2)^2-4$ et $-1\\le x-2\\le 2$",
+            "Alors : $0\\le (x-2)^2\\le 4$, donc $-4\\le f(x)\\le 0$ $\\quad\\{\\text{d'où } f([1;4])\\subset[-4;0]\\}$",
+            "Réciproquement, soit $y\\in[-4;0]$ : $x=2+\\sqrt{y+4}$ vérifie $x\\in[2;4]\\subset[1;4]$ et $f(x)=y$",
+            "Donc : $\\boxed{f([1;4])=[-4;0]}$"
+          ],
+          "misconceptions": {
+            "a": "Ce n'est pas $[f(1);f(4)]$ : $f$ n'est pas monotone sur $[1;4]$, son minimum $-4$ est atteint en $2$.",
+            "b": "$f(4)=0$ : le maximum est $0$.",
+            "f": "On n'obtient pas seulement $f(1)$ et $f(4)$ : toutes les images des réels de $[1;4]$.",
+            "c": "$[1;4]$ est l'intervalle de départ $A$, pas $f(A)$.",
+            "d": "$f(4)=0$ : les images sont majorées, ce n'est pas $[-4;+\\infty[$."
+          },
+          "verify": "function_range(x**2 - 4*x, x, Interval(1, 4)) == Interval(-4, 0)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "p2-2-q3",
+          "capacites": [
+            "1bac.applications.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=(x+1)^2$. Déterminer $f([-3;0])$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$[1;4]$"
+            },
+            {
+              "id": "b",
+              "text": "$[0;1]$"
+            },
+            {
+              "id": "c",
+              "text": "$[-2;1]$"
+            },
+            {
+              "id": "d",
+              "text": "$[0;4]$"
+            },
+            {
+              "id": "e",
+              "text": "$[0;9]$"
+            },
+            {
+              "id": "f",
+              "text": "$]0;4]$"
+            }
+          ],
+          "answer": "d",
+          "hint": "Encadre d'abord $x+1$ pour $x\\in[-3;0]$ ; attention, $x+1$ change de signe.",
+          "correction": [
+            "Soit $x\\in[-3;0]$.",
+            "On a : $-2\\le x+1\\le 1$",
+            "Alors : $0\\le (x+1)^2\\le 4$ $\\quad\\{(x+1)^2\\le\\max(4;1)\\}$",
+            "Donc : $f([-3;0])\\subset[0;4]$",
+            "Réciproquement : tout $y\\in[0;4]$ a pour antécédent $x=-1-\\sqrt y\\in[-3;-1]$",
+            "D'où : $\\boxed{f([-3;0])=[0;4]}$"
+          ],
+          "misconceptions": {
+            "a": "$[f(0);f(-3)]=[1;4]$ oublie que $f(-1)=0$ : on ne peut pas élever au carré un encadrement qui contient $0$.",
+            "c": "$[-2;1]$ est l'encadrement de $x+1$, pas de $(x+1)^2$.",
+            "f": "$0=f(-1)$ est atteint : $0\\in f([-3;0])$.",
+            "b": "Tu as calculé $f([-1;0])$ seulement ; $f(-3)=4$ est aussi atteint.",
+            "e": "$9=(-3)^2$ : on élève $-3$ au carré, mais $f(-3)=(-3+1)^2=4$."
+          },
+          "verify": "function_range((x + 1)**2, x, Interval(-3, 0)) == Interval(0, 4)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "p2-2-q4",
+          "capacites": [
+            "1bac.applications.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=\\dfrac{2x}{x^2+1}$. Déterminer $f(\\mathbb{R})$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\mathbb{R}$"
+            },
+            {
+              "id": "b",
+              "text": "$]-1;1[$"
+            },
+            {
+              "id": "c",
+              "text": "$[-1;1]$"
+            },
+            {
+              "id": "d",
+              "text": "$[0;1]$"
+            },
+            {
+              "id": "e",
+              "text": "$[-2;2]$"
+            },
+            {
+              "id": "f",
+              "text": "$\\mathbb{R}\\setminus\\{0\\}$"
+            }
+          ],
+          "answer": "c",
+          "hint": "Calcule $1-f(x)$ et $1+f(x)$ sous forme de carrés, puis cherche les antécédents de $1$ et $-1$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "On a : $1-f(x)=\\dfrac{(x-1)^2}{x^2+1}\\ge 0$ et $1+f(x)=\\dfrac{(x+1)^2}{x^2+1}\\ge 0$",
+            "Alors : $-1\\le f(x)\\le 1$, donc $f(\\mathbb{R})\\subset[-1;1]$",
+            "Réciproquement, soit $y\\in[-1;1]$ : $f(x)=y \\iff yx^2-2x+y=0$, qui a une solution réelle car $\\Delta'=1-y^2\\ge 0$ ($x=0$ si $y=0$)",
+            "Donc : $\\boxed{f(\\mathbb{R})=[-1;1]}$"
+          ],
+          "misconceptions": {
+            "a": "$f(x)\\le 1$ pour tout $x$ car $1-f(x)=\\frac{(x-1)^2}{x^2+1}\\ge0$.",
+            "b": "$1=f(1)$ et $-1=f(-1)$ sont atteints.",
+            "d": "$f(-1)=-1$ : les images négatives existent.",
+            "f": "$0=f(0)$.",
+            "e": "$f(1)=1$ est le maximum : $2x\\le x^2+1$ car $(x-1)^2\\ge0$."
+          },
+          "verify": "function_range(2*x/(x**2 + 1), x, S.Reals) == Interval(-1, 1)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "p2-2-q5",
+          "capacites": [
+            "1bac.applications.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f:\\mathbb{R}\to\\mathbb{R}$, $f(x)=x^2$, $A=[-2;0]$ et $B=[0;2]$. Quelle ligne donne correctement $f(A\\cap B)$ et $f(A)\\cap f(B)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f(A\\cap B)=\\{0\\}$ et $f(A)\\cap f(B)=\\{0\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$f(A\\cap B)=[0;4]$ et $f(A)\\cap f(B)=\\{0\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$f(A\\cap B)=\\emptyset$ et $f(A)\\cap f(B)=[0;4]$"
+            },
+            {
+              "id": "d",
+              "text": "$f(A\\cap B)=[0;4]$ et $f(A)\\cap f(B)=[0;4]$"
+            },
+            {
+              "id": "e",
+              "text": "$f(A\\cap B)=\\{0\\}$ et $f(A)\\cap f(B)=[0;4]$"
+            },
+            {
+              "id": "f",
+              "text": "$f(A\\cap B)=\\{0;4\\}$ et $f(A)\\cap f(B)=[0;4]$"
+            }
+          ],
+          "answer": "e",
+          "hint": "Calcule d'abord $A\\cap B$, puis $f(A)$ et $f(B)$ séparément.",
+          "correction": [
+            "On a : $A\\cap B=[-2;0]\\cap[0;2]=\\{0\\}$",
+            "Alors : $f(A\\cap B)=\\{f(0)\\}=\\{0\\}$",
+            "Soit $x\\in[-2;0]$ : $0\\le x^2\\le 4$, et tout $y\\in[0;4]$ a l'antécédent $-\\sqrt y\\in[-2;0]$. Donc $f(A)=[0;4]$",
+            "De même, avec l'antécédent $\\sqrt y\\in[0;2]$ : $f(B)=[0;4]$",
+            "Alors : $f(A)\\cap f(B)=[0;4]$",
+            "Donc : $\boxed{f(A\\cap B)=\\{0\\} \text{ et } f(A)\\cap f(B)=[0;4]}$ $\\quad\\{\text{ici } f(A\\cap B)\neq f(A)\\cap f(B)\\}$"
+          ],
+          "misconceptions": {
+            "a": "Tu as supposé $f(A)\\cap f(B)=f(A\\cap B)$ : $f(-2)=f(2)=4$ donne des éléments communs à $f(A)$ et $f(B)$ sans antécédent commun.",
+            "b": "Tu as inversé les deux ensembles.",
+            "c": "$A\\cap B=\\{0\\}$ n'est pas vide : $f(A\\cap B)=\\{0\\}$.",
+            "d": "$f(A\\cap B)$ est l'image de $\\{0\\}$ seulement, pas de $[-2;2]$.",
+            "f": "$A\\cap B=\\{0\\}$ : on ne prend l'image que de $0$."
+          },
+          "verify": "imageset(Lambda(x, x**2), Intersection(Interval(-2, 0), Interval(0, 2))) == FiniteSet(0) and Intersection(function_range(x**2, x, Interval(-2, 0)), function_range(x**2, x, Interval(0, 2))) == Interval(0, 4)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p2-2-m1",
+          "capacites": [
+            "1bac.applications.c1",
+            "1bac.logique.c3"
+          ],
+          "title": "Déterminer une image directe (double inclusion)",
+          "statement": "Soit $f:\\mathbb{R}\\setminus\\{-1\\}\\to\\mathbb{R}$, $f(x)=\\dfrac{x}{x+1}$. Déterminer $f([0;2])$.",
+          "method": [
+            "▶ Étape 1 : encadrer $f(x)$ pour $x\\in[0;2]$, pour obtenir un ensemble qui contient $f([0;2])$. Écris $f(x)=1-\\dfrac{1}{x+1}$.",
+            "▶ Étape 2 : montrer que tout $y$ de cet ensemble a un antécédent dans $[0;2]$ : on résout $f(x)=y$ d'inconnue $x$.",
+            "On vérifie que la solution trouvée appartient à $[0;2]$, puis on conclut par double inclusion."
+          ],
+          "correction": [
+            "▶ Étape 1 : encadrer $f(x)$",
+            "But : trouver un ensemble qui contient $f([0;2])$",
+            "Soit $x\\in[0;2]$.",
+            "On a : $f(x)=\\dfrac{x+1-1}{x+1}=1-\\dfrac{1}{x+1}$",
+            "$0\\le x\\le 2 \\implies 1\\le x+1\\le 3 \\implies \\dfrac13\\le\\dfrac{1}{x+1}\\le 1 \\implies 0\\le f(x)\\le\\dfrac23$",
+            "On en déduit : $\\boxed{f([0;2])\\subset\\left[0;\\tfrac23\\right]}$",
+            "▶ Étape 2 : montrer que tout $y\\in\\left[0;\\tfrac23\\right]$ a un antécédent dans $[0;2]$",
+            "Soit $y\\in\\left[0;\\tfrac23\\right]$. Cherchons $x\\in[0;2]$ tel que $f(x)=y$.",
+            "$f(x)=y \\iff x=y(x+1) \\iff x(1-y)=y \\iff x=\\dfrac{y}{1-y}$ $\\quad\\{y\\neq1\\}$",
+            "On trouve : $\\boxed{x=\\dfrac{y}{1-y}}$",
+            "Alors : $f(x)=y$ $\\quad\\{\\text{lecture des } \\iff \\text{ de bas en haut}\\}$",
+            "On vérifie que $x\\in[0;2]$ : $y\\ge0$ et $1-y>0$, donc $x\\ge0$ ; et $\\dfrac{y}{1-y}\\le 2 \\iff y\\le 2-2y \\iff y\\le\\dfrac23$ $\\quad\\{\\text{vrai}\\}$",
+            "Donc : $\\left[0;\\tfrac23\\right]\\subset f([0;2])$",
+            "D'où : $\\boxed{f([0;2])=\\left[0;\\tfrac23\\right]}$"
+          ],
+          "verify": "function_range(x/(x + 1), x, Interval(0, 2)) == Interval(0, Rational(2, 3))",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
     },
     {
       "id": "p2-image-reciproque",
       "number": 3,
       "title": "Image réciproque d'une partie",
-      "exercises": [],
-      "problems": []
+      "exercises": [
+        {
+          "id": "p2-3-q1",
+          "capacites": [
+            "1bac.applications.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=2x+1$. Déterminer $f^{-1}(\\{5\\})$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\{11\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\{2\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\{3\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\emptyset$"
+            },
+            {
+              "id": "e",
+              "text": "$\\{-2;2\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\{5\\}$"
+            }
+          ],
+          "answer": "b",
+          "hint": "$x\\in f^{-1}(\\{5\\}) \\iff f(x)=5$ : résous cette équation.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "$x\\in f^{-1}(\\{5\\}) \\iff f(x)=5 \\iff 2x+1=5 \\iff x=2$",
+            "Donc : $\\boxed{f^{-1}(\\{5\\})=\\{2\\}}$"
+          ],
+          "misconceptions": {
+            "a": "$11=f(5)$ : tu as calculé l'image de $5$, pas ses antécédents.",
+            "c": "$2x+1=5$ donne $2x=4$, donc $x=2$.",
+            "f": "$f^{-1}(\\{5\\})$ contient les antécédents de $5$, pas $5$ lui-même."
+          },
+          "verify": "solveset(2*x + 1 - 5, x, S.Reals) == FiniteSet(2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "p2-3-q2",
+          "capacites": [
+            "1bac.applications.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x^2$. Déterminer $f^{-1}([1;9])$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$[-3;-1]\\cup[1;3]$"
+            },
+            {
+              "id": "b",
+              "text": "$[1;3]$"
+            },
+            {
+              "id": "c",
+              "text": "$[1;81]$"
+            },
+            {
+              "id": "d",
+              "text": "$[-3;3]$"
+            },
+            {
+              "id": "e",
+              "text": "$[-1;1]$"
+            },
+            {
+              "id": "f",
+              "text": "$[-3;-1]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$x\\in f^{-1}([1;9]) \\iff 1\\le x^2\\le 9 \\iff 1\\le|x|\\le 3$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "$x\\in f^{-1}([1;9]) \\iff 1\\le x^2\\le 9$ $\\quad\\{f(x)=x^2\\}$",
+            "$\\iff 1\\le|x|\\le 3$ $\\quad\\{\\sqrt{x^2}=|x|\\}$",
+            "$\\iff -3\\le x\\le -1 \\text{ ou } 1\\le x\\le 3$",
+            "Alors : $\\boxed{f^{-1}([1;9])=[-3;-1]\\cup[1;3]}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as oublié les négatifs : $f(-2)=4\\in[1;9]$.",
+            "c": "$[1;81]=f([1;9])$ : c'est l'image directe, pas l'image réciproque.",
+            "d": "$0\\in[-3;3]$ mais $f(0)=0\\notin[1;9]$.",
+            "f": "Tu as oublié les positifs : $f(2)=4\\in[1;9]$."
+          },
+          "verify": "Intersection(solveset(x**2 >= 1, x, S.Reals), solveset(x**2 <= 9, x, S.Reals)) == Union(Interval(-3, -1), Interval(1, 3))",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "p2-3-q3",
+          "capacites": [
+            "1bac.applications.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x^2+2x$. Déterminer $f^{-1}(\\{-2\\})$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\{-1\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\{0;-2\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\{-2\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\{1\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\mathbb{R}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\emptyset$"
+            }
+          ],
+          "answer": "f",
+          "hint": "Résous $x^2+2x=-2$ ; écris $x^2+2x=(x+1)^2-1$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "$x\\in f^{-1}(\\{-2\\}) \\iff x^2+2x=-2 \\iff (x+1)^2=-1$",
+            "Or : $(x+1)^2\\ge 0>-1$",
+            "Alors : l'équation n'a pas de solution, $-2$ n'a pas d'antécédent",
+            "Donc : $\\boxed{f^{-1}(\\{-2\\})=\\emptyset}$"
+          ],
+          "misconceptions": {
+            "a": "$f(-1)=-1$, pas $-2$ : $-1$ est l'antécédent de $-1$.",
+            "b": "$\\{0;-2\\}$ est l'ensemble des antécédents de $0$.",
+            "c": "$f(-2)=0\\neq-2$.",
+            "d": "$f(1)=3$, pas $-2$.",
+            "e": "$f(x)=-2$ n'a aucune solution : $\\mathbb{R}$ serait l'ensemble des antécédents de tout réel."
+          },
+          "verify": "solveset(x**2 + 2*x + 2, x, S.Reals) == S.EmptySet",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "p2-3-q4",
+          "capacites": [
+            "1bac.applications.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=|x-1|$. Déterminer $f^{-1}([0;2])$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$[1;3]$"
+            },
+            {
+              "id": "b",
+              "text": "$[0;2]$"
+            },
+            {
+              "id": "c",
+              "text": "$[-1;1]$"
+            },
+            {
+              "id": "d",
+              "text": "$[0;1]$"
+            },
+            {
+              "id": "e",
+              "text": "$[-1;3]$"
+            },
+            {
+              "id": "f",
+              "text": "$]-1;3[$"
+            }
+          ],
+          "answer": "e",
+          "hint": "$|x-1|\\le 2 \\iff -2\\le x-1\\le 2$ ; et $|x-1|\\ge0$ est toujours vrai.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "$x\\in f^{-1}([0;2]) \\iff 0\\le|x-1|\\le 2$",
+            "$\\iff |x-1|\\le 2$ $\\quad\\{|x-1|\\ge 0 \\text{ pour tout } x\\}$",
+            "$\\iff -2\\le x-1\\le 2 \\iff -1\\le x\\le 3$",
+            "Donc : $\\boxed{f^{-1}([0;2])=[-1;3]}$"
+          ],
+          "misconceptions": {
+            "a": "Tu as oublié les réels $x<1$ : $f(0)=1\\in[0;2]$.",
+            "b": "$[0;2]$ est l'ensemble d'arrivée considéré ; on cherche les antécédents.",
+            "f": "Les inégalités sont larges : $f(-1)=f(3)=2\\in[0;2]$.",
+            "c": "Centre faux : $|x-1|\\le2$ donne $x-1\\in[-2;2]$, donc $x\\in[-1;3]$.",
+            "d": "Tu n'as gardé que $f(x)\\in[0;1]$ ou $x\\in[0;1]$ : $f(3)=2\\in[0;2]$ aussi."
+          },
+          "verify": "solveset(Abs(x - 1) <= 2, x, S.Reals) == Interval(-1, 3)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "p2-3-q5",
+          "capacites": [
+            "1bac.applications.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f:\\mathbb{R}\to\\mathbb{R}$, $f(x)=x^2$. Déterminer $f^{-1}([-1;4])$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$[-1;2]$"
+            },
+            {
+              "id": "b",
+              "text": "$[0;2]$"
+            },
+            {
+              "id": "c",
+              "text": "$[-1;4]$"
+            },
+            {
+              "id": "d",
+              "text": "$[0;4]$"
+            },
+            {
+              "id": "e",
+              "text": "$[-2;2]$"
+            },
+            {
+              "id": "f",
+              "text": "$\\emptyset$"
+            }
+          ],
+          "answer": "e",
+          "hint": "$x\\in f^{-1}([-1;4]) \\iff -1\\le x^2\\le 4$ : la première inégalité est-elle une vraie condition ?",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "$x\\in f^{-1}([-1;4]) \\iff -1\\le x^2\\le 4$ $\\quad\\{f(x)=x^2\\}$",
+            "$\\iff x^2\\le 4$ $\\quad\\{x^2\\ge 0>-1 \text{ pour tout } x\\}$",
+            "$\\iff |x|\\le 2 \\iff -2\\le x\\le 2$",
+            "Donc : $\boxed{f^{-1}([-1;4])=[-2;2]}$"
+          ],
+          "misconceptions": {
+            "a": "Tu as gardé $-1$ comme borne de $x$ : la condition $-1\\le x^2$ est toujours vraie et ne limite pas $x$.",
+            "b": "Tu as oublié les négatifs : $f(-2)=4\\in[-1;4]$.",
+            "c": "$[-1;4]$ est la partie $B$ elle-même : on cherche les antécédents de ses éléments.",
+            "d": "$[0;4]=f([-2;2])$ est une image directe, pas l'image réciproque.",
+            "f": "$f(0)=0\\in[-1;4]$ : l'image réciproque n'est pas vide."
+          },
+          "verify": "Intersection(solveset(x**2 >= -1, x, S.Reals), solveset(x**2 <= 4, x, S.Reals)) == Interval(-2, 2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "p2-3-m1",
+          "capacites": [
+            "1bac.applications.c1",
+            "1bac.logique.c3"
+          ],
+          "title": "Déterminer une image réciproque (chaîne d'équivalences)",
+          "statement": "Soit $f:\\mathbb{R}\\to\\mathbb{R}$ définie par $f(x)=x^2-2x$. Déterminer $f^{-1}([0;3])$.",
+          "method": [
+            "Commence par « Soit $x\\in\\mathbb{R}$ » et écris $x\\in f^{-1}([0;3]) \\iff f(x)\\in[0;3]$.",
+            "Remplace $f(x)$ et sépare en deux inéquations : $x^2-2x\\ge0$ et $x^2-2x\\le3$.",
+            "Factorise chaque trinôme et utilise son signe ; justifie chaque $\\iff$ entre accolades.",
+            "Termine par l'intersection des deux conditions."
+          ],
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "$x\\in f^{-1}([0;3]) \\iff f(x)\\in[0;3]$ $\\quad\\{\\text{définition de l'image réciproque}\\}$",
+            "$\\iff 0\\le x^2-2x\\le 3$ $\\quad\\{f(x)=x^2-2x\\}$",
+            "$\\iff x(x-2)\\ge 0 \\text{ et } (x+1)(x-3)\\le 0$ $\\quad\\{x^2-2x-3=(x+1)(x-3)\\}$",
+            "$\\iff (x\\le 0 \\text{ ou } x\\ge 2) \\text{ et } -1\\le x\\le 3$ $\\quad\\{\\text{signe d'un trinôme}\\}$",
+            "$\\iff -1\\le x\\le 0 \\text{ ou } 2\\le x\\le 3$",
+            "Alors : $\\boxed{f^{-1}([0;3])=[-1;0]\\cup[2;3]}$"
+          ],
+          "verify": "Intersection(solveset(x**2 - 2*x >= 0, x, S.Reals), solveset(x**2 - 2*x <= 3, x, S.Reals)) == Union(Interval(-1, 0), Interval(2, 3))",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
     }
   ]
 }
