@@ -17,6 +17,9 @@ if grep -rlE '"status": *"draft"' _site/courses _site/devoirs; then
 fi
 touch _site/.nojekyll
 
+# Safety: the LOCAL drafts preview (the --drafts mode of the dev server) must never be part of what is published.
+bash tools/check-no-draft-preview.sh _site
+
 # Demo resources (demo: true) are never shown to students: their files are not published either.
 node -e '
 const fs = require("fs"); const cat = JSON.parse(fs.readFileSync("_site/resources/catalog.json", "utf8"));

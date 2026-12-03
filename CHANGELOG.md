@@ -31,6 +31,10 @@ Toutes les modifications notables du projet. Format : date — résumé.
 
 ## [Unreleased]
 
+### 2026-12-03 — aperçu local des brouillons
+- `python tools/serve.py --drafts` → http://localhost:8090/ : le vrai site avec TOUTES les questions (Parties 1 à 4), badge « brouillon » + identifiant sur chaque question, bandeau « MODE BROUILLONS ». Lecture seule, aucune approbation, refusé dans la CI. Code : `tools/draft_preview.py`, `tools/draft-preview/` (jamais déployés).
+- Impossible à publier par erreur : `tools/check-no-draft-preview.sh` (lancé par `build-site.sh` et par la CI), `tests/test_draft_preview.py` (Python, en CI), `tests/draft-preview.node.test.js`.
+
 ### 2026-12-02 — Contrôle verrouillé
 - `"controleLocked": true` sur un semestre (`courses/catalog.json`) : la carte Contrôle devient grisée avec cadenas et « Bientôt disponible », non cliquable ; l'adresse directe `#/controle/…` affiche aussi « Bientôt disponible ». Activé pour le Semestre 1 de 1ère Bac SM (et 2ème Bac SM). Retirer la ligne pour rouvrir la démo (code `DEMO`). Service worker `mcf-v13`.
 

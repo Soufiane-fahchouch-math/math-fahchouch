@@ -40,6 +40,11 @@ jobs:
         run: |
           pip install --quiet sympy
           python tools/verify_math.py
+      - name: Drafts preview is local-only (refuses CI, read-only, never published)
+        run: |
+          python -m unittest discover -s tests -p "test_draft_preview.py" -v
+          bash tools/build-site.sh
+          bash tools/check-no-draft-preview.sh _site
       # (named "check-repo-safety", not "…secrets…": .gitignore hides every file
       #  whose name contains "secret", which once hid this very script from git)
       - name: Check no secret-looking files are committed

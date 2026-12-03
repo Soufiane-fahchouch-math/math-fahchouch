@@ -1,0 +1,4 @@
+/* mcf-draft-preview — local drafts mode only (never deployed). */
+.mcf-draft-banner { position: sticky; top: 0; z-index: 9999; background: #b45309; color: #fff; text-align: center; font: 600 13px/1.4 system-ui, sans-serif; padding: 6px 10px; }
+.mcf-draft-badge { display: inline-block; background: #f59e0b; color: #1f1300; border-radius: 999px; padding: 1px 8px; font: 700 11px/1.6 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .04em; vertical-align: middle; margin-inline-end: 6px; }
+.mcf-draft-id { display: inline-block; background: rgba(127,127,127,.18); border-radius: 6px; padding: 0 6px; font: 600 12px/1.6 ui-monospace, Consolas, monospace; vertical-align: middle; margin-inline-end: 6px; }

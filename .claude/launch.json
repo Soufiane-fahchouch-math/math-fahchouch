@@ -4,8 +4,20 @@
     {
       "name": "site",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["tools/serve.py", "8080"],
+      "runtimeArgs": [
+        "tools/serve.py",
+        "8080"
+      ],
       "port": 8080
+    },
+    {
+      "name": "drafts",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "tools/serve.py",
+        "--drafts"
+      ],
+      "port": 8090
     }
   ]
 }

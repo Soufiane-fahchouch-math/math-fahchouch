@@ -7,17 +7,25 @@
       POST /__review/set     {"key": "...#id", "approve": true|false} → updates drafts/approved.json
                              and regenerates courses/ (approved questions only)
     Only from this computer (127.0.0.1, Host and Origin checked). Never deployed.
+  • DRAFTS PREVIEW (read-only, local): python tools/serve.py --drafts
+      serves the real site with ALL draft questions (Parties 1 to 4) visible, each with a
+      « brouillon » badge and its id. Writes nothing, approves nothing, refuses to run in CI.
+      See tools/draft_preview.py. Default address: http://localhost:8090/
 Run:  python tools/serve.py        then open http://localhost:8080/"""
 import http.server
 import json
 import re
 import subprocess
+import os
 import socketserver
 import sys
 from pathlib import Path
 
-PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8080
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import draft_preview  # noqa: E402  (local, never deployed)
+
+DRAFTS_PORT = 8090   # another port than the normal site: separate browser storage, no mix-up
 PLACEHOLDER_FILES = {"/", "/index.html", "/manifest.webmanifest", "/styleguide/", "/styleguide/index.html"}
 
 
@@ -37,6 +45,8 @@ class DevHandler(http.server.SimpleHTTPRequestHandler):
     extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map,
                       ".js": "text/javascript", ".mjs": "text/javascript",
                       ".webmanifest": "application/manifest+json", ".json": "application/json"}
+
+    drafts = False  # True only for `serve.py --drafts` (read-only preview of ALL draft questions)
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
@@ -64,6 +74,8 @@ class DevHandler(http.server.SimpleHTTPRequestHandler):
         return subprocess.run(["node", "tools/publish-approved.mjs", *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
 
     def do_POST(self):
+        if self.drafts:
+            return self._json(403, {"error": "mode brouillons : lecture seule, rien n'est approuvé ici"})
         if self.path != "/__review/set" or not self._local_only():
             return self._json(403, {"error": "interdit"})
         if self.headers.get("Content-Type", "").split(";")[0] != "application/json":
@@ -83,6 +95,11 @@ class DevHandler(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?", 1)[0]
+        if self.drafts:
+            if path.startswith("/__review/"):
+                return self._json(403, {"error": "mode brouillons : relecture/approbation désactivées"})
+            if self._serve_drafts_mode(path):
+                return
         if path == "/__review/state":
             if not self._local_only():
                 return self._json(403, {"error": "interdit"})
@@ -107,12 +124,65 @@ class DevHandler(http.server.SimpleHTTPRequestHandler):
         super().do_GET()
 
 
+    def _send_text(self, text, ctype):
+        data = text.encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def _serve_drafts_mode(self, path):
+        """Answers the drafts-only requests; False = let the normal handler serve the real file."""
+        if path.startswith(draft_preview.ASSET_PREFIX):
+            name = path[len(draft_preview.ASSET_PREFIX):]
+            if name in ("preview.js", "preview.css"):
+                text = (ROOT / "tools" / "draft-preview" / name).read_text(encoding="utf-8")
+                self._send_text(text, "text/javascript" if name.endswith(".js") else "text/css")
+            else:
+                self.send_error(404)
+            return True
+        if path == "/sw.js":
+            self._send_text(draft_preview.SW_STUB, "text/javascript")
+            return True
+        text = draft_preview.overlay_for(ROOT, path)
+        if text is not None:
+            self._send_text(text, "application/json")
+            return True
+        if path in ("/", "/index.html"):
+            body = (ROOT / "index.html").read_text(encoding="utf-8")
+            for k, v in site_values().items():
+                body = body.replace(k, v)
+            self._send_text(draft_preview.inject_into_index(body), "text/html; charset=utf-8")
+            return True
+        return False
+
+
+def make_server(port, drafts=False):
+    handler = type("DraftsHandler", (DevHandler,), {"drafts": True}) if drafts else DevHandler
+    return Server(("127.0.0.1", port), handler)
+
+
 class Server(socketserver.ThreadingMixIn, http.server.HTTPServer):
     daemon_threads = True
     allow_reuse_address = True
 
 
-if __name__ == "__main__":
-    with Server(("127.0.0.1", PORT), DevHandler) as httpd:
-        print(f"Serving {ROOT} on http://localhost:{PORT}/", flush=True)
+def main(argv):
+    drafts = "--drafts" in argv
+    rest = [a for a in argv if a != "--drafts"]
+    if drafts and (os.environ.get("CI") or os.environ.get("GITHUB_ACTIONS")):
+        print("--drafts est un mode local : refusé dans la CI / le déploiement.", file=sys.stderr)
+        return 2
+    port = int(rest[0]) if rest else (DRAFTS_PORT if drafts else 8080)
+    with make_server(port, drafts) as httpd:
+        if drafts:
+            print(f"MODE BROUILLONS (lecture seule, rien n'est approuvé) : http://localhost:{port}/", flush=True)
+        else:
+            print(f"Serving {ROOT} on http://localhost:{port}/", flush=True)
         httpd.serve_forever()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

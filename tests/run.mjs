@@ -6,6 +6,7 @@ import './site.node.test.js'; // Node only
 import './courses.node.test.js'; // Node only (reads courses/)
 import './sw.node.test.js'; // Node only
 import './ci.node.test.js'; // Node only (CI scripts exist and are committed)
+import './draft-preview.node.test.js'; // Node only (drafts preview never published)
 import './approval.node.test.js'; // Node only (question-by-question approval, closed teacher space)
 import { runAll } from './harness.js';
 

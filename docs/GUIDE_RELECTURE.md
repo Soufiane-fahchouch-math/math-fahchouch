@@ -30,6 +30,18 @@ node tools/publish-approved.mjs --unapprove p1-1-q1    retirer l'approbation
 node tools/publish-approved.mjs                        régénérer courses/
 ```
 
+## Voir TOUS les brouillons comme les élèves (aperçu local)
+
+```
+python tools/serve.py --drafts
+```
+
+Puis ouvrez **http://localhost:8090/** (≠ 8080, le site normal). Le site s'affiche avec **toutes** les questions des Parties 1 à 4, chacune avec un petit badge **« brouillon »** et son identifiant (ex. `p1-1-q2`) ; un bandeau orange rappelle « MODE BROUILLONS ». Chemin : 1ère Bac SM → Semestre 1 → Entraînement → Ensembles et applications.
+
+- **Lecture seule** : rien n'est écrit sur le disque, **rien n'est approuvé** (la page de relecture et les approbations sont désactivées dans ce mode). Pour approuver : `python tools/serve.py` (sans `--drafts`) puis `tools/review.html`.
+- Jamais publié : refusé dans la CI, absent de `_site/` (contrôle `tools/check-no-draft-preview.sh`, tests `tests/test_draft_preview.py` et `tests/draft-preview.node.test.js`).
+- Fermer : `Ctrl+C` dans la fenêtre du terminal.
+
 ## Une question modifiée après approbation
 
 L'approbation garde une « empreinte » de la question. Si la question change ensuite (texte, choix, correction…), elle repasse **« à relire »** et disparaît du site jusqu'à votre nouvelle approbation. Vous ne publiez donc jamais un texte que vous n'avez pas lu.
@@ -47,6 +59,6 @@ Les Parties affichées sont celles listées dans `courses/<filière>/<niveau>/<m
 - `node tools/validate-courses.mjs` : refuse toute question non approuvée dans `courses/`, vérifie les brouillons (`drafts/`) avec toutes les règles.
 - `node tools/publish-approved.mjs --check` : échoue si `courses/` n'est pas exactement la version approuvée.
 - `python tools/verify_math.py` : vérifie les calculs (SymPy) des brouillons et des questions publiées.
-- Le déploiement (`tools/build-site.sh`) ne copie jamais `drafts/` ni `tools/`.
+- Le déploiement (`tools/build-site.sh`) ne copie jamais `drafts/` ni `tools/`, et échoue si le mode aperçu des brouillons (`--drafts`) se retrouve dans `_site/` (`tools/check-no-draft-preview.sh`).
 
 **Rappel :** le plan gratuit n'a pas de sauvegarde automatique. Le dépôt GitHub garde l'historique de `drafts/` et de `drafts/approved.json`.
