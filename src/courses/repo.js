@@ -2,7 +2,7 @@
 // prefetchAllCourses() downloads every course file into the 'mcf-courses'
 // cache, which the service worker serves when there is no network.
 // Exams never go through here and are never cached.
-import { listMatieres } from '../lib/courses.js';
+import { listMatieres, isLocked } from '../lib/courses.js';
 
 export const COURSES_CACHE = 'mcf-courses';
 const BASE = 'courses/';
@@ -54,6 +54,7 @@ export async function allCourseFiles() {
     try {
       const idx = await loadMatiere(f, n, m);
       for (const ch of idx.chapters || []) {
+        if (isLocked(ch)) continue; // locked chapter: nothing of it is cached for offline use
         (ch.lessons || []).forEach((l) => files.push(`${key}/${l.file}`));
         if (ch.fiche) files.push(`${key}/${ch.fiche}`);
       }
@@ -71,6 +72,7 @@ export async function loadAllLessons() {
     let idx;
     try { idx = await loadMatiere(f, n, m); } catch { continue; }
     for (const ch of idx.chapters || []) {
+      if (isLocked(ch)) continue; // locked chapter: absent from the search index
       for (const l of ch.lessons || []) {
         try { out.push({ mat, chapter: ch, entry: l, lesson: await loadLesson(f, n, m, l.file) }); } catch { /* skip */ }
       }

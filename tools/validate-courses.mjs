@@ -5,7 +5,7 @@
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { validateCatalog, validateMatiereIndex, validateLesson, validateFiche, validateExamCatalog, validatePaper, paperStats, listMatieres, lessonStats } from '../src/lib/courses.js';
+import { validateCatalog, validateMatiereIndex, validateLesson, validateFiche, validateExamCatalog, validatePaper, paperStats, listMatieres, lessonStats, isLocked } from '../src/lib/courses.js';
 import { validateResources, correctionFileProblem } from '../src/lib/resources.js';
 import { validateDevoirs, todayStr } from '../src/lib/devoirs.js';
 import { indexProgramme, validateProgramme } from '../src/lib/programme.js';
@@ -185,6 +185,8 @@ export function validateDevoirsTree(root = DEV_ROOT, coursesRoot = ROOT, resRoot
     const base = `${filiere.id}/${niveau.id}/${matiere.id}`;
     for (const ch of idx?.chapters || []) {
       if (ch.mode !== 'entrainement') continue;
+      // A locked chapter is closed to students, so a devoir must never point at it.
+      if (isLocked(ch)) continue;
       chapters.add(`${base}/${ch.id}`);
       for (const l of ch.lessons || []) {
         const p = join(coursesRoot, filiere.id, niveau.id, matiere.id, l.file || '');

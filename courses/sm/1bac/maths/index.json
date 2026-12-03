@@ -30,6 +30,7 @@
       "number": 2,
       "mode": "entrainement",
       "semestre": "s1",
+      "locked": true,
       "title": {
         "fr": "Les fonctions numériques",
         "en": "Numerical functions"

@@ -52,6 +52,7 @@ export default {
     open: 'Open',
     chooseSemester: 'Choose a semester.',
     soonText: 'Practice for this level is coming soon.',
+    chapterLocked: 'Being reviewed by the teacher.',
     examTitle: 'Test',
     examText: 'Access with the code given by the teacher. For now: demo only.',
     examCta: 'Enter the code',

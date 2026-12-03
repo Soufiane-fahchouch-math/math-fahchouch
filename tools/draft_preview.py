@@ -92,6 +92,9 @@ def preview_index(root, rel_dir):
     for ch in index.get("chapters", []):
         if ch.get("mode") == "entrainement":
             ch["lessons"] = sorted(ch.get("lessons", []), key=lambda l: l.get("number", 99))
+            # A chapter locked for the students stays open HERE: this preview is the
+            # teacher's own reading copy, on his computer only, and it is never published.
+            ch.pop("locked", None)
     return index
 
 

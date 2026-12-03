@@ -2,6 +2,12 @@
 
 Toutes les modifications notables du projet. Format : date — résumé.
 
+## 2026-12-03
+- **Cadenas de chapitre** : `"locked": true` sur un chapitre dans `courses/<f>/<n>/<m>/index.json` suffit à le fermer. Le chapitre apparaît avec un cadenas et « Bientôt disponible », n'est pas cliquable, répond « Bientôt disponible » même si on tape son adresse à la main, disparaît de la recherche et du cache hors ligne, et ne peut pas être visé par un devoir (validateur). La carte « Entraînement » du semestre l'ignore. **Ce n'est pas un mot de passe** : le site est public et statique, donc le cadenas veut seulement dire « on n'envoie rien ».
+- **« Les fonctions numériques » (1BAC SM, S1) est verrouillé** le temps que le professeur relise ses 55 brouillons. Lui le lit chez lui avec `python tools/serve.py --drafts` (http://localhost:8090/). 6 nouveaux tests gardent le chapitre fermé : le rouvrir est un geste volontaire (enlever `"locked": true`).
+- **Correction de contenu** : le QCM `f4-3-q3` ($f(x)=\tan\frac{x}{2}$) demandait « une période » alors que $2\pi$ **et** $4\pi$ en sont : deux bonnes réponses. L'énoncé demande maintenant « la plus petite période strictement positive » (vérifié avec SymPy). Relecture complète des 48 QCM et des 7 exercices de méthode du chapitre : rien d'autre à corriger.
+- Service worker `mcf-v15`. 168 tests OK, 167 vérifications SymPy OK.
+
 ## 2026-12-02
 - **Dossier privé `sources-private/`** (`orientations/`, `cours/`, `programme/`) : ignoré par git ; `tools/check-repo-safety.sh` fait échouer la CI si un fichier de ce dossier est suivi par git. Le fichier des capacités (traduction des orientations officielles) y vit et n'est jamais publié : en CI, le validateur vérifie seulement la forme et le niveau des codes ; la vérification complète (le code existe dans le programme) se fait sur l'ordinateur du professeur.
 - **Capacités sur chaque QCM** : champ `capacites` (codes du programme officiel, ex. `2bac.integrale.c3`). Obligatoire pour les QCM des leçons et des sujets type bac (validateur + schéma JSON) ; conseillé pour l'import des questions de contrôle (colonne CSV `capacites`, séparateur `|`, avertissement `no_capacites` si absent) et la banque d'entraînement. Le validateur refuse un code inconnu, mal écrit ou d'un autre niveau. Nouveau module `src/lib/programme.js`, migration `0004_capacites.sql` (colonnes `capacites` sur `questions` et `practice_items`, copiées à l'approbation d'un brouillon). Leçon, sujet, modèles et banque de démo étiquetés. 112 tests OK.
@@ -12,7 +18,7 @@ Toutes les modifications notables du projet. Format : date — résumé.
 **En ligne** (https://soufiane-fahchouch-math.github.io/math-fahchouch/) :
 - Accueil : barre du professeur (une ligne) + niveaux + pied de page. « 2ème Bac SM » verrouillé.
 - 1ère Bac SM → Semestre 1 (ouvert) / Semestre 2 (verrouillé) → **Entraînement** (ouvert) et **Contrôle verrouillé** (« Bientôt disponible », `"controleLocked": true`).
-- Entraînement, Semestre 1 : **2 chapitres**, « Ensembles et applications » (4 Parties) et « Les fonctions numériques » (4 Parties). Toutes les sous-parties affichent « Bientôt disponible » tant que le professeur n'a rien approuvé.
+- Entraînement, Semestre 1 : **2 chapitres**. « Ensembles et applications » (4 Parties) est ouvert ; toutes ses sous-parties affichent « Bientôt disponible » tant que le professeur n'a rien approuvé. « Les fonctions numériques » (4 Parties) est **verrouillé** (`"locked": true`) : cadenas, pas de lien, rien d'envoyé ; le professeur le relit avec `python tools/serve.py --drafts`.
 - Espace professeur / classe fermé. Ressources verrouillé.
 
 **Brouillons prêts à relire** — 113 questions, 0 approuvée (page locale `tools/review.html`, voir `docs/GUIDE_RELECTURE.md`) :

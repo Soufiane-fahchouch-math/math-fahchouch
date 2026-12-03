@@ -112,7 +112,7 @@ export function approvedOnly(lesson) {
 export const paraCount = (p) => (p.exercises || []).length + (p.problems || []).length;
 
 // ── locks & semesters (data, not code) ──────────────────────
-/** A level or a semester with "locked": true is shown with a padlock and « Bientôt disponible », and cannot be opened. */
+/** A level, a semester or a chapter with "locked": true is shown with a padlock and « Bientôt disponible », and cannot be opened. */
 export const isLocked = (x) => x?.locked === true;
 /** A semester with "controleLocked": true keeps its Contrôle card closed (padlock + « Bientôt disponible »). */
 export const isControleLocked = (sem) => sem?.controleLocked === true;
@@ -144,6 +144,7 @@ export function validateMatiereIndex(idx, { filiere, niveau, matiere, semestres 
     const wc = `chapitre[${i}]`;
     checkIdUnique(c.id, seenC, wc, errors);
     checkLabel(c.title, `${wc}.title`, errors);
+    checkLocked(c, wc, errors);
     if (!Number.isInteger(c.number)) errors.push(`${wc}: number entier manquant`);
     if (c.mode !== undefined && !CHAPTER_MODES.includes(c.mode)) errors.push(`${wc}: mode doit être ${CHAPTER_MODES.join(' ou ')}`);
     if (c.semestre !== undefined && !ID_RE_SEM.test(String(c.semestre))) errors.push(`${wc}: semestre invalide (ex. « s1 »)`);

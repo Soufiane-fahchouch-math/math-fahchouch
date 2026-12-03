@@ -123,3 +123,20 @@ class Refusals(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LockedChapter(unittest.TestCase):
+    """A chapter locked for the students must still be readable by the teacher here.
+
+    The lock closes the published site; this preview runs on the teacher's own
+    computer, is never deployed, and is how he reviews a chapter before opening it.
+    """
+
+    def test_locked_chapter_is_open_in_the_preview_only(self):
+        index = draft_preview.preview_index(ROOT, "sm/1bac/maths")
+        ch = next(c for c in index["chapters"] if c["id"] == "fonctions-numeriques")
+        self.assertNotIn("locked", ch, "the teacher must be able to read his locked chapter")
+
+        published = json.loads((ROOT / "courses" / "sm/1bac/maths/index.json").read_text(encoding="utf8"))
+        pub = next(c for c in published["chapters"] if c["id"] == "fonctions-numeriques")
+        self.assertIs(pub.get("locked"), True, "the published site keeps the chapter locked")

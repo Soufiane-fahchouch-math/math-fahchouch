@@ -683,7 +683,7 @@
             "1bac.fonctions.c2"
           ],
           "difficulty": "medium",
-          "question": "Soit $f$ définie par $f(x)=\\tan\\left(\\dfrac{x}{2}\\right)$. Une période de $f$ est :",
+          "question": "Soit $f$ définie par $f(x)=\\tan\\left(\\dfrac{x}{2}\\right)$. La plus petite période strictement positive de $f$ est :",
           "options": [
             {
               "id": "a",

@@ -59,3 +59,51 @@ if (hasProg) describe('official programme (sources-private, local only)', () => 
     });
   });
 });
+
+// ── chapter lock ────────────────────────────────────────────
+// « Les fonctions numériques » is CLOSED to students while the teacher reviews it.
+// The teacher reads it on his own computer: python tools/serve.py --drafts (http://localhost:8090/).
+// These tests exist so the chapter cannot be reopened by accident; opening it is
+// a deliberate act: remove "locked": true from courses/sm/1bac/maths/index.json.
+describe('chapter lock (fonctions numériques stays closed to students)', () => {
+  const srcOf = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
+
+  test('the chapter is locked in index.json', () => {
+    const idx = read('courses/sm/1bac/maths/index.json');
+    const ch = idx.chapters.find((c) => c.id === 'fonctions-numeriques');
+    assert.ok(ch, 'chapter fonctions-numeriques expected');
+    assert.equal(ch.locked, true, 'fonctions-numeriques must stay "locked": true until the teacher opens it');
+  });
+
+  test('no question of the locked chapter is published to students', () => {
+    const idx = read('courses/sm/1bac/maths/index.json');
+    const ch = idx.chapters.find((c) => c.id === 'fonctions-numeriques');
+    let n = 0;
+    for (const l of ch.lessons || []) {
+      const lesson = read(`courses/sm/1bac/maths/${l.file}`);
+      for (const para of lesson.paragraphs || []) n += (para.exercises || []).length + (para.problems || []).length;
+    }
+    assert.equal(n, 0, 'a locked chapter must publish no question at all');
+  });
+
+  test('the semester screen lists a locked chapter without a link', () => {
+    const screen = srcOf('src/screens/semestre.js');
+    assert.ok(screen.includes('chapters.filter(({ chapter }) => !isLocked(chapter))'), 'the Entraînement card ignores locked chapters');
+    assert.ok(screen.includes('isLocked(chapter)'), 'the chapter list follows the lock');
+  });
+
+  test('typing the address of a locked chapter gives « Bientôt disponible »', () => {
+    const screen = srcOf('src/screens/training.js');
+    assert.ok(screen.includes("code: 'locked'"), 'loadPracticeChapter refuses a locked chapter');
+    assert.ok(screen.includes("e?.code === 'locked'") && screen.includes('soonPage('), 'render() shows the « Bientôt disponible » page');
+  });
+
+  test('a locked chapter is absent from the search index and from the offline cache', () => {
+    const repo = srcOf('src/courses/repo.js');
+    assert.equal((repo.match(/if \(isLocked\(ch\)\) continue;/g) || []).length, 2, 'both loops skip locked chapters');
+  });
+
+  test('a devoir cannot point at a locked chapter', () => {
+    assert.ok(srcOf('tools/validate-courses.mjs').includes('if (isLocked(ch)) continue;'), 'the validator refuses it');
+  });
+});

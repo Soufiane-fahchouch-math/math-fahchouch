@@ -54,6 +54,7 @@ export default {
     open: 'Ouvrir',
     chooseSemester: 'Choisis un semestre.',
     soonText: 'L\'entraînement de ce niveau arrive bientôt.',
+    chapterLocked: 'En relecture par le professeur.',
     examTitle: 'Contrôle',
     examText: 'Accès avec le code donné par le professeur. Pour l\'instant : démonstration seulement.',
     examCta: 'Entrer le code',

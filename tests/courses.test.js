@@ -233,6 +233,16 @@ describe('courses: locks and semesters are data', () => {
     assert.equal(isControleLocked({ id: 's1' }), false);
     assert.equal(isLocked({ id: 's1', controleLocked: true }), false);
   });
+  test('locked: true on a chapter is valid; anything else is refused', () => {
+    const idx = (locked) => ({ schema: 'mcf-matiere/1', filiere: 'sm', niveau: '1bac', matiere: 'maths', chapters: [{ id: 'a', number: 1, mode: 'entrainement', semestre: 's1', title: { fr: 'A' }, ...(locked === undefined ? {} : { locked }) }] });
+    assert.deepEqual(validateMatiereIndex(idx(undefined), { semestres: ['s1'] }), []);
+    assert.deepEqual(validateMatiereIndex(idx(true), { semestres: ['s1'] }), []);
+    assert.ok(validateMatiereIndex(idx('oui'), { semestres: ['s1'] }).some((e) => e.includes('locked doit être true ou false')));
+  });
+  test('isLocked also closes a chapter', () => {
+    assert.equal(isLocked({ id: 'a', locked: true }), true);
+    assert.equal(isLocked({ id: 'a' }), false);
+  });
   test('isLocked / semestresOf / chaptersOfSemestre', () => {
     const niv = cat().filieres[0].niveaux;
     assert.equal(isLocked(niv[0]), false);
