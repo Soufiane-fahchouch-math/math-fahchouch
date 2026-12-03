@@ -13,13 +13,21 @@ import { SETTINGS } from '../config/settings.js';
 
 export function title() { return ''; }
 
-/** One-line teacher bar: name · role · mail icon (hidden if no e-mail in settings.js). */
+/** Teacher bar: name · role · ✉ + the e-mail ADDRESS in clear (hidden if no e-mail in
+ *  settings.js). The address is shown as text so it can be read and copied even when the
+ *  computer has no mail application set up; it wraps to its own line on a phone. */
 export function teacherBar() {
   const { name, email } = SETTINGS.site.author;
   return h('aside', { class: 'teacher-bar', 'aria-label': t('home.authorLabel') },
     h('strong', null, name),
     h('span', { class: 'teacher-role', title: t('home.authorRole') }, t('home.authorRole')),
-    email ? h('a', { class: 'btn btn-ghost btn-icon btn-sm', href: `mailto:${email}`, 'aria-label': t('home.mailLabel', { name }), title: t('home.mailLabel', { name }) }, icon('mail')) : null);
+    email ? h('a', {
+      class: 'btn btn-ghost btn-sm teacher-mail',
+      href: `mailto:${email}`,
+      // The accessible name contains the visible text (the address), as WCAG « Label in Name » asks.
+      'aria-label': `${t('home.mailLabel', { name })} : ${email}`,
+      title: t('home.mailLabel', { name }),
+    }, icon('mail'), h('span', { class: 'teacher-mail-text' }, email)) : null);
 }
 
 export async function render() {

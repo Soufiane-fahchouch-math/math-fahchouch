@@ -33,6 +33,11 @@ Toutes les modifications notables du projet. Format : date — résumé.
 
 ## [Unreleased]
 
+### 2026-12-03 — adresse e-mail affichée en clair dans la barre du professeur
+- La barre du professeur montre maintenant ✉ **suivi de l'adresse** (`soufiane.fahchouch.1@gmail.com`) au lieu d'une icône seule : elle peut être lue et copiée même quand l'ordinateur n'a pas d'application mail configurée. Ordinateur : une ligne. Téléphone : l'adresse passe à la ligne, rien n'est coupé.
+- L'adresse reste écrite à UN SEUL endroit (`SETTINGS.site.author.email`) ; le lien reste un `mailto:` (chaque élève ouvre SA propre application mail). Service worker `mcf-v14`.
+- Rappel : si un clic sur ✉ ouvre Outlook au lieu de Gmail, c'est le réglage « application par défaut » de Windows, pas le site.
+
 ### 2026-12-03 — nouveau chapitre « Les fonctions numériques » (1BAC SM, Semestre 1)
 - Chapitre n°2 du Semestre 1, après « Ensembles et applications ». **Tout en brouillon** (`drafts/sm/1bac/maths/fonctions-numeriques/`, 0 approuvée) : les 4 Parties affichent « Bientôt disponible » tant que le professeur n'a rien approuvé.
 - **48 QCM + 7 exercices de méthode**, dans le style des brouillons d'« Ensembles » : 6 choix, indice, correction rédigée, erreur fréquente sur chaque choix faux, vérification SymPy sur chaque question.
