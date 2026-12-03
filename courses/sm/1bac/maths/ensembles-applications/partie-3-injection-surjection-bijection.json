@@ -1,0 +1,45 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-3-injection-surjection-bijection",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "ensembles-applications",
+  "mode": "entrainement",
+  "language": "fr",
+  "title": "Partie 3 — Injection, surjection, bijection",
+  "summary": "Injective, surjective, bijective, bijection réciproque.",
+  "capacites": [
+    "1bac.applications.c2"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "Claude (questions nouvelles, méthode du professeur)",
+    "generatedAt": "2026-12-02"
+  },
+  "paragraphs": [
+    {
+      "id": "p3-injective",
+      "number": 1,
+      "title": "Application injective",
+      "exercises": [],
+      "problems": []
+    },
+    {
+      "id": "p3-surjective",
+      "number": 2,
+      "title": "Application surjective",
+      "exercises": [],
+      "problems": []
+    },
+    {
+      "id": "p3-bijective",
+      "number": 3,
+      "title": "Application bijective, bijection réciproque",
+      "exercises": [],
+      "problems": []
+    }
+  ]
+}

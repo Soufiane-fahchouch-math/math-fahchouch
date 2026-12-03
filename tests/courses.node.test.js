@@ -1,5 +1,6 @@
 // Node only: the real courses/ folder and the template must always be valid.
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, test, assert } from './harness.js';
 import { validateLesson, validatePaper } from '../src/lib/courses.js';
 import { validateCoursesTree, validateDraftsTree } from '../tools/validate-courses.mjs';
@@ -105,5 +106,42 @@ describe('chapter lock (fonctions numériques stays closed to students)', () => 
 
   test('a devoir cannot point at a locked chapter', () => {
     assert.ok(srcOf('tools/validate-courses.mjs').includes('if (isLocked(ch)) continue;'), 'the validator refuses it');
+  });
+});
+
+// ── every draft Partie must be listed ───────────────────────
+// A Partie that exists in drafts/ but is absent from courses/<f>/<n>/<m>/index.json
+// is a trap: the teacher can approve its questions and they never reach the site,
+// because tools/publish-approved.mjs only writes the Parties listed there.
+describe('no draft Partie is forgotten in index.json', () => {
+  test('every Partie of drafts/ is listed in its chapter', () => {
+    const draftsDir = fileURLToPath(new URL('../drafts', import.meta.url));
+    const missing = [];
+    for (const f of readdirSync(draftsDir)) {
+      if (f === 'legacy' || f === 'approved.json') continue;
+      for (const n of readdirSync(`${draftsDir}/${f}`)) {
+        for (const m of readdirSync(`${draftsDir}/${f}/${n}`)) {
+          const matDir = `${draftsDir}/${f}/${n}/${m}`;
+          if (!existsSync(`${matDir}`) || !readdirSync(matDir).length) continue;
+          const idxPath = `courses/${f}/${n}/${m}/index.json`;
+          if (!existsSync(fileURLToPath(new URL(`../${idxPath}`, import.meta.url)))) continue;
+          const idx = read(idxPath);
+          for (const ch of readdirSync(matDir)) {
+            if (ch.endsWith('.json')) continue; // a file, not a chapter folder
+            const chDir = `${matDir}/${ch}`;
+            let parts;
+            try { parts = readdirSync(chDir).filter((x) => x.endsWith('.json')); } catch { continue; }
+            const chapter = (idx.chapters || []).find((c) => c.id === ch);
+            if (!chapter) { missing.push(`${f}/${n}/${m}: chapitre « ${ch} » absent de index.json`); continue; }
+            const listed = new Set((chapter.lessons || []).map((l) => l.file));
+            for (const part of parts) {
+              const file = `${ch}/${part}`;
+              if (!listed.has(file)) missing.push(`${f}/${n}/${m}: ${file} n'est pas listé dans index.json`);
+            }
+          }
+        }
+      }
+    }
+    assert.deepEqual(missing, [], 'une Partie en brouillon non listée ne sera jamais publiée, même approuvée');
   });
 });

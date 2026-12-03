@@ -1,0 +1,44 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-2-applications",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "ensembles-applications",
+  "mode": "entrainement",
+  "language": "fr",
+  "title": "Partie 2 — Applications, images directe et réciproque",
+  "summary": "Notion d'application, égalité, restriction, prolongement, $f(A)$ et $f^{-1}(B)$.",
+  "capacites": [
+    "1bac.applications.c1"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "Claude (questions nouvelles, méthode du professeur)",
+    "generatedAt": "2026-12-02"
+  },
+  "paragraphs": [
+    {
+      "id": "p2-notion",
+      "number": 1,
+      "title": "Notion d'application, égalité, restriction et prolongement",
+      "exercises": []
+    },
+    {
+      "id": "p2-image-directe",
+      "number": 2,
+      "title": "Image directe d'une partie",
+      "exercises": [],
+      "problems": []
+    },
+    {
+      "id": "p2-image-reciproque",
+      "number": 3,
+      "title": "Image réciproque d'une partie",
+      "exercises": [],
+      "problems": []
+    }
+  ]
+}

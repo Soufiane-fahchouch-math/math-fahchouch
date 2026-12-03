@@ -107,7 +107,14 @@ class NormalMode(unittest.TestCase):
         status, body = self.srv.request("GET", IDX)
         self.assertEqual(status, 200)
         self.assertNotIn(draft_preview.TOKEN, body)
-        self.assertEqual(self.srv.request("GET", "/courses/sm/1bac/maths/ensembles-applications/partie-2-applications.json")[0], 404)
+        # The Partie is published (listed in index.json), but it must carry no draft
+        # question and no preview marker: only questions the teacher approved reach it.
+        status, part2 = self.srv.request("GET", "/courses/sm/1bac/maths/ensembles-applications/partie-2-applications.json")
+        self.assertEqual(status, 200)
+        self.assertNotIn(draft_preview.TOKEN, part2)
+        lesson = json.loads(part2)
+        served = [q for para in lesson["paragraphs"] for q in para.get("exercises", []) + para.get("problems", [])]
+        self.assertEqual(served, [], "no draft question may be served by the normal site")
         self.assertEqual(self.srv.request("GET", f"{draft_preview.ASSET_PREFIX}preview.js")[0], 404)
         _, home = self.srv.request("GET", "/")
         self.assertNotIn(draft_preview.TOKEN, home)

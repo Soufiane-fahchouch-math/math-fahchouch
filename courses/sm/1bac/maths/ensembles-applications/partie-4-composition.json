@@ -1,0 +1,37 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-4-composition",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "ensembles-applications",
+  "mode": "entrainement",
+  "language": "fr",
+  "title": "Partie 4 — Composition",
+  "summary": "Composée de deux applications, décomposition, réciproque d'une composée.",
+  "capacites": [
+    "1bac.applications.c3"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "Claude (questions nouvelles, méthode du professeur)",
+    "generatedAt": "2026-12-02"
+  },
+  "paragraphs": [
+    {
+      "id": "p4-composee",
+      "number": 1,
+      "title": "Composée de deux applications",
+      "exercises": []
+    },
+    {
+      "id": "p4-decomposer",
+      "number": 2,
+      "title": "Décomposer une application",
+      "exercises": [],
+      "problems": []
+    }
+  ]
+}
