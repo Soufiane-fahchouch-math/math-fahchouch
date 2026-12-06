@@ -2,6 +2,36 @@
 
 Toutes les modifications notables du projet. Format : date — résumé.
 
+## 2026-12-06 (soir)
+
+### Le chapitre des suites est en ligne : 71 questions, cadenas retire
+
+Sur ordre explicite du professeur (« revois tout toi-meme et mets-le en ligne »), apres
+qu'il a lu le PDF de relecture, l'assistant a reverifie les 71 questions partie par
+partie : bonne reponse unique, faussete des 5 distracteurs, chaque etape de correction,
+et surtout **la correspondance entre chaque texte d'erreur frequente et SON option**
+(le type de defaut trouve la veille dans « Ensembles »).
+
+4 vraies erreurs corrigees :
+
+- `s2-1-q3`, correction : « $u_4-u_3=3>0$ » alors que la difference vaut $1$.
+- `s2-2-q2`, erreur frequente d : le texte decrivait l'inverse du bon quotient, pas
+  l'option d.
+- `s3-3-q1`, option f : $930$ n'etait egal a aucun calcul plausible ; remplace par $915$,
+  qui est exactement $60	imes61/4$, l'erreur de la double division.
+- `s4-2-q3`, erreur frequente c : « tu as pris $q^2=4$ » — or $q^2=4$ donne $q=2$,
+  la bonne reponse. Texte refait.
+
+8 formulations ameliorees (s1-3-q2 f, s1-3-q4 b, s2-1-q3 indice, s3-3-q4 correction,
+s3-4-q1 c, s4-1-q3 f, s5-1-q2 e).
+
+Puis les 71 questions ont ete approuvees en bloc et le cadenas du chapitre retire.
+`drafts/approved.json` garde la trace de cet ordre dans `_historique` : **ce n'est pas
+la facon normale de faire**, le professeur approuve normalement une par une.
+
+Les eleves ont maintenant **158 QCM et 26 exercices de methode** sur 3 chapitres.
+`sw.js` : CACHE_VERSION passe a `mcf-v19`.
+
 ## 2026-12-06
 
 ### Relecture externe du chapitre « Ensembles et applications » : 6 vraies erreurs sur ~60 reproches

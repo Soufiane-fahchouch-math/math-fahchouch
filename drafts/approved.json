@@ -453,10 +453,295 @@
     "sm/1bac/maths/fonctions-numeriques/partie-4-image-composee#f4-4-q4": {
       "hash": "32960b8152c9f56d",
       "at": "2026-12-03"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-1-definition-recurrence-bornes#s1-1-m1": {
+      "hash": "034b7e0c5d16c842",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-1-definition-recurrence-bornes#s1-1-q1": {
+      "hash": "c23d26fc670e766c",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-1-definition-recurrence-bornes#s1-1-q2": {
+      "hash": "8e229fd1b94f97a5",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-1-definition-recurrence-bornes#s1-1-q3": {
+      "hash": "f5a9b6e2273ac3cc",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-1-definition-recurrence-bornes#s1-1-q4": {
+      "hash": "b788cc8b83e57332",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-1-definition-recurrence-bornes#s1-2-m1": {
+      "hash": "08c35314697ba361",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-1-definition-recurrence-bornes#s1-2-q1": {
+      "hash": "9ea5778c0efe3de1",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-1-definition-recurrence-bornes#s1-2-q2": {
+      "hash": "b427ebc41c14a268",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-1-definition-recurrence-bornes#s1-2-q3": {
+      "hash": "4223267196be164d",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-1-definition-recurrence-bornes#s1-2-q4": {
+      "hash": "56a1b6b53cf08f27",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-1-definition-recurrence-bornes#s1-3-m1": {
+      "hash": "2334e9f604091336",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-1-definition-recurrence-bornes#s1-3-q1": {
+      "hash": "7bba8322b6bb9e25",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-1-definition-recurrence-bornes#s1-3-q2": {
+      "hash": "c77fbebc7eb1ecce",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-1-definition-recurrence-bornes#s1-3-q3": {
+      "hash": "53d9e5cc7a6886d1",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-1-definition-recurrence-bornes#s1-3-q4": {
+      "hash": "58bd0b16079b297b",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-2-monotonie#s2-1-m1": {
+      "hash": "dcb8bca59e8205cf",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-2-monotonie#s2-1-q1": {
+      "hash": "5a11bcd708273b6b",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-2-monotonie#s2-1-q2": {
+      "hash": "6559f7669ffaba22",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-2-monotonie#s2-1-q3": {
+      "hash": "b867061c6e88abe2",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-2-monotonie#s2-1-q4": {
+      "hash": "6a0a9f42d71b097a",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-2-monotonie#s2-2-m1": {
+      "hash": "c491af38219cac8d",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-2-monotonie#s2-2-q1": {
+      "hash": "ba84d9a2e66cf67b",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-2-monotonie#s2-2-q2": {
+      "hash": "645ae0e615e112b8",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-2-monotonie#s2-2-q3": {
+      "hash": "81f7edd12b4e53dd",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-2-monotonie#s2-2-q4": {
+      "hash": "407551281acd1d53",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-3-suites-arithmetiques#s3-1-q1": {
+      "hash": "dff50d7a429b13e8",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-3-suites-arithmetiques#s3-1-q2": {
+      "hash": "5cb2cdc1200ca43e",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-3-suites-arithmetiques#s3-1-q3": {
+      "hash": "a6b248e0b3c1254c",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-3-suites-arithmetiques#s3-1-q4": {
+      "hash": "f90e743131ba71e2",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-3-suites-arithmetiques#s3-2-m1": {
+      "hash": "74923aca159ee469",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-3-suites-arithmetiques#s3-2-q1": {
+      "hash": "96a7bf028b59f415",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-3-suites-arithmetiques#s3-2-q2": {
+      "hash": "ca269d2cb1223cc6",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-3-suites-arithmetiques#s3-2-q3": {
+      "hash": "bc1d633ce8e11426",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-3-suites-arithmetiques#s3-2-q4": {
+      "hash": "298e72b8cce7e611",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-3-suites-arithmetiques#s3-3-m1": {
+      "hash": "02f8007fdc5afc5e",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-3-suites-arithmetiques#s3-3-q1": {
+      "hash": "2d02dfe3ce2e05c5",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-3-suites-arithmetiques#s3-3-q2": {
+      "hash": "66c211dc15c96831",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-3-suites-arithmetiques#s3-3-q3": {
+      "hash": "ec6c91bb4517e5b8",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-3-suites-arithmetiques#s3-3-q4": {
+      "hash": "abbe2de9953ee5d2",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-3-suites-arithmetiques#s3-4-q1": {
+      "hash": "8baf524e026d0570",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-3-suites-arithmetiques#s3-4-q2": {
+      "hash": "47591e17a2e43226",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-3-suites-arithmetiques#s3-4-q3": {
+      "hash": "7efcb8f0cab11ad0",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-3-suites-arithmetiques#s3-4-q4": {
+      "hash": "6996b1acecace92e",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-4-suites-geometriques#s4-1-q1": {
+      "hash": "96311234fc2a8172",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-4-suites-geometriques#s4-1-q2": {
+      "hash": "794adc997dcb48f2",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-4-suites-geometriques#s4-1-q3": {
+      "hash": "0a15ecc1b09ae6d2",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-4-suites-geometriques#s4-1-q4": {
+      "hash": "90eff4723879b8f3",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-4-suites-geometriques#s4-2-m1": {
+      "hash": "c070449fd6d93f17",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-4-suites-geometriques#s4-2-q1": {
+      "hash": "6860a6f8b9b27466",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-4-suites-geometriques#s4-2-q2": {
+      "hash": "be8ec7d11e9d6054",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-4-suites-geometriques#s4-2-q3": {
+      "hash": "306c5780701e88ec",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-4-suites-geometriques#s4-2-q4": {
+      "hash": "6cd3aeffc923118e",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-4-suites-geometriques#s4-3-m1": {
+      "hash": "791f65becbdf5827",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-4-suites-geometriques#s4-3-q1": {
+      "hash": "1735dfbe5c623b1d",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-4-suites-geometriques#s4-3-q2": {
+      "hash": "43b5c4886bf031f5",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-4-suites-geometriques#s4-3-q3": {
+      "hash": "5a817419d4c41a05",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-4-suites-geometriques#s4-3-q4": {
+      "hash": "8c0c66e24befa304",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-4-suites-geometriques#s4-4-q1": {
+      "hash": "8a2289ff280e082d",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-4-suites-geometriques#s4-4-q2": {
+      "hash": "90a2b9cf0c91841a",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-4-suites-geometriques#s4-4-q3": {
+      "hash": "4700b3a08d36430c",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-4-suites-geometriques#s4-4-q4": {
+      "hash": "20a1b66f38450f88",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-5-suite-auxiliaire-situations#s5-1-m1": {
+      "hash": "041d7cf5e580990d",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-5-suite-auxiliaire-situations#s5-1-q1": {
+      "hash": "2ae58c4480077f9f",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-5-suite-auxiliaire-situations#s5-1-q2": {
+      "hash": "0486e11ffd102690",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-5-suite-auxiliaire-situations#s5-1-q3": {
+      "hash": "837c2b5e6fad8e95",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-5-suite-auxiliaire-situations#s5-1-q4": {
+      "hash": "03d3a2e59301a62f",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-5-suite-auxiliaire-situations#s5-2-m1": {
+      "hash": "4849d5b828c8df7f",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-5-suite-auxiliaire-situations#s5-2-q1": {
+      "hash": "876e87baaa4be277",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-5-suite-auxiliaire-situations#s5-2-q2": {
+      "hash": "2f83d2a999edec8b",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-5-suite-auxiliaire-situations#s5-2-q3": {
+      "hash": "7a97da44db9fb1a2",
+      "at": "2026-12-06"
+    },
+    "sm/1bac/maths/suites-numeriques/partie-5-suite-auxiliaire-situations#s5-2-q4": {
+      "hash": "cb751c2e920ed1a0",
+      "at": "2026-12-06"
     }
   },
   "_historique": [
     "2026-12-02 : le professeur a approuve 6 QCM une par une dans tools/review.html (Partie 1 d'Ensembles, p1-1-q1 a p1-1-q4, p1-2-q1, p1-2-q2).",
-    "2026-12-03 : approbation EN BLOC des 107 questions restantes, sur demande explicite du professeur (« je veux toutes les questions sur le site »). Elles n'ont PAS ete lues une par une par lui : elles ont ete relues et verifiees par l'assistant (enonce, reponse unique, distracteurs faux, corrections, 167 verifications SymPy). Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>."
+    "2026-12-03 : approbation EN BLOC des 107 questions restantes, sur demande explicite du professeur (« je veux toutes les questions sur le site »). Elles n'ont PAS ete lues une par une par lui : elles ont ete relues et verifiees par l'assistant (enonce, reponse unique, distracteurs faux, corrections, 167 verifications SymPy). Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>.",
+    "2026-12-06 : approbation EN BLOC des 71 questions du chapitre des suites (sm/1bac/maths/suites-numeriques), sur ordre explicite du professeur (« 3awed verifie dakchi nta olo7o » : revois tout toi-meme et mets-le en ligne). Il avait lu le PDF de relecture ; il a demande a l'assistant de tout reverifier plutot que de cliquer question par question. Audit fait partie par partie : 4 vraies erreurs corrigees (s2-1-q3 correction, s2-2-q2 erreur frequente d, s3-3-q1 option f, s4-2-q3 erreur frequente c) et 8 formulations ameliorees, avant approbation. Ce n'est PAS la facon normale de faire : par defaut le professeur approuve une par une dans tools/review.html. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>."
   ]
 }

@@ -186,7 +186,7 @@
             "c": "Tu as multiplié $3\\times2$ au lieu de calculer $2^3$ : l'exposant $3$ donne la puissance $2^3=8$, pas le produit $6$.",
             "d": "Une suite de la forme $a\\times q^n$ peut avoir un exposant du type $3n+1$ : ici $2^{3n+1}=2\\times8^n$, c'est bien une suite géométrique.",
             "e": "La raison $8$ est correcte, mais $u_0=2^{3\\times0+1}=2$ et non $1$ : tu as oublié le $+1$ dans l'exposant.",
-            "f": "Tu as additionné $3n+1$ avec $3$ au lieu de soustraire les exposants : $2^{3n+4}/2^{3n+1}=2^3=8$, pas $2^4=16$."
+            "f": "Tu as gardé le $4$ de l'exposant $3n+4$ au lieu de soustraire les exposants : $(3n+4)-(3n+1)=3$, donc $2^3=8$ et non $2^4=16$."
           },
           "verify": "simplify(2**(3*(n+1)+1) / 2**(3*n+1) - 8) == 0",
           "origin": "new",
@@ -409,7 +409,7 @@
           ],
           "misconceptions": {
             "b": "$8$ est $q^3$ et non $q$ : il reste à prendre la racine cubique, $q=\\sqrt[3]{8}=2$.",
-            "c": "Tu as pris $q^2=4$ au lieu de $q^3$ : entre $u_2$ et $u_5$ il y a $5-2=3$ pas, donc $q^3=8$.",
+            "c": "$4^3=64$ et $12\\times64=768\\neq96$ : il faut $q^3=8$, c'est-à-dire $q=\\sqrt[3]{8}=2$.",
             "d": "Tu as inversé le quotient : $q^3=\\dfrac{u_5}{u_2}=\\dfrac{96}{12}=8$, pas $\\dfrac{12}{96}$.",
             "e": "$(-2)^3=-8$ et non $8$ : avec $q=-2$ on aurait $u_5=-96$, ce qui contredit $u_5=96$.",
             "f": "$3^3=27$ et $12\\times27=324\\neq96$ : $q=3$ ne vérifie pas $96=12\\,q^3$."

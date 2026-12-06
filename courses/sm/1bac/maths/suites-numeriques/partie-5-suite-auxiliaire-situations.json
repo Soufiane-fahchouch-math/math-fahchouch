@@ -26,15 +26,568 @@
       "id": "s5-1",
       "number": 1,
       "title": "Utiliser une suite auxiliaire",
-      "exercises": [],
-      "problems": []
+      "exercises": [
+        {
+          "id": "s5-1-q1",
+          "capacites": [
+            "1bac.suites.c6"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $(u_n)$ définie par $u_0=3$ et, pour tout $n\\in\\mathbb{N}$, $u_{n+1}=2u_n-5$. On pose $v_n=u_n-5$. Que peut-on dire de $(v_n)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(v_n)$ est géométrique de raison $2$ et $v_0=-2$"
+            },
+            {
+              "id": "b",
+              "text": "$(v_n)$ est géométrique de raison $2$ et $v_0=3$"
+            },
+            {
+              "id": "c",
+              "text": "$(v_n)$ est arithmétique de raison $-5$"
+            },
+            {
+              "id": "d",
+              "text": "$(v_n)$ est géométrique de raison $-5$"
+            },
+            {
+              "id": "e",
+              "text": "$(v_n)$ est arithmétique de raison $2$"
+            },
+            {
+              "id": "f",
+              "text": "$(v_n)$ est constante"
+            }
+          ],
+          "answer": "a",
+          "hint": "Exprime $v_{n+1}=u_{n+1}-5$ avec la relation de récurrence, puis essaie de faire apparaître $v_n=u_n-5$ en factorisant.",
+          "correction": [
+            "Soit $n\\in\\mathbb{N}$.",
+            "$v_{n+1}=u_{n+1}-5$ $\\quad\\{\\text{définition de la suite } (v_n)\\text{ au rang } n+1\\}$",
+            "$\\phantom{v_{n+1}}=2u_n-5-5$ $\\quad\\{\\text{on remplace } u_{n+1}\\text{ par } 2u_n-5\\}$",
+            "$\\phantom{v_{n+1}}=2u_n-10$",
+            "$\\phantom{v_{n+1}}=2(u_n-5)$ $\\quad\\{\\text{on factorise par } 2\\}$",
+            "$\\phantom{v_{n+1}}=2v_n$ $\\quad\\{\\text{car } v_n=u_n-5\\}$",
+            "Donc $v_{n+1}=2v_n$ pour tout $n\\in\\mathbb{N}$ : on passe d'un terme au suivant en multipliant toujours par $2$.",
+            "Donc $(v_n)$ est une suite géométrique de raison $q=2$.",
+            "Premier terme : $v_0=u_0-5=3-5=-2$.",
+            "Conclusion : $\\boxed{(v_n)\\text{ est géométrique de raison }2\\text{ et }v_0=-2}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as confondu $v_0$ avec $u_0$ : $v_0=u_0-5=3-5=-2$, et non $3$.",
+            "c": "Une suite arithmétique ajoute toujours la même chose, or $v_{n+1}-v_n=v_n$ n'est pas constant ($v_0=-2$, $v_1=-4$, $v_2=-8$) : on multiplie par $2$, on n'ajoute pas $-5$.",
+            "d": "La raison est le coefficient qui multiplie $v_n$, c'est-à-dire $2$ ; le nombre $-5$ est le terme constant de la relation de départ, il disparaît dans le calcul de $v_{n+1}$.",
+            "e": "Tu as reconnu le facteur $2$ mais il multiplie $v_n$ ($v_{n+1}=2v_n$) : c'est donc la raison d'une suite géométrique, pas d'une suite arithmétique.",
+            "f": "$(v_n)$ n'est pas constante : $v_0=-2$ mais $v_1=u_1-5=1-5=-4$."
+          },
+          "verify": "simplify((2*x - 5 - 5) - 2*(x - 5)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "s5-1-q2",
+          "capacites": [
+            "1bac.suites.c6"
+          ],
+          "difficulty": "medium",
+          "question": "(suite de la question précédente) $u_0=3$, $u_{n+1}=2u_n-5$ et $v_n=u_n-5$. Exprimer $u_n$ en fonction de $n$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$5-2^{n+1}$"
+            },
+            {
+              "id": "b",
+              "text": "$5+2^{n+1}$"
+            },
+            {
+              "id": "c",
+              "text": "$5-2^{n}$"
+            },
+            {
+              "id": "d",
+              "text": "$3\\times2^n-5$"
+            },
+            {
+              "id": "e",
+              "text": "$2^{n+1}-5$"
+            },
+            {
+              "id": "f",
+              "text": "$5-2n$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris d'abord $v_n$ avec la formule du terme général d'une suite géométrique, puis reviens à $u_n$ avec $u_n=v_n+5$.",
+          "correction": [
+            "On sait que $(v_n)$ est géométrique de raison $2$ et $v_0=-2$.",
+            "Donc, pour tout $n\\in\\mathbb{N}$ : $v_n=v_0\\times q^n$ $\\quad\\{\\text{terme général d'une suite géométrique}\\}$",
+            "$\\phantom{v_n}=-2\\times2^n$",
+            "$\\phantom{v_n}=-2^{n+1}$ $\\quad\\{\\text{car } 2\\times2^n=2^{n+1}\\}$",
+            "Or $v_n=u_n-5$, donc $u_n=v_n+5$.",
+            "Donc : $\\boxed{u_n=5-2^{n+1}}$",
+            "Vérification : $u_0=5-2^{1}=3$ ✔ et $u_1=5-2^{2}=1$, tandis que $2u_0-5=2\\times3-5=1$ ✔."
+          ],
+          "misconceptions": {
+            "b": "Tu as pris $v_0=2$ au lieu de $v_0=-2$ : avec cette formule $u_0=5+2=7$, alors que $u_0=3$.",
+            "c": "Tu as écrit $v_n=-2^n$ au lieu de $v_n=-2\\times2^n=-2^{n+1}$ : avec cette formule $u_0=5-1=4$, alors que $u_0=3$.",
+            "d": "Tu as appliqué la formule géométrique directement à $(u_n)$ : mais $(u_n)$ n'est pas géométrique, c'est $(v_n)$ qui l'est ; avec cette formule $u_0=3-5=-2$, alors que $u_0=3$.",
+            "e": "Tu as pris $v_n=2^{n+1}$ (le signe de $v_0=-2$ est oublié) puis retranché $5$ au lieu de l'ajouter ; avec cette formule $u_0=2-5=-3$, alors que $u_0=3$.",
+            "f": "Tu as traité la suite comme arithmétique, alors que $(v_n)$ est géométrique ; avec cette formule $u_0=5$, alors que $u_0=3$."
+          },
+          "verify": "simplify((2*(5 - 2**(n+1)) - 5) - (5 - 2**(n+2))) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "s5-1-q3",
+          "capacites": [
+            "1bac.suites.c6"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $(u_n)$ définie par $u_0=2$ et, pour tout $n\\in\\mathbb{N}$, $u_{n+1}=\\dfrac{u_n}{2u_n+1}$ (on admet $u_n>0$). On pose $v_n=\\dfrac{1}{u_n}$. Que peut-on dire de $(v_n)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(v_n)$ est arithmétique de raison $2$ et $v_0=\\dfrac12$"
+            },
+            {
+              "id": "b",
+              "text": "$(v_n)$ est arithmétique de raison $\\dfrac12$"
+            },
+            {
+              "id": "c",
+              "text": "$(v_n)$ est géométrique de raison $2$"
+            },
+            {
+              "id": "d",
+              "text": "$(v_n)$ est arithmétique de raison $1$"
+            },
+            {
+              "id": "e",
+              "text": "$(v_n)$ est géométrique de raison $\\dfrac12$"
+            },
+            {
+              "id": "f",
+              "text": "$(v_n)$ est constante"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $v_{n+1}=\\dfrac{1}{u_{n+1}}$ : l'inverse d'une fraction s'obtient en la retournant. Sépare ensuite la fraction obtenue en deux morceaux.",
+          "correction": [
+            "Comme $u_n>0$, on a $u_n\\neq0$, donc $v_n=\\dfrac1{u_n}$ est bien défini pour tout $n\\in\\mathbb{N}$.",
+            "Soit $n\\in\\mathbb{N}$.",
+            "$v_{n+1}=\\dfrac{1}{u_{n+1}}$ $\\quad\\{\\text{définition de } v_{n+1}\\}$",
+            "$\\phantom{v_{n+1}}=\\dfrac{2u_n+1}{u_n}$ $\\quad\\{\\text{car l'inverse de } \\dfrac{u_n}{2u_n+1}\\text{ est } \\dfrac{2u_n+1}{u_n}\\}$",
+            "$\\phantom{v_{n+1}}=\\dfrac{2u_n}{u_n}+\\dfrac{1}{u_n}$ $\\quad\\{\\text{on sépare la fraction en deux}\\}$",
+            "$\\phantom{v_{n+1}}=2+v_n$ $\\quad\\{\\text{car } u_n\\neq0\\text{ et } v_n=\\dfrac1{u_n}\\}$",
+            "Donc $v_{n+1}-v_n=2$ pour tout $n\\in\\mathbb{N}$ : on passe d'un terme au suivant en ajoutant toujours $2$.",
+            "Donc $(v_n)$ est arithmétique de raison $r=2$.",
+            "Premier terme : $v_0=\\dfrac1{u_0}=\\dfrac12$.",
+            "Conclusion : $\\boxed{(v_n)\\text{ est arithmétique de raison }2\\text{ et }v_0=\\dfrac12}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as confondu la raison et le premier terme : $\\frac12$ est $v_0$, la raison est $v_{n+1}-v_n=2$.",
+            "c": "$v_{n+1}=v_n+2$ : on ajoute $2$ à chaque fois, on ne multiplie pas ; la suite est donc arithmétique, pas géométrique.",
+            "d": "Vérifie avec les premiers termes : $v_0=\\frac12$ et $v_1=\\frac1{u_1}=\\frac52$ (car $u_1=\\frac25$), donc $v_1-v_0=2$ et non $1$.",
+            "e": "Tu as pris le premier terme $\\frac12$ pour une raison, et tu as cru à une suite géométrique ; or $v_{n+1}=v_n+2$ : on ajoute, on ne multiplie pas.",
+            "f": "$(v_n)$ n'est pas constante : $v_0=\\frac12$ mais $v_1=\\frac1{u_1}=\\frac52$ (car $u_1=\\frac25$)."
+          },
+          "verify": "simplify((2*x + 1)/x - (2 + 1/x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "s5-1-q4",
+          "capacites": [
+            "1bac.suites.c6"
+          ],
+          "difficulty": "hard",
+          "question": "(suite de la question précédente) $u_0=2$, $u_{n+1}=\\dfrac{u_n}{2u_n+1}$ et $v_n=\\dfrac1{u_n}$. Exprimer $u_n$ en fonction de $n$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{2}{4n+1}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{4n+1}{2}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{2}{2n+1}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{1}{4n+1}$"
+            },
+            {
+              "id": "e",
+              "text": "$2-4n$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{2}{4n}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $v_n$ avec la formule du terme général d'une suite arithmétique, mets-le sur le même dénominateur, puis n'oublie pas que $u_n=\\dfrac1{v_n}$.",
+          "correction": [
+            "On sait que $(v_n)$ est arithmétique de raison $2$ et $v_0=\\dfrac12$.",
+            "Donc, pour tout $n\\in\\mathbb{N}$ : $v_n=v_0+n\\times r$ $\\quad\\{\\text{terme général d'une suite arithmétique}\\}$",
+            "$\\phantom{v_n}=\\dfrac12+2n$",
+            "$\\phantom{v_n}=\\dfrac{1+4n}{2}$ $\\quad\\{\\text{on met sur le même dénominateur } 2\\}$",
+            "$\\phantom{v_n}=\\dfrac{4n+1}{2}$",
+            "Or $v_n=\\dfrac1{u_n}$, donc $u_n=\\dfrac1{v_n}$ $\\quad\\{\\text{car } u_n\\neq0\\text{ et } v_n\\neq0\\}$",
+            "Donc : $\\boxed{u_n=\\dfrac{2}{4n+1}}$",
+            "Vérification : $u_0=\\dfrac21=2$ ✔ et $u_1=\\dfrac{2}{5}$, tandis que $\\dfrac{u_0}{2u_0+1}=\\dfrac{2}{5}$ ✔."
+          ],
+          "misconceptions": {
+            "b": "C'est l'expression de $v_n$, pas celle de $u_n$ : tu as oublié de prendre l'inverse, car $u_n=\\dfrac1{v_n}$.",
+            "c": "Tu as écrit $v_n=\\dfrac12+n=\\dfrac{2n+1}{2}$ : avec une raison $2$, il faut ajouter $2n$ et non $n$, soit $v_n=\\dfrac{4n+1}{2}$. Avec ta formule, $u_1=\\dfrac23\\neq\\dfrac25$.",
+            "d": "Tu as inversé seulement le numérateur $4n+1$ et oublié le facteur $\\dfrac12$ : l'inverse de $\\dfrac{4n+1}{2}$ est $\\dfrac{2}{4n+1}$. Avec ta formule, $u_0=1\\neq2$.",
+            "e": "L'inverse d'une somme n'est pas la somme ou la différence des inverses : $2-4n$ n'est pas l'inverse de $\\frac{4n+1}{2}$. Avec ta formule, $u_1=-2$, alors que $u_1=\\frac25$.",
+            "f": "Tu as perdu le $+1$ dans $4n+1$ : cette formule n'est même pas définie pour $n=0$, alors que $u_0=2$."
+          },
+          "verify": "simplify((2/(4*n+1)) / (2*(2/(4*n+1)) + 1) - 2/(4*(n+1)+1)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "s5-1-m1",
+          "capacites": [
+            "1bac.suites.c6"
+          ],
+          "title": "Méthode : utiliser une suite auxiliaire pour expliciter une suite récurrente",
+          "statement": "Soit $(u_n)$ la suite définie par $u_0=7$ et, pour tout $n\\in\\mathbb{N}$, $u_{n+1}=\\dfrac13u_n+4$. On pose, pour tout $n\\in\\mathbb{N}$, $v_n=u_n-6$.\n1) Montrer que $(v_n)$ est géométrique ; préciser sa raison et $v_0$.\n2) Exprimer $v_n$, puis $u_n$, en fonction de $n$.\n3) Calculer $S_n=\\displaystyle\\sum_{k=0}^{n}v_k$, puis $T_n=\\displaystyle\\sum_{k=0}^{n}u_k$.",
+          "method": [
+            "Une relation $u_{n+1}=a\\,u_n+b$ ne donne pas toujours une suite arithmétique ou géométrique : si $a=1$ elle est arithmétique de raison $b$, et si $b=0$ elle est géométrique de raison $a$. Mais si $a\\neq1$ et $b\\neq0$, elle n'est en général ni l'une ni l'autre (sauf si $u_0$ vaut exactement le point fixe $\\ell$ : la suite est alors constante). Dans ce cas, on cherche le nombre $\\ell$ qui ne bouge pas, c'est-à-dire la solution de l'équation $\\ell=a\\ell+b$. Ici : $\\ell=\\frac13\\ell+4 \\iff \\frac23\\ell=4 \\iff \\ell=6$ : c'est de là que vient le $6$ de $v_n=u_n-6$.",
+            "La suite auxiliaire est alors $v_n=u_n-\\ell$ (ici $u_n-6$) : le terme constant $b$ disparaît.",
+            "Pour montrer que $(v_n)$ est géométrique : écris $v_{n+1}=u_{n+1}-\\ell$, remplace $u_{n+1}$ par sa formule, puis factorise pour faire apparaître $q\\times(u_n-\\ell)=q\\,v_n$. La raison est $q=a$.",
+            "Calcule le premier terme $v_0=u_0-\\ell$.",
+            "Écris $v_n=v_0\\,q^n$, puis reviens à $u_n=v_n+\\ell$.",
+            "Pour une somme : $\\sum_{k=0}^{n}v_k=v_0\\dfrac{1-q^{n+1}}{1-q}$ (car $q\\neq1$) ; pour la somme des $u_k$, écris $u_k=\\ell+v_k$ et additionne : $\\sum u_k=\\ell(n+1)+\\sum v_k$.",
+            "Vérifie la formule trouvée sur $u_0$ et $u_1$."
+          ],
+          "correction": [
+            "1) Soit $n\\in\\mathbb{N}$.",
+            "$v_{n+1}=u_{n+1}-6$ $\\quad\\{\\text{définition de } v_{n+1}\\}$",
+            "$\\phantom{v_{n+1}}=\\dfrac13u_n+4-6$ $\\quad\\{\\text{car } u_{n+1}=\\tfrac13u_n+4\\}$",
+            "$\\phantom{v_{n+1}}=\\dfrac13u_n-2$",
+            "$\\phantom{v_{n+1}}=\\dfrac13(u_n-6)$ $\\quad\\{\\text{on factorise par } \\tfrac13\\text{ : } \\tfrac13\\times6=2\\}$",
+            "$\\phantom{v_{n+1}}=\\dfrac13v_n$ $\\quad\\{\\text{car } v_n=u_n-6\\}$",
+            "Donc $(v_n)$ est géométrique de raison $q=\\dfrac13$, et $v_0=u_0-6=7-6=1$.",
+            "2) Pour tout $n\\in\\mathbb{N}$ : $v_n=v_0\\,q^n$ $\\quad\\{\\text{terme général d'une suite géométrique}\\}$",
+            "Donc : $\\boxed{v_n=\\left(\\dfrac13\\right)^n}$",
+            "Or $u_n=v_n+6$, donc : $\\boxed{u_n=6+\\left(\\dfrac13\\right)^n}$",
+            "Vérification : $u_0=6+1=7$ ✔ et $u_1=6+\\dfrac13=\\dfrac{19}{3}$, tandis que $\\dfrac13u_0+4=\\dfrac73+4=\\dfrac{19}{3}$ ✔.",
+            "3) Soit $n\\in\\mathbb{N}$. $S_n=\\displaystyle\\sum_{k=0}^{n}\\left(\\dfrac13\\right)^k$ est la somme des $n+1$ premiers termes de la suite géométrique $(v_k)$, de raison $q=\\dfrac13\\neq1$.",
+            "$S_n=v_0\\times\\dfrac{1-q^{n+1}}{1-q}$ $\\quad\\{\\text{somme de termes consécutifs d'une suite géométrique}\\}$",
+            "$\\phantom{S_n}=\\dfrac{1-\\left(\\frac13\\right)^{n+1}}{1-\\frac13}=\\dfrac{1-\\left(\\frac13\\right)^{n+1}}{\\frac23}$",
+            "Donc : $\\boxed{S_n=\\dfrac32\\left(1-\\left(\\dfrac13\\right)^{n+1}\\right)}$",
+            "$T_n=\\displaystyle\\sum_{k=0}^{n}u_k=\\sum_{k=0}^{n}(6+v_k)$ $\\quad\\{\\text{car } u_k=6+v_k\\}$",
+            "$\\phantom{T_n}=6(n+1)+S_n$ $\\quad\\{\\text{la somme de } n+1\\text{ fois le nombre } 6\\text{ vaut } 6(n+1)\\}$",
+            "Donc : $\\boxed{T_n=6(n+1)+\\dfrac32\\left(1-\\left(\\dfrac13\\right)^{n+1}\\right)}$",
+            "Vérification pour $n=0$ : $T_0=6+\\dfrac32\\times\\dfrac23=6+1=7=u_0$ ✔."
+          ],
+          "verify": "simplify((Rational(1,3)*(6 + Rational(1,3)**n) + 4) - (6 + Rational(1,3)**(n+1))) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
     },
     {
       "id": "s5-2",
       "number": 2,
       "title": "Modéliser une situation concrète par une suite",
-      "exercises": [],
-      "problems": []
+      "exercises": [
+        {
+          "id": "s5-2-q1",
+          "capacites": [
+            "1bac.suites.c5"
+          ],
+          "difficulty": "easy",
+          "question": "Dans une salle de spectacle, le premier rang compte $18$ sièges et chaque rang suivant compte $3$ sièges de plus que le précédent. Combien de sièges compte le $10^{\\text{e}}$ rang ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$45$"
+            },
+            {
+              "id": "b",
+              "text": "$48$"
+            },
+            {
+              "id": "c",
+              "text": "$42$"
+            },
+            {
+              "id": "d",
+              "text": "$30$"
+            },
+            {
+              "id": "e",
+              "text": "$180$"
+            },
+            {
+              "id": "f",
+              "text": "$54$"
+            }
+          ],
+          "answer": "a",
+          "hint": "D'un rang au suivant, on ajoute toujours la même quantité. Combien y a-t-il de « pas » entre le rang $1$ et le rang $10$ ?",
+          "correction": [
+            "On note $u_n$ le nombre de sièges du rang $n$, pour $n\\geq1$ : $u_1=18$.",
+            "D'un rang au suivant, on ajoute toujours $3$ sièges : $u_{n+1}=u_n+3$ pour tout $n\\geq1$.",
+            "Quand on ajoute toujours la même quantité, la suite est arithmétique : ici de raison $r=3$ et de premier terme $u_1=18$.",
+            "Pour une suite arithmétique : $u_p=u_1+(p-1)\\,r$ $\\quad\\{\\text{formule du terme général}\\}$",
+            "Il y a $10-1=9$ pas du rang $1$ au rang $10$, donc $u_{10}=18+9\\times3=18+27=45$.",
+            "Conclusion : $\\boxed{\\text{le }10^{\\text{e}}\\text{ rang compte }45\\text{ sièges}}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as compté $10$ pas au lieu de $9$ : du rang $1$ au rang $10$, il y a $9$ pas, donc $18+9\\times3=45$ et non $18+10\\times3=48$.",
+            "c": "Tu as compté $8$ pas : du rang $1$ au rang $10$, il y a $10-1=9$ pas, donc $18+9\\times3=45$ et non $18+8\\times3=42$.",
+            "d": "$30=3\\times10$ : tu as multiplié la raison par le numéro du rang en oubliant le premier rang qui compte déjà $18$ sièges.",
+            "e": "$180=18\\times10$ : tu as multiplié le premier terme par $10$, alors qu'on ajoute $3$ à chaque rang, on ne multiplie pas.",
+            "f": "$54=18\\times3$ : tu as multiplié le premier terme par la raison, ce qui n'a pas de sens ici ; il faut ajouter $9$ fois $3$ à $18$."
+          },
+          "verify": "18 + 9*3 == 45",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "s5-2-q2",
+          "capacites": [
+            "1bac.suites.c5"
+          ],
+          "difficulty": "easy",
+          "question": "Une culture contient $250$ bactéries et leur nombre double chaque heure. Combien de bactéries au bout de $6$ heures ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$16\\,000$"
+            },
+            {
+              "id": "b",
+              "text": "$8000$"
+            },
+            {
+              "id": "c",
+              "text": "$32\\,000$"
+            },
+            {
+              "id": "d",
+              "text": "$3000$"
+            },
+            {
+              "id": "e",
+              "text": "$1500$"
+            },
+            {
+              "id": "f",
+              "text": "$500$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Doubler, c'est multiplier. Par quel nombre multiplie-t-on le nombre de bactéries à chaque heure ?",
+          "correction": [
+            "On note $u_n$ le nombre de bactéries au bout de $n$ heures : $u_0=250$.",
+            "Chaque heure, le nombre de bactéries est multiplié par $2$ : $u_{n+1}=2u_n$ pour tout $n\\in\\mathbb{N}$.",
+            "Quand on multiplie toujours par le même nombre, la suite est géométrique : ici de raison $q=2$ et de premier terme $u_0=250$.",
+            "Pour une suite géométrique : $u_n=u_0\\,q^n$ $\\quad\\{\\text{formule du terme général}\\}$",
+            "Donc $u_6=250\\times2^6=250\\times64=16\\,000$.",
+            "Conclusion : $\\boxed{\\text{au bout de }6\\text{ heures, il y a }16\\,000\\text{ bactéries}}$"
+          ],
+          "misconceptions": {
+            "b": "$8000=250\\times2^5$ : c'est le nombre de bactéries au bout de $5$ heures, pas de $6$.",
+            "c": "$32\\,000=250\\times2^7$ : c'est le nombre de bactéries au bout de $7$ heures, pas de $6$.",
+            "d": "Tu as multiplié le nombre d'heures par $2$ ($250\\times2\\times6$) au lieu d'élever $2$ à la puissance $6$ : tu as traité la situation comme une suite arithmétique, alors qu'on multiplie par $2$ chaque heure.",
+            "e": "$1500=250\\times6$ : tu as multiplié le nombre de bactéries de départ par le nombre d'heures, ce qui ne tient pas compte du fait que le nombre double à chaque heure.",
+            "f": "$500=250\\times2$ : c'est le nombre de bactéries au bout d'une seule heure."
+          },
+          "verify": "250*2**6 == 16000",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "s5-2-q3",
+          "capacites": [
+            "1bac.suites.c5"
+          ],
+          "difficulty": "medium",
+          "question": "Un capital de $8000$ dirhams est placé à intérêts composés au taux de $5\\,\\%$ par an. On note $C_n$ le capital au bout de $n$ années. Quelle suite modélise la situation ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "une suite géométrique de raison $1{,}05$ avec $C_0=8000$"
+            },
+            {
+              "id": "b",
+              "text": "une suite arithmétique de raison $400$ avec $C_0=8000$"
+            },
+            {
+              "id": "c",
+              "text": "une suite géométrique de raison $0{,}05$"
+            },
+            {
+              "id": "d",
+              "text": "une suite arithmétique de raison $5$"
+            },
+            {
+              "id": "e",
+              "text": "une suite géométrique de raison $5$"
+            },
+            {
+              "id": "f",
+              "text": "une suite géométrique de raison $1{,}5$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Avec des intérêts composés, les intérêts de chaque année sont calculés sur le capital de l'année précédente. Écris $C_{n+1}$ en fonction de $C_n$.",
+          "correction": [
+            "Soit $n\\in\\mathbb{N}$. Au bout de $n$ années le capital est $C_n$ ; l'année suivante on ajoute $5\\,\\%$ de ce capital.",
+            "$C_{n+1}=C_n+\\dfrac{5}{100}\\,C_n$ $\\quad\\{\\text{les intérêts composés sont calculés sur le capital } C_n\\text{ de l'année précédente}\\}$",
+            "$\\phantom{C_{n+1}}=C_n+0{,}05\\,C_n$",
+            "$\\phantom{C_{n+1}}=(1+0{,}05)\\,C_n$ $\\quad\\{\\text{on factorise par } C_n\\}$",
+            "$\\phantom{C_{n+1}}=1{,}05\\,C_n$",
+            "On multiplie toujours par le même nombre $1{,}05$ : $(C_n)$ est géométrique de raison $q=1{,}05$, avec $C_0=8000$.",
+            "Attention à ne pas confondre : avec des intérêts simples, les intérêts sont toujours calculés sur le capital de départ ($5\\,\\%$ de $8000=400$ dirhams chaque année) ; on ajoute alors toujours la même somme $400$ et la suite est arithmétique de raison $400$. Avec des intérêts composés, les intérêts sont eux aussi rémunérés : chaque année la somme ajoutée augmente, et on multiplie toujours par $1{,}05$.",
+            "Conclusion : $\\boxed{(C_n)\\text{ est géométrique de raison }1{,}05\\text{ et }C_0=8000}$"
+          ],
+          "misconceptions": {
+            "b": "C'est le modèle des intérêts simples ($5\\,\\%$ de $8000$ ajoutés chaque année). Ici les intérêts sont composés : ils sont calculés sur le capital de l'année précédente, donc la somme ajoutée change chaque année, et la suite est géométrique.",
+            "c": "$0{,}05$ est le taux, pas le coefficient multiplicateur : $C_{n+1}=C_n+0{,}05\\,C_n=1{,}05\\,C_n$, donc la raison est $1{,}05$ (avec $0{,}05$, le capital deviendrait presque nul).",
+            "d": "Tu as ajouté $5$ dirhams par an en lisant « $5$ » comme une somme, alors que $5\\,\\%$ est un pourcentage du capital présent, qui n'est pas la même somme chaque année.",
+            "e": "$5\\,\\%$ ne signifie pas « multiplié par $5$ » : $5\\,\\%=\\dfrac{5}{100}=0{,}05$, et l'augmentation de $5\\,\\%$ multiplie par $1+0{,}05=1{,}05$.",
+            "f": "Tu as écrit $5\\,\\%=0{,}5$ ; en réalité $5\\,\\%=\\dfrac{5}{100}=0{,}05$, et la raison est $1+0{,}05=1{,}05$."
+          },
+          "verify": "simplify((x + Rational(5,100)*x) - Rational(105,100)*x) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "s5-2-q4",
+          "capacites": [
+            "1bac.suites.c5"
+          ],
+          "difficulty": "hard",
+          "question": "Une ville compte $50\\,000$ habitants. Chaque année, sa population diminue de $10\\,\\%$. Quelle sera sa population au bout de $3$ ans ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$36\\,450$"
+            },
+            {
+              "id": "b",
+              "text": "$35\\,000$"
+            },
+            {
+              "id": "c",
+              "text": "$40\\,500$"
+            },
+            {
+              "id": "d",
+              "text": "$32\\,805$"
+            },
+            {
+              "id": "e",
+              "text": "$15\\,000$"
+            },
+            {
+              "id": "f",
+              "text": "$45\\,000$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Une baisse de $10\\,\\%$ se traduit par une multiplication. Par quel coefficient ? Puis il faut l'appliquer $3$ fois de suite.",
+          "correction": [
+            "On note $P_n$ la population au bout de $n$ années : $P_0=50\\,000$.",
+            "$P_{n+1}=P_n-\\dfrac{10}{100}\\,P_n$ $\\quad\\{\\text{chaque année, la population diminue de } 10\\,\\%\\text{ de la population de l'année précédente}\\}$",
+            "$\\phantom{P_{n+1}}=(1-0{,}1)\\,P_n$ $\\quad\\{\\text{on factorise par } P_n\\}$",
+            "$\\phantom{P_{n+1}}=0{,}9\\,P_n$",
+            "On multiplie toujours par le même nombre $0{,}9$ : $(P_n)$ est géométrique de raison $q=0{,}9$ et de premier terme $P_0=50\\,000$.",
+            "Donc $P_n=P_0\\,q^n=50\\,000\\times0{,}9^n$ $\\quad\\{\\text{terme général d'une suite géométrique}\\}$",
+            "Pour $n=3$ : $0{,}9^3=0{,}9\\times0{,}9\\times0{,}9=0{,}729$, donc $P_3=50\\,000\\times0{,}729=36\\,450$.",
+            "Remarque : trois baisses de $10\\,\\%$ successives ne font pas une baisse de $30\\,\\%$, car chaque baisse porte sur une population plus petite que la précédente.",
+            "Conclusion : $\\boxed{P_3=36\\,450\\text{ habitants}}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as retranché $30\\,\\%$ d'un coup : une baisse de $10\\,\\%$ trois fois de suite n'est pas une baisse de $30\\,\\%$, car chaque baisse porte sur la population de l'année précédente, qui est plus petite ; on multiplie trois fois par $0{,}9$.",
+            "c": "$40\\,500=50\\,000\\times0{,}9^2$ : c'est la population au bout de $2$ ans, il te manque une année.",
+            "d": "$32\\,805=50\\,000\\times0{,}9^4$ : c'est la population au bout de $4$ ans, tu as une année de trop.",
+            "e": "$15\\,000=50\\,000\\times0{,}3$ : tu as multiplié par $0{,}3$ (le pourcentage total de $3\\times10\\,\\%$) alors qu'une baisse de $10\\,\\%$ se traduit par une multiplication par $0{,}9$, répétée $3$ fois.",
+            "f": "$45\\,000=50\\,000\\times0{,}9$ : c'est la population au bout d'un an seulement, tu n'as appliqué la baisse qu'une fois."
+          },
+          "verify": "50000*Rational(9,10)**3 == 36450",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "s5-2-m1",
+          "capacites": [
+            "1bac.suites.c5",
+            "1bac.suites.c6"
+          ],
+          "title": "Méthode : modéliser une situation concrète, puis utiliser une suite auxiliaire",
+          "statement": "Un étudiant dépose $1200$ dirhams sur un compte. Chaque année, la banque ajoute $4\\,\\%$ du capital présent sur le compte, puis l'étudiant verse $300$ dirhams de plus. On note $C_n$ le capital, en dirhams, au bout de $n$ années ; ainsi $C_0=1200$.\n1) Exprimer $C_{n+1}$ en fonction de $C_n$.\n2) On pose $D_n=C_n+7500$. Montrer que $(D_n)$ est géométrique et préciser sa raison et $D_0$.\n3) Exprimer $C_n$ en fonction de $n$.\n4) Calculer $C_3$, arrondi au dirham.",
+          "method": [
+            "Traduis la phrase de l'énoncé en une relation entre deux années consécutives : « augmente de $t\\,\\%$ » signifie « multiplié par $1+\\frac{t}{100}$ » ; « on ajoute $b$ chaque année » signifie « $+\\,b$ ».",
+            "Si on ajoute toujours la même quantité, la suite est arithmétique ; si on multiplie toujours par le même nombre, elle est géométrique ; si on fait les deux (multiplier puis ajouter), elle est de la forme $C_{n+1}=a\\,C_n+b$ : ni l'un ni l'autre, il faut une suite auxiliaire.",
+            "Cherche le nombre $\\ell$ qui ne bouge pas : résous $\\ell=a\\ell+b$. Ici : $\\ell=1{,}04\\,\\ell+300 \\iff -0{,}04\\,\\ell=300 \\iff \\ell=-7500$ : c'est de là que vient le $7500$ de $D_n=C_n+7500$ (on a $D_n=C_n-\\ell$).",
+            "Montre que $D_{n+1}=a\\,D_n$ en remplaçant $C_{n+1}$ puis en factorisant ; la raison est $a$.",
+            "Écris $D_n=D_0\\,a^n$ puis $C_n=D_n-7500$.",
+            "Pour la valeur numérique, remplace $n$ puis arrondis seulement à la fin ; vérifie en calculant $C_1$, $C_2$, $C_3$ de proche en proche."
+          ],
+          "correction": [
+            "1) Soit $n\\in\\mathbb{N}$. Pendant l'année, la banque ajoute $4\\,\\%$ du capital présent, donc le capital est multiplié par $1+\\dfrac{4}{100}=1{,}04$ ; puis l'étudiant verse $300$ dirhams.",
+            "Donc : $\\boxed{C_{n+1}=1{,}04\\,C_n+300}$",
+            "Ce n'est ni une suite arithmétique (on n'ajoute pas toujours la même somme) ni une suite géométrique (on ajoute $300$ après avoir multiplié) : on utilise une suite auxiliaire.",
+            "2) Soit $n\\in\\mathbb{N}$.",
+            "$D_{n+1}=C_{n+1}+7500$ $\\quad\\{\\text{définition de } D_{n+1}\\}$",
+            "$\\phantom{D_{n+1}}=1{,}04\\,C_n+300+7500$ $\\quad\\{\\text{d'après la question 1}\\}$",
+            "$\\phantom{D_{n+1}}=1{,}04\\,C_n+7800$",
+            "$\\phantom{D_{n+1}}=1{,}04\\,(C_n+7500)$ $\\quad\\{\\text{on factorise par } 1{,}04\\text{ : } 1{,}04\\times7500=7800\\}$",
+            "$\\phantom{D_{n+1}}=1{,}04\\,D_n$ $\\quad\\{\\text{car } D_n=C_n+7500\\}$",
+            "Donc $(D_n)$ est géométrique de raison $q=1{,}04$, et $D_0=C_0+7500=1200+7500=8700$.",
+            "3) Pour tout $n\\in\\mathbb{N}$ : $D_n=D_0\\,q^n=8700\\times1{,}04^n$ $\\quad\\{\\text{terme général d'une suite géométrique}\\}$",
+            "Or $C_n=D_n-7500$.",
+            "Donc : $\\boxed{C_n=8700\\times1{,}04^n-7500}$",
+            "Vérification : $C_0=8700-7500=1200$ ✔.",
+            "4) $1{,}04^3=1{,}04\\times1{,}0816=1{,}124864$.",
+            "$C_3=8700\\times1{,}124864-7500=9786{,}3168-7500=2286{,}3168$",
+            "Donc : $\\boxed{C_3\\approx2286\\text{ dirhams}}$",
+            "Vérification pas à pas : $C_1=1{,}04\\times1200+300=1548$ ; $C_2=1{,}04\\times1548+300=1909{,}92$ ; $C_3=1{,}04\\times1909{,}92+300=2286{,}3168$ ✔."
+          ],
+          "verify": "8700*Rational(104,100)**3 - 7500 == Rational(22863168, 10000)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
     }
   ]
 }

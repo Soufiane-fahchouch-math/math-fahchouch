@@ -653,7 +653,7 @@
             "c": "$0$ n'est pas un minorant : $v_1=-1<0$.",
             "d": "$0$ n'est pas un majorant : $v_2=\\dfrac12>0$.",
             "e": "$(v_n)$ n'est pas croissante : $v_1=-1$, $v_2=\\dfrac12$ mais $v_3=-\\dfrac13<v_2$. Le signe alterne à cause de $(-1)^n$.",
-            "f": "$-\\dfrac12$ n'est pas un majorant : $v_2=\\dfrac12>-\\dfrac12$ ; et $-2$ minore bien la suite mais l'affirmation entière est donc fausse."
+            "f": "$-\\dfrac12$ n'est pas un majorant : $v_2=\\dfrac12>-\\dfrac12$. Peu importe que $-2$ minore la suite : il suffit d'une moitié fausse pour que l'affirmation entière le soit."
           },
           "verify": "len([i for i in range(1, 60) if Abs((-1)**i*Rational(1, i)) > 1]) == 0",
           "origin": "new",
@@ -765,7 +765,7 @@
             "Donc : $\\boxed{(u_n) \\text{ est bornée et } 2<u_n\\leq3}$"
           ],
           "misconceptions": {
-            "b": "Les inégalités sont inversées : $u_0=3$ est atteint (donc $\\leq3$ et non $<3$) et $2$ n'est jamais atteint car $\\dfrac{1}{n^2+1}>0$ (donc $2<u_n$).",
+            "b": "Les bornes strictes et larges sont échangées : $u_0=3$ est atteint (donc $\\leq3$ et non $<3$) et $2$ n'est jamais atteint car $\\dfrac{1}{n^2+1}>0$ (donc $2<u_n$).",
             "c": "La suite est majorée : $u_n=2+\\dfrac{1}{n^2+1}\\leq3$ pour tout $n$.",
             "d": "$3$ est un majorant, pas un minorant : $u_1=2+\\dfrac12=\\dfrac52<3$.",
             "e": "$0<u_n\\leq2$ est faux : $u_0=3>2$, et tous les termes sont même strictement supérieurs à $2$.",

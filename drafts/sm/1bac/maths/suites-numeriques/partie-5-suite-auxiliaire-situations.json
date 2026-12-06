@@ -135,7 +135,7 @@
             "b": "Tu as pris $v_0=2$ au lieu de $v_0=-2$ : avec cette formule $u_0=5+2=7$, alors que $u_0=3$.",
             "c": "Tu as écrit $v_n=-2^n$ au lieu de $v_n=-2\\times2^n=-2^{n+1}$ : avec cette formule $u_0=5-1=4$, alors que $u_0=3$.",
             "d": "Tu as appliqué la formule géométrique directement à $(u_n)$ : mais $(u_n)$ n'est pas géométrique, c'est $(v_n)$ qui l'est ; avec cette formule $u_0=3-5=-2$, alors que $u_0=3$.",
-            "e": "Tu as écrit $u_n=v_n-5$ avec le mauvais signe : comme $v_n=u_n-5$, on a $u_n=v_n+5$ ; avec ta formule $u_0=2-5=-3$, alors que $u_0=3$.",
+            "e": "Tu as pris $v_n=2^{n+1}$ (le signe de $v_0=-2$ est oublié) puis retranché $5$ au lieu de l'ajouter ; avec cette formule $u_0=2-5=-3$, alors que $u_0=3$.",
             "f": "Tu as traité la suite comme arithmétique, alors que $(v_n)$ est géométrique ; avec cette formule $u_0=5$, alors que $u_0=3$."
           },
           "verify": "simplify((2*(5 - 2**(n+1)) - 5) - (5 - 2**(n+2))) == 0",

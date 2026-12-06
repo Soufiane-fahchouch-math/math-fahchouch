@@ -173,7 +173,7 @@
             }
           ],
           "answer": "a",
-          "hint": "Développe $(n+1)^2$ avec soin, puis regarde pour quelles valeurs de $n$ la différence est négative et pour lesquelles elle est positive.",
+          "hint": "Développe $(n+1)^2$ avec soin, puis étudie le signe de la différence selon $n$.",
           "correction": [
             "Soit $n\\in\\mathbb{N}$.",
             "$u_{n+1}-u_n=\\big((n+1)^2-6(n+1)+1\\big)-(n^2-6n+1)$ $\\quad\\{\\text{on remplace } n \\text{ par } n+1\\}$",
@@ -181,7 +181,7 @@
             "$=2n-5$ $\\quad\\{\\text{les } n^2 \\text{ et les } 6n \\text{ s'annulent ; } 1-6+1-1=-5\\}$",
             "Le signe dépend de $n$ : $2n-5<0 \\iff n<\\dfrac52 \\iff n\\leq2$ $\\quad\\{n \\text{ est un entier}\\}$",
             "Donc $u_1-u_0=-5<0$ : $u_1<u_0$ (en effet $u_0=1$ et $u_1=-4$).",
-            "Mais $u_4-u_3=3>0$ : $u_4>u_3$ (en effet $u_3=-8$ et $u_4=-7$).",
+            "Mais $u_4-u_3=1>0$ : $u_4>u_3$ (en effet $u_3=-8$ et $u_4=-7$).",
             "La suite descend puis monte : $\\boxed{(u_n) \\text{ n'est pas monotone sur } \\mathbb{N}}$"
           ],
           "misconceptions": {
@@ -398,7 +398,7 @@
           "misconceptions": {
             "b": "Tu as décalé les indices : $u_{n+1}$ a pour dénominateur $(n+1)+1=n+2$ et $u_n$ pour dénominateur $n+1$, donc le quotient est $\\frac{2(n+1)}{n+2}$ et pas $\\frac{2(n+2)}{n+1}$.",
             "c": "Tu as simplifié $2^{n+1}$ par $2^n$ mais oublié les dénominateurs $n+2$ et $n+1$, qui ne s'annulent pas.",
-            "d": "Tu as inversé le quotient (calculé $\\frac{u_n}{u_{n+1}}$ à la place de $\\frac{u_{n+1}}{u_n}$), donc ta conclusion est elle aussi inversée.",
+            "d": "Tu as échangé les dénominateurs puis retourné la fraction : le quotient est $\\frac{2(n+1)}{n+2}\\geq1$. Ici tu obtiens une fraction $<1$, donc une conclusion inversée.",
             "e": "Le quotient est bon, mais $\\frac{2(n+1)}{n+2}\\geq1 \\iff n\\geq0$ est toujours vrai : la suite est croissante, pas décroissante (par exemple $u_2=\\frac43>u_1=1$).",
             "f": "Le quotient $\\frac{u_{n+1}}{u_n}=\\frac{2(n+1)}{n+2}$ est $\\geq1$ pour tout $n\\in\\mathbb{N}$ : le signe ne change jamais, la suite est donc monotone (croissante)."
           },

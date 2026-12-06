@@ -555,7 +555,7 @@
             },
             {
               "id": "f",
-              "text": "$930$"
+              "text": "$915$"
             }
           ],
           "answer": "a",
@@ -573,7 +573,7 @@
             "c": "$3660=60\\times61$ : tu as oublié de diviser par $2$.",
             "d": "$1800=30\\times60$ : tu as pris $\\dfrac{60\\times60}{2}$, en oubliant que le dernier terme ajouté au premier vaut $61$.",
             "e": "$1891=1+2+\\dots+61$ : tu es allé jusqu'à $61$ au lieu de $60$.",
-            "f": "$930=\\dfrac{60\\times61}{4}$ : tu as divisé encore par $2$ ; une seule division par $2$ suffit."
+            "f": "$915=\\dfrac{60\\times61}{4}$ : tu as divisé encore par $2$ ; une seule division par $2$ suffit."
           },
           "verify": "summation(k, (k, 1, 60)) == 1830",
           "origin": "new",
@@ -739,7 +739,7 @@
             "$S_n=0 \\iff (n+1)(3n-18)=0$ $\\quad\\{\\text{un quotient est nul si son numérateur l'est}\\}$",
             "$\\iff n+1=0 \\ \\text{ ou } \\ 3n-18=0$ $\\quad\\{\\text{un produit est nul si l'un des facteurs est nul}\\}$",
             "$\\iff n=-1 \\ \\text{ ou } \\ n=6$",
-            "Or $n\\in\\mathbb{N}$, donc $n=-1$ est exclu $\\quad\\{n+1\\neq0\\}$.",
+            "Or $n\\in\\mathbb{N}$, donc $n=-1$ est exclu $\\quad\\{-1\\notin\\mathbb{N}\\}$.",
             "Donc $\\boxed{n=6}$.",
             "Vérification : $u_0+\\dots+u_6=-9-6-3+0+3+6+9=0$ ✔."
           ],
@@ -841,7 +841,7 @@
           ],
           "misconceptions": {
             "b": "$b^2=ac$ est la propriété de trois termes consécutifs d'une suite géométrique, pas arithmétique.",
-            "c": "Tu as confondu les deux propriétés : $b=ac$ n'est vraie ni pour une suite arithmétique ni pour une suite géométrique (par exemple $1,2,3$ ne la vérifie pas).",
+            "c": "Tu as confondu les deux propriétés : $b=ac$ n'est une propriété ni des suites arithmétiques ni des suites géométriques (essaie avec $1,2,3$ : $2\\neq3$).",
             "d": "Rien n'impose que la somme soit nulle : par exemple $1,2,3$ est arithmétique et $1+2+3=6$.",
             "e": "C'est le terme du milieu qui est la moyenne des deux autres : la relation est $2b=a+c$, pas $2a=b+c$ (essaie avec $1,2,3$ : $2\\neq5$).",
             "f": "Tu as oublié de diviser par $2$ : $b$ est la moyenne $\\dfrac{a+c}{2}$ (essaie avec $1,2,3$ : $2\\neq4$)."
