@@ -1,0 +1,565 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-2-monotonie",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "suites-numeriques",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 2,
+  "title": "Monotonie d'une suite",
+  "summary": "Après cette Partie, tu sais étudier la monotonie d'une suite en calculant le signe de $u_{n+1}-u_n$, ou en comparant $\\frac{u_{n+1}}{u_n}$ à $1$ quand les termes sont strictement positifs. Tu sais aussi appliquer ces deux méthodes à une suite définie par récurrence.",
+  "capacites": [
+    "1bac.suites.c2"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-06"
+  },
+  "paragraphs": [
+    {
+      "id": "s2-1",
+      "number": 1,
+      "title": "Étudier le signe de $u_{n+1}-u_n$",
+      "exercises": [
+        {
+          "id": "s2-1-q1",
+          "capacites": [
+            "1bac.suites.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $(u_n)$ définie sur $\\mathbb{N}$ par $u_n=7n-4$. Que peut-on dire de $(u_n)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(u_n)$ est strictement croissante"
+            },
+            {
+              "id": "b",
+              "text": "$(u_n)$ est strictement décroissante"
+            },
+            {
+              "id": "c",
+              "text": "$(u_n)$ est constante"
+            },
+            {
+              "id": "d",
+              "text": "$(u_n)$ est croissante puis décroissante"
+            },
+            {
+              "id": "e",
+              "text": "$(u_n)$ n'est pas monotone"
+            },
+            {
+              "id": "f",
+              "text": "$(u_n)$ est majorée"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $u_{n+1}-u_n$ et regarde son signe.",
+          "correction": [
+            "Soit $n\\in\\mathbb{N}$.",
+            "$u_{n+1}-u_n=\\big(7(n+1)-4\\big)-(7n-4)$ $\\quad\\{\\text{on remplace } n \\text{ par } n+1 \\text{ dans } u_n\\}$",
+            "$=7n+7-4-7n+4$ $\\quad\\{\\text{on développe}\\}$",
+            "$=7$",
+            "Or $7>0$, donc $u_{n+1}-u_n>0$ pour tout $n\\in\\mathbb{N}$.",
+            "Donc : $\\boxed{(u_n) \\text{ est strictement croissante}}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as pris le mauvais sens : $u_{n+1}-u_n=7>0$ signifie que la suite monte, elle ne décroît pas.",
+            "c": "Une suite constante a $u_{n+1}-u_n=0$ ; ici la différence vaut $7$, et par exemple $u_0=-4\\neq u_1=3$.",
+            "d": "Le signe de $u_{n+1}-u_n$ est toujours le même ($7>0$), la suite ne change donc jamais de sens.",
+            "e": "Comme $u_{n+1}-u_n=7>0$ pour tout $n$, la suite est monotone : elle est strictement croissante.",
+            "f": "« Majorée » (bornée par le haut) n'est pas la monotonie ; d'ailleurs ici $7n-4$ dépasse n'importe quel nombre fixé, donc $(u_n)$ n'est pas majorée."
+          },
+          "verify": "simplify((7*(n+1)-4) - (7*n-4) - 7) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s2-1-q2",
+          "capacites": [
+            "1bac.suites.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $(v_n)_{n\\geq1}$ définie par $v_n=4+\\dfrac{1}{n}$. Que peut-on dire de $(v_n)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(v_n)$ est strictement décroissante"
+            },
+            {
+              "id": "b",
+              "text": "$(v_n)$ est strictement croissante"
+            },
+            {
+              "id": "c",
+              "text": "$(v_n)$ est constante"
+            },
+            {
+              "id": "d",
+              "text": "$(v_n)$ est croissante"
+            },
+            {
+              "id": "e",
+              "text": "$(v_n)$ n'est pas monotone"
+            },
+            {
+              "id": "f",
+              "text": "$(v_n)$ est minorée par $5$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $v_{n+1}-v_n$ : les $4$ s'annulent, il reste une différence de deux fractions à réduire au même dénominateur.",
+          "correction": [
+            "Soit $n\\in\\mathbb{N}^*$.",
+            "$v_{n+1}-v_n=\\left(4+\\dfrac{1}{n+1}\\right)-\\left(4+\\dfrac1n\\right)$ $\\quad\\{\\text{on remplace } n \\text{ par } n+1\\}$",
+            "$=\\dfrac{1}{n+1}-\\dfrac1n$ $\\quad\\{\\text{les } 4 \\text{ s'annulent}\\}$",
+            "$=\\dfrac{n}{n(n+1)}-\\dfrac{n+1}{n(n+1)}$ $\\quad\\{\\text{même dénominateur } n(n+1)\\}$",
+            "$=\\dfrac{n-(n+1)}{n(n+1)}=\\dfrac{-1}{n(n+1)}$",
+            "Or $n>0$ et $n+1>0$, donc $n(n+1)>0$ et $\\dfrac{-1}{n(n+1)}<0$.",
+            "Donc $v_{n+1}-v_n<0$ pour tout $n\\geq1$ : $\\boxed{(v_n) \\text{ est strictement décroissante}}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as inversé le signe : $\\frac{1}{n+1}<\\frac1n$, donc $v_{n+1}<v_n$ et la suite descend.",
+            "c": "Une suite constante aurait $v_{n+1}-v_n=0$ ; ici $v_1=5$ et $v_2=4{,}5$ sont différents.",
+            "d": "Une suite croissante vérifierait $v_{n+1}-v_n\\geq0$ ; or $v_{n+1}-v_n=\\frac{-1}{n(n+1)}$ est strictement négatif.",
+            "e": "Le signe de $v_{n+1}-v_n$ est négatif pour tout $n\\geq1$ : la suite est monotone (décroissante).",
+            "f": "$v_2=4{,}5<5$, donc $(v_n)$ n'est pas minorée par $5$ ; de plus cette propriété ne décrit pas la monotonie."
+          },
+          "verify": "simplify((4 + 1/(n+1)) - (4 + 1/n) + 1/(n*(n+1))) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s2-1-q3",
+          "capacites": [
+            "1bac.suites.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $(u_n)$ définie sur $\\mathbb{N}$ par $u_n=n^2-6n+1$. Laquelle de ces affirmations est vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$u_{n+1}-u_n=2n-5$, donc $(u_n)$ n'est pas monotone sur $\\mathbb{N}$"
+            },
+            {
+              "id": "b",
+              "text": "$u_{n+1}-u_n=2n-5$, donc $(u_n)$ est strictement croissante"
+            },
+            {
+              "id": "c",
+              "text": "$u_{n+1}-u_n=2n+1$, donc $(u_n)$ est strictement croissante"
+            },
+            {
+              "id": "d",
+              "text": "$u_{n+1}-u_n=-6$, donc $(u_n)$ est strictement décroissante"
+            },
+            {
+              "id": "e",
+              "text": "$u_{n+1}-u_n=2n-6$, donc $(u_n)$ n'est pas monotone"
+            },
+            {
+              "id": "f",
+              "text": "$(u_n)$ est strictement décroissante sur $\\mathbb{N}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Développe $(n+1)^2$ avec soin, puis regarde pour quelles valeurs de $n$ la différence est négative et pour lesquelles elle est positive.",
+          "correction": [
+            "Soit $n\\in\\mathbb{N}$.",
+            "$u_{n+1}-u_n=\\big((n+1)^2-6(n+1)+1\\big)-(n^2-6n+1)$ $\\quad\\{\\text{on remplace } n \\text{ par } n+1\\}$",
+            "$=n^2+2n+1-6n-6+1-n^2+6n-1$ $\\quad\\{(n+1)^2=n^2+2n+1\\}$",
+            "$=2n-5$ $\\quad\\{\\text{les } n^2 \\text{ et les } 6n \\text{ s'annulent ; } 1-6+1-1=-5\\}$",
+            "Le signe dépend de $n$ : $2n-5<0 \\iff n<\\dfrac52 \\iff n\\leq2$ $\\quad\\{n \\text{ est un entier}\\}$",
+            "Donc $u_1-u_0=-5<0$ : $u_1<u_0$ (en effet $u_0=1$ et $u_1=-4$).",
+            "Mais $u_4-u_3=3>0$ : $u_4>u_3$ (en effet $u_3=-8$ et $u_4=-7$).",
+            "La suite descend puis monte : $\\boxed{(u_n) \\text{ n'est pas monotone sur } \\mathbb{N}}$"
+          ],
+          "misconceptions": {
+            "b": "$2n-5$ est négatif pour $n=0,1,2$ : par exemple $u_1=-4<u_0=1$, la suite n'est donc pas croissante.",
+            "c": "Tu n'as pris que la différence $(n+1)^2-n^2=2n+1$ : il faut aussi tenir compte de $-6(n+1)-(-6n)=-6$, d'où $2n+1-6=2n-5$.",
+            "d": "Tu as oublié la différence $(n+1)^2-n^2=2n+1$ et gardé seulement le $-6$ venant de $-6n$ ; or $2n+1-6=2n-5$ dépend de $n$.",
+            "e": "Le signe de conclusion est juste, mais la différence est fausse : $1-6+1-1$ donne $-5$ et non $-6$, soit $2n-5$ et pas $2n-6$.",
+            "f": "Pour $n\\geq3$ on a $2n-5>0$, donc $u_4=-7>u_3=-8$ : la suite remonte, elle n'est pas toujours décroissante."
+          },
+          "verify": "simplify(((n+1)**2-6*(n+1)+1) - (n**2-6*n+1) - (2*n-5)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s2-1-q4",
+          "capacites": [
+            "1bac.suites.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $(u_n)$ définie par $u_0=0$ et, pour tout $n\\in\\mathbb{N}$, $u_{n+1}=u_n+2n-3$. Pour quels entiers $n$ a-t-on $u_{n+1}>u_n$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$n\\geq2$"
+            },
+            {
+              "id": "b",
+              "text": "$n\\geq1$"
+            },
+            {
+              "id": "c",
+              "text": "$n\\geq3$"
+            },
+            {
+              "id": "d",
+              "text": "pour tout $n\\in\\mathbb{N}$"
+            },
+            {
+              "id": "e",
+              "text": "pour aucun $n\\in\\mathbb{N}$"
+            },
+            {
+              "id": "f",
+              "text": "$n\\leq1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Ici $u_{n+1}-u_n$ s'obtient directement à partir de la relation de récurrence, sans calculer $u_n$.",
+          "correction": [
+            "Soit $n\\in\\mathbb{N}$.",
+            "$u_{n+1}-u_n=(u_n+2n-3)-u_n=2n-3$ $\\quad\\{\\text{d'après la relation de récurrence}\\}$",
+            "$u_{n+1}>u_n \\iff u_{n+1}-u_n>0$",
+            "$\\iff 2n-3>0$",
+            "$\\iff 2n>3$ $\\quad\\{\\text{on ajoute } 3\\}$",
+            "$\\iff n>\\dfrac32$ $\\quad\\{\\text{on divise par } 2>0\\}$",
+            "$\\iff n\\geq2$ $\\quad\\{n \\text{ est entier et } 1<\\tfrac32<2\\}$",
+            "Donc : $\\boxed{u_{n+1}>u_n \\iff n\\geq2}$",
+            "Vérification : $u_1=-3$, $u_2=-4$ (on descend), $u_3=-3$ (on monte)."
+          ],
+          "misconceptions": {
+            "b": "Pour $n=1$ : $u_2-u_1=2\\times1-3=-1<0$, donc l'inégalité $u_{n+1}>u_n$ est fausse.",
+            "c": "Pour $n=2$ : $u_3-u_2=2\\times2-3=1>0$, donc $n=2$ convient aussi ; tu as pris $n>2$ au lieu de $n>\\frac32$.",
+            "d": "Pour $n=0$ : $u_1-u_0=-3<0$, donc l'inégalité n'est pas vraie pour tout $n$.",
+            "e": "Pour $n=2$ : $u_3-u_2=1>0$, donc il existe des entiers qui conviennent, par exemple tous les $n\\geq2$.",
+            "f": "Tu as inversé le sens de l'inégalité : $n\\leq1$ correspond à $u_{n+1}<u_n$ (suite qui descend), pas à $u_{n+1}>u_n$."
+          },
+          "verify": "len([i for i in range(0, 40) if ((2*i - 3) > 0) != (i >= 2)]) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "s2-1-m1",
+          "capacites": [
+            "1bac.suites.c2"
+          ],
+          "title": "Méthode : étudier la monotonie par le signe de $u_{n+1}-u_n$",
+          "statement": "Soit $(u_n)$ la suite définie sur $\\mathbb{N}$ par $u_n=\\dfrac{2n+1}{n+4}$.\n1) Calculer $u_{n+1}-u_n$ et mettre le résultat sous forme d'une seule fraction.\n2) En déduire la monotonie de $(u_n)$.",
+          "method": [
+            "Écrire $u_{n+1}$ en remplaçant $n$ par $n+1$ partout dans l'expression de $u_n$ (ou en utilisant la relation de récurrence).",
+            "Calculer $u_{n+1}-u_n$ et le simplifier : réduire au même dénominateur, développer le numérateur, factoriser si possible.",
+            "Étudier le signe de $u_{n+1}-u_n$ pour tout $n$ de l'ensemble de départ, en justifiant le signe de chaque facteur.",
+            "Conclure : si $u_{n+1}-u_n>0$ pour tout $n$, la suite est strictement croissante ; si $<0$, strictement décroissante ; si $=0$, constante ; si le signe change, elle n'est pas monotone."
+          ],
+          "correction": [
+            "1) Soit $n\\in\\mathbb{N}$.",
+            "$u_{n+1}=\\dfrac{2(n+1)+1}{(n+1)+4}=\\dfrac{2n+3}{n+5}$ $\\quad\\{\\text{on remplace } n \\text{ par } n+1\\}$",
+            "$u_{n+1}-u_n=\\dfrac{2n+3}{n+5}-\\dfrac{2n+1}{n+4}$",
+            "$=\\dfrac{(2n+3)(n+4)-(2n+1)(n+5)}{(n+4)(n+5)}$ $\\quad\\{\\text{même dénominateur } (n+4)(n+5)\\}$",
+            "Or $(2n+3)(n+4)=2n^2+8n+3n+12=2n^2+11n+12$ et $(2n+1)(n+5)=2n^2+10n+n+5=2n^2+11n+5$.",
+            "$u_{n+1}-u_n=\\dfrac{2n^2+11n+12-2n^2-11n-5}{(n+4)(n+5)}$ $\\quad\\{\\text{on remplace par les développements}\\}$",
+            "Donc : $\\boxed{u_{n+1}-u_n=\\dfrac{7}{(n+4)(n+5)}}$",
+            "2) Pour tout $n\\in\\mathbb{N}$ : $n+4>0$ et $n+5>0$, donc $(n+4)(n+5)>0$.",
+            "Comme $7>0$, on a $\\dfrac{7}{(n+4)(n+5)}>0$, c'est-à-dire $u_{n+1}-u_n>0$.",
+            "Donc : $\\boxed{(u_n) \\text{ est strictement croissante sur } \\mathbb{N}}$"
+          ],
+          "verify": "simplify((2*(n+1)+1)/((n+1)+4) - (2*n+1)/(n+4) - 7/((n+4)*(n+5))) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2-2",
+      "number": 2,
+      "title": "Comparer $\\dfrac{u_{n+1}}{u_n}$ à $1$ ; suites récurrentes",
+      "exercises": [
+        {
+          "id": "s2-2-q1",
+          "capacites": [
+            "1bac.suites.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Pour étudier la monotonie d'une suite $(u_n)$ dont tous les termes sont strictement positifs, on peut comparer $\\dfrac{u_{n+1}}{u_n}$ à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$1$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "$u_n$"
+            },
+            {
+              "id": "d",
+              "text": "$n$"
+            },
+            {
+              "id": "e",
+              "text": "$-1$"
+            },
+            {
+              "id": "f",
+              "text": "$2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Si $u_n>0$, multiplier par $u_n$ ne change pas le sens d'une inégalité : demande-toi à quel nombre il faut comparer le quotient pour retrouver $u_{n+1}$ et $u_n$.",
+          "correction": [
+            "Soit $(u_n)$ une suite dont tous les termes sont strictement positifs, et $n\\in\\mathbb{N}$.",
+            "$\\dfrac{u_{n+1}}{u_n}\\geq1 \\iff u_{n+1}\\geq u_n$ $\\quad\\{\\text{on multiplie par } u_n \\text{ car } u_n>0\\}$",
+            "De même $\\dfrac{u_{n+1}}{u_n}\\leq1 \\iff u_{n+1}\\leq u_n$ $\\quad\\{\\text{car } u_n>0\\}$",
+            "Donc si $\\dfrac{u_{n+1}}{u_n}\\geq1$ pour tout $n$, la suite est croissante ; si $\\dfrac{u_{n+1}}{u_n}\\leq1$ pour tout $n$, elle est décroissante.",
+            "Donc on compare le quotient à : $\\boxed{1}$"
+          ],
+          "misconceptions": {
+            "b": "Comparer à $0$ ne renseigne que sur le signe du quotient (positif ici, car $u_{n+1}>0$ et $u_n>0$), pas sur l'ordre entre $u_{n+1}$ et $u_n$.",
+            "c": "Comparer $\\frac{u_{n+1}}{u_n}$ à $u_n$ revient à comparer $u_{n+1}$ à $u_n^2$, ce qui n'a aucun lien avec la monotonie.",
+            "d": "Comparer à $n$ revient à comparer $u_{n+1}$ à $n\\,u_n$ : cela dépend de $n$ et ne donne pas l'ordre entre $u_{n+1}$ et $u_n$.",
+            "e": "Le quotient de deux nombres strictement positifs est toujours $>-1$ : cette comparaison est toujours vraie et ne dit rien sur la monotonie.",
+            "f": "Comparer à $2$ revient à comparer $u_{n+1}$ à $2u_n$ : cela dit si le terme double, pas s'il augmente ; la bonne valeur de référence est $1$ car $u_{n+1}=1\\times u_n$ signifie « pas de variation »."
+          },
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s2-2-q2",
+          "capacites": [
+            "1bac.suites.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $(u_n)$ définie sur $\\mathbb{N}$ par $u_n=\\dfrac{2^n}{n+1}$. Calculer $\\dfrac{u_{n+1}}{u_n}$ et conclure.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{u_{n+1}}{u_n}=\\dfrac{2(n+1)}{n+2}$ et $(u_n)$ est croissante"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{u_{n+1}}{u_n}=\\dfrac{2(n+2)}{n+1}$ et $(u_n)$ est croissante"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{u_{n+1}}{u_n}=2$ et $(u_n)$ est croissante"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{u_{n+1}}{u_n}=\\dfrac{n+1}{2(n+2)}$ et $(u_n)$ est décroissante"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{u_{n+1}}{u_n}=\\dfrac{2(n+1)}{n+2}$ et $(u_n)$ est décroissante"
+            },
+            {
+              "id": "f",
+              "text": "$(u_n)$ n'est pas monotone"
+            }
+          ],
+          "answer": "a",
+          "hint": "Les termes sont strictement positifs. Divise $u_{n+1}$ par $u_n$ en retournant la fraction du dénominateur, et simplifie $2^{n+1}$ par $2^n$.",
+          "correction": [
+            "Pour tout $n\\in\\mathbb{N}$ : $2^n>0$ et $n+1>0$, donc $u_n>0$ : on peut comparer $\\dfrac{u_{n+1}}{u_n}$ à $1$.",
+            "$\\dfrac{u_{n+1}}{u_n}=\\dfrac{2^{n+1}}{n+2}\\times\\dfrac{n+1}{2^n}$ $\\quad\\{\\text{diviser par une fraction, c'est multiplier par son inverse}\\}$",
+            "$=\\dfrac{2^{n+1}}{2^n}\\times\\dfrac{n+1}{n+2}=\\dfrac{2(n+1)}{n+2}$ $\\quad\\{2^{n+1}=2\\times2^n\\}$",
+            "$\\dfrac{u_{n+1}}{u_n}-1=\\dfrac{2n+2-(n+2)}{n+2}=\\dfrac{n}{n+2}$ $\\quad\\{\\text{même dénominateur } n+2\\}$",
+            "Or $n\\geq0$ et $n+2>0$, donc $\\dfrac{n}{n+2}\\geq0$, c'est-à-dire $\\dfrac{u_{n+1}}{u_n}\\geq1$ $\\quad\\{\\text{avec égalité seulement pour } n=0\\}$",
+            "Donc $u_{n+1}\\geq u_n$ pour tout $n$ $\\quad\\{\\text{car } u_n>0\\}$.",
+            "Remarque : pour $n=0$ on a $u_0=\\dfrac{1}{1}=1$ et $u_1=\\dfrac22=1$, donc $u_0=u_1$ : la croissance n'est pas stricte au début ; pour $n\\geq1$ elle est stricte.",
+            "Donc : $\\boxed{\\dfrac{u_{n+1}}{u_n}=\\dfrac{2(n+1)}{n+2} \\text{ et } (u_n) \\text{ est croissante}}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as décalé les indices : $u_{n+1}$ a pour dénominateur $(n+1)+1=n+2$ et $u_n$ pour dénominateur $n+1$, donc le quotient est $\\frac{2(n+1)}{n+2}$ et pas $\\frac{2(n+2)}{n+1}$.",
+            "c": "Tu as simplifié $2^{n+1}$ par $2^n$ mais oublié les dénominateurs $n+2$ et $n+1$, qui ne s'annulent pas.",
+            "d": "Tu as inversé le quotient (calculé $\\frac{u_n}{u_{n+1}}$ à la place de $\\frac{u_{n+1}}{u_n}$), donc ta conclusion est elle aussi inversée.",
+            "e": "Le quotient est bon, mais $\\frac{2(n+1)}{n+2}\\geq1 \\iff n\\geq0$ est toujours vrai : la suite est croissante, pas décroissante (par exemple $u_2=\\frac43>u_1=1$).",
+            "f": "Le quotient $\\frac{u_{n+1}}{u_n}=\\frac{2(n+1)}{n+2}$ est $\\geq1$ pour tout $n\\in\\mathbb{N}$ : le signe ne change jamais, la suite est donc monotone (croissante)."
+          },
+          "verify": "simplify((2**(n+1)/(n+2)) / (2**n/(n+1)) - 2*(n+1)/(n+2)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s2-2-q3",
+          "capacites": [
+            "1bac.suites.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $(u_n)$ une suite à termes strictement positifs telle que, pour tout $n\\in\\mathbb{N}$, $\\dfrac{u_{n+1}}{u_n}=\\dfrac{n+1}{n+4}$. Que peut-on dire de $(u_n)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(u_n)$ est strictement décroissante"
+            },
+            {
+              "id": "b",
+              "text": "$(u_n)$ est strictement croissante"
+            },
+            {
+              "id": "c",
+              "text": "$(u_n)$ est constante"
+            },
+            {
+              "id": "d",
+              "text": "$(u_n)$ est croissante à partir du rang $4$"
+            },
+            {
+              "id": "e",
+              "text": "on ne peut pas conclure"
+            },
+            {
+              "id": "f",
+              "text": "$(u_n)$ est à termes négatifs"
+            }
+          ],
+          "answer": "a",
+          "hint": "Compare la fraction $\\dfrac{n+1}{n+4}$ à $1$ : regarde le numérateur et le dénominateur, tous deux positifs.",
+          "correction": [
+            "Soit $n\\in\\mathbb{N}$.",
+            "On a $n+1<n+4$ $\\quad\\{\\text{car } 1<4\\}$",
+            "et $n+4>0$.",
+            "Donc $\\dfrac{n+1}{n+4}<\\dfrac{n+4}{n+4}=1$ $\\quad\\{\\text{on divise par } n+4>0\\}$",
+            "Ainsi $\\dfrac{u_{n+1}}{u_n}<1$.",
+            "Comme $u_n>0$, on multiplie par $u_n$ : $u_{n+1}<u_n$.",
+            "Donc : $\\boxed{(u_n) \\text{ est strictement décroissante}}$"
+          ],
+          "misconceptions": {
+            "b": "Un quotient $\\frac{u_{n+1}}{u_n}<1$ avec $u_n>0$ donne $u_{n+1}<u_n$ : la suite descend, elle ne monte pas.",
+            "c": "Une suite constante aurait $\\frac{u_{n+1}}{u_n}=1$ ; ici le quotient $\\frac{n+1}{n+4}$ est strictement inférieur à $1$ (par exemple $\\frac14$ pour $n=0$).",
+            "d": "La comparaison $n+1<n+4$ est vraie pour tout $n$ : il n'y a aucun rang à partir duquel le quotient dépasse $1$.",
+            "e": "Les termes sont strictement positifs et le quotient est $<1$ pour tout $n$ : c'est exactement ce qu'il faut pour conclure.",
+            "f": "L'énoncé dit que les termes sont strictement positifs ; d'ailleurs un quotient positif entre deux termes consécutifs ne rend pas les termes négatifs."
+          },
+          "verify": "len([i for i in range(0, 40) if not (Rational(i+1, i+4) < 1)]) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s2-2-q4",
+          "capacites": [
+            "1bac.suites.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $(u_n)$ définie par $u_0=1$ et, pour tout $n\\in\\mathbb{N}$, $u_{n+1}=\\sqrt{u_n+6}$. On admet que, pour tout $n$, $1\\leq u_n<3$. Que peut-on dire de la monotonie de $(u_n)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$u_{n+1}-u_n>0$ car $u_n^2-u_n-6<0$ lorsque $1\\leq u_n<3$ : $(u_n)$ est strictement croissante"
+            },
+            {
+              "id": "b",
+              "text": "$u_{n+1}-u_n<0$ : $(u_n)$ est strictement décroissante"
+            },
+            {
+              "id": "c",
+              "text": "$(u_n)$ est constante égale à $1$"
+            },
+            {
+              "id": "d",
+              "text": "$u_{n+1}-u_n>0$ car $\\sqrt{u_n+6}>u_n+6$"
+            },
+            {
+              "id": "e",
+              "text": "$(u_n)$ n'est pas monotone"
+            },
+            {
+              "id": "f",
+              "text": "on ne peut pas conclure sans calculer tous les termes"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $u=u_n$ et étudie le signe de $\\sqrt{u+6}-u$ : multiplie par la quantité conjuguée, ou compare les carrés de deux nombres positifs.",
+          "correction": [
+            "Soit $n\\in\\mathbb{N}$ et $u=u_n$, avec $1\\leq u<3$.",
+            "$u_{n+1}-u_n=\\sqrt{u+6}-u$.",
+            "On a $\\sqrt{u+6}>0$ et $u>0$ : les deux nombres $\\sqrt{u+6}$ et $u$ sont positifs, donc on peut comparer leurs carrés.",
+            "$\\sqrt{u+6}>u \\iff u+6>u^2$ $\\quad\\{\\text{la fonction carré est strictement croissante sur } \\mathbb{R}_+\\}$",
+            "$\\iff u^2-u-6<0$",
+            "$\\iff (u-3)(u+2)<0$ $\\quad\\{u^2-u-6 \\text{ a pour racines } 3 \\text{ et } -2 : 3\\times(-2)=-6 \\text{ et } 3-2=1\\}$",
+            "$\\iff -2<u<3$ $\\quad\\{\\text{le trinôme est négatif entre ses racines}\\}$",
+            "Or $1\\leq u_n<3$, donc $-2<u_n<3$ : la condition est vraie.",
+            "Donc $u_{n+1}-u_n>0$ pour tout $n\\in\\mathbb{N}$.",
+            "Donc : $\\boxed{(u_n) \\text{ est strictement croissante}}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as inversé le sens : pour $u_n=1$, $u_1=\\sqrt7\\approx2{,}65>1=u_0$, donc la suite monte.",
+            "c": "$u_1=\\sqrt{1+6}=\\sqrt7\\neq1=u_0$ : la suite n'est pas constante.",
+            "d": "Cette inégalité est fausse : pour $u_n=1$, $\\sqrt{7}\\approx2{,}65$ est plus petit que $1+6=7$ ; et ce n'est pas $u_n+6$ qu'il faut comparer à $\\sqrt{u_n+6}$, mais $u_n$.",
+            "e": "La différence $u_{n+1}-u_n$ garde le même signe (strictement positif) pour tout $n$ : la suite est monotone.",
+            "f": "Il suffit de connaître l'encadrement $1\\leq u_n<3$ : il permet d'étudier le signe de $u_{n+1}-u_n$ d'un seul coup pour tous les $n$."
+          },
+          "verify": "solveset(x**2 - x - 6, x, S.Reals) == FiniteSet(-2, 3)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "s2-2-m1",
+          "capacites": [
+            "1bac.suites.c2"
+          ],
+          "title": "Méthode : étudier la monotonie par le quotient $\\dfrac{u_{n+1}}{u_n}$",
+          "statement": "Soit $(u_n)$ la suite définie sur $\\mathbb{N}$ par $u_n=\\dfrac{3^n}{n+2}$.\n1) Montrer que, pour tout $n\\in\\mathbb{N}$, $u_n>0$.\n2) Calculer $\\dfrac{u_{n+1}}{u_n}$.\n3) Comparer ce quotient à $1$ et en déduire la monotonie de $(u_n)$.",
+          "method": [
+            "Vérifier d'abord que tous les termes sont strictement positifs : cette méthode n'est valable que dans ce cas, car on multiplie ou divise par $u_n$ et il faut savoir son signe.",
+            "Calculer $\\dfrac{u_{n+1}}{u_n}$ en multipliant par l'inverse de $u_n$, et simplifier (les puissances $a^{n+1}$ par $a^n$).",
+            "Comparer le quotient à $1$ : étudier le signe de $\\dfrac{u_{n+1}}{u_n}-1$ après réduction au même dénominateur.",
+            "Conclure : si $\\dfrac{u_{n+1}}{u_n}>1$ pour tout $n$, la suite est strictement croissante ; si $<1$, strictement décroissante ; si $=1$, constante."
+          ],
+          "correction": [
+            "1) Soit $n\\in\\mathbb{N}$. On a $3^n>0$ $\\quad\\{\\text{une puissance de } 3 \\text{ est strictement positive}\\}$",
+            "et $n+2>0$ $\\quad\\{\\text{car } n\\geq0\\}$.",
+            "Donc $u_n=\\dfrac{3^n}{n+2}>0$ $\\quad\\{\\text{quotient de deux nombres strictement positifs}\\}$.",
+            "2) $u_{n+1}=\\dfrac{3^{n+1}}{(n+1)+2}=\\dfrac{3^{n+1}}{n+3}$ $\\quad\\{\\text{on remplace } n \\text{ par } n+1\\}$",
+            "$\\dfrac{u_{n+1}}{u_n}=\\dfrac{3^{n+1}}{n+3}\\times\\dfrac{n+2}{3^n}$ $\\quad\\{\\text{diviser par une fraction, c'est multiplier par son inverse}\\}$",
+            "$=\\dfrac{3^{n+1}}{3^n}\\times\\dfrac{n+2}{n+3}=\\dfrac{3(n+2)}{n+3}$ $\\quad\\{3^{n+1}=3\\times3^n\\}$",
+            "Donc : $\\boxed{\\dfrac{u_{n+1}}{u_n}=\\dfrac{3(n+2)}{n+3}}$",
+            "3) $\\dfrac{u_{n+1}}{u_n}-1=\\dfrac{3(n+2)}{n+3}-\\dfrac{n+3}{n+3}=\\dfrac{3n+6-n-3}{n+3}=\\dfrac{2n+3}{n+3}$ $\\quad\\{\\text{même dénominateur } n+3\\}$",
+            "Or $2n+3>0$ et $n+3>0$ pour tout $n\\in\\mathbb{N}$, donc $\\dfrac{2n+3}{n+3}>0$.",
+            "Donc $\\dfrac{u_{n+1}}{u_n}>1$, et comme $u_n>0$, on obtient $u_{n+1}>u_n$ $\\quad\\{\\text{on multiplie par } u_n>0\\}$.",
+            "Donc : $\\boxed{(u_n) \\text{ est strictement croissante sur } \\mathbb{N}}$"
+          ],
+          "verify": "simplify((3**(n+1)/((n+1)+2)) / (3**n/(n+2)) - 3*(n+2)/(n+3)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

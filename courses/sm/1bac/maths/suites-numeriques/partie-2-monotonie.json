@@ -1,0 +1,39 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-2-monotonie",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "suites-numeriques",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 2,
+  "title": "Monotonie d'une suite",
+  "summary": "Après cette Partie, tu sais étudier la monotonie d'une suite en calculant le signe de $u_{n+1}-u_n$, ou en comparant $\\frac{u_{n+1}}{u_n}$ à $1$ quand les termes sont strictement positifs. Tu sais aussi appliquer ces deux méthodes à une suite définie par récurrence.",
+  "capacites": [
+    "1bac.suites.c2"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-06"
+  },
+  "paragraphs": [
+    {
+      "id": "s2-1",
+      "number": 1,
+      "title": "Étudier le signe de $u_{n+1}-u_n$",
+      "exercises": [],
+      "problems": []
+    },
+    {
+      "id": "s2-2",
+      "number": 2,
+      "title": "Comparer $\\dfrac{u_{n+1}}{u_n}$ à $1$ ; suites récurrentes",
+      "exercises": [],
+      "problems": []
+    }
+  ]
+}

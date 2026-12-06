@@ -388,7 +388,7 @@
             "Donc : $\\boxed{k^{-1}(y)=\\sqrt y+1}$"
           ],
           "misconceptions": {
-            "a": "C'est $f^{-1}\\circ h^{-1}$ : l'ordre est inversé. On applique d'abord $f^{-1}$.",
+            "a": "C'est $f^{-1}\\circ h^{-1}$ : l'ordre est inversé, c'est $h^{-1}$ qui s'applique en premier.",
             "b": "$h^{-1}(y)=y+1$ : on ajoute $1$.",
             "c": "L'ordre est inversé et le signe aussi.",
             "e": "Vérifie toujours : $k\\big(k^{-1}(y)\\big)$ doit être égal à $y$."

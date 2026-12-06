@@ -54,11 +54,28 @@ Elle reste visible avec la mention **« Bientôt disponible »**. Un chapitre sa
 
 Les Parties affichées sont celles listées dans `courses/<filière>/<niveau>/<matière>/index.json`. Pour en ajouter une : ajoutez son entrée dans `lessons` (son fichier doit exister dans `drafts/`), puis lancez `node tools/publish-approved.mjs`.
 
+## Lire toutes les questions dans un PDF
+
+Avant d'approuver quoi que ce soit, vous pouvez lire le chapitre entier au calme, sur papier ou sur téléphone :
+
+```
+python tools/drafts_pdf.py sm/1bac/maths/suites-numeriques
+```
+
+Pour relire au contraire ce qui est **déjà en ligne** chez les élèves :
+
+```
+python tools/drafts_pdf.py sm/1bac/maths/ensembles-applications --en-ligne
+```
+
+Le PDF est écrit dans `sources-private/relecture/` (dossier privé, jamais poussé sur GitHub). Il contient, pour chaque question : l'énoncé, les 6 choix avec la bonne réponse en vert, l'indice, la correction complète, les erreurs fréquentes et la vérification SymPy. **Lire le PDF n'approuve rien** : l'approbation se fait toujours dans `tools/review.html` ou avec `--approve`.
+
 ## Vérifications (CI)
 
 - `node tools/validate-courses.mjs` : refuse toute question non approuvée dans `courses/`, vérifie les brouillons (`drafts/`) avec toutes les règles.
 - `node tools/publish-approved.mjs --check` : échoue si `courses/` n'est pas exactement la version approuvée.
 - `python tools/verify_math.py` : vérifie les calculs (SymPy) des brouillons et des questions publiées.
+- `python tools/check_math_text.py` : refuse une formule `$...$` aux accolades déséquilibrées (KaTeX n'afficherait plus rien) et du gras Markdown `**...**` dans un texte affiché (les étoiles resteraient à l'écran).
 - Le déploiement (`tools/build-site.sh`) ne copie jamais `drafts/` ni `tools/`, et échoue si le mode aperçu des brouillons (`--drafts`) se retrouve dans `_site/` (`tools/check-no-draft-preview.sh`).
 
 **Rappel :** le plan gratuit n'a pas de sauvegarde automatique. Le dépôt GitHub garde l'historique de `drafts/` et de `drafts/approved.json`.

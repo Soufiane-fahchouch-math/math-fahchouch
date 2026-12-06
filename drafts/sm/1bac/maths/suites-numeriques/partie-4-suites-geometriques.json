@@ -1,0 +1,1021 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-4-suites-geometriques",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "suites-numeriques",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 4,
+  "title": "Suites géométriques",
+  "summary": "Après cette Partie, tu sais reconnaître une suite géométrique, trouver sa raison et écrire son terme général $u_n=u_p\\,q^{n-p}$. Tu sais aussi calculer une somme de termes consécutifs avec la formule $\\dfrac{1-q^{\\text{nb de termes}}}{1-q}$ et utiliser la propriété $b^2=ac$.",
+  "capacites": [
+    "1bac.suites.c3",
+    "1bac.suites.c4"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-06"
+  },
+  "paragraphs": [
+    {
+      "id": "s4-1",
+      "number": 1,
+      "title": "Reconnaître une suite géométrique, trouver la raison",
+      "exercises": [
+        {
+          "id": "s4-1-q1",
+          "capacites": [
+            "1bac.suites.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Parmi ces suites, laquelle est géométrique ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$u_n=5\\times3^n$"
+            },
+            {
+              "id": "b",
+              "text": "$u_n=3n+5$"
+            },
+            {
+              "id": "c",
+              "text": "$u_n=n^3$"
+            },
+            {
+              "id": "d",
+              "text": "$u_n=\\dfrac{5}{n+1}$"
+            },
+            {
+              "id": "e",
+              "text": "$u_n=n\\times3^n$"
+            },
+            {
+              "id": "f",
+              "text": "$u_n=3^n+1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Une suite est géométrique quand le quotient $\\dfrac{u_{n+1}}{u_n}$ est le même pour tout $n$ : calcule-le pour chaque suite.",
+          "correction": [
+            "Une suite $(u_n)$ à termes non nuls est géométrique $\\iff \\dfrac{u_{n+1}}{u_n}$ est une constante $q$ indépendante de $n$.",
+            "Pour $u_n=5\\times3^n$ : soit $n\\in\\mathbb{N}$.",
+            "$\\dfrac{u_{n+1}}{u_n}=\\dfrac{5\\times3^{n+1}}{5\\times3^{n}}$",
+            "$=\\dfrac{5\\times3^{n}\\times3}{5\\times3^{n}}$ $\\quad\\{3^{n+1}=3^n\\times3\\}$",
+            "$=3$ $\\quad\\{\\text{on simplifie par } 5\\times3^n\\neq0\\}$",
+            "Le quotient ne dépend pas de $n$ : la suite est géométrique, $\\boxed{q=3}$.",
+            "Les autres ne conviennent pas : $3n+5$ est arithmétique (on ajoute $3$), et pour $n^3$, $\\dfrac{5}{n+1}$, $n\\times3^n$, $3^n+1$ le quotient dépend de $n$."
+          ],
+          "misconceptions": {
+            "b": "$u_{n+1}-u_n=3$ est constant : c'est une suite arithmétique de raison $3$, pas une suite géométrique (le quotient $\\dfrac{3n+8}{3n+5}$ dépend de $n$).",
+            "c": "Le quotient $\\dfrac{u_{n+1}}{u_n}=\\left(\\dfrac{n+1}{n}\\right)^3$ dépend de $n$ : ce n'est pas une constante, la suite n'est pas géométrique.",
+            "d": "Le quotient $\\dfrac{u_{n+1}}{u_n}=\\dfrac{n+1}{n+2}$ dépend de $n$ : la suite n'est pas géométrique.",
+            "e": "Le quotient $\\dfrac{u_{n+1}}{u_n}=\\dfrac{3(n+1)}{n}$ dépend de $n$ : le facteur $n$ empêche la suite d'être géométrique, même si $3^n$ apparaît.",
+            "f": "Ici $u_0=2$, $u_1=4$, $u_2=10$ : $\\dfrac{u_1}{u_0}=2$ mais $\\dfrac{u_2}{u_1}=\\dfrac52$, le quotient n'est pas constant ; le $+1$ détruit le caractère géométrique."
+          },
+          "verify": "simplify((5*3**(n+1)) / (5*3**n) - 3) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s4-1-q2",
+          "capacites": [
+            "1bac.suites.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $(v_n)$ géométrique avec $v_0=6$ et $q=-2$. Calculer $v_3$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-48$"
+            },
+            {
+              "id": "b",
+              "text": "$48$"
+            },
+            {
+              "id": "c",
+              "text": "$-12$"
+            },
+            {
+              "id": "d",
+              "text": "$24$"
+            },
+            {
+              "id": "e",
+              "text": "$96$"
+            },
+            {
+              "id": "f",
+              "text": "$-8$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Utilise $v_n=v_0\\,q^n$ et fais attention au signe d'une puissance de $-2$.",
+          "correction": [
+            "$(v_n)$ est géométrique de premier terme $v_0=6$ et de raison $q=-2$, donc pour tout $n\\in\\mathbb{N}$ : $v_n=v_0\\,q^n$.",
+            "$v_3=6\\times(-2)^3$",
+            "$=6\\times(-8)$ $\\quad\\{(-2)^3=(-2)\\times(-2)\\times(-2)=-8, \\text{ exposant impair}\\}$",
+            "$\\boxed{v_3=-48}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as oublié que $(-2)^3<0$ : une puissance impaire d'un nombre négatif est négative, donc $v_3=-48$ et non $48$.",
+            "c": "$-12$ est $v_1=6\\times(-2)$ : tu t'es arrêté à l'exposant $1$ au lieu de $3$.",
+            "d": "$24$ est $v_2=6\\times(-2)^2$ : tu as pris l'exposant $2$ au lieu de $3$.",
+            "e": "$96$ est $v_4=6\\times(-2)^4$ : tu as pris l'exposant $4$ au lieu de $3$.",
+            "f": "$-8=(-2)^3$ est seulement $q^3$ : tu as oublié de multiplier par le premier terme $v_0=6$."
+          },
+          "verify": "6*(-2)**3 == -48",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s4-1-q3",
+          "capacites": [
+            "1bac.suites.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $(u_n)$ définie sur $\\mathbb{N}$ par $u_n=2^{3n+1}$. Cette suite est-elle géométrique ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "oui, de raison $q=8$, avec $u_0=2$"
+            },
+            {
+              "id": "b",
+              "text": "oui, de raison $q=2$, avec $u_0=2$"
+            },
+            {
+              "id": "c",
+              "text": "oui, de raison $q=6$"
+            },
+            {
+              "id": "d",
+              "text": "non, car l'exposant n'est pas $n$"
+            },
+            {
+              "id": "e",
+              "text": "oui, de raison $q=8$, avec $u_0=1$"
+            },
+            {
+              "id": "f",
+              "text": "oui, de raison $q=16$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $u_{n+1}$ en remplaçant $n$ par $n+1$ dans l'exposant, puis simplifie le quotient avec les règles sur les puissances.",
+          "correction": [
+            "Soit $n\\in\\mathbb{N}$. $u_n=2^{3n+1}\\neq0$ et $u_{n+1}=2^{3(n+1)+1}=2^{3n+4}$.",
+            "$\\dfrac{u_{n+1}}{u_n}=\\dfrac{2^{3n+4}}{2^{3n+1}}$",
+            "$=2^{(3n+4)-(3n+1)}$ $\\quad\\{\\dfrac{a^p}{a^r}=a^{p-r}\\}$",
+            "$=2^3=8$",
+            "Le quotient est constant, donc $(u_n)$ est géométrique de raison $\\boxed{q=8}$.",
+            "Premier terme : $u_0=2^{3\\times0+1}=2^1=2$."
+          ],
+          "misconceptions": {
+            "b": "Tu as pris la base $2$ comme raison : mais $u_{n+1}$ multiplie $u_n$ par $2^3$ puisque l'exposant augmente de $3$ quand $n$ augmente de $1$.",
+            "c": "Tu as multiplié $3\\times2$ au lieu de calculer $2^3$ : l'exposant $3$ donne la puissance $2^3=8$, pas le produit $6$.",
+            "d": "Une suite de la forme $a\\times q^n$ peut avoir un exposant du type $3n+1$ : ici $2^{3n+1}=2\\times8^n$, c'est bien une suite géométrique.",
+            "e": "La raison $8$ est correcte, mais $u_0=2^{3\\times0+1}=2$ et non $1$ : tu as oublié le $+1$ dans l'exposant.",
+            "f": "Tu as additionné $3n+1$ avec $3$ au lieu de soustraire les exposants : $2^{3n+4}/2^{3n+1}=2^3=8$, pas $2^4=16$."
+          },
+          "verify": "simplify(2**(3*(n+1)+1) / 2**(3*n+1) - 8) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s4-1-q4",
+          "capacites": [
+            "1bac.suites.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $(u_n)$ définie par $u_0=4$ et, pour tout $n\\in\\mathbb{N}$, $u_{n+1}=0{,}25\\,u_n$. Exprimer $u_n$ en fonction de $n$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$4\\left(\\dfrac14\\right)^n$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac14\\times4^n$"
+            },
+            {
+              "id": "c",
+              "text": "$4-\\dfrac{n}{4}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\left(\\dfrac14\\right)^n$"
+            },
+            {
+              "id": "e",
+              "text": "$4^n$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{4}{n}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Passe d'un terme au suivant en multipliant par un nombre fixe : c'est une suite géométrique, dont tu connais la forme du terme général.",
+          "correction": [
+            "Pour tout $n\\in\\mathbb{N}$, $u_{n+1}=0{,}25\\,u_n=\\dfrac14\\,u_n$.",
+            "Donc $(u_n)$ est géométrique de raison $q=\\dfrac14$ et de premier terme $u_0=4$.",
+            "Pour tout $n\\in\\mathbb{N}$ : $u_n=u_0\\,q^n$",
+            "$\\boxed{u_n=4\\left(\\dfrac14\\right)^n}$ $\\quad\\{\\text{on peut aussi écrire } u_n=4^{1-n}\\}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as échangé le premier terme et la raison : le premier terme est $u_0=4$ et la raison est $\\dfrac14$, d'où $4\\left(\\dfrac14\\right)^n$.",
+            "c": "Tu as écrit une suite arithmétique ; or on multiplie par $\\dfrac14$ à chaque pas, on ne retranche pas $\\dfrac14$.",
+            "d": "Tu as oublié le premier terme : $\\left(\\dfrac14\\right)^n$ vaut $1$ pour $n=0$, alors que $u_0=4$.",
+            "e": "$4$ n'est pas la raison : la raison est $0{,}25=\\dfrac14$, et $4$ est le premier terme.",
+            "f": "$\\dfrac4n$ n'est même pas défini pour $n=0$ et ne vérifie pas $u_{n+1}=\\dfrac14u_n$ : ce n'est pas la bonne forme."
+          },
+          "verify": "simplify(4*Rational(1,4)**n - 4**(1-n)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4-2",
+      "number": 2,
+      "title": "Terme général d'une suite géométrique",
+      "exercises": [
+        {
+          "id": "s4-2-q1",
+          "capacites": [
+            "1bac.suites.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $(u_n)$ géométrique avec $u_0=3$ et $q=2$. Calculer $u_6$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$192$"
+            },
+            {
+              "id": "b",
+              "text": "$96$"
+            },
+            {
+              "id": "c",
+              "text": "$384$"
+            },
+            {
+              "id": "d",
+              "text": "$64$"
+            },
+            {
+              "id": "e",
+              "text": "$18$"
+            },
+            {
+              "id": "f",
+              "text": "$15$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Applique $u_n=u_0\\,q^n$ avec $n=6$ ; calcule d'abord $2^6$.",
+          "correction": [
+            "Pour tout $n\\in\\mathbb{N}$ : $u_n=u_0\\,q^n$.",
+            "$u_6=3\\times2^6$",
+            "$=3\\times64$ $\\quad\\{2^6=2\\times2\\times2\\times2\\times2\\times2=64\\}$",
+            "$\\boxed{u_6=192}$"
+          ],
+          "misconceptions": {
+            "b": "$96=3\\times2^5$ est $u_5$ : tu as pris l'exposant $5$ au lieu de $6$.",
+            "c": "$384=3\\times2^7$ est $u_7$ : tu as pris l'exposant $7$ au lieu de $6$.",
+            "d": "$64=2^6$ n'est que $q^6$ : tu as oublié de multiplier par le premier terme $u_0=3$.",
+            "e": "$18=3\\times6$ : tu as multiplié $u_0$ par l'indice $6$, comme dans une suite arithmétique, au lieu d'utiliser la puissance $q^6$.",
+            "f": "$15=3+2\\times6$ : tu as ajouté $6$ fois la raison, comme pour une suite arithmétique ; ici on multiplie par $q$ à chaque pas."
+          },
+          "verify": "3*2**6 == 192",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s4-2-q2",
+          "capacites": [
+            "1bac.suites.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $(v_n)_{n\\geq1}$ géométrique avec $v_1=5$ et $q=3$. Exprimer $v_n$ en fonction de $n$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$5\\times3^{n-1}$"
+            },
+            {
+              "id": "b",
+              "text": "$5\\times3^{n}$"
+            },
+            {
+              "id": "c",
+              "text": "$3\\times5^{n-1}$"
+            },
+            {
+              "id": "d",
+              "text": "$5+3(n-1)$"
+            },
+            {
+              "id": "e",
+              "text": "$15^n$"
+            },
+            {
+              "id": "f",
+              "text": "$5\\times3^{n+1}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Ici le premier terme est $v_1$, pas $v_0$ : combien de pas faut-il pour aller de $v_1$ à $v_n$ ?",
+          "correction": [
+            "Pour $n\\geq p$ : $v_n=v_p\\,q^{\\,n-p}$. Ici $p=1$.",
+            "Entre $v_1$ et $v_n$ il y a $n-1$ pas, donc on multiplie $n-1$ fois par $q$.",
+            "$\\boxed{v_n=5\\times3^{\\,n-1}}$ pour tout $n\\geq1$.",
+            "Vérification : $n=1$ donne $5\\times3^0=5=v_1$ ; $n=2$ donne $5\\times3=15=v_1\\times q$."
+          ],
+          "misconceptions": {
+            "b": "Cette formule donne $5$ pour $n=0$ : elle convient si le premier terme est $v_0$. Ici le premier terme est $v_1=5$, il faut l'exposant $n-1$.",
+            "c": "Tu as échangé le premier terme et la raison : $5$ est le premier terme et $3$ la raison, donc $5\\times3^{n-1}$.",
+            "d": "Tu as écrit la formule d'une suite arithmétique ; ici on multiplie par $3$ à chaque pas, on n'ajoute pas $3$.",
+            "e": "$5\\times3=15$ ne se met pas sous la forme $15^n$ : la puissance ne porte que sur la raison $3$, pas sur le produit $5\\times3$.",
+            "f": "L'exposant $n+1$ donne $v_1=5\\times3^2=45$ : ce n'est pas $5$. Le bon exposant est $n-1$."
+          },
+          "verify": "simplify(5*3**(n-1) * 3 - 5*3**n) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s4-2-q3",
+          "capacites": [
+            "1bac.suites.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $(u_n)$ géométrique à termes strictement positifs telle que $u_2=12$ et $u_5=96$. Déterminer $q$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2$"
+            },
+            {
+              "id": "b",
+              "text": "$8$"
+            },
+            {
+              "id": "c",
+              "text": "$4$"
+            },
+            {
+              "id": "d",
+              "text": "$\\frac12$"
+            },
+            {
+              "id": "e",
+              "text": "$-2$"
+            },
+            {
+              "id": "f",
+              "text": "$3$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Relie $u_5$ à $u_2$ : combien de fois multiplie-t-on par $q$ pour passer de l'un à l'autre ?",
+          "correction": [
+            "Pour $n\\geq p$ : $u_n=u_p\\,q^{\\,n-p}$. Donc $u_5=u_2\\,q^{3}$.",
+            "$u_5=u_2\\,q^3 \\iff 96=12\\,q^3$",
+            "$\\iff q^3=\\dfrac{96}{12}=8$",
+            "$\\iff q^3=2^3$",
+            "$\\iff q=2$ $\\quad\\{\\text{la fonction } x\\mapsto x^3 \\text{ est strictement croissante, donc injective sur } \\mathbb{R}\\}$",
+            "$\\boxed{q=2}$",
+            "Vérification : $u_2=12$, $u_3=24$, $u_4=48$, $u_5=96$ ✔."
+          ],
+          "misconceptions": {
+            "b": "$8$ est $q^3$ et non $q$ : il reste à prendre la racine cubique, $q=\\sqrt[3]{8}=2$.",
+            "c": "Tu as pris $q^2=4$ au lieu de $q^3$ : entre $u_2$ et $u_5$ il y a $5-2=3$ pas, donc $q^3=8$.",
+            "d": "Tu as inversé le quotient : $q^3=\\dfrac{u_5}{u_2}=\\dfrac{96}{12}=8$, pas $\\dfrac{12}{96}$.",
+            "e": "$(-2)^3=-8$ et non $8$ : avec $q=-2$ on aurait $u_5=-96$, ce qui contredit $u_5=96$.",
+            "f": "$3^3=27$ et $12\\times27=324\\neq96$ : $q=3$ ne vérifie pas $96=12\\,q^3$."
+          },
+          "verify": "solveset(12*x**3 - 96, x, S.Reals) == FiniteSet(2)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s4-2-q4",
+          "capacites": [
+            "1bac.suites.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $(u_n)$ géométrique telle que $u_3=2$ et $u_7=32$. Quelles sont les valeurs possibles de la raison $q$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$q=2$ ou $q=-2$"
+            },
+            {
+              "id": "b",
+              "text": "$q=2$ seulement"
+            },
+            {
+              "id": "c",
+              "text": "$q=4$"
+            },
+            {
+              "id": "d",
+              "text": "$q=16$"
+            },
+            {
+              "id": "e",
+              "text": "$q=\\sqrt{2}$"
+            },
+            {
+              "id": "f",
+              "text": "$q=2$ ou $q=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Entre $u_3$ et $u_7$ il y a $4$ pas ; pense au nombre de solutions réelles de $q^4=\\text{constante}$.",
+          "correction": [
+            "$u_7=u_3\\,q^{7-3}=u_3\\,q^4$.",
+            "$32=2\\,q^4 \\iff q^4=16$",
+            "$\\iff q^4=2^4$",
+            "$\\iff q^4-2^4=0$",
+            "$\\iff (q^2-4)(q^2+4)=0$ $\\quad\\{a^2-b^2=(a-b)(a+b)\\}$",
+            "$\\iff q^2=4$ $\\quad\\{q^2+4>0\\}$",
+            "$\\iff q=2 \\text{ ou } q=-2$",
+            "Les deux valeurs conviennent : avec $q=2$ on a $2,4,8,16,32$ ; avec $q=-2$ on a $2,-4,8,-16,32$.",
+            "$\\boxed{q=2 \\text{ ou } q=-2}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as oublié la racine négative : l'exposant $4$ est pair, donc $(-2)^4=16$ aussi, et $q=-2$ convient (suite $2,-4,8,-16,32$).",
+            "c": "$4$ est le nombre de pas, pas la raison : $4^4=256$ et $2\\times256=512\\neq32$.",
+            "d": "$16$ est $q^4$ et non $q$ : il faut encore extraire la racine quatrième.",
+            "e": "$(\\sqrt2)^4=4$ et $2\\times4=8\\neq32$ : tu as pris $q^2=2$ au lieu de $q^4=16$.",
+            "f": "$q=0$ est impossible : $u_7=u_3\\times0^4=0\\neq32$. Une suite géométrique non nulle a une raison non nulle."
+          },
+          "verify": "solveset(2*x**4 - 32, x, S.Reals) == FiniteSet(-2, 2)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "s4-2-m1",
+          "capacites": [
+            "1bac.suites.c3"
+          ],
+          "title": "Méthode : déterminer une suite géométrique à partir de deux de ses termes",
+          "statement": "Soit $(v_n)$ une suite géométrique de raison $q$ telle que $v_2=18$ et $v_5=486$. 1) Calculer $q$. 2) Calculer $v_0$. 3) Exprimer $v_n$ en fonction de $n$ et vérifier sur $v_2$ et $v_5$.",
+          "method": [
+            "On écrit le terme le plus éloigné en fonction du plus proche : $v_n=v_p\\,q^{\\,n-p}$.",
+            "On en déduit $q^{\\,n-p}=\\dfrac{v_n}{v_p}$, puis $q$ (attention : si $n-p$ est pair, il y a deux solutions possibles ; si $n-p$ est impair, une seule).",
+            "On calcule le premier terme : $v_0=\\dfrac{v_p}{q^p}$.",
+            "On écrit le terme général $v_n=v_0\\,q^n$, puis on vérifie sur les deux termes donnés."
+          ],
+          "correction": [
+            "1) Pour $n\\geq p$ : $v_n=v_p\\,q^{\\,n-p}$, donc $v_5=v_2\\,q^3$.",
+            "$486=18\\,q^3 \\iff q^3=\\dfrac{486}{18}=27=3^3$",
+            "$\\iff q=3$ $\\quad\\{x\\mapsto x^3 \\text{ est strictement croissante sur } \\mathbb{R}\\}$",
+            "$\\boxed{q=3}$",
+            "2) $v_2=v_0\\,q^2$ donc $18=v_0\\times9$ $\\iff v_0=\\dfrac{18}{9}$",
+            "$\\boxed{v_0=2}$",
+            "3) Pour tout $n\\in\\mathbb{N}$ : $v_n=v_0\\,q^n$, donc $\\boxed{v_n=2\\times3^n}$.",
+            "Vérification : $v_2=2\\times3^2=2\\times9=18$ ✔ et $v_5=2\\times3^5=2\\times243=486$ ✔."
+          ],
+          "verify": "2*3**5 == 486",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4-3",
+      "number": 3,
+      "title": "Somme de termes consécutifs",
+      "exercises": [
+        {
+          "id": "s4-3-q1",
+          "capacites": [
+            "1bac.suites.c4"
+          ],
+          "difficulty": "easy",
+          "question": "Calculer $1+3+9+27+81+243$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$364$"
+            },
+            {
+              "id": "b",
+              "text": "$365$"
+            },
+            {
+              "id": "c",
+              "text": "$1093$"
+            },
+            {
+              "id": "d",
+              "text": "$121$"
+            },
+            {
+              "id": "e",
+              "text": "$728$"
+            },
+            {
+              "id": "f",
+              "text": "$243$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Reconnais les puissances de $3$ : quel est le premier terme, la raison, et combien y a-t-il de termes ?",
+          "correction": [
+            "Ces termes sont $3^0,3^1,3^2,3^3,3^4,3^5$ : c'est la somme de $6$ termes consécutifs d'une suite géométrique de premier terme $1$ et de raison $q=3$.",
+            "$S=\\text{(premier terme)}\\times\\dfrac{1-q^{\\text{nombre de termes}}}{1-q}$",
+            "$=1\\times\\dfrac{1-3^6}{1-3}$",
+            "$=\\dfrac{1-729}{-2}$ $\\quad\\{3^6=729\\}$",
+            "$=\\dfrac{-728}{-2}$",
+            "$\\boxed{S=364}$"
+          ],
+          "misconceptions": {
+            "b": "$365=364+1$ : tu as ajouté $1$ en trop ; le calcul $\\dfrac{3^6-1}{2}$ donne exactement $364$.",
+            "c": "$1093=\\dfrac{3^7-1}{2}$ : tu as compté $7$ termes, avec $3^6$ en plus ; il n'y en a que $6$ (de $3^0$ à $3^5$).",
+            "d": "$121=\\dfrac{3^5-1}{2}$ : tu as compté $5$ termes seulement, donc tu t'es arrêté à $81$ ; il faut aller jusqu'à $243$.",
+            "e": "$728=3^6-1$ est le numérateur : tu as oublié de diviser par $q-1=2$.",
+            "f": "$243$ est le dernier terme seul : on demande la somme de tous les termes."
+          },
+          "verify": "summation(3**k, (k, 0, 5)) == 364",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s4-3-q2",
+          "capacites": [
+            "1bac.suites.c4"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $(u_n)$ géométrique avec $u_0=5$ et $q=2$. Calculer $S=\\displaystyle\\sum_{k=0}^{7}u_k$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$1275$"
+            },
+            {
+              "id": "b",
+              "text": "$635$"
+            },
+            {
+              "id": "c",
+              "text": "$2555$"
+            },
+            {
+              "id": "d",
+              "text": "$1280$"
+            },
+            {
+              "id": "e",
+              "text": "$255$"
+            },
+            {
+              "id": "f",
+              "text": "$640$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Compte d'abord le nombre de termes entre $k=0$ et $k=7$, puis utilise la formule de la somme.",
+          "correction": [
+            "De $k=0$ à $k=7$ il y a $8$ termes.",
+            "$S=u_0\\times\\dfrac{1-q^{8}}{1-q}$ $\\quad\\{\\text{premier terme}\\times\\dfrac{1-q^{\\text{nombre de termes}}}{1-q}\\}$",
+            "$=5\\times\\dfrac{1-2^8}{1-2}$",
+            "$=5\\times\\dfrac{1-256}{-1}$ $\\quad\\{2^8=256\\}$",
+            "$=5\\times255$",
+            "$\\boxed{S=1275}$"
+          ],
+          "misconceptions": {
+            "b": "$635=5\\times127=5\\times(2^7-1)$ : tu as compté $7$ termes ; de $k=0$ à $k=7$ il y en a $7-0+1=8$.",
+            "c": "$2555=5\\times511=5\\times(2^9-1)$ : tu as compté $9$ termes ; il y en a $8$.",
+            "d": "$1280=5\\times256=5\\times2^8$ : tu as oublié le $-1$ de $2^8-1$ dans la formule.",
+            "e": "$255$ est la somme $1+2+\\dots+128$ : tu as oublié de multiplier par le premier terme $u_0=5$.",
+            "f": "$640=5\\times128=5\\times2^7=u_7$ est le dernier terme seul ; on demande la somme des $8$ termes."
+          },
+          "verify": "summation(5*2**k, (k, 0, 7)) == 1275",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s4-3-q3",
+          "capacites": [
+            "1bac.suites.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Calculer $S=\\displaystyle\\sum_{k=0}^{n}\\left(\\dfrac12\\right)^k$ en fonction de $n$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2-\\left(\\dfrac12\\right)^{n}$"
+            },
+            {
+              "id": "b",
+              "text": "$2-\\left(\\dfrac12\\right)^{n+1}$"
+            },
+            {
+              "id": "c",
+              "text": "$1-\\left(\\dfrac12\\right)^{n+1}$"
+            },
+            {
+              "id": "d",
+              "text": "$2\\left(1-\\left(\\dfrac12\\right)^{n}\\right)$"
+            },
+            {
+              "id": "e",
+              "text": "$\\left(\\dfrac12\\right)^{n+1}-2$"
+            },
+            {
+              "id": "f",
+              "text": "$n+1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "De $k=0$ à $k=n$ il y a $n+1$ termes ; n'oublie pas de diviser par $1-q$ puis de simplifier le résultat.",
+          "correction": [
+            "Les termes $\\left(\\dfrac12\\right)^k$ forment une suite géométrique de premier terme $1$ et de raison $q=\\dfrac12\\neq1$, avec $n+1$ termes.",
+            "$S=1\\times\\dfrac{1-\\left(\\dfrac12\\right)^{n+1}}{1-\\dfrac12}$",
+            "$=\\dfrac{1-\\left(\\dfrac12\\right)^{n+1}}{\\dfrac12}$",
+            "$=2\\left(1-\\left(\\dfrac12\\right)^{n+1}\\right)$ $\\quad\\{\\text{diviser par } \\tfrac12 \\text{ revient à multiplier par } 2\\}$",
+            "$=2-2\\times\\left(\\dfrac12\\right)^{n+1}$",
+            "$=2-\\left(\\dfrac12\\right)^{n}$ $\\quad\\{2\\times\\left(\\dfrac12\\right)^{n+1}=\\left(\\dfrac12\\right)^{n}\\}$",
+            "$\\boxed{S=2-\\left(\\dfrac12\\right)^{n}}$",
+            "Contrôle pour $n=1$ : $1+\\dfrac12=\\dfrac32$ et $2-\\dfrac12=\\dfrac32$ ✔."
+          ],
+          "misconceptions": {
+            "b": "Tu as oublié de multiplier $\\left(\\dfrac12\\right)^{n+1}$ par $2$ en distribuant : $2\\left(1-\\left(\\dfrac12\\right)^{n+1}\\right)=2-\\left(\\dfrac12\\right)^{n}$.",
+            "c": "Tu as oublié de diviser par $1-q=\\dfrac12$ : il faut multiplier par $2$.",
+            "d": "Tu as mis l'exposant $n$ au lieu de $n+1$ : il y a $n+1$ termes, de $k=0$ à $k=n$.",
+            "e": "Tu as inversé le signe : la somme est positive (elle vaut au moins $1$), alors que $\\left(\\dfrac12\\right)^{n+1}-2<0$.",
+            "f": "$n+1$ serait la somme si tous les termes valaient $1$ (cas $q=1$) ; ici la raison est $\\dfrac12$."
+          },
+          "verify": "simplify(summation(Rational(1,2)**k, (k, 0, 9)) - (2 - Rational(1,2)**9)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s4-3-q4",
+          "capacites": [
+            "1bac.suites.c4"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $(u_n)$ géométrique avec $u_0=1$ et $q=3$. Déterminer l'entier $n$ tel que $\\displaystyle\\sum_{k=0}^{n}u_k=364$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$5$"
+            },
+            {
+              "id": "b",
+              "text": "$6$"
+            },
+            {
+              "id": "c",
+              "text": "$4$"
+            },
+            {
+              "id": "d",
+              "text": "$729$"
+            },
+            {
+              "id": "e",
+              "text": "$364$"
+            },
+            {
+              "id": "f",
+              "text": "$3$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris la somme avec la formule (elle contient $3^{n+1}$), puis reconnais une puissance de $3$.",
+          "correction": [
+            "$u_k=3^k$, donc $\\displaystyle\\sum_{k=0}^{n}u_k=1\\times\\dfrac{1-3^{n+1}}{1-3}=\\dfrac{3^{n+1}-1}{2}$ $\\quad\\{n+1 \\text{ termes}\\}$",
+            "$\\dfrac{3^{n+1}-1}{2}=364 \\iff 3^{n+1}-1=728$",
+            "$\\iff 3^{n+1}=729$",
+            "$\\iff 3^{n+1}=3^6$ $\\quad\\{3^6=729\\}$",
+            "$\\iff n+1=6$ $\\quad\\{x\\mapsto3^x \\text{ est injective}\\}$",
+            "$\\iff n=5$",
+            "$\\boxed{n=5}$",
+            "Contrôle : $1+3+9+27+81+243=364$ ✔."
+          ],
+          "misconceptions": {
+            "b": "$6$ est $n+1$ (le nombre de termes) et non $n$ : de $k=0$ à $k=n$ on a $n+1$ termes, d'où $n=5$.",
+            "c": "Pour $n=4$ la somme vaut $\\dfrac{3^5-1}{2}=121\\neq364$.",
+            "d": "$729$ est la valeur de $3^{n+1}$, pas celle de $n$ : il faut encore résoudre $3^{n+1}=729=3^6$.",
+            "e": "$364$ est la valeur de la somme, pas l'indice $n$.",
+            "f": "Pour $n=3$ la somme vaut $1+3+9+27=40\\neq364$."
+          },
+          "verify": "summation(3**k, (k, 0, 5)) == 364",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "s4-3-m1",
+          "capacites": [
+            "1bac.suites.c4"
+          ],
+          "title": "Méthode : calculer une somme de termes consécutifs d'une suite géométrique",
+          "statement": "Soit $(u_n)$ la suite géométrique de premier terme $u_0=7$ et de raison $q=\\dfrac12$. 1) Exprimer $u_n$ en fonction de $n$. 2) Calculer $S=\\displaystyle\\sum_{k=0}^{9}u_k$. 3) Calculer $T=\\displaystyle\\sum_{k=3}^{9}u_k$, puis vérifier que $S-T=u_0+u_1+u_2$.",
+          "method": [
+            "Écrire le terme général $u_n=u_p\\,q^{\\,n-p}$ et vérifier que $q\\neq1$.",
+            "Compter le nombre de termes : de l'indice $p$ à l'indice $m$, il y en a $m-p+1$.",
+            "Appliquer : somme $=\\text{(premier terme de la somme)}\\times\\dfrac{1-q^{\\text{nombre de termes}}}{1-q}$.",
+            "Pour une somme qui ne commence pas à $u_0$, le premier terme de la somme est $u_p$ (pas $u_0$).",
+            "Vérifier avec un contrôle : une somme totale moins une somme partielle donne la somme des termes restants."
+          ],
+          "correction": [
+            "1) $(u_n)$ est géométrique de premier terme $u_0=7$ et de raison $q=\\dfrac12$, donc pour tout $n\\in\\mathbb{N}$ :",
+            "$\\boxed{u_n=7\\left(\\dfrac12\\right)^n}$",
+            "2) De $k=0$ à $k=9$ il y a $10$ termes, et $q=\\dfrac12\\neq1$.",
+            "$S=u_0\\times\\dfrac{1-q^{10}}{1-q}=7\\times\\dfrac{1-\\left(\\dfrac12\\right)^{10}}{\\dfrac12}$",
+            "$=14\\times\\left(1-\\dfrac{1}{1024}\\right)$",
+            "$=14\\times\\dfrac{1023}{1024}$",
+            "$=\\dfrac{14322}{1024}$",
+            "$\\boxed{S=\\dfrac{7161}{512}}$",
+            "3) De $k=3$ à $k=9$ il y a $9-3+1=7$ termes, et le premier est $u_3=7\\left(\\dfrac12\\right)^3=\\dfrac78$.",
+            "$T=u_3\\times\\dfrac{1-q^{7}}{1-q}=\\dfrac78\\times\\dfrac{1-\\left(\\dfrac12\\right)^{7}}{\\dfrac12}$",
+            "$=\\dfrac78\\times2\\times\\dfrac{127}{128}$",
+            "$=\\dfrac74\\times\\dfrac{127}{128}$",
+            "$\\boxed{T=\\dfrac{889}{512}}$",
+            "Alors $S-T=\\dfrac{7161}{512}-\\dfrac{889}{512}=\\dfrac{6272}{512}=\\dfrac{49}{4}$ $\\quad\\{6272=512\\times12{,}25\\}$",
+            "Et $u_0+u_1+u_2=7+\\dfrac72+\\dfrac74=\\dfrac{28+14+7}{4}=\\dfrac{49}{4}$.",
+            "Donc $\\boxed{S-T=u_0+u_1+u_2}$ ✔."
+          ],
+          "verify": "summation(7*Rational(1,2)**k, (k, 0, 9)) - summation(7*Rational(1,2)**k, (k, 3, 9)) == Rational(49,4)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4-4",
+      "number": 4,
+      "title": "Propriété caractéristique : $b^2=ac$",
+      "exercises": [
+        {
+          "id": "s4-4-q1",
+          "capacites": [
+            "1bac.suites.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Les réels non nuls $a$, $b$, $c$ sont, dans cet ordre, trois termes consécutifs d'une suite géométrique. Alors :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$b^2=ac$"
+            },
+            {
+              "id": "b",
+              "text": "$2b=a+c$"
+            },
+            {
+              "id": "c",
+              "text": "$b=ac$"
+            },
+            {
+              "id": "d",
+              "text": "$b=\\sqrt{a+c}$"
+            },
+            {
+              "id": "e",
+              "text": "$ac=0$"
+            },
+            {
+              "id": "f",
+              "text": "$b^2=a+c$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Appelle $q$ la raison et écris $b$ et $c$ à partir de $a$ et de $q$.",
+          "correction": [
+            "Soit $q$ la raison : $b=qa$ et $c=qb$.",
+            "$ac=a\\times qb$ $\\quad\\{c=qb\\}$",
+            "$=(qa)\\times b$",
+            "$=b\\times b$ $\\quad\\{qa=b\\}$",
+            "$\\boxed{b^2=ac}$"
+          ],
+          "misconceptions": {
+            "b": "$2b=a+c$ est la propriété des suites arithmétiques (le terme du milieu est la moyenne) ; pour une suite géométrique c'est $b^2=ac$.",
+            "c": "Tu as oublié le carré : c'est $b^2=ac$. Par exemple $2,4,8$ : $4\\neq16$ mais $4^2=2\\times8$.",
+            "d": "Tu as mélangé avec la moyenne : la bonne relation fait intervenir le produit $ac$, pas la somme $a+c$.",
+            "e": "$a$ et $c$ sont non nuls, donc leur produit $ac$ n'est pas nul ; c'est $b^2=ac\\neq0$.",
+            "f": "Tu as écrit une somme à la place du produit : par exemple $1,2,4$ vérifie $2^2=1\\times4$ mais $2^2=4\\neq1+4$."
+          },
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s4-4-q2",
+          "capacites": [
+            "1bac.suites.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Pour quelles valeurs de $x$ les réels $4$, $x$, $25$ sont-ils, dans cet ordre, trois termes consécutifs d'une suite géométrique ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$10$ ou $-10$"
+            },
+            {
+              "id": "b",
+              "text": "$10$ seulement"
+            },
+            {
+              "id": "c",
+              "text": "$14{,}5$"
+            },
+            {
+              "id": "d",
+              "text": "$100$"
+            },
+            {
+              "id": "e",
+              "text": "$625$"
+            },
+            {
+              "id": "f",
+              "text": "$5$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Utilise la propriété caractéristique $b^2=ac$ et pense au nombre de solutions de $x^2=\\text{constante}$.",
+          "correction": [
+            "$4$, $x$, $25$ sont trois termes consécutifs d'une suite géométrique $\\iff x^2=4\\times25$ $\\quad\\{b^2=ac\\}$",
+            "$\\iff x^2=100$",
+            "$\\iff x^2-10^2=0$",
+            "$\\iff (x-10)(x+10)=0$ $\\quad\\{a^2-b^2=(a-b)(a+b)\\}$",
+            "$\\iff x=10 \\text{ ou } x=-10$",
+            "$\\boxed{x=10 \\text{ ou } x=-10}$",
+            "Contrôle : $4,10,25$ (raison $\\dfrac52$) et $4,-10,25$ (raison $-\\dfrac52$) ✔."
+          ],
+          "misconceptions": {
+            "b": "Tu as oublié la solution négative : $(-10)^2=100$ aussi, et $4,-10,25$ est géométrique de raison $-\\dfrac52$.",
+            "c": "$14{,}5=\\dfrac{4+25}{2}$ est la moyenne : c'est la propriété des suites arithmétiques, pas celle des suites géométriques.",
+            "d": "$100$ est $x^2$ : tu as oublié de prendre la racine carrée.",
+            "e": "$625=25^2$ : tu as élevé $25$ au carré au lieu de calculer $4\\times25$ puis la racine.",
+            "f": "$5=\\sqrt{25}$ : tu as pris seulement la racine de $25$ ; il faut $x^2=4\\times25=100$."
+          },
+          "verify": "solveset(x**2 - 100, x, S.Reals) == FiniteSet(-10, 10)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s4-4-q3",
+          "capacites": [
+            "1bac.suites.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Les réels $2$, $x$, $x+4$ sont, dans cet ordre, trois termes consécutifs d'une suite géométrique. Déterminer $x$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$4$ ou $-2$"
+            },
+            {
+              "id": "b",
+              "text": "$4$ seulement"
+            },
+            {
+              "id": "c",
+              "text": "$-2$ seulement"
+            },
+            {
+              "id": "d",
+              "text": "$2$ ou $-4$"
+            },
+            {
+              "id": "e",
+              "text": "$8$"
+            },
+            {
+              "id": "f",
+              "text": "aucune valeur ne convient"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $b^2=ac$ avec $b=x$ et $c=x+4$ : tu obtiens une équation du second degré à factoriser.",
+          "correction": [
+            "$2$, $x$, $x+4$ sont trois termes consécutifs d'une suite géométrique $\\iff x^2=2(x+4)$ $\\quad\\{b^2=ac\\}$",
+            "$\\iff x^2-2x-8=0$",
+            "$\\iff (x-4)(x+2)=0$ $\\quad\\{(x-4)(x+2)=x^2-2x-8\\}$",
+            "$\\iff x=4 \\text{ ou } x=-2$",
+            "Contrôle : $x=4$ donne $2,4,8$ (raison $2$) ; $x=-2$ donne $2,-2,2$ (raison $-1$) ✔.",
+            "$\\boxed{x=4 \\text{ ou } x=-2}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as oublié $x=-2$ : $2,-2,2$ est bien géométrique de raison $-1$ ; une raison négative est permise.",
+            "c": "Tu as oublié $x=4$ : $2,4,8$ est géométrique de raison $2$.",
+            "d": "Tu as fait une erreur de factorisation : $(x-2)(x+4)=x^2+2x-8$, qui n'est pas $x^2-2x-8$ ; la bonne factorisation est $(x-4)(x+2)$.",
+            "e": "$8$ est la valeur de $x+4$ quand $x=4$ : on cherche $x$, pas le troisième terme.",
+            "f": "L'équation $x^2-2x-8=0$ a deux solutions réelles ($\\Delta=36>0$) : des valeurs conviennent bien."
+          },
+          "verify": "solveset(x**2 - 2*(x+4), x, S.Reals) == FiniteSet(-2, 4)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s4-4-q4",
+          "capacites": [
+            "1bac.suites.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Soient $a=0$, $b=0$ et $c=7$. On a bien $b^2=ac$. Peut-on affirmer que $a$, $b$, $c$ sont, dans cet ordre, trois termes consécutifs d'une suite géométrique ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Non : l'égalité $b^2=ac$ ne suffit pas lorsque l'un des termes est nul"
+            },
+            {
+              "id": "b",
+              "text": "Oui, car $b^2=ac$"
+            },
+            {
+              "id": "c",
+              "text": "Oui, avec $q=0$"
+            },
+            {
+              "id": "d",
+              "text": "Oui, avec $q=7$"
+            },
+            {
+              "id": "e",
+              "text": "Non, car $b^2\\neq ac$"
+            },
+            {
+              "id": "f",
+              "text": "on ne peut pas savoir"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche une raison $q$ vérifiant à la fois $b=qa$ et $c=qb$ : est-ce possible ?",
+          "correction": [
+            "Si $a$, $b$, $c$ étaient trois termes consécutifs d'une suite géométrique de raison $q$, on aurait $b=qa$ et $c=qb$.",
+            "Ici $b=0$, donc $c=q\\times b=q\\times0=0$.",
+            "Or $c=7\\neq0$ : contradiction.",
+            "Il n'existe donc aucune raison $q$ qui convienne : $\\boxed{\\text{non}}$.",
+            "Vérification de l'égalité : $b^2=0$ et $ac=0\\times7=0$, donc $b^2=ac$ est bien vraie.",
+            "Conclusion : l'égalité $b^2=ac$ est une condition nécessaire, et elle suffit seulement quand $a$, $b$, $c$ sont non nuls.",
+            "Rappel : une suite géométrique dont le premier terme est non nul a tous ses termes non nuls, car chaque terme est le précédent multiplié par $q$ (avec $q\\neq0$)."
+          ],
+          "misconceptions": {
+            "b": "L'implication « suite géométrique $\\Rightarrow b^2=ac$ » est vraie, mais la réciproque est fausse quand un terme est nul : ici aucune raison ne convient.",
+            "c": "Avec $q=0$ on aurait $b=0\\times a=0$ ✔ mais $c=0\\times b=0\\neq7$ ✘ ; de plus $q=0$ donne une suite nulle dès le terme suivant.",
+            "d": "Avec $q=7$ on aurait $c=7\\times b=7\\times0=0\\neq7$ : la relation $c=qb$ n'est pas vérifiée.",
+            "e": "Tu t'es trompé dans le calcul : $b^2=0^2=0$ et $ac=0\\times7=0$, donc $b^2=ac$ est bien vraie (l'énoncé le dit).",
+            "f": "On peut répondre : en cherchant $q$ avec $b=qa$ et $c=qb$ on obtient $c=0$, ce qui contredit $c=7$."
+          },
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,816 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-1-definition-recurrence-bornes",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "suites-numeriques",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 1,
+  "title": "Définition, raisonnement par récurrence, suites bornées",
+  "summary": "Tu sais calculer les termes d'une suite donnée par une formule explicite ou par une récurrence, et rédiger un raisonnement par récurrence (initialisation, hérédité, conclusion). Tu sais aussi montrer qu'une suite est majorée, minorée ou bornée en encadrant son terme général.",
+  "capacites": [
+    "1bac.suites.c1",
+    "1bac.suites.c2"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-06"
+  },
+  "paragraphs": [
+    {
+      "id": "s1-1",
+      "number": 1,
+      "title": "Terme général : formule explicite ou récurrence",
+      "exercises": [
+        {
+          "id": "s1-1-q1",
+          "capacites": [
+            "1bac.suites.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $(u_n)$ la suite définie sur $\\mathbb{N}$ par $u_n=n^2-4n+7$. Calculer $u_3$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$4$"
+            },
+            {
+              "id": "b",
+              "text": "$7$"
+            },
+            {
+              "id": "c",
+              "text": "$3$"
+            },
+            {
+              "id": "d",
+              "text": "$28$"
+            },
+            {
+              "id": "e",
+              "text": "$12$"
+            },
+            {
+              "id": "f",
+              "text": "$-2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Remplace $n$ par $3$ dans la formule, partout où $n$ apparaît, puis calcule en respectant les priorités.",
+          "correction": [
+            "La suite est donnée par une formule explicite : pour calculer $u_3$, on remplace $n$ par $3$.",
+            "$u_3=3^2-4\\times 3+7$",
+            "$\\phantom{u_3}=9-12+7$ $\\quad\\{3^2=9 \\text{ et } 4\\times3=12\\}$",
+            "$\\phantom{u_3}=4$",
+            "Donc : $\\boxed{u_3=4}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as calculé $u_4=16-16+7=7$ : on demande $u_3$, donc $n=3$ et non $n=4$.",
+            "c": "Tu as calculé $u_2=4-8+7=3$ : on demande $u_3$, donc $n=3$ et non $n=2$.",
+            "d": "Tu as oublié le signe du terme $-4n$ : $9+12+7=28$, alors qu'il faut $9-12+7$.",
+            "e": "Tu as écrit $9-4+7$ : tu as oublié de multiplier $4$ par $n=3$, le terme est $-4\\times3=-12$.",
+            "f": "Tu as oublié le carré : $3-12+7=-2$, alors que $n^2=3^2=9$."
+          },
+          "verify": "3**2 - 4*3 + 7 == 4",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s1-1-q2",
+          "capacites": [
+            "1bac.suites.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $(u_n)$ définie par $u_0=-2$ et, pour tout $n\\in\\mathbb{N}$, $u_{n+1}=3u_n+5$. Calculer $u_2$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2$"
+            },
+            {
+              "id": "b",
+              "text": "$-1$"
+            },
+            {
+              "id": "c",
+              "text": "$11$"
+            },
+            {
+              "id": "d",
+              "text": "$-18$"
+            },
+            {
+              "id": "e",
+              "text": "$-13$"
+            },
+            {
+              "id": "f",
+              "text": "$-2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Une récurrence se calcule de proche en proche : il faut d'abord obtenir $u_1$ à partir de $u_0$, puis $u_2$ à partir de $u_1$.",
+          "correction": [
+            "Pour $n=0$ : $u_1=3u_0+5=3\\times(-2)+5=-6+5=-1$.",
+            "Pour $n=1$ : $u_2=3u_1+5=3\\times(-1)+5=-3+5=2$.",
+            "Donc : $\\boxed{u_2=2}$"
+          ],
+          "misconceptions": {
+            "b": "$-1$ est $u_1$ : il faut encore une étape de récurrence pour atteindre $u_2$.",
+            "c": "$11$ est $u_3$ : tu as fait une étape de trop, car $u_3=3u_2+5=3\\times2+5$.",
+            "d": "Tu as oublié le $+5$ : tu as calculé $3\\times3\\times(-2)=-18$, alors que chaque étape est $u_{n+1}=3u_n+5$.",
+            "e": "Tu as écrit $3^2\\times(-2)+5$ : on ne multiplie pas par $3^2$ en une fois, car le $+5$ de la première étape change $u_1$ ($u_1=-1$ et non $-6$).",
+            "f": "$-2$ est $u_0$, le terme de départ : il faut appliquer la relation deux fois."
+          },
+          "verify": "3*(3*(-2) + 5) + 5 == 2",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s1-1-q3",
+          "capacites": [
+            "1bac.suites.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Parmi ces suites, laquelle est définie par une formule explicite (et non par une relation de récurrence) ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$u_n=\\dfrac{n+4}{2n+1}$"
+            },
+            {
+              "id": "b",
+              "text": "$u_0=1$ et $u_{n+1}=u_n+n$"
+            },
+            {
+              "id": "c",
+              "text": "$u_0=2$ et $u_{n+1}=\\sqrt{u_n+1}$"
+            },
+            {
+              "id": "d",
+              "text": "$u_1=3$ et $u_{n+1}=2u_n$"
+            },
+            {
+              "id": "e",
+              "text": "$u_0=0$, $u_1=1$ et $u_{n+2}=u_{n+1}+u_n$"
+            },
+            {
+              "id": "f",
+              "text": "$u_0=5$ et $u_{n+1}=\\dfrac{u_n}{2}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Une formule explicite donne $u_n$ directement en fonction de $n$ seulement ; une récurrence fait intervenir le terme précédent.",
+          "correction": [
+            "Une suite est définie par une formule explicite quand $u_n$ s'exprime uniquement avec $n$.",
+            "Dans $u_n=\\dfrac{n+4}{2n+1}$, il n'y a que $n$ : on calcule $u_{10}=\\dfrac{14}{21}$ directement, sans connaître les termes précédents.",
+            "Dans les autres propositions, on a un terme initial et $u_{n+1}$ (ou $u_{n+2}$) est donné à l'aide de $u_n$ (ou de $u_{n+1}$ et $u_n$) : ce sont des relations de récurrence.",
+            "Donc : $\\boxed{u_n=\\dfrac{n+4}{2n+1}}$"
+          ],
+          "misconceptions": {
+            "b": "$u_{n+1}=u_n+n$ exprime le terme suivant avec le terme précédent : c'est une relation de récurrence, accompagnée de $u_0=1$.",
+            "c": "$u_{n+1}=\\sqrt{u_n+1}$ utilise $u_n$ pour obtenir $u_{n+1}$ : c'est une récurrence.",
+            "d": "$u_{n+1}=2u_n$ avec $u_1=3$ est une récurrence : il faut connaître $u_n$ pour obtenir $u_{n+1}$.",
+            "e": "$u_{n+2}=u_{n+1}+u_n$ lie trois termes consécutifs : c'est une récurrence (d'ordre $2$), pas une formule explicite.",
+            "f": "$u_{n+1}=\\dfrac{u_n}{2}$ donne chaque terme à partir du précédent : c'est une récurrence, même si l'expression est simple."
+          },
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s1-1-q4",
+          "capacites": [
+            "1bac.suites.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $(u_n)_{n\\geq1}$ définie par $u_n=\\dfrac{1}{n(n+1)}$. Calculer $u_1+u_2+u_3$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac34$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac23$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{11}{12}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac1{20}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac7{12}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule d'abord séparément $u_1$, $u_2$ et $u_3$, puis additionne en les mettant au même dénominateur.",
+          "correction": [
+            "$u_1=\\dfrac{1}{1\\times2}=\\dfrac12$",
+            "$u_2=\\dfrac{1}{2\\times3}=\\dfrac16$",
+            "$u_3=\\dfrac{1}{3\\times4}=\\dfrac1{12}$",
+            "$u_1+u_2+u_3=\\dfrac{6}{12}+\\dfrac{2}{12}+\\dfrac{1}{12}$ $\\quad\\{\\text{dénominateur commun } 12\\}$",
+            "$\\phantom{u_1+u_2+u_3}=\\dfrac{9}{12}=\\dfrac34$ $\\quad\\{\\text{on simplifie par } 3\\}$",
+            "Donc : $\\boxed{u_1+u_2+u_3=\\dfrac34}$"
+          ],
+          "misconceptions": {
+            "b": "Tu t'es arrêté à $u_1=\\dfrac12$ : la somme demandée contient trois termes.",
+            "c": "Tu t'es arrêté à $u_1+u_2=\\dfrac12+\\dfrac16=\\dfrac23$ : il manque $u_3=\\dfrac1{12}$.",
+            "d": "Tu as remplacé $u_3$ par $\\dfrac14$ : $\\dfrac12+\\dfrac16+\\dfrac14=\\dfrac{11}{12}$, mais $u_3=\\dfrac{1}{3\\times4}=\\dfrac1{12}$ et non $\\dfrac1{3+1}$.",
+            "e": "$\\dfrac1{20}$ est $u_4=\\dfrac{1}{4\\times5}$ : c'est un seul terme, et ce n'est pas celui de la somme.",
+            "f": "Tu as oublié $u_2$ : $\\dfrac12+\\dfrac1{12}=\\dfrac7{12}$, alors que la somme contient aussi $u_2=\\dfrac16$."
+          },
+          "verify": "simplify(Rational(1,2)+Rational(1,6)+Rational(1,12) - Rational(3,4)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "s1-1-m1",
+          "capacites": [
+            "1bac.suites.c1"
+          ],
+          "title": "Méthode : calculer les premiers termes, passer de la récurrence à la formule explicite",
+          "statement": "Soit $(u_n)$ la suite définie sur $\\mathbb{N}$ par $u_0=1$ et, pour tout $n\\in\\mathbb{N}$, $u_{n+1}=2u_n+3$. 1) Calculer $u_1$, $u_2$ et $u_3$. 2) Vérifier que, pour tout $n\\in\\mathbb{N}$, $u_n=4\\times 2^n-3$. 3) Retrouver $u_3$ à l'aide de cette formule.",
+          "method": [
+            "Premiers termes d'une récurrence : on part de $u_0$ et on applique la relation de proche en proche, en remplaçant $n$ par $0$, puis $1$, puis $2$.",
+            "Vérifier une formule explicite proposée : on pose la propriété $P(n):\\ u_n=\\text{formule}$, on la vérifie pour $n=0$ (initialisation), puis on montre que si $P(n)$ est vraie alors $P(n+1)$ l'est (hérédité) : on remplace $u_n$ par la formule dans $u_{n+1}=\\dots$ et on retrouve la formule au rang $n+1$.",
+            "Utiliser la formule : on remplace $n$ par la valeur demandée et on compare avec le résultat obtenu par récurrence."
+          ],
+          "correction": [
+            "1) Pour $n=0$ : $u_1=2u_0+3=2\\times1+3=5$.",
+            "Pour $n=1$ : $u_2=2u_1+3=2\\times5+3=13$.",
+            "Pour $n=2$ : $u_3=2u_2+3=2\\times13+3=29$.",
+            "2) Soit $P(n)$ la propriété : $u_n=4\\times2^n-3$.",
+            "Initialisation : pour $n=0$, $4\\times2^0-3=4-3=1=u_0$. Donc $P(0)$ est vraie.",
+            "Hérédité : soit $n\\in\\mathbb{N}$. On suppose $P(n)$ vraie, c'est-à-dire $u_n=4\\times2^n-3$.",
+            "$u_{n+1}=2u_n+3$ $\\quad\\{\\text{relation de récurrence}\\}$",
+            "$\\phantom{u_{n+1}}=2\\left(4\\times2^n-3\\right)+3$ $\\quad\\{\\text{hypothèse de récurrence}\\}$",
+            "$\\phantom{u_{n+1}}=4\\times2\\times2^n-6+3$",
+            "$\\phantom{u_{n+1}}=4\\times2^{n+1}-3$ $\\quad\\{2\\times2^n=2^{n+1}\\}$",
+            "Donc $P(n+1)$ est vraie.",
+            "Conclusion : d'après le principe de récurrence, $\\boxed{\\forall n\\in\\mathbb{N},\\ u_n=4\\times2^n-3}$.",
+            "3) Avec la formule : $u_3=4\\times2^3-3=4\\times8-3=32-3=29$.",
+            "On retrouve bien la valeur de la question 1) : $\\boxed{u_3=29}$."
+          ],
+          "verify": "simplify(2*(4*2**n - 3) + 3 - (4*2**(n+1) - 3)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s1-2",
+      "number": 2,
+      "title": "Raisonnement par récurrence",
+      "exercises": [
+        {
+          "id": "s1-2-q1",
+          "capacites": [
+            "1bac.suites.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Un raisonnement par récurrence se compose de :",
+          "options": [
+            {
+              "id": "a",
+              "text": "l'initialisation, puis l'hérédité, puis la conclusion"
+            },
+            {
+              "id": "b",
+              "text": "l'hérédité seulement"
+            },
+            {
+              "id": "c",
+              "text": "l'initialisation seulement"
+            },
+            {
+              "id": "d",
+              "text": "la vérification pour $n=0,1,2,3$ puis la conclusion"
+            },
+            {
+              "id": "e",
+              "text": "la résolution d'une équation"
+            },
+            {
+              "id": "f",
+              "text": "le calcul de la raison"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pense à l'image des dominos : il faut faire tomber le premier, puis être sûr que chacun fait tomber le suivant.",
+          "correction": [
+            "Un raisonnement par récurrence comporte trois étapes :",
+            "1) Initialisation : on vérifie que la propriété est vraie au premier rang (par exemple $n=0$).",
+            "2) Hérédité : on suppose $P(n)$ vraie pour un entier $n$ fixé et on démontre que $P(n+1)$ est vraie.",
+            "3) Conclusion : d'après le principe de récurrence, la propriété est vraie pour tout $n$ à partir du premier rang.",
+            "Donc : $\\boxed{\\text{initialisation, hérédité, conclusion}}$"
+          ],
+          "misconceptions": {
+            "b": "L'hérédité seule ne suffit pas : sans initialisation, on ne sait pas où la chaîne commence (le premier domino n'est pas tombé).",
+            "c": "L'initialisation seule ne prouve qu'un rang : il faut l'hérédité pour passer d'un rang au suivant, donc à tous les rangs.",
+            "d": "Vérifier quelques valeurs ($n=0,1,2,3$) ne prouve rien pour tous les $n$ : un nombre fini de vérifications n'est pas une démonstration.",
+            "e": "Résoudre une équation est une autre méthode, qui n'intervient pas dans la structure d'une récurrence.",
+            "f": "La raison est une notion propre aux suites arithmétiques et géométriques ; elle ne fait pas partie d'un raisonnement par récurrence."
+          },
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s1-2-q2",
+          "capacites": [
+            "1bac.suites.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Dans l'hérédité, on suppose la propriété $P(n)$ vraie pour un entier $n$ fixé. Que doit-on alors démontrer ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$P(n+1)$"
+            },
+            {
+              "id": "b",
+              "text": "$P(n)$"
+            },
+            {
+              "id": "c",
+              "text": "$P(0)$"
+            },
+            {
+              "id": "d",
+              "text": "$P(n-1)$"
+            },
+            {
+              "id": "e",
+              "text": "que $P(n)$ est fausse"
+            },
+            {
+              "id": "f",
+              "text": "$P(n)$ pour tout $n\\in\\mathbb{N}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "L'hérédité sert à passer d'un rang au rang suivant.",
+          "correction": [
+            "Dans l'hérédité, on fixe un entier $n$ et on suppose $P(n)$ vraie : c'est l'hypothèse de récurrence.",
+            "On doit alors démontrer que la propriété est vraie au rang suivant, c'est-à-dire $P(n+1)$.",
+            "Donc : $\\boxed{P(n+1)}$"
+          ],
+          "misconceptions": {
+            "b": "$P(n)$ est l'hypothèse qu'on a le droit d'utiliser : la démontrer reviendrait à tourner en rond.",
+            "c": "$P(0)$ se vérifie dans l'initialisation, pas dans l'hérédité.",
+            "d": "$P(n-1)$ est le rang précédent : on veut avancer vers le rang suivant, pas reculer.",
+            "e": "On suppose $P(n)$ vraie, on ne cherche surtout pas à la contredire : ce n'est pas un raisonnement par l'absurde.",
+            "f": "Démontrer $P(n)$ pour tout $n$ est la conclusion du raisonnement, pas ce qu'on fait dans l'hérédité : c'est justement ce qu'on cherche à obtenir au final."
+          },
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s1-2-q3",
+          "capacites": [
+            "1bac.suites.c1"
+          ],
+          "difficulty": "medium",
+          "question": "On veut démontrer par récurrence que, pour tout $n\\in\\mathbb{N}$, $4^n+2$ est divisible par $3$. En quoi consiste l'initialisation ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "vérifier que $4^0+2=3$ est divisible par $3$"
+            },
+            {
+              "id": "b",
+              "text": "vérifier que $4^n+2$ est divisible par $3$ pour tout $n$"
+            },
+            {
+              "id": "c",
+              "text": "vérifier que $4^0+2=5$ est divisible par $3$"
+            },
+            {
+              "id": "d",
+              "text": "vérifier que $4^0=1$ est divisible par $3$"
+            },
+            {
+              "id": "e",
+              "text": "vérifier que $4^{n+1}+2$ est divisible par $3$"
+            },
+            {
+              "id": "f",
+              "text": "vérifier que $3$ divise $4$"
+            }
+          ],
+          "answer": "a",
+          "hint": "L'initialisation se fait au tout premier rang de l'énoncé, ici pour $n=0$ : remplace $n$ par $0$ dans $4^n+2$.",
+          "correction": [
+            "Soit $P(n)$ la propriété : « $4^n+2$ est divisible par $3$ ».",
+            "L'initialisation consiste à vérifier $P(0)$, le premier rang de l'énoncé.",
+            "Pour $n=0$ : $4^0+2=1+2=3$ $\\quad\\{4^0=1\\}$",
+            "Et $3=3\\times1$ est bien divisible par $3$.",
+            "Donc : $\\boxed{4^0+2=3 \\text{ est divisible par } 3}$"
+          ],
+          "misconceptions": {
+            "b": "Vérifier la propriété « pour tout $n$ » est le but final de la récurrence : on ne peut pas l'utiliser pour initialiser.",
+            "c": "Tu as fait une erreur de calcul : $4^0=1$ donc $4^0+2=3$ et non $5$ ; d'ailleurs $5$ n'est pas divisible par $3$.",
+            "d": "Il faut vérifier que $4^0+2$ est divisible par $3$, pas seulement que $4^0=1$ l'est : le $+2$ fait partie de l'expression.",
+            "e": "Vérifier $4^{n+1}+2$ pour $n$ quelconque, c'est le travail de l'hérédité (passage au rang $n+1$), pas de l'initialisation.",
+            "f": "Que $3$ divise $4$ n'a aucun sens ici (c'est faux) et ne concerne pas la propriété $4^n+2$ divisible par $3$."
+          },
+          "verify": "4**0 + 2 == 3",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s1-2-q4",
+          "capacites": [
+            "1bac.suites.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Même propriété : $4^n+2$ divisible par $3$. Pour un entier $n$ fixé, on suppose qu'il existe $k\\in\\mathbb{N}$ tel que $4^n+2=3k$. Que vaut alors $4^{n+1}+2$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$4(3k-2)+2=3(4k-2)$, donc divisible par $3$"
+            },
+            {
+              "id": "b",
+              "text": "$4\\times3k+2=3(4k)+2$, donc non divisible par $3$"
+            },
+            {
+              "id": "c",
+              "text": "$3k+1$"
+            },
+            {
+              "id": "d",
+              "text": "$4(3k+2)+2$, donc non divisible par $3$"
+            },
+            {
+              "id": "e",
+              "text": "$(3k)^4+2$"
+            },
+            {
+              "id": "f",
+              "text": "on ne peut rien conclure sans connaître $k$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Fais apparaître $4^n$ dans $4^{n+1}$, puis remplace $4^n$ par une expression en $k$ à l'aide de l'hypothèse.",
+          "correction": [
+            "Hypothèse de récurrence : $4^n+2=3k$, donc $4^n=3k-2$.",
+            "$4^{n+1}+2=4\\times4^n+2$ $\\quad\\{4^{n+1}=4\\times4^n\\}$",
+            "$\\phantom{4^{n+1}+2}=4(3k-2)+2$ $\\quad\\{\\text{hypothèse de récurrence}\\}$",
+            "$\\phantom{4^{n+1}+2}=12k-8+2$",
+            "$\\phantom{4^{n+1}+2}=12k-6$",
+            "$\\phantom{4^{n+1}+2}=3(4k-2)$ $\\quad\\{\\text{on factorise par } 3\\}$",
+            "Comme $4k-2$ est un entier, $4^{n+1}+2$ est divisible par $3$.",
+            "Donc : $\\boxed{4^{n+1}+2=4(3k-2)+2=3(4k-2)}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as remplacé $4^n$ par $3k$ au lieu de $3k-2$ : l'hypothèse donne $4^n+2=3k$, donc $4^n=3k-2$.",
+            "c": "$3k+1$ n'est pas égal à $4^{n+1}+2$ : tu n'as pas multiplié $4^n$ par $4$ pour passer au rang $n+1$.",
+            "d": "Tu as écrit $4^n=3k+2$ : il faut $4^n=3k-2$, car on soustrait le $2$ pour isoler $4^n$.",
+            "e": "Tu as confondu $4^{n+1}$ avec $(4^n)^4$, qui vaut $(3k)^4$ : en réalité $4^{n+1}=4\\times4^n$.",
+            "f": "L'hypothèse suffit bien à conclure : en exprimant $4^n$ avec $k$, on obtient $3(4k-2)$, un multiple de $3$."
+          },
+          "verify": "len([i for i in range(0, 25) if (4**i + 2) % 3 != 0]) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "s1-2-m1",
+          "capacites": [
+            "1bac.suites.c1"
+          ],
+          "title": "Méthode : démontrer une égalité par récurrence",
+          "statement": "Montrer par récurrence que, pour tout entier $n\\geq1$ : $$1+4+7+\\dots+(3n-2)=\\dfrac{n(3n-1)}{2}.$$",
+          "method": [
+            "Écrire la propriété $P(n)$ avec son rang de départ ($n\\geq1$ ici) et nommer la somme : $S_n=1+4+7+\\dots+(3n-2)$.",
+            "Initialisation : calculer chaque membre au premier rang et vérifier qu'ils sont égaux.",
+            "Hérédité : on suppose $P(n)$ vraie pour un $n\\geq1$ fixé. On écrit $S_{n+1}=S_n+(\\text{terme de rang } n+1)$, on remplace $S_n$ par le membre de droite (hypothèse de récurrence), puis on réduit au même dénominateur et on factorise pour retrouver la forme annoncée au rang $n+1$.",
+            "Conclusion : on cite le principe de récurrence."
+          ],
+          "correction": [
+            "Soit $P(n)$ la propriété : $S_n=1+4+7+\\dots+(3n-2)=\\dfrac{n(3n-1)}{2}$, pour $n\\geq1$.",
+            "Initialisation : pour $n=1$, $S_1=1$ et $\\dfrac{1\\times(3\\times1-1)}{2}=\\dfrac{1\\times2}{2}=1$. Donc $P(1)$ est vraie.",
+            "Hérédité : soit $n\\geq1$. On suppose $P(n)$ vraie, c'est-à-dire $S_n=\\dfrac{n(3n-1)}{2}$.",
+            "Le terme de rang $n+1$ est $3(n+1)-2=3n+1$.",
+            "$S_{n+1}=S_n+(3n+1)$ $\\quad\\{\\text{on ajoute le terme suivant}\\}$",
+            "$\\phantom{S_{n+1}}=\\dfrac{n(3n-1)}{2}+(3n+1)$ $\\quad\\{\\text{hypothèse de récurrence}\\}$",
+            "$\\phantom{S_{n+1}}=\\dfrac{3n^2-n}{2}+\\dfrac{2(3n+1)}{2}$ $\\quad\\{\\text{même dénominateur } 2\\}$",
+            "$\\phantom{S_{n+1}}=\\dfrac{3n^2-n+6n+2}{2}$",
+            "$\\phantom{S_{n+1}}=\\dfrac{3n^2+5n+2}{2}$",
+            "$\\phantom{S_{n+1}}=\\dfrac{(n+1)(3n+2)}{2}$ $\\quad\\{(n+1)(3n+2)=3n^2+2n+3n+2\\}$",
+            "$\\phantom{S_{n+1}}=\\dfrac{(n+1)\\big(3(n+1)-1\\big)}{2}$ $\\quad\\{3n+2=3(n+1)-1\\}$",
+            "Donc $P(n+1)$ est vraie.",
+            "Conclusion : d'après le principe de récurrence, $\\boxed{\\forall n\\geq1,\\ 1+4+7+\\dots+(3n-2)=\\dfrac{n(3n-1)}{2}}$."
+          ],
+          "verify": "simplify(summation(3*k-2, (k, 1, n)) - n*(3*n-1)/2) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s1-3",
+      "number": 3,
+      "title": "Suite majorée, minorée, bornée",
+      "exercises": [
+        {
+          "id": "s1-3-q1",
+          "capacites": [
+            "1bac.suites.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $(u_n)$ définie sur $\\mathbb{N}$ par $u_n=5-\\dfrac{1}{n+1}$. Laquelle de ces affirmations est vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(u_n)$ est majorée par $5$ et minorée par $4$"
+            },
+            {
+              "id": "b",
+              "text": "$(u_n)$ est majorée par $4$"
+            },
+            {
+              "id": "c",
+              "text": "$(u_n)$ est minorée par $5$"
+            },
+            {
+              "id": "d",
+              "text": "$(u_n)$ n'est pas majorée"
+            },
+            {
+              "id": "e",
+              "text": "$(u_n)$ est majorée par $5$ et minorée par $5$"
+            },
+            {
+              "id": "f",
+              "text": "$(u_n)$ est majorée par $1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pour tout $n\\in\\mathbb{N}$, $n+1\\geq1$ : encadre $\\dfrac{1}{n+1}$ entre $0$ et $1$, puis déduis-en un encadrement de $u_n$.",
+          "correction": [
+            "Soit $n\\in\\mathbb{N}$.",
+            "$n\\geq0 \\iff n+1\\geq1$ $\\quad\\{\\text{on ajoute } 1\\}$",
+            "$\\iff 0<\\dfrac{1}{n+1}\\leq1$ $\\quad\\{\\text{la fonction inverse est décroissante sur } ]0;+\\infty[\\}$",
+            "$\\iff -1\\leq-\\dfrac{1}{n+1}<0$ $\\quad\\{\\text{on multiplie par } -1\\}$",
+            "$\\iff 4\\leq 5-\\dfrac{1}{n+1}<5$ $\\quad\\{\\text{on ajoute } 5\\}$",
+            "Donc, pour tout $n\\in\\mathbb{N}$, $4\\leq u_n<5$ : $(u_n)$ est minorée par $4$ et majorée par $5$.",
+            "Donc : $\\boxed{4\\leq u_n<5}$"
+          ],
+          "misconceptions": {
+            "b": "$4$ n'est pas un majorant : $u_1=5-\\dfrac12=4{,}5>4$.",
+            "c": "$5$ n'est pas un minorant : $u_0=5-1=4<5$.",
+            "d": "$(u_n)$ est majorée : $5-\\dfrac{1}{n+1}<5$ pour tout $n$, donc $5$ est un majorant.",
+            "e": "$5$ est un majorant mais pas un minorant : $u_0=4<5$. Les deux bornes ne peuvent pas être égales ici.",
+            "f": "$1$ n'est pas un majorant : $u_0=4>1$, et tous les termes sont supérieurs ou égaux à $4$."
+          },
+          "verify": "len([i for i in range(0, 60) if not (4 <= 5 - Rational(1, i+1) < 5)]) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s1-3-q2",
+          "capacites": [
+            "1bac.suites.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $(v_n)_{n\\geq1}$ définie par $v_n=\\dfrac{(-1)^n}{n}$. Laquelle de ces affirmations est vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(v_n)$ est bornée et $|v_n|\\leq1$ pour tout $n\\geq1$"
+            },
+            {
+              "id": "b",
+              "text": "$(v_n)$ n'est pas bornée"
+            },
+            {
+              "id": "c",
+              "text": "$(v_n)$ est minorée par $0$"
+            },
+            {
+              "id": "d",
+              "text": "$(v_n)$ est majorée par $0$"
+            },
+            {
+              "id": "e",
+              "text": "$(v_n)$ est croissante"
+            },
+            {
+              "id": "f",
+              "text": "$(v_n)$ est minorée par $-2$ et majorée par $-\\dfrac12$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $|v_n|$ : la valeur absolue élimine le $(-1)^n$.",
+          "correction": [
+            "Soit $n\\geq1$.",
+            "$|v_n|=\\left|\\dfrac{(-1)^n}{n}\\right|=\\dfrac{|(-1)^n|}{|n|}=\\dfrac{1}{n}$ $\\quad\\{|(-1)^n|=1 \\text{ et } n>0\\}$",
+            "$n\\geq1 \\iff 0<\\dfrac1n\\leq1$ $\\quad\\{\\text{la fonction inverse est décroissante sur } ]0;+\\infty[\\}$",
+            "Donc $|v_n|\\leq1$, c'est-à-dire $-1\\leq v_n\\leq1$ : la suite est minorée par $-1$ et majorée par $1$, donc bornée.",
+            "Donc : $\\boxed{(v_n) \\text{ est bornée et } |v_n|\\leq1}$"
+          ],
+          "misconceptions": {
+            "b": "On vient de montrer que $-1\\leq v_n\\leq1$ : la suite est bien bornée.",
+            "c": "$0$ n'est pas un minorant : $v_1=-1<0$.",
+            "d": "$0$ n'est pas un majorant : $v_2=\\dfrac12>0$.",
+            "e": "$(v_n)$ n'est pas croissante : $v_1=-1$, $v_2=\\dfrac12$ mais $v_3=-\\dfrac13<v_2$. Le signe alterne à cause de $(-1)^n$.",
+            "f": "$-\\dfrac12$ n'est pas un majorant : $v_2=\\dfrac12>-\\dfrac12$ ; et $-2$ minore bien la suite mais l'affirmation entière est donc fausse."
+          },
+          "verify": "len([i for i in range(1, 60) if Abs((-1)**i*Rational(1, i)) > 1]) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s1-3-q3",
+          "capacites": [
+            "1bac.suites.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $(u_n)$ définie sur $\\mathbb{N}$ par $u_n=\\dfrac{3n+7}{n+2}$. Parmi ces réels, lequel est un majorant de $(u_n)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac72$"
+            },
+            {
+              "id": "b",
+              "text": "$3$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{10}{3}$"
+            },
+            {
+              "id": "d",
+              "text": "$2$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac74$"
+            },
+            {
+              "id": "f",
+              "text": "$1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Essaie de faire apparaître $n+2$ au numérateur : $3n+7=3(n+2)+\\dots$",
+          "correction": [
+            "Soit $n\\in\\mathbb{N}$.",
+            "$u_n=\\dfrac{3n+7}{n+2}=\\dfrac{3(n+2)+1}{n+2}$ $\\quad\\{3n+7=3(n+2)+1\\}$",
+            "$\\phantom{u_n}=3+\\dfrac{1}{n+2}$",
+            "$n\\geq0 \\iff n+2\\geq2$",
+            "$\\iff 0<\\dfrac{1}{n+2}\\leq\\dfrac12$ $\\quad\\{\\text{la fonction inverse est décroissante sur } ]0;+\\infty[\\}$",
+            "$\\iff 3<3+\\dfrac{1}{n+2}\\leq\\dfrac72$ $\\quad\\{\\text{on ajoute } 3\\}$",
+            "Donc $3<u_n\\leq\\dfrac72$ pour tout $n\\in\\mathbb{N}$ : $\\dfrac72$ est un majorant (il est même atteint, car $u_0=\\dfrac72$).",
+            "Donc : $\\boxed{\\dfrac72 \\text{ est un majorant de } (u_n)}$"
+          ],
+          "misconceptions": {
+            "b": "$3$ est un minorant, pas un majorant : $u_0=\\dfrac72>3$.",
+            "c": "$\\dfrac{10}{3}$ est la valeur de $u_1$, pas un majorant : $u_0=\\dfrac72>\\dfrac{10}{3}$.",
+            "d": "$2$ est inférieur à tous les termes (même à $3<u_n$) : c'est un minorant, pas un majorant.",
+            "e": "$\\dfrac74$ est trop petit : $u_0=\\dfrac72>\\dfrac74$, donc ce n'est pas un majorant.",
+            "f": "$1$ est plus petit que $u_0=\\dfrac72$ : c'est un minorant de la suite, pas un majorant."
+          },
+          "verify": "simplify((3*n+7)/(n+2) - (3 + 1/(n+2))) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s1-3-q4",
+          "capacites": [
+            "1bac.suites.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $(u_n)$ définie sur $\\mathbb{N}$ par $u_n=\\dfrac{2n^2+3}{n^2+1}$. Laquelle de ces affirmations est vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(u_n)$ est bornée et $2<u_n\\leq3$"
+            },
+            {
+              "id": "b",
+              "text": "$(u_n)$ est bornée et $2\\leq u_n<3$"
+            },
+            {
+              "id": "c",
+              "text": "$(u_n)$ n'est pas majorée"
+            },
+            {
+              "id": "d",
+              "text": "$(u_n)$ est minorée par $3$"
+            },
+            {
+              "id": "e",
+              "text": "$0<u_n\\leq2$"
+            },
+            {
+              "id": "f",
+              "text": "$(u_n)$ est majorée par $2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $2n^2+3=2(n^2+1)+\\dots$ pour faire apparaître une constante plus une fraction, puis encadre la fraction.",
+          "correction": [
+            "Soit $n\\in\\mathbb{N}$.",
+            "$u_n=\\dfrac{2n^2+3}{n^2+1}=\\dfrac{2(n^2+1)+1}{n^2+1}$ $\\quad\\{2n^2+3=2(n^2+1)+1\\}$",
+            "$\\phantom{u_n}=2+\\dfrac{1}{n^2+1}$",
+            "$n^2\\geq0 \\iff n^2+1\\geq1$",
+            "$\\iff 0<\\dfrac{1}{n^2+1}\\leq1$ $\\quad\\{\\text{la fonction inverse est décroissante sur } ]0;+\\infty[\\}$",
+            "$\\iff 2<2+\\dfrac{1}{n^2+1}\\leq3$ $\\quad\\{\\text{on ajoute } 2\\}$",
+            "Donc $2<u_n\\leq3$ : $2$ n'est jamais atteint (la fraction est strictement positive) et $3$ est atteint pour $n=0$ ($u_0=3$).",
+            "Donc : $\\boxed{(u_n) \\text{ est bornée et } 2<u_n\\leq3}$"
+          ],
+          "misconceptions": {
+            "b": "Les inégalités sont inversées : $u_0=3$ est atteint (donc $\\leq3$ et non $<3$) et $2$ n'est jamais atteint car $\\dfrac{1}{n^2+1}>0$ (donc $2<u_n$).",
+            "c": "La suite est majorée : $u_n=2+\\dfrac{1}{n^2+1}\\leq3$ pour tout $n$.",
+            "d": "$3$ est un majorant, pas un minorant : $u_1=2+\\dfrac12=\\dfrac52<3$.",
+            "e": "$0<u_n\\leq2$ est faux : $u_0=3>2$, et tous les termes sont même strictement supérieurs à $2$.",
+            "f": "$2$ n'est pas un majorant : $u_0=3>2$. C'est au contraire un minorant de la suite."
+          },
+          "verify": "simplify((2*n**2+3)/(n**2+1) - (2 + 1/(n**2+1))) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "s1-3-m1",
+          "capacites": [
+            "1bac.suites.c2"
+          ],
+          "title": "Méthode : montrer qu'une suite est bornée",
+          "statement": "Soit $(u_n)$ la suite définie sur $\\mathbb{N}$ par $u_n=\\dfrac{n^2+5}{n^2+2}$. 1) Écrire $u_n$ sous la forme $a+\\dfrac{b}{n^2+2}$. 2) En déduire un minorant et un majorant de $(u_n)$. 3) Conclure que $(u_n)$ est bornée.",
+          "method": [
+            "Faire apparaître le dénominateur au numérateur : écrire le numérateur sous la forme $a\\times(\\text{dénominateur})+b$, pour obtenir $u_n=a+\\dfrac{b}{\\text{dénominateur}}$.",
+            "Encadrer le dénominateur ($n^2\\geq0$ donc $n^2+2\\geq2$), puis passer à l'inverse en inversant les inégalités, multiplier par $b$, ajouter $a$.",
+            "Conclure : une suite à la fois minorée et majorée est bornée."
+          ],
+          "correction": [
+            "1) Soit $n\\in\\mathbb{N}$.",
+            "$u_n=\\dfrac{n^2+5}{n^2+2}=\\dfrac{(n^2+2)+3}{n^2+2}$ $\\quad\\{n^2+5=(n^2+2)+3\\}$",
+            "$\\phantom{u_n}=1+\\dfrac{3}{n^2+2}$",
+            "On a donc $\\boxed{u_n=1+\\dfrac{3}{n^2+2}}$, c'est-à-dire $a=1$ et $b=3$.",
+            "2) $n^2\\geq0 \\iff n^2+2\\geq2$ $\\quad\\{\\text{on ajoute } 2\\}$",
+            "$\\iff 0<\\dfrac{1}{n^2+2}\\leq\\dfrac12$ $\\quad\\{\\text{la fonction inverse est décroissante sur } ]0;+\\infty[\\}$",
+            "$\\iff 0<\\dfrac{3}{n^2+2}\\leq\\dfrac32$ $\\quad\\{\\text{on multiplie par } 3>0\\}$",
+            "$\\iff 1<1+\\dfrac{3}{n^2+2}\\leq\\dfrac52$ $\\quad\\{\\text{on ajoute } 1\\}$",
+            "Donc, pour tout $n\\in\\mathbb{N}$ : $\\boxed{1<u_n\\leq\\dfrac52}$.",
+            "$1$ est un minorant (jamais atteint) et $\\dfrac52$ est un majorant (atteint, car $u_0=\\dfrac52$).",
+            "3) La suite $(u_n)$ est minorée par $1$ et majorée par $\\dfrac52$ : elle est donc bornée."
+          ],
+          "verify": "simplify((n**2+5)/(n**2+2) - (1 + 3/(n**2+2))) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

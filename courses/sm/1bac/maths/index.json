@@ -99,6 +99,64 @@
           "file": "fonctions-numeriques/partie-4-image-composee.json"
         }
       ]
+    },
+    {
+      "id": "suites-numeriques",
+      "number": 3,
+      "mode": "entrainement",
+      "semestre": "s1",
+      "locked": true,
+      "title": {
+        "fr": "Généralités sur les suites numériques",
+        "en": "Introduction to numerical sequences"
+      },
+      "lessons": [
+        {
+          "id": "partie-1-definition-recurrence-bornes",
+          "number": 1,
+          "title": {
+            "fr": "Définition, raisonnement par récurrence, suites bornées",
+            "en": "Definition, proof by induction, bounded sequences"
+          },
+          "file": "suites-numeriques/partie-1-definition-recurrence-bornes.json"
+        },
+        {
+          "id": "partie-2-monotonie",
+          "number": 2,
+          "title": {
+            "fr": "Monotonie d'une suite",
+            "en": "Monotonicity of a sequence"
+          },
+          "file": "suites-numeriques/partie-2-monotonie.json"
+        },
+        {
+          "id": "partie-3-suites-arithmetiques",
+          "number": 3,
+          "title": {
+            "fr": "Suites arithmétiques",
+            "en": "Arithmetic sequences"
+          },
+          "file": "suites-numeriques/partie-3-suites-arithmetiques.json"
+        },
+        {
+          "id": "partie-4-suites-geometriques",
+          "number": 4,
+          "title": {
+            "fr": "Suites géométriques",
+            "en": "Geometric sequences"
+          },
+          "file": "suites-numeriques/partie-4-suites-geometriques.json"
+        },
+        {
+          "id": "partie-5-suite-auxiliaire-situations",
+          "number": 5,
+          "title": {
+            "fr": "Suite auxiliaire et situations concrètes",
+            "en": "Auxiliary sequence and real-life situations"
+          },
+          "file": "suites-numeriques/partie-5-suite-auxiliaire-situations.json"
+        }
+      ]
     }
   ]
 }

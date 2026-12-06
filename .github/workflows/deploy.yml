@@ -40,6 +40,8 @@ jobs:
         run: |
           pip install --quiet sympy
           python tools/verify_math.py
+      - name: Math and text a student would actually see (braces, Markdown)
+        run: python tools/check_math_text.py
       - name: Drafts preview is local-only (refuses CI, read-only, never published)
         run: |
           python -m unittest discover -s tests -p "test_draft_preview.py" -v

@@ -1,0 +1,47 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-1-definition-recurrence-bornes",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "suites-numeriques",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 1,
+  "title": "Définition, raisonnement par récurrence, suites bornées",
+  "summary": "Tu sais calculer les termes d'une suite donnée par une formule explicite ou par une récurrence, et rédiger un raisonnement par récurrence (initialisation, hérédité, conclusion). Tu sais aussi montrer qu'une suite est majorée, minorée ou bornée en encadrant son terme général.",
+  "capacites": [
+    "1bac.suites.c1",
+    "1bac.suites.c2"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-06"
+  },
+  "paragraphs": [
+    {
+      "id": "s1-1",
+      "number": 1,
+      "title": "Terme général : formule explicite ou récurrence",
+      "exercises": [],
+      "problems": []
+    },
+    {
+      "id": "s1-2",
+      "number": 2,
+      "title": "Raisonnement par récurrence",
+      "exercises": [],
+      "problems": []
+    },
+    {
+      "id": "s1-3",
+      "number": 3,
+      "title": "Suite majorée, minorée, bornée",
+      "exercises": [],
+      "problems": []
+    }
+  ]
+}

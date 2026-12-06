@@ -2,6 +2,46 @@
 
 Toutes les modifications notables du projet. Format : date — résumé.
 
+## 2026-12-06
+
+### Relecture externe du chapitre « Ensembles et applications » : 6 vraies erreurs sur ~60 reproches
+
+Trois relectures faites par d'autres IA ont ete verifiees une par une **dans le JSON
+source**, pas dans le texte extrait du PDF. Resultat : la quasi-totalite des reproches
+sont des artefacts d'extraction (les signes moins, les `\le`, les `\emptyset` et les
+barres de complementaire disparaissent quand on copie le texte d'un PDF). Les 316
+expressions SymPy du depot sont toutes vraies, ce qui suffisait a refuter toute la
+section « Broken SymPy checks ».
+
+Corrige dans `drafts/` (uniquement des textes d'« erreurs frequentes », aucune reponse
+ni correction mathematique n'etait fausse) :
+
+- `p2-1-q1` : les valeurs interdites de $\tan$ etaient donnees comme $\pi/2$ seul,
+  au lieu de $\pi/2+k\pi$ (correction + erreur frequente f).
+- `p2-1-q3` : l'erreur frequente c etait incomprehensible ; la f decrivait l'option a
+  ($3x-4$) et non l'option f ($3x+4$).
+- `p2-2-q1` : les erreurs frequentes d et e decrivaient d'autres options que les leurs.
+- `p4-2-q3` : l'erreur frequente a disait « on applique d'abord $f^{-1}$ » alors que
+  dans $f^{-1}\circ h^{-1}$ c'est $h^{-1}$ qui agit en premier.
+
+Consequence voulue par le circuit d'approbation : les 4 questions modifiees sont
+redevenues « modifiees depuis l'approbation » et ont quitte `courses/` (91 QCM en ligne
+au lieu de 95). Le professeur doit les approuver de nouveau.
+
+### Chapitre des suites et nouveaux garde-fous
+- **Nouveau chapitre : « Généralités sur les suites numériques » (1BAC SM, S1, n° 3)**, écrit à partir des capacités attendues du programme officiel (`1bac.suites.c1` à `c6`) : **5 Parties, 15 sous-parties, 60 QCM et 11 exercices de méthode**, tous en brouillon (`review.status: draft`), aucun approuvé, **aucun publié**.
+- **Le chapitre est verrouillé** (`"locked": true` dans `courses/sm/1bac/maths/index.json`) en attendant que le professeur lise le PDF et donne son accord. Vérifié dans le navigateur : carte sans lien (« En relecture par le professeur. / Bientôt disponible »), adresse directe → « Bientôt disponible », et **aucune requête réseau** vers les fichiers du chapitre. L'aperçu du professeur (`python tools/serve.py --drafts`) l'ouvre normalement.
+- **Le polycopié du professeur (Ch07 Suites) a été vérifié avec SymPy**, terme par terme, formule par formule, somme par somme : **aucune erreur mathématique**. Deux manques par rapport aux orientations officielles : la capacité **c5** (situations concrètes modélisées par une suite) n'y est pas traitée, et l'orientation « tableur / calculatrice » non plus. La **Partie 5** du nouveau chapitre comble c5 (population, intérêts composés, remplissage, versements).
+- Les 71 questions n'utilisent **aucun** des nombres, suites ou exercices du polycopié : ce sont d'autres exemples, pour que l'élève s'entraîne au lieu de reconnaître. Rien sur les limites ni la convergence (hors programme en 1BAC).
+- **Nouvel outil `tools/drafts_pdf.py`** : fabrique un PDF de relecture d'un chapitre (énoncés, 6 choix avec la bonne réponse en vert, indice, correction complète, erreurs fréquentes, vérification SymPy). Le PDF va dans `sources-private/relecture/`, jamais poussé. Le lire n'approuve rien.
+- **Nouveau garde-fou `tools/check_math_text.py`** (CI + 5 tests) : refuse une formule `$...$` aux accolades déséquilibrées (KaTeX n'afficherait plus rien) et du gras Markdown `**...**` dans un texte affiché. Il a tout de suite attrapé **21 formules cassées** et **5 gras Markdown** dans les nouveaux brouillons ; le reste du dépôt était sain.
+- **Trois formules étaient cassées dans des questions DÉJÀ EN LIGNE** (« Ensembles et applications », Partie 2 : `p2-1-q4`, `p2-2-q5`, `p2-3-q5`). Un backslash LaTeX écrit une seule fois dans le JSON (`\boxed`, `\to`, `\text`, `\times`, `\neq`) devient un caractère invisible : KaTeX n'affichait plus rien. Réparé dans `drafts/` ; ces 3 questions sont repassées « modifiées depuis l'approbation » et sont sorties de `courses/` en attendant que le professeur les réapprouve.
+- `tools/check_math_text.py` détecte maintenant aussi ce piège (un vrai saut de ligne reste permis hors des formules). 20 tests Python.
+- `tools/drafts_pdf.py --en-ligne` sort le PDF des questions **telles que les élèves les voient** (depuis `courses/`), pour relire ce qui est déjà publié. Le PDF porte désormais le vrai titre du chapitre, les accents et la date de la dernière vérification.
+- **Relecture d'un correcteur extérieur sur le chapitre « Suites » : 11 remarques, 3 vraies.** (i) la méthode de la suite auxiliaire affirmait qu'une suite $u_{n+1}=au_n+b$ avec $a
+eq1$ n'est jamais arithmétique ni géométrique : faux si $b=0$ (géométrique) ou si $u_0$ est le point fixe (constante) — l'énoncé est corrigé et complété ; (ii) `s1-2-q4` précise maintenant « pour un entier $n$ fixé » ; (iii) les intitulés du PDF ont retrouvé leurs accents. Les 8 autres remarques étaient des artefacts de lecture du texte du PDF (sauts de page, polices) : vérifiées une par une dans le JSON, rien à changer.
+- 168 tests Node + 20 tests Python OK, 320 vérifications SymPy OK. Service worker inchangé (`mcf-v18`) : un chapitre verrouillé n'entre pas dans le cache hors ligne.
+
 ## 2026-12-03
 - **Cadenas de chapitre** : `"locked": true` sur un chapitre dans `courses/<f>/<n>/<m>/index.json` suffit à le fermer. Le chapitre apparaît avec un cadenas et « Bientôt disponible », n'est pas cliquable, répond « Bientôt disponible » même si on tape son adresse à la main, disparaît de la recherche et du cache hors ligne, et ne peut pas être visé par un devoir (validateur). La carte « Entraînement » du semestre l'ignore. **Ce n'est pas un mot de passe** : le site est public et statique, donc le cadenas veut seulement dire « on n'envoie rien ».
 - **« Les fonctions numériques » (1BAC SM, S1) est verrouillé** le temps que le professeur relise ses 55 brouillons. Lui le lit chez lui avec `python tools/serve.py --drafts` (http://localhost:8090/). 6 nouveaux tests gardent le chapitre fermé : le rouvrir est un geste volontaire (enlever `"locked": true`). *(Cadenas retiré le même jour, à sa demande — voir plus bas.)*
@@ -21,12 +61,12 @@ Toutes les modifications notables du projet. Format : date — résumé.
 - **Capacités sur chaque QCM** : champ `capacites` (codes du programme officiel, ex. `2bac.integrale.c3`). Obligatoire pour les QCM des leçons et des sujets type bac (validateur + schéma JSON) ; conseillé pour l'import des questions de contrôle (colonne CSV `capacites`, séparateur `|`, avertissement `no_capacites` si absent) et la banque d'entraînement. Le validateur refuse un code inconnu, mal écrit ou d'un autre niveau. Nouveau module `src/lib/programme.js`, migration `0004_capacites.sql` (colonnes `capacites` sur `questions` et `practice_items`, copiées à l'approbation d'un brouillon). Leçon, sujet, modèles et banque de démo étiquetés. 112 tests OK.
 - Ajout de `sources-private/programme/tawjihat-sm-maths.json` : programme officiel, capacités attendues (144, avec ids) et orientations pédagogiques de maths 1BAC et 2BAC SM, traduits en français depuis le document du ministère. Base obligatoire de tout cours, QCM et contrôle (règle ajoutée dans `CLAUDE.md`).
 
-## Where we stopped (2026-12-03)
+## Where we stopped (2026-12-06)
 
 **En ligne** (https://soufiane-fahchouch-math.github.io/math-fahchouch/) :
 - Accueil : barre du professeur (une ligne) + niveaux + pied de page. « 2ème Bac SM » verrouillé.
 - 1ère Bac SM → Semestre 1 (ouvert) / Semestre 2 (verrouillé) → **Entraînement** (ouvert) et **Contrôle verrouillé** (« Bientôt disponible », `"controleLocked": true`).
-- Entraînement, Semestre 1 : **2 chapitres, entièrement ouverts**. « Ensembles et applications » (4 Parties, 13 sous-parties) et « Les fonctions numériques » (4 Parties, 11 sous-parties) : **98 QCM + 15 exercices de méthode en ligne**, plus aucun cadenas, plus rien « à relire ».
+- Entraînement, Semestre 1 : **3 chapitres**, dont un verrouillé. « Généralités sur les suites numériques » (5 Parties, 15 sous-parties, 60 QCM + 11 exercices de méthode) est **fermé aux élèves** : le professeur relit le PDF (`sources-private/relecture/suites-numeriques.pdf`) avant d'approuver. Rien de ce chapitre n'est envoyé au navigateur. Les deux autres sont ouverts. - Entraînement, Semestre 1 : **2 chapitres, entièrement ouverts**. « Ensembles et applications » (4 Parties, 13 sous-parties) et « Les fonctions numériques » (4 Parties, 11 sous-parties) : **98 QCM + 15 exercices de méthode en ligne**, plus aucun cadenas, plus rien « à relire ».
 - Espace professeur / classe fermé. Ressources verrouillé.
 
 **Brouillons** — 113 questions écrites, toutes listées, **toutes approuvées et en ligne** depuis le 2026-12-03 (page locale `tools/review.html`, voir `docs/GUIDE_RELECTURE.md`) :

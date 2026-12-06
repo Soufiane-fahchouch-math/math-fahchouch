@@ -1,0 +1,52 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-4-suites-geometriques",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "suites-numeriques",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 4,
+  "title": "Suites géométriques",
+  "summary": "Après cette Partie, tu sais reconnaître une suite géométrique, trouver sa raison et écrire son terme général $u_n=u_p\\,q^{n-p}$. Tu sais aussi calculer une somme de termes consécutifs avec la formule $\\dfrac{1-q^{\\text{nb de termes}}}{1-q}$ et utiliser la propriété $b^2=ac$.",
+  "capacites": [
+    "1bac.suites.c3",
+    "1bac.suites.c4"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-06"
+  },
+  "paragraphs": [
+    {
+      "id": "s4-1",
+      "number": 1,
+      "title": "Reconnaître une suite géométrique, trouver la raison",
+      "exercises": []
+    },
+    {
+      "id": "s4-2",
+      "number": 2,
+      "title": "Terme général d'une suite géométrique",
+      "exercises": [],
+      "problems": []
+    },
+    {
+      "id": "s4-3",
+      "number": 3,
+      "title": "Somme de termes consécutifs",
+      "exercises": [],
+      "problems": []
+    },
+    {
+      "id": "s4-4",
+      "number": 4,
+      "title": "Propriété caractéristique : $b^2=ac$",
+      "exercises": []
+    }
+  ]
+}

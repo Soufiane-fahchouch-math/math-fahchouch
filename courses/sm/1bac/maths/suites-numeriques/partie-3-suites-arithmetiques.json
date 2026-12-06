@@ -1,0 +1,52 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-3-suites-arithmetiques",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "suites-numeriques",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 3,
+  "title": "Suites arithmétiques",
+  "summary": "Après cette Partie, tu sais reconnaître une suite arithmétique, trouver sa raison et son terme général à partir de deux termes, et calculer une somme de termes consécutifs. Tu sais aussi utiliser la propriété caractéristique $2b=a+c$.",
+  "capacites": [
+    "1bac.suites.c3",
+    "1bac.suites.c4"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-06"
+  },
+  "paragraphs": [
+    {
+      "id": "s3-1",
+      "number": 1,
+      "title": "Reconnaître une suite arithmétique, trouver la raison",
+      "exercises": []
+    },
+    {
+      "id": "s3-2",
+      "number": 2,
+      "title": "Terme général d'une suite arithmétique",
+      "exercises": [],
+      "problems": []
+    },
+    {
+      "id": "s3-3",
+      "number": 3,
+      "title": "Somme de termes consécutifs",
+      "exercises": [],
+      "problems": []
+    },
+    {
+      "id": "s3-4",
+      "number": 4,
+      "title": "Propriété caractéristique : $2b=a+c$",
+      "exercises": []
+    }
+  ]
+}

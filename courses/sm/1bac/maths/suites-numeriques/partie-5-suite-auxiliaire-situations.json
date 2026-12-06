@@ -1,0 +1,40 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-5-suite-auxiliaire-situations",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "suites-numeriques",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 5,
+  "title": "Suite auxiliaire et situations concrètes",
+  "summary": "Après cette Partie, tu sais utiliser une suite auxiliaire arithmétique ou géométrique pour exprimer en fonction de $n$ une suite définie par récurrence, et la sommer. Tu sais aussi reconnaître, dans une situation concrète, si l'on ajoute toujours la même quantité (suite arithmétique) ou si l'on multiplie toujours par le même nombre (suite géométrique).",
+  "capacites": [
+    "1bac.suites.c5",
+    "1bac.suites.c6"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-06"
+  },
+  "paragraphs": [
+    {
+      "id": "s5-1",
+      "number": 1,
+      "title": "Utiliser une suite auxiliaire",
+      "exercises": [],
+      "problems": []
+    },
+    {
+      "id": "s5-2",
+      "number": 2,
+      "title": "Modéliser une situation concrète par une suite",
+      "exercises": [],
+      "problems": []
+    }
+  ]
+}

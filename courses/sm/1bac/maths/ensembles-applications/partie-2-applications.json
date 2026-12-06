@@ -62,7 +62,7 @@
           "hint": "Une application de $\\mathbb{R}$ dans $\\mathbb{R}$ associe à CHAQUE réel une image réelle unique : cherche une valeur interdite.",
           "correction": [
             "Pour tout $x\\in\\mathbb{R}$, $x^2-5x$ existe et est unique",
-            "Les autres formules ne sont pas définies partout : $x=2$, $x<1$, $x=\\pm3$, $|x|>2$, $x=\\frac{\\pi}{2}$",
+            "Les autres formules ne sont pas définies partout : $x=2$, $x<1$, $x=\\pm3$, $|x|>2$, $x=\\frac{\\pi}{2}+k\\pi$",
             "Donc : $\\boxed{x\\mapsto x^2-5x \\text{ est une application de } \\mathbb{R} \\text{ dans } \\mathbb{R}}$"
           ],
           "misconceptions": {
@@ -70,7 +70,7 @@
             "b": "$0$ n'a pas d'image : $\\sqrt{-1}$ n'existe pas.",
             "c": "$3$ et $-3$ n'ont pas d'image.",
             "e": "$3$ n'a pas d'image : $4-9<0$.",
-            "f": "$\\frac{\\pi}{2}$ n'a pas d'image."
+            "f": "$\\frac{\\pi}{2}$ n'a pas d'image : $\\tan x$ n'est pas définie en $\\frac{\\pi}{2}+k\\pi$, $k\\in\\mathbb{Z}$."
           },
           "origin": "new",
           "review": {
@@ -180,9 +180,9 @@
           "misconceptions": {
             "a": "Pour $x\\le 2$, $2x-4\\le 0$ : $|2x-4|=4-2x$, pas $2x-4$.",
             "d": "Attention au signe : $4-2x+x=4-x$, pas $4-3x$.",
-            "c": "Le signe est faux : pour $x\\le2$, $|2x-4|=4-2x$, donc $x$ s'ajoute avec $+$ et non $4+x$.",
+            "c": "Le signe de $x$ est faux : $|2x-4|+x=4-2x+x=4-x$, et non $4+x$.",
             "e": "Tu as pris $|2x-4|=-2x-4$ : $-(2x-4)=-2x+4$.",
-            "f": "Ce serait pour $x\\ge2$ ; ici $2x-4\\le0$."
+            "f": "Double erreur de signe : pour $x\\le2$ on obtient $4-x$, et même pour $x\\ge2$ on aurait $3x-4$, jamais $3x+4$."
           },
           "verify": "FiniteSet(*[Abs(2*t - 4) + t - (4 - t) for t in [-5, -1, 0, 1, 2]]) == FiniteSet(0)",
           "origin": "new",
@@ -236,8 +236,8 @@
             "b": "$x^2+5x+6=(x+2)(x+3)$ : après simplification il reste $x+3$.",
             "d": "On a oublié de diviser par $x+2$ : $h(1)=12$ mais $f(1)=4$.",
             "c": "Après simplification il reste $x+3$ : le signe de $3$ est $+$.",
-            "e": "$6=2\times3$ est le produit des racines, pas ce qui reste après simplification.",
-            "f": "Pour $x\neq-2$, $f(x)=x+3$ : le coefficient de $x$ est $1$."
+            "e": "$6=2\\times3$ est le produit des racines, pas ce qui reste après simplification.",
+            "f": "Pour $x\\neq-2$, $f(x)=x+3$ : le coefficient de $x$ est $1$."
           },
           "verify": "cancel((x**2 + 5*x + 6)/(x + 2)) == x + 3",
           "origin": "new",
@@ -295,8 +295,8 @@
             "a": "$f(A)$ contient les images, pas les éléments de $A$.",
             "b": "Tu as oublié l'image de $1$ : $f(1)=2$.",
             "c": "Ce sont les images par $x\\mapsto3x+1$ : attention au signe.",
-            "d": "Tu as calculé $f(x)=3x+1$ : $f(0)=-1$, pas $1$.",
-            "e": "Tu as ajouté $1$ au lieu de le retrancher : $f(0)=-1$."
+            "d": "Tu as oublié l'image de $2$ : $f(2)=5$.",
+            "e": "Ce sont les images par $x\\mapsto3x+2$ : ici $f(0)=-1$, pas $2$."
           },
           "verify": "imageset(Lambda(x, 3*x - 1), FiniteSet(0, 1, 2)) == FiniteSet(-1, 2, 5)",
           "origin": "new",
@@ -476,7 +476,7 @@
             "1bac.applications.c1"
           ],
           "difficulty": "medium",
-          "question": "Soit $f:\\mathbb{R}\to\\mathbb{R}$, $f(x)=x^2$, $A=[-2;0]$ et $B=[0;2]$. Quelle ligne donne correctement $f(A\\cap B)$ et $f(A)\\cap f(B)$ ?",
+          "question": "Soit $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x^2$, $A=[-2;0]$ et $B=[0;2]$. Quelle ligne donne correctement $f(A\\cap B)$ et $f(A)\\cap f(B)$ ?",
           "options": [
             {
               "id": "a",
@@ -511,7 +511,7 @@
             "Soit $x\\in[-2;0]$ : $0\\le x^2\\le 4$, et tout $y\\in[0;4]$ a l'antécédent $-\\sqrt y\\in[-2;0]$. Donc $f(A)=[0;4]$",
             "De même, avec l'antécédent $\\sqrt y\\in[0;2]$ : $f(B)=[0;4]$",
             "Alors : $f(A)\\cap f(B)=[0;4]$",
-            "Donc : $\boxed{f(A\\cap B)=\\{0\\} \text{ et } f(A)\\cap f(B)=[0;4]}$ $\\quad\\{\text{ici } f(A\\cap B)\neq f(A)\\cap f(B)\\}$"
+            "Donc : $\\boxed{f(A\\cap B)=\\{0\\} \\text{ et } f(A)\\cap f(B)=[0;4]}$ $\\quad\\{\\text{ici } f(A\\cap B)\\neq f(A)\\cap f(B)\\}$"
           ],
           "misconceptions": {
             "a": "Tu as supposé $f(A)\\cap f(B)=f(A\\cap B)$ : $f(-2)=f(2)=4$ donne des éléments communs à $f(A)$ et $f(B)$ sans antécédent commun.",
@@ -791,7 +791,7 @@
             "1bac.applications.c1"
           ],
           "difficulty": "medium",
-          "question": "Soit $f:\\mathbb{R}\to\\mathbb{R}$, $f(x)=x^2$. Déterminer $f^{-1}([-1;4])$.",
+          "question": "Soit $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x^2$. Déterminer $f^{-1}([-1;4])$.",
           "options": [
             {
               "id": "a",
@@ -823,9 +823,9 @@
           "correction": [
             "Soit $x\\in\\mathbb{R}$.",
             "$x\\in f^{-1}([-1;4]) \\iff -1\\le x^2\\le 4$ $\\quad\\{f(x)=x^2\\}$",
-            "$\\iff x^2\\le 4$ $\\quad\\{x^2\\ge 0>-1 \text{ pour tout } x\\}$",
+            "$\\iff x^2\\le 4$ $\\quad\\{x^2\\ge 0>-1 \\text{ pour tout } x\\}$",
             "$\\iff |x|\\le 2 \\iff -2\\le x\\le 2$",
-            "Donc : $\boxed{f^{-1}([-1;4])=[-2;2]}$"
+            "Donc : $\\boxed{f^{-1}([-1;4])=[-2;2]}$"
           ],
           "misconceptions": {
             "a": "Tu as gardé $-1$ comme borne de $x$ : la condition $-1\\le x^2$ est toujours vraie et ne limite pas $x$.",

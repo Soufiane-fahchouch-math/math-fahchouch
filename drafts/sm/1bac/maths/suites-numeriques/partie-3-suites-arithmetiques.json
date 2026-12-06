@@ -1,0 +1,1028 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-3-suites-arithmetiques",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "suites-numeriques",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 3,
+  "title": "Suites arithmétiques",
+  "summary": "Après cette Partie, tu sais reconnaître une suite arithmétique, trouver sa raison et son terme général à partir de deux termes, et calculer une somme de termes consécutifs. Tu sais aussi utiliser la propriété caractéristique $2b=a+c$.",
+  "capacites": [
+    "1bac.suites.c3",
+    "1bac.suites.c4"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-06"
+  },
+  "paragraphs": [
+    {
+      "id": "s3-1",
+      "number": 1,
+      "title": "Reconnaître une suite arithmétique, trouver la raison",
+      "exercises": [
+        {
+          "id": "s3-1-q1",
+          "capacites": [
+            "1bac.suites.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Parmi ces suites, laquelle est arithmétique ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$u_n=7-4n$"
+            },
+            {
+              "id": "b",
+              "text": "$u_n=n^2$"
+            },
+            {
+              "id": "c",
+              "text": "$u_n=3\\times2^n$"
+            },
+            {
+              "id": "d",
+              "text": "$u_n=\\dfrac{1}{n+1}$"
+            },
+            {
+              "id": "e",
+              "text": "$u_n=\\sqrt{n}$"
+            },
+            {
+              "id": "f",
+              "text": "$u_n=\\dfrac{n+1}{n+2}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Une suite est arithmétique quand la différence $u_{n+1}-u_n$ est la même pour tout $n$ : calcule-la pour chaque suite.",
+          "correction": [
+            "Une suite $(u_n)$ est arithmétique si et seulement si $u_{n+1}-u_n$ est une constante (indépendante de $n$).",
+            "Pour $u_n=7-4n$ : soit $n\\in\\mathbb{N}$.",
+            "$u_{n+1}-u_n=\\big(7-4(n+1)\\big)-(7-4n)$",
+            "$\\phantom{u_{n+1}-u_n}=7-4n-4-7+4n$ $\\quad\\{\\text{on développe et on enlève les parenthèses}\\}$",
+            "$\\phantom{u_{n+1}-u_n}=-4$ $\\quad\\{\\text{constante, indépendante de } n\\}$",
+            "Donc $(u_n)$ est arithmétique de raison $\\boxed{r=-4}$.",
+            "Les autres suites ne sont pas arithmétiques : pour $u_n=n^2$, $u_{n+1}-u_n=2n+1$ dépend de $n$ ; pour $3\\times2^n$, c'est le quotient $u_{n+1}/u_n=2$ qui est constant ; pour les trois dernières, la différence dépend de $n$ (par exemple $u_1-u_0\\neq u_2-u_1$)."
+          ],
+          "misconceptions": {
+            "b": "Pour $u_n=n^2$, on a $u_{n+1}-u_n=2n+1$ : cette différence change avec $n$ ($u_1-u_0=1$ mais $u_2-u_1=3$), donc ce n'est pas arithmétique.",
+            "c": "Dans $u_n=3\\times2^n$, c'est le quotient $\\dfrac{u_{n+1}}{u_n}=2$ qui est constant : la suite est géométrique, pas arithmétique.",
+            "d": "$u_{n+1}-u_n=\\dfrac{1}{n+2}-\\dfrac{1}{n+1}=\\dfrac{-1}{(n+1)(n+2)}$ dépend de $n$ : la suite n'est pas arithmétique.",
+            "e": "$u_1-u_0=1$ mais $u_2-u_1=\\sqrt2-1\\neq1$ : la différence n'est pas constante, donc la suite n'est pas arithmétique.",
+            "f": "Une expression qui ressemble à un quotient de termes affines n'est pas arithmétique : $u_{n+1}-u_n=\\dfrac{1}{(n+2)(n+3)}$ dépend de $n$."
+          },
+          "verify": "simplify((7-4*(n+1)) - (7-4*n) + 4) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s3-1-q2",
+          "capacites": [
+            "1bac.suites.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $(u_n)$ arithmétique de premier terme $u_0=11$ et de raison $r=-3$. Calculer $u_5$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-4$"
+            },
+            {
+              "id": "b",
+              "text": "$26$"
+            },
+            {
+              "id": "c",
+              "text": "$-15$"
+            },
+            {
+              "id": "d",
+              "text": "$-1$"
+            },
+            {
+              "id": "e",
+              "text": "$-7$"
+            },
+            {
+              "id": "f",
+              "text": "$-165$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pour passer de $u_0$ à $u_5$, combien de fois ajoute-t-on la raison ?",
+          "correction": [
+            "$(u_n)$ est arithmétique de raison $r$ et de premier terme $u_0$ : pour tout $n\\in\\mathbb{N}$, $u_n=u_0+nr$.",
+            "Donc $u_5=u_0+5r$ $\\quad\\{\\text{de } u_0 \\text{ à } u_5 \\text{ il y a } 5 \\text{ pas}\\}$",
+            "$\\phantom{u_5}=11+5\\times(-3)$",
+            "$\\phantom{u_5}=11-15$",
+            "Donc $\\boxed{u_5=-4}$."
+          ],
+          "misconceptions": {
+            "b": "Tu as ajouté $5r$ au lieu de le retrancher : comme $r=-3$ est négatif, $5r=-15$ et $u_5=11-15$, pas $11+15$.",
+            "c": "$-15$ est seulement $5r$ : tu as oublié d'ajouter le premier terme $u_0=11$.",
+            "d": "$-1=11+4\\times(-3)$ est $u_4$ : de $u_0$ à $u_5$ il y a $5$ pas, pas $4$.",
+            "e": "$-7=11+6\\times(-3)$ est $u_6$ : tu as compté un pas de trop.",
+            "f": "Tu as multiplié $11$ par $5r=-15$ : la formule est $u_5=u_0+5r$ (une addition), pas un produit."
+          },
+          "verify": "11 + 5*(-3) == -4",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s3-1-q3",
+          "capacites": [
+            "1bac.suites.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $(u_n)$ arithmétique telle que $u_3=5$ et $u_9=23$. Déterminer sa raison $r$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3$"
+            },
+            {
+              "id": "b",
+              "text": "$2$"
+            },
+            {
+              "id": "c",
+              "text": "$6$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac13$"
+            },
+            {
+              "id": "e",
+              "text": "$-3$"
+            },
+            {
+              "id": "f",
+              "text": "$18$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Entre $u_3$ et $u_9$, combien de fois a-t-on ajouté la raison ?",
+          "correction": [
+            "Pour tous entiers $n$ et $p$ : $u_n=u_p+(n-p)r$. Ici $n=9$ et $p=3$.",
+            "$u_9=u_3+(9-3)r=u_3+6r$ $\\quad\\{\\text{de } u_3 \\text{ à } u_9 \\text{ il y a } 6 \\text{ pas}\\}$",
+            "Donc $23=5+6r$",
+            "$\\iff 6r=23-5=18$",
+            "$\\iff r=\\dfrac{18}{6}$",
+            "Donc $\\boxed{r=3}$."
+          ],
+          "misconceptions": {
+            "b": "Tu as divisé $18$ par $9$ : le nombre de pas entre $u_3$ et $u_9$ est $9-3=6$, pas $9$.",
+            "c": "$6$ est le nombre de pas $9-3$, pas la raison : il faut encore diviser $u_9-u_3=18$ par $6$.",
+            "d": "Tu as inversé le quotient : $r=\\dfrac{18}{6}=3$, et non $\\dfrac{6}{18}=\\dfrac13$.",
+            "e": "Tu t'es trompé de signe : $u_9>u_3$ donc la suite augmente et la raison est positive.",
+            "f": "$18=u_9-u_3$ est l'écart total entre les deux termes : tu as oublié de le diviser par le nombre de pas, $6$."
+          },
+          "verify": "Rational(23 - 5, 9 - 3) == 3",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s3-1-q4",
+          "capacites": [
+            "1bac.suites.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $(u_n)$ définie sur $\\mathbb{N}$ par $u_n=\\dfrac{2n+5}{3}$. Cette suite est-elle arithmétique ? Si oui, quelle est sa raison ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "oui, $r=\\dfrac23$"
+            },
+            {
+              "id": "b",
+              "text": "oui, $r=2$"
+            },
+            {
+              "id": "c",
+              "text": "oui, $r=\\dfrac53$"
+            },
+            {
+              "id": "d",
+              "text": "non, car $u_n$ est un quotient"
+            },
+            {
+              "id": "e",
+              "text": "oui, $r=\\dfrac32$"
+            },
+            {
+              "id": "f",
+              "text": "non, elle est géométrique"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $u_{n+1}-u_n$ en mettant les deux fractions sur le même dénominateur $3$.",
+          "correction": [
+            "Soit $n\\in\\mathbb{N}$.",
+            "$u_{n+1}-u_n=\\dfrac{2(n+1)+5}{3}-\\dfrac{2n+5}{3}$",
+            "$\\phantom{u_{n+1}-u_n}=\\dfrac{2n+7}{3}-\\dfrac{2n+5}{3}$ $\\quad\\{\\text{on développe } 2(n+1)+5=2n+7\\}$",
+            "$\\phantom{u_{n+1}-u_n}=\\dfrac{(2n+7)-(2n+5)}{3}$ $\\quad\\{\\text{même dénominateur}\\}$",
+            "$\\phantom{u_{n+1}-u_n}=\\dfrac{2}{3}$ $\\quad\\{\\text{constante, indépendante de } n\\}$",
+            "Donc $(u_n)$ est arithmétique de raison $\\boxed{r=\\dfrac23}$.",
+            "Remarque : $u_n=\\dfrac23\\,n+\\dfrac53$ est une expression affine en $n$ ; le coefficient de $n$ est la raison."
+          ],
+          "misconceptions": {
+            "b": "Tu as oublié le dénominateur $3$ : $\\dfrac{2n+5}{3}$ a pour raison $\\dfrac{2}{3}$, pas $2$.",
+            "c": "$\\dfrac53$ est le premier terme $u_0$, pas la raison : la raison est le coefficient de $n$, c'est-à-dire $\\dfrac23$.",
+            "d": "Être un quotient n'empêche rien : $u_n=\\dfrac23n+\\dfrac53$ est affine en $n$, et $u_{n+1}-u_n$ est constant.",
+            "e": "Tu as inversé la fraction : la raison est $\\dfrac23$ et non $\\dfrac32$.",
+            "f": "Une suite géométrique a un quotient $\\dfrac{u_{n+1}}{u_n}$ constant ; ici $\\dfrac{u_1}{u_0}=\\dfrac75$ et $\\dfrac{u_2}{u_1}=\\dfrac97$ sont différents. C'est la différence qui est constante."
+          },
+          "verify": "simplify((2*(n+1)+5)/3 - (2*n+5)/3 - Rational(2,3)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3-2",
+      "number": 2,
+      "title": "Terme général d'une suite arithmétique",
+      "exercises": [
+        {
+          "id": "s3-2-q1",
+          "capacites": [
+            "1bac.suites.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $(u_n)$ arithmétique avec $u_0=-2$ et $r=5$. Exprimer $u_n$ en fonction de $n$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$5n-2$"
+            },
+            {
+              "id": "b",
+              "text": "$5n+2$"
+            },
+            {
+              "id": "c",
+              "text": "$-2n+5$"
+            },
+            {
+              "id": "d",
+              "text": "$-10n$"
+            },
+            {
+              "id": "e",
+              "text": "$5^n-2$"
+            },
+            {
+              "id": "f",
+              "text": "$3n$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Utilise la formule $u_n=u_0+nr$.",
+          "correction": [
+            "$(u_n)$ est arithmétique de premier terme $u_0$ et de raison $r$ : pour tout $n\\in\\mathbb{N}$, $u_n=u_0+nr$.",
+            "Donc $u_n=-2+n\\times5$",
+            "$\\phantom{u_n}=5n-2$",
+            "Donc $\\boxed{u_n=5n-2}$."
+          ],
+          "misconceptions": {
+            "b": "Tu as oublié le signe de $u_0=-2$ : on a $u_0=-2$, donc $u_n=5n-2$ et non $5n+2$.",
+            "c": "Tu as échangé le rôle de $u_0$ et de $r$ : le coefficient de $n$ est la raison $5$, et le terme constant est $u_0=-2$.",
+            "d": "Tu as multiplié $u_0$ par $r$ : la formule est $u_n=u_0+nr$ (une somme), pas un produit.",
+            "e": "$5^n$ est le terme général d'une suite géométrique : pour une suite arithmétique, on ajoute $nr$, on ne met pas $r$ à la puissance $n$.",
+            "f": "Tu as additionné $u_0$ et $r$ ($-2+5=3$) puis multiplié par $n$ : la formule est $u_0+nr$, et $n$ ne multiplie que $r$."
+          },
+          "verify": "simplify((-2 + 5*n) - (5*n - 2)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s3-2-q2",
+          "capacites": [
+            "1bac.suites.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $(u_n)_{n\\geq1}$ arithmétique avec $u_1=4$ et $r=-2$. Exprimer $u_n$ en fonction de $n$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$6-2n$"
+            },
+            {
+              "id": "b",
+              "text": "$4-2n$"
+            },
+            {
+              "id": "c",
+              "text": "$2n-6$"
+            },
+            {
+              "id": "d",
+              "text": "$2-2n$"
+            },
+            {
+              "id": "e",
+              "text": "$-2n$"
+            },
+            {
+              "id": "f",
+              "text": "$4+2n$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le premier terme est $u_1$ et non $u_0$ : de $u_1$ à $u_n$ il y a $n-1$ pas.",
+          "correction": [
+            "La suite commence au rang $1$ : pour tout $n\\geq1$, $u_n=u_1+(n-1)r$ $\\quad\\{\\text{de } u_1 \\text{ à } u_n \\text{ il y a } n-1 \\text{ pas}\\}$",
+            "Donc $u_n=4+(n-1)\\times(-2)$",
+            "$\\phantom{u_n}=4-2n+2$ $\\quad\\{\\text{on développe}\\}$",
+            "$\\phantom{u_n}=6-2n$",
+            "Donc $\\boxed{u_n=6-2n}$.",
+            "Vérification : $u_1=6-2=4$ ✔ et $u_2=6-4=2=u_1+r$ ✔."
+          ],
+          "misconceptions": {
+            "b": "Tu as écrit $u_n=u_1+nr$ : mais de $u_1$ à $u_n$ il y a $n-1$ pas, pas $n$ (on aurait alors $u_1=2$ au lieu de $4$).",
+            "c": "Tu t'es trompé de signe : la raison est négative, donc la suite décroît ; ici $2n-6$ donne $u_1=-4$ au lieu de $4$.",
+            "d": "Tu as utilisé $n+1$ pas au lieu de $n-1$ : $4-2(n+1)=2-2n$ donne $u_1=0$ au lieu de $4$.",
+            "e": "Tu as oublié le premier terme : $-2n$ donne $u_1=-2$, alors que $u_1=4$.",
+            "f": "Tu as oublié le signe de la raison $r=-2$ : la suite décroît, elle ne peut pas s'écrire $4+2n$."
+          },
+          "verify": "simplify(4 + (n-1)*(-2) - (6 - 2*n)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s3-2-q3",
+          "capacites": [
+            "1bac.suites.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $(u_n)$ arithmétique telle que $u_2=-1$ et $u_7=14$. Calculer $u_0$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-7$"
+            },
+            {
+              "id": "b",
+              "text": "$-4$"
+            },
+            {
+              "id": "c",
+              "text": "$5$"
+            },
+            {
+              "id": "d",
+              "text": "$-1$"
+            },
+            {
+              "id": "e",
+              "text": "$2$"
+            },
+            {
+              "id": "f",
+              "text": "$-13$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Commence par trouver la raison avec $u_2$ et $u_7$, puis remonte de deux pas depuis $u_2$.",
+          "correction": [
+            "On calcule d'abord la raison. $u_7=u_2+(7-2)r=u_2+5r$ $\\quad\\{\\text{de } u_2 \\text{ à } u_7 \\text{ il y a } 5 \\text{ pas}\\}$",
+            "Donc $14=-1+5r$",
+            "$\\iff 5r=15$",
+            "$\\iff r=3$",
+            "Ensuite $u_2=u_0+2r$ $\\quad\\{\\text{de } u_0 \\text{ à } u_2 \\text{ il y a } 2 \\text{ pas}\\}$",
+            "$\\iff u_0=u_2-2r=-1-2\\times3=-1-6$",
+            "Donc $\\boxed{u_0=-7}$.",
+            "Vérification : $u_n=-7+3n$ donne $u_2=-1$ ✔ et $u_7=14$ ✔."
+          ],
+          "misconceptions": {
+            "b": "$-4=u_0+r$ est $u_1$ : de $u_2$ il faut remonter de deux pas pour arriver à $u_0$, pas d'un seul.",
+            "c": "$5=u_0+4r$ est $u_4$ : tu es parti dans le mauvais sens (tu as avancé au lieu de reculer).",
+            "d": "$-1$ est $u_2$, la donnée de l'énoncé : on demande $u_0$, deux rangs avant.",
+            "e": "$2=u_0+3r$ est $u_3$ : tu as ajouté $r$ au lieu de le retrancher deux fois.",
+            "f": "Tu as retranché $4r$ au lieu de $2r$ : de $u_2$ à $u_0$ il y a $2$ pas, donc $u_0=u_2-2r=-1-6$."
+          },
+          "verify": "(-1) - 2*Rational(14 - (-1), 7 - 2) == -7",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s3-2-q4",
+          "capacites": [
+            "1bac.suites.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $(u_n)$ arithmétique de raison $r$. On sait que $u_4+u_{10}=30$. Calculer $u_7$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$15$"
+            },
+            {
+              "id": "b",
+              "text": "$30$"
+            },
+            {
+              "id": "c",
+              "text": "$60$"
+            },
+            {
+              "id": "d",
+              "text": "$10$"
+            },
+            {
+              "id": "e",
+              "text": "$5$"
+            },
+            {
+              "id": "f",
+              "text": "on ne peut pas répondre sans connaître $r$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $u_4$ et $u_{10}$ à partir de $u_7$ : regarde de combien de pas ils en sont éloignés.",
+          "correction": [
+            "Le rang $7$ est au milieu des rangs $4$ et $10$ : $7-4=3$ et $10-7=3$.",
+            "On exprime $u_4$ et $u_{10}$ avec $u_7$ : $u_4=u_7-3r$ et $u_{10}=u_7+3r$.",
+            "Donc $u_4+u_{10}=(u_7-3r)+(u_7+3r)$",
+            "$\\phantom{u_4+u_{10}}=2u_7$ $\\quad\\{\\text{les termes en } r \\text{ s'annulent}\\}$",
+            "Or $u_4+u_{10}=30$, donc $2u_7=30$",
+            "$\\iff u_7=\\dfrac{30}{2}$",
+            "Donc $\\boxed{u_7=15}$.",
+            "On n'a pas besoin de connaître $r$ : $u_7$ est au milieu des rangs $4$ et $10$, donc $r$ disparaît dans la somme. Plus généralement, $u_7$ est la moyenne de $u_4$ et $u_{10}$."
+          ],
+          "misconceptions": {
+            "b": "$30$ est la somme $u_4+u_{10}$, pas $u_7$ : il faut diviser par $2$ car $u_7$ est la moyenne des deux termes.",
+            "c": "Tu as doublé au lieu de diviser : $u_4+u_{10}=2u_7$, donc $u_7=\\dfrac{30}{2}$.",
+            "d": "Tu as divisé $30$ par $3$ (le nombre de pas) : mais $u_4+u_{10}=2u_7$, il faut diviser par $2$.",
+            "e": "Tu as divisé $30$ par $6$ (l'écart total entre les rangs $4$ et $10$) : on divise par $2$, car $u_7$ est la moyenne de $u_4$ et $u_{10}$.",
+            "f": "$r$ disparaît justement dans la somme : $u_4=u_7-3r$ et $u_{10}=u_7+3r$, donc $u_4+u_{10}=2u_7$ sans que $r$ intervienne."
+          },
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "s3-2-m1",
+          "capacites": [
+            "1bac.suites.c3"
+          ],
+          "title": "Méthode : déterminer une suite arithmétique à partir de deux de ses termes",
+          "statement": "Soit $(u_n)$ une suite arithmétique de raison $r$ telle que $u_5=7$ et $u_{12}=-14$.\n1) Calculer $r$.\n2) Calculer $u_0$.\n3) Exprimer $u_n$ en fonction de $n$ et vérifier sur $u_5$ et $u_{12}$.",
+          "method": [
+            "Écrire la relation $u_n=u_p+(n-p)r$ entre les deux termes connus : le nombre de pas est la différence des rangs.",
+            "Résoudre l'équation en $r$ ; la raison est $r=\\dfrac{u_n-u_p}{n-p}$.",
+            "Remonter jusqu'au premier terme : $u_0=u_p-p\\,r$.",
+            "Écrire $u_n=u_0+nr$, puis vérifier sur les deux termes donnés."
+          ],
+          "correction": [
+            "1) On utilise $u_{12}=u_5+(12-5)r=u_5+7r$ $\\quad\\{\\text{de } u_5 \\text{ à } u_{12} \\text{ il y a } 7 \\text{ pas}\\}$",
+            "Donc $-14=7+7r$",
+            "$\\iff 7r=-21$",
+            "$\\iff r=-3$",
+            "Donc $\\boxed{r=-3}$.",
+            "2) $u_5=u_0+5r$ $\\quad\\{\\text{de } u_0 \\text{ à } u_5 \\text{ il y a } 5 \\text{ pas}\\}$",
+            "$\\iff u_0=u_5-5r=7-5\\times(-3)=7+15$",
+            "Donc $\\boxed{u_0=22}$.",
+            "3) Pour tout $n\\in\\mathbb{N}$, $u_n=u_0+nr=22+n\\times(-3)$",
+            "Donc $\\boxed{u_n=22-3n}$.",
+            "Vérification : $u_5=22-15=7$ ✔ et $u_{12}=22-36=-14$ ✔."
+          ],
+          "verify": "simplify((22 - 3*n) - (7 + (n - 5)*(-3))) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3-3",
+      "number": 3,
+      "title": "Somme de termes consécutifs",
+      "exercises": [
+        {
+          "id": "s3-3-q1",
+          "capacites": [
+            "1bac.suites.c4"
+          ],
+          "difficulty": "easy",
+          "question": "Calculer $1+2+3+\\dots+60$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$1830$"
+            },
+            {
+              "id": "b",
+              "text": "$1770$"
+            },
+            {
+              "id": "c",
+              "text": "$3660$"
+            },
+            {
+              "id": "d",
+              "text": "$1800$"
+            },
+            {
+              "id": "e",
+              "text": "$1891$"
+            },
+            {
+              "id": "f",
+              "text": "$930$"
+            }
+          ],
+          "answer": "a",
+          "hint": "C'est la somme des $60$ premiers entiers : utilise $\\dfrac{(\\text{nombre de termes})\\times(\\text{premier}+\\text{dernier})}{2}$.",
+          "correction": [
+            "C'est la somme des termes consécutifs d'une suite arithmétique (raison $1$) : $S=\\dfrac{(\\text{nombre de termes})\\times(\\text{premier terme}+\\text{dernier terme})}{2}$.",
+            "Il y a $60$ termes, le premier est $1$ et le dernier est $60$.",
+            "$S=\\dfrac{60\\times(1+60)}{2}$",
+            "$\\phantom{S}=\\dfrac{60\\times61}{2}$",
+            "$\\phantom{S}=30\\times61$",
+            "Donc $\\boxed{S=1830}$."
+          ],
+          "misconceptions": {
+            "b": "$1770=1+2+\\dots+59$ : tu t'es arrêté à $59$, alors que la somme va jusqu'à $60$.",
+            "c": "$3660=60\\times61$ : tu as oublié de diviser par $2$.",
+            "d": "$1800=30\\times60$ : tu as pris $\\dfrac{60\\times60}{2}$, en oubliant que le dernier terme ajouté au premier vaut $61$.",
+            "e": "$1891=1+2+\\dots+61$ : tu es allé jusqu'à $61$ au lieu de $60$.",
+            "f": "$930=\\dfrac{60\\times61}{4}$ : tu as divisé encore par $2$ ; une seule division par $2$ suffit."
+          },
+          "verify": "summation(k, (k, 1, 60)) == 1830",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s3-3-q2",
+          "capacites": [
+            "1bac.suites.c4"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $(u_n)$ arithmétique avec $u_0=3$ et $r=4$. Calculer $S=\\displaystyle\\sum_{k=0}^{20}u_k$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$903$"
+            },
+            {
+              "id": "b",
+              "text": "$860$"
+            },
+            {
+              "id": "c",
+              "text": "$946$"
+            },
+            {
+              "id": "d",
+              "text": "$1806$"
+            },
+            {
+              "id": "e",
+              "text": "$430$"
+            },
+            {
+              "id": "f",
+              "text": "$945$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Combien y a-t-il de termes de $u_0$ à $u_{20}$ ? Calcule aussi $u_{20}$.",
+          "correction": [
+            "De $u_0$ à $u_{20}$, il y a $20-0+1=21$ termes.",
+            "Le dernier terme est $u_{20}=u_0+20r=3+20\\times4=83$.",
+            "$S=\\dfrac{(\\text{nombre de termes})\\times(\\text{premier terme}+\\text{dernier terme})}{2}$",
+            "$\\phantom{S}=\\dfrac{21\\times(3+83)}{2}$",
+            "$\\phantom{S}=\\dfrac{21\\times86}{2}$",
+            "$\\phantom{S}=21\\times43$",
+            "Donc $\\boxed{S=903}$."
+          ],
+          "misconceptions": {
+            "b": "$860=20\\times43$ : tu as compté $20$ termes, mais de $u_0$ à $u_{20}$ il y en a $21$.",
+            "c": "$946=22\\times43$ : tu as compté $22$ termes ; il y en a $20-0+1=21$.",
+            "d": "$1806=21\\times86$ : tu as oublié de diviser par $2$.",
+            "e": "$430=\\dfrac{20\\times43}{2}$ : tu as compté $20$ termes et divisé une fois de trop.",
+            "f": "$945=\\dfrac{21\\times(3+87)}{2}$ : tu as pris $u_{21}=87$ comme dernier terme, alors que la somme s'arrête à $u_{20}=83$."
+          },
+          "verify": "summation(3 + 4*k, (k, 0, 20)) == 903",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s3-3-q3",
+          "capacites": [
+            "1bac.suites.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Calculer $S=7+11+15+\\dots+203$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$5250$"
+            },
+            {
+              "id": "b",
+              "text": "$5145$"
+            },
+            {
+              "id": "c",
+              "text": "$5355$"
+            },
+            {
+              "id": "d",
+              "text": "$10500$"
+            },
+            {
+              "id": "e",
+              "text": "$2625$"
+            },
+            {
+              "id": "f",
+              "text": "$210$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Repère la raison, écris le terme général, puis cherche le rang du dernier terme $203$ pour compter les termes.",
+          "correction": [
+            "Les termes sont ceux d'une suite arithmétique de premier terme $u_0=7$ et de raison $r=11-7=4$ : $u_j=7+4j$.",
+            "On cherche le rang $j$ du dernier terme : $7+4j=203$",
+            "$\\iff 4j=196$",
+            "$\\iff j=49$",
+            "Le dernier terme est $u_{49}$ : il y a donc $49-0+1=50$ termes.",
+            "$S=\\dfrac{50\\times(7+203)}{2}$",
+            "$\\phantom{S}=25\\times210$",
+            "Donc $\\boxed{S=5250}$."
+          ],
+          "misconceptions": {
+            "b": "$5145=49\\times105$ : tu as compté $49$ termes (le rang du dernier) ; mais comme on commence au rang $0$, il y a $50$ termes.",
+            "c": "$5355=51\\times105$ : tu as compté $51$ termes ; il y en a $49-0+1=50$.",
+            "d": "$10500=50\\times210$ : tu as oublié de diviser par $2$.",
+            "e": "$2625=\\dfrac{50\\times105}{2}$ : tu as divisé deux fois par $2$.",
+            "f": "$210=7+203$ est seulement la somme du premier et du dernier terme : il faut la multiplier par le nombre de termes puis diviser par $2$."
+          },
+          "verify": "summation(7 + 4*k, (k, 0, 49)) == 5250",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s3-3-q4",
+          "capacites": [
+            "1bac.suites.c4"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $(u_n)$ arithmétique avec $u_0=-9$ et $r=3$. Déterminer l'entier $n$ tel que $\\displaystyle\\sum_{k=0}^{n}u_k=0$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$6$"
+            },
+            {
+              "id": "b",
+              "text": "$3$"
+            },
+            {
+              "id": "c",
+              "text": "$9$"
+            },
+            {
+              "id": "d",
+              "text": "$7$"
+            },
+            {
+              "id": "e",
+              "text": "$5$"
+            },
+            {
+              "id": "f",
+              "text": "aucun entier ne convient"
+            }
+          ],
+          "answer": "a",
+          "hint": "Exprime $u_n$, puis la somme $S_n$ avec le nombre de termes $n+1$, et résous $S_n=0$ en factorisant.",
+          "correction": [
+            "Pour tout $n\\in\\mathbb{N}$, $u_n=u_0+nr=-9+3n$.",
+            "De $u_0$ à $u_n$ il y a $n+1$ termes, donc $S_n=\\displaystyle\\sum_{k=0}^{n}u_k=\\dfrac{(n+1)(u_0+u_n)}{2}$",
+            "$\\phantom{S_n}=\\dfrac{(n+1)\\big(-9+(-9+3n)\\big)}{2}$",
+            "$\\phantom{S_n}=\\dfrac{(n+1)(3n-18)}{2}$",
+            "$S_n=0 \\iff (n+1)(3n-18)=0$ $\\quad\\{\\text{un quotient est nul si son numérateur l'est}\\}$",
+            "$\\iff n+1=0 \\ \\text{ ou } \\ 3n-18=0$ $\\quad\\{\\text{un produit est nul si l'un des facteurs est nul}\\}$",
+            "$\\iff n=-1 \\ \\text{ ou } \\ n=6$",
+            "Or $n\\in\\mathbb{N}$, donc $n=-1$ est exclu $\\quad\\{n+1\\neq0\\}$.",
+            "Donc $\\boxed{n=6}$.",
+            "Vérification : $u_0+\\dots+u_6=-9-6-3+0+3+6+9=0$ ✔."
+          ],
+          "misconceptions": {
+            "b": "Pour $n=3$ : $-9-6-3+0=-18\\neq0$ ; la somme est encore négative, il faut aller plus loin.",
+            "c": "$9=|u_0|$ n'est pas le rang : $S_9=\\dfrac{10\\times9}{2}=45\\neq0$.",
+            "d": "$7$ est le nombre de termes ($n+1$ avec $n=6$), pas la valeur de $n$ : $S_7=\\dfrac{8\\times3}{2}=12\\neq0$.",
+            "e": "Pour $n=5$ : $-9-6-3+0+3+6=-9\\neq0$ ; il manque le terme $u_6=9$ pour annuler la somme.",
+            "f": "Il y en a un : $n=6$ convient, car $-9-6-3+0+3+6+9=0$ ; l'équation $(n+1)(3n-18)=0$ a la racine entière positive $6$."
+          },
+          "verify": "summation(-9 + 3*k, (k, 0, 6)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "s3-3-m1",
+          "capacites": [
+            "1bac.suites.c4"
+          ],
+          "title": "Méthode : calculer une somme de termes consécutifs d'une suite arithmétique",
+          "statement": "Soit $(u_n)$ la suite arithmétique de premier terme $u_0=4$ et de raison $r=7$.\n1) Exprimer $u_n$ en fonction de $n$.\n2) Déterminer le rang $p$ tel que $u_p=354$.\n3) Calculer $S=u_0+u_1+\\dots+u_p$.",
+          "method": [
+            "Écrire le terme général $u_n=u_0+nr$.",
+            "Trouver le rang du dernier terme en résolvant $u_p=\\text{dernier terme}$.",
+            "Compter les termes : de $u_0$ à $u_p$ il y en a $p+1$ (dernier rang $-$ premier rang $+1$).",
+            "Appliquer $S=\\dfrac{(\\text{nombre de termes})\\times(\\text{premier terme}+\\text{dernier terme})}{2}$."
+          ],
+          "correction": [
+            "1) $(u_n)$ est arithmétique : pour tout $n\\in\\mathbb{N}$, $u_n=u_0+nr$.",
+            "Donc $\\boxed{u_n=4+7n}$.",
+            "2) $u_p=354 \\iff 4+7p=354$",
+            "$\\iff 7p=350$",
+            "$\\iff p=50$",
+            "Donc $\\boxed{p=50}$.",
+            "3) De $u_0$ à $u_{50}$ il y a $50-0+1=51$ termes.",
+            "$S=\\dfrac{51\\times(u_0+u_{50})}{2}=\\dfrac{51\\times(4+354)}{2}$",
+            "$\\phantom{S}=\\dfrac{51\\times358}{2}$",
+            "$\\phantom{S}=51\\times179$",
+            "Donc $\\boxed{S=9129}$."
+          ],
+          "verify": "summation(4 + 7*k, (k, 0, 50)) == 9129",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3-4",
+      "number": 4,
+      "title": "Propriété caractéristique : $2b=a+c$",
+      "exercises": [
+        {
+          "id": "s3-4-q1",
+          "capacites": [
+            "1bac.suites.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Les réels $a$, $b$, $c$ sont, dans cet ordre, trois termes consécutifs d'une suite arithmétique. Alors :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2b=a+c$"
+            },
+            {
+              "id": "b",
+              "text": "$b^2=ac$"
+            },
+            {
+              "id": "c",
+              "text": "$b=ac$"
+            },
+            {
+              "id": "d",
+              "text": "$a+b+c=0$"
+            },
+            {
+              "id": "e",
+              "text": "$2a=b+c$"
+            },
+            {
+              "id": "f",
+              "text": "$b=a+c$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Dans une suite arithmétique, la différence entre deux termes consécutifs est constante : écris cette égalité avec $a$, $b$, $c$.",
+          "correction": [
+            "Les trois réels sont consécutifs : $b=a+r$ et $c=b+r$, où $r$ est la raison.",
+            "Donc $b-a=r$ et $c-b=r$, d'où $b-a=c-b$",
+            "$\\iff b+b=a+c$ $\\quad\\{\\text{on regroupe les } b \\text{ à gauche}\\}$",
+            "Donc $\\boxed{2b=a+c}$.",
+            "Autrement dit, $b$ est la moyenne arithmétique de $a$ et $c$ : $b=\\dfrac{a+c}{2}$."
+          ],
+          "misconceptions": {
+            "b": "$b^2=ac$ est la propriété de trois termes consécutifs d'une suite géométrique, pas arithmétique.",
+            "c": "Tu as confondu les deux propriétés : $b=ac$ n'est vraie ni pour une suite arithmétique ni pour une suite géométrique (par exemple $1,2,3$ ne la vérifie pas).",
+            "d": "Rien n'impose que la somme soit nulle : par exemple $1,2,3$ est arithmétique et $1+2+3=6$.",
+            "e": "C'est le terme du milieu qui est la moyenne des deux autres : la relation est $2b=a+c$, pas $2a=b+c$ (essaie avec $1,2,3$ : $2\\neq5$).",
+            "f": "Tu as oublié de diviser par $2$ : $b$ est la moyenne $\\dfrac{a+c}{2}$ (essaie avec $1,2,3$ : $2\\neq4$)."
+          },
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s3-4-q2",
+          "capacites": [
+            "1bac.suites.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Pour quelle valeur de $x$ les réels $5$, $x$, $17$ sont-ils, dans cet ordre, trois termes consécutifs d'une suite arithmétique ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$11$"
+            },
+            {
+              "id": "b",
+              "text": "$22$"
+            },
+            {
+              "id": "c",
+              "text": "$85$"
+            },
+            {
+              "id": "d",
+              "text": "$\\sqrt{85}$"
+            },
+            {
+              "id": "e",
+              "text": "$6$"
+            },
+            {
+              "id": "f",
+              "text": "$12$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Applique la propriété caractéristique : le terme du milieu est la moyenne des deux autres.",
+          "correction": [
+            "Trois réels $a$, $b$, $c$ sont des termes consécutifs d'une suite arithmétique si et seulement si $2b=a+c$.",
+            "Ici $a=5$, $b=x$, $c=17$.",
+            "Donc $2x=5+17$",
+            "$\\iff 2x=22$",
+            "$\\iff x=11$",
+            "Donc $\\boxed{x=11}$.",
+            "Vérification : $5,\\ 11,\\ 17$ est bien arithmétique de raison $6$."
+          ],
+          "misconceptions": {
+            "b": "$22=5+17$ : tu as oublié de diviser par $2$ ; on a $2x=22$, donc $x=11$.",
+            "c": "$85=5\\times17$ : c'est la propriété $b^2=ac$ des suites géométriques ; pour une suite arithmétique on additionne.",
+            "d": "$\\sqrt{85}$ vient de $x^2=5\\times17$ : c'est la relation des suites géométriques, pas de la suite arithmétique.",
+            "e": "$6$ est la raison de la suite ($11-5=6$), pas le terme du milieu.",
+            "f": "$12=17-5$ est l'écart total entre les deux termes : le terme du milieu est leur moyenne $\\dfrac{5+17}{2}=11$."
+          },
+          "verify": "2*11 == 5 + 17",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s3-4-q3",
+          "capacites": [
+            "1bac.suites.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Les réels $x-3$, $2x+1$, $5x-2$ sont, dans cet ordre, trois termes consécutifs d'une suite arithmétique. Déterminer $x$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac72$"
+            },
+            {
+              "id": "b",
+              "text": "$-\\dfrac72$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac32$"
+            },
+            {
+              "id": "d",
+              "text": "$7$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac27$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac52$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $2b=a+c$ avec $b=2x+1$ au milieu, puis développe et résous l'équation en $x$.",
+          "correction": [
+            "Trois réels $a$, $b$, $c$ sont des termes consécutifs d'une suite arithmétique si et seulement si $2b=a+c$.",
+            "Ici $a=x-3$, $b=2x+1$, $c=5x-2$.",
+            "$2(2x+1)=(x-3)+(5x-2)$",
+            "$\\iff 4x+2=6x-5$ $\\quad\\{\\text{on développe à gauche et on réduit à droite}\\}$",
+            "$\\iff 2+5=6x-4x$ $\\quad\\{\\text{les } x \\text{ d'un côté, les constantes de l'autre}\\}$",
+            "$\\iff 7=2x$",
+            "$\\iff x=\\dfrac72$",
+            "Donc $\\boxed{x=\\dfrac72}$.",
+            "Vérification : les trois termes valent $\\dfrac12$, $8$, $\\dfrac{31}{2}$ et $2\\times8=16=\\dfrac12+\\dfrac{31}{2}$ ✔."
+          ],
+          "misconceptions": {
+            "b": "Tu t'es trompé de signe en passant les termes d'un côté à l'autre : $7=2x$ donne $x=\\dfrac72$ et non $-\\dfrac72$.",
+            "c": "Tu as fait une erreur de calcul en passant les constantes : $4x+2=6x-5$ donne $2x=7$, pas $2x=3$.",
+            "d": "Tu as oublié de diviser par $2$ : $2x=7$ donne $x=\\dfrac72$, pas $7$.",
+            "e": "Tu as inversé le quotient : de $2x=7$ on tire $x=\\dfrac{7}{2}$ et non $\\dfrac{2}{7}$.",
+            "f": "Tu as mal réduit $(x-3)+(5x-2)$ : cela vaut $6x-5$, ce qui donne $2x=7$, pas $2x=5$."
+          },
+          "verify": "solveset(2*(2*x+1) - ((x-3) + (5*x-2)), x, S.Reals) == FiniteSet(Rational(7,2))",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "s3-4-q4",
+          "capacites": [
+            "1bac.suites.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $(u_n)$ une suite telle que, pour tout $n\\in\\mathbb{N}$, $2u_{n+1}=u_n+u_{n+2}$. Que peut-on dire de $(u_n)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(u_n)$ est arithmétique"
+            },
+            {
+              "id": "b",
+              "text": "$(u_n)$ est géométrique"
+            },
+            {
+              "id": "c",
+              "text": "$(u_n)$ est constante"
+            },
+            {
+              "id": "d",
+              "text": "$(u_n)$ est croissante"
+            },
+            {
+              "id": "e",
+              "text": "on ne peut rien dire"
+            },
+            {
+              "id": "f",
+              "text": "$(u_n)$ est bornée"
+            }
+          ],
+          "answer": "a",
+          "hint": "Passe $u_{n+1}$ du côté de $u_n$ et de $u_{n+2}$ pour faire apparaître deux différences de termes consécutifs.",
+          "correction": [
+            "Soit $n\\in\\mathbb{N}$.",
+            "$2u_{n+1}=u_n+u_{n+2}$",
+            "$\\iff u_{n+1}+u_{n+1}=u_n+u_{n+2}$",
+            "$\\iff u_{n+1}-u_n=u_{n+2}-u_{n+1}$ $\\quad\\{\\text{on regroupe les termes de chaque côté}\\}$",
+            "La différence de deux termes consécutifs est donc la même au rang $n$ et au rang $n+1$, pour tout $n\\in\\mathbb{N}$ : elle est constante.",
+            "Donc $\\boxed{(u_n)\\text{ est arithmétique}}$."
+          ],
+          "misconceptions": {
+            "b": "Une suite géométrique vérifie $u_{n+1}^2=u_nu_{n+2}$ (quotients constants) ; ici on a une relation entre sommes, qui traduit une différence constante.",
+            "c": "La relation est aussi vraie pour $u_n=n$ ($2(n+1)=n+(n+2)$), qui n'est pas constante.",
+            "d": "Une suite arithmétique de raison négative, par exemple $u_n=-n$, vérifie la relation sans être croissante.",
+            "e": "La relation $u_{n+2}-u_{n+1}=u_{n+1}-u_n$ dit exactement que la différence est constante : on peut conclure.",
+            "f": "La relation est vraie pour $u_n=n$, qui n'est pas bornée : une suite arithmétique de raison non nulle n'est pas bornée."
+          },
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}
