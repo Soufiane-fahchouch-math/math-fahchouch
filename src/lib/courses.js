@@ -70,14 +70,9 @@ export function validateCatalog(cat) {
       checkIdUnique(n.id, seenN, wn, errors);
       checkLabel(n.label, wn, errors);
       checkLocked(n, wn, errors);
-      if (n.semestres !== undefined && !Array.isArray(n.semestres)) errors.push(`${wn}: semestres doit être une liste`);
-      const seenS = new Set();
-      (Array.isArray(n.semestres) ? n.semestres : []).forEach((s, k) => {
-        const ws = `${wn}.semestre[${k}]`;
-        checkIdUnique(s?.id, seenS, ws, errors);
-        checkLabel(s?.label, ws, errors);
-        checkLocked(s, ws, errors);
-      });
+      if (n.controleLocked !== undefined && typeof n.controleLocked !== 'boolean') errors.push(`${wn}: controleLocked doit être true ou false`);
+      // Il n'y a plus de semestre dans le site : un niveau liste tous ses chapitres.
+      if (n.semestres !== undefined) errors.push(`${wn}: semestres n'existe plus (le niveau liste directement ses chapitres)`);
       const seenM = new Set();
       (n.matieres || []).forEach((m, k) => {
         const wm = `${wn}.matière[${k}]`;
@@ -111,15 +106,15 @@ export function approvedOnly(lesson) {
 /** Number of questions (QCM + proof exercises) a Sous-partie offers to students. */
 export const paraCount = (p) => (p.exercises || []).length + (p.problems || []).length;
 
-// ── locks & semesters (data, not code) ──────────────────────
-/** A level, a semester or a chapter with "locked": true is shown with a padlock and « Bientôt disponible », and cannot be opened. */
+// ── locks (data, not code) ──────────────────────────────────
+/** A level or a chapter with "locked": true is shown with a padlock and « Bientôt disponible », and cannot be opened. */
 export const isLocked = (x) => x?.locked === true;
-/** A semester with "controleLocked": true keeps its Contrôle card closed (padlock + « Bientôt disponible »). */
-export const isControleLocked = (sem) => sem?.controleLocked === true;
-export const semestresOf = (niveau) => (Array.isArray(niveau?.semestres) ? niveau.semestres : []);
-/** Practice chapters of one semester (field "semestre" of each chapter in index.json). */
-export const chaptersOfSemestre = (idx, semestreId) => (idx?.chapters || [])
-  .filter((c) => c.mode === 'entrainement' && c.semestre === semestreId)
+/** A level with "controleLocked": true keeps its Contrôle card closed (padlock + « Bientôt disponible »). */
+export const isControleLocked = (niveau) => niveau?.controleLocked === true;
+/** Every practice chapter of a matière, in chapter order. The site has no semester:
+ *  the "semestre" field stays in index.json as information, it decides nothing here. */
+export const chaptersOfNiveau = (idx) => (idx?.chapters || [])
+  .filter((c) => c.mode === 'entrainement')
   .sort((a, b) => a.number - b.number);
 
 /** Flat list of matières with their path, e.g. for the courses home. */
@@ -131,8 +126,7 @@ export function listMatieres(cat) {
 
 // ── matière index ───────────────────────────────────────────
 const ID_RE_SEM = /^[a-z0-9-]+$/;
-/** @param semestres — ids of the level's semesters in catalog.json (optional: then only the format is checked). */
-export function validateMatiereIndex(idx, { filiere, niveau, matiere, semestres } = {}) {
+export function validateMatiereIndex(idx, { filiere, niveau, matiere } = {}) {
   const errors = [];
   if (!isObj(idx) || idx.schema !== SCHEMAS.matiere) return [`index: schema doit être « ${SCHEMAS.matiere} »`];
   if (filiere && idx.filiere !== filiere) errors.push(`index: filiere « ${idx.filiere} » ≠ dossier « ${filiere} »`);
@@ -147,9 +141,10 @@ export function validateMatiereIndex(idx, { filiere, niveau, matiere, semestres 
     checkLocked(c, wc, errors);
     if (!Number.isInteger(c.number)) errors.push(`${wc}: number entier manquant`);
     if (c.mode !== undefined && !CHAPTER_MODES.includes(c.mode)) errors.push(`${wc}: mode doit être ${CHAPTER_MODES.join(' ou ')}`);
+    // « semestre » reste une information du chapitre (pour toi, et pour un futur regroupement) :
+    // le site ne s'en sert plus pour ranger les chapitres, mais il doit rester juste.
     if (c.semestre !== undefined && !ID_RE_SEM.test(String(c.semestre))) errors.push(`${wc}: semestre invalide (ex. « s1 »)`);
     if (c.mode === 'entrainement' && c.semestre === undefined) errors.push(`${wc}: semestre manquant (ex. « s1 ») pour un chapitre d'entraînement`);
-    if (semestres && c.semestre !== undefined && !semestres.includes(c.semestre)) errors.push(`${wc}: semestre « ${c.semestre} » absent de catalog.json (${semestres.join(', ') || 'aucun'})`);
     const seenL = new Set();
     (c.lessons || []).forEach((l, j) => {
       const wl = `${wc}.leçon[${j}]`;

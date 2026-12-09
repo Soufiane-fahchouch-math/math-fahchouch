@@ -1,6 +1,6 @@
 {
   "schema": "mcf-catalog/1",
-  "_note": "Course catalogue: Filière → Niveau → Matière. To add a subject or a level, add an entry here and its index.json file. No code change. Guide: docs/GUIDE_COURS.md Lock a level or a semester with \"locked\": true (padlock, « Bientôt disponible », not clickable); remove it to open. \"controleLocked\": true on a semester closes only its Contrôle card.",
+  "_note": "Course catalogue: Filiere -> Niveau -> Matiere. To add a subject or a level, add an entry here and its index.json file. No code change. Guide: docs/GUIDE_COURS.md Lock a level with \"locked\": true (padlock, « Bientot disponible », not clickable); remove it to open. \"controleLocked\": true on a level closes only its Controle card. There is no semester in the site: a level lists all its entrainement chapters, in order.",
   "filieres": [
     {
       "id": "sm",
@@ -15,24 +15,7 @@
             "fr": "1ère Bac Sciences Mathématiques",
             "en": "1st year Bac — Mathematical Sciences"
           },
-          "semestres": [
-            {
-              "id": "s1",
-              "label": {
-                "fr": "Semestre 1",
-                "en": "Semester 1"
-              },
-              "controleLocked": true
-            },
-            {
-              "id": "s2",
-              "label": {
-                "fr": "Semestre 2",
-                "en": "Semester 2"
-              },
-              "locked": true
-            }
-          ],
+          "controleLocked": true,
           "matieres": [
             {
               "id": "maths",
@@ -52,24 +35,7 @@
             "en": "2nd year Bac — Mathematical Sciences"
           },
           "locked": true,
-          "semestres": [
-            {
-              "id": "s1",
-              "label": {
-                "fr": "Semestre 1",
-                "en": "Semester 1"
-              },
-              "controleLocked": true
-            },
-            {
-              "id": "s2",
-              "label": {
-                "fr": "Semestre 2",
-                "en": "Semester 2"
-              },
-              "locked": true
-            }
-          ],
+          "controleLocked": true,
           "matieres": [
             {
               "id": "maths",

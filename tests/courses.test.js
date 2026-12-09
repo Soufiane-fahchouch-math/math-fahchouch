@@ -1,5 +1,5 @@
 import { describe, test, assert } from './harness.js';
-import { validateCatalog, validateMatiereIndex, validateLesson, validateExercise, validateFiche, listMatieres, lessonStats, isLocked, isControleLocked, semestresOf, chaptersOfSemestre, approvedOnly, paraCount } from '../src/lib/courses.js';
+import { validateCatalog, validateMatiereIndex, validateLesson, validateExercise, validateFiche, listMatieres, lessonStats, isLocked, isControleLocked, chaptersOfNiveau, approvedOnly, paraCount } from '../src/lib/courses.js';
 
 const opt = (ids = 'abcdef') => ids.split('').map((id, i) => ({ id, text: `$${i + 1}$` }));
 const exercise = (over = {}) => ({ id: 'p1-q1', capacites: ['1bac.suites.c3'], difficulty: 'easy', question: 'Combien ?', options: opt(), answer: 'a', hint: 'Indice', correction: ['Étape'], ...over });
@@ -212,45 +212,49 @@ describe('courses: practice chapters (mode entrainement)', () => {
     assert.ok(validateMatiereIndex(idx).some((e) => e.includes('semestre manquant')), 'a practice chapter needs its semester');
     idx.chapters[0].semestre = 's1';
     assert.deepEqual(validateMatiereIndex(idx), []);
-    assert.ok(validateMatiereIndex(idx, { semestres: ['s2'] }).some((e) => e.includes('absent de catalog.json')));
-    assert.deepEqual(validateMatiereIndex(idx, { semestres: ['s1', 's2'] }), []);
+    // Le semestre reste une information du chapitre : son format est verifie, rien d'autre.
+    idx.chapters[0].semestre = 'S 1';
+    assert.ok(validateMatiereIndex(idx).some((e) => e.includes('semestre invalide')));
   });
 });
 
 describe('courses: locks and semesters are data', () => {
   const cat = () => ({ schema: 'mcf-catalog/1', filieres: [{ id: 'sm', label: { fr: 'SM' }, niveaux: [
-    { id: '1bac', label: { fr: '1' }, semestres: [{ id: 's1', label: { fr: 'S1' } }, { id: 's2', label: { fr: 'S2' }, locked: true }], matieres: [{ id: 'maths', label: { fr: 'M' }, index: 'sm/1bac/maths/index.json' }] },
+    { id: '1bac', label: { fr: '1' }, controleLocked: true, matieres: [{ id: 'maths', label: { fr: 'M' }, index: 'sm/1bac/maths/index.json' }] },
     { id: '2bac', label: { fr: '2' }, locked: true, matieres: [] }] }] });
-  test('locked: true on a level or a semester is valid; anything else is refused', () => {
+  test('locked: true on a level is valid; anything else is refused', () => {
     assert.deepEqual(validateCatalog(cat()), []);
     const c = cat(); c.filieres[0].niveaux[1].locked = 'yes';
     assert.ok(validateCatalog(c).some((e) => e.includes('locked doit être true ou false')));
-    const d = cat(); d.filieres[0].niveaux[0].semestres[1].id = 's1';
-    assert.ok(validateCatalog(d).some((e) => e.includes('double')));
+    const d = cat(); d.filieres[0].niveaux[0].controleLocked = 'oui';
+    assert.ok(validateCatalog(d).some((e) => e.includes('controleLocked doit être true ou false')));
   });
-  test('isControleLocked closes only the Contrôle card of a semester', () => {
-    assert.equal(isControleLocked({ id: 's1', controleLocked: true }), true);
-    assert.equal(isControleLocked({ id: 's1' }), false);
+  test('a catalog that still has semestres is refused (they no longer exist)', () => {
+    const c = cat(); c.filieres[0].niveaux[0].semestres = [{ id: 's1', label: { fr: 'S1' } }];
+    assert.ok(validateCatalog(c).some((e) => e.includes("semestres n'existe plus")));
+  });
+  test('isControleLocked closes only the Contrôle card of a level', () => {
+    assert.equal(isControleLocked({ id: '1bac', controleLocked: true }), true);
+    assert.equal(isControleLocked({ id: '1bac' }), false);
     assert.equal(isLocked({ id: 's1', controleLocked: true }), false);
   });
   test('locked: true on a chapter is valid; anything else is refused', () => {
     const idx = (locked) => ({ schema: 'mcf-matiere/1', filiere: 'sm', niveau: '1bac', matiere: 'maths', chapters: [{ id: 'a', number: 1, mode: 'entrainement', semestre: 's1', title: { fr: 'A' }, ...(locked === undefined ? {} : { locked }) }] });
     assert.deepEqual(validateMatiereIndex(idx(undefined), { semestres: ['s1'] }), []);
     assert.deepEqual(validateMatiereIndex(idx(true), { semestres: ['s1'] }), []);
-    assert.ok(validateMatiereIndex(idx('oui'), { semestres: ['s1'] }).some((e) => e.includes('locked doit être true ou false')));
+    assert.ok(validateMatiereIndex(idx('oui')).some((e) => e.includes('locked doit être true ou false')));
   });
   test('isLocked also closes a chapter', () => {
     assert.equal(isLocked({ id: 'a', locked: true }), true);
     assert.equal(isLocked({ id: 'a' }), false);
   });
-  test('isLocked / semestresOf / chaptersOfSemestre', () => {
+  test('isLocked / chaptersOfNiveau : every chapter of the level, in order, both semesters', () => {
     const niv = cat().filieres[0].niveaux;
     assert.equal(isLocked(niv[0]), false);
     assert.equal(isLocked(niv[1]), true);
-    assert.deepEqual(semestresOf(niv[0]).map((s) => [s.id, isLocked(s)]), [['s1', false], ['s2', true]]);
-    assert.deepEqual(semestresOf(niv[1]), []);
     const idx = { chapters: [{ id: 'b', number: 2, mode: 'entrainement', semestre: 's1' }, { id: 'a', number: 1, mode: 'entrainement', semestre: 's1' }, { id: 'c', number: 3, mode: 'entrainement', semestre: 's2' }, { id: 'd', number: 4, semestre: 's1' }] };
-    assert.deepEqual(chaptersOfSemestre(idx, 's1').map((c) => c.id), ['a', 'b']);
+    // « d » n'est pas un chapitre d'entraînement : il reste dehors. « c » est du S2 : il est là.
+    assert.deepEqual(chaptersOfNiveau(idx).map((c) => c.id), ['a', 'b', 'c']);
   });
 });
 

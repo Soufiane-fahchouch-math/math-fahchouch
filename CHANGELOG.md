@@ -2,6 +2,32 @@
 
 Toutes les modifications notables du projet. Format : date — résumé.
 
+## 2026-12-09
+
+### Les semestres disparaissent du site
+
+Sur demande du professeur : un niveau affiche maintenant **directement ses deux cartes**
+(Entraînement, Contrôle), et l'Entraînement liste **tous les chapitres du niveau**, dans
+l'ordre de leur `number`, les deux semestres ensemble. Il n'y a plus d'écran « Semestre 1 /
+Semestre 2 », donc plus de Semestre 2 verrouillé qui cachait les chapitres à venir.
+
+- `courses/catalog.json` : le tableau `semestres` disparaît des niveaux ; `controleLocked`
+  passe du semestre au **niveau**. Le validateur **refuse** désormais un `semestres`
+  oublié quelque part, pour qu'on ne retombe pas dedans.
+- `src/screens/semestre.js` disparaît ; la liste des chapitres devient
+  `src/screens/entrainement.js` (`#/niveau/:f/:n/entrainement`), et la page du niveau porte
+  les deux cartes. Contrôle : `#/controle/:f/:n`.
+- **Les anciennes adresses continuent de marcher** : `#/niveau/sm/1bac/s1`,
+  `#/niveau/sm/1bac/s2`, `#/niveau/sm/1bac/s1/entrainement` et `#/controle/sm/1bac/s1`
+  mènent toutes seules à la nouvelle page (vérifié dans le navigateur). Personne ne tombe
+  sur une page « Introuvable ».
+- `"semestre": "s1"` **reste obligatoire** sur un chapitre d'entraînement, mais ce n'est
+  plus qu'une information pour le professeur : le site range les chapitres par `number`.
+- La carte Contrôle fermée disait « L'entraînement de ce niveau arrive bientôt » :
+  elle a maintenant son propre texte.
+- 170 tests Node (2 nouveaux : les redirections, et l'absence de `semestres`).
+  `sw.js` : CACHE_VERSION passe à `mcf-v20`.
+
 ## 2026-12-06 (soir)
 
 ### Le chapitre des suites est en ligne : 71 questions, cadenas retire

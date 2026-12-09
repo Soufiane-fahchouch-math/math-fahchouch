@@ -36,7 +36,7 @@ node tools/publish-approved.mjs                        régénérer courses/
 python tools/serve.py --drafts
 ```
 
-Puis ouvrez **http://localhost:8090/** (≠ 8080, le site normal). Le site s'affiche avec **toutes** les questions des Parties 1 à 4, chacune avec un petit badge **« brouillon »** et son identifiant (ex. `p1-1-q2`) ; un bandeau orange rappelle « MODE BROUILLONS ». Chemin : 1ère Bac SM → Semestre 1 → Entraînement → Ensembles et applications.
+Puis ouvrez **http://localhost:8090/** (≠ 8080, le site normal). Le site s'affiche avec **toutes** les questions des Parties 1 à 4, chacune avec un petit badge **« brouillon »** et son identifiant (ex. `p1-1-q2`) ; un bandeau orange rappelle « MODE BROUILLONS ». Chemin : 1ère Bac SM → Entraînement → Ensembles et applications.
 
 - **Lecture seule** : rien n'est écrit sur le disque, **rien n'est approuvé** (la page de relecture et les approbations sont désactivées dans ce mode). Pour approuver : `python tools/serve.py` (sans `--drafts`) puis `tools/review.html`.
 - Jamais publié : refusé dans la CI, absent de `_site/` (contrôle `tools/check-no-draft-preview.sh`, tests `tests/test_draft_preview.py` et `tests/draft-preview.node.test.js`).

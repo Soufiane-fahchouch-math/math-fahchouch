@@ -1,28 +1,39 @@
-// LEVEL (#/niveau/:f/:n): the semesters of the level (courses/catalog.json).
-//   • open semester   → #/niveau/:f/:n/:s (Entraînement / Contrôle)
-//   • "locked": true  → padlock + « Bientôt disponible », not clickable
-// A locked level shows the « Bientôt disponible » page (also when typed in the address bar).
+// LEVEL (#/niveau/:f/:n): the two things a student can do at this level.
+//   • Entraînement → #/niveau/:f/:n/entrainement (all the chapters of the level, in order)
+//   • Contrôle 🔒  → #/controle/:f/:n (demo code only)
+// There is NO semester in the site: a level lists all its chapters directly.
+// Locks are data: "locked": true on a level in courses/catalog.json closes the level,
+// "controleLocked": true closes only its Contrôle card.
 import { h } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { t } from '../i18n/i18n.js';
 import { badge } from '../ui/components.js';
-import { loadCatalog } from '../courses/repo.js';
-import { isLocked, semestresOf } from '../lib/courses.js';
+import { loadCatalog, loadMatiere } from '../courses/repo.js';
+import { isLocked, isControleLocked, chaptersOfNiveau } from '../lib/courses.js';
 import { breadcrumb, label } from './courses.js';
 import { soonPage } from './soon.js';
 
 let currentTitle = '';
 export function title() { return currentTitle; }
 
-/** Level + semester from the catalog (throws not_found if unknown). */
-export async function levelInfo(f, n, s) {
+/** Level from the catalog (throws not_found if unknown). */
+export async function levelInfo(f, n) {
   const cat = await loadCatalog();
   const fil = (cat.filieres || []).find((x) => x.id === f);
   const niv = fil?.niveaux?.find((x) => x.id === n);
   if (!niv) throw Object.assign(new Error('unknown level'), { code: 'not_found' });
-  const sem = s ? semestresOf(niv).find((x) => x.id === s) : null;
-  if (s && !sem) throw Object.assign(new Error('unknown semester'), { code: 'not_found' });
-  return { fil, niv, sem };
+  return { fil, niv };
+}
+
+export const niveauHref = (f, n) => `#/niveau/${f}/${n}`;
+
+/** Practice chapters of the whole level, every matière: [{ matiere, chapter }] */
+export async function niveauChapters(f, niv) {
+  const lists = await Promise.all((niv.matieres || []).map(async (m) => {
+    const idx = await loadMatiere(f, niv.id, m.id).catch(() => null);
+    return chaptersOfNiveau(idx).map((chapter) => ({ matiere: m, chapter }));
+  }));
+  return lists.flat();
 }
 
 /** A card that opens (link) or, when locked, a padlocked non-clickable block. */
@@ -46,11 +57,34 @@ export async function render({ params }) {
   const { niv } = await levelInfo(f, n);
   currentTitle = label(niv.label);
   if (isLocked(niv)) return soonPage({ titleText: label(niv.label) });
-  const sems = semestresOf(niv);
+  const chapters = await niveauChapters(f, niv);
+  // A chapter with "locked": true is not offered: if every chapter is locked, the card stays closed.
+  const open = chapters.filter(({ chapter }) => !isLocked(chapter));
+  const train = open.length
+    ? h('a', { class: 'card card-lg card-link entry card-hero hero-card', href: `${niveauHref(f, n)}/entrainement` },
+      h('span', { class: 'icon-tile' }, icon('target')),
+      h('h2', null, t('level.trainTitle')),
+      h('p', null, t('level.trainText')),
+      h('span', { class: 'btn btn-primary' }, t('level.trainCta'), icon('arrowRight')))
+    : h('div', { class: 'card card-lg entry is-disabled', 'aria-disabled': 'true' },
+      h('span', { class: 'icon-tile' }, icon('target')),
+      h('h2', null, t('level.trainTitle')),
+      h('p', null, t('level.trainSoonText')),
+      badge(t('level.soon'), '', 'calendar'));
   return h('div', { class: 'container stack-lg' },
     breadcrumb([{ label: t('common.home'), href: '#/' }, { label: label(niv.label) }]),
-    h('div', null, h('h1', null, label(niv.label)), h('p', { class: 'muted' }, t('level.chooseSemester'))),
-    h('div', { class: 'grid-2 home-entries' }, sems.map((s, i) => lockableCard({
-      locked: isLocked(s), href: `#/niveau/${f}/${n}/${s.id}`, iconName: 'calendar', titleText: label(s.label), hero: i === 0,
-    }))));
+    h('div', null, h('h1', null, label(niv.label)), h('p', { class: 'muted' }, t('level.chooseMode'))),
+    h('div', { class: 'grid-2 home-entries' },
+      train,
+      isControleLocked(niv)
+        ? h('div', { class: 'card card-lg entry is-disabled', 'aria-disabled': 'true' },
+          h('span', { class: 'icon-tile accent' }, icon('lock')),
+          h('h2', null, t('level.examTitle')),
+          h('p', null, t('level.examSoonText')),
+          badge(t('level.soon'), '', 'lock'))
+        : h('a', { class: 'card card-lg card-link entry', href: `#/controle/${f}/${n}` },
+          h('span', { class: 'icon-tile accent' }, icon('lock')),
+          h('h2', null, t('level.examTitle'), ' ', badge(t('level.demo'), 'warning')),
+          h('p', null, t('level.examText')),
+          h('span', { class: 'btn btn-outline' }, t('level.examCta'), icon('arrowRight')))));
 }

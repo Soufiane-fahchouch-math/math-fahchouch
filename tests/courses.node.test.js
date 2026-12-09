@@ -80,10 +80,25 @@ describe('chapter lock (the mechanism, for whenever a chapter must be closed)', 
     }
   });
 
-  test('the semester screen lists a locked chapter without a link', () => {
-    const screen = srcOf('src/screens/semestre.js');
-    assert.ok(screen.includes('chapters.filter(({ chapter }) => !isLocked(chapter))'), 'the Entraînement card ignores locked chapters');
-    assert.ok(screen.includes('isLocked(chapter)'), 'the chapter list follows the lock');
+  test('the level page and the chapter list follow the lock', () => {
+    const niveau = srcOf('src/screens/niveau.js');
+    assert.ok(niveau.includes('chapters.filter(({ chapter }) => !isLocked(chapter))'), 'the Entraînement card ignores locked chapters');
+    const list = srcOf('src/screens/entrainement.js');
+    assert.ok(list.includes('isLocked(chapter)'), 'the chapter list follows the lock');
+  });
+
+  test('the site has no semester left: no semestre screen, old addresses redirect', () => {
+    const router = srcOf('src/router.js');
+    assert.ok(!router.includes('screens/semestre.js'), 'the semestre screen is gone');
+    assert.ok(router.includes("{ path: '/niveau/:f/:n/entrainement'"), 'the chapter list hangs off the level');
+    for (const p of ['/niveau/:f/:n/:s/entrainement', '/niveau/:f/:n/:s', '/controle/:f/:n/:s']) {
+      const line = router.split('\n').find((l) => l.includes(`path: '${p}'`));
+      assert.ok(line && line.includes('redirect:'), `${p} must redirect`);
+    }
+    const cat = read('courses/catalog.json');
+    for (const f of cat.filieres) for (const n of f.niveaux) {
+      assert.equal(n.semestres, undefined, `${n.id}: catalog.json must not list semestres any more`);
+    }
   });
 
   test('typing the address of a locked chapter gives « Bientôt disponible »', () => {

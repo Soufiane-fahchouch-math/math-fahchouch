@@ -1,5 +1,5 @@
 // ENTRAÎNEMENT — open to everyone, no code, no account, progress on this device.
-//   (chapters of a semester: semestre.js, #/niveau/:f/:n/:s/entrainement)
+//   (chapter list of the level: entrainement.js, #/niveau/:f/:n/entrainement)
 //   #/entrainement/:f/:n/:m/:c         chapter: whole chapter, or one Partie / Sous-partie
 //   #/entrainement/:f/:n/:m/:c/run?scope=…&refaire=1   the runner
 // Chapters come from courses/<f>/<n>/<m>/index.json ("mode": "entrainement").
@@ -13,7 +13,7 @@ import { t } from '../i18n/i18n.js';
 import { button, badge, card, notice } from '../ui/components.js';
 import { mathEl } from '../ui/math.js';
 import { findMatiere, loadMatiere, loadLesson, prefetchAllCourses } from '../courses/repo.js';
-import { approvedOnly, paraCount, semestresOf, isLocked } from '../lib/courses.js';
+import { approvedOnly, paraCount, isLocked } from '../lib/courses.js';
 import { breadcrumb, label } from './courses.js';
 import { loadProgress, updateProgress, chapterKey, spKey, sessionKey, recordPractice, saveSession, partieStatus } from '../courses/progress.js';
 import { buildSteps, newSession, resumeCursor, SCOPE_ALL, spScope, partieScope, parseScope } from '../lib/practiceSession.js';
@@ -38,14 +38,12 @@ export async function loadPracticeChapter(f, n, m, c) {
   return { mat, chapter, parts: entries.map((entry, i) => ({ id: entry.id, entry, lesson: approvedOnly(lessons[i]) })) };
 }
 
-/** Breadcrumb start: Home › level › semester › Entraînement */
+/** Breadcrumb start: Home › level › Entraînement */
 function trail(mat, chapter, f, n) {
-  const sem = semestresOf(mat.niveau).find((s) => s.id === chapter.semestre);
-  const semHref = sem ? `#/niveau/${f}/${n}/${sem.id}` : null;
   return [
     { label: t('common.home'), href: '#/' },
     { label: label(mat.niveau.label), href: `#/niveau/${f}/${n}` },
-    ...(sem ? [{ label: label(sem.label), href: semHref }, { label: t('training.title'), href: `${semHref}/entrainement` }] : []),
+    { label: t('training.title'), href: `#/niveau/${f}/${n}/entrainement` },
   ];
 }
 

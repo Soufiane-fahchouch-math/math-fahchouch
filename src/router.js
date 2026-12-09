@@ -24,12 +24,17 @@ const ROUTES = [
   { path: '/teacher', load: () => import('./screens/soon.js') },
   { path: '/styleguide', load: () => import('./screens/styleguide.js') },
   // Courses (static files, work offline after the first visit)
-  // Home (levels) → level (semesters) → semester (Entraînement / Contrôle 🔒 demo)
-  // Locks are data: "locked": true on a level or a semester in courses/catalog.json.
+  // Home (levels) → level (Entraînement / Contrôle 🔒 demo) → chapters
+  // There is NO semester in the site: a level lists all its chapters, in order.
+  // Locks are data: "locked": true on a level or a chapter in courses/catalog.json.
   { path: '/niveau/:f/:n', load: () => import('./screens/niveau.js') },
-  { path: '/niveau/:f/:n/:s', load: () => import('./screens/semestre.js') },
-  { path: '/niveau/:f/:n/:s/entrainement', load: () => import('./screens/semestre.js') },
-  { path: '/controle/:f/:n/:s', load: () => import('./screens/controlDemo.js') },
+  { path: '/niveau/:f/:n/entrainement', load: () => import('./screens/entrainement.js') },
+  { path: '/controle/:f/:n', load: () => import('./screens/controlDemo.js') },
+  // Old addresses with a semester (#/niveau/sm/1bac/s1…), kept working for anyone
+  // who bookmarked one: they lead to the same page without the semester.
+  { path: '/niveau/:f/:n/:s/entrainement', redirect: ({ f, n }) => `/niveau/${f}/${n}/entrainement` },
+  { path: '/niveau/:f/:n/:s', redirect: ({ f, n }) => `/niveau/${f}/${n}` },
+  { path: '/controle/:f/:n/:s', redirect: ({ f, n }) => `/controle/${f}/${n}` },
   { path: '/entrainement/:f/:n/:m/:c', load: () => import('./screens/training.js') },
   { path: '/entrainement/:f/:n/:m/:c/run', load: () => import('./screens/training.js') },
   { path: '/devoirs', load: () => import('./screens/devoirs.js') },
@@ -81,6 +86,8 @@ export function startRouter({ outlet, api, onRoute }) {
     clear(outlet).append(h('div', { class: 'spinner', role: 'status', 'aria-label': t('common.loading') }));
     try {
       if (!found) throw Object.assign(new Error('not found'), { code: 'not_found' });
+      // An old address simply leads to its new one, without adding a history entry.
+      if (found.route.redirect) { navigate(found.route.redirect(found.params), { replace: true }); return; }
       const mod = await found.route.load();
       const ctx = { params: found.params, query, api, navigate, onCleanup: (fn) => cleanups.push(fn), isCurrent: () => id === renderId };
       const node = await mod.render(ctx);

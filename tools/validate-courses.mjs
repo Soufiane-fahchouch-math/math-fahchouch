@@ -56,7 +56,7 @@ export function validateCoursesTree(root = ROOT, programmeDir = PROGRAMME_DIR) {
     const idx = readJson(idxPath, errors);
     if (!idx) continue;
     counts.matieres += 1;
-    errors.push(...validateMatiereIndex(idx, { filiere: filiere.id, niveau: niveau.id, matiere: matiere.id, semestres: Array.isArray(niveau.semestres) ? niveau.semestres.map((s) => s.id) : undefined }).map((e) => `${matiere.index}: ${e}`));
+    errors.push(...validateMatiereIndex(idx, { filiere: filiere.id, niveau: niveau.id, matiere: matiere.id }).map((e) => `${matiere.index}: ${e}`));
     const base = join(root, filiere.id, niveau.id, matiere.id);
     for (const ch of idx.chapters || []) {
       counts.chapters += 1;

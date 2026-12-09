@@ -69,7 +69,7 @@ describe('closed teacher space and demo content', () => {
       const line = router.split('\n').find((l) => l.includes(`path: '${p}'`));
       assert.ok(line && line.includes('soon.js'), p);
     });
-    for (const f of ['home.js', 'niveau.js', 'semestre.js', 'training.js', 'resources.js']) {
+    for (const f of ['home.js', 'niveau.js', 'entrainement.js', 'training.js', 'resources.js']) {
       const src = readFileSync(new URL(`../src/screens/${f}`, import.meta.url), 'utf8');
       assert.ok(!/#\/(teacher|class|student)\b/.test(src), f);
     }
@@ -87,7 +87,7 @@ describe('closed teacher space and demo content', () => {
     assert.ok(screen.includes('if (isResourcesLocked(cat)) return soonPage('), 'locked page → « Bientôt disponible »');
     const app = readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
     assert.ok(app.includes('resourcesLink(locked'), 'footer link follows the lock');
-    for (const f of ['home.js', 'semestre.js', 'training.js', 'niveau.js']) {
+    for (const f of ['home.js', 'entrainement.js', 'training.js', 'niveau.js']) {
       assert.ok(!readFileSync(new URL(`../src/screens/${f}`, import.meta.url), 'utf8').includes("'#/ressources'"), `${f} must use resourcesLink`);
     }
   });
