@@ -1,0 +1,746 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-2-operations-formes-indeterminees",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "limites-fonction",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 2,
+  "title": "Opérations sur les limites et formes indéterminées",
+  "summary": "Après cette Partie, tu sais additionner, multiplier et diviser des limites, tu reconnais les quatre formes indéterminées $(+\\infty)+(-\\infty)$, $0\\times(\\pm\\infty)$, $\\dfrac{\\infty}{\\infty}$ et $\\dfrac00$, et tu sais lire la notation $0^{+}$ et $0^{-}$ pour trouver le signe d'un quotient.",
+  "capacites": [
+    "1bac.limites.c1"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-10"
+  },
+  "paragraphs": [
+    {
+      "id": "l2-1",
+      "number": 1,
+      "title": "Somme et produit",
+      "exercises": [
+        {
+          "id": "l2-1-q1",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "easy",
+          "question": "On sait que $\\displaystyle\\lim_{x\\to+\\infty} f(x)=+\\infty$ et $\\displaystyle\\lim_{x\\to+\\infty} g(x)=3$. Que vaut $\\displaystyle\\lim_{x\\to+\\infty} \\big(f(x)+g(x)\\big)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3$"
+            },
+            {
+              "id": "b",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "$0$"
+            },
+            {
+              "id": "e",
+              "text": "forme indéterminée"
+            },
+            {
+              "id": "f",
+              "text": "on ne peut pas savoir"
+            }
+          ],
+          "answer": "b",
+          "hint": "Ajouter un nombre fini à quelque chose qui devient très grand : est-ce une forme indéterminée ?",
+          "correction": [
+            "On a $f(x)\\to+\\infty$ et $g(x)\\to3$ quand $x\\to+\\infty$.",
+            "$\\displaystyle\\lim_{x\\to+\\infty}\\big(f(x)+g(x)\\big)=(+\\infty)+3$ $\\quad\\{\\text{somme d'une limite infinie et d'un réel}\\}$",
+            "Ajouter un nombre fini à des valeurs qui deviennent aussi grandes qu'on veut ne change pas le résultat.",
+            "$(+\\infty)+3=+\\infty$ $\\quad\\{\\text{ce n'est pas la forme } (+\\infty)+(-\\infty)\\}$",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to+\\infty}\\big(f(x)+g(x)\\big)=+\\infty}$"
+          ],
+          "misconceptions": {
+            "a": "Le résultat $3$ ne garde que la limite de $g$ et oublie $f$ : comme $f(x)$ devient aussi grand qu'on veut, $f(x)+g(x)$ aussi, et $(+\\infty)+3=+\\infty$.",
+            "c": "Le signe $-\\infty$ ne peut pas venir d'une somme où $f(x)\\to+\\infty$ et où l'on ajoute seulement le réel $3$ : la somme reste très grande et positive, donc $(+\\infty)+3=+\\infty$.",
+            "d": "Le résultat $0$ ne correspond à aucun calcul sur les limites : $(+\\infty)+3$ ne s'annule pas, la somme est aussi grande qu'on veut, donc elle tend vers $+\\infty$.",
+            "e": "La forme indéterminée de la somme est $(+\\infty)+(-\\infty)$ : ici $f\\to+\\infty$ mais $g\\to3$ est un réel (pas $-\\infty$), donc $(+\\infty)+3=+\\infty$ sans difficulté.",
+            "f": "On peut savoir : la règle sur les sommes s'applique, car $f\\to+\\infty$ et $g\\to3$ donnent $(+\\infty)+3=+\\infty$, et la seule somme impossible à conclure est $(+\\infty)+(-\\infty)$."
+          },
+          "verify": "limit(x + 3, x, oo) == oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l2-1-q2",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to-\\infty} \\left(x^{3}-x^{2}+\\dfrac{1}{x}\\right)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "$-1$"
+            },
+            {
+              "id": "e",
+              "text": "forme indéterminée"
+            },
+            {
+              "id": "f",
+              "text": "$1$"
+            }
+          ],
+          "answer": "c",
+          "hint": "En $\\pm\\infty$, un polynôme a la limite de son terme de plus haut degré ; $\\frac1x$ tend vers $0$.",
+          "correction": [
+            "En $-\\infty$, un polynôme a la même limite que son terme de plus haut degré.",
+            "Ici le terme de plus haut degré de $x^{3}-x^{2}$ est $x^{3}$. $\\quad\\{\\text{et } \\tfrac1x\\to0\\}$",
+            "$\\displaystyle\\lim_{x\\to-\\infty}x^{3}=-\\infty$ $\\quad\\{\\text{le cube d'un nombre très négatif est très négatif}\\}$",
+            "$\\displaystyle\\lim_{x\\to-\\infty}x^{2}=+\\infty$, donc $-x^{2}\\to-\\infty$ : les deux premiers termes tendent vers $-\\infty$ (pas de forme indéterminée).",
+            "$\\displaystyle\\lim_{x\\to-\\infty}\\dfrac1x=0$, donc ce terme ne change pas la limite.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to-\\infty}\\left(x^{3}-x^{2}+\\dfrac1x\\right)=-\\infty}$"
+          ],
+          "misconceptions": {
+            "a": "Le résultat $+\\infty$ vient de la limite de $x^{3}$ calculée comme si $x$ était positif : en $-\\infty$, $x^{3}$ est négatif (un cube garde le signe de $x$), donc $x^{3}\\to-\\infty$.",
+            "b": "Le résultat $0$ ne retient que $\\frac1x\\to0$ : mais $x^{3}$ et $-x^{2}$ tendent vers $-\\infty$ et dominent, donc la somme tend vers $-\\infty$.",
+            "d": "Le nombre $-1$ est le coefficient de $x^{2}$ : la limite d'un polynôme en $\\pm\\infty$ n'est pas un coefficient, elle est celle du terme de plus haut degré $x^{3}$, c'est-à-dire $-\\infty$.",
+            "e": "Il n'y a pas de forme indéterminée : $x^{3}\\to-\\infty$, $-x^{2}\\to-\\infty$ et $\\frac1x\\to0$, et $(-\\infty)+(-\\infty)+0=-\\infty$ (la forme indéterminée serait $(+\\infty)+(-\\infty)$).",
+            "f": "Le nombre $1$ est le coefficient de $x^{3}$ : en $-\\infty$ on ne garde pas ce coefficient, on cherche la limite de $x^{3}$ lui-même, qui vaut $-\\infty$."
+          },
+          "verify": "limit(x**3 - x**2 + 1/x, x, -oo) == -oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l2-1-q3",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to-\\infty} (x+5)^{3}\\,(-2x^{2}+1)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$-2$"
+            },
+            {
+              "id": "e",
+              "text": "forme indéterminée"
+            },
+            {
+              "id": "f",
+              "text": "$2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule séparément la limite de chaque facteur, puis applique la règle des signes.",
+          "correction": [
+            "On calcule la limite de chaque facteur quand $x\\to-\\infty$.",
+            "$\\displaystyle\\lim_{x\\to-\\infty}(x+5)=-\\infty$, donc $\\displaystyle\\lim_{x\\to-\\infty}(x+5)^{3}=-\\infty$ $\\quad\\{\\text{le cube d'un nombre très négatif}\\}$",
+            "$\\displaystyle\\lim_{x\\to-\\infty}(-2x^{2}+1)=-\\infty$ $\\quad\\{\\text{terme de plus haut degré } -2x^{2}\\}$",
+            "On obtient $(-\\infty)\\times(-\\infty)$ $\\quad\\{\\text{aucun facteur ne tend vers }0\\}$",
+            "$(-\\infty)\\times(-\\infty)=+\\infty$ $\\quad\\{\\text{règle des signes}\\}$",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to-\\infty}(x+5)^{3}(-2x^{2}+1)=+\\infty}$"
+          ],
+          "misconceptions": {
+            "b": "Le résultat $-\\infty$ oublie le signe du second facteur : $(x+5)^{3}\\to-\\infty$ mais aussi $-2x^{2}+1\\to-\\infty$, et $(-\\infty)\\times(-\\infty)=+\\infty$ par la règle des signes.",
+            "c": "Le résultat $0$ n'a pas de raison d'être : aucun des deux facteurs ne tend vers $0$, les deux tendent vers $-\\infty$, donc le produit devient très grand.",
+            "d": "Le nombre $-2$ est le coefficient de $x^{2}$ : le second facteur tend vers $-\\infty$ (et non vers $-2$), et le produit de deux facteurs infinis est infini.",
+            "e": "La forme ici est $(-\\infty)\\times(-\\infty)$, qui n'est pas indéterminée : la forme indéterminée de produit est $0\\times(\\pm\\infty)$, et aucun facteur ne tend vers $0$.",
+            "f": "Le nombre $2$ vient de la valeur absolue du coefficient $-2$ : un facteur qui tend vers $-\\infty$ n'a pas de limite finie, et le produit des deux facteurs tend vers $+\\infty$."
+          },
+          "verify": "limit((x+5)**3*(-2*x**2+1), x, -oo) == oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l2-1-q4",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "hard",
+          "question": "On sait que $\\displaystyle\\lim_{x\\to+\\infty} f(x)=0$ et $\\displaystyle\\lim_{x\\to+\\infty} g(x)=+\\infty$. Que peut-on dire de $\\displaystyle\\lim_{x\\to+\\infty} f(x)g(x)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "elle vaut $0$"
+            },
+            {
+              "id": "b",
+              "text": "elle vaut $+\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "c'est une forme indéterminée"
+            },
+            {
+              "id": "d",
+              "text": "elle vaut $1$"
+            },
+            {
+              "id": "e",
+              "text": "elle vaut $-\\infty$"
+            },
+            {
+              "id": "f",
+              "text": "elle n'existe jamais"
+            }
+          ],
+          "answer": "c",
+          "hint": "Essaie $f(x)=\\frac1x$ avec $g(x)=x$, puis $f(x)=\\frac{1}{x^2}$ avec $g(x)=x$ : trouves-tu la même chose ?",
+          "correction": [
+            "On a $f(x)\\to0$ et $g(x)\\to+\\infty$ : c'est la forme $0\\times(+\\infty)$.",
+            "Prenons $f(x)=\\dfrac1x$ et $g(x)=x$ : $f(x)g(x)=1\\to1$ $\\quad\\{\\text{limite finie non nulle}\\}$",
+            "Prenons $f(x)=\\dfrac1{x^{2}}$ et $g(x)=x$ : $f(x)g(x)=\\dfrac1x\\to0$ $\\quad\\{\\text{limite nulle}\\}$",
+            "Prenons $f(x)=\\dfrac1x$ et $g(x)=x^{2}$ : $f(x)g(x)=x\\to+\\infty$ $\\quad\\{\\text{limite infinie}\\}$",
+            "Les hypothèses sont les mêmes mais le résultat change : la limite dépend des fonctions choisies.",
+            "Donc : $\\boxed{0\\times(+\\infty)\\text{ est une forme indéterminée}}$"
+          ],
+          "misconceptions": {
+            "a": "On ne peut pas répondre $0$ en disant que « $0$ fois quelque chose vaut $0$ » : $g(x)$ n'est pas un réel fixé mais devient très grand, et $\\frac1x\\times x=1\\neq0$.",
+            "b": "On ne peut pas conclure $+\\infty$ en disant que $g$ « gagne » : avec $f(x)=\\frac1{x^{2}}$ et $g(x)=x$, le produit vaut $\\frac1x\\to0$, donc le résultat n'est pas toujours $+\\infty$.",
+            "d": "Le résultat $1$ n'est vrai que pour $f(x)=\\frac1x$ et $g(x)=x$ : avec $f(x)=\\frac1{x^{2}}$ et $g(x)=x$ on trouve $0$, donc la valeur n'est pas fixée par les hypothèses.",
+            "e": "Le résultat $-\\infty$ n'est pas imposé : avec $f(x)=\\frac1x$ et $g(x)=x$, le produit vaut $1$, donc on ne peut pas affirmer que la limite est $-\\infty$.",
+            "f": "Une forme indéterminée ne veut pas dire que la limite n'existe pas : elle existe souvent (comme $1$ ou $0$ dans nos exemples), mais elle dépend des fonctions et demande un calcul supplémentaire."
+          },
+          "verify": "limit((1/x)*x, x, oo) == 1 and limit((1/x**2)*x, x, oo) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l2-2",
+      "number": 2,
+      "title": "Quotient : la notation $0^{+}$ et $0^{-}$",
+      "exercises": [
+        {
+          "id": "l2-2-q1",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to3^{+}} \\dfrac{5}{x-3}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$5$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac53$"
+            },
+            {
+              "id": "f",
+              "text": "la limite n'existe pas"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pour $x>3$ : $x-3$ tend vers $0$ en restant positif, on note $0^{+}$.",
+          "correction": [
+            "On étudie le signe du dénominateur quand $x\\to3^{+}$.",
+            "Pour $x>3$, on a $x-3>0$, et $x-3\\to0$ : on note $x-3\\to0^{+}$.",
+            "Le numérateur vaut $5$ et ne change pas : $5>0$.",
+            "$\\displaystyle\\lim_{x\\to3^{+}}\\dfrac{5}{x-3}=\\dfrac{5}{0^{+}}$ $\\quad\\{\\text{quotient d'un réel positif par } 0^{+}\\}$",
+            "$\\dfrac{5}{0^{+}}=+\\infty$ $\\quad\\{\\text{signe positif sur positif}\\}$",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to3^{+}}\\dfrac{5}{x-3}=+\\infty}$"
+          ],
+          "misconceptions": {
+            "b": "Le résultat $-\\infty$ suppose $x-3<0$, ce qui est le cas pour $x\\to3^{-}$ ; ici $x\\to3^{+}$ donc $x>3$, $x-3\\to0^{+}$ et le quotient est positif.",
+            "c": "Le résultat $0$ viendrait d'un dénominateur qui grandit ; ici le dénominateur $x-3$ tend vers $0$, donc $\\frac{5}{x-3}$ devient très grand, d'où $+\\infty$.",
+            "d": "Le résultat $5$ ne regarde que le numérateur : le dénominateur $x-3$ tend vers $0^{+}$ et détermine la limite, qui vaut $\\frac{5}{0^{+}}=+\\infty$.",
+            "e": "Le résultat $\\frac53$ vient de $5$ divisé par $3$, alors que le dénominateur est $x-3$ : pour $x=3$ il vaut $3-3=0$ (et non $3$), donc il faut utiliser $0^{+}$.",
+            "f": "La limite existe : à droite de $3$, $x-3$ reste positif et tend vers $0$, donc $\\frac{5}{x-3}\\to+\\infty$ ; une limite infinie est bien une limite."
+          },
+          "verify": "limit(5/(x-3), x, 3, '+') == oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l2-2-q2",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to1^{-}} \\dfrac{4}{1-x^{2}}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$4$"
+            },
+            {
+              "id": "e",
+              "text": "$2$"
+            },
+            {
+              "id": "f",
+              "text": "la limite n'existe pas"
+            }
+          ],
+          "answer": "b",
+          "hint": "Pour $x<1$ et proche de $1$ : quel est le signe de $1-x^2=(1-x)(1+x)$ ?",
+          "correction": [
+            "On factorise : $1-x^{2}=(1-x)(1+x)$.",
+            "Pour $x\\to1^{-}$ : $x<1$, donc $1-x>0$ et $1-x\\to0^{+}$. $\\quad\\{\\text{côté gauche de }1\\}$",
+            "De plus $1+x\\to2>0$.",
+            "Le produit $(1-x)(1+x)$ est donc positif et tend vers $0$ : $1-x^{2}\\to0^{+}$.",
+            "$\\displaystyle\\lim_{x\\to1^{-}}\\dfrac{4}{1-x^{2}}=\\dfrac{4}{0^{+}}=+\\infty$ $\\quad\\{\\text{numérateur positif, dénominateur } 0^{+}\\}$",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to1^{-}}\\dfrac{4}{1-x^{2}}=+\\infty}$"
+          ],
+          "misconceptions": {
+            "a": "Le résultat $-\\infty$ vient d'un dénominateur négatif : pour $x<1$ proche de $1$, $1-x>0$ et $1+x\\approx2>0$, donc $1-x^{2}\\to0^{+}$ et le quotient est positif.",
+            "c": "Le résultat $0$ est faux : le dénominateur $1-x^{2}$ tend vers $0$ (il ne grandit pas), donc $\\frac{4}{1-x^{2}}$ devient très grand.",
+            "d": "Le résultat $4$ ne regarde que le numérateur : le dénominateur $1-x^{2}$ tend vers $0^{+}$, donc $\\frac{4}{0^{+}}=+\\infty$.",
+            "e": "Le résultat $2$ correspond à la limite de $1+x$ seulement : l'autre facteur $1-x$ tend vers $0^{+}$, donc le dénominateur tend vers $0^{+}$ et le quotient vers $+\\infty$.",
+            "f": "La limite existe : à gauche de $1$, $1-x^{2}$ reste positif et tend vers $0$, donc le quotient tend vers $+\\infty$ (une limite infinie existe)."
+          },
+          "verify": "limit(4/(1-x**2), x, 1, '-') == oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l2-2-q3",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to(-1)^{+}} \\dfrac{3}{x^{2}+3x+2}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$3$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac32$"
+            },
+            {
+              "id": "f",
+              "text": "la limite n'existe pas"
+            }
+          ],
+          "answer": "a",
+          "hint": "Factorise : $x^2+3x+2=(x+1)(x+2)$. Pour $x>-1$ proche de $-1$, quel est le signe du produit ?",
+          "correction": [
+            "On factorise le dénominateur : $x^{2}+3x+2=(x+1)(x+2)$.",
+            "Pour $x\\to(-1)^{+}$ : $x>-1$, donc $x+1>0$ et $x+1\\to0^{+}$.",
+            "De plus $x+2\\to1>0$.",
+            "Le produit $(x+1)(x+2)$ est positif et tend vers $0$ : le dénominateur tend vers $0^{+}$.",
+            "$\\displaystyle\\lim_{x\\to(-1)^{+}}\\dfrac{3}{x^{2}+3x+2}=\\dfrac{3}{0^{+}}=+\\infty$ $\\quad\\{\\text{numérateur positif}\\}$",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to(-1)^{+}}\\dfrac{3}{x^{2}+3x+2}=+\\infty}$"
+          ],
+          "misconceptions": {
+            "b": "Le résultat $-\\infty$ vient d'un signe négatif pris pour $x+1$ : pour $x\\to(-1)^{+}$, $x>-1$, donc $x+1>0$ et le dénominateur tend vers $0^{+}$.",
+            "c": "Le résultat $0$ est faux : le dénominateur tend vers $0$ (en valeur de $0^{+}$), donc le quotient $\\frac{3}{0^{+}}$ devient très grand.",
+            "d": "Le résultat $3$ ne retient que le numérateur : le dénominateur $x^{2}+3x+2$ tend vers $0^{+}$ et il fait tendre le quotient vers $+\\infty$.",
+            "e": "Le résultat $\\frac32$ vient de la seule constante $2$ du dénominateur : en $x=-1$ on a $1-3+2=0$ et non $2$, donc le dénominateur tend vers $0^{+}$.",
+            "f": "La limite existe : à droite de $-1$, le dénominateur reste positif et tend vers $0$, donc le quotient tend vers $+\\infty$."
+          },
+          "verify": "limit(3/(x**2+3*x+2), x, -1, '+') == oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l2-2-q4",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to2^{-}} \\dfrac{x+1}{x^{2}-5x+6}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$3$"
+            },
+            {
+              "id": "e",
+              "text": "$-3$"
+            },
+            {
+              "id": "f",
+              "text": "la limite n'existe pas"
+            }
+          ],
+          "answer": "b",
+          "hint": "$x^2-5x+6=(x-2)(x-3)$. Pour $x<2$ : $x-2<0$ et $x-3<0$, donc le produit est…",
+          "correction": [
+            "On factorise : $x^{2}-5x+6=(x-2)(x-3)$.",
+            "Pour $x\\to2^{-}$ : $x<2$, donc $x-2<0$ et $x-2\\to0^{-}$.",
+            "De plus $x-3\\to-1<0$.",
+            "Le produit $(x-2)(x-3)$ est positif (deux facteurs négatifs) et tend vers $0$ : il tend vers $0^{+}$.",
+            "Le numérateur $x+1\\to3>0$.",
+            "$\\displaystyle\\lim_{x\\to2^{-}}\\dfrac{x+1}{x^{2}-5x+6}=\\dfrac{3}{0^{+}}=+\\infty$ $\\quad\\{\\text{numérateur positif sur } 0^{+}\\}$",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to2^{-}}\\dfrac{x+1}{x^{2}-5x+6}=+\\infty}$"
+          ],
+          "misconceptions": {
+            "a": "Le résultat $-\\infty$ ne tient compte que du signe de $x-2<0$ : le facteur $x-3$ est lui aussi négatif, donc le produit est positif, le dénominateur tend vers $0^{+}$ et la limite est $+\\infty$.",
+            "c": "Le résultat $0$ est faux : le dénominateur tend vers $0$ pendant que le numérateur tend vers $3$, donc le quotient devient très grand.",
+            "d": "Le résultat $3$ est la limite du numérateur $x+1$ seule : le dénominateur tend vers $0^{+}$, donc le quotient vaut $\\frac{3}{0^{+}}=+\\infty$.",
+            "e": "Le résultat $-3$ vient de $\\frac{3}{x-3}\\to\\frac{3}{-1}$ en oubliant le facteur $x-2$ : ce facteur tend vers $0^{-}$ et c'est lui qui fait diverger le quotient.",
+            "f": "La limite existe : pour $x<2$ proche de $2$, le dénominateur reste positif et tend vers $0$, donc le quotient tend vers $+\\infty$."
+          },
+          "verify": "limit((x+1)/(x**2-5*x+6), x, 2, '-') == oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l2-3",
+      "number": 3,
+      "title": "Reconnaître une forme indéterminée",
+      "exercises": [
+        {
+          "id": "l2-3-q1",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Parmi ces écritures, laquelle n'est pas une forme indéterminée ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(+\\infty)+(-\\infty)$"
+            },
+            {
+              "id": "b",
+              "text": "$0\\times(+\\infty)$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{+\\infty}{+\\infty}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{0}{0}$"
+            },
+            {
+              "id": "e",
+              "text": "$(+\\infty)+(+\\infty)$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{-\\infty}{+\\infty}$"
+            }
+          ],
+          "answer": "e",
+          "hint": "Les quatre formes indéterminées sont $(+\\infty)+(-\\infty)$, $0\\times(\\pm\\infty)$, $\\frac{\\infty}{\\infty}$ et $\\frac00$.",
+          "correction": [
+            "Les quatre formes indéterminées sont $(+\\infty)+(-\\infty)$, $0\\times(\\pm\\infty)$, $\\dfrac{\\infty}{\\infty}$ et $\\dfrac00$.",
+            "On regarde chaque écriture : $\\dfrac{+\\infty}{+\\infty}$ et $\\dfrac{-\\infty}{+\\infty}$ sont de la forme $\\dfrac\\infty\\infty$ ; $0\\times(+\\infty)$ et $\\dfrac00$ sont aussi dans la liste.",
+            "$(+\\infty)+(-\\infty)$ est dans la liste : les deux infinis se « contrarient ».",
+            "$(+\\infty)+(+\\infty)$ n'est pas dans la liste : les deux infinis vont dans le même sens.",
+            "$(+\\infty)+(+\\infty)=+\\infty$ $\\quad\\{\\text{par exemple } x+x^{2}\\to+\\infty\\}$",
+            "Donc : $\\boxed{(+\\infty)+(+\\infty)\\text{ n'est pas une forme indéterminée}}$"
+          ],
+          "misconceptions": {
+            "a": "$(+\\infty)+(-\\infty)$ est indéterminée : $x+(-x)=0$, $x^{2}+(-x)\\to+\\infty$ et $x+(-x^{2})\\to-\\infty$, donc le résultat dépend des fonctions.",
+            "b": "$0\\times(+\\infty)$ est indéterminée : $\\frac1x\\times x=1$, $\\frac{1}{x^{2}}\\times x\\to0$ et $\\frac1x\\times x^{2}\\to+\\infty$, trois résultats différents.",
+            "c": "$\\frac{+\\infty}{+\\infty}$ est indéterminée : $\\frac{x}{x}=1$, $\\frac{x^{2}}{x}\\to+\\infty$ et $\\frac{x}{x^{2}}\\to0$, donc le résultat dépend des fonctions.",
+            "d": "$\\frac00$ est indéterminée : quand $x\\to0$, $\\frac{x}{x}=1$, $\\frac{3x}{x}=3$ et $\\frac{x^{2}}{x}\\to0$, donc le résultat dépend des fonctions.",
+            "f": "$\\frac{-\\infty}{+\\infty}$ est de la forme $\\frac\\infty\\infty$ (le signe n'aide pas) : $\\frac{-x}{x}=-1$, $\\frac{-x^{2}}{x}\\to-\\infty$ et $\\frac{-x}{x^{2}}\\to0$, donc indéterminée."
+          },
+          "verify": "limit(x + x**2, x, oo) == oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l2-3-q2",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "medium",
+          "question": "En $+\\infty$, l'expression $\\sqrt{x^{2}+x}-x$ se présente sous la forme :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac00$"
+            },
+            {
+              "id": "b",
+              "text": "$(+\\infty)+(-\\infty)$"
+            },
+            {
+              "id": "c",
+              "text": "$0\\times(+\\infty)$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{\\infty}{\\infty}$"
+            },
+            {
+              "id": "e",
+              "text": "ce n'est pas une forme indéterminée"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{0}{+\\infty}$"
+            }
+          ],
+          "answer": "b",
+          "hint": "Quelle est la limite de $\\sqrt{x^2+x}$ ? Et celle de $-x$ ?",
+          "correction": [
+            "On cherche la limite de chaque morceau de $\\sqrt{x^{2}+x}-x$ quand $x\\to+\\infty$.",
+            "$\\displaystyle\\lim_{x\\to+\\infty}(x^{2}+x)=+\\infty$, donc $\\displaystyle\\lim_{x\\to+\\infty}\\sqrt{x^{2}+x}=+\\infty$.",
+            "$\\displaystyle\\lim_{x\\to+\\infty}(-x)=-\\infty$.",
+            "L'expression est une somme : $\\sqrt{x^{2}+x}+(-x)\\to(+\\infty)+(-\\infty)$.",
+            "Les deux morceaux vont en sens opposés : on ne peut pas conclure directement (on lève la forme avec la quantité conjuguée).",
+            "Donc : $\\boxed{\\text{forme indéterminée } (+\\infty)+(-\\infty)}$"
+          ],
+          "misconceptions": {
+            "a": "La forme $\\frac00$ suppose un quotient avec un numérateur et un dénominateur qui tendent vers $0$ : ici il n'y a pas de quotient, c'est une différence de deux termes qui tendent vers $+\\infty$ et $-\\infty$.",
+            "c": "La forme $0\\times(+\\infty)$ suppose un produit avec un facteur qui tend vers $0$ : ici aucun facteur ne tend vers $0$, on a la somme $\\sqrt{x^{2}+x}\\to+\\infty$ et $-x\\to-\\infty$.",
+            "d": "La forme $\\frac\\infty\\infty$ suppose un quotient : ici l'expression est une différence $\\sqrt{x^{2}+x}-x$, avec $\\sqrt{x^{2}+x}\\to+\\infty$ et $-x\\to-\\infty$.",
+            "e": "C'est bien une forme indéterminée : $\\sqrt{x^{2}+x}\\to+\\infty$ et $-x\\to-\\infty$ donnent $(+\\infty)+(-\\infty)$, dont le résultat dépend des fonctions et demande un calcul supplémentaire.",
+            "f": "La forme $\\frac{0}{+\\infty}$ suppose un quotient avec un numérateur qui tend vers $0$ : ici il n'y a ni quotient ni terme qui tend vers $0$, et d'ailleurs $\\frac{0}{+\\infty}=0$ ne serait pas indéterminée."
+          },
+          "verify": "limit(sqrt(x**2+x), x, oo) == oo and limit(-x, x, oo) == -oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l2-3-q3",
+          "capacites": [
+            "1bac.limites.c2"
+          ],
+          "difficulty": "medium",
+          "question": "En $0$, l'expression $\\dfrac{\\sin x}{x}$ se présente sous la forme :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{\\infty}{\\infty}$"
+            },
+            {
+              "id": "b",
+              "text": "$0\\times(+\\infty)$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac00$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{1}{0}$"
+            },
+            {
+              "id": "e",
+              "text": "ce n'est pas une forme indéterminée"
+            },
+            {
+              "id": "f",
+              "text": "$(+\\infty)+(-\\infty)$"
+            }
+          ],
+          "answer": "c",
+          "hint": "Que valent $\\sin 0$ et le dénominateur en $0$ ?",
+          "correction": [
+            "On étudie séparément le numérateur et le dénominateur en $0$.",
+            "Numérateur : $\\displaystyle\\lim_{x\\to0}\\sin x=\\sin0=0$.",
+            "Dénominateur : $\\displaystyle\\lim_{x\\to0}x=0$.",
+            "On obtient $\\dfrac00$ : numérateur et dénominateur tendent tous deux vers $0$.",
+            "On ne peut pas conclure directement (on utilise une limite usuelle).",
+            "Donc : $\\boxed{\\text{forme indéterminée } \\dfrac00}$"
+          ],
+          "misconceptions": {
+            "a": "La forme $\\frac\\infty\\infty$ demande que numérateur et dénominateur tendent vers l'infini : ici $x\\to0$, donc $\\sin x\\to0$ et $x\\to0$, aucun ne tend vers l'infini.",
+            "b": "La forme $0\\times(+\\infty)$ suppose un produit avec un facteur infini : ici c'est un quotient dont le dénominateur $x$ tend vers $0$ (et non vers $+\\infty$), et le numérateur $\\sin x$ vers $0$.",
+            "d": "La forme $\\frac10$ suppose un numérateur qui tend vers $1$ : ici $\\sin x\\to\\sin0=0$ ; le nombre $1$ est la valeur de la limite usuelle, pas celle du numérateur.",
+            "e": "$\\frac00$ est bien indéterminée : $\\sin x\\to0$ et $x\\to0$, et la limite dépend des deux fonctions (par exemple $\\frac{x}{x}=1$ mais $\\frac{x^{2}}{x}\\to0$).",
+            "f": "La forme $(+\\infty)+(-\\infty)$ suppose une somme dont les termes tendent vers $\\pm\\infty$ : ici c'est un quotient et rien ne tend vers l'infini, on a $\\sin x\\to0$ et $x\\to0$."
+          },
+          "verify": "limit(sin(x), x, 0) == 0 and limit(x, x, 0) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l2-3-q4",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to+\\infty} \\dfrac{1}{x}\\,\\big(3x+\\sqrt{x}\\big)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$0$"
+            },
+            {
+              "id": "b",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$3$"
+            },
+            {
+              "id": "d",
+              "text": "$1$"
+            },
+            {
+              "id": "e",
+              "text": "forme indéterminée, on ne peut pas conclure"
+            },
+            {
+              "id": "f",
+              "text": "$4$"
+            }
+          ],
+          "answer": "c",
+          "hint": "C'est bien une forme $0\\times(+\\infty)$, mais on peut développer : $\\frac{3x}{x}+\\frac{\\sqrt x}{x}$.",
+          "correction": [
+            "Au départ : $\\dfrac1x\\to0$ et $3x+\\sqrt{x}\\to+\\infty$ : c'est la forme $0\\times(+\\infty)$.",
+            "On développe pour lever la forme : $\\dfrac1x\\big(3x+\\sqrt{x}\\big)=\\dfrac{3x}{x}+\\dfrac{\\sqrt{x}}{x}$ $\\quad\\{\\text{distributivité}\\}$",
+            "$=3+\\dfrac{1}{\\sqrt{x}}$ $\\quad\\{\\text{pour } x>0,\\ \\tfrac{\\sqrt{x}}{x}=\\tfrac{1}{\\sqrt{x}}\\}$",
+            "$\\displaystyle\\lim_{x\\to+\\infty}\\sqrt{x}=+\\infty$, donc $\\displaystyle\\lim_{x\\to+\\infty}\\dfrac1{\\sqrt{x}}=0$.",
+            "$3+\\dfrac1{\\sqrt x}\\to3+0=3$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to+\\infty}\\dfrac1x\\big(3x+\\sqrt{x}\\big)=3}$"
+          ],
+          "misconceptions": {
+            "a": "Le résultat $0$ vient de « $\\frac1x\\to0$ donc le produit vaut $0$ » : mais $3x+\\sqrt{x}\\to+\\infty$, et le calcul $\\frac{3x}{x}=3$ montre que le produit ne tend pas vers $0$.",
+            "b": "Le résultat $+\\infty$ ne regarde que le facteur $3x+\\sqrt{x}$ : le facteur $\\frac1x$ tend vers $0$ et le compense, car $\\frac{3x}{x}=3$ et $\\frac{\\sqrt{x}}{x}\\to0$.",
+            "d": "Le résultat $1$ oublie le coefficient $3$ : $\\frac1x\\times3x=3$ (et non $1$), et $\\frac{\\sqrt{x}}{x}=\\frac1{\\sqrt{x}}\\to0$.",
+            "e": "C'est bien au départ une forme $0\\times(+\\infty)$, mais indéterminée ne veut pas dire sans réponse : on développe en $3+\\frac1{\\sqrt{x}}$ qui tend vers $3$.",
+            "f": "Le résultat $4$ additionne les coefficients $3$ et $1$, comme si $\\frac{\\sqrt{x}}{x}\\to1$ : en réalité $\\frac{\\sqrt{x}}{x}=\\frac1{\\sqrt{x}}\\to0$, donc la limite est $3+0=3$."
+          },
+          "verify": "limit((3*x + sqrt(x))/x, x, oo) == 3",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "l2-3-m1",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "title": "Méthode : lever une forme $\\dfrac{\\infty}{\\infty}$ en factorisant",
+          "statement": "Déterminer $\\displaystyle\\lim_{x\\to+\\infty} \\dfrac{4x^{2}-x+1}{2x^{2}+3}$ en factorisant le numérateur et le dénominateur par leur terme de plus haut degré.",
+          "method": [
+            "Reconnaître la forme $\\dfrac{\\infty}{\\infty}$ : numérateur et dénominateur sont des polynômes qui tendent vers $\\pm\\infty$.",
+            "Factoriser le numérateur et le dénominateur par leur terme de plus haut degré.",
+            "Simplifier la puissance de $x$ commune en haut et en bas.",
+            "Utiliser $\\dfrac{1}{x^{n}}\\to0$ pour les termes restants, puis calculer le quotient des constantes."
+          ],
+          "correction": [
+            "$\\displaystyle\\lim_{x\\to+\\infty}(4x^{2}-x+1)=+\\infty$ et $\\displaystyle\\lim_{x\\to+\\infty}(2x^{2}+3)=+\\infty$ : forme $\\dfrac\\infty\\infty$.",
+            "Pour $x\\neq0$ : $\\dfrac{4x^{2}-x+1}{2x^{2}+3}=\\dfrac{x^{2}\\left(4-\\frac1x+\\frac1{x^{2}}\\right)}{x^{2}\\left(2+\\frac{3}{x^{2}}\\right)}$ $\\quad\\{\\text{on factorise par } x^{2}\\}$",
+            "$=\\dfrac{4-\\frac1x+\\frac1{x^{2}}}{2+\\frac{3}{x^{2}}}$ $\\quad\\{\\text{on simplifie par } x^{2}\\}$",
+            "$\\displaystyle\\lim_{x\\to+\\infty}\\dfrac1x=0$ et $\\displaystyle\\lim_{x\\to+\\infty}\\dfrac1{x^{2}}=0$, donc le numérateur tend vers $4$ et le dénominateur vers $2$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{4x^{2}-x+1}{2x^{2}+3}=\\dfrac42=2}$"
+          ],
+          "verify": "limit((4*x**2 - x + 1)/(2*x**2 + 3), x, oo) == 2",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

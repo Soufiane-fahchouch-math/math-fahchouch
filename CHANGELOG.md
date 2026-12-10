@@ -2,6 +2,38 @@
 
 Toutes les modifications notables du projet. Format : date — résumé.
 
+## 2026-12-10
+
+### Chapitre 4 : Limite d'une fonction numérique (brouillons, verrouillé)
+
+78 questions écrites en brouillon : 72 QCM et 6 exercices de méthode, en 6 Parties,
+3 sous-parties chacune. Le chapitre est **verrouillé** (`"locked": true`) : ses fichiers
+de `courses/` sont générés avec **0 question**, il est absent de la recherche et du cache
+hors ligne. Rien n'est envoyé aux élèves tant que le professeur n'a pas approuvé.
+
+Les 6 Parties : limites usuelles et limites latérales ; opérations et formes indéterminées ;
+polynômes et fonctions rationnelles ; fonctions irrationnelles (conjugué, $\sqrt{x^2}=|x|$) ;
+fonctions trigonométriques ; limite et ordre avec la définition en $\varepsilon$.
+Capacités visées : `1bac.limites.c1`, `c2`, `c3`.
+
+Contrôles faits avant de rendre le PDF de relecture :
+- Les 78 réponses recalculées par SymPy (`verify` sur chaque question) : 78/78 d'accord.
+- Une sonde mécanique vérifie qu'il y a une explication par mauvaise option, aucune pour la
+  bonne, que la dernière ligne encadre le résultat, et qu'aucune phrase ne parle d'une autre
+  option que la sienne.
+- Une relecture indépendante des 78 questions a trouvé **10 défauts**, tous corrigés :
+  deux paires d'options qui valaient la même chose écrites différemment (`l3-1-q4`,
+  `l4-3-q1`), une option qui portait la bonne valeur avec une précision parasite
+  (`l5-2-q3`), un contre-exemple qui ne démontrait rien (`l6-3-q4`), deux explications qui
+  oubliaient l'erreur de signe (`l4-3-q4`), un énoncé dont trois options étaient vraies
+  (`l6-3-q2`), un indice écrit avec des équivalents (hors programme), une capacité mal
+  étiquetée (`l2-3-q3`), et un résultat faux dans la banque (`l3-2-q4`, $-12$ au lieu de $12$).
+
+Le polycopié du professeur (Ch09, privé) a servi de référence, pas de source : les questions
+sont nouvelles. Ses 54 limites ont été recalculées par SymPy, sans trouver d'erreur.
+Sa section « détermination graphique » est laissée de côté : elle demande une figure, que
+le site ne sait pas afficher dans une question.
+
 ## 2026-12-09
 
 ### Les semestres disparaissent du site

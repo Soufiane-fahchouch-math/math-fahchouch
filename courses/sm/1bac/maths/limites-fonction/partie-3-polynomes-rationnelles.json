@@ -1,0 +1,44 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-3-polynomes-rationnelles",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "limites-fonction",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 3,
+  "title": "Limites des polynômes et des fonctions rationnelles",
+  "summary": "Après cette Partie, tu sais qu'en $\\pm\\infty$ un polynôme a la limite de son terme de plus haut degré et une fonction rationnelle celle du quotient des termes de plus haut degré, et tu sais lever une forme $\\dfrac00$ en un point par factorisation.",
+  "capacites": [
+    "1bac.limites.c1"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-10"
+  },
+  "paragraphs": [
+    {
+      "id": "l3-1",
+      "number": 1,
+      "title": "Polynômes et rationnelles en $\\pm\\infty$",
+      "exercises": []
+    },
+    {
+      "id": "l3-2",
+      "number": 2,
+      "title": "Forme $\\dfrac00$ en un point : factoriser",
+      "exercises": []
+    },
+    {
+      "id": "l3-3",
+      "number": 3,
+      "title": "Limite infinie en un point : trouver le signe",
+      "exercises": [],
+      "problems": []
+    }
+  ]
+}

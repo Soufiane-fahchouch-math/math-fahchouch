@@ -1,0 +1,748 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-3-polynomes-rationnelles",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "limites-fonction",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 3,
+  "title": "Limites des polynômes et des fonctions rationnelles",
+  "summary": "Après cette Partie, tu sais qu'en $\\pm\\infty$ un polynôme a la limite de son terme de plus haut degré et une fonction rationnelle celle du quotient des termes de plus haut degré, et tu sais lever une forme $\\dfrac00$ en un point par factorisation.",
+  "capacites": [
+    "1bac.limites.c1"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-10"
+  },
+  "paragraphs": [
+    {
+      "id": "l3-1",
+      "number": 1,
+      "title": "Polynômes et rationnelles en $\\pm\\infty$",
+      "exercises": [
+        {
+          "id": "l3-1-q1",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to+\\infty} \\big(-5x^{3}+100x^{2}+7\\big)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$-5$"
+            },
+            {
+              "id": "e",
+              "text": "$7$"
+            },
+            {
+              "id": "f",
+              "text": "forme indéterminée"
+            }
+          ],
+          "answer": "b",
+          "hint": "En $\\pm\\infty$, seul le terme de plus haut degré compte : ici $-5x^3$.",
+          "correction": [
+            "On met en facteur le terme de plus haut degré : $-5x^{3}+100x^{2}+7=x^{3}\\left(-5+\\dfrac{100}{x}+\\dfrac{7}{x^{3}}\\right)$ $\\quad\\{\\text{on factorise par } x^{3}\\}$",
+            "Quand $x\\to+\\infty$ : $\\dfrac{100}{x}\\to0$ et $\\dfrac{7}{x^{3}}\\to0$ $\\quad\\{\\text{limites usuelles}\\}$",
+            "Donc la parenthèse tend vers $-5$.",
+            "Et $x^{3}\\to+\\infty$ $\\quad\\{\\text{limite usuelle}\\}$",
+            "Le produit d'un facteur qui tend vers $+\\infty$ par un facteur qui tend vers $-5<0$ tend vers $-\\infty$ $\\quad\\{\\text{règle des signes}\\}$",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to+\\infty}\\big(-5x^{3}+100x^{2}+7\\big)=-\\infty}$"
+          ],
+          "misconceptions": {
+            "a": "$+\\infty$ oublie le signe du coefficient : $x^{3}\\to+\\infty$ mais il est multiplié par $-5<0$, donc le polynôme tend vers $-\\infty$.",
+            "c": "Le résultat $0$ vient des termes $\\frac{100}{x}$ et $\\frac{7}{x^{3}}$ qui tendent vers $0$, mais ils sont dans la parenthèse : le facteur $x^{3}$ tend vers $+\\infty$, donc le polynôme ne tend pas vers $0$.",
+            "d": "Le nombre $-5$ est le coefficient dominant, pas la limite : il faut encore multiplier par $x^{3}$ qui tend vers $+\\infty$, ce qui donne $-\\infty$.",
+            "e": "Le nombre $7$ est la valeur du polynôme en $0$ (son terme constant), mais ici $x\\to+\\infty$ : c'est le terme de plus haut degré $-5x^{3}$ qui décide.",
+            "f": "Ce n'est pas une forme indéterminée : après factorisation par $x^{3}$ on obtient un produit $x^{3}\\times(-5+\\dots)$ de limite $(+\\infty)\\times(-5)=-\\infty$, sans aucune indétermination."
+          },
+          "verify": "limit(-5*x**3 + 100*x**2 + 7, x, oo) == -oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l3-1-q2",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to+\\infty} \\dfrac{6x^{2}-x}{3x^{2}+5}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac65$"
+            },
+            {
+              "id": "e",
+              "text": "$6$"
+            },
+            {
+              "id": "f",
+              "text": "forme indéterminée"
+            }
+          ],
+          "answer": "a",
+          "hint": "Même degré en haut et en bas : regarde le quotient des coefficients dominants.",
+          "correction": [
+            "Quand $x\\to+\\infty$, on a $\\dfrac{+\\infty}{+\\infty}$ : on factorise par $x^{2}$ en haut et en bas.",
+            "$\\dfrac{6x^{2}-x}{3x^{2}+5}=\\dfrac{x^{2}\\left(6-\\dfrac1x\\right)}{x^{2}\\left(3+\\dfrac{5}{x^{2}}\\right)}$ $\\quad\\{\\text{on factorise par } x^{2}\\}$",
+            "$=\\dfrac{6-\\dfrac1x}{3+\\dfrac{5}{x^{2}}}$ $\\quad\\{\\text{on simplifie par } x^{2}\\neq0\\}$",
+            "Or $\\dfrac1x\\to0$ et $\\dfrac{5}{x^{2}}\\to0$ $\\quad\\{\\text{limites usuelles}\\}$",
+            "Donc le quotient tend vers $\\dfrac{6-0}{3+0}=2$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{6x^{2}-x}{3x^{2}+5}=2}$"
+          ],
+          "misconceptions": {
+            "b": "$0$ n'est correct que si le degré du dénominateur est strictement plus grand ; ici les degrés sont égaux ($2$ et $2$), donc la limite est le quotient des coefficients dominants $\\frac63=2$.",
+            "c": "$+\\infty$ suppose que le numérateur l'emporte sur le dénominateur, mais $6x^{2}$ et $3x^{2}$ ont le même degré : après simplification par $x^{2}$ il reste $\\frac{6}{3}=2$.",
+            "d": "$\\frac65$ mélange le coefficient $6$ du numérateur et la constante $5$ du dénominateur : il faut comparer les termes de plus haut degré, $6x^{2}$ et $3x^{2}$, ce qui donne $\\frac63=2$.",
+            "e": "$6$ est le coefficient dominant du numérateur seul ; on a oublié de diviser par le coefficient dominant $3$ du dénominateur : la limite est $\\frac63=2$.",
+            "f": "La forme $\\frac{\\infty}{\\infty}$ est une forme indéterminée au départ, mais on la lève en factorisant par $x^{2}$ : la limite existe et vaut $2$."
+          },
+          "verify": "limit((6*x**2 - x)/(3*x**2 + 5), x, oo) == 2",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l3-1-q3",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to-\\infty} \\dfrac{2x^{3}-x+4}{5x^{4}+1}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac25$"
+            },
+            {
+              "id": "b",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "e",
+              "text": "$2$"
+            },
+            {
+              "id": "f",
+              "text": "forme indéterminée"
+            }
+          ],
+          "answer": "c",
+          "hint": "Le degré du dénominateur est plus grand : le quotient se comporte comme $\\frac{2x^3}{5x^4}=\\frac{2}{5x}$.",
+          "correction": [
+            "Quand $x\\to-\\infty$, on a $\\dfrac{-\\infty}{+\\infty}$ : on factorise par le terme de plus haut degré en haut et en bas.",
+            "$\\dfrac{2x^{3}-x+4}{5x^{4}+1}=\\dfrac{x^{3}\\left(2-\\dfrac{1}{x^{2}}+\\dfrac{4}{x^{3}}\\right)}{x^{4}\\left(5+\\dfrac{1}{x^{4}}\\right)}$ $\\quad\\{\\text{on factorise par } x^{3} \\text{ et par } x^{4}\\}$",
+            "$=\\dfrac{1}{x}\\times\\dfrac{2-\\dfrac{1}{x^{2}}+\\dfrac{4}{x^{3}}}{5+\\dfrac{1}{x^{4}}}$ $\\quad\\{\\text{on simplifie } \\tfrac{x^{3}}{x^{4}}=\\tfrac1x\\}$",
+            "Quand $x\\to-\\infty$ : $\\dfrac1x\\to0$, et la fraction tend vers $\\dfrac{2}{5}$ $\\quad\\{\\text{limites usuelles}\\}$",
+            "Le produit tend vers $0\\times\\dfrac25=0$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to-\\infty}\\dfrac{2x^{3}-x+4}{5x^{4}+1}=0}$"
+          ],
+          "misconceptions": {
+            "a": "$\\frac25$ est le quotient des coefficients dominants, valable seulement si les degrés sont égaux ; ici $3<4$, il reste un facteur $\\frac1x$ qui tend vers $0$, donc la limite est $0$.",
+            "b": "$-\\infty$ ne retient que le signe de $x^{3}$ (négatif en $-\\infty$) ; il faut aussi tenir compte du $x^{4}$ du dénominateur, plus fort : le quotient se comporte comme $\\frac{2}{5x}$ qui tend vers $0$.",
+            "d": "$+\\infty$ viendrait d'un numérateur plus fort que le dénominateur, mais c'est l'inverse : le degré $4$ du dénominateur dépasse le degré $3$ du numérateur, donc le quotient tend vers $0$.",
+            "e": "$2$ est le coefficient dominant du numérateur seul ; on a oublié que le dénominateur tend aussi vers l'infini et qu'il l'emporte : la limite est $0$.",
+            "f": "La forme $\\frac{\\infty}{\\infty}$ est indéterminée seulement au départ : en factorisant par $x^{3}$ et $x^{4}$ elle est levée et la limite vaut $0$."
+          },
+          "verify": "limit((2*x**3 - x + 4)/(5*x**4 + 1), x, -oo) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l3-1-q4",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to-\\infty} \\dfrac{8x^{5}-3x^{2}}{4x^{3}+x}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2$"
+            },
+            {
+              "id": "b",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "$0$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "f",
+              "text": "forme indéterminée"
+            }
+          ],
+          "answer": "b",
+          "hint": "Le quotient se comporte comme $\\frac{8x^5}{4x^3}=2x^2$. Quel est le signe de $x^2$ ?",
+          "correction": [
+            "Quand $x\\to-\\infty$, on a $\\dfrac{-\\infty}{-\\infty}$ : on factorise par le terme de plus haut degré en haut et en bas.",
+            "$\\dfrac{8x^{5}-3x^{2}}{4x^{3}+x}=\\dfrac{x^{5}\\left(8-\\dfrac{3}{x^{3}}\\right)}{x^{3}\\left(4+\\dfrac{1}{x^{2}}\\right)}$ $\\quad\\{\\text{on factorise par } x^{5} \\text{ et par } x^{3}\\}$",
+            "$=x^{2}\\times\\dfrac{8-\\dfrac{3}{x^{3}}}{4+\\dfrac{1}{x^{2}}}$ $\\quad\\{\\text{on simplifie } \\tfrac{x^{5}}{x^{3}}=x^{2}\\}$",
+            "Quand $x\\to-\\infty$ : $\\dfrac{3}{x^{3}}\\to0$ et $\\dfrac{1}{x^{2}}\\to0$, donc la fraction tend vers $\\dfrac84=2$ $\\quad\\{\\text{limites usuelles}\\}$",
+            "Et $x^{2}\\to+\\infty$ $\\quad\\{\\text{limite usuelle, } x^{2}>0\\}$",
+            "Le produit tend vers $(+\\infty)\\times2=+\\infty$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to-\\infty}\\dfrac{8x^{5}-3x^{2}}{4x^{3}+x}=+\\infty}$"
+          ],
+          "misconceptions": {
+            "a": "$2$ est le quotient $\\frac84$ des coefficients dominants, mais il reste le facteur $x^{2}$ car $\\frac{x^{5}}{x^{3}}=x^{2}$ ; ce facteur tend vers $+\\infty$, donc la limite est $+\\infty$.",
+            "c": "$-\\infty$ vient du signe négatif de $x^{5}$ et $x^{3}$ en $-\\infty$, mais le quotient se comporte comme $2x^{2}$ : les signes des deux puissances impaires se compensent et $x^{2}$ est positif, donc la limite est $+\\infty$.",
+            "d": "$0$ n'est correct que si le dénominateur a le plus grand degré ; ici le numérateur (degré $5$) l'emporte sur le dénominateur (degré $3$), donc le quotient ne tend pas vers $0$.",
+            "e": "Le nombre $\\dfrac12$ renverse le quotient des coefficients : c'est $\\dfrac{4}{8}$ au lieu de $\\dfrac{8}{4}=2$. Et même avec $2$, le compte n'y est pas : après simplification il reste le facteur $x^{2}$, donc le quotient se comporte comme $2x^{2}$, qui tend vers $+\\infty$.",
+            "f": "La forme $\\frac{\\infty}{\\infty}$ est levée par factorisation : le quotient s'écrit $x^{2}\\times\\frac{8-\\dots}{4+\\dots}$ et tend vers $+\\infty$, donc la limite existe."
+          },
+          "verify": "limit((8*x**5 - 3*x**2)/(4*x**3 + x), x, -oo) == oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l3-2",
+      "number": 2,
+      "title": "Forme $\\dfrac00$ en un point : factoriser",
+      "exercises": [
+        {
+          "id": "l3-2-q1",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to4} \\dfrac{x^{2}-16}{x-4}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$0$"
+            },
+            {
+              "id": "b",
+              "text": "$8$"
+            },
+            {
+              "id": "c",
+              "text": "$4$"
+            },
+            {
+              "id": "d",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "e",
+              "text": "$16$"
+            },
+            {
+              "id": "f",
+              "text": "la limite n'existe pas"
+            }
+          ],
+          "answer": "b",
+          "hint": "$x^2-16=(x-4)(x+4)$ : simplifie, puis remplace $x$ par $4$.",
+          "correction": [
+            "En $x=4$ : numérateur $4^{2}-16=0$ et dénominateur $4-4=0$, donc forme $\\dfrac00$.",
+            "On factorise le numérateur : $x^{2}-16=(x-4)(x+4)$ $\\quad\\{\\text{identité remarquable } a^{2}-b^{2}\\}$",
+            "Pour $x\\neq4$ : $\\dfrac{x^{2}-16}{x-4}=\\dfrac{(x-4)(x+4)}{x-4}=x+4$ $\\quad\\{\\text{on simplifie par } x-4\\neq0\\}$",
+            "Quand $x\\to4$ : $x+4\\to8$ $\\quad\\{\\text{on remplace } x \\text{ par } 4\\}$",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to4}\\dfrac{x^{2}-16}{x-4}=8}$"
+          ],
+          "misconceptions": {
+            "a": "$0$ ne regarde que le numérateur qui tend vers $0$ ; le dénominateur tend aussi vers $0$, c'est une forme $\\frac00$ qu'on lève en simplifiant par $x-4$, ce qui donne $x+4\\to8$.",
+            "c": "$4$ est la valeur vers laquelle tend $x$, pas celle du quotient : après simplification le quotient vaut $x+4$, dont la limite est $4+4=8$.",
+            "d": "$+\\infty$ vient d'une division par $0$ sans regarder le numérateur ; ici le numérateur tend aussi vers $0$ et le facteur $x-4$ se simplifie, ce qui donne la limite finie $8$.",
+            "e": "$16$ est la valeur de $x^{2}$ en $4$ : on a remplacé le numérateur sans retrancher $16$ et sans simplifier ; la bonne simplification est $x+4$, qui tend vers $8$.",
+            "f": "La forme $\\frac00$ ne veut pas dire que la limite n'existe pas : elle est indéterminée, et la factorisation par $x-4$ montre que la limite vaut $8$."
+          },
+          "verify": "limit((x**2 - 16)/(x - 4), x, 4) == 8",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l3-2-q2",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to3} \\dfrac{x^{2}-7x+12}{x^{2}-9}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\dfrac16$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac16$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$1$"
+            },
+            {
+              "id": "e",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "f",
+              "text": "la limite n'existe pas"
+            }
+          ],
+          "answer": "a",
+          "hint": "$3$ est racine du numérateur et du dénominateur : factorise les deux par $(x-3)$.",
+          "correction": [
+            "En $x=3$ : numérateur $9-21+12=0$ et dénominateur $9-9=0$, donc forme $\\dfrac00$ : $3$ est racine des deux.",
+            "Numérateur : $x^{2}-7x+12=(x-3)(x-4)$ $\\quad\\{\\text{racines } 3 \\text{ et } 4\\}$",
+            "Dénominateur : $x^{2}-9=(x-3)(x+3)$ $\\quad\\{\\text{identité remarquable}\\}$",
+            "Pour $x\\neq3$ : $\\dfrac{x^{2}-7x+12}{x^{2}-9}=\\dfrac{(x-3)(x-4)}{(x-3)(x+3)}=\\dfrac{x-4}{x+3}$ $\\quad\\{\\text{on simplifie par } x-3\\neq0\\}$",
+            "Quand $x\\to3$ : $\\dfrac{x-4}{x+3}\\to\\dfrac{3-4}{3+3}=-\\dfrac16$ $\\quad\\{\\text{on remplace } x \\text{ par } 3\\}$",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to3}\\dfrac{x^{2}-7x+12}{x^{2}-9}=-\\dfrac16}$"
+          ],
+          "misconceptions": {
+            "b": "$\\frac16$ vient d'une erreur de signe au numérateur : on a calculé $4-3=1$ au lieu de $3-4=-1$ ; la limite de $\\frac{x-4}{x+3}$ est $\\frac{-1}{6}$.",
+            "c": "$0$ ne regarde que le numérateur qui s'annule en $3$ ; le dénominateur s'annule aussi, donc il faut simplifier par $x-3$ et on obtient $\\frac{x-4}{x+3}\\to-\\frac16$.",
+            "d": "$1$ vient d'une simplification interdite : on a barré les $x^{2}$ du haut et du bas, ce qui n'est pas permis dans une somme ; il reste alors $\\frac{-7x+12}{-9}$, qui vaut $1$ en $x=3$. Il faut factoriser : $\\frac{x-4}{x+3}\\to-\\frac16$.",
+            "e": "$+\\infty$ vient d'une division par $0$, mais le facteur $x-3$ qui s'annule au dénominateur s'annule aussi au numérateur et se simplifie : il reste $\\frac{x-4}{x+3}$, de limite finie $-\\frac16$.",
+            "f": "La forme $\\frac00$ n'interdit pas l'existence de la limite : en factorisant par $x-3$ on obtient $\\frac{x-4}{x+3}$ qui a pour limite $-\\frac16$ en $3$."
+          },
+          "verify": "limit((x**2 - 7*x + 12)/(x**2 - 9), x, 3) == Rational(-1, 6)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l3-2-q3",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to1} \\dfrac{x^{3}-1}{x^{2}-1}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac32$"
+            },
+            {
+              "id": "b",
+              "text": "$1$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac23$"
+            },
+            {
+              "id": "e",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "f",
+              "text": "$3$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$x^3-1=(x-1)(x^2+x+1)$ et $x^2-1=(x-1)(x+1)$.",
+          "correction": [
+            "En $x=1$ : numérateur $1-1=0$ et dénominateur $1-1=0$, donc forme $\\dfrac00$.",
+            "Numérateur : $x^{3}-1=(x-1)(x^{2}+x+1)$ $\\quad\\{\\text{identité } a^{3}-b^{3}\\}$",
+            "Dénominateur : $x^{2}-1=(x-1)(x+1)$ $\\quad\\{\\text{identité remarquable}\\}$",
+            "Pour $x\\neq1$ : $\\dfrac{x^{3}-1}{x^{2}-1}=\\dfrac{(x-1)(x^{2}+x+1)}{(x-1)(x+1)}=\\dfrac{x^{2}+x+1}{x+1}$ $\\quad\\{\\text{on simplifie par } x-1\\neq0\\}$",
+            "Quand $x\\to1$ : $\\dfrac{x^{2}+x+1}{x+1}\\to\\dfrac{1+1+1}{1+1}=\\dfrac32$ $\\quad\\{\\text{on remplace } x \\text{ par } 1\\}$",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to1}\\dfrac{x^{3}-1}{x^{2}-1}=\\dfrac32}$"
+          ],
+          "misconceptions": {
+            "b": "$1$ est le quotient des coefficients dominants $\\frac11$, règle valable en $\\pm\\infty$ et non en $1$ ; ici on factorise par $x-1$ et on obtient $\\frac{x^{2}+x+1}{x+1}\\to\\frac32$.",
+            "c": "$0$ ne regarde que le numérateur qui tend vers $0$ ; le dénominateur tend aussi vers $0$, il faut simplifier par $x-1$ et on obtient $\\frac32$.",
+            "d": "$\\frac23$ est l'inverse de la bonne valeur : le numérateur simplifié $x^{2}+x+1$ vaut $3$ en $1$ et le dénominateur simplifié $x+1$ vaut $2$, donc la limite est $\\frac32$.",
+            "e": "$+\\infty$ vient d'une division par $0$, mais le facteur $x-1$ du dénominateur se simplifie avec celui du numérateur : il reste $\\frac{x^{2}+x+1}{x+1}$, de limite finie $\\frac32$.",
+            "f": "$3$ est la valeur du numérateur simplifié $x^{2}+x+1$ en $1$ ; on a oublié de diviser par le dénominateur simplifié $x+1$, qui vaut $2$ : la limite est $\\frac32$."
+          },
+          "verify": "limit((x**3 - 1)/(x**2 - 1), x, 1) == Rational(3, 2)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l3-2-q4",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to-2} \\dfrac{x^{3}+8}{x^{2}+5x+6}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$12$"
+            },
+            {
+              "id": "b",
+              "text": "$-12$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$4$"
+            },
+            {
+              "id": "e",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "f",
+              "text": "la limite n'existe pas"
+            }
+          ],
+          "answer": "a",
+          "hint": "$x^3+8=(x+2)(x^2-2x+4)$ et $x^2+5x+6=(x+2)(x+3)$.",
+          "correction": [
+            "En $x=-2$ : numérateur $-8+8=0$ et dénominateur $4-10+6=0$, donc forme $\\dfrac00$ : $-2$ est racine des deux.",
+            "Numérateur : $x^{3}+8=(x+2)(x^{2}-2x+4)$ $\\quad\\{\\text{identité } a^{3}+b^{3}\\}$",
+            "Dénominateur : $x^{2}+5x+6=(x+2)(x+3)$ $\\quad\\{\\text{racines } -2 \\text{ et } -3\\}$",
+            "Pour $x\\neq-2$ : $\\dfrac{x^{3}+8}{x^{2}+5x+6}=\\dfrac{x^{2}-2x+4}{x+3}$ $\\quad\\{\\text{on simplifie par } x+2\\neq0\\}$",
+            "Quand $x\\to-2$ : $x^{2}-2x+4\\to4+4+4=12$ et $x+3\\to1$ $\\quad\\{\\text{on remplace } x \\text{ par } -2\\}$",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to-2}\\dfrac{x^{3}+8}{x^{2}+5x+6}=12}$"
+          ],
+          "misconceptions": {
+            "b": "$-12$ vient d'une erreur de signe au dénominateur : $x+3$ vaut $-2+3=1$ en $x=-2$, pas $-1$ ; la limite est $\\frac{12}{1}=12$.",
+            "c": "$0$ ne regarde que le numérateur qui s'annule en $-2$ ; le dénominateur s'annule aussi, il faut simplifier par $x+2$ et on obtient $\\frac{12}{1}=12$.",
+            "d": "$4$ vient d'un signe oublié dans $x^{2}-2x+4$ : en $x=-2$ on a $-2x=+4$ (et non $-4$), donc $4+4+4=12$ et non $4-4+4=4$.",
+            "e": "$+\\infty$ vient d'une division par $0$, mais le facteur $x+2$ qui s'annule au dénominateur se simplifie avec le numérateur : il reste $\\frac{x^{2}-2x+4}{x+3}$, de limite finie $12$.",
+            "f": "La forme $\\frac00$ n'interdit pas l'existence de la limite : après factorisation par $x+2$ on obtient $\\frac{x^{2}-2x+4}{x+3}\\to12$."
+          },
+          "verify": "limit((x**3 + 8)/(x**2 + 5*x + 6), x, -2) == 12",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l3-3",
+      "number": 3,
+      "title": "Limite infinie en un point : trouver le signe",
+      "exercises": [
+        {
+          "id": "l3-3-q1",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to5^{+}} \\dfrac{x^{2}}{x-5}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$25$"
+            },
+            {
+              "id": "e",
+              "text": "$5$"
+            },
+            {
+              "id": "f",
+              "text": "la limite n'existe pas"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le numérateur tend vers $25>0$ et le dénominateur vers $0^{+}$.",
+          "correction": [
+            "Quand $x\\to5^{+}$ : le numérateur $x^{2}\\to25>0$.",
+            "Le dénominateur $x-5\\to0$ et, pour $x>5$, $x-5>0$ : il tend vers $0^{+}$.",
+            "Tableau de signes pour $x$ juste après $5$ : $x^{2}$ est $+$ ; $x-5$ est $+$ ; donc le quotient est $\\dfrac{+}{+}=+$ $\\quad\\{\\text{règle des signes}\\}$",
+            "Le numérateur tend vers un nombre strictement positif et le dénominateur vers $0^{+}$ : le quotient tend vers $+\\infty$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to5^{+}}\\dfrac{x^{2}}{x-5}=+\\infty}$"
+          ],
+          "misconceptions": {
+            "b": "$-\\infty$ suppose que $x-5$ est négatif ; or $x\\to5^{+}$ signifie $x>5$, donc $x-5\\to0^{+}$ et le quotient $\\frac{25}{0^{+}}$ tend vers $+\\infty$.",
+            "c": "$0$ traite le dénominateur qui tend vers $0$ comme s'il était au numérateur ; un dénominateur qui tend vers $0$ rend le quotient très grand en valeur absolue, donc la limite est infinie ($+\\infty$ ici).",
+            "d": "$25$ est la valeur du numérateur $x^{2}$ en $5$ ; on a oublié le dénominateur qui tend vers $0^{+}$, ce qui fait tendre le quotient vers $+\\infty$.",
+            "e": "$5$ est la valeur vers laquelle tend $x$, pas la limite du quotient : le numérateur tend vers $25$ et le dénominateur vers $0^{+}$, donc la limite est $+\\infty$.",
+            "f": "La limite à droite existe : sur $x>5$ le signe de $x-5$ est constant ($+$), le quotient est positif et tend vers $+\\infty$ ; seule la limite en $5$ des deux côtés n'existerait pas."
+          },
+          "verify": "limit(x**2/(x - 5), x, 5, '+') == oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l3-3-q2",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to(-3)^{-}} \\dfrac{x-1}{x+3}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$-4$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac43$"
+            },
+            {
+              "id": "f",
+              "text": "la limite n'existe pas"
+            }
+          ],
+          "answer": "b",
+          "hint": "Numérateur $\\to-4<0$ ; pour $x<-3$, $x+3$ tend vers $0^{-}$. Un négatif divisé par un négatif…",
+          "correction": [
+            "Quand $x\\to(-3)^{-}$ : le numérateur $x-1\\to-4<0$.",
+            "Pour $x<-3$ : $x+3<0$, donc $x+3\\to0^{-}$.",
+            "Tableau de signes pour $x$ juste avant $-3$ : $x-1$ est $-$ ; $x+3$ est $-$ ; donc le quotient est $\\dfrac{-}{-}=+$ $\\quad\\{\\text{règle des signes}\\}$",
+            "Le numérateur tend vers un nombre strictement négatif et le dénominateur vers $0^{-}$ : le quotient est positif et sa valeur absolue grandit, il tend vers $+\\infty$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to(-3)^{-}}\\dfrac{x-1}{x+3}=+\\infty}$"
+          ],
+          "misconceptions": {
+            "a": "$-\\infty$ ne retient que le signe négatif du numérateur ; le dénominateur $x+3$ est aussi négatif à gauche de $-3$, et $\\frac{-}{-}=+$, donc la limite est $+\\infty$.",
+            "c": "$0$ prend le dénominateur qui tend vers $0$ pour un numérateur ; au contraire un dénominateur proche de $0$ rend le quotient très grand en valeur absolue, d'où une limite infinie ($+\\infty$ ici).",
+            "d": "$-4$ est la valeur du numérateur $x-1$ en $-3$ ; on a oublié le dénominateur $x+3\\to0^{-}$, qui fait tendre le quotient vers $+\\infty$.",
+            "e": "$\\frac43$ vient d'un dénominateur calculé sans le $+3$ : on a pris $\\frac{-4}{-3}$, alors que $x+3$ vaut $0$ en $-3$ ; le quotient $\\frac{-4}{0^{-}}$ tend vers $+\\infty$.",
+            "f": "La limite à gauche existe : pour $x<-3$ le signe de $x+3$ est constant ($-$), donc le quotient est positif et tend vers $+\\infty$."
+          },
+          "verify": "limit((x - 1)/(x + 3), x, -3, '-') == oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l3-3-q3",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to1^{+}} \\dfrac{2x}{x^{2}-3x+2}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$2$"
+            },
+            {
+              "id": "e",
+              "text": "$-2$"
+            },
+            {
+              "id": "f",
+              "text": "la limite n'existe pas"
+            }
+          ],
+          "answer": "b",
+          "hint": "$x^2-3x+2=(x-1)(x-2)$. Pour $x$ juste après $1$ : $x-1>0$ et $x-2<0$.",
+          "correction": [
+            "On factorise le dénominateur : $x^{2}-3x+2=(x-1)(x-2)$ $\\quad\\{\\text{racines } 1 \\text{ et } 2\\}$",
+            "Quand $x\\to1^{+}$ : le numérateur $2x\\to2>0$.",
+            "Tableau de signes pour $x$ juste après $1$ : $x-1$ est $+$ (il tend vers $0^{+}$) ; $x-2$ est $-$ (il tend vers $-1$) ; donc $(x-1)(x-2)$ est $+\\times-=-$, c'est-à-dire $0^{-}$.",
+            "Le quotient est $\\dfrac{2x}{(x-1)(x-2)}=\\dfrac{+}{-}=-$ $\\quad\\{\\text{règle des signes}\\}$",
+            "Le numérateur tend vers $2>0$ et le dénominateur vers $0^{-}$ : le quotient tend vers $-\\infty$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to1^{+}}\\dfrac{2x}{x^{2}-3x+2}=-\\infty}$"
+          ],
+          "misconceptions": {
+            "a": "$+\\infty$ vient d'un dénominateur pris positif ; or en $x\\to1^{+}$, $x-1>0$ mais $x-2<0$, donc $(x-1)(x-2)$ tend vers $0^{-}$ et le quotient $\\frac{2}{0^{-}}$ tend vers $-\\infty$.",
+            "c": "$0$ prend le dénominateur qui tend vers $0$ pour un numérateur ; au contraire un dénominateur proche de $0$ rend le quotient très grand en valeur absolue, donc la limite est infinie ($-\\infty$ ici).",
+            "d": "$2$ est la valeur du numérateur $2x$ en $1$ ; on a oublié le dénominateur qui tend vers $0^{-}$, ce qui fait tendre le quotient vers $-\\infty$.",
+            "e": "$-2$ vient d'avoir oublié le facteur $x-1$ qui s'annule : on a calculé $\\frac{2}{x-2}=\\frac{2}{-1}$ ; mais $x-1\\to0^{+}$ reste au dénominateur et le quotient tend vers $-\\infty$.",
+            "f": "La limite à droite existe : pour $x>1$ proche de $1$, $x-1>0$ et $x-2<0$ gardent un signe constant, donc le quotient reste négatif et tend vers $-\\infty$."
+          },
+          "verify": "limit(2*x/(x**2 - 3*x + 2), x, 1, '+') == -oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l3-3-q4",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f(x)=\\dfrac{x+4}{x^{2}}$. Que peut-on dire de $f$ en $0$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\displaystyle\\lim_{x\\to0} f(x)=+\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "$\\displaystyle\\lim_{x\\to0} f(x)=-\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$f$ n'admet pas de limite en $0$"
+            },
+            {
+              "id": "d",
+              "text": "$\\displaystyle\\lim_{x\\to0} f(x)=0$"
+            },
+            {
+              "id": "e",
+              "text": "$\\displaystyle\\lim_{x\\to0} f(x)=4$"
+            },
+            {
+              "id": "f",
+              "text": "$\\displaystyle\\lim_{x\\to0} f(x)=+\\infty$ à droite seulement"
+            }
+          ],
+          "answer": "a",
+          "hint": "$x^2>0$ des deux côtés de $0$, et le numérateur tend vers $4>0$.",
+          "correction": [
+            "En $0$ : le numérateur $x+4\\to4>0$ et le dénominateur $x^{2}\\to0$.",
+            "Tableau de signes pour $x$ proche de $0$ : $x+4$ est $+$ ; $x^{2}$ est $+$ des deux côtés de $0$ (un carré est positif) ; donc le quotient est $\\dfrac{+}{+}=+$ $\\quad\\{\\text{règle des signes}\\}$",
+            "Donc $x^{2}\\to0^{+}$ aussi bien pour $x\\to0^{+}$ que pour $x\\to0^{-}$.",
+            "Limite à droite : $\\dfrac{4}{0^{+}}=+\\infty$ ; limite à gauche : $\\dfrac{4}{0^{+}}=+\\infty$.",
+            "Les deux limites sont égales, donc $f$ a une limite en $0$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to0}\\dfrac{x+4}{x^{2}}=+\\infty}$"
+          ],
+          "misconceptions": {
+            "b": "$-\\infty$ suppose que $x^{2}$ est négatif à gauche de $0$ ; mais un carré est toujours positif, donc $x^{2}\\to0^{+}$ et $\\frac{4}{0^{+}}$ tend vers $+\\infty$ des deux côtés.",
+            "c": "Il y aurait une limite à gauche différente de la limite à droite si le dénominateur changeait de signe, comme $x$ ; mais $x^{2}$ reste positif, donc les deux limites valent $+\\infty$ et $f$ a une limite en $0$.",
+            "d": "$0$ prend le dénominateur qui tend vers $0$ pour un numérateur ; au contraire un dénominateur proche de $0$ rend le quotient très grand, donc la limite est $+\\infty$.",
+            "e": "$4$ est la valeur du numérateur $x+4$ en $0$ ; on a oublié le dénominateur $x^{2}\\to0^{+}$, qui fait tendre le quotient vers $+\\infty$.",
+            "f": "La limite à gauche existe aussi : pour $x<0$, $x^{2}>0$ encore, donc $\\frac{x+4}{x^{2}}\\to\\frac{4}{0^{+}}=+\\infty$ ; la limite vaut $+\\infty$ des deux côtés, pas seulement à droite."
+          },
+          "verify": "limit((x + 4)/x**2, x, 0, '+') == oo and limit((x + 4)/x**2, x, 0, '-') == oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "l3-3-m1",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "title": "Méthode : étudier une fonction rationnelle aux bornes de son domaine",
+          "statement": "Soit $f$ la fonction définie par $f(x)=\\dfrac{3x-1}{x^{2}-4}$.\n1) Déterminer le domaine de définition $D_f$ de $f$.\n2) Calculer $\\displaystyle\\lim_{x\\to+\\infty} f(x)$ et $\\displaystyle\\lim_{x\\to-\\infty} f(x)$.\n3) Calculer les limites de $f$ à droite et à gauche de $2$, puis de $-2$.",
+          "method": [
+            "Domaine : on exclut les valeurs qui annulent le dénominateur, donc on résout dénominateur $=0$.",
+            "Limites en $\\pm\\infty$ : on met en facteur le terme de plus haut degré en haut et en bas, ou on compare les degrés.",
+            "Limites en un point qui annule le dénominateur : on factorise le dénominateur et on cherche le signe de chaque facteur.",
+            "Tableau de signes autour du point : numérateur, chaque facteur du dénominateur, puis le quotient avec la notation $0^{+}$ ou $0^{-}$.",
+            "On conclut à droite et à gauche séparément : $\\dfrac{\\text{nombre}}{0^{\\pm}}$ donne $+\\infty$ ou $-\\infty$ selon la règle des signes."
+          ],
+          "correction": [
+            "1) $f(x)$ existe si et seulement si $x^{2}-4\\neq0$, c'est-à-dire $x\\neq2$ et $x\\neq-2$ $\\quad\\{x^{2}-4=(x-2)(x+2)\\}$",
+            "Donc $D_f=\\mathbb{R}\\setminus\\{-2,2\\}$.",
+            "2) $f(x)=\\dfrac{x\\left(3-\\dfrac1x\\right)}{x^{2}\\left(1-\\dfrac{4}{x^{2}}\\right)}=\\dfrac1x\\times\\dfrac{3-\\dfrac1x}{1-\\dfrac{4}{x^{2}}}$ $\\quad\\{\\text{on factorise par } x \\text{ et par } x^{2}\\}$",
+            "Quand $x\\to\\pm\\infty$ : $\\dfrac1x\\to0$ et la fraction tend vers $\\dfrac31=3$, donc $\\displaystyle\\lim_{x\\to+\\infty}f(x)=0$ et $\\displaystyle\\lim_{x\\to-\\infty}f(x)=0$.",
+            "3) En $2$ : le numérateur $3x-1\\to5>0$ et $x+2\\to4>0$ ; le signe vient de $x-2$. Pour $x>2$ : $x-2\\to0^{+}$, le dénominateur $(x-2)(x+2)\\to0^{+}$ et $\\displaystyle\\lim_{x\\to2^{+}}f(x)=+\\infty$ ; pour $x<2$ : $x-2\\to0^{-}$, le dénominateur $\\to0^{-}$ et $\\displaystyle\\lim_{x\\to2^{-}}f(x)=-\\infty$.",
+            "En $-2$ : le numérateur $3x-1\\to-7<0$ et $x-2\\to-4<0$ ; le signe vient de $x+2$. Pour $x>-2$ : $x+2\\to0^{+}$, le dénominateur $\\to0^{-}$ (car $+\\times-$), et $\\dfrac{-7}{0^{-}}$ donne $\\displaystyle\\lim_{x\\to(-2)^{+}}f(x)=+\\infty$.",
+            "Pour $x<-2$ : $x+2\\to0^{-}$, le dénominateur $\\to0^{+}$ (car $-\\times-$), et $\\dfrac{-7}{0^{+}}$ donne $\\displaystyle\\lim_{x\\to(-2)^{-}}f(x)=-\\infty$.",
+            "Donc : $\\boxed{D_f=\\mathbb{R}\\setminus\\{-2,2\\},\\ \\displaystyle\\lim_{\\pm\\infty}f=0,\\ \\lim_{2^{+}}f=+\\infty,\\ \\lim_{2^{-}}f=-\\infty,\\ \\lim_{(-2)^{+}}f=+\\infty,\\ \\lim_{(-2)^{-}}f=-\\infty}$"
+          ],
+          "verify": "limit((3*x-1)/(x**2-4), x, oo) == 0 and limit((3*x-1)/(x**2-4), x, 2, '+') == oo and limit((3*x-1)/(x**2-4), x, 2, '-') == -oo and limit((3*x-1)/(x**2-4), x, -2, '+') == oo and limit((3*x-1)/(x**2-4), x, -2, '-') == -oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

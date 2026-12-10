@@ -1,0 +1,44 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-2-operations-formes-indeterminees",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "limites-fonction",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 2,
+  "title": "Opérations sur les limites et formes indéterminées",
+  "summary": "Après cette Partie, tu sais additionner, multiplier et diviser des limites, tu reconnais les quatre formes indéterminées $(+\\infty)+(-\\infty)$, $0\\times(\\pm\\infty)$, $\\dfrac{\\infty}{\\infty}$ et $\\dfrac00$, et tu sais lire la notation $0^{+}$ et $0^{-}$ pour trouver le signe d'un quotient.",
+  "capacites": [
+    "1bac.limites.c1"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-10"
+  },
+  "paragraphs": [
+    {
+      "id": "l2-1",
+      "number": 1,
+      "title": "Somme et produit",
+      "exercises": []
+    },
+    {
+      "id": "l2-2",
+      "number": 2,
+      "title": "Quotient : la notation $0^{+}$ et $0^{-}$",
+      "exercises": []
+    },
+    {
+      "id": "l2-3",
+      "number": 3,
+      "title": "Reconnaître une forme indéterminée",
+      "exercises": [],
+      "problems": []
+    }
+  ]
+}

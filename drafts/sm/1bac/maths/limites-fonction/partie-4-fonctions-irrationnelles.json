@@ -1,0 +1,760 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-4-fonctions-irrationnelles",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "limites-fonction",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 4,
+  "title": "Limites des fonctions irrationnelles",
+  "summary": "Après cette Partie, tu sais lever une forme $\\dfrac00$ ou $(+\\infty)-(+\\infty)$ en multipliant par la quantité conjuguée, et tu n'oublies plus que $\\sqrt{x^{2}}=|x|$, donc que $\\sqrt{x^{2}}=-x$ quand $x<0$.",
+  "capacites": [
+    "1bac.limites.c1"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-10"
+  },
+  "paragraphs": [
+    {
+      "id": "l4-1",
+      "number": 1,
+      "title": "Le conjugué pour lever une forme $\\dfrac00$",
+      "exercises": [
+        {
+          "id": "l4-1-q1",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to0} \\dfrac{\\sqrt{x+9}-3}{x}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac16$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac13$"
+            },
+            {
+              "id": "d",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "e",
+              "text": "$3$"
+            },
+            {
+              "id": "f",
+              "text": "la limite n'existe pas"
+            }
+          ],
+          "answer": "a",
+          "hint": "Multiplie en haut et en bas par $\\sqrt{x+9}+3$ : le numérateur devient $(x+9)-9=x$.",
+          "correction": [
+            "En $x=0$ : $\\sqrt{0+9}-3=0$ et le dénominateur vaut $0$ : forme $\\dfrac00$.",
+            "On multiplie en haut et en bas par $\\sqrt{x+9}+3$ $\\quad\\{\\text{il vaut au moins } 3 \\text{ : il ne s'annule pas près de } 0\\}$",
+            "$\\dfrac{\\sqrt{x+9}-3}{x}=\\dfrac{\\big(\\sqrt{x+9}-3\\big)\\big(\\sqrt{x+9}+3\\big)}{x\\big(\\sqrt{x+9}+3\\big)}$",
+            "$=\\dfrac{(x+9)-9}{x\\big(\\sqrt{x+9}+3\\big)}$ $\\quad\\{(a-b)(a+b)=a^{2}-b^{2}\\}$",
+            "$=\\dfrac{x}{x\\big(\\sqrt{x+9}+3\\big)}=\\dfrac{1}{\\sqrt{x+9}+3}$ $\\quad\\{\\text{on simplifie par } x\\neq0\\}$",
+            "Quand $x\\to0$ : $\\sqrt{x+9}+3\\to3+3=6$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to0}\\dfrac{\\sqrt{x+9}-3}{x}=\\dfrac16}$"
+          ],
+          "misconceptions": {
+            "b": "$0$ : on remplace $x$ par $0$ seulement au numérateur ($\\sqrt9-3=0$) en oubliant que le dénominateur vaut aussi $0$ ; c'est une forme $\\dfrac00$, qui ne vaut pas $0$ automatiquement, et la limite est $\\dfrac16$.",
+            "c": "$\\dfrac13$ : on remplace le conjugué $\\sqrt{x+9}+3$ par $3$ au lieu de $3+3=6$ ; le dénominateur final vaut $6$, d'où $\\dfrac16$.",
+            "d": "$+\\infty$ : on voit que le dénominateur tend vers $0$ et on conclut à une limite infinie, mais le numérateur tend aussi vers $0$ ; c'est une forme $\\dfrac00$ qu'on lève avec le conjugué, et on trouve $\\dfrac16$.",
+            "e": "$3$ : c'est la valeur de $\\sqrt{0+9}$, pas celle du quotient ; après simplification le quotient devient $\\dfrac{1}{\\sqrt{x+9}+3}$, qui tend vers $\\dfrac16$.",
+            "f": "La forme $\\dfrac00$ est indéterminée, ce qui ne veut pas dire que la limite n'existe pas : le conjugué la lève et donne la limite $\\dfrac16$."
+          },
+          "verify": "limit((sqrt(x + 9) - 3)/x, x, 0) == Rational(1, 6)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l4-1-q2",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to2} \\dfrac{\\sqrt{3x-2}-2}{x-2}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac34$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac32$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$3$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac14$"
+            },
+            {
+              "id": "f",
+              "text": "la limite n'existe pas"
+            }
+          ],
+          "answer": "a",
+          "hint": "Conjugué $\\sqrt{3x-2}+2$ : le numérateur devient $(3x-2)-4=3(x-2)$.",
+          "correction": [
+            "En $x=2$ : $\\sqrt{3\\times2-2}-2=0$ et $x-2=0$ : forme $\\dfrac00$.",
+            "On multiplie en haut et en bas par $\\sqrt{3x-2}+2$ $\\quad\\{\\text{il vaut au moins } 2 \\text{ : il ne s'annule pas près de } 2\\}$",
+            "$\\dfrac{\\sqrt{3x-2}-2}{x-2}=\\dfrac{\\big(\\sqrt{3x-2}-2\\big)\\big(\\sqrt{3x-2}+2\\big)}{(x-2)\\big(\\sqrt{3x-2}+2\\big)}$",
+            "$=\\dfrac{(3x-2)-4}{(x-2)\\big(\\sqrt{3x-2}+2\\big)}$ $\\quad\\{(a-b)(a+b)=a^{2}-b^{2}\\}$",
+            "$=\\dfrac{3(x-2)}{(x-2)\\big(\\sqrt{3x-2}+2\\big)}=\\dfrac{3}{\\sqrt{3x-2}+2}$ $\\quad\\{\\text{on simplifie par } x-2\\neq0\\}$",
+            "Quand $x\\to2$ : $\\sqrt{3x-2}+2\\to2+2=4$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to2}\\dfrac{\\sqrt{3x-2}-2}{x-2}=\\dfrac34}$"
+          ],
+          "misconceptions": {
+            "b": "$\\dfrac32$ : on traite le conjugué $\\sqrt{3x-2}+2$ comme s'il valait $2$ en $x=2$ ; en réalité il tend vers $2+2=4$, d'où $\\dfrac34$.",
+            "c": "$0$ : on remplace $x$ par $2$ seulement au numérateur, qui vaut $0$, en oubliant que le dénominateur vaut aussi $0$ ; c'est une forme $\\dfrac00$ et la limite est $\\dfrac34$.",
+            "d": "$3$ : on simplifie par $x-2$ et on garde le $3$ du numérateur $3(x-2)$ en oubliant le facteur $\\dfrac{1}{\\sqrt{3x-2}+2}$ qui reste, et qui tend vers $\\dfrac14$.",
+            "e": "$\\dfrac14$ : on écrit $(3x-2)-4=x-2$, alors que $(3x-2)-4=3x-6=3(x-2)$ ; il reste donc un facteur $3$ et la limite est $\\dfrac34$.",
+            "f": "La forme $\\dfrac00$ est indéterminée, ce qui ne veut pas dire que la limite n'existe pas : le conjugué la lève et donne la limite $\\dfrac34$."
+          },
+          "verify": "limit((sqrt(3*x - 2) - 2)/(x - 2), x, 2) == Rational(3, 4)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l4-1-q3",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to0} \\dfrac{\\sqrt{1+3x}-\\sqrt{1-3x}}{x}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "$6$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac32$"
+            },
+            {
+              "id": "e",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "f",
+              "text": "$1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Conjugué $\\sqrt{1+3x}+\\sqrt{1-3x}$ : le numérateur devient $(1+3x)-(1-3x)=6x$.",
+          "correction": [
+            "En $x=0$ : $\\sqrt1-\\sqrt1=0$ et le dénominateur vaut $0$ : forme $\\dfrac00$.",
+            "On multiplie en haut et en bas par $\\sqrt{1+3x}+\\sqrt{1-3x}$ $\\quad\\{\\text{il tend vers } 2\\neq0\\text{, donc il ne s'annule pas près de } 0\\}$",
+            "$\\dfrac{\\sqrt{1+3x}-\\sqrt{1-3x}}{x}=\\dfrac{\\big(\\sqrt{1+3x}-\\sqrt{1-3x}\\big)\\big(\\sqrt{1+3x}+\\sqrt{1-3x}\\big)}{x\\big(\\sqrt{1+3x}+\\sqrt{1-3x}\\big)}$",
+            "$=\\dfrac{(1+3x)-(1-3x)}{x\\big(\\sqrt{1+3x}+\\sqrt{1-3x}\\big)}$ $\\quad\\{(a-b)(a+b)=a^{2}-b^{2}\\}$",
+            "$=\\dfrac{6x}{x\\big(\\sqrt{1+3x}+\\sqrt{1-3x}\\big)}=\\dfrac{6}{\\sqrt{1+3x}+\\sqrt{1-3x}}$ $\\quad\\{\\text{on simplifie par } x\\neq0\\}$",
+            "Quand $x\\to0$ : $\\sqrt{1+3x}+\\sqrt{1-3x}\\to1+1=2$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to0}\\dfrac{\\sqrt{1+3x}-\\sqrt{1-3x}}{x}=\\dfrac62=3}$"
+          ],
+          "misconceptions": {
+            "b": "$0$ : le numérateur tend vers $\\sqrt1-\\sqrt1=0$, mais le dénominateur tend aussi vers $0$ ; c'est une forme $\\dfrac00$ qui ne vaut pas $0$ d'office, et la limite est $3$.",
+            "c": "$6$ : on simplifie $\\dfrac{6x}{x}=6$ mais on oublie le conjugué resté au dénominateur, qui tend vers $\\sqrt1+\\sqrt1=2$ ; il faut $\\dfrac62=3$.",
+            "d": "$\\dfrac32$ : on calcule $(1+3x)-(1-3x)=3x$ en oubliant que le signe moins change $-3x$ en $+3x$ ; la bonne différence est $6x$, d'où $\\dfrac62=3$.",
+            "e": "$+\\infty$ : on voit le dénominateur tendre vers $0$ et on conclut à une limite infinie, alors que le numérateur tend aussi vers $0$ ; le conjugué lève cette forme $\\dfrac00$ et donne $3$.",
+            "f": "$1$ : c'est la valeur de $\\sqrt{1+3\\times0}$, pas celle du quotient ; il s'agit d'une forme $\\dfrac00$ à lever avec le conjugué, ce qui donne $3$."
+          },
+          "verify": "limit((sqrt(1 + 3*x) - sqrt(1 - 3*x))/x, x, 0) == 3",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l4-1-q4",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to5} \\dfrac{x-5}{\\sqrt{x+4}-3}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$6$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac16$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$3$"
+            },
+            {
+              "id": "e",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "f",
+              "text": "la limite n'existe pas"
+            }
+          ],
+          "answer": "a",
+          "hint": "Ici le conjugué est au dénominateur : multiplie en haut et en bas par $\\sqrt{x+4}+3$.",
+          "correction": [
+            "En $x=5$ : $x-5=0$ et $\\sqrt{5+4}-3=0$ : forme $\\dfrac00$.",
+            "On multiplie en haut et en bas par $\\sqrt{x+4}+3$ $\\quad\\{\\text{il vaut au moins } 3 \\text{ : il ne s'annule pas près de } 5\\}$",
+            "$\\dfrac{x-5}{\\sqrt{x+4}-3}=\\dfrac{(x-5)\\big(\\sqrt{x+4}+3\\big)}{\\big(\\sqrt{x+4}-3\\big)\\big(\\sqrt{x+4}+3\\big)}$",
+            "$=\\dfrac{(x-5)\\big(\\sqrt{x+4}+3\\big)}{(x+4)-9}$ $\\quad\\{(a-b)(a+b)=a^{2}-b^{2}\\}$",
+            "$=\\dfrac{(x-5)\\big(\\sqrt{x+4}+3\\big)}{x-5}=\\sqrt{x+4}+3$ $\\quad\\{\\text{on simplifie par } x-5\\neq0\\}$",
+            "Quand $x\\to5$ : $\\sqrt{x+4}+3\\to3+3=6$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to5}\\dfrac{x-5}{\\sqrt{x+4}-3}=6}$"
+          ],
+          "misconceptions": {
+            "b": "$\\dfrac16$ : c'est la limite de l'inverse, $\\dfrac{\\sqrt{x+4}-3}{x-5}$ ; ici le conjugué est au dénominateur, donc après simplification $\\sqrt{x+4}+3$ reste au numérateur et la limite est $6$.",
+            "c": "$0$ : le numérateur $x-5$ tend vers $0$, mais le dénominateur $\\sqrt{x+4}-3$ aussi ; c'est une forme $\\dfrac00$ qui ne vaut pas $0$ d'office, et la limite est $6$.",
+            "d": "$3$ : on garde $\\sqrt{x+4}\\to3$ en oubliant le $+3$ du conjugué ; la limite de $\\sqrt{x+4}+3$ est $3+3=6$.",
+            "e": "$+\\infty$ : on voit le dénominateur tendre vers $0$ et on conclut à une limite infinie, alors que le numérateur tend aussi vers $0$ ; le conjugué lève cette forme $\\dfrac00$ et donne $6$.",
+            "f": "La forme $\\dfrac00$ est indéterminée, ce qui ne veut pas dire que la limite n'existe pas : le conjugué la lève et donne la limite $6$."
+          },
+          "verify": "limit((x - 5)/(sqrt(x + 4) - 3), x, 5) == 6",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-2",
+      "number": 2,
+      "title": "Le conjugué en $+\\infty$ : la forme $\\infty-\\infty$",
+      "exercises": [
+        {
+          "id": "l4-2-q1",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to+\\infty} \\big(\\sqrt{x^{2}+4}-x\\big)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$0$"
+            },
+            {
+              "id": "b",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$2$"
+            },
+            {
+              "id": "d",
+              "text": "$4$"
+            },
+            {
+              "id": "e",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "f",
+              "text": "forme indéterminée"
+            }
+          ],
+          "answer": "a",
+          "hint": "Conjugué $\\sqrt{x^2+4}+x$ : l'expression devient $\\dfrac{4}{\\sqrt{x^2+4}+x}$.",
+          "correction": [
+            "Quand $x\\to+\\infty$ : $\\sqrt{x^{2}+4}\\to+\\infty$ et $-x\\to-\\infty$ : forme $+\\infty-\\infty$.",
+            "On écrit $\\sqrt{x^{2}+4}-x=\\dfrac{\\sqrt{x^{2}+4}-x}{1}$ et on multiplie en haut et en bas par $\\sqrt{x^{2}+4}+x$ $\\quad\\{\\text{il est strictement positif pour } x>0\\text{, donc non nul}\\}$",
+            "$=\\dfrac{\\big(\\sqrt{x^{2}+4}-x\\big)\\big(\\sqrt{x^{2}+4}+x\\big)}{\\sqrt{x^{2}+4}+x}$",
+            "$=\\dfrac{(x^{2}+4)-x^{2}}{\\sqrt{x^{2}+4}+x}=\\dfrac{4}{\\sqrt{x^{2}+4}+x}$ $\\quad\\{(a-b)(a+b)=a^{2}-b^{2}\\}$",
+            "Quand $x\\to+\\infty$ : $\\sqrt{x^{2}+4}\\to+\\infty$ et $x\\to+\\infty$, donc le dénominateur tend vers $+\\infty$.",
+            "Un nombre fixe divisé par une quantité qui tend vers $+\\infty$ tend vers $0$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to+\\infty}\\big(\\sqrt{x^{2}+4}-x\\big)=0}$"
+          ],
+          "misconceptions": {
+            "b": "$+\\infty$ : on ne retient que $\\sqrt{x^{2}+4}\\to+\\infty$ et on oublie le terme $-x\\to-\\infty$ ; les deux termes se compensent, c'est une forme $+\\infty-\\infty$ qu'on lève avec le conjugué, et la limite est $0$.",
+            "c": "$2$ : on écrit $\\sqrt{x^{2}+4}=x+2$, comme si la racine d'une somme était la somme des racines ; on a pourtant $\\sqrt{x^{2}+4}\\neq\\sqrt{x^{2}}+\\sqrt4$, et le conjugué donne $\\dfrac{4}{\\sqrt{x^{2}+4}+x}\\to0$.",
+            "d": "$4$ : c'est le numérateur de la fraction obtenue avec le conjugué ; on oublie que le dénominateur $\\sqrt{x^{2}+4}+x$ tend vers $+\\infty$, donc la fraction tend vers $0$.",
+            "e": "$-\\infty$ : on ne retient que le terme $-x\\to-\\infty$ et on oublie que $\\sqrt{x^{2}+4}\\to+\\infty$ ; c'est une forme $+\\infty-\\infty$, et le conjugué donne la limite $0$.",
+            "f": "La forme $+\\infty-\\infty$ est indéterminée, mais ce n'est pas une réponse : en multipliant par le conjugué on obtient $\\dfrac{4}{\\sqrt{x^{2}+4}+x}$, qui tend vers $0$."
+          },
+          "verify": "limit(sqrt(x**2 + 4) - x, x, oo) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l4-2-q2",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to+\\infty} \\big(\\sqrt{x^{2}+6x}-x\\big)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "$6$"
+            },
+            {
+              "id": "d",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "f",
+              "text": "forme indéterminée"
+            }
+          ],
+          "answer": "a",
+          "hint": "Après le conjugué : $\\dfrac{6x}{\\sqrt{x^2+6x}+x}$. Factorise ensuite par $x$ en haut et en bas.",
+          "correction": [
+            "Quand $x\\to+\\infty$ : $\\sqrt{x^{2}+6x}\\to+\\infty$ et $-x\\to-\\infty$ : forme $+\\infty-\\infty$.",
+            "On écrit $\\sqrt{x^{2}+6x}-x=\\dfrac{\\sqrt{x^{2}+6x}-x}{1}$ et on multiplie en haut et en bas par $\\sqrt{x^{2}+6x}+x$ $\\quad\\{\\text{il est strictement positif pour } x>0\\text{, donc non nul}\\}$",
+            "$=\\dfrac{(x^{2}+6x)-x^{2}}{\\sqrt{x^{2}+6x}+x}=\\dfrac{6x}{\\sqrt{x^{2}+6x}+x}$ $\\quad\\{(a-b)(a+b)=a^{2}-b^{2}\\}$",
+            "Pour $x>0$ : $\\sqrt{x^{2}+6x}=\\sqrt{x^{2}}\\sqrt{1+\\dfrac6x}=x\\sqrt{1+\\dfrac6x}$ $\\quad\\{\\sqrt{x^{2}}=|x|=x \\text{ car } x>0\\}$",
+            "$\\dfrac{6x}{x\\sqrt{1+\\frac6x}+x}=\\dfrac{6x}{x\\Big(\\sqrt{1+\\frac6x}+1\\Big)}=\\dfrac{6}{\\sqrt{1+\\frac6x}+1}$ $\\quad\\{\\text{on simplifie par } x\\neq0\\}$",
+            "Quand $x\\to+\\infty$ : $\\dfrac6x\\to0$, donc le dénominateur tend vers $\\sqrt1+1=2$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to+\\infty}\\big(\\sqrt{x^{2}+6x}-x\\big)=\\dfrac62=3}$"
+          ],
+          "misconceptions": {
+            "b": "$0$ : on remplace $\\sqrt{x^{2}+6x}$ par $x$ en oubliant le terme $6x$ sous la racine ; ce terme change le résultat, et le conjugué donne $\\dfrac{6}{\\sqrt{1+6/x}+1}\\to3$.",
+            "c": "$6$ : après simplification par $x$ on a $\\dfrac{6}{\\sqrt{1+6/x}+1}$ et on oublie le dénominateur, qui tend vers $1+1=2$ ; la limite est $\\dfrac62=3$.",
+            "d": "$+\\infty$ : on ne retient que $\\sqrt{x^{2}+6x}\\to+\\infty$ et on oublie le terme $-x\\to-\\infty$ ; c'est une forme $+\\infty-\\infty$, et le conjugué donne la limite $3$.",
+            "e": "$\\dfrac12$ : on oublie le facteur $6$ du numérateur, qui vaut $6x$ et non $x$ ; on obtient alors $\\dfrac{1}{1+1}$ au lieu de $\\dfrac{6}{1+1}=3$.",
+            "f": "La forme $+\\infty-\\infty$ est indéterminée, mais ce n'est pas une réponse : le conjugué donne $\\dfrac{6x}{\\sqrt{x^{2}+6x}+x}$ et, après simplification par $x$, la limite $3$."
+          },
+          "verify": "limit(sqrt(x**2 + 6*x) - x, x, oo) == 3",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l4-2-q3",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to+\\infty} \\big(\\sqrt{x^{2}+5x}-2x\\big)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac52$"
+            },
+            {
+              "id": "d",
+              "text": "$0$"
+            },
+            {
+              "id": "e",
+              "text": "$-\\dfrac52$"
+            },
+            {
+              "id": "f",
+              "text": "forme indéterminée"
+            }
+          ],
+          "answer": "a",
+          "hint": "Attention : ce n'est pas $\\infty-\\infty$ au même « rythme ». Factorise par $x$ : $x\\left(\\sqrt{1+\\frac5x}-2\\right)$.",
+          "correction": [
+            "Quand $x\\to+\\infty$ : $\\sqrt{x^{2}+5x}\\to+\\infty$ et $-2x\\to-\\infty$ : forme $+\\infty-\\infty$ au premier regard.",
+            "Pour $x>0$ : $\\sqrt{x^{2}+5x}=\\sqrt{x^{2}}\\sqrt{1+\\dfrac5x}=x\\sqrt{1+\\dfrac5x}$ $\\quad\\{\\sqrt{x^{2}}=|x|=x \\text{ car } x>0\\}$",
+            "$\\sqrt{x^{2}+5x}-2x=x\\sqrt{1+\\dfrac5x}-2x$",
+            "$=x\\Big(\\sqrt{1+\\dfrac5x}-2\\Big)$ $\\quad\\{\\text{on met } x \\text{ en facteur}\\}$",
+            "Quand $x\\to+\\infty$ : $\\dfrac5x\\to0$, donc $\\sqrt{1+\\dfrac5x}\\to1$ et la parenthèse tend vers $1-2=-1$.",
+            "On a un produit d'un facteur qui tend vers $+\\infty$ par un facteur qui tend vers $-1<0$ : ce n'est plus une forme indéterminée.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to+\\infty}\\big(\\sqrt{x^{2}+5x}-2x\\big)=-\\infty}$"
+          ],
+          "misconceptions": {
+            "b": "$+\\infty$ : on croit que la racine l'emporte sur $2x$ ; or $\\sqrt{x^{2}+5x}=x\\sqrt{1+5/x}$ reste proche de $x$, donc plus petite que $2x$, et la différence tend vers $-\\infty$.",
+            "c": "$\\dfrac52$ : c'est la limite de $\\sqrt{x^{2}+5x}-x$ ; ici on retranche $2x$ et non $x$, ce qui donne $x\\Big(\\sqrt{1+\\dfrac5x}-2\\Big)$ avec une parenthèse qui tend vers $-1$, d'où $-\\infty$.",
+            "d": "$0$ : on suppose que la racine et le terme retranché se compensent, comme dans $\\sqrt{x^{2}+4}-x$ ; mais ici on retranche $2x$, et la parenthèse $\\sqrt{1+\\dfrac5x}-2$ tend vers $-1$, pas vers $0$.",
+            "e": "$-\\dfrac52$ : on reprend le nombre $\\dfrac52$ qui vient de $\\sqrt{x^{2}+5x}-x$ en changeant son signe ; mais la factorisation donne $x\\Big(\\sqrt{1+\\dfrac5x}-2\\Big)$, dont le facteur $x$ tend vers $+\\infty$, d'où $-\\infty$.",
+            "f": "La forme $+\\infty-\\infty$ n'est qu'apparente : une fois $x$ mis en facteur, on a $x\\Big(\\sqrt{1+\\dfrac5x}-2\\Big)$, produit d'un facteur qui tend vers $+\\infty$ par un facteur qui tend vers $-1$, soit $-\\infty$."
+          },
+          "verify": "limit(sqrt(x**2 + 5*x) - 2*x, x, oo) == -oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l4-2-q4",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to+\\infty} \\big(\\sqrt{x+\\sqrt{x}}-\\sqrt{x}\\big)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "$1$"
+            },
+            {
+              "id": "d",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac14$"
+            },
+            {
+              "id": "f",
+              "text": "forme indéterminée"
+            }
+          ],
+          "answer": "a",
+          "hint": "Conjugué : l'expression devient $\\dfrac{\\sqrt{x}}{\\sqrt{x+\\sqrt{x}}+\\sqrt{x}}$, puis factorise par $\\sqrt{x}$.",
+          "correction": [
+            "Quand $x\\to+\\infty$ : $\\sqrt{x+\\sqrt{x}}\\to+\\infty$ et $-\\sqrt{x}\\to-\\infty$ : forme $+\\infty-\\infty$.",
+            "On écrit l'expression sous forme de fraction de dénominateur $1$ et on multiplie en haut et en bas par $\\sqrt{x+\\sqrt{x}}+\\sqrt{x}$ $\\quad\\{\\text{il est strictement positif pour } x>0\\text{, donc non nul}\\}$",
+            "$\\sqrt{x+\\sqrt{x}}-\\sqrt{x}=\\dfrac{(x+\\sqrt{x})-x}{\\sqrt{x+\\sqrt{x}}+\\sqrt{x}}=\\dfrac{\\sqrt{x}}{\\sqrt{x+\\sqrt{x}}+\\sqrt{x}}$ $\\quad\\{(a-b)(a+b)=a^{2}-b^{2}\\}$",
+            "Pour $x>0$ : $x+\\sqrt{x}=x\\Big(1+\\dfrac{1}{\\sqrt{x}}\\Big)$, donc $\\sqrt{x+\\sqrt{x}}=\\sqrt{x}\\sqrt{1+\\dfrac{1}{\\sqrt{x}}}$ $\\quad\\{\\text{on met } x \\text{ en facteur sous la racine}\\}$",
+            "$=\\dfrac{\\sqrt{x}}{\\sqrt{x}\\sqrt{1+\\frac{1}{\\sqrt{x}}}+\\sqrt{x}}=\\dfrac{\\sqrt{x}}{\\sqrt{x}\\Big(\\sqrt{1+\\frac{1}{\\sqrt{x}}}+1\\Big)}=\\dfrac{1}{\\sqrt{1+\\frac{1}{\\sqrt{x}}}+1}$ $\\quad\\{\\text{on simplifie par } \\sqrt{x}\\neq0\\}$",
+            "Quand $x\\to+\\infty$ : $\\dfrac{1}{\\sqrt{x}}\\to0$, donc le dénominateur tend vers $\\sqrt1+1=2$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to+\\infty}\\big(\\sqrt{x+\\sqrt{x}}-\\sqrt{x}\\big)=\\dfrac12}$"
+          ],
+          "misconceptions": {
+            "b": "$0$ : on remplace $\\sqrt{x+\\sqrt{x}}$ par $\\sqrt{x}$ en oubliant le terme $\\sqrt{x}$ sous la racine ; ce terme compte, et le conjugué donne $\\dfrac{1}{\\sqrt{1+1/\\sqrt{x}}+1}\\to\\dfrac12$.",
+            "c": "$1$ : on simplifie $\\dfrac{\\sqrt{x}}{\\sqrt{x}}=1$ en oubliant que le dénominateur contient deux termes, $\\sqrt{x+\\sqrt{x}}$ et $\\sqrt{x}$ ; une fois $\\sqrt{x}$ mis en facteur, il reste $\\sqrt{1+\\frac{1}{\\sqrt{x}}}+1\\to2$, d'où $\\dfrac12$.",
+            "d": "$+\\infty$ : on ne retient que $\\sqrt{x+\\sqrt{x}}\\to+\\infty$ et on oublie le terme $-\\sqrt{x}\\to-\\infty$ ; c'est une forme $+\\infty-\\infty$, et le conjugué donne la limite $\\dfrac12$.",
+            "e": "$\\dfrac14$ : on compte le dénominateur $2$ deux fois ; après simplification il reste $\\dfrac{1}{\\sqrt{1+1/\\sqrt{x}}+1}$, dont le dénominateur tend vers $1+1=2$ et non vers $4$.",
+            "f": "La forme $+\\infty-\\infty$ est indéterminée, mais ce n'est pas une réponse : le conjugué donne $\\dfrac{\\sqrt{x}}{\\sqrt{x+\\sqrt{x}}+\\sqrt{x}}$ puis, après simplification par $\\sqrt{x}$, la limite $\\dfrac12$."
+          },
+          "verify": "limit(sqrt(x + sqrt(x)) - sqrt(x), x, oo) == Rational(1, 2)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-3",
+      "number": 3,
+      "title": "Ne pas oublier que $\\sqrt{x^{2}}=|x|$",
+      "exercises": [
+        {
+          "id": "l4-3-q1",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Pour $x<0$, l'expression $\\sqrt{x^{2}}$ est égale à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x$"
+            },
+            {
+              "id": "b",
+              "text": "$-x$"
+            },
+            {
+              "id": "c",
+              "text": "$\\sqrt{-x}$"
+            },
+            {
+              "id": "d",
+              "text": "$x^{2}$"
+            },
+            {
+              "id": "e",
+              "text": "$0$"
+            },
+            {
+              "id": "f",
+              "text": "elle n'est pas définie"
+            }
+          ],
+          "answer": "b",
+          "hint": "$\\sqrt{x^2}=|x|$, et pour $x<0$ on a $|x|=-x$ (qui est bien positif).",
+          "correction": [
+            "Pour tout réel $x$ : $\\sqrt{x^{2}}=|x|$ $\\quad\\{\\text{une racine carrée est toujours positive ou nulle}\\}$",
+            "$|x|=-x$ car $x<0$ $\\quad\\{\\text{la valeur absolue d'un nombre négatif est son opposé}\\}$",
+            "Donc, pour $x<0$ : $\\sqrt{x^{2}}=|x|=-x$.",
+            "Contrôle avec $x=-3$ : $\\sqrt{(-3)^{2}}=\\sqrt9=3=-(-3)$.",
+            "Donc : $\\boxed{\\sqrt{x^{2}}=-x \\text{ pour } x<0}$"
+          ],
+          "misconceptions": {
+            "a": "$x$ : la formule $\\sqrt{x^{2}}=x$ n'est vraie que si $x\\geq0$ ; pour $x<0$, $x$ est négatif alors qu'une racine carrée est positive, et $\\sqrt{x^{2}}=|x|=-x$.",
+            "c": "L'écriture $\\sqrt{-x}$ fait entrer le signe moins sous la racine : ce n'est pas la même chose. On simplifie d'abord la racine, $\\sqrt{x^{2}}=|x|$, et c'est ensuite que la valeur absolue donne $|x|=-x$ pour $x<0$. Avec $x=-9$ : $\\sqrt{(-9)^{2}}=9$, alors que $\\sqrt{9}=3$.",
+            "d": "$x^{2}$ : c'est le nombre placé sous la racine et non sa racine ; avec $x=-3$, $x^{2}=9$ mais $\\sqrt9=3$, donc $\\sqrt{x^{2}}=-x$.",
+            "e": "$0$ : $\\sqrt{x^{2}}=0$ seulement si $x=0$ ; pour $x<0$ on a $x^{2}>0$, donc la racine est strictement positive, et elle vaut $-x$.",
+            "f": "$x^{2}\\geq0$ pour tout réel $x$, négatif ou non, donc $\\sqrt{x^{2}}$ est toujours définie ; c'est $\\sqrt{x}$ qui demande $x\\geq0$, et ici $\\sqrt{x^{2}}=-x$."
+          },
+          "verify": "simplify(sqrt(Symbol('u', negative=True)**2) + Symbol('u', negative=True)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l4-3-q2",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to-\\infty} \\dfrac{\\sqrt{x^{2}+1}}{x}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$1$"
+            },
+            {
+              "id": "b",
+              "text": "$-1$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "e",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "f",
+              "text": "la limite n'existe pas"
+            }
+          ],
+          "answer": "b",
+          "hint": "$\\sqrt{x^2+1}=|x|\\sqrt{1+\\frac{1}{x^2}}$, et pour $x<0$, $|x|=-x$.",
+          "correction": [
+            "Quand $x\\to-\\infty$ : le numérateur tend vers $+\\infty$ et le dénominateur vers $-\\infty$ : forme $\\dfrac{\\infty}{\\infty}$.",
+            "$x^{2}+1=x^{2}\\Big(1+\\dfrac{1}{x^{2}}\\Big)$ $\\quad\\{\\text{on met } x^{2} \\text{ en facteur}\\}$",
+            "$\\sqrt{x^{2}+1}=\\sqrt{x^{2}}\\sqrt{1+\\dfrac{1}{x^{2}}}$ : on écrit $\\sqrt{x^{2}}=|x|$ puis $|x|=-x$ car $x<0$.",
+            "Donc, pour $x<0$ : $\\sqrt{x^{2}+1}=-x\\sqrt{1+\\dfrac{1}{x^{2}}}$.",
+            "$\\dfrac{\\sqrt{x^{2}+1}}{x}=\\dfrac{-x\\sqrt{1+\\frac{1}{x^{2}}}}{x}=-\\sqrt{1+\\dfrac{1}{x^{2}}}$ $\\quad\\{\\text{on simplifie par } x\\neq0\\}$",
+            "Quand $x\\to-\\infty$ : $\\dfrac{1}{x^{2}}\\to0$, donc $-\\sqrt{1+\\dfrac{1}{x^{2}}}\\to-\\sqrt1=-1$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to-\\infty}\\dfrac{\\sqrt{x^{2}+1}}{x}=-1}$"
+          ],
+          "misconceptions": {
+            "a": "$1$ : on écrit $\\sqrt{x^{2}}=x$, ce qui n'est vrai que pour $x\\geq0$ ; pour $x<0$ on a $\\sqrt{x^{2}}=|x|=-x$, ce qui change le signe du résultat en $-1$.",
+            "c": "$0$ : on voit le dénominateur tendre vers $-\\infty$ en oubliant que le numérateur tend aussi vers $+\\infty$ ; c'est une forme $\\dfrac{\\infty}{\\infty}$ qu'on lève en factorisant, et on trouve $-1$.",
+            "d": "$+\\infty$ : on ne retient que le numérateur qui tend vers $+\\infty$ en oubliant que le dénominateur tend vers $-\\infty$ ; après simplification par $x$ il reste un nombre fini, $-1$.",
+            "e": "$-\\infty$ : on applique la règle des signes à $\\dfrac{+\\infty}{-\\infty}$, mais $\\dfrac{\\infty}{\\infty}$ est une forme indéterminée ; en factorisant on trouve le nombre fini $-1$.",
+            "f": "Le quotient est défini pour tout $x<0$ et la forme $\\dfrac{\\infty}{\\infty}$ se lève par factorisation : la limite existe et vaut $-1$."
+          },
+          "verify": "limit(sqrt(x**2 + 1)/x, x, -oo) == -1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l4-3-q3",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to-\\infty} \\big(\\sqrt{x^{2}+3x}+x\\big)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\dfrac32$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac32$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "e",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "f",
+              "text": "$3$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Conjugué $\\sqrt{x^2+3x}-x$, puis $\\sqrt{x^2+3x}=-x\\sqrt{1+\\frac3x}$ car $x<0$.",
+          "correction": [
+            "Quand $x\\to-\\infty$ : $\\sqrt{x^{2}+3x}\\to+\\infty$ et $x\\to-\\infty$ : forme $+\\infty-\\infty$.",
+            "On écrit $\\sqrt{x^{2}+3x}+x=\\dfrac{\\sqrt{x^{2}+3x}+x}{1}$ et on multiplie en haut et en bas par $\\sqrt{x^{2}+3x}-x$ $\\quad\\{\\text{il est strictement positif car } -x>0\\text{, donc non nul}\\}$",
+            "$=\\dfrac{(x^{2}+3x)-x^{2}}{\\sqrt{x^{2}+3x}-x}=\\dfrac{3x}{\\sqrt{x^{2}+3x}-x}$ $\\quad\\{(a+b)(a-b)=a^{2}-b^{2}\\}$",
+            "Pour $x<-3$ : $\\sqrt{x^{2}+3x}=\\sqrt{x^{2}}\\sqrt{1+\\dfrac3x}$ ; on écrit $\\sqrt{x^{2}}=|x|$ puis $|x|=-x$ car $x<0$, donc $\\sqrt{x^{2}+3x}=-x\\sqrt{1+\\dfrac3x}$.",
+            "Dénominateur : $-x\\sqrt{1+\\dfrac3x}-x=-x\\Big(\\sqrt{1+\\dfrac3x}+1\\Big)$, donc $\\dfrac{3x}{-x\\Big(\\sqrt{1+\\frac3x}+1\\Big)}=\\dfrac{-3}{\\sqrt{1+\\frac3x}+1}$ $\\quad\\{\\text{on simplifie par } x\\neq0\\}$",
+            "Quand $x\\to-\\infty$ : $\\dfrac3x\\to0$, donc le dénominateur tend vers $\\sqrt1+1=2$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to-\\infty}\\big(\\sqrt{x^{2}+3x}+x\\big)=-\\dfrac32}$"
+          ],
+          "misconceptions": {
+            "b": "$\\dfrac32$ : on simplifie $3x$ par $x$ au lieu de $-x$ ; or $\\sqrt{x^{2}}=-x$ pour $x<0$, donc le dénominateur est $-x\\big(\\cdots\\big)$ et le résultat est $-\\dfrac32$.",
+            "c": "$0$ : on croit que la racine et $x$ s'annulent ; mais $+\\infty-\\infty$ est indéterminée, et le conjugué donne $\\dfrac{-3}{\\sqrt{1+3/x}+1}\\to-\\dfrac32$.",
+            "d": "$-\\infty$ : on ne retient que le terme $x\\to-\\infty$ en oubliant que $\\sqrt{x^{2}+3x}\\to+\\infty$ ; les deux termes se compensent presque, et la limite est $-\\dfrac32$.",
+            "e": "$+\\infty$ : on ne retient que $\\sqrt{x^{2}+3x}\\to+\\infty$ en oubliant que $x\\to-\\infty$ ; c'est une forme $+\\infty-\\infty$ qu'on lève avec le conjugué, et on trouve $-\\dfrac32$.",
+            "f": "$3$ : c'est le coefficient du numérateur $3x$ ; on oublie que le dénominateur $-x\\Big(\\sqrt{1+\\dfrac3x}+1\\Big)$ contient le facteur $-x$ et un facteur qui tend vers $2$, ce qui donne $\\dfrac{-3}{2}$."
+          },
+          "verify": "limit(sqrt(x**2 + 3*x) + x, x, -oo) == Rational(-3, 2)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l4-3-q4",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to-\\infty} \\dfrac{\\sqrt{4x^{2}-x}}{3x+1}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac23$"
+            },
+            {
+              "id": "b",
+              "text": "$-\\dfrac23$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac43$"
+            },
+            {
+              "id": "d",
+              "text": "$0$"
+            },
+            {
+              "id": "e",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac13$"
+            }
+          ],
+          "answer": "b",
+          "hint": "$\\sqrt{4x^2-x}=|x|\\sqrt{4-\\frac1x}=-x\\sqrt{4-\\frac1x}$ car $x<0$.",
+          "correction": [
+            "Quand $x\\to-\\infty$ : le numérateur tend vers $+\\infty$ et le dénominateur vers $-\\infty$ : forme $\\dfrac{\\infty}{\\infty}$.",
+            "$4x^{2}-x=x^{2}\\Big(4-\\dfrac1x\\Big)$ $\\quad\\{\\text{on met } x^{2} \\text{ en facteur}\\}$",
+            "On écrit $\\sqrt{x^{2}}=|x|$ puis $|x|=-x$ car $x<0$ : $\\sqrt{4x^{2}-x}=-x\\sqrt{4-\\dfrac1x}$.",
+            "$3x+1=x\\Big(3+\\dfrac1x\\Big)$ $\\quad\\{\\text{on met } x \\text{ en facteur}\\}$",
+            "$\\dfrac{\\sqrt{4x^{2}-x}}{3x+1}=\\dfrac{-x\\sqrt{4-\\frac1x}}{x\\Big(3+\\frac1x\\Big)}=\\dfrac{-\\sqrt{4-\\frac1x}}{3+\\frac1x}$ $\\quad\\{\\text{on simplifie par } x\\neq0\\}$",
+            "Quand $x\\to-\\infty$ : $\\dfrac1x\\to0$, donc le numérateur tend vers $-\\sqrt4=-2$ et le dénominateur vers $3$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to-\\infty}\\dfrac{\\sqrt{4x^{2}-x}}{3x+1}=-\\dfrac23}$"
+          ],
+          "misconceptions": {
+            "a": "$\\dfrac23$ : on écrit $\\sqrt{x^{2}}=x$, ce qui n'est vrai que pour $x\\geq0$ ; pour $x<0$ on a $\\sqrt{x^{2}}=-x$, ce qui change le signe et donne $-\\dfrac23$.",
+            "c": "Le nombre $\\dfrac43$ suppose deux erreurs à la fois : on prend $\\sqrt4=4$ au lieu de $2$, et on écrit $\\sqrt{x^{2}}=x$ au lieu de $-x$ alors que $x<0$. Avec $\\sqrt{4x^{2}-x}=-2x\\sqrt{1-\\dfrac{1}{4x}}$, la limite est $\\dfrac{-2}{3}$.",
+            "d": "$0$ : on ne retient que le dénominateur qui tend vers $-\\infty$ en oubliant que le numérateur tend aussi vers l'infini ; c'est une forme $\\dfrac{\\infty}{\\infty}$ qu'on lève en factorisant, et on trouve $-\\dfrac23$.",
+            "e": "$-\\infty$ : on applique la règle des signes à $\\dfrac{+\\infty}{-\\infty}$, mais $\\dfrac{\\infty}{\\infty}$ est une forme indéterminée ; en factorisant et en simplifiant par $x$ on trouve le nombre fini $-\\dfrac23$.",
+            "f": "Le nombre $\\dfrac13$ suppose aussi deux erreurs : on oublie le $4$ sous la racine, alors que $\\sqrt{4x^{2}}=2|x|$ et non $|x|$, et on oublie que $|x|=-x$ pour $x<0$. Avec les deux corrections, le numérateur se comporte comme $-2x$ et la limite est $-\\dfrac23$."
+          },
+          "verify": "limit(sqrt(4*x**2 - x)/(3*x + 1), x, -oo) == Rational(-2, 3)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "l4-3-m1",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "title": "Méthode : une limite en $-\\infty$ avec une racine carrée",
+          "statement": "Soit $f(x)=\\dfrac{\\sqrt{9x^{2}+2x+1}}{x-4}$.\n1) Pour $x<0$, écrire $\\sqrt{9x^{2}+2x+1}$ sous la forme $-x\\sqrt{\\;\\cdots\\;}$.\n2) En déduire $\\displaystyle\\lim_{x\\to-\\infty} f(x)$.\n3) Calculer aussi $\\displaystyle\\lim_{x\\to+\\infty} f(x)$ et comparer les deux résultats.",
+          "method": [
+            "Repérer la forme : racine carrée sur un polynôme en $\\pm\\infty$, c'est une forme $\\dfrac{\\infty}{\\infty}$ qu'on lève en factorisant.",
+            "Mettre $x^{2}$ en facteur sous la racine, puis écrire $\\sqrt{x^{2}}=|x|$.",
+            "Choisir le signe : $|x|=-x$ si $x<0$, et $|x|=x$ si $x>0$.",
+            "Mettre $x$ en facteur au dénominateur, simplifier par $x\\neq0$, puis utiliser $\\dfrac1x\\to0$.",
+            "Refaire le calcul en $+\\infty$ et comparer : le signe de $|x|$ change le résultat."
+          ],
+          "correction": [
+            "1) Pour $x<0$ : $9x^{2}+2x+1=x^{2}\\Big(9+\\dfrac2x+\\dfrac{1}{x^{2}}\\Big)$ $\\quad\\{\\text{on met } x^{2} \\text{ en facteur}\\}$",
+            "On écrit $\\sqrt{x^{2}}=|x|$ puis $|x|=-x$ car $x<0$.",
+            "Donc $\\sqrt{9x^{2}+2x+1}=-x\\sqrt{9+\\dfrac2x+\\dfrac{1}{x^{2}}}$ pour $x<0$.",
+            "2) $f(x)=\\dfrac{-x\\sqrt{9+\\frac2x+\\frac{1}{x^{2}}}}{x-4}=\\dfrac{-x\\sqrt{9+\\frac2x+\\frac{1}{x^{2}}}}{x\\Big(1-\\frac4x\\Big)}=\\dfrac{-\\sqrt{9+\\frac2x+\\frac{1}{x^{2}}}}{1-\\frac4x}$ $\\quad\\{\\text{on simplifie par } x\\neq0\\}$",
+            "Quand $x\\to-\\infty$ : $\\dfrac2x\\to0$, $\\dfrac{1}{x^{2}}\\to0$ et $\\dfrac4x\\to0$, donc $f(x)\\to\\dfrac{-\\sqrt9}{1}=-3$.",
+            "3) Pour $x>0$ : $\\sqrt{x^{2}}=|x|=x$, donc $\\sqrt{9x^{2}+2x+1}=x\\sqrt{9+\\dfrac2x+\\dfrac{1}{x^{2}}}$ et $f(x)=\\dfrac{\\sqrt{9+\\frac2x+\\frac{1}{x^{2}}}}{1-\\frac4x}\\to\\sqrt9=3$.",
+            "Les deux limites sont opposées : $\\sqrt{x^{2}}$ vaut $-x$ en $-\\infty$ et $x$ en $+\\infty$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to-\\infty}f(x)=-3 \\text{ et } \\lim_{x\\to+\\infty}f(x)=3}$"
+          ],
+          "verify": "limit(sqrt(9*x**2 + 2*x + 1)/(x - 4), x, -oo) == -3 and limit(sqrt(9*x**2 + 2*x + 1)/(x - 4), x, oo) == 3",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

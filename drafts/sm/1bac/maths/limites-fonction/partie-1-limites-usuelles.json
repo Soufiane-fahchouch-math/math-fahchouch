@@ -1,0 +1,749 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-1-limites-usuelles",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "limites-fonction",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 1,
+  "title": "Limites usuelles, limite à droite et à gauche",
+  "summary": "Après cette Partie, tu connais par cœur les limites de $x^n$, $\\dfrac{1}{x^n}$, $\\sqrt{x}$ et $\\dfrac{1}{\\sqrt{x}}$ en $+\\infty$, en $-\\infty$ et en $0$, et tu sais dire si une fonction admet une limite en un point en comparant sa limite à droite et sa limite à gauche.",
+  "capacites": [
+    "1bac.limites.c1"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-10"
+  },
+  "paragraphs": [
+    {
+      "id": "l1-1",
+      "number": 1,
+      "title": "Limites usuelles en $+\\infty$ et en $-\\infty$",
+      "exercises": [
+        {
+          "id": "l1-1-q1",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to-\\infty} x^{7}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$7$"
+            },
+            {
+              "id": "e",
+              "text": "$-7$"
+            },
+            {
+              "id": "f",
+              "text": "la limite n'existe pas"
+            }
+          ],
+          "answer": "b",
+          "hint": "$7$ est-il pair ou impair ? Essaie $x=-10$, puis $x=-100$.",
+          "correction": [
+            "On veut la limite de $x^{7}$ quand $x$ tend vers $-\\infty$.",
+            "L'exposant $7$ est impair, donc $x^{7}$ garde le signe de $x$.",
+            "Pour $x<0$ : $x^{7}<0$ $\\quad\\{\\text{produit d'un nombre impair de facteurs négatifs}\\}$",
+            "Test : $(-10)^7=-10^7$ et $(-100)^7=-10^{14}$ $\\quad\\{\\text{les valeurs deviennent de plus en plus négatives}\\}$",
+            "$\\displaystyle\\lim_{x\\to-\\infty}|x|^{7}=+\\infty$ $\\quad\\{\\text{limite usuelle de } x^n \\text{ en } +\\infty\\}$",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to-\\infty} x^{7}=-\\infty}$"
+          ],
+          "misconceptions": {
+            "a": "Le résultat $+\\infty$ vient d'un signe oublié : $x^{7}$ est négatif pour $x<0$ car $7$ est impair ; c'est $x^{10}$ ou $x^{4}$ (exposant pair) qui tend vers $+\\infty$ en $-\\infty$.",
+            "c": "La limite $0$ est celle de $\\dfrac{1}{x^{7}}$ et non de $x^{7}$ : ici $|x^{7}|$ devient très grand quand $x\\to-\\infty$, il ne se rapproche pas de $0$.",
+            "d": "Le nombre $7$ est l'exposant et non la limite : une puissance $x^{7}$ n'a pas pour limite son exposant, ses valeurs sortent de tout intervalle borné.",
+            "e": "Le nombre $-7$ mélange l'exposant et le signe : $x^{7}$ n'a pas de limite finie, ses valeurs tendent vers $-\\infty$ quand $x\\to-\\infty$.",
+            "f": "Une limite infinie est bien une limite : $x^{7}$ tend vers $-\\infty$ en $-\\infty$, donc la limite existe (au sens de $\\overline{\\mathbb{R}}$) et vaut $-\\infty$."
+          },
+          "verify": "limit(x**7, x, -oo) == -oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l1-1-q2",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to+\\infty} \\dfrac{1}{x^{4}}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$0$"
+            },
+            {
+              "id": "b",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "$1$"
+            },
+            {
+              "id": "e",
+              "text": "$4$"
+            },
+            {
+              "id": "f",
+              "text": "la limite n'existe pas"
+            }
+          ],
+          "answer": "a",
+          "hint": "Quand $x$ devient très grand, $x^4$ devient très grand : que devient son inverse ?",
+          "correction": [
+            "On veut la limite de $\\dfrac{1}{x^{4}}$ quand $x$ tend vers $+\\infty$.",
+            "$\\displaystyle\\lim_{x\\to+\\infty} x^{4}=+\\infty$ $\\quad\\{\\text{limite usuelle}\\}$",
+            "Le dénominateur devient très grand, donc l'inverse devient très petit.",
+            "Pour $x>0$ : $\\dfrac{1}{x^{4}}>0$, donc la limite est atteinte par valeurs positives.",
+            "$\\displaystyle\\lim_{x\\to+\\infty} \\dfrac{1}{x^{n}}=0$ $\\quad\\{\\text{limite usuelle avec } n=4\\}$",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to+\\infty} \\dfrac{1}{x^{4}}=0}$"
+          ],
+          "misconceptions": {
+            "b": "Le résultat $+\\infty$ est la limite de $x^{4}$ : on oublie l'inverse ; comme $x^{4}$ est au dénominateur, $\\dfrac{1}{x^{4}}$ tend vers $0$.",
+            "c": "Le résultat $-\\infty$ est faux deux fois : $x^{4}$ est positif (exposant pair) et $\\dfrac{1}{x^{4}}$ est un inverse d'un nombre très grand, donc un nombre positif très proche de $0$.",
+            "d": "Le nombre $1$ est le numérateur : mais le dénominateur $x^{4}$ tend vers $+\\infty$, donc le quotient $\\dfrac{1}{x^{4}}$ tend vers $0$ et non vers $1$.",
+            "e": "Le nombre $4$ est l'exposant et non la limite : $\\dfrac{1}{x^{4}}$ est de plus en plus petit quand $x$ grandit, il tend vers $0$.",
+            "f": "La limite existe bien : $\\dfrac{1}{x^{4}}$ est positif et décroît vers $0$ quand $x\\to+\\infty$, donc $\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{1}{x^{4}}=0$."
+          },
+          "verify": "limit(1/x**4, x, oo) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l1-1-q3",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to-\\infty} x^{10}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "$10$"
+            },
+            {
+              "id": "e",
+              "text": "$1$"
+            },
+            {
+              "id": "f",
+              "text": "la limite n'existe pas"
+            }
+          ],
+          "answer": "c",
+          "hint": "$10$ est pair : quel est le signe de $x^{10}$ quand $x<0$ ?",
+          "correction": [
+            "On veut la limite de $x^{10}$ quand $x$ tend vers $-\\infty$.",
+            "L'exposant $10$ est pair, donc $x^{10}=(-x)^{10}$ $\\quad\\{\\text{un nombre pair de facteurs négatifs}\\}$",
+            "Pour $x<0$ : $x^{10}>0$.",
+            "Quand $x\\to-\\infty$, on a $-x\\to+\\infty$.",
+            "$\\displaystyle\\lim_{y\\to+\\infty} y^{10}=+\\infty$ $\\quad\\{\\text{limite usuelle, avec } y=-x\\}$",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to-\\infty} x^{10}=+\\infty}$"
+          ],
+          "misconceptions": {
+            "a": "Le résultat $-\\infty$ s'obtient en disant que $x$ est négatif donc que $x^{10}$ l'est aussi : mais $10$ est pair, donc $x^{10}>0$ pour tout $x\\neq0$ et la limite est $+\\infty$.",
+            "b": "La limite $0$ est celle de $\\dfrac{1}{x^{10}}$ : ici $x^{10}$ est au numérateur, ses valeurs deviennent énormes quand $x\\to-\\infty$ et ne se rapprochent pas de $0$.",
+            "d": "Le nombre $10$ est l'exposant et non la limite : les valeurs de $x^{10}$ dépassent n'importe quel nombre fixé quand $x\\to-\\infty$.",
+            "e": "Le nombre $1$ vient de $1^{10}=1$ ou de $(-1)^{10}=1$ : ce n'est que la valeur en $x=\\pm1$, alors que la limite concerne $x\\to-\\infty$ et vaut $+\\infty$.",
+            "f": "Une limite infinie est bien une limite : $x^{10}$ tend vers $+\\infty$ en $-\\infty$, donc la limite existe (au sens de $\\overline{\\mathbb{R}}$)."
+          },
+          "verify": "limit(x**10, x, -oo) == oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l1-1-q4",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to+\\infty} \\left(\\sqrt{x}+\\dfrac{1}{\\sqrt{x}}\\right)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "$1$"
+            },
+            {
+              "id": "d",
+              "text": "$2$"
+            },
+            {
+              "id": "e",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "f",
+              "text": "forme indéterminée"
+            }
+          ],
+          "answer": "a",
+          "hint": "Les deux morceaux ont chacun une limite : additionne-les.",
+          "correction": [
+            "On étudie séparément les deux termes de la somme.",
+            "$\\displaystyle\\lim_{x\\to+\\infty}\\sqrt{x}=+\\infty$ $\\quad\\{\\text{limite usuelle}\\}$",
+            "$\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{1}{\\sqrt{x}}=0$ $\\quad\\{\\text{limite usuelle}\\}$",
+            "On additionne : $+\\infty+0=+\\infty$ $\\quad\\{\\text{somme d'une limite infinie et d'une limite finie}\\}$",
+            "Ce n'est pas une forme indéterminée : il n'y a pas de $+\\infty-\\infty$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to+\\infty}\\left(\\sqrt{x}+\\dfrac{1}{\\sqrt{x}}\\right)=+\\infty}$"
+          ],
+          "misconceptions": {
+            "b": "La limite $0$ est celle du seul terme $\\dfrac{1}{\\sqrt{x}}$ : on oublie que $\\sqrt{x}$ tend vers $+\\infty$, et $+\\infty+0=+\\infty$.",
+            "c": "Le nombre $1$ ne correspond à aucun calcul de limite : $\\sqrt{x}\\to+\\infty$ et $\\dfrac{1}{\\sqrt{x}}\\to0$, donc la somme tend vers $+\\infty$ et non vers $1$.",
+            "d": "Le nombre $2$ vient de la valeur en $x=1$ ($\\sqrt1+\\dfrac{1}{\\sqrt1}=2$), ou de l'inégalité $\\sqrt{x}+\\dfrac{1}{\\sqrt{x}}\\geq2$ : mais la limite en $+\\infty$ est $+\\infty$.",
+            "e": "Le signe $-\\infty$ est faux : $\\sqrt{x}$ et $\\dfrac{1}{\\sqrt{x}}$ sont tous les deux positifs pour $x>0$, la somme ne peut donc pas tendre vers $-\\infty$.",
+            "f": "Ce n'est pas une forme indéterminée : les formes indéterminées sont $+\\infty-\\infty$, $0\\times\\infty$, $\\dfrac{\\infty}{\\infty}$ et $\\dfrac00$ ; ici on a $+\\infty+0$, dont la limite est $+\\infty$."
+          },
+          "verify": "limit(sqrt(x) + 1/sqrt(x), x, oo) == oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l1-2",
+      "number": 2,
+      "title": "Limites usuelles en $0$",
+      "exercises": [
+        {
+          "id": "l1-2-q1",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to0^{+}} \\dfrac{1}{x^{3}}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$3$"
+            },
+            {
+              "id": "e",
+              "text": "$1$"
+            },
+            {
+              "id": "f",
+              "text": "la limite n'existe pas"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pour $x>0$ très petit, $x^3$ est un tout petit nombre positif.",
+          "correction": [
+            "On veut la limite de $\\dfrac{1}{x^{3}}$ quand $x$ tend vers $0$ par la droite.",
+            "Pour $x>0$ : $x^{3}>0$.",
+            "Quand $x\\to0^{+}$, $x^{3}\\to0^{+}$ $\\quad\\{\\text{nombre positif de plus en plus petit}\\}$",
+            "L'inverse d'un tout petit nombre positif est un très grand nombre positif.",
+            "$\\displaystyle\\lim_{x\\to0^{+}} \\dfrac{1}{x^{n}}=+\\infty$ $\\quad\\{\\text{limite usuelle avec } n=3\\}$",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to0^{+}} \\dfrac{1}{x^{3}}=+\\infty}$"
+          ],
+          "misconceptions": {
+            "b": "Le signe $-$ est faux : pour $x>0$, on a $x^{3}>0$ donc $\\dfrac{1}{x^{3}}>0$ ; la limite à droite est $+\\infty$, c'est la limite à gauche qui vaut $-\\infty$.",
+            "c": "La limite $0$ est celle de $\\dfrac{1}{x^{3}}$ en $\\pm\\infty$ : ici $x\\to0$, le dénominateur tend vers $0$ et le quotient devient très grand.",
+            "d": "Le nombre $3$ est l'exposant et non la limite : $\\dfrac{1}{x^{3}}$ dépasse tout nombre fixé quand $x\\to0^{+}$.",
+            "e": "Le nombre $1$ est le numérateur : quand le dénominateur tend vers $0^{+}$, le quotient $\\dfrac{1}{x^{3}}$ ne reste pas égal à $1$, il tend vers $+\\infty$.",
+            "f": "La limite à droite existe : $\\dfrac{1}{x^{3}}\\to+\\infty$ quand $x\\to0^{+}$ ; c'est la limite en $0$ (sans précision de côté) qui n'existerait pas, car les deux limites latérales diffèrent."
+          },
+          "verify": "limit(1/x**3, x, 0, '+') == oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l1-2-q2",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to0^{-}} \\dfrac{1}{x^{3}}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "$-3$"
+            },
+            {
+              "id": "e",
+              "text": "$-1$"
+            },
+            {
+              "id": "f",
+              "text": "la limite n'existe pas"
+            }
+          ],
+          "answer": "c",
+          "hint": "Pour $x<0$, $x^3$ est négatif car $3$ est impair.",
+          "correction": [
+            "On veut la limite de $\\dfrac{1}{x^{3}}$ quand $x$ tend vers $0$ par la gauche.",
+            "Pour $x<0$ : $x^{3}<0$ $\\quad\\{\\text{l'exposant } 3 \\text{ est impair}\\}$",
+            "Quand $x\\to0^{-}$, $x^{3}\\to0^{-}$ $\\quad\\{\\text{nombre négatif de plus en plus proche de } 0\\}$",
+            "L'inverse d'un tout petit nombre négatif est un très grand nombre négatif.",
+            "$\\displaystyle\\lim_{x\\to0^{-}} \\dfrac{1}{x^{3}}=-\\infty$ $\\quad\\{\\text{limite usuelle, } n \\text{ impair}\\}$",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to0^{-}} \\dfrac{1}{x^{3}}=-\\infty}$"
+          ],
+          "misconceptions": {
+            "a": "Le résultat $+\\infty$ est la limite à droite : pour $x<0$, $x^{3}$ est négatif car $3$ est impair, donc $\\dfrac{1}{x^{3}}$ est négatif et tend vers $-\\infty$.",
+            "b": "La limite $0$ est celle de $\\dfrac{1}{x^{3}}$ en $\\pm\\infty$ : ici $x\\to0$, le dénominateur tend vers $0$ et le quotient devient très grand en valeur absolue.",
+            "d": "Le nombre $-3$ mélange l'exposant et le signe : $\\dfrac{1}{x^{3}}$ n'a pas de limite finie en $0^{-}$, ses valeurs tendent vers $-\\infty$.",
+            "e": "Le nombre $-1$ vient d'une confusion avec $\\dfrac{1}{x}$ en $x=-1$ : la limite en $0^{-}$ n'est pas une valeur prise, elle vaut $-\\infty$.",
+            "f": "La limite à gauche existe : $\\dfrac{1}{x^{3}}\\to-\\infty$ quand $x\\to0^{-}$ ; c'est seulement la limite en $0$ (des deux côtés) qui n'existe pas."
+          },
+          "verify": "limit(1/x**3, x, 0, '-') == -oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l1-2-q3",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to0} \\dfrac{1}{x^{4}}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$0$"
+            },
+            {
+              "id": "b",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "$4$"
+            },
+            {
+              "id": "e",
+              "text": "la limite n'existe pas"
+            },
+            {
+              "id": "f",
+              "text": "$1$"
+            }
+          ],
+          "answer": "b",
+          "hint": "$4$ est pair : $x^4>0$ des deux côtés de $0$. Les deux limites latérales sont-elles égales ?",
+          "correction": [
+            "Comme $0$ est approché des deux côtés, on calcule les deux limites latérales.",
+            "À droite : $x>0$ donc $x^{4}>0$, et $x^{4}\\to0^{+}$.",
+            "À gauche : $x<0$ mais $4$ est pair, donc $x^{4}>0$, et $x^{4}\\to0^{+}$.",
+            "$\\displaystyle\\lim_{x\\to0^{+}}\\dfrac{1}{x^{4}}=+\\infty$ et $\\displaystyle\\lim_{x\\to0^{-}}\\dfrac{1}{x^{4}}=+\\infty$ $\\quad\\{\\text{limite usuelle, } n \\text{ pair}\\}$",
+            "Les deux limites latérales sont égales : la limite en $0$ existe.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to0} \\dfrac{1}{x^{4}}=+\\infty}$"
+          ],
+          "misconceptions": {
+            "a": "La limite $0$ est celle de $\\dfrac{1}{x^{4}}$ en $\\pm\\infty$ : en $0$, le dénominateur $x^{4}$ tend vers $0^{+}$ et le quotient devient très grand.",
+            "c": "Le résultat $-\\infty$ vient d'un signe négatif attribué à $x^{4}$ à gauche de $0$ : comme $4$ est pair, $x^{4}>0$ des deux côtés et $\\dfrac{1}{x^{4}}\\to+\\infty$.",
+            "d": "Le nombre $4$ est l'exposant et non la limite : $\\dfrac{1}{x^{4}}$ dépasse tout nombre fixé quand $x\\to0$.",
+            "e": "La limite existe ici : les deux limites latérales valent $+\\infty$ car $x^{4}>0$ des deux côtés ; l'absence de limite se produit pour un exposant impair, où elles diffèrent.",
+            "f": "Le nombre $1$ est le numérateur : quand le dénominateur $x^{4}$ tend vers $0^{+}$, le quotient $\\dfrac{1}{x^{4}}$ tend vers $+\\infty$."
+          },
+          "verify": "limit(1/x**4, x, 0, '+') == oo and limit(1/x**4, x, 0, '-') == oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l1-2-q4",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Que peut-on dire de la fonction $x\\mapsto\\dfrac{1}{x^{7}}$ en $0$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "elle a pour limite $+\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "elle a pour limite $-\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "elle a pour limite $0$"
+            },
+            {
+              "id": "d",
+              "text": "elle n'admet pas de limite en $0$"
+            },
+            {
+              "id": "e",
+              "text": "elle a pour limite $7$"
+            },
+            {
+              "id": "f",
+              "text": "elle a pour limite $1$"
+            }
+          ],
+          "answer": "d",
+          "hint": "Calcule la limite à droite, puis la limite à gauche : $7$ est impair.",
+          "correction": [
+            "On calcule la limite à droite et la limite à gauche de $\\dfrac{1}{x^{7}}$ en $0$.",
+            "À droite : $x>0$ donc $x^{7}>0$, et $\\displaystyle\\lim_{x\\to0^{+}}\\dfrac{1}{x^{7}}=+\\infty$.",
+            "À gauche : $x<0$ donc $x^{7}<0$ $\\quad\\{\\text{l'exposant } 7 \\text{ est impair}\\}$",
+            "Donc $\\displaystyle\\lim_{x\\to0^{-}}\\dfrac{1}{x^{7}}=-\\infty$.",
+            "Les deux limites latérales sont différentes : $+\\infty\\neq-\\infty$.",
+            "Donc : $\\boxed{x\\mapsto\\dfrac{1}{x^{7}} \\text{ n'admet pas de limite en } 0}$"
+          ],
+          "misconceptions": {
+            "a": "La limite $+\\infty$ n'est que la limite à droite : à gauche de $0$, $x^{7}$ est négatif car $7$ est impair, et $\\dfrac{1}{x^{7}}$ tend vers $-\\infty$ ; les deux côtés diffèrent.",
+            "b": "La limite $-\\infty$ n'est que la limite à gauche : à droite de $0$, $x^{7}>0$ et $\\dfrac{1}{x^{7}}$ tend vers $+\\infty$ ; les deux côtés diffèrent.",
+            "c": "La limite $0$ est celle de $\\dfrac{1}{x^{7}}$ en $\\pm\\infty$ : en $0$, le dénominateur tend vers $0$ et le quotient devient très grand en valeur absolue.",
+            "e": "Le nombre $7$ est l'exposant et non la limite : $\\dfrac{1}{x^{7}}$ n'est pas borné près de $0$, il ne peut pas tendre vers un nombre réel.",
+            "f": "Le nombre $1$ est le numérateur : quand $x\\to0$, le dénominateur tend vers $0$, le quotient ne reste pas égal à $1$ (il vaut $\\pm\\infty$ selon le côté)."
+          },
+          "verify": "limit(1/x**7, x, 0, '+') == oo and limit(1/x**7, x, 0, '-') == -oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l1-3",
+      "number": 3,
+      "title": "Limite à droite, limite à gauche, existence",
+      "exercises": [
+        {
+          "id": "l1-3-q1",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to2^{+}} \\dfrac{1}{x-2}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$2$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "f",
+              "text": "la limite n'existe pas"
+            }
+          ],
+          "answer": "b",
+          "hint": "Pour $x>2$, quel est le signe de $x-2$ ? C'est un nombre positif qui tend vers $0$.",
+          "correction": [
+            "On veut la limite de $\\dfrac{1}{x-2}$ quand $x$ tend vers $2$ par la droite.",
+            "Pour $x>2$ : $x-2>0$.",
+            "Quand $x\\to2^{+}$, $x-2\\to0^{+}$ $\\quad\\{\\text{nombre positif de plus en plus petit}\\}$",
+            "Le numérateur vaut $1$ et le dénominateur tend vers $0^{+}$.",
+            "L'inverse d'un tout petit nombre positif est un très grand nombre positif.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to2^{+}} \\dfrac{1}{x-2}=+\\infty}$"
+          ],
+          "misconceptions": {
+            "a": "Le résultat $-\\infty$ est la limite à gauche : pour $x>2$, $x-2$ est positif, donc $\\dfrac{1}{x-2}>0$ et tend vers $+\\infty$.",
+            "c": "La limite $0$ est celle de $\\dfrac{1}{x-2}$ en $\\pm\\infty$ : ici $x\\to2$, le dénominateur $x-2$ tend vers $0$ et le quotient devient très grand.",
+            "d": "Le nombre $2$ est la valeur vers laquelle tend $x$ et non la limite de la fonction : $\\dfrac{1}{x-2}$ tend vers $+\\infty$ quand $x\\to2^{+}$.",
+            "e": "Le nombre $\\dfrac12$ est la valeur de $\\dfrac{1}{x-2}$ en $x=4$, un point éloigné de $2$ : ici $x\\to2$, donc $x-2\\to0^{+}$ et le quotient tend vers $+\\infty$.",
+            "f": "La limite à droite existe : $\\dfrac{1}{x-2}\\to+\\infty$ quand $x\\to2^{+}$ ; c'est la limite en $2$ (des deux côtés) qui n'existe pas."
+          },
+          "verify": "limit(1/(x-2), x, 2, '+') == oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l1-3-q2",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "medium",
+          "question": "On pose $f(x)=\\dfrac{1}{x-2}$. Que peut-on dire de $f$ en $2$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\displaystyle\\lim_{x\\to2} f(x)=+\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "$\\displaystyle\\lim_{x\\to2} f(x)=-\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$f$ n'admet pas de limite en $2$"
+            },
+            {
+              "id": "d",
+              "text": "$\\displaystyle\\lim_{x\\to2} f(x)=0$"
+            },
+            {
+              "id": "e",
+              "text": "$\\displaystyle\\lim_{x\\to2} f(x)=2$"
+            },
+            {
+              "id": "f",
+              "text": "$f$ est définie en $2$"
+            }
+          ],
+          "answer": "c",
+          "hint": "Compare la limite à droite et la limite à gauche de $2$.",
+          "correction": [
+            "On calcule la limite à droite et la limite à gauche de $f(x)=\\dfrac{1}{x-2}$ en $2$.",
+            "À droite : $x>2$ donc $x-2\\to0^{+}$, et $\\displaystyle\\lim_{x\\to2^{+}} f(x)=+\\infty$.",
+            "À gauche : $x<2$ donc $x-2<0$ et $x-2\\to0^{-}$.",
+            "Donc $\\displaystyle\\lim_{x\\to2^{-}} f(x)=-\\infty$ $\\quad\\{\\text{inverse d'un petit nombre négatif}\\}$",
+            "Les deux limites latérales sont différentes : $+\\infty\\neq-\\infty$.",
+            "Donc : $\\boxed{f \\text{ n'admet pas de limite en } 2}$"
+          ],
+          "misconceptions": {
+            "a": "La limite $+\\infty$ n'est que la limite à droite : à gauche de $2$, $x-2$ est négatif et $\\dfrac{1}{x-2}$ tend vers $-\\infty$ ; les deux côtés diffèrent.",
+            "b": "La limite $-\\infty$ n'est que la limite à gauche : à droite de $2$, $x-2$ est positif et $\\dfrac{1}{x-2}$ tend vers $+\\infty$ ; les deux côtés diffèrent.",
+            "d": "La limite $0$ est celle de $\\dfrac{1}{x-2}$ en $\\pm\\infty$ : ici $x\\to2$, le dénominateur tend vers $0$ et le quotient devient très grand en valeur absolue.",
+            "e": "Le nombre $2$ est la valeur vers laquelle tend $x$ et non la limite de $f$ : $f(x)$ n'est pas borné près de $2$, il ne peut pas tendre vers un réel.",
+            "f": "$f$ n'est pas définie en $2$, car on ne peut pas diviser par $x-2=0$ : et même si elle l'était, l'existence de la limite en $2$ ne dépend pas de la valeur en $2$ mais des valeurs autour de $2$."
+          },
+          "verify": "limit(1/(x-2), x, 2, '+') == oo and limit(1/(x-2), x, 2, '-') == -oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l1-3-q3",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=\\dfrac{|x|}{x}$ pour $x\\neq0$. Que peut-on dire de $f$ en $0$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\displaystyle\\lim_{x\\to0} f(x)=1$"
+            },
+            {
+              "id": "b",
+              "text": "$\\displaystyle\\lim_{x\\to0} f(x)=0$"
+            },
+            {
+              "id": "c",
+              "text": "$\\displaystyle\\lim_{x\\to0} f(x)=-1$"
+            },
+            {
+              "id": "d",
+              "text": "$f$ n'admet pas de limite en $0$"
+            },
+            {
+              "id": "e",
+              "text": "$\\displaystyle\\lim_{x\\to0} f(x)=+\\infty$"
+            },
+            {
+              "id": "f",
+              "text": "$\\displaystyle\\lim_{x\\to0} f(x)=-1$ et $+1$"
+            }
+          ],
+          "answer": "d",
+          "hint": "Pour $x>0$, $|x|=x$ ; pour $x<0$, $|x|=-x$. Calcule les deux limites latérales.",
+          "correction": [
+            "On lève la valeur absolue selon le signe de $x$, puis on calcule les deux limites latérales.",
+            "Pour $x>0$ : $|x|=x$, donc $f(x)=\\dfrac{x}{x}=1$ $\\quad\\{\\text{on simplifie par } x\\neq0\\}$",
+            "Donc $\\displaystyle\\lim_{x\\to0^{+}} f(x)=1$.",
+            "Pour $x<0$ : $|x|=-x$, donc $f(x)=\\dfrac{-x}{x}=-1$ $\\quad\\{\\text{on simplifie par } x\\neq0\\}$",
+            "Donc $\\displaystyle\\lim_{x\\to0^{-}} f(x)=-1$.",
+            "Les limites latérales existent mais sont différentes : $1\\neq-1$.",
+            "Donc : $\\boxed{f \\text{ n'admet pas de limite en } 0}$"
+          ],
+          "misconceptions": {
+            "a": "La limite $1$ n'est que la limite à droite : à gauche de $0$, $|x|=-x$ donc $f(x)=-1$ ; les deux limites latérales diffèrent.",
+            "b": "La limite $0$ vient d'un calcul où $|x|$ tend vers $0$ donc le quotient aussi : mais $x$ aussi tend vers $0$, et $\\dfrac{|x|}{x}$ vaut $\\pm1$, jamais proche de $0$.",
+            "c": "La limite $-1$ n'est que la limite à gauche : à droite de $0$, $|x|=x$ donc $f(x)=1$ ; les deux limites latérales diffèrent.",
+            "e": "La limite $+\\infty$ viendrait d'un dénominateur qui tend vers $0$ : mais le numérateur $|x|$ tend aussi vers $0$, et le quotient vaut exactement $1$ ou $-1$, il reste borné.",
+            "f": "Il est vrai que les limites latérales valent $-1$ et $+1$, mais écrire $\\displaystyle\\lim_{x\\to0} f(x)=-1$ et $+1$ n'a pas de sens : une limite est une seule valeur, et ici elle n'existe pas."
+          },
+          "verify": "limit(Abs(x)/x, x, 0, '+') == 1 and limit(Abs(x)/x, x, 0, '-') == -1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l1-3-q4",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f(x)=\\dfrac{x^{2}-9}{x-3}$ pour $x\\neq3$. Déterminer $\\displaystyle\\lim_{x\\to3} f(x)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$0$"
+            },
+            {
+              "id": "b",
+              "text": "$6$"
+            },
+            {
+              "id": "c",
+              "text": "$3$"
+            },
+            {
+              "id": "d",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "e",
+              "text": "la limite n'existe pas"
+            },
+            {
+              "id": "f",
+              "text": "$9$"
+            }
+          ],
+          "answer": "b",
+          "hint": "Factorise $x^2-9$ : c'est une identité remarquable. La forme $\\frac00$ se lève.",
+          "correction": [
+            "En $x=3$, le numérateur et le dénominateur s'annulent : c'est une forme indéterminée $\\dfrac00$.",
+            "On factorise : $x^{2}-9=(x-3)(x+3)$ $\\quad\\{\\text{identité remarquable } a^2-b^2\\}$",
+            "Pour $x\\neq3$ : $f(x)=\\dfrac{(x-3)(x+3)}{x-3}$ $\\quad\\{\\text{on remplace le numérateur}\\}$",
+            "$=x+3$ $\\quad\\{\\text{on simplifie par } x-3\\neq0\\}$",
+            "Quand $x\\to3$, $x+3\\to6$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to3} \\dfrac{x^{2}-9}{x-3}=6}$"
+          ],
+          "misconceptions": {
+            "a": "Le résultat $0$ vient du numérateur seul, $3^{2}-9=0$ : mais le dénominateur s'annule aussi, c'est une forme $\\dfrac00$ ; après factorisation, $f(x)=x+3$ et la limite est $6$.",
+            "c": "Le nombre $3$ est la valeur vers laquelle tend $x$ et non la limite de $f$ : après simplification, $f(x)=x+3$ tend vers $3+3=6$.",
+            "d": "La limite $+\\infty$ viendrait d'un dénominateur qui tend vers $0$ : mais le numérateur s'annule aussi, et la simplification par $x-3$ donne $f(x)=x+3$, qui a pour limite $6$.",
+            "e": "La limite existe : la forme $\\dfrac00$ ne signifie pas absence de limite ; après factorisation, $f(x)=x+3$ pour $x\\neq3$ et les limites à droite et à gauche valent toutes deux $6$.",
+            "f": "Le nombre $9$ vient de $3^{2}$ ou du terme $-9$ du numérateur : après factorisation, $f(x)=x+3$ et la limite est $3+3=6$, pas $9$."
+          },
+          "verify": "limit((x**2-9)/(x-3), x, 3) == 6",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "l1-3-m1",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "title": "Méthode : montrer qu'une fonction n'admet pas de limite en un point",
+          "statement": "Soit $f$ la fonction définie sur $\\mathbb{R}\\setminus\\{1\\}$ par :\n$f(x)=\\dfrac{2}{x-1}$ si $x>1$, et $f(x)=x+3$ si $x<1$.\n1) Calculer $\\displaystyle\\lim_{x\\to1^{+}} f(x)$.\n2) Calculer $\\displaystyle\\lim_{x\\to1^{-}} f(x)$.\n3) $f$ admet-elle une limite en $1$ ?",
+          "method": [
+            "Une fonction admet une limite en $a$ si et seulement si ses limites à droite et à gauche en $a$ existent et sont égales.",
+            "Étape 1 : écrire l'expression de $f$ de chaque côté de $a$, puis calculer la limite à droite.",
+            "Étape 2 : calculer la limite à gauche avec l'autre expression.",
+            "Étape 3 : comparer les deux limites latérales.",
+            "Étape 4 : si elles diffèrent (l'une est infinie, ou deux nombres différents), conclure que $f$ n'admet pas de limite en $a$."
+          ],
+          "correction": [
+            "1) Pour $x>1$ : $f(x)=\\dfrac{2}{x-1}$. Quand $x\\to1^{+}$, $x-1\\to0^{+}$.",
+            "Le numérateur vaut $2>0$ et le dénominateur tend vers $0^{+}$, donc $\\displaystyle\\lim_{x\\to1^{+}} f(x)=+\\infty$ $\\quad\\{\\text{inverse d'un petit nombre positif}\\}$",
+            "2) Pour $x<1$ : $f(x)=x+3$ $\\quad\\{\\text{on utilise la deuxième expression}\\}$",
+            "Donc $\\displaystyle\\lim_{x\\to1^{-}} f(x)=1+3=4$ $\\quad\\{\\text{limite d'une fonction affine}\\}$",
+            "3) La limite à droite est $+\\infty$ et la limite à gauche est $4$ : elles sont différentes.",
+            "Donc : $\\boxed{f \\text{ n'admet pas de limite en } 1}$"
+          ],
+          "verify": "limit(2/(x-1), x, 1, '+') == oo and limit(x+3, x, 1, '-') == 4",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

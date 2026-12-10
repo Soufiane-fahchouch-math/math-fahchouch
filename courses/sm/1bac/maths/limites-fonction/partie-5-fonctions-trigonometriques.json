@@ -1,0 +1,44 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-5-fonctions-trigonometriques",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "limites-fonction",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 5,
+  "title": "Limites des fonctions trigonométriques",
+  "summary": "Après cette Partie, tu connais les trois limites usuelles $\\displaystyle\\lim_{x\\to0}\\frac{\\sin x}{x}=1$, $\\displaystyle\\lim_{x\\to0}\\frac{\\tan x}{x}=1$ et $\\displaystyle\\lim_{x\\to0}\\frac{1-\\cos x}{x^{2}}=\\frac12$, et tu sais t'y ramener en faisant apparaître le bon angle ou en posant un changement de variable.",
+  "capacites": [
+    "1bac.limites.c2"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-10"
+  },
+  "paragraphs": [
+    {
+      "id": "l5-1",
+      "number": 1,
+      "title": "Se ramener à $\\dfrac{\\sin x}{x}$",
+      "exercises": []
+    },
+    {
+      "id": "l5-2",
+      "number": 2,
+      "title": "La limite $\\dfrac{1-\\cos x}{x^{2}}$",
+      "exercises": []
+    },
+    {
+      "id": "l5-3",
+      "number": 3,
+      "title": "Tangente et changement de variable",
+      "exercises": [],
+      "problems": []
+    }
+  ]
+}

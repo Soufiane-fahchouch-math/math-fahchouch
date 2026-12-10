@@ -1,0 +1,44 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-4-fonctions-irrationnelles",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "limites-fonction",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 4,
+  "title": "Limites des fonctions irrationnelles",
+  "summary": "Après cette Partie, tu sais lever une forme $\\dfrac00$ ou $(+\\infty)-(+\\infty)$ en multipliant par la quantité conjuguée, et tu n'oublies plus que $\\sqrt{x^{2}}=|x|$, donc que $\\sqrt{x^{2}}=-x$ quand $x<0$.",
+  "capacites": [
+    "1bac.limites.c1"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-10"
+  },
+  "paragraphs": [
+    {
+      "id": "l4-1",
+      "number": 1,
+      "title": "Le conjugué pour lever une forme $\\dfrac00$",
+      "exercises": []
+    },
+    {
+      "id": "l4-2",
+      "number": 2,
+      "title": "Le conjugué en $+\\infty$ : la forme $\\infty-\\infty$",
+      "exercises": []
+    },
+    {
+      "id": "l4-3",
+      "number": 3,
+      "title": "Ne pas oublier que $\\sqrt{x^{2}}=|x|$",
+      "exercises": [],
+      "problems": []
+    }
+  ]
+}

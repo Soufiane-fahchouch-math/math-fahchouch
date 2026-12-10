@@ -1,0 +1,764 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-6-limite-et-ordre",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "limites-fonction",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 6,
+  "title": "Limite et ordre, et la définition de la limite",
+  "summary": "Après cette Partie, tu sais encadrer une fonction pour trouver sa limite (théorème des gendarmes), conclure par comparaison quand une fonction en dépasse une autre qui tend vers $+\\infty$, et résoudre une inéquation $|f(x)-\\ell|<\\varepsilon$ ou $f(x)>A$ dans des cas simples.",
+  "capacites": [
+    "1bac.limites.c1",
+    "1bac.limites.c3"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-10"
+  },
+  "paragraphs": [
+    {
+      "id": "l6-1",
+      "number": 1,
+      "title": "Encadrement : le théorème des gendarmes",
+      "exercises": [
+        {
+          "id": "l6-1-q1",
+          "capacites": [
+            "1bac.limites.c1",
+            "1bac.limites.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Pour tout $x>0$, on a $-\\dfrac{1}{x}\\leq\\dfrac{\\sin x}{x}\\leq\\dfrac{1}{x}$. Que vaut $\\displaystyle\\lim_{x\\to+\\infty} \\dfrac{\\sin x}{x}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$0$"
+            },
+            {
+              "id": "b",
+              "text": "$1$"
+            },
+            {
+              "id": "c",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "elle n'existe pas"
+            },
+            {
+              "id": "e",
+              "text": "$-1$"
+            },
+            {
+              "id": "f",
+              "text": "on ne peut pas conclure"
+            }
+          ],
+          "answer": "a",
+          "hint": "Les deux bornes de l'encadrement tendent vers la même valeur. Laquelle ?",
+          "correction": [
+            "Pour tout $x>0$ : $-\\dfrac1x\\leq\\dfrac{\\sin x}{x}\\leq\\dfrac1x$.",
+            "Borne de gauche : $\\displaystyle\\lim_{x\\to+\\infty}\\left(-\\dfrac1x\\right)=0$ $\\quad\\{\\text{limite usuelle}\\}$",
+            "Borne de droite : $\\displaystyle\\lim_{x\\to+\\infty}\\dfrac1x=0$ $\\quad\\{\\text{limite usuelle}\\}$",
+            "Les deux bornes ont la même limite : $0=0$.",
+            "$\\dfrac{\\sin x}{x}$ est coincée entre deux fonctions qui tendent vers $0$ $\\quad\\{\\text{théorème des gendarmes}\\}$",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{\\sin x}{x}=0}$"
+          ],
+          "misconceptions": {
+            "b": "$1$ est la limite usuelle de $\\dfrac{\\sin x}{x}$ quand $x\\to0$ ; ici $x\\to+\\infty$, et l'encadrement $-\\dfrac1x\\leq\\dfrac{\\sin x}{x}\\leq\\dfrac1x$ donne $0$.",
+            "c": "Le dénominateur $x$ tend vers $+\\infty$ alors que $\\sin x$ reste entre $-1$ et $1$ : le quotient devient de plus en plus petit en valeur absolue, il ne devient pas grand.",
+            "d": "$\\sin x$ oscille bien et n'a pas de limite, mais divisé par $x$ ses oscillations s'écrasent : l'encadrement par $-\\dfrac1x$ et $\\dfrac1x$ prouve que la limite existe et vaut $0$.",
+            "e": "$-1$ est la valeur minimale de $\\sin x$, pas une limite : la borne de gauche est $-\\dfrac1x$, qui tend vers $0$ et non vers $-1$.",
+            "f": "Les deux bornes $-\\dfrac1x$ et $\\dfrac1x$ tendent vers la même limite $0$ : c'est exactement la situation où le théorème des gendarmes permet de conclure."
+          },
+          "verify": "limit(sin(x)/x, x, oo) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l6-1-q2",
+          "capacites": [
+            "1bac.limites.c1",
+            "1bac.limites.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to0} x^{2}\\cos\\!\\left(\\dfrac{1}{x}\\right)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$0$"
+            },
+            {
+              "id": "b",
+              "text": "$1$"
+            },
+            {
+              "id": "c",
+              "text": "elle n'existe pas"
+            },
+            {
+              "id": "d",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "e",
+              "text": "$-1$"
+            },
+            {
+              "id": "f",
+              "text": "on ne peut pas conclure"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\left|\\cos\\frac1x\\right|\\leq1$, donc $0\\leq\\left|x^{2}\\cos\\frac1x\\right|\\leq x^{2}$.",
+          "correction": [
+            "Pour tout $x\\neq0$ : $-1\\leq\\cos\\!\\left(\\dfrac1x\\right)\\leq1$.",
+            "On multiplie par $x^{2}>0$ : $-x^{2}\\leq x^{2}\\cos\\!\\left(\\dfrac1x\\right)\\leq x^{2}$ $\\quad\\{\\text{le sens ne change pas}\\}$",
+            "Borne de gauche : $\\displaystyle\\lim_{x\\to0}\\left(-x^{2}\\right)=0$.",
+            "Borne de droite : $\\displaystyle\\lim_{x\\to0}x^{2}=0$.",
+            "Les deux bornes ont la même limite : $0=0$.",
+            "La fonction est coincée entre elles $\\quad\\{\\text{théorème des gendarmes}\\}$",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to0}x^{2}\\cos\\!\\left(\\dfrac1x\\right)=0}$"
+          ],
+          "misconceptions": {
+            "b": "$\\cos t$ tend vers $1$ seulement quand $t\\to0$ ; ici $t=\\dfrac1x$ devient énorme quand $x\\to0$, et de toute façon le facteur $x^{2}$ tend vers $0$ : le produit ne peut pas tendre vers $1$.",
+            "c": "$\\cos\\!\\left(\\dfrac1x\\right)$ oscille et n'a pas de limite en $0$, mais le facteur $x^{2}$ la ramène vers $0$ : l'encadrement $-x^{2}\\leq x^{2}\\cos\\!\\left(\\dfrac1x\\right)\\leq x^{2}$ montre que le produit a une limite.",
+            "d": "On lit $+\\infty$ dans le $\\dfrac1x$ qui grandit, mais il est enfermé dans un cosinus qui reste entre $-1$ et $1$ : c'est $x^{2}$, qui tend vers $0$, qui commande la taille du produit.",
+            "e": "$-1$ est la valeur minimale de $\\cos$, pas la limite : les bornes de l'encadrement sont $-x^{2}$ et $x^{2}$, qui tendent toutes les deux vers $0$ et non vers $-1$.",
+            "f": "Les deux bornes $-x^{2}$ et $x^{2}$ tendent vers $0$ : le théorème des gendarmes s'applique, même si $\\cos\\!\\left(\\dfrac1x\\right)$ n'a pas de limite."
+          },
+          "verify": "limit(x**2*cos(1/x), x, 0) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l6-1-q3",
+          "capacites": [
+            "1bac.limites.c1",
+            "1bac.limites.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to+\\infty} \\dfrac{2x+\\cos x}{x}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "$3$"
+            },
+            {
+              "id": "e",
+              "text": "elle n'existe pas"
+            },
+            {
+              "id": "f",
+              "text": "$1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Encadre : $\\dfrac{2x-1}{x}\\leq\\dfrac{2x+\\cos x}{x}\\leq\\dfrac{2x+1}{x}$.",
+          "correction": [
+            "Pour tout $x>0$ : $-1\\leq\\cos x\\leq1$, donc $2x-1\\leq2x+\\cos x\\leq2x+1$.",
+            "On divise par $x>0$ : $\\dfrac{2x-1}{x}\\leq\\dfrac{2x+\\cos x}{x}\\leq\\dfrac{2x+1}{x}$, soit $2-\\dfrac1x\\leq\\dfrac{2x+\\cos x}{x}\\leq2+\\dfrac1x$.",
+            "Borne de gauche : $\\displaystyle\\lim_{x\\to+\\infty}\\left(2-\\dfrac1x\\right)=2$.",
+            "Borne de droite : $\\displaystyle\\lim_{x\\to+\\infty}\\left(2+\\dfrac1x\\right)=2$.",
+            "Les deux bornes ont la même limite : $2=2$.",
+            "La fonction est coincée entre elles $\\quad\\{\\text{théorème des gendarmes}\\}$",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{2x+\\cos x}{x}=2}$"
+          ],
+          "misconceptions": {
+            "b": "$0$ est la limite de $\\dfrac{\\cos x}{x}$, mais ce n'est qu'une partie du quotient : $\\dfrac{2x+\\cos x}{x}=2+\\dfrac{\\cos x}{x}$, et le terme $2$ reste.",
+            "c": "Le numérateur et le dénominateur tendent tous les deux vers $+\\infty$ : on ne peut pas conclure directement, et l'encadrement $2-\\dfrac1x\\leq\\dfrac{2x+\\cos x}{x}\\leq2+\\dfrac1x$ montre que le quotient reste proche de $2$.",
+            "d": "$3=2+1$ revient à remplacer $\\cos x$ par sa valeur maximale $1$ et à oublier de diviser par $x$ : la borne de droite est $2+\\dfrac1x$, qui tend vers $2$.",
+            "e": "$\\cos x$ n'a pas de limite en $+\\infty$, mais il est divisé par $x$ : le terme $\\dfrac{\\cos x}{x}$ est coincé entre $-\\dfrac1x$ et $\\dfrac1x$, donc il tend vers $0$ et la limite existe.",
+            "f": "$1$ vient d'une simplification où $\\dfrac{2x}{x}$ est devenu $1$ : en réalité $\\dfrac{2x}{x}=2$, et le terme $\\dfrac{\\cos x}{x}$ tend vers $0$."
+          },
+          "verify": "limit((2*x + cos(x))/x, x, oo) == 2",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l6-1-q4",
+          "capacites": [
+            "1bac.limites.c1",
+            "1bac.limites.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f$ telle que, pour tout $x>1$, $\\;3-\\dfrac{2}{x}\\leq f(x)\\leq3+\\dfrac{5}{x^{2}}$. Que vaut $\\displaystyle\\lim_{x\\to+\\infty} f(x)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "$8$"
+            },
+            {
+              "id": "e",
+              "text": "on ne peut pas conclure"
+            },
+            {
+              "id": "f",
+              "text": "$-2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule la limite de la borne de gauche, puis celle de la borne de droite.",
+          "correction": [
+            "Pour tout $x>1$ : $3-\\dfrac2x\\leq f(x)\\leq3+\\dfrac5{x^{2}}$.",
+            "Borne de gauche : $\\displaystyle\\lim_{x\\to+\\infty}\\left(3-\\dfrac2x\\right)=3-0=3$ $\\quad\\{\\text{car }\\tfrac2x\\to0\\}$",
+            "Borne de droite : $\\displaystyle\\lim_{x\\to+\\infty}\\left(3+\\dfrac5{x^{2}}\\right)=3+0=3$ $\\quad\\{\\text{car }\\tfrac5{x^{2}}\\to0\\}$",
+            "Les deux bornes ont la même limite : $3=3$, même si les deux expressions sont différentes.",
+            "$f(x)$ est coincée entre elles $\\quad\\{\\text{théorème d'encadrement (gendarmes)}\\}$",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to+\\infty}f(x)=3}$"
+          ],
+          "misconceptions": {
+            "b": "$\\dfrac2x$ et $\\dfrac5{x^{2}}$ tendent vers $0$, mais ils sont ajoutés à $3$ : les bornes tendent vers $3-0=3$ et $3+0=3$, pas vers $0$.",
+            "c": "La borne de gauche $3-\\dfrac2x$ tend vers $3$, pas vers $+\\infty$ : une minoration ne donne $+\\infty$ que si le minorant lui-même tend vers $+\\infty$.",
+            "d": "$8=3+5$ oublie que $5$ est divisé par $x^{2}$ : le terme $\\dfrac5{x^{2}}$ tend vers $0$, donc la borne de droite tend vers $3$ et non vers $8$.",
+            "e": "Les deux bornes sont des expressions différentes, mais elles ont la même limite $3$ : le théorème d'encadrement s'applique alors, il n'exige pas que les bornes soient identiques.",
+            "f": "$-2$ vient de $3-2$ en oubliant que $2$ est divisé par $x$ : $\\dfrac2x\\to0$, donc $3-\\dfrac2x\\to3$."
+          },
+          "verify": "limit(3 - 2/x, x, oo) == 3 and limit(3 + 5/x**2, x, oo) == 3",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l6-2",
+      "number": 2,
+      "title": "Comparaison : conclure à une limite infinie",
+      "exercises": [
+        {
+          "id": "l6-2-q1",
+          "capacites": [
+            "1bac.limites.c1",
+            "1bac.limites.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f$ telle que $f(x)\\geq x^{2}$ pour tout $x$. Que peut-on dire de $\\displaystyle\\lim_{x\\to+\\infty} f(x)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "elle vaut $+\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "elle vaut $0$"
+            },
+            {
+              "id": "c",
+              "text": "elle vaut $-\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "on ne peut pas conclure"
+            },
+            {
+              "id": "e",
+              "text": "elle vaut $1$"
+            },
+            {
+              "id": "f",
+              "text": "elle n'existe pas"
+            }
+          ],
+          "answer": "a",
+          "hint": "$f$ est au-dessus de quelque chose qui part vers $+\\infty$ : elle est obligée de la suivre.",
+          "correction": [
+            "Pour tout $x$ : $f(x)\\geq x^{2}$.",
+            "$\\displaystyle\\lim_{x\\to+\\infty}x^{2}=+\\infty$ $\\quad\\{\\text{limite usuelle}\\}$",
+            "$f$ est minorée par une fonction qui tend vers $+\\infty$.",
+            "Si $f(x)\\geq g(x)$ et $\\displaystyle\\lim_{x\\to+\\infty}g(x)=+\\infty$, alors $\\displaystyle\\lim_{x\\to+\\infty}f(x)=+\\infty$ $\\quad\\{\\text{théorème de comparaison}\\}$",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to+\\infty}f(x)=+\\infty}$"
+          ],
+          "misconceptions": {
+            "b": "$f(x)\\geq x^{2}\\geq0$ dit seulement que $f$ est positive ; comme $x^{2}$ devient aussi grand qu'on veut, $f$ ne peut pas se rapprocher de $0$.",
+            "c": "$f$ reste au-dessus de $x^{2}$, qui tend vers $+\\infty$ : une fonction minorée de cette façon ne peut pas descendre vers $-\\infty$.",
+            "d": "Une minoration suffit quand le minorant tend vers $+\\infty$ : $f$ est poussée vers le haut par $x^{2}$ et ne peut que tendre vers $+\\infty$.",
+            "e": "$f(x)\\geq x^{2}$ donne $f(x)\\geq100$ dès que $x\\geq10$, et ainsi de suite : $f(x)$ dépasse toute valeur fixée comme $1$, elle ne peut pas s'en approcher.",
+            "f": "Une fonction qui reste au-dessus de $x^{2}$ ne peut pas osciller : elle a une limite, qui est $+\\infty$ (une limite infinie est une limite)."
+          },
+          "verify": "limit(x**2, x, oo) == oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l6-2-q2",
+          "capacites": [
+            "1bac.limites.c1",
+            "1bac.limites.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to+\\infty} \\big(x+\\sin x\\big)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "elle n'existe pas"
+            },
+            {
+              "id": "d",
+              "text": "$1$"
+            },
+            {
+              "id": "e",
+              "text": "on ne peut pas conclure"
+            },
+            {
+              "id": "f",
+              "text": "$-\\infty$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pour tout $x$, $x+\\sin x\\geq x-1$. Que devient $x-1$ ?",
+          "correction": [
+            "Pour tout $x$ : $\\sin x\\geq-1$.",
+            "On ajoute $x$ aux deux membres : $x+\\sin x\\geq x-1$ $\\quad\\{\\text{minoration}\\}$",
+            "$\\displaystyle\\lim_{x\\to+\\infty}(x-1)=+\\infty$.",
+            "$x+\\sin x$ est minorée par une fonction qui tend vers $+\\infty$ $\\quad\\{\\text{théorème de comparaison}\\}$",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to+\\infty}\\big(x+\\sin x\\big)=+\\infty}$"
+          ],
+          "misconceptions": {
+            "b": "$x$ ne tend pas vers $0$ mais vers $+\\infty$, et $\\sin x$ ne fait que varier entre $-1$ et $1$ : il ne peut pas compenser un terme qui grandit sans limite.",
+            "c": "$\\sin x$ n'a pas de limite en $+\\infty$, mais la somme avec $x$ en a une : $x+\\sin x\\geq x-1$ et $x-1\\to+\\infty$.",
+            "d": "$1$ est la valeur maximale de $\\sin x$, pas une limite, et ce raisonnement oublie le terme $x$ qui tend vers $+\\infty$.",
+            "e": "On ne peut pas appliquer la somme de limites à $\\sin x$, mais la minoration $x+\\sin x\\geq x-1$ suffit pour conclure.",
+            "f": "$\\sin x\\geq-1$ donne une minoration par $x-1$, qui tend vers $+\\infty$ ; pour tendre vers $-\\infty$ il faudrait une majoration par une fonction qui tend vers $-\\infty$, ce qui est impossible ici."
+          },
+          "verify": "limit(x + sin(x), x, oo) == oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l6-2-q3",
+          "capacites": [
+            "1bac.limites.c1",
+            "1bac.limites.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to-\\infty} \\big(x^{3}+\\cos x\\big)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "elle n'existe pas"
+            },
+            {
+              "id": "e",
+              "text": "on ne peut pas conclure"
+            },
+            {
+              "id": "f",
+              "text": "$-1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$x^{3}+\\cos x\\leq x^{3}+1$, et $x^3+1\\to-\\infty$ quand $x\\to-\\infty$.",
+          "correction": [
+            "Pour tout $x$ : $\\cos x\\leq1$.",
+            "On ajoute $x^{3}$ aux deux membres : $x^{3}+\\cos x\\leq x^{3}+1$ $\\quad\\{\\text{majoration}\\}$",
+            "$\\displaystyle\\lim_{x\\to-\\infty}x^{3}=-\\infty$, donc $\\displaystyle\\lim_{x\\to-\\infty}(x^{3}+1)=-\\infty$.",
+            "$x^{3}+\\cos x$ est majorée par une fonction qui tend vers $-\\infty$ $\\quad\\{\\text{théorème de comparaison}\\}$",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to-\\infty}\\big(x^{3}+\\cos x\\big)=-\\infty}$"
+          ],
+          "misconceptions": {
+            "b": "$x^{3}$ est négatif quand $x$ est négatif : $\\displaystyle\\lim_{x\\to-\\infty}x^{3}=-\\infty$ (un cube garde le signe de $x$), contrairement à $x^{2}$ qui tend vers $+\\infty$.",
+            "c": "$\\cos x$ oscille entre $-1$ et $1$ mais reste borné, alors que $x^{3}$ devient aussi grand qu'on veut en valeur absolue : le cosinus ne peut pas l'annuler.",
+            "d": "$\\cos x$ n'a pas de limite, mais la somme en a une : $x^{3}+\\cos x\\leq x^{3}+1$ et $x^{3}+1\\to-\\infty$.",
+            "e": "La majoration $x^{3}+\\cos x\\leq x^{3}+1$ suffit : si une fonction est plus petite qu'une fonction qui tend vers $-\\infty$, elle tend elle aussi vers $-\\infty$.",
+            "f": "$-1$ est la valeur minimale de $\\cos x$, pas une limite, et ce choix oublie le terme $x^{3}$ qui tend vers $-\\infty$."
+          },
+          "verify": "limit(x**3 + cos(x), x, -oo) == -oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l6-2-q4",
+          "capacites": [
+            "1bac.limites.c1",
+            "1bac.limites.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f$ telle que $f(x)\\geq\\sqrt{x}$ pour tout $x>0$. Parmi ces affirmations, laquelle est certaine ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\displaystyle\\lim_{x\\to+\\infty} f(x)=+\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "$f$ est croissante"
+            },
+            {
+              "id": "c",
+              "text": "$\\displaystyle\\lim_{x\\to0^{+}} f(x)=0$"
+            },
+            {
+              "id": "d",
+              "text": "$f$ est positive sur $\\mathbb{R}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\displaystyle\\lim_{x\\to+\\infty} f(x)$ n'existe pas"
+            },
+            {
+              "id": "f",
+              "text": "$f(x)=\\sqrt{x}$ pour tout $x>0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "La minoration ne dit rien sur le sens de variation ni sur une valeur précise : seulement sur le comportement en $+\\infty$.",
+          "correction": [
+            "Hypothèse : $f(x)\\geq\\sqrt x$ pour tout $x>0$.",
+            "$\\displaystyle\\lim_{x\\to+\\infty}\\sqrt x=+\\infty$ $\\quad\\{\\text{limite usuelle}\\}$",
+            "$f$ est minorée par une fonction qui tend vers $+\\infty$ $\\quad\\{\\text{théorème de comparaison}\\}$",
+            "Les autres affirmations ne sont pas assurées : $f(x)=\\sqrt x+3$ si $x<4$ et $f(x)=\\sqrt x$ si $x\\geq4$ vérifie $f(x)\\geq\\sqrt x$, n'est pas croissante ($f(3)>f(4)$), n'est pas égale à $\\sqrt x$, et $f(x)\\to3$ quand $x\\to0^{+}$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to+\\infty}f(x)=+\\infty}$"
+          ],
+          "misconceptions": {
+            "b": "Une minoration ne dit rien sur le sens de variation : avec $f(x)=\\sqrt x+3$ si $x<4$ et $f(x)=\\sqrt x$ si $x\\geq4$, on a $f(x)\\geq\\sqrt x$ mais $f(3)\\approx4{,}7>f(4)=2$.",
+            "c": "La minoration ne fixe aucune valeur en $0$ : $f(x)=\\sqrt x+3$ vérifie $f(x)\\geq\\sqrt x$ et tend vers $3$ quand $x\\to0^{+}$.",
+            "d": "L'hypothèse ne concerne que $x>0$ : on ne sait rien du signe de $f$ pour $x\\leq0$, où elle peut être négative ou même non définie.",
+            "e": "C'est le contraire : $f$ est au-dessus de $\\sqrt x$ qui tend vers $+\\infty$, donc la limite de $f$ en $+\\infty$ existe et vaut $+\\infty$.",
+            "f": "L'inégalité $f(x)\\geq\\sqrt x$ n'est pas une égalité : $f(x)=\\sqrt x+1$ la vérifie sans être égale à $\\sqrt x$."
+          },
+          "verify": "limit(sqrt(x), x, oo) == oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l6-3",
+      "number": 3,
+      "title": "La définition : $|f(x)-\\ell|<\\varepsilon$ et $f(x)>A$",
+      "exercises": [
+        {
+          "id": "l6-3-q1",
+          "capacites": [
+            "1bac.limites.c1",
+            "1bac.limites.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=3+\\dfrac{1}{x}$ pour $x>0$. Pour quelles valeurs de $x$ a-t-on $|f(x)-3|<0{,}01$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x>100$"
+            },
+            {
+              "id": "b",
+              "text": "$x>0{,}01$"
+            },
+            {
+              "id": "c",
+              "text": "$x<100$"
+            },
+            {
+              "id": "d",
+              "text": "$x>0{,}001$"
+            },
+            {
+              "id": "e",
+              "text": "$x>10$"
+            },
+            {
+              "id": "f",
+              "text": "tous les $x>0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$|f(x)-3|=\\left|\\frac1x\\right|=\\frac1x$ car $x>0$. Résous $\\frac1x<0{,}01$.",
+          "correction": [
+            "Soit $x>0$. $f(x)-3=\\dfrac1x$.",
+            "$|f(x)-3|=\\left|\\dfrac1x\\right|=\\dfrac1x$ $\\quad\\{\\text{car }x>0\\}$",
+            "$|f(x)-3|<0{,}01\\iff\\dfrac1x<0{,}01$",
+            "$\\iff\\dfrac1x<\\dfrac1{100}$ $\\quad\\{0{,}01=\\tfrac1{100}\\}$",
+            "$\\iff x>100$ $\\quad\\{\\text{les deux membres sont strictement positifs : on passe aux inverses et le sens change}\\}$",
+            "Avec la condition $x>0$ de départ, l'ensemble des solutions est $]100;+\\infty[$.",
+            "Donc : $\\boxed{|f(x)-3|<0{,}01\\iff x>100}$"
+          ],
+          "misconceptions": {
+            "b": "$x>0{,}01$ recopie le nombre $0{,}01$ sans passer à l'inverse : pour $x=1$, $|f(1)-3|=1$ n'est pas inférieur à $0{,}01$ ; il faut $x>\\dfrac1{0{,}01}=100$.",
+            "c": "$x<100$ passe bien à l'inverse mais garde le même sens : les deux membres étant strictement positifs, le sens change ; pour $x=50$, $\\dfrac1{50}=0{,}02$ n'est pas inférieur à $0{,}01$.",
+            "d": "$x>0{,}001$ remplace $0{,}01$ par un autre petit nombre au lieu de l'inverser : pour $x=1$, $x>0{,}001$ est vrai mais $|f(1)-3|=1>0{,}01$ ; le seuil correct est $\\dfrac1{0{,}01}=100$.",
+            "e": "$x>10$ vient d'une erreur sur $\\dfrac1{0{,}01}$, qui vaut $100$ et non $10$ : pour $x=20$, $\\dfrac1{20}=0{,}05$ n'est pas inférieur à $0{,}01$.",
+            "f": "$x>0$ garantit seulement que $\\dfrac1x$ est positif, pas qu'il est petit : pour $x=1$, $\\dfrac1x=1$ n'est pas inférieur à $0{,}01$."
+          },
+          "verify": "solveset(1/x < Rational(1,100), x, Interval.open(0, oo)) == Interval.open(100, oo)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l6-3-q2",
+          "capacites": [
+            "1bac.limites.c1",
+            "1bac.limites.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $g(x)=x^{2}$. Résoudre l'inéquation $g(x)>10\\,000$ dans $]0;+\\infty[$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x>100$"
+            },
+            {
+              "id": "b",
+              "text": "$x>10\\,000$"
+            },
+            {
+              "id": "c",
+              "text": "$x>1\\,000$"
+            },
+            {
+              "id": "d",
+              "text": "$x>10$"
+            },
+            {
+              "id": "e",
+              "text": "$x>50$"
+            },
+            {
+              "id": "f",
+              "text": "jamais"
+            }
+          ],
+          "answer": "a",
+          "hint": "Résous $x^{2}>10\\,000$ pour $x>0$ : prends la racine carrée.",
+          "correction": [
+            "On cherche $x>0$ tel que $x^{2}>10\\,000$.",
+            "$10\\,000=100^{2}$, donc $x^{2}>10\\,000\\iff x^{2}-100^{2}>0$.",
+            "$\\iff(x-100)(x+100)>0$ $\\quad\\{\\text{identité remarquable}\\}$",
+            "Or $x+100>0$ car $x>0$, donc le produit est positif exactement quand $x-100>0$ $\\quad\\{\\text{signe d'un produit}\\}$",
+            "$\\iff x>100$",
+            "Pour $x>100$, $g(x)>10\\,000$ : c'est la définition de $\\displaystyle\\lim_{x\\to+\\infty}x^{2}=+\\infty$ avec $A=10\\,000$ et le seuil $100$.",
+            "Donc : $\\boxed{g(x)>10\\,000\\iff x>100}$"
+          ],
+          "misconceptions": {
+            "b": "L'ensemble $x>10\\,000$ recopie le nombre $10\\,000$ de l'inéquation comme s'il portait sur $x$ : il oublie le carré. Toutes ses valeurs conviennent, mais il manque tous les $x$ entre $100$ et $10\\,000$, qui conviennent aussi : la solution est $x>100$.",
+            "c": "L'ensemble $x>1\\,000$ ne contient que des solutions, mais il les oublie presque toutes : $x=200$ vérifie $200^{2}=40\\,000>10\\,000$ sans être dans $x>1\\,000$. L'ensemble des solutions est $x>100$, car $100^{2}=10\\,000$.",
+            "d": "$10^{2}=100$ et non $10\\,000$ : $x>10$ est trop large, par exemple $x=20$ donne $x^{2}=400<10\\,000$.",
+            "e": "$50^{2}=2\\,500$ et non $10\\,000$ : $x>50$ est trop large, par exemple $x=60$ donne $x^{2}=3\\,600<10\\,000$ ; il faut $x>100$.",
+            "f": "$x^{2}$ dépasse toute valeur quand $x$ grandit : $\\displaystyle\\lim_{x\\to+\\infty}x^{2}=+\\infty$, donc $g(x)>10\\,000$ finit par arriver, dès que $x>100$."
+          },
+          "verify": "solveset(x**2 > 10000, x, Interval.open(0, oo)) == Interval.open(100, oo)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l6-3-q3",
+          "capacites": [
+            "1bac.limites.c1",
+            "1bac.limites.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f(x)=\\dfrac{2x+1}{x}$ pour $x>0$. Pour quelles valeurs de $x$ a-t-on $|f(x)-2|<\\varepsilon$, où $\\varepsilon>0$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x>\\dfrac{1}{\\varepsilon}$"
+            },
+            {
+              "id": "b",
+              "text": "$x>\\varepsilon$"
+            },
+            {
+              "id": "c",
+              "text": "$x<\\dfrac{1}{\\varepsilon}$"
+            },
+            {
+              "id": "d",
+              "text": "$x>\\dfrac{2}{\\varepsilon}$"
+            },
+            {
+              "id": "e",
+              "text": "$x>1+\\varepsilon$"
+            },
+            {
+              "id": "f",
+              "text": "$x>\\dfrac{1}{2\\varepsilon}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Simplifie d'abord : $f(x)-2=\\dfrac{2x+1}{x}-2=\\dfrac1x$.",
+          "correction": [
+            "Soit $x>0$ et $\\varepsilon>0$. $f(x)-2=\\dfrac{2x+1}{x}-2=\\dfrac{2x+1-2x}{x}=\\dfrac1x$ $\\quad\\{\\text{même dénominateur}\\}$",
+            "$|f(x)-2|=\\left|\\dfrac1x\\right|=\\dfrac1x$ $\\quad\\{\\text{car }x>0\\}$",
+            "$|f(x)-2|<\\varepsilon\\iff\\dfrac1x<\\varepsilon$",
+            "$\\dfrac1x$ et $\\varepsilon$ sont strictement positifs : on passe aux inverses et le sens change.",
+            "$\\iff x>\\dfrac1\\varepsilon$",
+            "Pour $x>\\dfrac1\\varepsilon$, $f(x)$ est à une distance de $2$ inférieure à $\\varepsilon$.",
+            "Donc : $\\boxed{|f(x)-2|<\\varepsilon\\iff x>\\dfrac1\\varepsilon}$"
+          ],
+          "misconceptions": {
+            "b": "$x>\\varepsilon$ recopie $\\varepsilon$ sans passer à l'inverse : pour $\\varepsilon=0{,}01$ et $x=1$, on a $x>\\varepsilon$ mais $\\dfrac1x=1$ n'est pas inférieur à $\\varepsilon$ ; il faut $x>\\dfrac1\\varepsilon$.",
+            "c": "$x<\\dfrac1\\varepsilon$ prend bien l'inverse de $\\varepsilon$ mais garde le même sens : les deux membres étant strictement positifs, le sens change ; pour $\\varepsilon=0{,}01$ et $x=50$, $\\dfrac1x=0{,}02$ n'est pas inférieur à $\\varepsilon$.",
+            "d": "$x>\\dfrac2\\varepsilon$ équivaut à $\\dfrac1x<\\dfrac\\varepsilon2$ : c'est une condition plus forte que nécessaire, qui vient d'un $2$ mis au numérateur alors que $f(x)-2=\\dfrac1x$ et non $\\dfrac2x$.",
+            "e": "$x>1+\\varepsilon$ ajoute $1$ au lieu de passer à l'inverse : pour $\\varepsilon=0{,}01$ et $x=2$, on a $x>1+\\varepsilon$ mais $\\dfrac1x=0{,}5$ n'est pas inférieur à $\\varepsilon$.",
+            "f": "$x>\\dfrac1{2\\varepsilon}$ équivaut à $\\dfrac1x<2\\varepsilon$, qui est trop large : pour $\\varepsilon=0{,}1$ et $x=6>5$, $\\dfrac16\\approx0{,}17$ n'est pas inférieur à $\\varepsilon$."
+          },
+          "verify": "simplify((2*x + 1)/x - 2 - 1/x) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l6-3-q4",
+          "capacites": [
+            "1bac.limites.c1",
+            "1bac.limites.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Que signifie exactement $\\displaystyle\\lim_{x\\to+\\infty} f(x)=\\ell$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "pour tout $\\varepsilon>0$, il existe $B$ tel que : $x>B \\Rightarrow |f(x)-\\ell|<\\varepsilon$"
+            },
+            {
+              "id": "b",
+              "text": "pour tout $\\varepsilon>0$ et tout $B$ : $|f(x)-\\ell|<\\varepsilon$"
+            },
+            {
+              "id": "c",
+              "text": "il existe $\\varepsilon>0$ tel que, pour tout $x$, $|f(x)-\\ell|<\\varepsilon$"
+            },
+            {
+              "id": "d",
+              "text": "pour tout $B$, il existe $\\varepsilon>0$ tel que : $x>B \\Rightarrow |f(x)-\\ell|<\\varepsilon$"
+            },
+            {
+              "id": "e",
+              "text": "$f$ finit par être égale à $\\ell$"
+            },
+            {
+              "id": "f",
+              "text": "pour tout $\\varepsilon>0$, il existe $B$ tel que : $x<B \\Rightarrow |f(x)-\\ell|<\\varepsilon$"
+            }
+          ],
+          "answer": "a",
+          "hint": "L'ordre compte : on se donne d'abord la précision $\\varepsilon$, puis on cherche à partir d'où elle est atteinte.",
+          "correction": [
+            "Dire que $\\displaystyle\\lim_{x\\to+\\infty}f(x)=\\ell$, c'est dire que $f(x)$ est aussi proche de $\\ell$ qu'on veut.",
+            "« Aussi proche qu'on veut » : on se donne d'abord n'importe quelle précision $\\varepsilon>0$ $\\quad\\{\\text{pour tout }\\varepsilon>0\\}$",
+            "On cherche ensuite à partir d'où cette précision est atteinte : un nombre $B$ qui dépend de $\\varepsilon$ $\\quad\\{\\text{il existe }B\\}$",
+            "Pour tous les $x$ plus grands que $B$, la précision est respectée : $x>B\\Rightarrow|f(x)-\\ell|<\\varepsilon$.",
+            "Exemple : $f(x)=\\dfrac1x$, $\\ell=0$. Pour $\\varepsilon=0{,}01$, $B=100$ convient ; pour $\\varepsilon=0{,}001$, il faut $B=1000$ : $B$ change avec $\\varepsilon$.",
+            "Donc : $\\boxed{\\forall\\varepsilon>0,\\ \\exists B,\\ x>B\\Rightarrow|f(x)-\\ell|<\\varepsilon}$"
+          ],
+          "misconceptions": {
+            "b": "Ici $x$ n'est plus lié à $B$ et l'implication $x>B$ a disparu : l'énoncé dit $|f(x)-\\ell|<\\varepsilon$ pour tout $\\varepsilon>0$, donc $f(x)=\\ell$ pour tout $x$ ; seules les fonctions constantes le vérifient, alors que la limite ne demande l'inégalité que pour $x$ assez grand.",
+            "c": "Cet énoncé dit seulement qu'il existe un $\\varepsilon$ (peut-être grand) tel que $f$ reste à moins de $\\varepsilon$ de $\\ell$, c'est-à-dire que $f$ est bornée : $f(x)=\\sin x$ le vérifie pour $\\ell=0$ et $\\varepsilon=2$ sans avoir de limite ; pour la limite, $\\varepsilon$ doit être arbitrairement petit.",
+            "d": "Les quantificateurs sont échangés : ici $\\varepsilon$ est choisi après $B$ et peut être aussi grand qu'on veut, ce qui dit seulement que $f$ est bornée pour $x>B$ ; $\\sin x$ le vérifie avec $\\ell=0$ sans avoir de limite. Dans la limite, $\\varepsilon$ est donné en premier et $B$ en dépend.",
+            "e": "Cela dirait que $f(x)=\\ell$ à partir d'un certain $B$, ce qui est bien plus fort : $f(x)=\\ell+\\dfrac1x$ tend vers $\\ell$ sans jamais être égale à $\\ell$. La limite demande seulement $|f(x)-\\ell|<\\varepsilon$ pour chaque $\\varepsilon>0$.",
+            "f": "Avec $x<B$, cette écriture regarde les $x$ très négatifs : c'est la définition de la limite en $-\\infty$, pas en $+\\infty$. Les deux ne vont pas ensemble : $f(x)=\\dfrac{x}{1+|x|}$ tend vers $1$ en $+\\infty$ et vers $-1$ en $-\\infty$, donc pour $\\ell=1$ la vraie définition est vérifiée alors que celle-ci ne l'est pas."
+          },
+          "verify": "limit(1/x, x, oo) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "l6-3-m1",
+          "capacites": [
+            "1bac.limites.c1",
+            "1bac.limites.c3"
+          ],
+          "title": "Méthode : utiliser la définition pour justifier une limite",
+          "statement": "Soit $f$ la fonction définie sur $]0;+\\infty[$ par $f(x)=\\dfrac{5x-3}{x}$.\n1) Montrer que, pour tout $x>0$, $f(x)-5=-\\dfrac3x$.\n2) Soit $\\varepsilon>0$. Résoudre l'inéquation $|f(x)-5|<\\varepsilon$ d'inconnue $x>0$.\n3) En déduire $\\displaystyle\\lim_{x\\to+\\infty} f(x)$.",
+          "method": [
+            "Simplifier $f(x)-\\ell$ (même dénominateur) pour obtenir une expression simple en $x$.",
+            "Écrire la valeur absolue : comme $x>0$, le signe est connu et on retire les barres.",
+            "Résoudre l'inéquation $|f(x)-\\ell|<\\varepsilon$ : si les deux membres sont strictement positifs, passer aux inverses change le sens de l'inégalité.",
+            "Conclure : pour tout $\\varepsilon>0$, il existe $B$ tel que $x>B\\Rightarrow|f(x)-\\ell|<\\varepsilon$, c'est la définition de la limite."
+          ],
+          "correction": [
+            "1) Pour $x>0$ : $f(x)-5=\\dfrac{5x-3}{x}-5=\\dfrac{5x-3-5x}{x}$ $\\quad\\{\\text{même dénominateur}\\}$",
+            "$=-\\dfrac3x$",
+            "2) Soit $\\varepsilon>0$. $|f(x)-5|=\\left|-\\dfrac3x\\right|=\\dfrac3x$ $\\quad\\{\\text{car }x>0\\}$",
+            "$|f(x)-5|<\\varepsilon\\iff\\dfrac3x<\\varepsilon$",
+            "$\\iff\\dfrac x3>\\dfrac1\\varepsilon$ $\\quad\\{\\text{les deux membres sont strictement positifs : on passe aux inverses et le sens change}\\}$",
+            "$\\iff x>\\dfrac3\\varepsilon$ $\\quad\\{\\text{on multiplie par }3>0\\}$",
+            "3) Pour tout $\\varepsilon>0$, en prenant $B=\\dfrac3\\varepsilon$, on a $x>B\\Rightarrow|f(x)-5|<\\varepsilon$ : c'est la définition de la limite.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to+\\infty}f(x)=5}$"
+          ],
+          "verify": "simplify((5*x - 3)/x - 5 + 3/x) == 0 and limit((5*x - 3)/x, x, oo) == 5",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

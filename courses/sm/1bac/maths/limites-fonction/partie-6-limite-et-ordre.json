@@ -1,0 +1,45 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-6-limite-et-ordre",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "limites-fonction",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 6,
+  "title": "Limite et ordre, et la définition de la limite",
+  "summary": "Après cette Partie, tu sais encadrer une fonction pour trouver sa limite (théorème des gendarmes), conclure par comparaison quand une fonction en dépasse une autre qui tend vers $+\\infty$, et résoudre une inéquation $|f(x)-\\ell|<\\varepsilon$ ou $f(x)>A$ dans des cas simples.",
+  "capacites": [
+    "1bac.limites.c1",
+    "1bac.limites.c3"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-10"
+  },
+  "paragraphs": [
+    {
+      "id": "l6-1",
+      "number": 1,
+      "title": "Encadrement : le théorème des gendarmes",
+      "exercises": []
+    },
+    {
+      "id": "l6-2",
+      "number": 2,
+      "title": "Comparaison : conclure à une limite infinie",
+      "exercises": []
+    },
+    {
+      "id": "l6-3",
+      "number": 3,
+      "title": "La définition : $|f(x)-\\ell|<\\varepsilon$ et $f(x)>A$",
+      "exercises": [],
+      "problems": []
+    }
+  ]
+}

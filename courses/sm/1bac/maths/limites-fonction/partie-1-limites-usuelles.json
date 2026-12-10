@@ -1,0 +1,44 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-1-limites-usuelles",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "limites-fonction",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 1,
+  "title": "Limites usuelles, limite à droite et à gauche",
+  "summary": "Après cette Partie, tu connais par cœur les limites de $x^n$, $\\dfrac{1}{x^n}$, $\\sqrt{x}$ et $\\dfrac{1}{\\sqrt{x}}$ en $+\\infty$, en $-\\infty$ et en $0$, et tu sais dire si une fonction admet une limite en un point en comparant sa limite à droite et sa limite à gauche.",
+  "capacites": [
+    "1bac.limites.c1"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-10"
+  },
+  "paragraphs": [
+    {
+      "id": "l1-1",
+      "number": 1,
+      "title": "Limites usuelles en $+\\infty$ et en $-\\infty$",
+      "exercises": []
+    },
+    {
+      "id": "l1-2",
+      "number": 2,
+      "title": "Limites usuelles en $0$",
+      "exercises": []
+    },
+    {
+      "id": "l1-3",
+      "number": 3,
+      "title": "Limite à droite, limite à gauche, existence",
+      "exercises": [],
+      "problems": []
+    }
+  ]
+}

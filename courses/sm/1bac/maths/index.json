@@ -156,6 +156,73 @@
           "file": "suites-numeriques/partie-5-suite-auxiliaire-situations.json"
         }
       ]
+    },
+    {
+      "id": "limites-fonction",
+      "number": 4,
+      "mode": "entrainement",
+      "semestre": "s2",
+      "locked": true,
+      "title": {
+        "fr": "Limite d'une fonction numérique",
+        "en": "Limit of a numerical function"
+      },
+      "lessons": [
+        {
+          "id": "partie-1-limites-usuelles",
+          "number": 1,
+          "title": {
+            "fr": "Limites usuelles, limite à droite et à gauche",
+            "en": "Standard limits, one-sided limits"
+          },
+          "file": "limites-fonction/partie-1-limites-usuelles.json"
+        },
+        {
+          "id": "partie-2-operations-formes-indeterminees",
+          "number": 2,
+          "title": {
+            "fr": "Opérations sur les limites et formes indéterminées",
+            "en": "Operations on limits and indeterminate forms"
+          },
+          "file": "limites-fonction/partie-2-operations-formes-indeterminees.json"
+        },
+        {
+          "id": "partie-3-polynomes-rationnelles",
+          "number": 3,
+          "title": {
+            "fr": "Limites des polynômes et des fonctions rationnelles",
+            "en": "Limits of polynomials and rational functions"
+          },
+          "file": "limites-fonction/partie-3-polynomes-rationnelles.json"
+        },
+        {
+          "id": "partie-4-fonctions-irrationnelles",
+          "number": 4,
+          "title": {
+            "fr": "Limites des fonctions irrationnelles",
+            "en": "Limits of irrational functions"
+          },
+          "file": "limites-fonction/partie-4-fonctions-irrationnelles.json"
+        },
+        {
+          "id": "partie-5-fonctions-trigonometriques",
+          "number": 5,
+          "title": {
+            "fr": "Limites des fonctions trigonométriques",
+            "en": "Limits of trigonometric functions"
+          },
+          "file": "limites-fonction/partie-5-fonctions-trigonometriques.json"
+        },
+        {
+          "id": "partie-6-limite-et-ordre",
+          "number": 6,
+          "title": {
+            "fr": "Limite et ordre, et la définition de la limite",
+            "en": "Limits and order, and the definition of a limit"
+          },
+          "file": "limites-fonction/partie-6-limite-et-ordre.json"
+        }
+      ]
     }
   ]
 }

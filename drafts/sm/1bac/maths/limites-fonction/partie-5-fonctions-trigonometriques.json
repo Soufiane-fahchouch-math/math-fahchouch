@@ -1,0 +1,747 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-5-fonctions-trigonometriques",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "limites-fonction",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 5,
+  "title": "Limites des fonctions trigonométriques",
+  "summary": "Après cette Partie, tu connais les trois limites usuelles $\\displaystyle\\lim_{x\\to0}\\frac{\\sin x}{x}=1$, $\\displaystyle\\lim_{x\\to0}\\frac{\\tan x}{x}=1$ et $\\displaystyle\\lim_{x\\to0}\\frac{1-\\cos x}{x^{2}}=\\frac12$, et tu sais t'y ramener en faisant apparaître le bon angle ou en posant un changement de variable.",
+  "capacites": [
+    "1bac.limites.c2"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-10"
+  },
+  "paragraphs": [
+    {
+      "id": "l5-1",
+      "number": 1,
+      "title": "Se ramener à $\\dfrac{\\sin x}{x}$",
+      "exercises": [
+        {
+          "id": "l5-1-q1",
+          "capacites": [
+            "1bac.limites.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to0} \\dfrac{\\sin(7x)}{x}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$7$"
+            },
+            {
+              "id": "b",
+              "text": "$1$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac17$"
+            },
+            {
+              "id": "d",
+              "text": "$0$"
+            },
+            {
+              "id": "e",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "f",
+              "text": "la limite n'existe pas"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $\\dfrac{\\sin(7x)}{x}=7\\times\\dfrac{\\sin(7x)}{7x}$ et pose $u=7x$.",
+          "correction": [
+            "Pour $x\\neq0$ : $\\dfrac{\\sin(7x)}{x}=7\\times\\dfrac{\\sin(7x)}{7x}$ $\\quad\\{\\text{on multiplie et on divise par } 7\\}$",
+            "Posons $u=7x$ ; quand $x\\to0$, $u\\to0$.",
+            "Alors $\\dfrac{\\sin(7x)}{7x}=\\dfrac{\\sin u}{u}\\to1$ $\\quad\\{\\text{limite usuelle}\\}$",
+            "Donc $\\dfrac{\\sin(7x)}{x}=7\\times\\dfrac{\\sin u}{u}\\to7\\times1=7$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to0}\\dfrac{\\sin(7x)}{x}=7}$"
+          ],
+          "misconceptions": {
+            "b": "Écrire que la limite vaut $1$ revient à appliquer $\\dfrac{\\sin u}{u}\\to1$ avec $u=x$, alors que l'angle est $7x$ : il faut diviser par $7x$, ce qui laisse un facteur $7$.",
+            "c": "Le résultat $\\dfrac17$ vient d'un facteur $7$ mis à l'envers : $\\dfrac{\\sin(7x)}{x}=7\\times\\dfrac{\\sin(7x)}{7x}$ se multiplie par $7$, il ne se divise pas.",
+            "d": "Le numérateur $\\sin(7x)$ tend vers $0$, mais le dénominateur $x$ aussi : c'est une forme $\\dfrac00$, on ne peut pas conclure $0$ sans lever l'indétermination.",
+            "e": "Pour obtenir $+\\infty$ il faudrait que seul le dénominateur s'annule. Ici il tend bien vers $0$, mais le numérateur aussi ; dire que le quotient tend vers $+\\infty$ oublie que $\\sin(7x)$ est lui aussi proche de $0$, de l'ordre de $7x$.",
+            "f": "Une forme $\\dfrac00$ ne veut pas dire que la limite n'existe pas : ici, avec $u=7x$, on obtient bien le nombre $7$."
+          },
+          "verify": "limit(sin(7*x)/x, x, 0) == 7",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l5-1-q2",
+          "capacites": [
+            "1bac.limites.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to0} \\dfrac{\\sin(2x)}{5x}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac25$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac52$"
+            },
+            {
+              "id": "c",
+              "text": "$1$"
+            },
+            {
+              "id": "d",
+              "text": "$0$"
+            },
+            {
+              "id": "e",
+              "text": "$10$"
+            },
+            {
+              "id": "f",
+              "text": "$2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\dfrac{\\sin(2x)}{5x}=\\dfrac25\\times\\dfrac{\\sin(2x)}{2x}$.",
+          "correction": [
+            "Pour $x\\neq0$ : $\\dfrac{\\sin(2x)}{5x}=\\dfrac{2}{5}\\times\\dfrac{\\sin(2x)}{2x}$ $\\quad\\{\\text{on multiplie et on divise par } 2\\}$",
+            "Posons $u=2x$ ; quand $x\\to0$, $u\\to0$.",
+            "Alors $\\dfrac{\\sin(2x)}{2x}=\\dfrac{\\sin u}{u}\\to1$ $\\quad\\{\\text{limite usuelle}\\}$",
+            "Donc $\\dfrac{\\sin(2x)}{5x}\\to\\dfrac25\\times1=\\dfrac25$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to0}\\dfrac{\\sin(2x)}{5x}=\\dfrac25}$"
+          ],
+          "misconceptions": {
+            "b": "Le résultat $\\dfrac52$ est l'inverse du bon : $\\dfrac{\\sin(2x)}{5x}=\\dfrac25\\times\\dfrac{\\sin(2x)}{2x}$, le $2$ est au numérateur et le $5$ au dénominateur.",
+            "c": "Appliquer $\\dfrac{\\sin u}{u}\\to1$ directement donne $1$ seulement si le dénominateur est exactement l'angle ; ici $\\sin(2x)$ est divisé par $5x$, il reste le facteur $\\dfrac25$.",
+            "d": "Le numérateur tend vers $0$, mais le dénominateur $5x$ aussi : c'est une forme $\\dfrac00$ et non un quotient $\\dfrac{0}{\\text{nombre non nul}}$, donc on ne peut pas conclure $0$.",
+            "e": "$10=2\\times5$ multiplie les deux coefficients ; or le $2$ est au numérateur et le $5$ au dénominateur, ce qui donne le quotient $\\dfrac25$.",
+            "f": "Le résultat $2$ oublie le $5$ du dénominateur : $\\dfrac{\\sin(2x)}{x}\\to2$, mais ici on divise par $5x$, donc la limite est $\\dfrac25$."
+          },
+          "verify": "limit(sin(2*x)/(5*x), x, 0) == Rational(2, 5)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l5-1-q3",
+          "capacites": [
+            "1bac.limites.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to0} \\dfrac{\\sin(3x)}{\\sin(8x)}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac38$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac83$"
+            },
+            {
+              "id": "c",
+              "text": "$1$"
+            },
+            {
+              "id": "d",
+              "text": "$0$"
+            },
+            {
+              "id": "e",
+              "text": "$24$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{1}{24}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Divise le haut et le bas par $x$, puis utilise deux fois la limite usuelle.",
+          "correction": [
+            "Pour $x\\neq0$ : $\\dfrac{\\sin(3x)}{\\sin(8x)}=\\dfrac{\\dfrac{\\sin(3x)}{x}}{\\dfrac{\\sin(8x)}{x}}$ $\\quad\\{\\text{on divise haut et bas par } x\\}$",
+            "$\\dfrac{\\sin(3x)}{x}=3\\times\\dfrac{\\sin(3x)}{3x}$ ; posons $u=3x$ : quand $x\\to0$, $u\\to0$, et $\\dfrac{\\sin u}{u}\\to1$, donc $\\dfrac{\\sin(3x)}{x}\\to3$.",
+            "$\\dfrac{\\sin(8x)}{x}=8\\times\\dfrac{\\sin(8x)}{8x}$ ; posons $v=8x$ : quand $x\\to0$, $v\\to0$, et $\\dfrac{\\sin v}{v}\\to1$, donc $\\dfrac{\\sin(8x)}{x}\\to8$.",
+            "Le dénominateur tend vers $8\\neq0$, donc le quotient tend vers $\\dfrac38$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to0}\\dfrac{\\sin(3x)}{\\sin(8x)}=\\dfrac38}$"
+          ],
+          "misconceptions": {
+            "b": "Le résultat $\\dfrac83$ est l'inverse du bon : $\\dfrac{\\sin(3x)}{x}\\to3$ est en haut et $\\dfrac{\\sin(8x)}{x}\\to8$ est en bas, donc la limite est $\\dfrac38$.",
+            "c": "Dire que $\\dfrac{\\sin(3x)}{\\sin(8x)}\\to1$ revient à croire que $\\dfrac{\\sin u}{\\sin v}\\to1$ dès que $u$ et $v$ tendent vers $0$ ; les angles $3x$ et $8x$ ne sont pas égaux, d'où le rapport $\\dfrac38$.",
+            "d": "Le numérateur et le dénominateur tendent tous les deux vers $0$ : c'est une forme $\\dfrac00$, donc on ne peut pas conclure $0$ ; après division par $x$ on obtient $\\dfrac38$.",
+            "e": "Le résultat $24=3\\times8$ multiplie les coefficients, alors qu'on a un quotient : $\\dfrac{\\sin(3x)}{x}\\to3$ et $\\dfrac{\\sin(8x)}{x}\\to8$, donc $\\dfrac38$.",
+            "f": "Le résultat $\\dfrac1{24}$ est l'inverse du produit $3\\times8$ ; mais les deux coefficients ne se multiplient pas : $\\dfrac{\\sin(3x)}{x}\\to3$ est en haut et $\\dfrac{\\sin(8x)}{x}\\to8$ est en bas, donc la limite est $\\dfrac38$."
+          },
+          "verify": "limit(sin(3*x)/sin(8*x), x, 0) == Rational(3, 8)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l5-1-q4",
+          "capacites": [
+            "1bac.limites.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to0} \\dfrac{x+\\sin(4x)}{3x}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac53$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac43$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac13$"
+            },
+            {
+              "id": "d",
+              "text": "$1$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{13}{3}$"
+            },
+            {
+              "id": "f",
+              "text": "$5$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Sépare en deux : $\\dfrac{x}{3x}+\\dfrac{\\sin(4x)}{3x}$.",
+          "correction": [
+            "Pour $x\\neq0$ : $\\dfrac{x+\\sin(4x)}{3x}=\\dfrac{x}{3x}+\\dfrac{\\sin(4x)}{3x}$ $\\quad\\{\\text{on sépare en deux}\\}$",
+            "$\\dfrac{x}{3x}=\\dfrac13$ $\\quad\\{\\text{on simplifie par } x\\}$",
+            "$\\dfrac{\\sin(4x)}{3x}=\\dfrac43\\times\\dfrac{\\sin(4x)}{4x}$ $\\quad\\{\\text{on multiplie et on divise par } 4\\}$",
+            "Posons $u=4x$ ; quand $x\\to0$, $u\\to0$, et $\\dfrac{\\sin u}{u}\\to1$ $\\quad\\{\\text{limite usuelle}\\}$",
+            "Donc $\\dfrac{x+\\sin(4x)}{3x}\\to\\dfrac13+\\dfrac43\\times1=\\dfrac53$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to0}\\dfrac{x+\\sin(4x)}{3x}=\\dfrac53}$"
+          ],
+          "misconceptions": {
+            "b": "Le résultat $\\dfrac43$ ne garde que le terme $\\dfrac{\\sin(4x)}{3x}$ et oublie le terme $\\dfrac{x}{3x}=\\dfrac13$ ; la somme correcte est $\\dfrac13+\\dfrac43=\\dfrac53$.",
+            "c": "Le résultat $\\dfrac13$ ne garde que le terme $\\dfrac{x}{3x}$ et suppose que $\\dfrac{\\sin(4x)}{3x}\\to0$ parce que $\\sin(4x)\\to0$ ; mais $x$ tend aussi vers $0$, et ce terme tend vers $\\dfrac43$.",
+            "d": "Le résultat $1$ fait comme si $\\dfrac{x+\\sin(4x)}{3x}$ se comportait comme un seul quotient $\\dfrac{\\sin u}{u}$, sans calculer les deux termes : $\\dfrac13$ et $\\dfrac43$ sont à additionner, ce qui donne $\\dfrac53$.",
+            "e": "Le résultat $\\dfrac{13}{3}$ vient de $\\dfrac{\\sin(4x)}{3x}\\to4$ : c'est la limite de $\\dfrac{\\sin(4x)}{x}$, pas celle de $\\dfrac{\\sin(4x)}{3x}$, qui vaut $\\dfrac43$ ; avec $\\dfrac{x}{3x}=\\dfrac13$ on obtient $\\dfrac53$.",
+            "f": "Le résultat $5$ oublie le $3$ du dénominateur : $\\dfrac{x+\\sin(4x)}{x}\\to1+4=5$, mais ici on divise par $3x$, donc il faut diviser par $3$ et on trouve $\\dfrac53$."
+          },
+          "verify": "limit((x + sin(4*x))/(3*x), x, 0) == Rational(5, 3)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l5-2",
+      "number": 2,
+      "title": "La limite $\\dfrac{1-\\cos x}{x^{2}}$",
+      "exercises": [
+        {
+          "id": "l5-2-q1",
+          "capacites": [
+            "1bac.limites.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to0} \\dfrac{1-\\cos(2x)}{x^{2}}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "c",
+              "text": "$4$"
+            },
+            {
+              "id": "d",
+              "text": "$1$"
+            },
+            {
+              "id": "e",
+              "text": "$0$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac14$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\dfrac{1-\\cos(2x)}{x^{2}}=4\\times\\dfrac{1-\\cos(2x)}{(2x)^{2}}$, et la limite usuelle vaut $\\frac12$.",
+          "correction": [
+            "Pour $x\\neq0$ : $\\dfrac{1-\\cos(2x)}{x^{2}}=4\\times\\dfrac{1-\\cos(2x)}{(2x)^{2}}$ $\\quad\\{\\text{car } (2x)^2=4x^2\\}$",
+            "Posons $u=2x$ ; quand $x\\to0$, $u\\to0$.",
+            "Alors $\\dfrac{1-\\cos(2x)}{(2x)^{2}}=\\dfrac{1-\\cos u}{u^{2}}\\to\\dfrac12$ $\\quad\\{\\text{limite usuelle}\\}$",
+            "Donc $\\dfrac{1-\\cos(2x)}{x^{2}}\\to4\\times\\dfrac12=2$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to0}\\dfrac{1-\\cos(2x)}{x^{2}}=2}$"
+          ],
+          "misconceptions": {
+            "b": "Le résultat $\\dfrac12$ applique la limite usuelle comme si l'angle était $x$ ; mais ici l'angle est $2x$, et le dénominateur $x^2$ n'est pas $(2x)^2=4x^2$, il reste un facteur $4$.",
+            "c": "Le résultat $4$ garde le facteur $4=2^2$ mais oublie que la limite usuelle $\\dfrac{1-\\cos u}{u^2}$ vaut $\\dfrac12$ et non $1$ ; la limite est $4\\times\\dfrac12=2$.",
+            "d": "Le résultat $1$ confond $\\dfrac{1-\\cos u}{u^2}\\to\\dfrac12$ avec $\\dfrac{\\sin u}{u}\\to1$, et ignore en plus le facteur $4$ ; le calcul correct est $4\\times\\dfrac12=2$.",
+            "e": "Le numérateur tend vers $0$ mais le dénominateur $x^2$ aussi : c'est une forme $\\dfrac00$, donc on ne peut pas conclure $0$ ; en faisant apparaître $(2x)^2$, on obtient $2$.",
+            "f": "Le résultat $\\dfrac14$ multiplie $\\dfrac12$ par $\\dfrac12$ au lieu de multiplier par $2^2=4$ : comme $(2x)^2=4x^2$, il faut multiplier par $4$, ce qui donne $2$."
+          },
+          "verify": "limit((1 - cos(2*x))/x**2, x, 0) == 2",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l5-2-q2",
+          "capacites": [
+            "1bac.limites.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to0} \\dfrac{1-\\cos x}{x}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$0$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "c",
+              "text": "$1$"
+            },
+            {
+              "id": "d",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "e",
+              "text": "$-\\dfrac12$"
+            },
+            {
+              "id": "f",
+              "text": "la limite n'existe pas"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $\\dfrac{1-\\cos x}{x}=x\\times\\dfrac{1-\\cos x}{x^{2}}$ : un facteur tend vers $0$, l'autre vers $\\frac12$.",
+          "correction": [
+            "Pour $x\\neq0$ : $\\dfrac{1-\\cos x}{x}=x\\times\\dfrac{1-\\cos x}{x^{2}}$ $\\quad\\{\\text{on multiplie et on divise par } x\\}$",
+            "$\\dfrac{1-\\cos x}{x^{2}}\\to\\dfrac12$ $\\quad\\{\\text{limite usuelle}\\}$",
+            "Et $x\\to0$.",
+            "Donc $\\dfrac{1-\\cos x}{x}\\to0\\times\\dfrac12=0$ $\\quad\\{\\text{produit d'un facteur qui tend vers } 0 \\text{ et d'un facteur qui tend vers } \\tfrac12\\}$",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to0}\\dfrac{1-\\cos x}{x}=0}$"
+          ],
+          "misconceptions": {
+            "b": "Le résultat $\\dfrac12$ est celui de $\\dfrac{1-\\cos x}{x^{2}}$ ; ici le dénominateur est $x$ et non $x^2$, il manque un facteur $x$ qui tend vers $0$.",
+            "c": "Le résultat $1$ confond $\\dfrac{1-\\cos x}{x}$ avec $\\dfrac{\\sin x}{x}$ ; or la limite usuelle de $\\cos$ est avec $x^2$, et ici $\\dfrac{1-\\cos x}{x}=x\\times\\dfrac{1-\\cos x}{x^2}\\to0$.",
+            "d": "Le dénominateur tend vers $0$, mais le numérateur $1-\\cos x$ aussi, et beaucoup plus vite ; en écrivant $\\dfrac{1-\\cos x}{x}=x\\times\\dfrac{1-\\cos x}{x^2}$, on voit que la limite est $0$ et non $+\\infty$.",
+            "e": "Le résultat $-\\dfrac12$ vient d'un mauvais signe : $\\dfrac{1-\\cos x}{x^2}\\to\\dfrac12$ (positif), et il reste de plus un facteur $x\\to0$, donc la limite est $0$.",
+            "f": "Une forme $\\dfrac00$ ne veut pas dire que la limite n'existe pas : en factorisant $x\\times\\dfrac{1-\\cos x}{x^2}$, on obtient le nombre $0\\times\\dfrac12=0$."
+          },
+          "verify": "limit((1 - cos(x))/x, x, 0) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l5-2-q3",
+          "capacites": [
+            "1bac.limites.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to0} \\dfrac{1-\\cos(3x)}{x\\sin(2x)}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac94$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac32$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac98$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac23$"
+            },
+            {
+              "id": "e",
+              "text": "$0$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{9}{2}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris le quotient comme $\\dfrac{1-\\cos(3x)}{x^{2}}\\times\\dfrac{x}{\\sin(2x)}$, puis utilise les deux limites usuelles.",
+          "correction": [
+            "Pour $x\\neq0$ : $\\dfrac{1-\\cos(3x)}{x\\sin(2x)}=\\dfrac{1-\\cos(3x)}{x^{2}}\\times\\dfrac{x}{\\sin(2x)}$ $\\quad\\{\\text{on sépare le quotient}\\}$",
+            "$\\dfrac{1-\\cos(3x)}{x^{2}}=9\\times\\dfrac{1-\\cos(3x)}{(3x)^{2}}$ ; posons $u=3x$ : quand $x\\to0$, $u\\to0$, et $\\dfrac{1-\\cos u}{u^{2}}\\to\\dfrac12$, donc ce facteur tend vers $\\dfrac92$.",
+            "$\\dfrac{\\sin(2x)}{x}=2\\times\\dfrac{\\sin(2x)}{2x}$ ; posons $v=2x$ : quand $x\\to0$, $v\\to0$, et $\\dfrac{\\sin v}{v}\\to1$, donc $\\dfrac{\\sin(2x)}{x}\\to2$.",
+            "Donc $\\dfrac{x}{\\sin(2x)}\\to\\dfrac12$ $\\quad\\{\\text{inverse d'une limite non nulle}\\}$",
+            "Donc le quotient tend vers $\\dfrac92\\times\\dfrac12=\\dfrac94$.",
+            "Le quotient ne change pas quand on remplace $x$ par $-x$ : la limite est la même à gauche et à droite.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to0}\\dfrac{1-\\cos(3x)}{x\\sin(2x)}=\\dfrac94}$"
+          ],
+          "misconceptions": {
+            "b": "Le nombre $\\dfrac32$ vient de deux oublis : on prend $\\dfrac{1-\\cos(3x)}{x^{2}}\\to\\dfrac32$ au lieu de $\\dfrac92$ (le $3$ doit être mis au carré, car il apparaît dans $(3x)^{2}$), et $\\dfrac{\\sin(2x)}{x}\\to1$ au lieu de $2$. Le calcul juste donne $\\dfrac92\\times\\dfrac12=\\dfrac94$.",
+            "c": "Le nombre $\\dfrac98$ vient d'un facteur $2$ compté deux fois au dénominateur : on écrit $\\dfrac{x}{\\sin(2x)}\\to\\dfrac14$ au lieu de $\\dfrac12$. Comme $\\dfrac{\\sin(2x)}{x}\\to2$, son inverse tend vers $\\dfrac12$, et $\\dfrac92\\times\\dfrac12=\\dfrac94$.",
+            "d": "Le résultat $\\dfrac23$ vient du rapport des coefficients $3$ et $2$ pris à l'envers ; en fait le facteur $9=3^2$ apparaît au numérateur et le facteur $2$ au dénominateur, ce qui donne $\\dfrac{9/2}{2}=\\dfrac94$.",
+            "e": "Le numérateur tend vers $0$, mais le dénominateur $x\\sin(2x)$ aussi : c'est une forme $\\dfrac00$, donc on ne peut pas conclure $0$ ; en divisant haut et bas par $x^2$, on obtient $\\dfrac94$.",
+            "f": "Le résultat $\\dfrac92$ est celui de $\\dfrac{1-\\cos(3x)}{x^2}$ ; il oublie de diviser par la limite de $\\dfrac{\\sin(2x)}{x}$, qui vaut $2$."
+          },
+          "verify": "limit((1 - cos(3*x))/(x*sin(2*x)), x, 0) == Rational(9, 4)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l5-2-q4",
+          "capacites": [
+            "1bac.limites.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to0} \\dfrac{\\cos x-1}{x^{2}+5x}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$0$"
+            },
+            {
+              "id": "b",
+              "text": "$-\\dfrac12$"
+            },
+            {
+              "id": "c",
+              "text": "$-\\dfrac{1}{10}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac15$"
+            },
+            {
+              "id": "e",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "f",
+              "text": "$-\\dfrac15$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Factorise le bas par $x$ : $\\dfrac{\\cos x-1}{x}\\times\\dfrac{1}{x+5}$, et $\\dfrac{\\cos x-1}{x}\\to0$.",
+          "correction": [
+            "Pour $x\\neq0$ : $\\dfrac{\\cos x-1}{x^{2}+5x}=\\dfrac{\\cos x-1}{x(x+5)}$ $\\quad\\{\\text{on factorise le dénominateur par } x\\}$",
+            "$=\\dfrac{\\cos x-1}{x}\\times\\dfrac{1}{x+5}$",
+            "$\\dfrac{\\cos x-1}{x}=-x\\times\\dfrac{1-\\cos x}{x^{2}}$ $\\quad\\{\\text{on multiplie et on divise par } x\\}$",
+            "Or $\\dfrac{1-\\cos x}{x^{2}}\\to\\dfrac12$ $\\quad\\{\\text{limite usuelle}\\}$, donc $\\dfrac{\\cos x-1}{x}\\to0\\times\\left(-\\dfrac12\\right)=0$.",
+            "Et $\\dfrac{1}{x+5}\\to\\dfrac15$.",
+            "Donc le quotient tend vers $0\\times\\dfrac15=0$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to0}\\dfrac{\\cos x-1}{x^{2}+5x}=0}$"
+          ],
+          "misconceptions": {
+            "b": "Le résultat $-\\dfrac12$ est celui de $\\dfrac{\\cos x-1}{x^{2}}$ : il ne garde que $x^2$ au dénominateur et oublie le terme $5x$, qui change tout puisque le dénominateur est de l'ordre de $5x$.",
+            "c": "Le résultat $-\\dfrac1{10}$ est le produit $-\\dfrac12\\times\\dfrac15$ : il applique $\\dfrac{\\cos x-1}{x^2}\\to-\\dfrac12$ alors que, après factorisation, le facteur est $\\dfrac{\\cos x-1}{x}$ (un seul $x$), qui tend vers $0$.",
+            "d": "Le résultat $\\dfrac15$ prend $\\dfrac{\\cos x-1}{x}\\to1$ comme pour $\\dfrac{\\sin x}{x}$ ; or $\\dfrac{\\cos x-1}{x}=-x\\times\\dfrac{1-\\cos x}{x^2}\\to0$.",
+            "e": "Pour lire $+\\infty$ il faudrait un dénominateur qui seul tende vers $0$. Ici $x^{2}+5x\\to0$, mais $\\cos x-1\\to0$ aussi : après factorisation par $x$, il reste $\\dfrac{\\cos x-1}{x}\\to0$ fois $\\dfrac{1}{x+5}\\to\\dfrac15$, donc la limite vaut $0$.",
+            "f": "Le résultat $-\\dfrac15$ prend $\\dfrac{\\cos x-1}{x}\\to-1$ par analogie avec $\\dfrac{\\sin x}{x}\\to1$ ; en réalité $\\dfrac{\\cos x-1}{x}=-x\\times\\dfrac{1-\\cos x}{x^2}\\to0$."
+          },
+          "verify": "limit((cos(x) - 1)/(x**2 + 5*x), x, 0) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l5-3",
+      "number": 3,
+      "title": "Tangente et changement de variable",
+      "exercises": [
+        {
+          "id": "l5-3-q1",
+          "capacites": [
+            "1bac.limites.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to0} \\dfrac{\\tan(5x)}{x}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$5$"
+            },
+            {
+              "id": "b",
+              "text": "$1$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac15$"
+            },
+            {
+              "id": "d",
+              "text": "$0$"
+            },
+            {
+              "id": "e",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "f",
+              "text": "$25$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\dfrac{\\tan(5x)}{x}=5\\times\\dfrac{\\tan(5x)}{5x}$, et $\\dfrac{\\tan u}{u}\\to1$.",
+          "correction": [
+            "Pour $x\\neq0$ : $\\dfrac{\\tan(5x)}{x}=5\\times\\dfrac{\\tan(5x)}{5x}$ $\\quad\\{\\text{on multiplie et on divise par } 5\\}$",
+            "Posons $u=5x$ ; quand $x\\to0$, $u\\to0$.",
+            "Alors $\\dfrac{\\tan(5x)}{5x}=\\dfrac{\\tan u}{u}\\to1$ $\\quad\\{\\text{limite usuelle}\\}$",
+            "Donc $\\dfrac{\\tan(5x)}{x}\\to5\\times1=5$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to0}\\dfrac{\\tan(5x)}{x}=5}$"
+          ],
+          "misconceptions": {
+            "b": "Le résultat $1$ applique $\\dfrac{\\tan u}{u}\\to1$ avec $u=x$, alors que l'angle est $5x$ : il faut diviser par $5x$, ce qui laisse un facteur $5$.",
+            "c": "Le résultat $\\dfrac15$ vient d'un facteur $5$ mis à l'envers : $\\dfrac{\\tan(5x)}{x}=5\\times\\dfrac{\\tan(5x)}{5x}$ se multiplie par $5$, il ne se divise pas.",
+            "d": "Le numérateur $\\tan(5x)$ tend vers $0$, mais le dénominateur $x$ aussi : c'est une forme $\\dfrac00$, donc on ne peut pas conclure $0$ sans lever l'indétermination.",
+            "e": "Le dénominateur tend vers $0$ mais le numérateur aussi, et $\\tan(5x)$ est de l'ordre de $5x$ ; le quotient reste borné et tend vers $5$, pas vers $+\\infty$.",
+            "f": "Le résultat $25=5^2$ applique le facteur $5$ deux fois ; or $\\dfrac{\\tan(5x)}{x}=5\\times\\dfrac{\\tan(5x)}{5x}$ ne fait apparaître le facteur $5$ qu'une seule fois, contrairement à $\\dfrac{1-\\cos(5x)}{x^2}$ où le coefficient est au carré."
+          },
+          "verify": "limit(tan(5*x)/x, x, 0) == 5",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l5-3-q2",
+          "capacites": [
+            "1bac.limites.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to3} \\dfrac{\\sin(x-3)}{x^{2}-9}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac16$"
+            },
+            {
+              "id": "b",
+              "text": "$6$"
+            },
+            {
+              "id": "c",
+              "text": "$1$"
+            },
+            {
+              "id": "d",
+              "text": "$0$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac13$"
+            },
+            {
+              "id": "f",
+              "text": "la limite n'existe pas"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $u=x-3$ : quand $x\\to3$, $u\\to0$. Et $x^2-9=(x-3)(x+3)$.",
+          "correction": [
+            "Pour $x\\neq3$ : $x^{2}-9=(x-3)(x+3)$ $\\quad\\{\\text{identité remarquable}\\}$",
+            "Donc $\\dfrac{\\sin(x-3)}{x^{2}-9}=\\dfrac{\\sin(x-3)}{x-3}\\times\\dfrac{1}{x+3}$ $\\quad\\{\\text{on sépare les deux facteurs}\\}$",
+            "Posons $u=x-3$ ; quand $x\\to3$, $u\\to0$.",
+            "Alors $\\dfrac{\\sin(x-3)}{x-3}=\\dfrac{\\sin u}{u}\\to1$ $\\quad\\{\\text{limite usuelle}\\}$",
+            "Et $\\dfrac1{x+3}\\to\\dfrac16$ quand $x\\to3$.",
+            "Donc le quotient tend vers $1\\times\\dfrac16=\\dfrac16$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to3}\\dfrac{\\sin(x-3)}{x^{2}-9}=\\dfrac16}$"
+          ],
+          "misconceptions": {
+            "b": "Le résultat $6$ est l'inverse du bon : le facteur $\\dfrac{1}{x+3}$ tend vers $\\dfrac16$, et non vers $6$.",
+            "c": "Le résultat $1$ applique $\\dfrac{\\sin u}{u}\\to1$ mais oublie le second facteur $\\dfrac1{x+3}$, qui tend vers $\\dfrac16$ quand $x\\to3$.",
+            "d": "Le numérateur tend vers $0$ mais le dénominateur $x^2-9$ aussi : c'est une forme $\\dfrac00$, donc on ne peut pas conclure $0$ ; après factorisation, il reste $\\dfrac{\\sin u}{u}\\times\\dfrac1{x+3}\\to\\dfrac16$.",
+            "e": "Le résultat $\\dfrac13$ remplace $x+3$ par $3$ au lieu de $3+3=6$ : la valeur de $x$ est $3$, donc $x+3\\to6$ et la limite est $\\dfrac16$.",
+            "f": "Une forme $\\dfrac00$ ne veut pas dire que la limite n'existe pas : en posant $u=x-3$ et en factorisant $x^2-9=(x-3)(x+3)$, on obtient le nombre $\\dfrac16$."
+          },
+          "verify": "limit(sin(x - 3)/(x**2 - 9), x, 3) == Rational(1, 6)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l5-3-q3",
+          "capacites": [
+            "1bac.limites.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to\\frac{\\pi}{3}} \\dfrac{2\\cos x-1}{x-\\frac{\\pi}{3}}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\sqrt{3}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\sqrt{3}$"
+            },
+            {
+              "id": "c",
+              "text": "$-1$"
+            },
+            {
+              "id": "d",
+              "text": "$0$"
+            },
+            {
+              "id": "e",
+              "text": "$-\\dfrac{\\sqrt3}{2}$"
+            },
+            {
+              "id": "f",
+              "text": "$2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $u=x-\\frac{\\pi}{3}$ et développe $\\cos\\!\\left(u+\\frac{\\pi}{3}\\right)$.",
+          "correction": [
+            "Posons $u=x-\\dfrac{\\pi}{3}$, donc $x=u+\\dfrac{\\pi}{3}$ ; quand $x\\to\\dfrac{\\pi}{3}$, $u\\to0$.",
+            "$\\cos x=\\cos\\!\\left(u+\\dfrac{\\pi}{3}\\right)=\\cos u\\cos\\dfrac{\\pi}{3}-\\sin u\\sin\\dfrac{\\pi}{3}$ $\\quad\\{\\text{formule d'addition}\\}$",
+            "$=\\dfrac12\\cos u-\\dfrac{\\sqrt3}{2}\\sin u$",
+            "Donc $2\\cos x-1=\\cos u-\\sqrt3\\sin u-1=-(1-\\cos u)-\\sqrt3\\sin u$.",
+            "Donc $\\dfrac{2\\cos x-1}{x-\\frac{\\pi}{3}}=-u\\times\\dfrac{1-\\cos u}{u^{2}}-\\sqrt3\\times\\dfrac{\\sin u}{u}$ $\\quad\\{\\text{on divise par } u\\}$",
+            "Or $\\dfrac{1-\\cos u}{u^{2}}\\to\\dfrac12$, donc $-u\\times\\dfrac{1-\\cos u}{u^{2}}\\to0$ ; et $\\dfrac{\\sin u}{u}\\to1$ $\\quad\\{\\text{limites usuelles}\\}$",
+            "Donc la limite vaut $0-\\sqrt3\\times1=-\\sqrt3$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to\\frac{\\pi}{3}}\\dfrac{2\\cos x-1}{x-\\frac{\\pi}{3}}=-\\sqrt3}$"
+          ],
+          "misconceptions": {
+            "b": "Le résultat $\\sqrt3$ vient d'un mauvais signe dans la formule d'addition : $\\cos(a+b)=\\cos a\\cos b-\\sin a\\sin b$, le signe est moins, et il donne $-\\sqrt3$.",
+            "c": "Le résultat $-1$ prend $\\sin\\dfrac{\\pi}{3}=\\dfrac12$ au lieu de $\\dfrac{\\sqrt3}{2}$ : le coefficient devant $\\dfrac{\\sin u}{u}$ est alors $2\\times\\dfrac12=1$ au lieu de $2\\times\\dfrac{\\sqrt3}{2}=\\sqrt3$.",
+            "d": "Le numérateur $2\\cos x-1$ tend vers $2\\times\\dfrac12-1=0$ et le dénominateur aussi : c'est une forme $\\dfrac00$, donc on ne peut pas conclure $0$ ; avec $u=x-\\dfrac{\\pi}{3}$, on trouve $-\\sqrt3$.",
+            "e": "Le résultat $-\\dfrac{\\sqrt3}{2}$ oublie le facteur $2$ devant $\\cos x$ : le coefficient de $\\dfrac{\\sin u}{u}$ est $2\\times\\dfrac{\\sqrt3}{2}=\\sqrt3$ et non $\\dfrac{\\sqrt3}{2}$.",
+            "f": "Le résultat $2$ remplace $\\sin\\dfrac{\\pi}{3}$ par $1$ et oublie le signe moins de la formule d'addition ; or $\\sin\\dfrac{\\pi}{3}=\\dfrac{\\sqrt3}{2}$ et le coefficient correct est $-\\sqrt3$."
+          },
+          "verify": "limit((2*cos(x) - 1)/(x - pi/3), x, pi/3) == -sqrt(3)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "l5-3-q4",
+          "capacites": [
+            "1bac.limites.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to0} \\dfrac{\\tan x-\\sin x}{x^{3}}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "$1$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac16$"
+            },
+            {
+              "id": "e",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac13$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Mets $\\tan x=\\dfrac{\\sin x}{\\cos x}$ et factorise : $\\sin x\\left(\\dfrac{1-\\cos x}{\\cos x}\\right)$.",
+          "correction": [
+            "Pour $x\\neq0$ proche de $0$ : $\\tan x-\\sin x=\\dfrac{\\sin x}{\\cos x}-\\sin x=\\sin x\\times\\dfrac{1-\\cos x}{\\cos x}$ $\\quad\\{\\text{on met au même dénominateur}\\}$",
+            "Donc $\\dfrac{\\tan x-\\sin x}{x^{3}}=\\dfrac{\\sin x}{x}\\times\\dfrac{1-\\cos x}{x^{2}}\\times\\dfrac{1}{\\cos x}$ $\\quad\\{x^3=x\\times x^2\\}$",
+            "$\\dfrac{\\sin x}{x}\\to1$ $\\quad\\{\\text{limite usuelle}\\}$",
+            "$\\dfrac{1-\\cos x}{x^{2}}\\to\\dfrac12$ $\\quad\\{\\text{limite usuelle}\\}$",
+            "$\\dfrac{1}{\\cos x}\\to\\dfrac{1}{1}=1$ car $\\cos x\\to1$.",
+            "Donc le produit tend vers $1\\times\\dfrac12\\times1=\\dfrac12$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to0}\\dfrac{\\tan x-\\sin x}{x^{3}}=\\dfrac12}$"
+          ],
+          "misconceptions": {
+            "b": "Le résultat $0$ vient de ce que $\\tan x-\\sin x$ tend vers $0$ ; mais $x^3$ tend aussi vers $0$, et en factorisant $\\sin x\\times\\dfrac{1-\\cos x}{\\cos x}$, on voit un quotient qui tend vers $\\dfrac12$.",
+            "c": "Le résultat $1$ ne garde que le facteur $\\dfrac{\\sin x}{x}\\to1$ et oublie le facteur $\\dfrac{1-\\cos x}{x^{2}}$, qui tend vers $\\dfrac12$.",
+            "d": "Le résultat $\\dfrac16$ divise la limite $\\dfrac12$ par $3$ à cause de l'exposant de $x^3$ ; or $x^3=x\\times x^2$ se répartit entre $\\dfrac{\\sin x}{x}$ et $\\dfrac{1-\\cos x}{x^2}$, sans autre division.",
+            "e": "Le dénominateur $x^3$ tend vers $0$, mais le numérateur $\\tan x-\\sin x$ aussi, et très vite ; en factorisant, le quotient tend vers $\\dfrac12$, il ne tend pas vers $+\\infty$.",
+            "f": "Le résultat $\\dfrac13$ prend $1$ comme limite de $\\dfrac{\\sin x}{x}$ puis divise par $3$ à cause de l'exposant de $x^3$, en oubliant $\\dfrac{1-\\cos x}{x^2}\\to\\dfrac12$ ; le bon calcul est $1\\times\\dfrac12=\\dfrac12$."
+          },
+          "verify": "limit((tan(x) - sin(x))/x**3, x, 0) == Rational(1, 2)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "l5-3-m1",
+          "capacites": [
+            "1bac.limites.c2"
+          ],
+          "title": "Méthode : un changement de variable pour une limite trigonométrique",
+          "statement": "Déterminer $\\displaystyle\\lim_{x\\to2} \\dfrac{\\sin(\\pi x)}{x-2}$.\n1) Poser $u=x-2$ et dire vers quoi tend $u$.\n2) Écrire $\\sin(\\pi x)$ en fonction de $u$, en utilisant $\\sin(\\theta+2\\pi)=\\sin\\theta$.\n3) Conclure avec la limite usuelle.",
+          "method": [
+            "Poser $u=x-a$ (ici $a$ est la valeur vers laquelle tend $x$), pour que $u\\to0$.",
+            "Exprimer l'angle en fonction de $u$, en utilisant la périodicité ou une formule d'addition.",
+            "Faire apparaître le quotient $\\dfrac{\\sin\\theta}{\\theta}$ avec le même angle $\\theta$ en haut et en bas, en multipliant et en divisant par le coefficient voulu.",
+            "Appliquer la limite usuelle $\\dfrac{\\sin\\theta}{\\theta}\\to1$ quand $\\theta\\to0$, puis conclure."
+          ],
+          "correction": [
+            "Posons $u=x-2$ ; quand $x\\to2$, $u\\to0$. Alors $x=u+2$.",
+            "$\\sin(\\pi x)=\\sin(\\pi u+2\\pi)=\\sin(\\pi u)$ $\\quad\\{\\sin(\\theta+2\\pi)=\\sin\\theta\\}$",
+            "Donc $\\dfrac{\\sin(\\pi x)}{x-2}=\\dfrac{\\sin(\\pi u)}{u}=\\pi\\times\\dfrac{\\sin(\\pi u)}{\\pi u}$ $\\quad\\{\\text{on multiplie et on divise par } \\pi\\}$",
+            "Posons $t=\\pi u$ ; quand $u\\to0$, $t\\to0$, et $\\dfrac{\\sin t}{t}\\to1$ $\\quad\\{\\text{limite usuelle}\\}$",
+            "Donc $\\dfrac{\\sin(\\pi x)}{x-2}\\to\\pi\\times1=\\pi$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to2}\\dfrac{\\sin(\\pi x)}{x-2}=\\pi}$"
+          ],
+          "verify": "limit(sin(pi*x)/(x - 2), x, 2) == pi",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}
