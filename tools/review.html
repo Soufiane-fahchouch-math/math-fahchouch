@@ -86,7 +86,7 @@ function draw() {
   clear(out);
   for (const f of state.files) {
     const lesson = lessons.get(f.file);
-    out.append(h('h2', null, mathEl('span', f.title), ' ', h('span', { class: 'st' }, f.inSite ? 'dans le site' : 'pas encore dans le site (phase suivante)')));
+    out.append(h('h2', null, mathEl('span', f.title), ' ', h('span', { class: 'st' }, f.locked ? 'chapitre verrouillé : rien n\u0027est envoyé aux élèves' : (f.inSite ? 'dans le site' : 'pas encore dans le site (phase suivante)'))));
     for (const p of lesson.paragraphs || []) {
       const items = [...(p.exercises || []).map((x) => ['qcm', x]), ...(p.problems || []).map((x) => ['problem', x])];
       const shown = items.filter(([, x]) => !only.checked || f.items[x.id] !== 'approved');

@@ -4,6 +4,15 @@ Toutes les modifications notables du projet. Format : date — résumé.
 
 ## 2026-12-10
 
+### La page de relecture dit la vérité sur un chapitre verrouillé
+
+`tools/review.html` affichait « dans le site » dès qu'une Partie était listée dans
+`index.json`, même quand son chapitre porte `"locked": true` et que **rien** n'est envoyé
+aux élèves. Le professeur pouvait croire ses brouillons en ligne. La page affiche
+maintenant « chapitre verrouillé : rien n'est envoyé aux élèves »
+(`lockedFiles()` dans `tools/publish-approved.mjs`, repris par `state()`).
+
+
 ### Chapitre 4 : Limite d'une fonction numérique (brouillons, verrouillé)
 
 78 questions écrites en brouillon : 72 QCM et 6 exercices de méthode, en 6 Parties,

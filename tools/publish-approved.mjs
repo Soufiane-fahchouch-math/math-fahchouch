@@ -57,6 +57,23 @@ export function listedFiles(courses = COURSES) {
   return out;
 }
 
+/** Les Parties dont le CHAPITRE porte "locked": true. Elles sont listees dans
+ *  index.json, mais rien de leur contenu n'est envoye aux eleves : la page de
+ *  relecture doit le dire, sinon « dans le site » laisse croire le contraire. */
+export function lockedFiles(courses = COURSES) {
+  const out = new Set();
+  const cat = readJson(join(courses, 'catalog.json'));
+  for (const { key, matiere } of listMatieres(cat)) {
+    const idxPath = join(courses, matiere.index);
+    if (!existsSync(idxPath)) continue;
+    for (const ch of readJson(idxPath).chapters || []) {
+      if (ch.mode !== 'entrainement' || ch.locked !== true) continue;
+      (ch.lessons || []).forEach((l) => out.add(`${key}/${l.file}`));
+    }
+  }
+  return out;
+}
+
 /** What courses/ must contain: [{ file, content, stats }] + errors */
 export function buildOutputs({ courses = COURSES, drafts = DRAFTS, approved = loadApproved() } = {}) {
   const errors = validateApproved(approved);
@@ -101,9 +118,10 @@ export function check(opts = {}) {
 export function state(opts = {}) {
   const approved = opts.approved || loadApproved();
   const listed = listedFiles(opts.courses || COURSES);
+  const locked = lockedFiles(opts.courses || COURSES);
   return {
     files: draftLessons(opts.drafts || DRAFTS).map((d) => ({
-      file: d.file, path: d.path, inSite: listed.has(d.file), title: d.lesson.title,
+      file: d.file, path: d.path, inSite: listed.has(d.file), locked: locked.has(d.file), title: d.lesson.title,
       items: Object.fromEntries(lessonItems(d.lesson).map((it) => [it.id, itemState(approved, itemKey(d.path, it.id), it.item)])),
     })),
   };
