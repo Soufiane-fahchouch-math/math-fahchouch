@@ -1,5 +1,5 @@
 import { describe, test, assert } from './harness.js';
-import { validateResources, featuredDevoir, devoirStatus, isNew, sortResources, filterResources, startOfDay } from '../src/lib/resources.js';
+import { validateResources, levelDevoirs, devoirStatus, isNew, sortResources, filterResources, startOfDay } from '../src/lib/resources.js';
 
 const pdf = (over = {}) => ({ id: 'fiche-1', type: 'pdf', niveau: '1bac', title: 'Fiche', date: '2026-12-01', file: 'files/1bac/fiche-1.pdf', ...over });
 const devoir = (over = {}) => ({
@@ -12,18 +12,17 @@ describe('resources', () => {
   test('valid catalogue: PDF in the repo and devoir with a Google Drive link', () => {
     assert.deepEqual(validateResources(cat([pdf(), devoir()])), []);
   });
-  test('featured devoir: newest non-demo devoir of the level, never a demo', () => {
+  test('devoirs of a level (Devoir → Devoir maison): non-demo, this level only, newest first', () => {
     const items = [
-      devoir({ id: 'a', featured: true, date: '2026-12-01' }),
-      devoir({ id: 'b', featured: true, date: '2026-12-10' }),
-      devoir({ id: 'c', featured: true, date: '2026-12-11', demo: true }),
-      devoir({ id: 'd', featured: true, date: '2026-12-12', niveau: '2bac' }),
-      devoir({ id: 'e', date: '2026-12-12' }),
+      devoir({ id: 'a', date: '2026-12-01' }),
+      devoir({ id: 'b', date: '2026-12-10' }),
+      devoir({ id: 'c', date: '2026-12-11', demo: true }),
+      devoir({ id: 'd', date: '2026-12-12', niveau: '2bac' }),
+      pdf({ id: 'e' }),
+      devoir({ id: 'f', filiere: 'pc' }),
     ];
-    assert.equal(featuredDevoir(cat(items), 'sm', '1bac').id, 'b');
-    assert.equal(featuredDevoir(cat([devoir()]), 'sm', '1bac'), null);
-    assert.equal(featuredDevoir(cat([devoir({ featured: true, filiere: 'pc' })]), 'sm', '1bac'), null);
-    assert.ok(validateResources(cat([pdf({ featured: true })])).join().includes('featured'));
+    assert.deepEqual(levelDevoirs(cat(items), 'sm', '1bac').map((x) => x.id), ['b', 'a']);
+    assert.deepEqual(levelDevoirs(cat([pdf()]), 'sm', '1bac'), []);
   });
   test('common mistakes are reported', () => {
     const e = validateResources(cat([

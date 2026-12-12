@@ -28,3 +28,34 @@ describe('site name in one place', () => {
     }
   });
 });
+
+describe('level « Devoir » card: Devoir maison / Devoir surveillé', () => {
+  const src = (p) => readFileSync(join(root, p), 'utf8');
+  test('routes exist and come before the old semester redirects', () => {
+    const router = src('src/router.js');
+    const iDev = router.indexOf("path: '/niveau/:f/:n/devoir'");
+    const iKind = router.indexOf("path: '/niveau/:f/:n/devoir/:kind'");
+    const iOld = router.indexOf("path: '/niveau/:f/:n/:s'");
+    assert.ok(iDev > 0 && iKind > 0 && iDev < iOld && iKind < iOld, 'devoir routes before /niveau/:f/:n/:s');
+    assert.ok(src('sw.js').includes("'src/screens/niveauDevoir.js'"), 'screen precached');
+  });
+  test('the level page links to the choice; the choice offers maison and surveillé', () => {
+    assert.ok(src('src/screens/niveau.js').includes('/devoir`'), 'Devoir card → #/niveau/:f/:n/devoir');
+    const screen = src('src/screens/niveauDevoir.js');
+    assert.ok(screen.includes("'maison'") && screen.includes("'surveille'"));
+    assert.ok(screen.includes("t('level.dsSoon')"), 'Devoir surveillé shows « Bientôt »');
+  });
+  test('no due date on the devoir cards', () => {
+    for (const f of ['src/screens/niveau.js', 'src/screens/niveauDevoir.js']) {
+      const s = src(f);
+      assert.ok(!s.includes('dueDate') && !s.includes('devoirDue'), f);
+    }
+  });
+  test('every new text exists in French and English', async () => {
+    const { default: fr } = await import('../src/i18n/locales/fr.js');
+    const { default: en } = await import('../src/i18n/locales/en.js');
+    for (const k of ['devoirTitle', 'devoirText', 'devoirChoose', 'dmTitle', 'dmText', 'dsTitle', 'dsText', 'dsSoon', 'dmEmpty', 'devoirCta']) {
+      assert.ok(fr.level?.[k] && en.level?.[k], k);
+    }
+  });
+});

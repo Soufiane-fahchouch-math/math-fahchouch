@@ -40,15 +40,11 @@ export const isResourcesLocked = (cat) => cat?.locked === true;
 /** What students may see: never an item marked "demo": true. */
 export const visibleResources = (cat) => (cat?.items || []).filter((it) => it.demo !== true);
 
-/**
- * The devoir maison shown on a level page in place of the Contrôle card:
- * a non-demo devoir with "featured": true for that niveau (and filière, when set).
- * Newest date wins. Works even while the Ressources page is locked.
- */
-export function featuredDevoir(cat, filiere, niveau) {
+/** Devoirs maison of a level shown under « Devoir → Devoir maison »: non-demo, newest first. */
+export function levelDevoirs(cat, filiere, niveau) {
   return visibleResources(cat)
-    .filter((it) => it.featured === true && it.type === 'devoir' && it.niveau === niveau && (!it.filiere || it.filiere === filiere))
-    .sort((a, b) => b.date.localeCompare(a.date))[0] || null;
+    .filter((it) => it.type === 'devoir' && it.niveau === niveau && (!it.filiere || it.filiere === filiere))
+    .sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export function validateResources(cat) {
@@ -68,8 +64,6 @@ export function validateResources(cat) {
     if (!DATE_RE.test(it?.date || '')) errors.push(`${w}: date doit être AAAA-MM-JJ`);
     checkTarget(it, w, errors);
     if (it?.demo !== undefined && typeof it.demo !== 'boolean') errors.push(`${w}: demo doit être true ou false`);
-    if (it?.featured !== undefined && typeof it.featured !== 'boolean') errors.push(`${w}: featured doit être true ou false`);
-    if (it?.featured === true && it?.type !== 'devoir') errors.push(`${w}: featured est réservé aux devoirs maison`);
     if (it?.type === 'devoir') {
       if (!DATE_RE.test(it?.dueDate || '')) errors.push(`${w}: dueDate (date de remise) doit être AAAA-MM-JJ`);
       if (it?.correction !== undefined) {

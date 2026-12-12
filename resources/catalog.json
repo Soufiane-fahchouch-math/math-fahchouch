@@ -1,7 +1,7 @@
 {
   "schema": "mcf-ressources/1",
   "locked": true,
-  "_note": "PDF documents and devoirs maison. One entry per resource. File in the repo (resources/files/...) OR a Google Drive link (url). PUBLIC: never put exam questions or exam answers here. Guide: docs/GUIDE_RESSOURCES.md. \"locked\": true = Ressources page closed (padlock + Bientôt disponible); remove it to open. Items with \"demo\": true are never shown to students. \"featured\": true on a non-demo devoir = shown on its level page (#/niveau/:f/:n) in place of the Contrôle card, even while this page is locked (latest date wins).",
+  "_note": "PDF documents and devoirs maison. One entry per resource. File in the repo (resources/files/...) OR a Google Drive link (url). PUBLIC: never put exam questions or exam answers here. Guide: docs/GUIDE_RESSOURCES.md. \"locked\": true = Ressources page closed (padlock + Bientôt disponible); remove it to open. Items with \"demo\": true are never shown to students. A non-demo devoir of a level makes the level page show a « Devoir » card (in place of Contrôle) → Devoir maison (its subject PDF, no date shown) / Devoir surveillé (empty for now), even while this page is locked.",
   "items": [
     {
       "id": "dm2-ensembles-applications",
@@ -13,8 +13,7 @@
       "description": "4 exercices : ensembles, inclusion, application injective, surjective, bijective, image directe et réciproque.",
       "date": "2026-12-12",
       "dueDate": "2026-12-19",
-      "file": "files/1bac/dm2-ensembles-applications.pdf",
-      "featured": true
+      "file": "files/1bac/dm2-ensembles-applications.pdf"
     },
     {
       "id": "devoir-1-suites-demo",

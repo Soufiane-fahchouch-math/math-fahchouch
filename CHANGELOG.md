@@ -4,6 +4,13 @@ Toutes les modifications notables du projet. Format : date — résumé.
 
 ## 2026-12-12
 
+### Carte « Devoir » : Devoir maison / Devoir surveillé
+
+Sur la page du niveau, la carte « Devoir maison » devient « Devoir » et ouvre deux choix
+(`src/screens/niveauDevoir.js`) : **Devoir maison** (le DM2, sujet en PDF, sans la date
+« à rendre le 19 décembre 2026 ») et **Devoir surveillé** (vide, « Bientôt »).
+Plus besoin de `"featured"` : tout devoir non démo du niveau apparaît sous « Devoir maison ».
+
 ### Le DM2 remplace la carte Contrôle (1ère Bac SM)
 
 Le devoir maison n° 2 (ensembles et applications) est en ligne : sur la page du niveau,
