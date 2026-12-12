@@ -52,6 +52,12 @@ export const SETTINGS = Object.freeze({
     suspiciousSameWrongMin: 3,
   }),
 
+  /** Invisible visit counter (GoatCounter, free, no cookie). Only a clean path such as
+   *  "/niveau/sm/1bac" is sent — see src/lib/analytics.js. '' = switched off. */
+  analytics: Object.freeze({
+    goatcounter: 'https://soufiane-fahchouch.goatcounter.com/count',
+  }),
+
   practice: Object.freeze({
     /** Mini-bank size by difficulty of the missed question. */
     miniBankSize: Object.freeze({ easy: 3, medium: 4, hard: 5 }),

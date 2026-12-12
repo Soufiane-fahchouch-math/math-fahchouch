@@ -4,6 +4,14 @@ Toutes les modifications notables du projet. Format : date — résumé.
 
 ## 2026-12-12
 
+### Compteur de visites invisible (GoatCounter)
+
+`src/lib/analytics.js` : une petite requête « pixel » par page vers
+`SETTINGS.analytics.goatcounter`. Rien d'affiché, pas de cookie, pas de script externe.
+Seul un chemin propre est envoyé (ex. `/niveau/sm/1bac`) : pas de paramètres, pas de texte
+saisi, pas de réponse, pas de nom. Pas de comptage en local, dans les tests automatiques, ni
+avec « Do Not Track ». Pour l'arrêter : mettre `goatcounter: ''` dans `src/config/settings.js`.
+
 ### Carte « Devoir » : Devoir maison / Devoir surveillé
 
 Sur la page du niveau, la carte « Devoir maison » devient « Devoir » et ouvre deux choix

@@ -7,6 +7,7 @@ import { confirmDialog, toast } from './ui/components.js';
 import { getApi, isDemo, unavailableApi } from './api/index.js';
 import { startRouter } from './router.js';
 import { SETTINGS } from './config/settings.js';
+import { startAnalytics } from './lib/analytics.js';
 import { resourcesLocked, resourcesLink } from './screens/resources.js';
 
 initLang();
@@ -97,6 +98,7 @@ async function main() {
   renderFooter();
   let currentPath = '/';
   const router = startRouter({ outlet, api, onRoute: (p) => { currentPath = p; renderHeader(p); } });
+  startAnalytics(SETTINGS.analytics.goatcounter);
   onLangChange(() => {
     renderHeader(currentPath);
     renderDemoBanner(api);
