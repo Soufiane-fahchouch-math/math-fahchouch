@@ -2,6 +2,22 @@
 
 Toutes les modifications notables du projet. Format : date — résumé.
 
+## 2026-12-12
+
+### Le DM2 remplace la carte Contrôle (1ère Bac SM)
+
+Le devoir maison n° 2 (ensembles et applications) est en ligne : sur la page du niveau,
+la carte « Contrôle » laisse la place à une carte « Devoir maison » qui ouvre le sujet en PDF.
+Sujet seul : pas de correction, pas de nom d'établissement dans l'en-tête.
+Données : `"featured": true` sur un devoir de `resources/catalog.json` (fonction
+`featuredDevoir()` dans `src/lib/resources.js`, testée). Marche même si la page Ressources
+reste verrouillée. Pour revenir à la carte Contrôle : retirer `"featured": true`.
+
+### CLAUDE.md : Inbox Drive et push automatique
+
+Chaque session lit d'abord `G:\My Drive\website for students\Inbox Claude Code` ; après chaque
+travail terminé, on pousse vers GitHub sauf si le professeur dit d'attendre.
+
 ## 2026-12-10
 
 ### La page de relecture dit la vérité sur un chapitre verrouillé

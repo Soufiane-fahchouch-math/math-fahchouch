@@ -3,6 +3,9 @@
 Read `SPEC.md` first (the master brief). It holds every product, design and security decision plus the build steps. Do not change decisions without asking.
 
 ## How to work
+- **Au début de chaque session**, lis `G:\My Drive\website for students\Inbox Claude Code` : fais les tâches dans l'ordre et marque chaque tâche faite (une ligne « ✅ FAIT le AAAA-MM-JJ » dans son fichier `.md`, ou dans `FAIT.md` du dossier). Ne recrée jamais ce dossier.
+- **Après chaque travail terminé, fais `git push` vers GitHub**, sauf si le professeur dit d'attendre (ou si la tâche elle-même dit « pousser seulement après accord »).
+- Drive (`G:\My Drive\website for students`) : `sources-private/` = copie des sources privées, `pdf-corriges/` = PDF corrigés, `Inbox Claude Code/` = tâches. Le code du site reste dans « APPS FOR STUDENTS » et se synchronise par GitHub, jamais par Drive. On copie, on ne supprime rien du Desktop.
 - Start in **plan mode**. Plan one build step at a time, wait for approval, then implement and test before the next.
 - Keep it **100% free**: GitHub Pages + Supabase free plan. No paid service, no credit card.
 - The user is a teacher, not a developer, and speaks Moroccan Darija. Explain anything he must do (accounts, keys, dashboards) in simple language, one action at a time. Site UI and exam content stay in **French**.

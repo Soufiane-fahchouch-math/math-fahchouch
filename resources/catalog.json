@@ -1,8 +1,21 @@
 {
   "schema": "mcf-ressources/1",
   "locked": true,
-  "_note": "PDF documents and devoirs maison. One entry per resource. File in the repo (resources/files/...) OR a Google Drive link (url). PUBLIC: never put exam questions or exam answers here. Guide: docs/GUIDE_RESSOURCES.md. \"locked\": true = Ressources page closed (padlock + Bientôt disponible); remove it to open. Items with \"demo\": true are never shown to students.",
+  "_note": "PDF documents and devoirs maison. One entry per resource. File in the repo (resources/files/...) OR a Google Drive link (url). PUBLIC: never put exam questions or exam answers here. Guide: docs/GUIDE_RESSOURCES.md. \"locked\": true = Ressources page closed (padlock + Bientôt disponible); remove it to open. Items with \"demo\": true are never shown to students. \"featured\": true on a non-demo devoir = shown on its level page (#/niveau/:f/:n) in place of the Contrôle card, even while this page is locked (latest date wins).",
   "items": [
+    {
+      "id": "dm2-ensembles-applications",
+      "type": "devoir",
+      "filiere": "sm",
+      "niveau": "1bac",
+      "matiere": "maths",
+      "title": "Devoir maison n° 2 — Les ensembles et les applications",
+      "description": "4 exercices : ensembles, inclusion, application injective, surjective, bijective, image directe et réciproque.",
+      "date": "2026-12-12",
+      "dueDate": "2026-12-19",
+      "file": "files/1bac/dm2-ensembles-applications.pdf",
+      "featured": true
+    },
     {
       "id": "devoir-1-suites-demo",
       "type": "devoir",

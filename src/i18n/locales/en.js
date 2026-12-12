@@ -57,6 +57,9 @@ export default {
     examTitle: 'Test',
     examText: 'Access with the code given by the teacher. For now: demo only.',
     examCta: 'Enter the code',
+    devoirTitle: 'Homework',
+    devoirDue: 'Due on {date}.',
+    devoirCta: 'Open the paper (PDF)',
     demo: 'demo',
   },
 

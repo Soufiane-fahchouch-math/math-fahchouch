@@ -1,5 +1,5 @@
 import { describe, test, assert } from './harness.js';
-import { validateResources, devoirStatus, isNew, sortResources, filterResources, startOfDay } from '../src/lib/resources.js';
+import { validateResources, featuredDevoir, devoirStatus, isNew, sortResources, filterResources, startOfDay } from '../src/lib/resources.js';
 
 const pdf = (over = {}) => ({ id: 'fiche-1', type: 'pdf', niveau: '1bac', title: 'Fiche', date: '2026-12-01', file: 'files/1bac/fiche-1.pdf', ...over });
 const devoir = (over = {}) => ({
@@ -11,6 +11,19 @@ const cat = (items) => ({ schema: 'mcf-ressources/1', items });
 describe('resources', () => {
   test('valid catalogue: PDF in the repo and devoir with a Google Drive link', () => {
     assert.deepEqual(validateResources(cat([pdf(), devoir()])), []);
+  });
+  test('featured devoir: newest non-demo devoir of the level, never a demo', () => {
+    const items = [
+      devoir({ id: 'a', featured: true, date: '2026-12-01' }),
+      devoir({ id: 'b', featured: true, date: '2026-12-10' }),
+      devoir({ id: 'c', featured: true, date: '2026-12-11', demo: true }),
+      devoir({ id: 'd', featured: true, date: '2026-12-12', niveau: '2bac' }),
+      devoir({ id: 'e', date: '2026-12-12' }),
+    ];
+    assert.equal(featuredDevoir(cat(items), 'sm', '1bac').id, 'b');
+    assert.equal(featuredDevoir(cat([devoir()]), 'sm', '1bac'), null);
+    assert.equal(featuredDevoir(cat([devoir({ featured: true, filiere: 'pc' })]), 'sm', '1bac'), null);
+    assert.ok(validateResources(cat([pdf({ featured: true })])).join().includes('featured'));
   });
   test('common mistakes are reported', () => {
     const e = validateResources(cat([

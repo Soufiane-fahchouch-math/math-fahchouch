@@ -41,6 +41,13 @@ Avantage : pas de limite de taille, vous pouvez remplacer le fichier dans Drive 
 
 Avantage : le document marche aussi **hors ligne** une fois ouvert.
 
+## Mettre un devoir maison à la place de la carte « Contrôle »
+
+Ajoutez `"featured": true` à l'entrée du devoir (`"type": "devoir"`, sans `"demo"`).
+La page du niveau (ex. 1ère Bac SM) montre alors une carte « Devoir maison » qui ouvre le
+sujet, même si la page Ressources est encore verrouillée. S'il y en a plusieurs, le plus récent
+(`"date"`) gagne. Pour revenir à la carte « Contrôle » : enlevez `"featured": true`.
+
 ## Un devoir maison
 
 Même chose, avec `"type": "devoir"`, une **date de remise** et, si vous voulez, une **correction** qui s'affiche à partir d'une date :
