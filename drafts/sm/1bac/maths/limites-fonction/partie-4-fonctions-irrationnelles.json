@@ -755,6 +755,69 @@
           }
         }
       ]
+    },
+    {
+      "id": "l4-4",
+      "number": 4,
+      "title": "Limite de $\\sqrt{f}$",
+      "exercises": [
+        {
+          "id": "l4-4-q1",
+          "capacites": [
+            "1bac.limites.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to+\\infty} \\sqrt{\\dfrac{4x+1}{x+3}}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2$"
+            },
+            {
+              "id": "b",
+              "text": "$4$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{1}{\\sqrt3}$"
+            },
+            {
+              "id": "d",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "f",
+              "text": "forme indéterminée"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule d'abord la limite de la fraction $\\dfrac{4x+1}{x+3}$, puis prends sa racine carrée.",
+          "correction": [
+            "On pose $u(x)=\\dfrac{4x+1}{x+3}$ ; pour $x>0$, $u(x)>0$, donc $\\sqrt{u(x)}$ est définie.",
+            "$u(x)=\\dfrac{x\\left(4+\\dfrac1x\\right)}{x\\left(1+\\dfrac3x\\right)}=\\dfrac{4+\\dfrac1x}{1+\\dfrac3x}$ $\\quad\\{\\text{on factorise par } x \\text{ et on simplifie par } x\\neq0\\}$",
+            "Quand $x\\to+\\infty$ : $\\dfrac1x\\to0$ et $\\dfrac3x\\to0$, donc $\\displaystyle\\lim_{x\\to+\\infty}u(x)=\\dfrac41=4$.",
+            "Si $\\displaystyle\\lim u(x)=\\ell$ avec $\\ell\\geq0$, alors $\\displaystyle\\lim\\sqrt{u(x)}=\\sqrt{\\ell}$ $\\quad\\{\\text{limite de } \\sqrt{u}\\}$",
+            "Donc $\\sqrt{u(x)}\\to\\sqrt4=2$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to+\\infty}\\sqrt{\\dfrac{4x+1}{x+3}}=2}$"
+          ],
+          "misconceptions": {
+            "b": "Le nombre $4$ est la limite de la fraction $\\dfrac{4x+1}{x+3}$ : on a oublié la racine carrée, et $\\sqrt4=2$.",
+            "c": "Le nombre $\\dfrac{1}{\\sqrt3}$ est la valeur en $x=0$, $\\sqrt{\\dfrac13}$ : ici $x\\to+\\infty$, la fraction tend vers $4$ et la racine vers $2$.",
+            "d": "Le numérateur et le dénominateur tendent vers $+\\infty$, mais leur quotient reste proche de $4$ : la fraction a une limite finie, et sa racine tend vers $2$, pas vers $+\\infty$.",
+            "e": "Le nombre $\\dfrac12$ vient de la fraction prise à l'envers, $\\sqrt{\\dfrac14}$ : le $4$ est au numérateur, donc la fraction tend vers $4$ et la racine vers $2$.",
+            "f": "La forme $\\dfrac{\\infty}{\\infty}$ sous la racine se lève en factorisant par $x$ : la fraction tend vers $4$, donc la racine tend vers $\\sqrt4=2$."
+          },
+          "verify": "limit(sqrt((4*x + 1)/(x + 3)), x, oo) == 2 and limit((4*x + 1)/(x + 3), x, oo) == 4",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
     }
   ]
 }

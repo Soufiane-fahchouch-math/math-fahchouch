@@ -405,7 +405,6 @@
             "$\\dfrac{\\sin(2x)}{x}=2\\times\\dfrac{\\sin(2x)}{2x}$ ; posons $v=2x$ : quand $x\\to0$, $v\\to0$, et $\\dfrac{\\sin v}{v}\\to1$, donc $\\dfrac{\\sin(2x)}{x}\\to2$.",
             "Donc $\\dfrac{x}{\\sin(2x)}\\to\\dfrac12$ $\\quad\\{\\text{inverse d'une limite non nulle}\\}$",
             "Donc le quotient tend vers $\\dfrac92\\times\\dfrac12=\\dfrac94$.",
-            "Le quotient ne change pas quand on remplace $x$ par $-x$ : la limite est la même à gauche et à droite.",
             "Donc : $\\boxed{\\displaystyle\\lim_{x\\to0}\\dfrac{1-\\cos(3x)}{x\\sin(2x)}=\\dfrac94}$"
           ],
           "misconceptions": {

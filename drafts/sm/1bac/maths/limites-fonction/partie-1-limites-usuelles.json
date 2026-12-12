@@ -74,7 +74,7 @@
             "c": "La limite $0$ est celle de $\\dfrac{1}{x^{7}}$ et non de $x^{7}$ : ici $|x^{7}|$ devient très grand quand $x\\to-\\infty$, il ne se rapproche pas de $0$.",
             "d": "Le nombre $7$ est l'exposant et non la limite : une puissance $x^{7}$ n'a pas pour limite son exposant, ses valeurs sortent de tout intervalle borné.",
             "e": "Le nombre $-7$ mélange l'exposant et le signe : $x^{7}$ n'a pas de limite finie, ses valeurs tendent vers $-\\infty$ quand $x\\to-\\infty$.",
-            "f": "Une limite infinie est bien une limite : $x^{7}$ tend vers $-\\infty$ en $-\\infty$, donc la limite existe (au sens de $\\overline{\\mathbb{R}}$) et vaut $-\\infty$."
+            "f": "Une limite infinie est bien une limite : $x^{7}$ tend vers $-\\infty$ en $-\\infty$, donc la limite existe et vaut $-\\infty$."
           },
           "verify": "limit(x**7, x, -oo) == -oo",
           "origin": "new",
@@ -186,7 +186,7 @@
             "b": "La limite $0$ est celle de $\\dfrac{1}{x^{10}}$ : ici $x^{10}$ est au numérateur, ses valeurs deviennent énormes quand $x\\to-\\infty$ et ne se rapprochent pas de $0$.",
             "d": "Le nombre $10$ est l'exposant et non la limite : les valeurs de $x^{10}$ dépassent n'importe quel nombre fixé quand $x\\to-\\infty$.",
             "e": "Le nombre $1$ vient de $1^{10}=1$ ou de $(-1)^{10}=1$ : ce n'est que la valeur en $x=\\pm1$, alors que la limite concerne $x\\to-\\infty$ et vaut $+\\infty$.",
-            "f": "Une limite infinie est bien une limite : $x^{10}$ tend vers $+\\infty$ en $-\\infty$, donc la limite existe (au sens de $\\overline{\\mathbb{R}}$)."
+            "f": "Une limite infinie est bien une limite : $x^{10}$ tend vers $+\\infty$ en $-\\infty$, donc la limite existe."
           },
           "verify": "limit(x**10, x, -oo) == oo",
           "origin": "new",
@@ -663,51 +663,50 @@
             "1bac.limites.c1"
           ],
           "difficulty": "hard",
-          "question": "Soit $f(x)=\\dfrac{x^{2}-9}{x-3}$ pour $x\\neq3$. Déterminer $\\displaystyle\\lim_{x\\to3} f(x)$.",
+          "question": "Soit $f$ la fonction définie sur $\\mathbb{R}\\setminus\\{1\\}$ par $f(x)=x^{2}+1$ si $x>1$ et $f(x)=3x-1$ si $x<1$. Que peut-on dire de $f$ en $1$ ?",
           "options": [
             {
               "id": "a",
-              "text": "$0$"
+              "text": "$\\displaystyle\\lim_{x\\to1} f(x)=2$"
             },
             {
               "id": "b",
-              "text": "$6$"
+              "text": "$f$ n'admet pas de limite en $1$"
             },
             {
               "id": "c",
-              "text": "$3$"
+              "text": "$\\displaystyle\\lim_{x\\to1} f(x)=1$"
             },
             {
               "id": "d",
-              "text": "$+\\infty$"
+              "text": "$\\displaystyle\\lim_{x\\to1} f(x)=3$"
             },
             {
               "id": "e",
-              "text": "la limite n'existe pas"
+              "text": "$\\displaystyle\\lim_{x\\to1} f(x)=4$"
             },
             {
               "id": "f",
-              "text": "$9$"
+              "text": "$f$ n'est pas définie en $1$, donc elle n'a pas de limite en $1$"
             }
           ],
-          "answer": "b",
-          "hint": "Factorise $x^2-9$ : c'est une identité remarquable. La forme $\\frac00$ se lève.",
+          "answer": "a",
+          "hint": "Calcule la limite à droite avec $x^{2}+1$, puis la limite à gauche avec $3x-1$, et compare.",
           "correction": [
-            "En $x=3$, le numérateur et le dénominateur s'annulent : c'est une forme indéterminée $\\dfrac00$.",
-            "On factorise : $x^{2}-9=(x-3)(x+3)$ $\\quad\\{\\text{identité remarquable } a^2-b^2\\}$",
-            "Pour $x\\neq3$ : $f(x)=\\dfrac{(x-3)(x+3)}{x-3}$ $\\quad\\{\\text{on remplace le numérateur}\\}$",
-            "$=x+3$ $\\quad\\{\\text{on simplifie par } x-3\\neq0\\}$",
-            "Quand $x\\to3$, $x+3\\to6$.",
-            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to3} \\dfrac{x^{2}-9}{x-3}=6}$"
+            "On calcule la limite à droite et la limite à gauche de $f$ en $1$.",
+            "Pour $x>1$ : $f(x)=x^{2}+1$, donc $\\displaystyle\\lim_{x\\to1^{+}} f(x)=1^{2}+1=2$ $\\quad\\{\\text{fonction polynôme}\\}$",
+            "Pour $x<1$ : $f(x)=3x-1$, donc $\\displaystyle\\lim_{x\\to1^{-}} f(x)=3\\times1-1=2$ $\\quad\\{\\text{fonction affine}\\}$",
+            "Les deux limites latérales existent et sont égales : $2=2$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to1} f(x)=2}$"
           ],
           "misconceptions": {
-            "a": "Le résultat $0$ vient du numérateur seul, $3^{2}-9=0$ : mais le dénominateur s'annule aussi, c'est une forme $\\dfrac00$ ; après factorisation, $f(x)=x+3$ et la limite est $6$.",
-            "c": "Le nombre $3$ est la valeur vers laquelle tend $x$ et non la limite de $f$ : après simplification, $f(x)=x+3$ tend vers $3+3=6$.",
-            "d": "La limite $+\\infty$ viendrait d'un dénominateur qui tend vers $0$ : mais le numérateur s'annule aussi, et la simplification par $x-3$ donne $f(x)=x+3$, qui a pour limite $6$.",
-            "e": "La limite existe : la forme $\\dfrac00$ ne signifie pas absence de limite ; après factorisation, $f(x)=x+3$ pour $x\\neq3$ et les limites à droite et à gauche valent toutes deux $6$.",
-            "f": "Le nombre $9$ vient de $3^{2}$ ou du terme $-9$ du numérateur : après factorisation, $f(x)=x+3$ et la limite est $3+3=6$, pas $9$."
+            "b": "Deux expressions différentes ne veulent pas dire deux limites différentes : à droite $x^{2}+1\\to2$ et à gauche $3x-1\\to2$, les limites latérales sont égales, donc $f$ a une limite en $1$.",
+            "c": "Le nombre $1$ est la valeur de $x^{2}$ en $1$ : on a oublié le $+1$ ; à droite, $x^{2}+1\\to1+1=2$.",
+            "d": "Le nombre $3$ est la valeur de $3x$ en $1$ : on a oublié le $-1$ ; à gauche, $3x-1\\to3-1=2$.",
+            "e": "Le nombre $4$ additionne la limite à droite et la limite à gauche ($2+2$) : on compare les deux limites latérales, on ne les additionne pas ; elles valent $2$, donc la limite est $2$.",
+            "f": "La limite en $1$ ne dépend pas de la valeur en $1$ mais des valeurs autour de $1$ : même si $f$ n'est pas définie en $1$, ses limites à droite et à gauche valent $2$, donc $\\displaystyle\\lim_{x\\to1}f(x)=2$."
           },
-          "verify": "limit((x**2-9)/(x-3), x, 3) == 6",
+          "verify": "limit(x**2 + 1, x, 1, '+') == 2 and limit(3*x - 1, x, 1, '-') == 2",
           "origin": "new",
           "review": {
             "status": "draft"

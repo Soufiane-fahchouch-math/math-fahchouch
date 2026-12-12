@@ -256,6 +256,62 @@
           "review": {
             "status": "draft"
           }
+        },
+        {
+          "id": "l6-1-q5",
+          "capacites": [
+            "1bac.limites.c1",
+            "1bac.limites.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f$ telle que, pour tout $x>0$, $|f(x)-2|\\leq\\dfrac{3}{x^{2}}$. Que vaut $\\displaystyle\\lim_{x\\to+\\infty} f(x)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "$3$"
+            },
+            {
+              "id": "d",
+              "text": "$5$"
+            },
+            {
+              "id": "e",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "f",
+              "text": "on ne peut pas conclure"
+            }
+          ],
+          "answer": "a",
+          "hint": "Que devient $\\dfrac{3}{x^{2}}$ quand $x\\to+\\infty$ ? Que dit alors l'inégalité sur la distance entre $f(x)$ et $2$ ?",
+          "correction": [
+            "Pour tout $x>0$ : $|f(x)-2|\\leq\\dfrac{3}{x^{2}}$.",
+            "$\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{3}{x^{2}}=0$ $\\quad\\{\\text{limite usuelle}\\}$",
+            "Si $|f(x)-\\ell|\\leq u(x)$ et $\\displaystyle\\lim_{x\\to+\\infty}u(x)=0$, alors $\\displaystyle\\lim_{x\\to+\\infty}f(x)=\\ell$ $\\quad\\{\\text{limite et ordre}\\}$",
+            "Ici $\\ell=2$ et $u(x)=\\dfrac{3}{x^{2}}$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to+\\infty}f(x)=2}$"
+          ],
+          "misconceptions": {
+            "b": "Le nombre $0$ est la limite de la borne $\\dfrac{3}{x^{2}}$ : elle mesure la distance entre $f(x)$ et $2$ ; cette distance tend vers $0$, donc c'est $f(x)$ qui tend vers $2$.",
+            "c": "Le nombre $3$ est le numérateur de $\\dfrac{3}{x^{2}}$ : ce terme tend vers $0$, il ne donne pas la limite de $f$, qui vaut $2$.",
+            "d": "Le nombre $5=2+3$ oublie que $3$ est divisé par $x^{2}$ : $\\dfrac{3}{x^{2}}\\to0$, donc $f(x)$ se rapproche de $2$.",
+            "e": "L'inégalité dit que $f(x)$ reste entre $2-\\dfrac{3}{x^{2}}$ et $2+\\dfrac{3}{x^{2}}$ : $f$ est bornée près de $+\\infty$ et ne peut pas tendre vers $+\\infty$.",
+            "f": "On peut conclure : $|f(x)-2|$ est majorée par $\\dfrac{3}{x^{2}}$, qui tend vers $0$ ; la propriété de limite et ordre donne $\\displaystyle\\lim_{x\\to+\\infty}f(x)=2$."
+          },
+          "verify": "limit(3/x**2, x, oo) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
         }
       ]
     },
@@ -312,7 +368,7 @@
             "c": "$f$ reste au-dessus de $x^{2}$, qui tend vers $+\\infty$ : une fonction minorée de cette façon ne peut pas descendre vers $-\\infty$.",
             "d": "Une minoration suffit quand le minorant tend vers $+\\infty$ : $f$ est poussée vers le haut par $x^{2}$ et ne peut que tendre vers $+\\infty$.",
             "e": "$f(x)\\geq x^{2}$ donne $f(x)\\geq100$ dès que $x\\geq10$, et ainsi de suite : $f(x)$ dépasse toute valeur fixée comme $1$, elle ne peut pas s'en approcher.",
-            "f": "Une fonction qui reste au-dessus de $x^{2}$ ne peut pas osciller : elle a une limite, qui est $+\\infty$ (une limite infinie est une limite)."
+            "f": "Une limite infinie est bien une limite : $f$ peut varier de façon irrégulière, mais elle reste au-dessus de $x^{2}$, qui tend vers $+\\infty$ ; donc $\\displaystyle\\lim_{x\\to+\\infty}f(x)=+\\infty$."
           },
           "verify": "limit(x**2, x, oo) == oo",
           "origin": "new",

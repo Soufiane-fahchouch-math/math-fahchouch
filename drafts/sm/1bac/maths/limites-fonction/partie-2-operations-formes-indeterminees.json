@@ -115,10 +115,9 @@
             }
           ],
           "answer": "c",
-          "hint": "En $\\pm\\infty$, un polynôme a la limite de son terme de plus haut degré ; $\\frac1x$ tend vers $0$.",
+          "hint": "Calcule la limite de chaque terme : $x^{3}$, $-x^{2}$ et $\\frac1x$, puis additionne.",
           "correction": [
-            "En $-\\infty$, un polynôme a la même limite que son terme de plus haut degré.",
-            "Ici le terme de plus haut degré de $x^{3}-x^{2}$ est $x^{3}$. $\\quad\\{\\text{et } \\tfrac1x\\to0\\}$",
+            "On calcule la limite de chaque terme quand $x\\to-\\infty$, puis on additionne.",
             "$\\displaystyle\\lim_{x\\to-\\infty}x^{3}=-\\infty$ $\\quad\\{\\text{le cube d'un nombre très négatif est très négatif}\\}$",
             "$\\displaystyle\\lim_{x\\to-\\infty}x^{2}=+\\infty$, donc $-x^{2}\\to-\\infty$ : les deux premiers termes tendent vers $-\\infty$ (pas de forme indéterminée).",
             "$\\displaystyle\\lim_{x\\to-\\infty}\\dfrac1x=0$, donc ce terme ne change pas la limite.",
@@ -127,7 +126,7 @@
           "misconceptions": {
             "a": "Le résultat $+\\infty$ vient de la limite de $x^{3}$ calculée comme si $x$ était positif : en $-\\infty$, $x^{3}$ est négatif (un cube garde le signe de $x$), donc $x^{3}\\to-\\infty$.",
             "b": "Le résultat $0$ ne retient que $\\frac1x\\to0$ : mais $x^{3}$ et $-x^{2}$ tendent vers $-\\infty$ et dominent, donc la somme tend vers $-\\infty$.",
-            "d": "Le nombre $-1$ est le coefficient de $x^{2}$ : la limite d'un polynôme en $\\pm\\infty$ n'est pas un coefficient, elle est celle du terme de plus haut degré $x^{3}$, c'est-à-dire $-\\infty$.",
+            "d": "Le nombre $-1$ est le coefficient de $x^{2}$ : un coefficient n'est pas une limite ; ici $x^{3}\\to-\\infty$, $-x^{2}\\to-\\infty$ et $\\frac1x\\to0$, donc la somme tend vers $-\\infty$.",
             "e": "Il n'y a pas de forme indéterminée : $x^{3}\\to-\\infty$, $-x^{2}\\to-\\infty$ et $\\frac1x\\to0$, et $(-\\infty)+(-\\infty)+0=-\\infty$ (la forme indéterminée serait $(+\\infty)+(-\\infty)$).",
             "f": "Le nombre $1$ est le coefficient de $x^{3}$ : en $-\\infty$ on ne garde pas ce coefficient, on cherche la limite de $x^{3}$ lui-même, qui vaut $-\\infty$."
           },
@@ -413,7 +412,7 @@
           ],
           "misconceptions": {
             "b": "Le résultat $-\\infty$ vient d'un signe négatif pris pour $x+1$ : pour $x\\to(-1)^{+}$, $x>-1$, donc $x+1>0$ et le dénominateur tend vers $0^{+}$.",
-            "c": "Le résultat $0$ est faux : le dénominateur tend vers $0$ (en valeur de $0^{+}$), donc le quotient $\\frac{3}{0^{+}}$ devient très grand.",
+            "c": "Le résultat $0$ est faux : le dénominateur tend vers $0^{+}$, il ne grandit pas, donc le quotient $\\frac{3}{0^{+}}$ devient très grand.",
             "d": "Le résultat $3$ ne retient que le numérateur : le dénominateur $x^{2}+3x+2$ tend vers $0^{+}$ et il fait tendre le quotient vers $+\\infty$.",
             "e": "Le résultat $\\frac32$ vient de la seule constante $2$ du dénominateur : en $x=-1$ on a $1-3+2=0$ et non $2$, donc le dénominateur tend vers $0^{+}$.",
             "f": "La limite existe : à droite de $-1$, le dénominateur reste positif et tend vers $0$, donc le quotient tend vers $+\\infty$."

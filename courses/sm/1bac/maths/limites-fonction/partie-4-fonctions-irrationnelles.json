@@ -39,6 +39,12 @@
       "title": "Ne pas oublier que $\\sqrt{x^{2}}=|x|$",
       "exercises": [],
       "problems": []
+    },
+    {
+      "id": "l4-4",
+      "number": 4,
+      "title": "Limite de $\\sqrt{f}$",
+      "exercises": []
     }
   ]
 }

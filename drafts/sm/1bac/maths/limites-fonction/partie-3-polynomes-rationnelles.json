@@ -526,7 +526,7 @@
           "correction": [
             "Quand $x\\to5^{+}$ : le numérateur $x^{2}\\to25>0$.",
             "Le dénominateur $x-5\\to0$ et, pour $x>5$, $x-5>0$ : il tend vers $0^{+}$.",
-            "Tableau de signes pour $x$ juste après $5$ : $x^{2}$ est $+$ ; $x-5$ est $+$ ; donc le quotient est $\\dfrac{+}{+}=+$ $\\quad\\{\\text{règle des signes}\\}$",
+            "Signes pour $x$ juste après $5$ : $x^{2}$ est $+$ ; $x-5$ est $+$ ; donc le quotient est $\\dfrac{+}{+}=+$ $\\quad\\{\\text{règle des signes}\\}$",
             "Le numérateur tend vers un nombre strictement positif et le dénominateur vers $0^{+}$ : le quotient tend vers $+\\infty$.",
             "Donc : $\\boxed{\\displaystyle\\lim_{x\\to5^{+}}\\dfrac{x^{2}}{x-5}=+\\infty}$"
           ],
@@ -581,7 +581,7 @@
           "correction": [
             "Quand $x\\to(-3)^{-}$ : le numérateur $x-1\\to-4<0$.",
             "Pour $x<-3$ : $x+3<0$, donc $x+3\\to0^{-}$.",
-            "Tableau de signes pour $x$ juste avant $-3$ : $x-1$ est $-$ ; $x+3$ est $-$ ; donc le quotient est $\\dfrac{-}{-}=+$ $\\quad\\{\\text{règle des signes}\\}$",
+            "Signes pour $x$ juste avant $-3$ : $x-1$ est $-$ ; $x+3$ est $-$ ; donc le quotient est $\\dfrac{-}{-}=+$ $\\quad\\{\\text{règle des signes}\\}$",
             "Le numérateur tend vers un nombre strictement négatif et le dénominateur vers $0^{-}$ : le quotient est positif et sa valeur absolue grandit, il tend vers $+\\infty$.",
             "Donc : $\\boxed{\\displaystyle\\lim_{x\\to(-3)^{-}}\\dfrac{x-1}{x+3}=+\\infty}$"
           ],
@@ -636,7 +636,7 @@
           "correction": [
             "On factorise le dénominateur : $x^{2}-3x+2=(x-1)(x-2)$ $\\quad\\{\\text{racines } 1 \\text{ et } 2\\}$",
             "Quand $x\\to1^{+}$ : le numérateur $2x\\to2>0$.",
-            "Tableau de signes pour $x$ juste après $1$ : $x-1$ est $+$ (il tend vers $0^{+}$) ; $x-2$ est $-$ (il tend vers $-1$) ; donc $(x-1)(x-2)$ est $+\\times-=-$, c'est-à-dire $0^{-}$.",
+            "Signes pour $x$ juste après $1$ : $x-1$ est $+$ (il tend vers $0^{+}$) ; $x-2$ est $-$ (il tend vers $-1$) ; donc $(x-1)(x-2)$ est $+\\times-=-$, c'est-à-dire $0^{-}$.",
             "Le quotient est $\\dfrac{2x}{(x-1)(x-2)}=\\dfrac{+}{-}=-$ $\\quad\\{\\text{règle des signes}\\}$",
             "Le numérateur tend vers $2>0$ et le dénominateur vers $0^{-}$ : le quotient tend vers $-\\infty$.",
             "Donc : $\\boxed{\\displaystyle\\lim_{x\\to1^{+}}\\dfrac{2x}{x^{2}-3x+2}=-\\infty}$"
@@ -691,7 +691,7 @@
           "hint": "$x^2>0$ des deux côtés de $0$, et le numérateur tend vers $4>0$.",
           "correction": [
             "En $0$ : le numérateur $x+4\\to4>0$ et le dénominateur $x^{2}\\to0$.",
-            "Tableau de signes pour $x$ proche de $0$ : $x+4$ est $+$ ; $x^{2}$ est $+$ des deux côtés de $0$ (un carré est positif) ; donc le quotient est $\\dfrac{+}{+}=+$ $\\quad\\{\\text{règle des signes}\\}$",
+            "Signes pour $x$ proche de $0$ : $x+4$ est $+$ ; $x^{2}$ est $+$ des deux côtés de $0$ (un carré est positif) ; donc le quotient est $\\dfrac{+}{+}=+$ $\\quad\\{\\text{règle des signes}\\}$",
             "Donc $x^{2}\\to0^{+}$ aussi bien pour $x\\to0^{+}$ que pour $x\\to0^{-}$.",
             "Limite à droite : $\\dfrac{4}{0^{+}}=+\\infty$ ; limite à gauche : $\\dfrac{4}{0^{+}}=+\\infty$.",
             "Les deux limites sont égales, donc $f$ a une limite en $0$.",
