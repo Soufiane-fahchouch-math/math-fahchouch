@@ -1,0 +1,44 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-3-droite-gauche-point-anguleux",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "derivation",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 3,
+  "title": "Dérivabilité à droite et à gauche, point anguleux, tangente verticale",
+  "summary": "Après cette Partie, tu sais calculer $f'_d(a)$ et $f'_g(a)$, conclure que $f$ est dérivable en $a$ seulement si ces deux nombres existent et sont égaux, reconnaître un point anguleux, et reconnaître une tangente verticale quand le taux de variation tend vers l'infini.",
+  "capacites": [
+    "1bac.derivation.c2"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-12"
+  },
+  "paragraphs": [
+    {
+      "id": "d3-1",
+      "number": 1,
+      "title": "Dérivée à droite, dérivée à gauche",
+      "exercises": []
+    },
+    {
+      "id": "d3-2",
+      "number": 2,
+      "title": "Le point anguleux",
+      "exercises": []
+    },
+    {
+      "id": "d3-3",
+      "number": 3,
+      "title": "Tangente et demi-tangente verticales",
+      "exercises": [],
+      "problems": []
+    }
+  ]
+}

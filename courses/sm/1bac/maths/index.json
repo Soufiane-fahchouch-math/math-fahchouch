@@ -223,6 +223,82 @@
           "file": "limites-fonction/partie-6-limite-et-ordre.json"
         }
       ]
+    },
+    {
+      "id": "derivation",
+      "number": 5,
+      "mode": "entrainement",
+      "semestre": "s2",
+      "locked": true,
+      "title": {
+        "fr": "Dérivation",
+        "en": "Differentiation"
+      },
+      "lessons": [
+        {
+          "id": "partie-1-nombre-derive",
+          "number": 1,
+          "title": {
+            "fr": "Nombre dérivé et dérivabilité en un point",
+            "en": "The derivative number and differentiability at a point"
+          },
+          "file": "derivation/partie-1-nombre-derive.json"
+        },
+        {
+          "id": "partie-2-tangente-approximation-affine",
+          "number": 2,
+          "title": {
+            "fr": "Tangente et approximation affine",
+            "en": "Tangent line and affine approximation"
+          },
+          "file": "derivation/partie-2-tangente-approximation-affine.json"
+        },
+        {
+          "id": "partie-3-droite-gauche-point-anguleux",
+          "number": 3,
+          "title": {
+            "fr": "Dérivabilité à droite et à gauche, point anguleux, tangente verticale",
+            "en": "One-sided derivatives, corner points, vertical tangents"
+          },
+          "file": "derivation/partie-3-droite-gauche-point-anguleux.json"
+        },
+        {
+          "id": "partie-4-fonction-derivee-operations",
+          "number": 4,
+          "title": {
+            "fr": "Fonction dérivée : fonctions de référence et opérations",
+            "en": "The derivative function: reference derivatives and operations"
+          },
+          "file": "derivation/partie-4-fonction-derivee-operations.json"
+        },
+        {
+          "id": "partie-5-limites-et-derivees-successives",
+          "number": 5,
+          "title": {
+            "fr": "Dérivation et calcul de limites, dérivées successives",
+            "en": "Using derivatives to compute limits; higher derivatives"
+          },
+          "file": "derivation/partie-5-limites-et-derivees-successives.json"
+        },
+        {
+          "id": "partie-6-variations-et-signe",
+          "number": 6,
+          "title": {
+            "fr": "Dérivée et sens de variations",
+            "en": "The derivative and the direction of variation"
+          },
+          "file": "derivation/partie-6-variations-et-signe.json"
+        },
+        {
+          "id": "partie-7-extremums-optimisation",
+          "number": 7,
+          "title": {
+            "fr": "Extremums, optimisation et l'équation $y''+\\omega^{2}y=0$",
+            "en": "Extrema, optimisation and the equation y'' + w^2 y = 0"
+          },
+          "file": "derivation/partie-7-extremums-optimisation.json"
+        }
+      ]
     }
   ]
 }

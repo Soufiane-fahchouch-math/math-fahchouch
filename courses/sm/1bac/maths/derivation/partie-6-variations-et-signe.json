@@ -1,0 +1,45 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-6-variations-et-signe",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "derivation",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 6,
+  "title": "Dérivée et sens de variations",
+  "summary": "Après cette Partie, tu sais déduire les variations d'une fonction du signe de sa dérivée, et faire le chemin inverse : lire le signe de $f'$, puis le signe de $f$ lui-même, à partir d'un tableau de variations.",
+  "capacites": [
+    "1bac.derivation.c6",
+    "1bac.derivation.c7"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-12"
+  },
+  "paragraphs": [
+    {
+      "id": "d6-1",
+      "number": 1,
+      "title": "Du signe de $f'$ aux variations",
+      "exercises": []
+    },
+    {
+      "id": "d6-2",
+      "number": 2,
+      "title": "Du tableau de variations au signe de $f'$",
+      "exercises": []
+    },
+    {
+      "id": "d6-3",
+      "number": 3,
+      "title": "Du tableau de variations au signe de $f$",
+      "exercises": [],
+      "problems": []
+    }
+  ]
+}

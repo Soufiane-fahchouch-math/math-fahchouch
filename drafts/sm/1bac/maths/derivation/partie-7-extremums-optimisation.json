@@ -1,0 +1,738 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-7-extremums-optimisation",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "derivation",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 7,
+  "title": "Extremums, optimisation et l'équation $y''+\\omega^{2}y=0$",
+  "summary": "Après cette Partie, tu sais trouver un maximum ou un minimum en cherchant où $f'$ s'annule EN CHANGEANT de signe, tu sais mener un problème d'optimisation du début à la fin, et tu connais les solutions de l'équation différentielle $y''+\\omega^{2}y=0$.",
+  "capacites": [
+    "1bac.derivation.c8"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-12"
+  },
+  "paragraphs": [
+    {
+      "id": "d7-1",
+      "number": 1,
+      "title": "Extremums d'une fonction",
+      "exercises": [
+        {
+          "id": "d7-1-q1",
+          "capacites": [
+            "1bac.derivation.c8"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f(x)=x^{2}-8x+3$. En quel réel $f$ atteint-elle son minimum sur $\\mathbb{R}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "en $x=4$"
+            },
+            {
+              "id": "b",
+              "text": "en $x=8$"
+            },
+            {
+              "id": "c",
+              "text": "en $x=-4$"
+            },
+            {
+              "id": "d",
+              "text": "en $x=3$"
+            },
+            {
+              "id": "e",
+              "text": "en $x=0$"
+            },
+            {
+              "id": "f",
+              "text": "$f$ n'a pas de minimum"
+            }
+          ],
+          "answer": "a",
+          "hint": "$f'(x)=2x-8$ s'annule en $4$ en passant du négatif au positif.",
+          "correction": [
+            "On a : $f$ est un polynôme, donc dérivable sur $\\mathbb{R}$, et $f'(x)=2x-8$.",
+            "Alors : $f'(x)<0\\iff x<4$ et $f'(x)>0\\iff x>4$.",
+            "Alors : $f$ décroît sur $]-\\infty;4]$ puis croît sur $[4;+\\infty[$.",
+            "Donc : $\\boxed{f\\text{ atteint son minimum en }x=4}$"
+          ],
+          "misconceptions": {
+            "b": "$8$ est le coefficient de $x$ dans $f$ : la racine de $f'(x)=2x-8$ est $x=4$, pas $8$.",
+            "c": "Erreur de signe : $2x-8=0$ donne $x=+4$.",
+            "d": "$3$ est le terme constant de $f$ : il ne joue aucun rôle dans la position du minimum, puisque sa dérivée est nulle.",
+            "e": "En $0$ on a $f'(0)=-8<0$ : la fonction y descend encore, ce n'est donc pas le minimum.",
+            "f": "$f$ a bien un minimum : c'est un trinôme de coefficient dominant positif, dont la courbe est une parabole tournée vers le haut."
+          },
+          "verify": "solveset(Eq(diff(x**2 - 8*x + 3, x), 0), x, S.Reals) == FiniteSet(4) and diff(x**2 - 8*x + 3, x, 2).subs(x, 4) > 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "d7-1-q2",
+          "capacites": [
+            "1bac.derivation.c8"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=x^{3}$. Que peut-on dire de $f$ en $0$, sachant que $f'(0)=0$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "on ne peut pas savoir"
+            },
+            {
+              "id": "b",
+              "text": "$f$ n'a ni maximum ni minimum en $0$"
+            },
+            {
+              "id": "c",
+              "text": "$f$ a un maximum en $0$"
+            },
+            {
+              "id": "d",
+              "text": "$f$ a un minimum en $0$"
+            },
+            {
+              "id": "e",
+              "text": "$f$ n'est pas dérivable en $0$"
+            },
+            {
+              "id": "f",
+              "text": "$f$ est constante au voisinage de $0$"
+            }
+          ],
+          "answer": "b",
+          "hint": "$f'(x)=3x^{2}\\geq0$ : la dérivée s'annule en $0$ mais NE CHANGE PAS de signe.",
+          "correction": [
+            "On a : $f'(x)=3x^{2}$.",
+            "Or : $3x^{2}\\geq0$ pour tout $x\\in\\mathbb{R}$, donc $f'$ ne change pas de signe en $0$.",
+            "Or : un extremum demande que $f'$ s'annule EN CHANGEANT de signe.",
+            "Alors : $f$ est croissante sur $\\mathbb{R}$ tout entier.",
+            "Donc : $\\boxed{f\\text{ n'a ni maximum ni minimum en }0}$"
+          ],
+          "misconceptions": {
+            "c": "Il n'y a pas de maximum : $f$ poursuit sa croissance après $0$, puisque $f'(x)=3x^{2}>0$ pour $x>0$.",
+            "d": "Il n'y a pas non plus de minimum : $f$ croissait déjà avant $0$, puisque $f'(x)=3x^{2}>0$ pour $x<0$.",
+            "e": "$f$ est dérivable en $0$, et $f'(0)=0$ : c'est l'énoncé lui-même qui le dit. C'est le CHANGEMENT de signe qui manque.",
+            "f": "$f$ n'est pas constante au voisinage de $0$ : elle est strictement croissante, seule sa tangente en $0$ est horizontale.",
+            "a": "On peut savoir : il suffit d'étudier le signe de $f'(x)=3x^{2}$, qui reste positif des deux côtés de $0$."
+          },
+          "verify": "diff(x**3, x).subs(x, 0) == 0 and solveset(diff(x**3, x) < 0, x, S.Reals) == S.EmptySet",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "d7-1-q3",
+          "capacites": [
+            "1bac.derivation.c8"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=x^{3}-12x$ sur $\\mathbb{R}$. En quel réel $f$ atteint-elle un maximum local ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "en $x=-12$"
+            },
+            {
+              "id": "b",
+              "text": "$f$ n'a pas de maximum local"
+            },
+            {
+              "id": "c",
+              "text": "en $x=-2$"
+            },
+            {
+              "id": "d",
+              "text": "en $x=2$"
+            },
+            {
+              "id": "e",
+              "text": "en $x=0$"
+            },
+            {
+              "id": "f",
+              "text": "en $x=12$"
+            }
+          ],
+          "answer": "c",
+          "hint": "$f'(x)=3x^{2}-12=3(x-2)(x+2)$ : elle passe du positif au négatif en $-2$.",
+          "correction": [
+            "On a : $f'(x)=3x^{2}-12=3(x-2)(x+2)$.",
+            "Or : ce trinôme est positif à l'extérieur de ses racines et négatif entre elles.",
+            "Alors : $f'(x)>0$ sur $]-\\infty;-2[$ et $f'(x)<0$ sur $]-2;2[$.",
+            "Alors : $f'$ s'annule en $-2$ en passant du POSITIF au NÉGATIF.",
+            "Donc : $\\boxed{f\\text{ atteint un maximum local en }x=-2}$"
+          ],
+          "misconceptions": {
+            "d": "En $2$, $f'$ passe du négatif au positif : c'est un MINIMUM local, pas un maximum.",
+            "e": "En $0$, $f'(0)=-12\\neq0$ : la fonction y descend, ce n'est pas un extremum.",
+            "f": "$12$ est le coefficient de $x$ dans $f$ : les racines de $f'$ sont $\\pm2$, car $3x^{2}=12$ donne $x^{2}=4$.",
+            "a": "$-12$ n'est pas une racine de $f'$ : $f'(x)=3x^{2}-12$ s'annule en $-2$ et en $2$.",
+            "b": "$f$ a bien un maximum local : $f'$ change de signe deux fois, en $-2$ (maximum) et en $2$ (minimum)."
+          },
+          "verify": "diff(x**3 - 12*x, x).subs(x, -2) == 0 and diff(x**3 - 12*x, x, 2).subs(x, -2) < 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "d7-1-q4",
+          "capacites": [
+            "1bac.derivation.c8"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f(x)=\\dfrac{4}{x}+x$ sur $]0;+\\infty[$. Quelle est la valeur minimale de $f$ sur $]0;+\\infty[$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$0$"
+            },
+            {
+              "id": "b",
+              "text": "$1$"
+            },
+            {
+              "id": "c",
+              "text": "$f$ n'a pas de minimum"
+            },
+            {
+              "id": "d",
+              "text": "$4$"
+            },
+            {
+              "id": "e",
+              "text": "$2$"
+            },
+            {
+              "id": "f",
+              "text": "$8$"
+            }
+          ],
+          "answer": "d",
+          "hint": "$f'(x)=1-\\dfrac{4}{x^{2}}$ s'annule en $x=2$ ; calcule ensuite $f(2)$.",
+          "correction": [
+            "On a : $f'(x)=1-\\dfrac{4}{x^{2}}=\\dfrac{x^{2}-4}{x^{2}}$ sur $]0;+\\infty[$.",
+            "Or : $x^{2}>0$, donc $f'(x)$ a le signe de $x^{2}-4$.",
+            "Alors : $f'(x)<0$ sur $]0;2[$ et $f'(x)>0$ sur $]2;+\\infty[$, donc $f$ atteint son minimum en $2$.",
+            "On a : $f(2)=\\dfrac42+2=2+2$.",
+            "Donc : $\\boxed{\\text{la valeur minimale de }f\\text{ sur }]0;+\\infty[\\text{ est }4}$"
+          ],
+          "misconceptions": {
+            "e": "$2$ est l'ABSCISSE du minimum, pas la valeur minimale : il faut encore calculer $f(2)=\\frac42+2=4$.",
+            "f": "$8$ est le double de la bonne valeur : $f(2)=\\dfrac42+2=2+2=4$.",
+            "a": "$f$ est strictement positive sur $]0;+\\infty[$ (somme de deux termes positifs) : elle ne peut pas valoir $0$.",
+            "b": "$1$ serait trop petit : la somme $\\frac4x+x$ vaut au moins $4$, comme le montre l'étude du signe de $f'$.",
+            "c": "$f$ a bien un minimum : $f'$ change de signe en $2$, en passant du négatif au positif."
+          },
+          "verify": "solveset(Eq(diff(4/x + x, x), 0), x, Interval.open(0, oo)) == FiniteSet(2) and (4/x + x).subs(x, 2) == 4",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d7-2",
+      "number": 2,
+      "title": "Problèmes d'optimisation",
+      "exercises": [
+        {
+          "id": "d7-2-q1",
+          "capacites": [
+            "1bac.derivation.c8"
+          ],
+          "difficulty": "medium",
+          "question": "Un rectangle a un périmètre de $20$ cm. Quelle est son aire maximale ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "il n'y a pas de maximum"
+            },
+            {
+              "id": "b",
+              "text": "$25$ cm²"
+            },
+            {
+              "id": "c",
+              "text": "$20$ cm²"
+            },
+            {
+              "id": "d",
+              "text": "$100$ cm²"
+            },
+            {
+              "id": "e",
+              "text": "$50$ cm²"
+            },
+            {
+              "id": "f",
+              "text": "$10$ cm²"
+            }
+          ],
+          "answer": "b",
+          "hint": "Si un côté vaut $x$, l'autre vaut $10-x$ et l'aire est $A(x)=x(10-x)$. Dérive.",
+          "correction": [
+            "On note : $x$ la longueur d'un côté, avec $0<x<10$.",
+            "On a : le périmètre vaut $20$, donc la somme de deux côtés consécutifs vaut $10$, et l'autre côté vaut $10-x$.",
+            "Alors : $A(x)=x(10-x)=10x-x^{2}$, et $A'(x)=10-2x$.",
+            "Alors : $A'(x)>0$ sur $]0;5[$ et $A'(x)<0$ sur $]5;10[$, donc $A$ est maximale en $x=5$.",
+            "On a : $A(5)=5\\times5$.",
+            "Donc : $\\boxed{\\text{l'aire maximale est }25\\text{ cm}^{2}}$"
+          ],
+          "misconceptions": {
+            "c": "$20$ est le PÉRIMÈTRE donné, pas l'aire. L'aire maximale vaut $25$ cm².",
+            "d": "$100$ serait l'aire d'un carré de côté $10$ : or avec un périmètre de $20$, le côté du carré vaut $5$.",
+            "e": "$50$ serait $5\\times10$ : il faut multiplier $x$ par $10-x$, soit $5\\times5=25$.",
+            "f": "$10$ est le demi-périmètre, c'est-à-dire $x+(10-x)$, pas l'aire.",
+            "a": "Il y a bien un maximum : $A(x)=10x-x^{2}$ est un trinôme de coefficient dominant négatif, sa courbe est une parabole tournée vers le bas."
+          },
+          "verify": "solveset(Eq(diff(x*(10 - x), x), 0), x, S.Reals) == FiniteSet(5) and (x*(10 - x)).subs(x, 5) == 25",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "d7-2-q2",
+          "capacites": [
+            "1bac.derivation.c8"
+          ],
+          "difficulty": "medium",
+          "question": "On veut partager $12$ en deux nombres positifs dont le produit est maximal. Quel est ce produit maximal ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$72$"
+            },
+            {
+              "id": "b",
+              "text": "$6$"
+            },
+            {
+              "id": "c",
+              "text": "$36$"
+            },
+            {
+              "id": "d",
+              "text": "$12$"
+            },
+            {
+              "id": "e",
+              "text": "$24$"
+            },
+            {
+              "id": "f",
+              "text": "$144$"
+            }
+          ],
+          "answer": "c",
+          "hint": "Les deux nombres sont $x$ et $12-x$ : étudie $P(x)=x(12-x)$ sur $]0;12[$.",
+          "correction": [
+            "On note : $x$ le premier nombre, avec $0<x<12$, donc le second vaut $12-x$.",
+            "On a : $P(x)=x(12-x)=12x-x^{2}$, et $P'(x)=12-2x$.",
+            "Alors : $P'(x)>0$ sur $]0;6[$ et $P'(x)<0$ sur $]6;12[$, donc $P$ est maximal en $x=6$.",
+            "On a : $P(6)=6\\times6$.",
+            "Donc : $\\boxed{\\text{le produit maximal est }36}$"
+          ],
+          "misconceptions": {
+            "d": "$12$ est la somme donnée, pas le produit maximal.",
+            "e": "$24$ serait $2\\times12$ : le produit maximal s'obtient pour $x=6$ et vaut $6\\times6=36$.",
+            "f": "$144$ serait $12\\times12$ : mais les deux nombres doivent avoir pour SOMME $12$, pas valoir $12$ chacun.",
+            "a": "$72$ serait $6\\times12$ : le second nombre vaut $12-6=6$, pas $12$.",
+            "b": "$6$ est la valeur de $x$ qui rend le produit maximal, pas le produit lui-même."
+          },
+          "verify": "solveset(Eq(diff(x*(12 - x), x), 0), x, S.Reals) == FiniteSet(6) and (x*(12 - x)).subs(x, 6) == 36",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "d7-2-q3",
+          "capacites": [
+            "1bac.derivation.c8"
+          ],
+          "difficulty": "hard",
+          "question": "Une boîte sans couvercle a une base carrée de côté $x$ et un volume de $32$ cm³. Sa surface est $S(x)=x^{2}+\\dfrac{128}{x}$. Pour quelle valeur de $x$ la surface est-elle minimale ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x=32$"
+            },
+            {
+              "id": "b",
+              "text": "$x=16$"
+            },
+            {
+              "id": "c",
+              "text": "il n'y a pas de minimum"
+            },
+            {
+              "id": "d",
+              "text": "$x=4$"
+            },
+            {
+              "id": "e",
+              "text": "$x=2$"
+            },
+            {
+              "id": "f",
+              "text": "$x=8$"
+            }
+          ],
+          "answer": "d",
+          "hint": "$S'(x)=2x-\\dfrac{128}{x^{2}}$ : résous $2x^{3}=128$.",
+          "correction": [
+            "On a : $S$ est dérivable sur $]0;+\\infty[$ et $S'(x)=2x-\\dfrac{128}{x^{2}}=\\dfrac{2x^{3}-128}{x^{2}}$.",
+            "Or : $x^{2}>0$, donc $S'(x)$ a le signe de $2x^{3}-128$.",
+            "Alors : $S'(x)=0\\iff x^{3}=64\\iff x=4$.",
+            "Alors : $S'(x)<0$ sur $]0;4[$ et $S'(x)>0$ sur $]4;+\\infty[$.",
+            "Donc : $\\boxed{\\text{la surface est minimale pour }x=4}$"
+          ],
+          "misconceptions": {
+            "e": "$2$ ne convient pas : $2\\times2^{3}=16\\neq128$. Il faut $x^{3}=64$, donc $x=4$.",
+            "f": "$8$ ne convient pas : $8^{3}=512$, bien plus grand que $64$.",
+            "a": "$32$ est le volume de la boîte, pas la longueur du côté.",
+            "b": "$16$ serait la racine carrée de $256$ : ici l'équation est $x^{3}=64$, une racine CUBIQUE.",
+            "c": "Il y a bien un minimum : $S'$ change de signe en $4$, en passant du négatif au positif."
+          },
+          "verify": "solveset(Eq(diff(x**2 + 128/x, x), 0), x, Interval.open(0, oo)) == FiniteSet(4)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "d7-2-q4",
+          "capacites": [
+            "1bac.derivation.c8"
+          ],
+          "difficulty": "hard",
+          "question": "Soit le rectangle inscrit sous la parabole $y=9-x^{2}$, de sommets $(\\pm x;0)$ et $(\\pm x;9-x^{2})$, avec $0<x<3$. Son aire est $A(x)=2x(9-x^{2})$. Quelle est l'aire maximale ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$36$"
+            },
+            {
+              "id": "b",
+              "text": "$6\\sqrt3$"
+            },
+            {
+              "id": "c",
+              "text": "$27$"
+            },
+            {
+              "id": "d",
+              "text": "$9\\sqrt3$"
+            },
+            {
+              "id": "e",
+              "text": "$12\\sqrt3$"
+            },
+            {
+              "id": "f",
+              "text": "$18$"
+            }
+          ],
+          "answer": "e",
+          "hint": "$A'(x)=18-6x^{2}$ s'annule en $x=\\sqrt3$ ; calcule $A(\\sqrt3)=2\\sqrt3\\times6$.",
+          "correction": [
+            "On a : $A(x)=2x(9-x^{2})=18x-2x^{3}$ sur $]0;3[$.",
+            "Alors : $A'(x)=18-6x^{2}=6(3-x^{2})$.",
+            "Alors : $A'(x)=0\\iff x^{2}=3\\iff x=\\sqrt3$ $\\{x>0\\}$.",
+            "Alors : $A'(x)>0$ sur $]0;\\sqrt3[$ et $A'(x)<0$ sur $]\\sqrt3;3[$, donc $A$ est maximale en $\\sqrt3$.",
+            "On a : $A(\\sqrt3)=2\\sqrt3\\times(9-3)=2\\sqrt3\\times6$.",
+            "Donc : $\\boxed{\\text{l'aire maximale est }12\\sqrt3}$"
+          ],
+          "misconceptions": {
+            "f": "$18$ est le coefficient de $x$ dans $A(x)=18x-2x^{3}$, pas l'aire maximale : $A(\\sqrt3)=12\\sqrt3$.",
+            "a": "$36$ serait $6\\times6$ : or la largeur du rectangle vaut $2\\sqrt3$, pas $6$.",
+            "b": "$6\\sqrt3$ est la MOITIÉ de l'aire : tu as oublié le facteur $2$ de la largeur $2x$.",
+            "c": "$27$ ne correspond à aucune étape : $A(\\sqrt3)=2\\sqrt3\\times6=12\\sqrt3$.",
+            "d": "$9\\sqrt3$ ne correspond pas : la hauteur vaut $9-3=6$ et la largeur $2\\sqrt3$, donc le produit vaut $12\\sqrt3$."
+          },
+          "verify": "solveset(Eq(diff(2*x*(9 - x**2), x), 0), x, Interval.open(0, 3)) == FiniteSet(sqrt(3)) and simplify((2*x*(9 - x**2)).subs(x, sqrt(3)) - 12*sqrt(3)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d7-3",
+      "number": 3,
+      "title": "L'équation différentielle $y''+\\omega^{2}y=0$",
+      "exercises": [
+        {
+          "id": "d7-3-q1",
+          "capacites": [
+            "1bac.derivation.c8"
+          ],
+          "difficulty": "easy",
+          "question": "Les solutions de l'équation différentielle $y''+9y=0$ sont les fonctions :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto A\\cos(3x)$ seulement"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto 3A\\cos x+3B\\sin x$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto A\\cos(3x)+B\\sin(3x)$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto A\\cos(9x)+B\\sin(9x)$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto A\\cos\\!\\left(\\dfrac{x}{3}\\right)+B\\sin\\!\\left(\\dfrac{x}{3}\\right)$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto Ax+B$"
+            }
+          ],
+          "answer": "c",
+          "hint": "Pour $y''+\\omega^{2}y=0$, on a $\\omega^{2}=9$ donc $\\omega=3$.",
+          "correction": [
+            "Or : les solutions de $y''+\\omega^{2}y=0$ (avec $\\omega>0$) sont les fonctions $x\\mapsto A\\cos(\\omega x)+B\\sin(\\omega x)$, où $A$ et $B$ sont des réels.",
+            "On a : $\\omega^{2}=9$ et $\\omega>0$, donc $\\omega=3$.",
+            "Donc : $\\boxed{y:x\\mapsto A\\cos(3x)+B\\sin(3x)}$"
+          ],
+          "misconceptions": {
+            "d": "Tu as pris $\\omega=9$ : or c'est $\\omega^{2}$ qui vaut $9$, donc $\\omega=\\sqrt9=3$.",
+            "e": "Tu as pris $\\omega=\\dfrac13$ : vérifie en dérivant deux fois, tu obtiendrais $-\\dfrac19y$ et non $-9y$.",
+            "f": "$Ax+B$ est solution de $y''=0$, pas de $y''+9y=0$ : il n'y a pas de terme en $y$ dans cette équation-là.",
+            "a": "Il manque le terme en sinus : la solution générale est une combinaison des DEUX fonctions $\\cos(3x)$ et $\\sin(3x)$.",
+            "b": "Le facteur $3$ doit être à l'intérieur du cosinus et du sinus, pas devant : c'est $\\cos(3x)$, pas $3\\cos x$."
+          },
+          "verify": "simplify(diff(cos(3*x), x, 2) + 9*cos(3*x)) == 0 and simplify(diff(sin(3*x), x, 2) + 9*sin(3*x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "d7-3-q2",
+          "capacites": [
+            "1bac.derivation.c8"
+          ],
+          "difficulty": "medium",
+          "question": "La fonction $y:x\\mapsto\\cos(5x)$ est solution de quelle équation différentielle ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$y''+y=0$"
+            },
+            {
+              "id": "b",
+              "text": "$y'+5y=0$"
+            },
+            {
+              "id": "c",
+              "text": "$y''+\\dfrac{y}{25}=0$"
+            },
+            {
+              "id": "d",
+              "text": "$y''+25y=0$"
+            },
+            {
+              "id": "e",
+              "text": "$y''+5y=0$"
+            },
+            {
+              "id": "f",
+              "text": "$y''-25y=0$"
+            }
+          ],
+          "answer": "d",
+          "hint": "Calcule $y''$ : la dérivée seconde de $\\cos(5x)$ vaut $-25\\cos(5x)$.",
+          "correction": [
+            "On a : $y'(x)=-5\\sin(5x)$.",
+            "Alors : $y''(x)=-25\\cos(5x)=-25y(x)$.",
+            "Alors : $y''+25y=0$.",
+            "Donc : $\\boxed{y''+25y=0}$"
+          ],
+          "misconceptions": {
+            "e": "Tu as pris $\\omega^{2}=5$ : or $\\omega=5$, donc $\\omega^{2}=25$.",
+            "f": "Le signe est faux : dériver deux fois le cosinus donne $-25\\cos(5x)$, donc $y''=-25y$ et $y''+25y=0$.",
+            "a": "$y''+y=0$ correspond à $\\omega=1$, c'est-à-dire à $\\cos x$, pas à $\\cos(5x)$.",
+            "b": "L'équation du cours est du SECOND ordre : elle fait intervenir $y''$, pas $y'$.",
+            "c": "Tu as inversé : c'est $\\omega^{2}=25$ qui multiplie $y$, pas $\\dfrac{1}{25}$."
+          },
+          "verify": "simplify(diff(cos(5*x), x, 2) + 25*cos(5*x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "d7-3-q3",
+          "capacites": [
+            "1bac.derivation.c8"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $y''+4y=0$. Quelle solution vérifie $y(0)=3$ et $y'(0)=0$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$y(x)=3\\cos(4x)$"
+            },
+            {
+              "id": "b",
+              "text": "$y(x)=3\\cos(2x)+3\\sin(2x)$"
+            },
+            {
+              "id": "c",
+              "text": "$y(x)=\\cos(2x)+3$"
+            },
+            {
+              "id": "d",
+              "text": "$y(x)=3$"
+            },
+            {
+              "id": "e",
+              "text": "$y(x)=3\\cos(2x)$"
+            },
+            {
+              "id": "f",
+              "text": "$y(x)=3\\sin(2x)$"
+            }
+          ],
+          "answer": "e",
+          "hint": "Écris $y=A\\cos(2x)+B\\sin(2x)$ : $y(0)=A$ et $y'(0)=2B$.",
+          "correction": [
+            "On a : $\\omega^{2}=4$ et $\\omega>0$, donc $\\omega=2$ et $y(x)=A\\cos(2x)+B\\sin(2x)$.",
+            "On a : $y(0)=A\\cos0+B\\sin0=A$, donc $A=3$.",
+            "On a : $y'(x)=-2A\\sin(2x)+2B\\cos(2x)$, donc $y'(0)=2B$.",
+            "Alors : $2B=0$, donc $B=0$.",
+            "Donc : $\\boxed{y(x)=3\\cos(2x)}$"
+          ],
+          "misconceptions": {
+            "f": "$3\\sin(2x)$ donne $y(0)=0$, et non $3$ : c'est le COSINUS qui vaut $1$ en $0$.",
+            "a": "Tu as pris $\\omega=4$ : or $\\omega^{2}=4$, donc $\\omega=2$.",
+            "b": "Le terme en sinus doit disparaître : la condition $y'(0)=0$ donne $B=0$.",
+            "c": "$\\cos(2x)+3$ n'est pas solution : une constante non nulle ajoutée ne vérifie pas $y''+4y=0$.",
+            "d": "La fonction constante $y=3$ donne $y''=0$, donc $y''+4y=12\\neq0$ : elle n'est pas solution."
+          },
+          "verify": "(3*cos(2*x)).subs(x, 0) == 3 and diff(3*cos(2*x), x).subs(x, 0) == 0 and simplify(diff(3*cos(2*x), x, 2) + 4*3*cos(2*x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "d7-3-q4",
+          "capacites": [
+            "1bac.derivation.c8"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $y''+\\omega^{2}y=0$ avec $\\omega>0$. La fonction $y:x\\mapsto\\sin(2x)+\\cos(2x)$ en est solution. Que vaut $\\omega$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$4$"
+            },
+            {
+              "id": "b",
+              "text": "$1$"
+            },
+            {
+              "id": "c",
+              "text": "$\\sqrt2$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "e",
+              "text": "il n'y a pas de tel $\\omega$"
+            },
+            {
+              "id": "f",
+              "text": "$2$"
+            }
+          ],
+          "answer": "f",
+          "hint": "Dérive deux fois : $y''=-4\\big(\\sin(2x)+\\cos(2x)\\big)=-4y$, donc $\\omega^{2}=4$.",
+          "correction": [
+            "On a : $y'(x)=2\\cos(2x)-2\\sin(2x)$.",
+            "Alors : $y''(x)=-4\\sin(2x)-4\\cos(2x)=-4\\big(\\sin(2x)+\\cos(2x)\\big)=-4y(x)$.",
+            "Alors : $y''+4y=0$, donc $\\omega^{2}=4$.",
+            "Or : $\\omega>0$.",
+            "Donc : $\\boxed{\\omega=2}$"
+          ],
+          "misconceptions": {
+            "a": "$4$ est la valeur de $\\omega^{2}$, pas celle de $\\omega$ : il reste à prendre la racine carrée.",
+            "b": "$\\omega=1$ correspondrait à $\\sin x+\\cos x$ : ici l'argument est $2x$.",
+            "c": "$\\sqrt2$ viendrait d'une confusion avec $\\sqrt2\\cos\\!\\left(2x-\\frac{\\pi}{4}\\right)$, une autre écriture de la MÊME fonction : le $\\sqrt2$ y est une amplitude, pas la pulsation $\\omega$.",
+            "d": "$\\dfrac12$ est l'inverse de $\\omega$ : la pulsation est le coefficient de $x$ à l'intérieur du sinus et du cosinus, soit $2$.",
+            "e": "Un tel $\\omega$ existe : $y''=-4y$, donc $\\omega=2$ convient."
+          },
+          "verify": "simplify(diff(sin(2*x) + cos(2*x), x, 2) + 4*(sin(2*x) + cos(2*x))) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d7-3-m1",
+          "capacites": [
+            "1bac.derivation.c8"
+          ],
+          "title": "Méthode : résoudre un problème d'optimisation du début à la fin",
+          "statement": "On dispose de $60$ m de grillage pour clôturer un enclos rectangulaire appuyé contre un mur (le mur remplace un des quatre côtés).\n1) En notant $x$ la longueur de chacun des deux côtés perpendiculaires au mur, exprimer le troisième côté en fonction de $x$, puis l'aire $A(x)$.\n2) Donner l'intervalle où $x$ doit se trouver, puis calculer $A'(x)$.\n3) Déterminer la valeur de $x$ qui rend l'aire maximale, et donner cette aire.",
+          "method": [
+            "Nomme l'inconnue, fais un schéma, et écris la contrainte (ici la longueur totale de grillage).",
+            "Exprime la quantité à optimiser en fonction de cette seule inconnue.",
+            "Donne l'intervalle où l'inconnue a un sens (des longueurs strictement positives).",
+            "Dérive, étudie le signe de la dérivée, conclus par un tableau de variations, puis REVIENS à la question posée en donnant la valeur demandée."
+          ],
+          "correction": [
+            "1) On note : $x$ la longueur de chacun des deux côtés perpendiculaires au mur.",
+            "On a : le grillage couvre trois côtés, donc $2x+\\ell=60$, d'où $\\ell=60-2x$.",
+            "Alors : $A(x)=x(60-2x)=60x-2x^{2}$.",
+            "2) Or : $x>0$ et $\\ell=60-2x>0$.",
+            "Alors : $x\\in\\;]0;30[$.",
+            "On a : $A$ est un polynôme, donc dérivable, et $A'(x)=60-4x$.",
+            "3) Alors : $A'(x)>0\\iff x<15$, et $A'(x)<0\\iff x>15$.",
+            "Alors : $A$ croît sur $]0;15]$ et décroît sur $[15;30[$, donc $A$ est maximale en $x=15$.",
+            "On a : $A(15)=15\\times(60-30)=15\\times30$.",
+            "Donc : $\\boxed{x=15\\text{ m et l'aire maximale vaut }450\\text{ m}^{2}}$",
+            "D'où : l'enclos mesure $15$ m sur $30$ m."
+          ],
+          "verify": "solveset(Eq(diff(x*(60 - 2*x), x), 0), x, Interval.open(0, 30)) == FiniteSet(15) and (x*(60 - 2*x)).subs(x, 15) == 450",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

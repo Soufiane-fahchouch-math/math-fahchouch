@@ -1,0 +1,44 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-7-extremums-optimisation",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "derivation",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 7,
+  "title": "Extremums, optimisation et l'équation $y''+\\omega^{2}y=0$",
+  "summary": "Après cette Partie, tu sais trouver un maximum ou un minimum en cherchant où $f'$ s'annule EN CHANGEANT de signe, tu sais mener un problème d'optimisation du début à la fin, et tu connais les solutions de l'équation différentielle $y''+\\omega^{2}y=0$.",
+  "capacites": [
+    "1bac.derivation.c8"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-12"
+  },
+  "paragraphs": [
+    {
+      "id": "d7-1",
+      "number": 1,
+      "title": "Extremums d'une fonction",
+      "exercises": []
+    },
+    {
+      "id": "d7-2",
+      "number": 2,
+      "title": "Problèmes d'optimisation",
+      "exercises": []
+    },
+    {
+      "id": "d7-3",
+      "number": 3,
+      "title": "L'équation différentielle $y''+\\omega^{2}y=0$",
+      "exercises": [],
+      "problems": []
+    }
+  ]
+}

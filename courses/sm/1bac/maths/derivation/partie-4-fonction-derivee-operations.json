@@ -1,0 +1,45 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-4-fonction-derivee-operations",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "derivation",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 4,
+  "title": "Fonction dérivée : fonctions de référence et opérations",
+  "summary": "Après cette Partie, tu connais par cœur les dérivées de $x^{n}$, $\\dfrac{1}{x^{n}}$, $\\sqrt{x}$, $\\sin$, $\\cos$ et $\\tan$, et tu sais dériver une somme, un produit, un quotient, ainsi que $\\sqrt{u}$, $u^{n}$ et $x\\mapsto u(ax+b)$.",
+  "capacites": [
+    "1bac.derivation.c3",
+    "1bac.derivation.c4"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-12"
+  },
+  "paragraphs": [
+    {
+      "id": "d4-1",
+      "number": 1,
+      "title": "Les dérivées de référence",
+      "exercises": []
+    },
+    {
+      "id": "d4-2",
+      "number": 2,
+      "title": "Somme, produit, quotient",
+      "exercises": []
+    },
+    {
+      "id": "d4-3",
+      "number": 3,
+      "title": "$\\sqrt{u}$, $u^{n}$ et $u(ax+b)$",
+      "exercises": [],
+      "problems": []
+    }
+  ]
+}

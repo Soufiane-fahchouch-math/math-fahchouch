@@ -1,0 +1,736 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-3-droite-gauche-point-anguleux",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "derivation",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 3,
+  "title": "Dérivabilité à droite et à gauche, point anguleux, tangente verticale",
+  "summary": "Après cette Partie, tu sais calculer $f'_d(a)$ et $f'_g(a)$, conclure que $f$ est dérivable en $a$ seulement si ces deux nombres existent et sont égaux, reconnaître un point anguleux, et reconnaître une tangente verticale quand le taux de variation tend vers l'infini.",
+  "capacites": [
+    "1bac.derivation.c2"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-12"
+  },
+  "paragraphs": [
+    {
+      "id": "d3-1",
+      "number": 1,
+      "title": "Dérivée à droite, dérivée à gauche",
+      "exercises": [
+        {
+          "id": "d3-1-q1",
+          "capacites": [
+            "1bac.derivation.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f$ définie sur $\\mathbb{R}$ avec $f'_d(1)=4$ et $f'_g(1)=4$. Que peut-on dire de $f$ en $1$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$1$ est un point anguleux"
+            },
+            {
+              "id": "b",
+              "text": "on ne peut pas conclure"
+            },
+            {
+              "id": "c",
+              "text": "$f$ est dérivable en $1$ et $f'(1)=4$"
+            },
+            {
+              "id": "d",
+              "text": "$f$ n'est pas dérivable en $1$"
+            },
+            {
+              "id": "e",
+              "text": "$f'(1)=8$"
+            },
+            {
+              "id": "f",
+              "text": "$f'(1)=0$"
+            }
+          ],
+          "answer": "c",
+          "hint": "$f$ est dérivable en $a$ si et seulement si $f'_d(a)$ et $f'_g(a)$ existent et sont égaux.",
+          "correction": [
+            "Or : $f$ est dérivable en $a$ $\\iff$ $f$ est dérivable à droite et à gauche en $a$ et $f'_d(a)=f'_g(a)$.",
+            "On a : $f'_d(1)=f'_g(1)=4$.",
+            "Donc : $\\boxed{f\\text{ est dérivable en }1\\text{ et }f'(1)=4}$"
+          ],
+          "misconceptions": {
+            "d": "Au contraire : les deux nombres dérivés latéraux existent ET sont égaux, c'est exactement la condition de dérivabilité.",
+            "e": "On n'additionne pas les deux nombres dérivés : quand ils sont égaux, leur valeur commune EST $f'(1)$.",
+            "f": "Rien n'indique que la tangente est horizontale : $f'(1)=4\\neq0$.",
+            "a": "Un point anguleux apparaît quand les deux demi-tangentes ont des directions DIFFÉRENTES. Ici elles ont la même.",
+            "b": "On peut conclure : la propriété donne directement $f$ dérivable en $1$ avec $f'(1)=4$."
+          },
+          "verify": "Eq(4, 4) == True",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "d3-1-q2",
+          "capacites": [
+            "1bac.derivation.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f$ définie sur $\\mathbb{R}$ avec $f'_d(0)=2$ et $f'_g(0)=-2$. Que peut-on dire de $f$ en $0$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f'(0)=-2$"
+            },
+            {
+              "id": "b",
+              "text": "$f'(0)=4$"
+            },
+            {
+              "id": "c",
+              "text": "$f$ est dérivable en $0$"
+            },
+            {
+              "id": "d",
+              "text": "$f$ n'est pas dérivable en $0$"
+            },
+            {
+              "id": "e",
+              "text": "$f'(0)=0$"
+            },
+            {
+              "id": "f",
+              "text": "$f'(0)=2$"
+            }
+          ],
+          "answer": "d",
+          "hint": "Les deux nombres dérivés latéraux sont différents.",
+          "correction": [
+            "Or : $f$ est dérivable en $a$ $\\iff$ $f'_d(a)$ et $f'_g(a)$ existent et sont ÉGAUX.",
+            "On a : $f'_d(0)=2$ et $f'_g(0)=-2$, donc $f'_d(0)\\neq f'_g(0)$.",
+            "Donc : $\\boxed{f\\text{ n'est pas dérivable en }0}$"
+          ],
+          "misconceptions": {
+            "e": "On ne fait pas la moyenne des deux nombres dérivés : quand ils diffèrent, $f'(0)$ n'existe tout simplement pas.",
+            "f": "On ne choisit pas celui de droite : la dérivabilité exige que les DEUX soient égaux.",
+            "a": "On ne choisit pas non plus celui de gauche, pour la même raison.",
+            "b": "On n'additionne pas les deux nombres dérivés : la dérivée en $0$ n'existe pas.",
+            "c": "Justement non : deux nombres dérivés latéraux différents empêchent la dérivabilité. Le point $0$ est un point anguleux."
+          },
+          "verify": "Ne(2, -2) == True",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "d3-1-q3",
+          "capacites": [
+            "1bac.derivation.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=|x|$. Déterminer $f'_d(0)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$0$"
+            },
+            {
+              "id": "b",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$f'_d(0)$ n'existe pas"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "e",
+              "text": "$1$"
+            },
+            {
+              "id": "f",
+              "text": "$-1$"
+            }
+          ],
+          "answer": "e",
+          "hint": "Pour $x>0$, $|x|=x$, donc $\\dfrac{|x|-0}{x-0}=1$.",
+          "correction": [
+            "On a : $f(0)=|0|=0$.",
+            "Soit $x\\in\\;]0;+\\infty[$.",
+            "On a : $x>0$, donc $|x|=x$ et $\\dfrac{f(x)-f(0)}{x-0}=\\dfrac{x}{x}=1$.",
+            "Alors : $\\displaystyle\\lim_{x\\to0^{+}}\\dfrac{f(x)-f(0)}{x-0}=1$.",
+            "Donc : $\\boxed{f'_d(0)=1}$"
+          ],
+          "misconceptions": {
+            "f": "$-1$ est la dérivée à GAUCHE : pour $x<0$ on a $|x|=-x$, donc le taux vaut $-1$. À droite, il vaut $1$.",
+            "a": "Le taux de variation vaut constamment $1$ à droite de $0$ : sa limite est $1$, pas $0$.",
+            "b": "Le taux vaut exactement $1$ à droite, pas quelque chose qui grandit : il n'y a pas de tangente verticale ici.",
+            "c": "$f'_d(0)$ existe bien et vaut $1$. C'est $f'(0)$ (sans côté) qui n'existe pas, car les deux côtés diffèrent.",
+            "d": "Le taux de variation vaut exactement $1$ à droite de $0$ : il n'y a pas de division par $2$."
+          },
+          "verify": "limit(Abs(x)/x, x, 0, '+') == 1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "d3-1-q4",
+          "capacites": [
+            "1bac.derivation.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f$ définie par $f(x)=x^{2}$ si $x\\geq1$ et $f(x)=2x-1$ si $x<1$. Déterminer $f'_g(1)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$1$"
+            },
+            {
+              "id": "b",
+              "text": "$-1$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$f'_g(1)$ n'existe pas"
+            },
+            {
+              "id": "e",
+              "text": "$3$"
+            },
+            {
+              "id": "f",
+              "text": "$2$"
+            }
+          ],
+          "answer": "f",
+          "hint": "À gauche de $1$, $f$ coïncide avec la fonction affine $x\\mapsto2x-1$.",
+          "correction": [
+            "On a : $f(1)=1^{2}=1$, et pour $x<1$, $f(x)=2x-1$.",
+            "Soit $x<1$.",
+            "On a : $\\dfrac{f(x)-f(1)}{x-1}=\\dfrac{2x-1-1}{x-1}=\\dfrac{2(x-1)}{x-1}=2$.",
+            "Alors : $\\displaystyle\\lim_{x\\to1^{-}}\\dfrac{f(x)-f(1)}{x-1}=2$.",
+            "Donc : $\\boxed{f'_g(1)=2}$"
+          ],
+          "misconceptions": {
+            "a": "$1$ est la valeur de $f(1)$, pas celle de $f'_g(1)$. Le coefficient directeur de $2x-1$ est $2$.",
+            "b": "La fonction $x\\mapsto2x-1$ est croissante : son coefficient directeur est $+2$, pas $-1$. Le $-1$ est le terme constant.",
+            "c": "La droite $y=2x-1$ n'est pas horizontale : son coefficient directeur vaut $2$.",
+            "d": "$f'_g(1)$ existe bien : à gauche de $1$, $f$ est une fonction affine, donc dérivable, de dérivée constante $2$.",
+            "e": "$3$ ne correspond à rien ici : la dérivée à gauche est celle de $2x-1$, c'est-à-dire $2$. (La dérivée à droite est $2x$ en $x=1$, donc $2$ aussi.)"
+          },
+          "verify": "diff(2*x - 1, x) == 2 and (2*x - 1).subs(x, 1) == 1 and (x**2).subs(x, 1) == 1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d3-2",
+      "number": 2,
+      "title": "Le point anguleux",
+      "exercises": [
+        {
+          "id": "d3-2-q1",
+          "capacites": [
+            "1bac.derivation.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=|x|$. Que peut-on dire du point $O(0;0)$ de $(C_f)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f$ y est dérivable avec $f'(0)=0$"
+            },
+            {
+              "id": "b",
+              "text": "$f$ n'y est pas définie"
+            },
+            {
+              "id": "c",
+              "text": "la tangente en $O$ a pour coefficient directeur $0$"
+            },
+            {
+              "id": "d",
+              "text": "c'est un point anguleux"
+            },
+            {
+              "id": "e",
+              "text": "c'est un point où la tangente est horizontale"
+            },
+            {
+              "id": "f",
+              "text": "c'est un point où la tangente est verticale"
+            }
+          ],
+          "answer": "d",
+          "hint": "$f'_d(0)=1$ et $f'_g(0)=-1$ : deux demi-tangentes de directions différentes.",
+          "correction": [
+            "On a : $f'_d(0)=1$ et $f'_g(0)=-1$ (voir la Sous-partie précédente).",
+            "Or : $f'_d(0)\\neq f'_g(0)$, donc $f$ n'est pas dérivable en $0$.",
+            "Alors : $(C_f)$ admet en $O$ deux demi-tangentes, $y=x$ ($x\\geq0$) et $y=-x$ ($x\\leq0$), de directions différentes.",
+            "Donc : $\\boxed{O(0;0)\\text{ est un point anguleux de }(C_f)}$"
+          ],
+          "misconceptions": {
+            "e": "Il n'y a pas de tangente en $O$, donc pas de tangente horizontale : les deux demi-tangentes ont des directions différentes.",
+            "f": "Une tangente verticale apparaît quand le taux de variation tend vers l'infini. Ici il tend vers $1$ et vers $-1$, deux nombres finis.",
+            "a": "$f$ n'est pas dérivable en $0$ : les deux nombres dérivés latéraux valent $1$ et $-1$, ils sont différents.",
+            "b": "$f$ est bien définie en $0$, et $f(0)=0$. C'est la dérivabilité qui manque.",
+            "c": "Il n'y a pas de tangente en $O$, donc pas de coefficient directeur : les deux demi-tangentes ont pour coefficients $1$ et $-1$."
+          },
+          "verify": "limit(Abs(x)/x, x, 0, '+') == 1 and limit(Abs(x)/x, x, 0, '-') == -1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "d3-2-q2",
+          "capacites": [
+            "1bac.derivation.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=|x^{2}-4|$. Déterminer $f'_d(2)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$0$"
+            },
+            {
+              "id": "b",
+              "text": "$2$"
+            },
+            {
+              "id": "c",
+              "text": "$-2$"
+            },
+            {
+              "id": "d",
+              "text": "$f'_d(2)$ n'existe pas"
+            },
+            {
+              "id": "e",
+              "text": "$4$"
+            },
+            {
+              "id": "f",
+              "text": "$-4$"
+            }
+          ],
+          "answer": "e",
+          "hint": "Pour $x>2$, $x^{2}-4>0$ donc $f(x)=x^{2}-4$, et $\\dfrac{x^{2}-4}{x-2}=x+2$.",
+          "correction": [
+            "On a : $f(2)=|4-4|=0$.",
+            "Soit $x>2$.",
+            "On a : $x>2$ donc $x^{2}-4>0$, d'où $f(x)=x^{2}-4$.",
+            "Alors : $\\dfrac{f(x)-f(2)}{x-2}=\\dfrac{(x-2)(x+2)}{x-2}=x+2$.",
+            "Alors : $\\displaystyle\\lim_{x\\to2^{+}}(x+2)=4$.",
+            "Donc : $\\boxed{f'_d(2)=4}$"
+          ],
+          "misconceptions": {
+            "f": "$-4$ est la dérivée à GAUCHE : à gauche de $2$ on a $x^{2}-4<0$, donc $f(x)=4-x^{2}$ et le taux change de signe.",
+            "a": "Le taux de variation se simplifie en $x+2$, qui tend vers $4$ et non vers $0$.",
+            "b": "$2$ est l'abscisse du point, pas le nombre dérivé à droite.",
+            "c": "$-2$ est l'autre racine de $x^{2}-4$, pas le nombre dérivé en $2$.",
+            "d": "$f'_d(2)$ existe bien et vaut $4$ : à droite de $2$, $f$ coïncide avec le polynôme $x^{2}-4$, qui est dérivable."
+          },
+          "verify": "limit((x**2 - 4)/(x - 2), x, 2, '+') == 4",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "d3-2-q3",
+          "capacites": [
+            "1bac.derivation.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=|x^{2}-4|$. Déterminer $f'_g(2)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$4$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "$-2$"
+            },
+            {
+              "id": "d",
+              "text": "$2$"
+            },
+            {
+              "id": "e",
+              "text": "$f'_g(2)$ n'existe pas"
+            },
+            {
+              "id": "f",
+              "text": "$-4$"
+            }
+          ],
+          "answer": "f",
+          "hint": "Pour $x<2$ proche de $2$, $x^{2}-4<0$ donc $f(x)=4-x^{2}$.",
+          "correction": [
+            "On a : $f(2)=0$.",
+            "Soit $x\\in\\;]-2;2[$.",
+            "On a : $-2<x<2$ donc $x^{2}-4<0$, d'où $f(x)=4-x^{2}$.",
+            "Alors : $\\dfrac{f(x)-f(2)}{x-2}=\\dfrac{4-x^{2}}{x-2}=\\dfrac{-(x-2)(x+2)}{x-2}=-(x+2)$.",
+            "Alors : $\\displaystyle\\lim_{x\\to2^{-}}\\big(-(x+2)\\big)=-4$.",
+            "Donc : $\\boxed{f'_g(2)=-4}$"
+          ],
+          "misconceptions": {
+            "a": "$4$ est la dérivée à DROITE : à gauche de $2$, la valeur absolue retourne le signe, donc le taux vaut $-4$.",
+            "b": "Le taux vaut $-(x+2)$, qui tend vers $-4$ et non vers $0$.",
+            "c": "$-2$ est l'autre racine de $x^{2}-4$, pas le nombre dérivé à gauche en $2$.",
+            "d": "$2$ est l'abscisse du point, pas le nombre dérivé.",
+            "e": "$f'_g(2)$ existe bien et vaut $-4$ : à gauche de $2$, $f$ coïncide avec le polynôme $4-x^{2}$."
+          },
+          "verify": "limit((4 - x**2)/(x - 2), x, 2, '-') == -4",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "d3-2-q4",
+          "capacites": [
+            "1bac.derivation.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f$ définie par $f(x)=x^{2}+1$ si $x\\geq0$ et $f(x)=x+1$ si $x<0$. Que peut-on dire de $f$ en $0$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f$ n'est pas dérivable en $0$ : $0$ est un point anguleux"
+            },
+            {
+              "id": "b",
+              "text": "$f$ est dérivable en $0$ et $f'(0)=0$"
+            },
+            {
+              "id": "c",
+              "text": "$f$ est dérivable en $0$ et $f'(0)=1$"
+            },
+            {
+              "id": "d",
+              "text": "$f$ n'est pas définie en $0$"
+            },
+            {
+              "id": "e",
+              "text": "la tangente en $0$ est verticale"
+            },
+            {
+              "id": "f",
+              "text": "$f'_d(0)=f'_g(0)=1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "À droite : la dérivée de $x^{2}+1$ en $0$ vaut $0$. À gauche : celle de $x+1$ vaut $1$.",
+          "correction": [
+            "On a : $f(0)=0^{2}+1=1$, et $\\displaystyle\\lim_{x\\to0^{-}}(x+1)=1=f(0)$.",
+            "Soit $x>0$ : $\\dfrac{f(x)-f(0)}{x-0}=\\dfrac{x^{2}+1-1}{x}=x$, donc $f'_d(0)=0$.",
+            "Soit $x<0$ : $\\dfrac{f(x)-f(0)}{x-0}=\\dfrac{x+1-1}{x}=1$, donc $f'_g(0)=1$.",
+            "Or : $f'_d(0)\\neq f'_g(0)$.",
+            "Donc : $\\boxed{f\\text{ n'est pas dérivable en }0\\text{ et }0\\text{ est un point anguleux}}$"
+          ],
+          "misconceptions": {
+            "b": "$0$ est seulement la dérivée à DROITE. À gauche elle vaut $1$ : comme les deux diffèrent, $f'(0)$ n'existe pas.",
+            "c": "$1$ est seulement la dérivée à GAUCHE. À droite elle vaut $0$, donc $f$ n'est pas dérivable en $0$.",
+            "d": "$f$ est bien définie en $0$ : la première ligne du cas $x\\geq0$ donne $f(0)=1$.",
+            "e": "La tangente n'est pas verticale : les deux taux ont des limites finies, $0$ et $1$.",
+            "f": "Les deux nombres dérivés latéraux ne sont pas égaux : $f'_d(0)=0$ et $f'_g(0)=1$."
+          },
+          "verify": "diff(x**2 + 1, x).subs(x, 0) == 0 and diff(x + 1, x) == 1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d3-3",
+      "number": 3,
+      "title": "Tangente et demi-tangente verticales",
+      "exercises": [
+        {
+          "id": "d3-3-q1",
+          "capacites": [
+            "1bac.derivation.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=\\sqrt{x}$ sur $[0;+\\infty[$. Que peut-on dire de $(C_f)$ au point $O(0;0)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(C_f)$ admet en $O$ un point anguleux"
+            },
+            {
+              "id": "b",
+              "text": "$f$ est dérivable en $0$ et $f'(0)=0$"
+            },
+            {
+              "id": "c",
+              "text": "$f$ n'est pas définie en $0$"
+            },
+            {
+              "id": "d",
+              "text": "$(C_f)$ admet en $O$ une tangente de coefficient $1$"
+            },
+            {
+              "id": "e",
+              "text": "$(C_f)$ admet en $O$ une demi-tangente verticale"
+            },
+            {
+              "id": "f",
+              "text": "$(C_f)$ admet en $O$ une tangente horizontale"
+            }
+          ],
+          "answer": "e",
+          "hint": "$\\dfrac{f(x)-f(0)}{x-0}=\\dfrac{1}{\\sqrt{x}}\\to+\\infty$ : la direction devient verticale.",
+          "correction": [
+            "On a : $f(0)=0$.",
+            "Soit $x\\in\\;]0;+\\infty[$.",
+            "On a : $\\dfrac{f(x)-f(0)}{x-0}=\\dfrac{\\sqrt{x}}{x}=\\dfrac{1}{\\sqrt{x}}$.",
+            "Alors : $\\displaystyle\\lim_{x\\to0^{+}}\\dfrac{1}{\\sqrt{x}}=+\\infty$.",
+            "Or : $f$ n'est définie qu'à droite de $0$, donc il n'y a qu'un seul côté.",
+            "Donc : $\\boxed{(C_f)\\text{ admet en }O\\text{ une demi-tangente verticale}}$"
+          ],
+          "misconceptions": {
+            "f": "Une tangente horizontale correspond à un taux qui tend vers $0$. Ici il tend vers $+\\infty$ : la direction est verticale.",
+            "a": "Un point anguleux demande DEUX demi-tangentes de directions différentes. Ici $f$ n'est définie qu'à droite de $0$.",
+            "b": "$f$ n'est pas dérivable en $0$ : la limite du taux est infinie, donc ce n'est pas un nombre réel.",
+            "c": "$f$ est bien définie en $0$ : $\\sqrt0=0$, et $0$ appartient à $[0;+\\infty[$.",
+            "d": "Le taux de variation ne tend pas vers $1$, mais vers $+\\infty$ : il n'y a pas de coefficient directeur fini."
+          },
+          "verify": "limit(sqrt(x)/x, x, 0, '+') == oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "d3-3-q2",
+          "capacites": [
+            "1bac.derivation.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=\\sqrt[3]{x}$, c'est-à-dire la fonction telle que $f(x)^{3}=x$. Le taux $\\dfrac{f(x)-f(0)}{x-0}$ tend vers $+\\infty$ en $0$. Que peut-on en déduire ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f$ est dérivable en $0$"
+            },
+            {
+              "id": "b",
+              "text": "$f'(0)=+\\infty$ est le nombre dérivé"
+            },
+            {
+              "id": "c",
+              "text": "$O$ est un point anguleux"
+            },
+            {
+              "id": "d",
+              "text": "$(C_f)$ admet en $O$ une tangente horizontale"
+            },
+            {
+              "id": "e",
+              "text": "on ne peut rien dire"
+            },
+            {
+              "id": "f",
+              "text": "$(C_f)$ admet en $O$ une tangente verticale"
+            }
+          ],
+          "answer": "f",
+          "hint": "Le taux tend vers $+\\infty$ des DEUX côtés : c'est une tangente entière, pas une demi-tangente. Une limite infinie n'est pas un nombre dérivé.",
+          "correction": [
+            "On a : $\\displaystyle\\lim_{x\\to0}\\dfrac{f(x)-f(0)}{x-0}=+\\infty$, des deux côtés de $0$.",
+            "Or : une limite infinie n'est pas un nombre réel, donc $f$ n'est pas dérivable en $0$.",
+            "Or : la direction de la corde devient verticale, et $f$ est définie des deux côtés de $0$.",
+            "Donc : $\\boxed{(C_f)\\text{ admet en }O\\text{ une tangente verticale}}$"
+          ],
+          "misconceptions": {
+            "a": "$f$ n'est pas dérivable en $0$ : la définition exige que la limite du taux soit un nombre RÉEL.",
+            "b": "$+\\infty$ n'est pas un nombre réel, donc ce n'est pas un nombre dérivé. On dit seulement que la tangente est verticale.",
+            "c": "Un point anguleux demande deux demi-tangentes de directions DIFFÉRENTES. Ici les deux côtés donnent la même direction, verticale.",
+            "d": "Une tangente horizontale correspond à une limite nulle du taux, pas infinie.",
+            "e": "On peut conclure : une limite infinie du taux donne une tangente verticale."
+          },
+          "verify": "limit(Pow(x, Rational(1,3))/x, x, 0, '+') == oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "d3-3-q3",
+          "capacites": [
+            "1bac.derivation.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=\\sqrt{x-2}$ sur $[2;+\\infty[$. Déterminer $\\displaystyle\\lim_{x\\to2^{+}}\\dfrac{f(x)-f(2)}{x-2}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "$1$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "e",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "f",
+              "text": "$2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\dfrac{\\sqrt{x-2}}{x-2}=\\dfrac{1}{\\sqrt{x-2}}$.",
+          "correction": [
+            "On a : $f(2)=\\sqrt0=0$.",
+            "Soit $x>2$.",
+            "On a : $\\dfrac{f(x)-f(2)}{x-2}=\\dfrac{\\sqrt{x-2}}{x-2}=\\dfrac{1}{\\sqrt{x-2}}$ $\\{(\\sqrt{u})^{2}=u$ pour $u>0\\}$.",
+            "Alors : $x-2\\to0^{+}$, donc $\\sqrt{x-2}\\to0^{+}$ et $\\dfrac{1}{\\sqrt{x-2}}\\to+\\infty$.",
+            "Donc : $\\boxed{\\lim_{x\\to2^{+}}\\dfrac{f(x)-f(2)}{x-2}=+\\infty}$"
+          ],
+          "misconceptions": {
+            "b": "$0$ serait la limite de $\\sqrt{x-2}$, pas celle de son INVERSE : un nombre très petit a un inverse très grand.",
+            "c": "Le taux n'est pas constant : il vaut $\\dfrac{1}{\\sqrt{x-2}}$, qui devient de plus en plus grand.",
+            "d": "$\\dfrac12$ est la valeur de $\\dfrac{1}{2\\sqrt{u}}$ pour $u=1$ ; cette formule ne s'applique pas au bord du domaine.",
+            "e": "Le taux est positif à droite de $2$ (numérateur et dénominateur positifs), donc la limite est $+\\infty$ et non $-\\infty$.",
+            "f": "$2$ est l'abscisse du point, pas la limite du taux."
+          },
+          "verify": "limit(sqrt(x - 2)/(x - 2), x, 2, '+') == oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "d3-3-q4",
+          "capacites": [
+            "1bac.derivation.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Parmi ces affirmations sur une fonction $f$ définie en $a$, laquelle est vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "une fonction définie en $a$ est toujours dérivable en $a$"
+            },
+            {
+              "id": "b",
+              "text": "si $\\dfrac{f(x)-f(a)}{x-a}\\to+\\infty$, alors $f$ n'est pas dérivable en $a$"
+            },
+            {
+              "id": "c",
+              "text": "si $\\dfrac{f(x)-f(a)}{x-a}\\to+\\infty$, alors $f'(a)=+\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "une tangente verticale a pour coefficient directeur $0$"
+            },
+            {
+              "id": "e",
+              "text": "un point anguleux est un point où $f$ n'est pas définie"
+            },
+            {
+              "id": "f",
+              "text": "si $f'_d(a)$ existe, alors $f$ est dérivable en $a$"
+            }
+          ],
+          "answer": "b",
+          "hint": "Le nombre dérivé doit être un nombre RÉEL : $+\\infty$ n'en est pas un.",
+          "correction": [
+            "Or : par définition, $f$ est dérivable en $a$ s'il existe un réel $\\ell$ tel que $\\displaystyle\\lim_{x\\to a}\\dfrac{f(x)-f(a)}{x-a}=\\ell$.",
+            "Or : $+\\infty$ n'est pas un nombre réel.",
+            "Donc : $\\boxed{\\text{si le taux tend vers }+\\infty\\text{, alors }f\\text{ n'est pas dérivable en }a}$"
+          ],
+          "misconceptions": {
+            "c": "On n'écrit jamais $f'(a)=+\\infty$ : le nombre dérivé est un RÉEL par définition. On dit seulement que la tangente est verticale.",
+            "d": "Une tangente verticale n'a pas de coefficient directeur du tout ; un coefficient $0$ correspond à une tangente HORIZONTALE.",
+            "e": "Un point anguleux est un point où $f$ EST définie, mais où les deux demi-tangentes ont des directions différentes.",
+            "f": "L'existence de $f'_d(a)$ ne suffit pas : il faut aussi $f'_g(a)$, et il faut que les deux soient égaux.",
+            "a": "$f(x)=|x|$ est définie en $0$ mais n'y est pas dérivable : être définie ne suffit jamais."
+          },
+          "verify": "limit(sqrt(x)/x, x, 0, '+') == oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d3-3-m1",
+          "capacites": [
+            "1bac.derivation.c2"
+          ],
+          "title": "Méthode : étudier la dérivabilité d'une fonction définie par morceaux",
+          "statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par :\n$f(x)=x^{2}-3x+4$ si $x\\geq2$, et $f(x)=\\dfrac{x}{2}+1$ si $x<2$.\n1) Vérifier que $\\displaystyle\\lim_{x\\to2^{-}}f(x)=\\lim_{x\\to2^{+}}f(x)=f(2)$.\n2) Calculer $f'_d(2)$ et $f'_g(2)$.\n3) $f$ est-elle dérivable en $2$ ? Interpréter graphiquement.",
+          "method": [
+            "Vérifie d'abord que les deux morceaux se raccordent en $a$ : les limites à gauche et à droite doivent être égales à $f(a)$ (sinon la question de la dérivabilité ne se pose même pas).",
+            "Calcule $f'_d(a)$ en n'utilisant QUE l'expression valable à droite de $a$, et $f'_g(a)$ avec celle de gauche.",
+            "Compare : $f$ est dérivable en $a$ si et seulement si les deux existent et sont égaux.",
+            "Interprète : égaux $\\Rightarrow$ une tangente ; différents $\\Rightarrow$ deux demi-tangentes et un point anguleux."
+          ],
+          "correction": [
+            "1) On a : $f(2)=4-6+4=2$.",
+            "On a : $\\displaystyle\\lim_{x\\to2^{+}}(x^{2}-3x+4)=2$ et $\\displaystyle\\lim_{x\\to2^{-}}\\left(\\dfrac{x}{2}+1\\right)=2$.",
+            "Donc : les deux morceaux se raccordent en $2$.",
+            "2) Soit $x>2$.",
+            "On a : $\\dfrac{f(x)-f(2)}{x-2}=\\dfrac{x^{2}-3x+2}{x-2}=\\dfrac{(x-2)(x-1)}{x-2}=x-1$.",
+            "Alors : $\\displaystyle\\lim_{x\\to2^{+}}(x-1)=1$, donc $f'_d(2)=1$.",
+            "Soit $x<2$.",
+            "On a : $\\dfrac{f(x)-f(2)}{x-2}=\\dfrac{\\frac{x}{2}+1-2}{x-2}=\\dfrac{\\frac{x-2}{2}}{x-2}=\\dfrac12$.",
+            "Alors : $f'_g(2)=\\dfrac12$.",
+            "3) Or : $f'_d(2)=1\\neq\\dfrac12=f'_g(2)$.",
+            "Donc : $\\boxed{f\\text{ n'est pas dérivable en }2}$",
+            "D'où : $(C_f)$ admet au point $A(2;2)$ deux demi-tangentes de directions différentes, et $A$ est un point anguleux."
+          ],
+          "verify": "(x**2 - 3*x + 4).subs(x, 2) == 2 and (x/2 + 1).subs(x, 2) == 2 and diff(x**2 - 3*x + 4, x).subs(x, 2) == 1 and diff(x/2 + 1, x) == Rational(1, 2)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

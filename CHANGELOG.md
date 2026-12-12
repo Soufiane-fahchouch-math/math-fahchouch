@@ -4,6 +4,28 @@ Toutes les modifications notables du projet. Format : date — résumé.
 
 ## 2026-12-12
 
+### Chapitre « Dérivation » (1re Bac SM), en brouillon et verrouillé
+
+Nouveau chapitre 5 de `courses/sm/1bac/maths/index.json`, écrit à partir du polycopié du
+professeur `Ch11_Derivation_polycope_prof_v1.00.pdf` (privé, jamais poussé) et des capacités
+`1bac.derivation.c1` à `c9` des Tawjihat.
+
+7 Parties dans `drafts/sm/1bac/maths/derivation/` : nombre dérivé ; tangente et approximation
+affine ; dérivabilité à droite et à gauche, point anguleux, tangente verticale ; fonction
+dérivée, références et opérations ; dérivation et calcul de limites, dérivées successives ;
+dérivée et sens de variations ; extremums, optimisation et `y'' + w^2 y = 0`.
+84 QCM et 7 exercices de méthode, chacun avec corrigé rédigé et une erreur fréquente par
+mauvaise option.
+
+Chapitre `"locked": true` : **0 question envoyée aux élèves**, rien n'est approuvé.
+Vérifications : 91 expressions SymPy vraies, aucune option en double, trois relectures
+indépendantes (24 défauts trouvés et corrigés, dont deux options mathématiquement égales en
+Partie 4 et deux questions dont la réponse n'était pas unique en Partie 6).
+
+Le polycopié du professeur a lui-même été recalculé page par page (62 pages, deux relectures
+avec SymPy) : **aucune erreur mathématique**.
+
+
 ### Compteur de visites invisible (GoatCounter)
 
 `src/lib/analytics.js` : une petite requête « pixel » par page vers

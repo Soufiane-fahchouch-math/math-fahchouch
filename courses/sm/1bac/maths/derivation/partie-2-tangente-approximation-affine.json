@@ -1,0 +1,46 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-2-tangente-approximation-affine",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "derivation",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 2,
+  "title": "Tangente et approximation affine",
+  "summary": "Après cette Partie, tu sais écrire l'équation de la tangente $(T):\\;y=f'(a)(x-a)+f(a)$, lire $f'(a)$ comme le coefficient directeur de cette tangente, et utiliser l'approximation affine $f(x)\\simeq f'(a)(x-a)+f(a)$ pour approcher un nombre.",
+  "capacites": [
+    "1bac.derivation.c1",
+    "1bac.derivation.c2",
+    "1bac.derivation.c5"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-12"
+  },
+  "paragraphs": [
+    {
+      "id": "d2-1",
+      "number": 1,
+      "title": "Équation de la tangente",
+      "exercises": []
+    },
+    {
+      "id": "d2-2",
+      "number": 2,
+      "title": "Lire $f'(a)$ sur une tangente",
+      "exercises": []
+    },
+    {
+      "id": "d2-3",
+      "number": 3,
+      "title": "Approximation affine et valeurs approchées",
+      "exercises": [],
+      "problems": []
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-1-nombre-derive",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "derivation",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 1,
+  "title": "Nombre dérivé et dérivabilité en un point",
+  "summary": "Après cette Partie, tu sais montrer qu'une fonction est dérivable en un point en calculant la limite du taux de variation $\\dfrac{f(x)-f(a)}{x-a}$, avec ou sans le changement $h=x-a$, et tu sais traiter le cas d'une racine carrée par la quantité conjuguée.",
+  "capacites": [
+    "1bac.derivation.c2"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-12"
+  },
+  "paragraphs": [
+    {
+      "id": "d1-1",
+      "number": 1,
+      "title": "Le taux de variation et sa limite",
+      "exercises": []
+    },
+    {
+      "id": "d1-2",
+      "number": 2,
+      "title": "Avec le changement $h=x-a$",
+      "exercises": []
+    },
+    {
+      "id": "d1-3",
+      "number": 3,
+      "title": "Avec une racine carrée : la quantité conjuguée",
+      "exercises": [],
+      "problems": []
+    }
+  ]
+}

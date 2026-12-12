@@ -1,0 +1,44 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-5-limites-et-derivees-successives",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "derivation",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 5,
+  "title": "Dérivation et calcul de limites, dérivées successives",
+  "summary": "Après cette Partie, tu sais reconnaître dans une limite le taux de variation $\\dfrac{f(x)-f(a)}{x-a}$ d'une fonction connue, ce qui donne la limite sans calcul, et tu sais calculer $f''$ et les dérivées suivantes.",
+  "capacites": [
+    "1bac.derivation.c9"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-12"
+  },
+  "paragraphs": [
+    {
+      "id": "d5-1",
+      "number": 1,
+      "title": "Reconnaître un taux de variation",
+      "exercises": []
+    },
+    {
+      "id": "d5-2",
+      "number": 2,
+      "title": "Limites trigonométriques par la dérivée",
+      "exercises": []
+    },
+    {
+      "id": "d5-3",
+      "number": 3,
+      "title": "Dérivées successives",
+      "exercises": [],
+      "problems": []
+    }
+  ]
+}
