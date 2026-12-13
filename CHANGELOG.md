@@ -2,6 +2,17 @@
 
 Toutes les modifications notables du projet. Format : date — résumé.
 
+## 2026-12-13
+
+### Chapitre « Dérivation » ouvert aux élèves, 86 questions approuvées
+
+Sur demande du professeur : verrou retiré du chapitre `derivation` dans
+`courses/sm/1bac/maths/index.json` (le chapitre Limites reste verrouillé). 86 questions sur 91
+approuvées avec `node tools/publish-approved.mjs --approve`, après vérification question par question.
+5 restent en brouillon pour correction : d3-3-q2 (racine cubique, hors programme 1BAC), d6-1-q3
+(le plus grand intervalle est fermé), d6-3-q1 et d6-3-q2 (« strictement » manque dans la
+correction), d7-1-q2 (condition de changement de signe présentée comme nécessaire).
+
 ## 2026-12-12
 
 ### Chapitre « Dérivation » (1re Bac SM), en brouillon et verrouillé

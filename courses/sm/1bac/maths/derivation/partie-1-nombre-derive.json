@@ -25,20 +25,721 @@
       "id": "d1-1",
       "number": 1,
       "title": "Le taux de variation et sa limite",
-      "exercises": []
+      "exercises": [
+        {
+          "id": "d1-1-q1",
+          "capacites": [
+            "1bac.derivation.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f(x)=x^{2}$. Pour $x\\neq5$, simplifier $\\dfrac{f(x)-f(5)}{x-5}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x+5$"
+            },
+            {
+              "id": "b",
+              "text": "$x-5$"
+            },
+            {
+              "id": "c",
+              "text": "$2x$"
+            },
+            {
+              "id": "d",
+              "text": "$10$"
+            },
+            {
+              "id": "e",
+              "text": "$x^{2}-25$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{1}{x+5}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$x^{2}-25$ est une identité remarquable : $(x-5)(x+5)$.",
+          "correction": [
+            "On a : $f(x)-f(5)=x^{2}-25$.",
+            "Or : $x^{2}-25=(x-5)(x+5)$ (identité remarquable).",
+            "Alors : pour $x\\neq5$, $\\dfrac{f(x)-f(5)}{x-5}=\\dfrac{(x-5)(x+5)}{x-5}=x+5$.",
+            "Donc : $\\boxed{\\dfrac{f(x)-f(5)}{x-5}=x+5}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as pris le mauvais facteur : $x^{2}-25=(x-5)(x+5)$, et c'est $x-5$ qui se simplifie avec le dénominateur. Il reste donc $x+5$, pas $x-5$.",
+            "c": "$2x$ est la dérivée de $x^{2}$, que l'on obtient APRÈS être passé à la limite. Ici on demande seulement le taux de variation simplifié, qui vaut $x+5$.",
+            "d": "$10$ est la valeur du taux de variation quand $x$ tend vers $5$, donc le nombre dérivé. Avant la limite, le taux de variation vaut $x+5$.",
+            "e": "$x^{2}-25$ est seulement le numérateur : tu as oublié de diviser par $x-5$.",
+            "f": "Tu as inversé la fraction. Après simplification il reste $\\dfrac{(x-5)(x+5)}{x-5}=x+5$, et non son inverse."
+          },
+          "verify": "simplify((x**2 - 25)/(x - 5) - (x + 5)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d1-1-q2",
+          "capacites": [
+            "1bac.derivation.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f(x)=x^{2}$. En déduire $f'(5)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f$ n'est pas dérivable en $5$"
+            },
+            {
+              "id": "b",
+              "text": "$10$"
+            },
+            {
+              "id": "c",
+              "text": "$5$"
+            },
+            {
+              "id": "d",
+              "text": "$25$"
+            },
+            {
+              "id": "e",
+              "text": "$2$"
+            },
+            {
+              "id": "f",
+              "text": "$0$"
+            }
+          ],
+          "answer": "b",
+          "hint": "Fais tendre $x$ vers $5$ dans $x+5$.",
+          "correction": [
+            "On a : pour $x\\neq5$, $\\dfrac{f(x)-f(5)}{x-5}=x+5$.",
+            "Alors : $\\displaystyle\\lim_{x\\to5}\\dfrac{f(x)-f(5)}{x-5}=\\lim_{x\\to5}(x+5)=10$.",
+            "Donc : $f$ est dérivable en $5$ et $\\boxed{f'(5)=10}$"
+          ],
+          "misconceptions": {
+            "c": "$5$ est la valeur de $a$, le point où l'on dérive, pas le nombre dérivé. Il faut remplacer $x$ par $5$ dans $x+5$, ce qui donne $10$.",
+            "d": "$25$ est la valeur de $f(5)$, pas celle de $f'(5)$. Le nombre dérivé est la limite du TAUX de variation.",
+            "e": "$2$ est le coefficient qui apparaît dans la dérivée $2x$, mais le nombre dérivé en $5$ vaut $2\\times5=10$.",
+            "f": "Une limite nulle voudrait dire que la tangente est horizontale en $5$. Ici le taux $x+5$ tend vers $10$, qui n'est pas nul.",
+            "a": "$f$ est bien dérivable en $5$ : le taux de variation $x+5$ a une limite finie, qui vaut $10$."
+          },
+          "verify": "diff(x**2, x).subs(x, 5) == 10 and limit((x**2 - 25)/(x - 5), x, 5) == 10",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d1-1-q3",
+          "capacites": [
+            "1bac.derivation.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=3x^{2}-5x+1$. Déterminer $f'(2)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$1$"
+            },
+            {
+              "id": "b",
+              "text": "$6$"
+            },
+            {
+              "id": "c",
+              "text": "$7$"
+            },
+            {
+              "id": "d",
+              "text": "$3$"
+            },
+            {
+              "id": "e",
+              "text": "$12$"
+            },
+            {
+              "id": "f",
+              "text": "$-5$"
+            }
+          ],
+          "answer": "c",
+          "hint": "Calcule $f(2)$, puis simplifie $\\dfrac{f(x)-f(2)}{x-2}$ en factorisant par $x-2$.",
+          "correction": [
+            "On a : $f(2)=3\\times4-5\\times2+1=3$.",
+            "Soit $x\\in\\mathbb{R}\\setminus\\{2\\}$.",
+            "On a : $f(x)-f(2)=3x^{2}-5x-2=(x-2)(3x+1)$.",
+            "Alors : $\\dfrac{f(x)-f(2)}{x-2}=3x+1$.",
+            "Alors : $\\displaystyle\\lim_{x\\to2}\\dfrac{f(x)-f(2)}{x-2}=7$.",
+            "Donc : $f$ est dérivable en $2$ et $\\boxed{f'(2)=7}$"
+          ],
+          "misconceptions": {
+            "d": "$3$ est le coefficient de $x^{2}$ dans $f$, et c'est aussi $f(2)$ : ce n'est pas le nombre dérivé. En simplifiant le taux on obtient $3x+1$, qui tend vers $7$.",
+            "e": "Tu as dérivé $3x^{2}$ en $6x$ puis remplacé $x$ par $2$, en oubliant le terme $-5x$ : la dérivée complète est $6x-5$, qui vaut $7$ en $2$.",
+            "f": "$-5$ est le coefficient de $x$ dans $f$, c'est-à-dire la dérivée du seul terme $-5x$. Il faut y ajouter la dérivée de $3x^{2}$, qui vaut $12$ en $2$.",
+            "a": "$1$ est le terme constant de $f$ : sa dérivée est nulle, il ne donne donc rien ici.",
+            "b": "$6$ serait la valeur de $6x$ en $x=1$, pas en $x=2$. En $2$, $6x-5=12-5=7$."
+          },
+          "verify": "diff(3*x**2 - 5*x + 1, x).subs(x, 2) == 7",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d1-1-q4",
+          "capacites": [
+            "1bac.derivation.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=\\dfrac{1}{x}$. Déterminer $f'(4)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac14$"
+            },
+            {
+              "id": "b",
+              "text": "$-4$"
+            },
+            {
+              "id": "c",
+              "text": "$f$ n'est pas dérivable en $4$"
+            },
+            {
+              "id": "d",
+              "text": "$-\\dfrac{1}{16}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{1}{16}$"
+            },
+            {
+              "id": "f",
+              "text": "$-\\dfrac14$"
+            }
+          ],
+          "answer": "d",
+          "hint": "$\\dfrac{\\frac1x-\\frac14}{x-4}=\\dfrac{4-x}{4x(x-4)}=\\dfrac{-1}{4x}$.",
+          "correction": [
+            "On a : $f(4)=\\dfrac14$.",
+            "Soit $x\\in\\;]0;+\\infty[\\;\\setminus\\{4\\}$.",
+            "On a : $\\dfrac{f(x)-f(4)}{x-4}=\\dfrac{\\frac1x-\\frac14}{x-4}=\\dfrac{\\frac{4-x}{4x}}{x-4}=\\dfrac{-(x-4)}{4x(x-4)}=\\dfrac{-1}{4x}$.",
+            "Alors : $\\displaystyle\\lim_{x\\to4}\\dfrac{-1}{4x}=-\\dfrac{1}{16}$.",
+            "Donc : $f$ est dérivable en $4$ et $\\boxed{f'(4)=-\\dfrac{1}{16}}$"
+          ],
+          "misconceptions": {
+            "e": "Tu as oublié le signe moins. La fonction $x\\mapsto\\frac1x$ décroît sur $]0;+\\infty[$ : son nombre dérivé y est négatif.",
+            "f": "$-\\dfrac14$ est la valeur de $\\dfrac{-1}{4x}$ pour $x=1$, pas pour $x=4$. En remplaçant $x$ par $4$ on obtient $-\\dfrac{1}{16}$.",
+            "a": "$\\dfrac14$ est la valeur de $f(4)$, pas celle de $f'(4)$.",
+            "b": "$-4$ ne peut pas convenir : la dérivée de $\\frac1x$ est $-\\frac{1}{x^{2}}$, donc une fraction de dénominateur $16$ en $x=4$.",
+            "c": "$f$ est bien dérivable en $4$ : $4$ appartient à l'intervalle $]0;+\\infty[$ où $\\frac1x$ est dérivable. C'est seulement en $0$ que $f$ n'est pas définie."
+          },
+          "verify": "diff(1/x, x).subs(x, 4) == Rational(-1, 16)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
     },
     {
       "id": "d1-2",
       "number": 2,
       "title": "Avec le changement $h=x-a$",
-      "exercises": []
+      "exercises": [
+        {
+          "id": "d1-2-q1",
+          "capacites": [
+            "1bac.derivation.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f(x)=x^{2}$. Pour $h\\neq0$, simplifier $\\dfrac{f(3+h)-f(3)}{h}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3+h$"
+            },
+            {
+              "id": "b",
+              "text": "$6+h$"
+            },
+            {
+              "id": "c",
+              "text": "$6h$"
+            },
+            {
+              "id": "d",
+              "text": "$9+h$"
+            },
+            {
+              "id": "e",
+              "text": "$h$"
+            },
+            {
+              "id": "f",
+              "text": "$6$"
+            }
+          ],
+          "answer": "b",
+          "hint": "$(3+h)^{2}=9+6h+h^{2}$, et $f(3)=9$.",
+          "correction": [
+            "On a : $f(3)=9$.",
+            "Soit $h\\in\\mathbb{R}^{*}$.",
+            "On a : $f(3+h)=(3+h)^{2}=9+6h+h^{2}$.",
+            "Alors : $\\dfrac{f(3+h)-f(3)}{h}=\\dfrac{9+6h+h^{2}-9}{h}=\\dfrac{h(6+h)}{h}=6+h$.",
+            "Donc : $\\boxed{\\dfrac{f(3+h)-f(3)}{h}=6+h}$"
+          ],
+          "misconceptions": {
+            "c": "Tu as oublié de diviser le terme $6h$ par $h$ : $\\dfrac{6h+h^{2}}{h}=6+h$, et non $6h$.",
+            "d": "Tu as gardé le $9$ : or $f(3)=9$ se RETRANCHE. Après soustraction il reste $6h+h^{2}$, donc le taux vaut $6+h$.",
+            "e": "Il reste aussi le terme $6$, qui vient du double produit $6h$ divisé par $h$.",
+            "f": "$6$ est la LIMITE de $6+h$ quand $h$ tend vers $0$, donc $f'(3)$. Avant la limite, il reste le terme $h$.",
+            "a": "$3+h$ est l'abscisse du second point, pas le taux de variation. Le taux vaut $6+h$."
+          },
+          "verify": "simplify(((3 + y)**2 - 9)/y - (6 + y)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d1-2-q2",
+          "capacites": [
+            "1bac.derivation.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=\\sin(3x)$. Déterminer $f'(0)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-3$"
+            },
+            {
+              "id": "b",
+              "text": "$f$ n'est pas dérivable en $0$"
+            },
+            {
+              "id": "c",
+              "text": "$3$"
+            },
+            {
+              "id": "d",
+              "text": "$1$"
+            },
+            {
+              "id": "e",
+              "text": "$0$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac13$"
+            }
+          ],
+          "answer": "c",
+          "hint": "$\\dfrac{\\sin(3x)}{x}=3\\times\\dfrac{\\sin(3x)}{3x}$, et $\\dfrac{\\sin u}{u}\\to1$.",
+          "correction": [
+            "On a : $f(0)=\\sin0=0$.",
+            "Soit $x\\in\\mathbb{R}^{*}$.",
+            "On a : $\\dfrac{f(x)-f(0)}{x-0}=\\dfrac{\\sin(3x)}{x}=3\\times\\dfrac{\\sin(3x)}{3x}$.",
+            "Or : $\\displaystyle\\lim_{x\\to0}\\dfrac{\\sin(3x)}{3x}=1$ $\\{\\lim_{u\\to0}\\frac{\\sin u}{u}=1$ avec $u=3x\\}$.",
+            "Alors : $\\displaystyle\\lim_{x\\to0}\\dfrac{f(x)-f(0)}{x-0}=3\\times1=3$.",
+            "Donc : $f$ est dérivable en $0$ et $\\boxed{f'(0)=3}$"
+          ],
+          "misconceptions": {
+            "d": "$1$ est la limite de $\\dfrac{\\sin u}{u}$, mais ici $u=3x$ et il reste le facteur $3$ devant.",
+            "e": "$f(0)=0$, mais $f'(0)$ est la limite du taux de variation, qui vaut $3$. Ne confonds pas la valeur de la fonction et celle de la dérivée.",
+            "f": "Tu as divisé par $3$ au lieu de multiplier : $\\dfrac{\\sin(3x)}{x}=3\\times\\dfrac{\\sin(3x)}{3x}$, donc le facteur $3$ est en haut.",
+            "a": "La dérivée de $\\sin(ax+b)$ est $a\\cos(ax+b)$ : il n'y a pas de signe moins. Le signe moins apparaît pour $\\cos$, pas pour $\\sin$.",
+            "b": "$f$ est bien dérivable en $0$ : le taux de variation a une limite finie, qui vaut $3$."
+          },
+          "verify": "diff(sin(3*x), x).subs(x, 0) == 3 and limit(sin(3*x)/x, x, 0) == 3",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d1-2-q3",
+          "capacites": [
+            "1bac.derivation.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=\\cos x$. Déterminer $f'(0)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "b",
+              "text": "$-\\dfrac12$"
+            },
+            {
+              "id": "c",
+              "text": "$f$ n'est pas dérivable en $0$"
+            },
+            {
+              "id": "d",
+              "text": "$0$"
+            },
+            {
+              "id": "e",
+              "text": "$1$"
+            },
+            {
+              "id": "f",
+              "text": "$-1$"
+            }
+          ],
+          "answer": "d",
+          "hint": "$\\dfrac{\\cos x-1}{x}=-x\\times\\dfrac{1-\\cos x}{x^{2}}$ : un facteur tend vers $0$, l'autre vers $\\frac12$.",
+          "correction": [
+            "On a : $f(0)=\\cos0=1$.",
+            "Soit $x\\in\\mathbb{R}^{*}$.",
+            "On a : $\\dfrac{f(x)-f(0)}{x-0}=\\dfrac{\\cos x-1}{x}=-x\\times\\dfrac{1-\\cos x}{x^{2}}$.",
+            "Or : $\\displaystyle\\lim_{x\\to0}\\dfrac{1-\\cos x}{x^{2}}=\\dfrac12$ et $\\displaystyle\\lim_{x\\to0}(-x)=0$.",
+            "Alors : $\\displaystyle\\lim_{x\\to0}\\dfrac{f(x)-f(0)}{x-0}=0\\times\\dfrac12=0$.",
+            "Donc : $f$ est dérivable en $0$ et $\\boxed{f'(0)=0}$"
+          ],
+          "misconceptions": {
+            "e": "$1$ est la valeur de $f(0)=\\cos0$, pas celle de $f'(0)$.",
+            "f": "Le facteur $-x$ tend vers $0$, pas vers $-1$ : le produit $(-x)\\times\\frac{1-\\cos x}{x^{2}}$ tend donc vers $0$.",
+            "a": "$\\dfrac12$ est la limite de $\\dfrac{1-\\cos x}{x^{2}}$ seule ; il reste à la multiplier par $-x$, qui tend vers $0$.",
+            "b": "Même remarque avec le signe : le produit tend vers $0$, pas vers $-\\dfrac12$.",
+            "c": "$f$ est bien dérivable en $0$ : la limite du taux existe et vaut $0$. Géométriquement, la tangente à la courbe du cosinus en $0$ est horizontale."
+          },
+          "verify": "diff(cos(x), x).subs(x, 0) == 0 and limit((cos(x) - 1)/x, x, 0) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d1-2-q4",
+          "capacites": [
+            "1bac.derivation.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f(x)=x^{3}$. Déterminer $f'(-2)$ en utilisant le taux de variation.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-8$"
+            },
+            {
+              "id": "b",
+              "text": "$6$"
+            },
+            {
+              "id": "c",
+              "text": "$-6$"
+            },
+            {
+              "id": "d",
+              "text": "$3$"
+            },
+            {
+              "id": "e",
+              "text": "$12$"
+            },
+            {
+              "id": "f",
+              "text": "$-12$"
+            }
+          ],
+          "answer": "e",
+          "hint": "$x^{3}+8=(x+2)(x^{2}-2x+4)$ : simplifie par $x+2$, puis remplace $x$ par $-2$.",
+          "correction": [
+            "On a : $f(-2)=(-2)^{3}=-8$.",
+            "Soit $x\\in\\mathbb{R}\\setminus\\{-2\\}$.",
+            "On a : $x^{3}+8=(x+2)(x^{2}-2x+4)$.",
+            "Alors : $\\dfrac{f(x)-f(-2)}{x-(-2)}=\\dfrac{(x+2)(x^{2}-2x+4)}{x+2}=x^{2}-2x+4$.",
+            "Alors : $\\displaystyle\\lim_{x\\to-2}(x^{2}-2x+4)=4+4+4=12$.",
+            "Donc : $f$ est dérivable en $-2$ et $\\boxed{f'(-2)=12}$"
+          ],
+          "misconceptions": {
+            "f": "Le nombre dérivé de $x^{3}$ est $3x^{2}$, toujours positif ou nul : il ne peut pas valoir $-12$. Attention, $(-2)^{2}=4$ et non $-4$.",
+            "a": "$-8$ est la valeur de $f(-2)$, pas celle de $f'(-2)$.",
+            "b": "$6$ serait $3x^{2}$ pour $x^{2}=2$. Ici $x=-2$ donc $x^{2}=4$ et $3\\times4=12$.",
+            "c": "Le nombre dérivé de $x^{3}$ est $3x^{2}\\geq0$ : il ne peut pas être négatif.",
+            "d": "$3$ est l'exposant de $x^{3}$ ; le nombre dérivé en $-2$ vaut $3\\times(-2)^{2}=12$."
+          },
+          "verify": "diff(x**3, x).subs(x, -2) == 12 and limit((x**3 + 8)/(x + 2), x, -2) == 12",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
     },
     {
       "id": "d1-3",
       "number": 3,
       "title": "Avec une racine carrée : la quantité conjuguée",
-      "exercises": [],
-      "problems": []
+      "exercises": [
+        {
+          "id": "d1-3-q1",
+          "capacites": [
+            "1bac.derivation.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=\\sqrt{x}$. Déterminer $f'(9)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{1}{18}$"
+            },
+            {
+              "id": "b",
+              "text": "$f$ n'est pas dérivable en $9$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac16$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac13$"
+            },
+            {
+              "id": "e",
+              "text": "$6$"
+            },
+            {
+              "id": "f",
+              "text": "$3$"
+            }
+          ],
+          "answer": "c",
+          "hint": "$\\dfrac{\\sqrt{x}-3}{x-9}=\\dfrac{1}{\\sqrt{x}+3}$ après multiplication par la quantité conjuguée.",
+          "correction": [
+            "On a : $f(9)=\\sqrt9=3$.",
+            "Soit $x\\in\\;]0;+\\infty[\\;\\setminus\\{9\\}$.",
+            "On a : $\\dfrac{\\sqrt{x}-3}{x-9}=\\dfrac{(\\sqrt{x}-3)(\\sqrt{x}+3)}{(x-9)(\\sqrt{x}+3)}=\\dfrac{x-9}{(x-9)(\\sqrt{x}+3)}=\\dfrac{1}{\\sqrt{x}+3}$.",
+            "Alors : $\\displaystyle\\lim_{x\\to9}\\dfrac{1}{\\sqrt{x}+3}=\\dfrac{1}{3+3}=\\dfrac16$.",
+            "Donc : $f$ est dérivable en $9$ et $\\boxed{f'(9)=\\dfrac16}$"
+          ],
+          "misconceptions": {
+            "d": "Tu as oublié le $+3$ au dénominateur : après simplification il reste $\\dfrac{1}{\\sqrt{x}+3}$, donc $\\dfrac{1}{3+3}=\\dfrac16$ et non $\\dfrac13$.",
+            "e": "Tu as inversé la fraction : le taux de variation tend vers $\\dfrac16$, pas vers $6$.",
+            "f": "$3$ est la valeur de $f(9)=\\sqrt9$, pas celle de $f'(9)$.",
+            "a": "$\\dfrac{1}{18}$ correspondrait à $\\dfrac{1}{2\\times9}$ ; or la formule est $\\dfrac{1}{2\\sqrt{x}}=\\dfrac{1}{2\\times3}=\\dfrac16$. On met la racine, pas $x$.",
+            "b": "$f$ est bien dérivable en $9$ : $9>0$, et la limite du taux est finie. Ce n'est qu'en $0$ que $\\sqrt{\\;}$ n'est pas dérivable."
+          },
+          "verify": "diff(sqrt(x), x).subs(x, 9) == Rational(1, 6)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d1-3-q2",
+          "capacites": [
+            "1bac.derivation.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=\\sqrt{2x+7}$. Déterminer $f'(1)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{1}{2}$"
+            },
+            {
+              "id": "c",
+              "text": "$2$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac13$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac16$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac23$"
+            }
+          ],
+          "answer": "d",
+          "hint": "Conjuguée $\\sqrt{2x+7}+3$ : le numérateur devient $(2x+7)-9=2(x-1)$.",
+          "correction": [
+            "On a : $f(1)=\\sqrt9=3$.",
+            "Soit $x$ voisin de $1$, $x\\neq1$.",
+            "On a : $\\dfrac{\\sqrt{2x+7}-3}{x-1}=\\dfrac{(2x+7)-9}{(x-1)\\left(\\sqrt{2x+7}+3\\right)}=\\dfrac{2(x-1)}{(x-1)\\left(\\sqrt{2x+7}+3\\right)}$.",
+            "Alors : $\\dfrac{f(x)-f(1)}{x-1}=\\dfrac{2}{\\sqrt{2x+7}+3}$.",
+            "Alors : $\\displaystyle\\lim_{x\\to1}\\dfrac{2}{\\sqrt{2x+7}+3}=\\dfrac{2}{6}=\\dfrac13$.",
+            "Donc : $f$ est dérivable en $1$ et $\\boxed{f'(1)=\\dfrac13}$"
+          ],
+          "misconceptions": {
+            "e": "Tu as oublié le facteur $2$ venant de $(2x+7)-9=2(x-1)$ : le numérateur vaut $2$, donc la limite est $\\dfrac26=\\dfrac13$.",
+            "f": "Tu as gardé le $2$ en haut mais pris $3$ au dénominateur au lieu de $\\sqrt9+3=6$.",
+            "a": "Tu as inversé la fraction : la limite vaut $\\dfrac13$, pas $3$.",
+            "b": "$\\dfrac12$ ne correspond à aucune étape : le numérateur est $2$ et le dénominateur $\\sqrt{2\\times1+7}+3=6$.",
+            "c": "$2$ est le coefficient de $x$ sous la racine, mais il faut encore diviser par $\\sqrt{2x+7}+3=6$."
+          },
+          "verify": "diff(sqrt(2*x + 7), x).subs(x, 1) == Rational(1, 3)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d1-3-q3",
+          "capacites": [
+            "1bac.derivation.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f(x)=\\sqrt{x}$. Que peut-on dire de $f$ en $0$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f'(0)=1$"
+            },
+            {
+              "id": "b",
+              "text": "$f'(0)=\\dfrac12$"
+            },
+            {
+              "id": "c",
+              "text": "$f$ n'est pas définie en $0$"
+            },
+            {
+              "id": "d",
+              "text": "$f'(0)=+\\infty$ donc $f$ est dérivable en $0$"
+            },
+            {
+              "id": "e",
+              "text": "$f$ n'est pas dérivable en $0$"
+            },
+            {
+              "id": "f",
+              "text": "$f'(0)=0$"
+            }
+          ],
+          "answer": "e",
+          "hint": "$\\dfrac{\\sqrt{x}-0}{x-0}=\\dfrac{1}{\\sqrt{x}}$ : quelle est sa limite en $0^{+}$ ? Une limite infinie n'est pas un nombre réel.",
+          "correction": [
+            "On a : $f(0)=0$.",
+            "Soit $x\\in\\;]0;+\\infty[$.",
+            "On a : $\\dfrac{f(x)-f(0)}{x-0}=\\dfrac{\\sqrt{x}}{x}=\\dfrac{1}{\\sqrt{x}}$.",
+            "Alors : $\\displaystyle\\lim_{x\\to0^{+}}\\dfrac{1}{\\sqrt{x}}=+\\infty$.",
+            "Or : le nombre dérivé doit être un nombre RÉEL, et $+\\infty$ n'en est pas un.",
+            "Donc : $\\boxed{f\\text{ n'est pas dérivable en }0}$"
+          ],
+          "misconceptions": {
+            "f": "La tangente en $0$ n'est pas horizontale : le taux de variation tend vers $+\\infty$, la courbe part verticalement.",
+            "a": "$1$ serait la limite si le taux valait une constante ; or $\\dfrac{1}{\\sqrt{x}}$ devient de plus en plus grand quand $x$ tend vers $0$.",
+            "b": "$\\dfrac12$ est la valeur de $\\dfrac{1}{2\\sqrt{x}}$ pour $x=1$ ; cette formule ne vaut d'ailleurs que sur $]0;+\\infty[$, pas en $0$.",
+            "c": "$f$ est bien définie en $0$, et $f(0)=0$. C'est la DÉRIVABILITÉ qui manque, pas la définition.",
+            "d": "Une limite égale à $+\\infty$ n'est justement PAS un nombre dérivé : par définition, $f'(0)$ doit être un réel."
+          },
+          "verify": "limit(sqrt(x)/x, x, 0, '+') == oo",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d1-3-q4",
+          "capacites": [
+            "1bac.derivation.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f(x)=x\\sqrt{x}$ définie sur $[0;+\\infty[$. Déterminer $f'(0)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$1$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac32$"
+            },
+            {
+              "id": "c",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "e",
+              "text": "$f$ n'est pas dérivable en $0$"
+            },
+            {
+              "id": "f",
+              "text": "$0$"
+            }
+          ],
+          "answer": "f",
+          "hint": "$\\dfrac{x\\sqrt{x}-0}{x-0}=\\sqrt{x}$, dont la limite en $0^{+}$ est un nombre réel.",
+          "correction": [
+            "On a : $f(0)=0\\times\\sqrt0=0$.",
+            "Soit $x\\in\\;]0;+\\infty[$.",
+            "On a : $\\dfrac{f(x)-f(0)}{x-0}=\\dfrac{x\\sqrt{x}}{x}=\\sqrt{x}$.",
+            "Alors : $\\displaystyle\\lim_{x\\to0^{+}}\\sqrt{x}=0$.",
+            "Donc : $f$ est dérivable en $0$ et $\\boxed{f'(0)=0}$"
+          ],
+          "misconceptions": {
+            "a": "$1$ serait la limite de $\\sqrt{x}$ en $1$, pas en $0$. Ici $\\sqrt{x}$ tend vers $0$.",
+            "b": "$\\dfrac32$ est la valeur de $f'(1)$ (la dérivée de $x\\sqrt{x}$ est $\\frac32\\sqrt{x}$), pas celle de $f'(0)$.",
+            "c": "Ne confonds pas avec $\\sqrt{x}$ seule : ici le facteur $x$ en plus fait que le taux vaut $\\sqrt{x}$, qui tend vers $0$ et non vers l'infini.",
+            "d": "$\\dfrac12$ ne correspond à aucune étape du calcul : le taux se simplifie en $\\sqrt{x}$.",
+            "e": "$f$ EST dérivable en $0$ ici, contrairement à $\\sqrt{x}$ seule : le facteur $x$ supplémentaire rend la limite finie."
+          },
+          "verify": "limit(x*sqrt(x)/x, x, 0, '+') == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d1-3-m1",
+          "capacites": [
+            "1bac.derivation.c2"
+          ],
+          "title": "Méthode : étudier la dérivabilité en un point avec une racine",
+          "statement": "Soit $f$ la fonction définie sur $[-1;+\\infty[$ par $f(x)=\\sqrt{x+1}$.\n1) Pour $x\\neq3$, montrer que $\\dfrac{f(x)-f(3)}{x-3}=\\dfrac{1}{\\sqrt{x+1}+2}$.\n2) En déduire que $f$ est dérivable en $3$ et calculer $f'(3)$.\n3) Étudier de la même façon la dérivabilité de $f$ en $-1$.",
+          "method": [
+            "Calcule d'abord $f(a)$, et précise l'ensemble où tu travailles.",
+            "Écris le taux de variation $\\dfrac{f(x)-f(a)}{x-a}$, puis multiplie le haut et le bas par la quantité conjuguée $\\sqrt{\\;\\cdot\\;}+f(a)$.",
+            "Le numérateur devient une différence sans racine, qui se simplifie avec $x-a$.",
+            "Passe à la limite : si elle est un nombre RÉEL, $f$ est dérivable et ce nombre est $f'(a)$ ; si elle est infinie, $f$ n'est pas dérivable et la courbe a une (demi-)tangente verticale."
+          ],
+          "correction": [
+            "1) On a : $f(3)=\\sqrt4=2$.",
+            "Soit $x\\in\\;]-1;+\\infty[\\;\\setminus\\{3\\}$.",
+            "On a : $\\dfrac{f(x)-f(3)}{x-3}=\\dfrac{\\sqrt{x+1}-2}{x-3}=\\dfrac{\\left(\\sqrt{x+1}-2\\right)\\left(\\sqrt{x+1}+2\\right)}{(x-3)\\left(\\sqrt{x+1}+2\\right)}$.",
+            "Alors : $\\dfrac{f(x)-f(3)}{x-3}=\\dfrac{(x+1)-4}{(x-3)\\left(\\sqrt{x+1}+2\\right)}=\\dfrac{x-3}{(x-3)\\left(\\sqrt{x+1}+2\\right)}$.",
+            "D'où : $\\dfrac{f(x)-f(3)}{x-3}=\\dfrac{1}{\\sqrt{x+1}+2}$.",
+            "2) Alors : $\\displaystyle\\lim_{x\\to3}\\dfrac{1}{\\sqrt{x+1}+2}=\\dfrac{1}{2+2}=\\dfrac14$.",
+            "Donc : $f$ est dérivable en $3$ et $f'(3)=\\dfrac14$.",
+            "3) On a : $f(-1)=0$.",
+            "Soit $x\\in\\;]-1;+\\infty[$.",
+            "On a : $\\dfrac{f(x)-f(-1)}{x-(-1)}=\\dfrac{\\sqrt{x+1}}{x+1}=\\dfrac{1}{\\sqrt{x+1}}$.",
+            "Alors : $\\displaystyle\\lim_{x\\to-1^{+}}\\dfrac{1}{\\sqrt{x+1}}=+\\infty$.",
+            "Donc : $\\boxed{f'(3)=\\dfrac14\\;\\text{et}\\;f\\text{ n'est pas dérivable en }-1}$",
+            "D'où : $(C_f)$ admet au point d'abscisse $-1$ une demi-tangente verticale."
+          ],
+          "verify": "diff(sqrt(x + 1), x).subs(x, 3) == Rational(1, 4) and limit(sqrt(x + 1)/(x + 1), x, -1, '+') == oo",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
     }
   ]
 }

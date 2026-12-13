@@ -26,20 +26,710 @@
       "id": "d4-1",
       "number": 1,
       "title": "Les dérivées de référence",
-      "exercises": []
+      "exercises": [
+        {
+          "id": "d4-1-q1",
+          "capacites": [
+            "1bac.derivation.c3",
+            "1bac.derivation.c4"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f(x)=x^{7}$. Déterminer $f'(x)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x^{6}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{x^{8}}{8}$"
+            },
+            {
+              "id": "c",
+              "text": "$7$"
+            },
+            {
+              "id": "d",
+              "text": "$7x^{6}$"
+            },
+            {
+              "id": "e",
+              "text": "$7x^{7}$"
+            },
+            {
+              "id": "f",
+              "text": "$6x^{7}$"
+            }
+          ],
+          "answer": "d",
+          "hint": "La dérivée de $x^{n}$ est $nx^{n-1}$.",
+          "correction": [
+            "Or : pour $n\\in\\mathbb{N}^{*}$, la dérivée de $x\\mapsto x^{n}$ est $x\\mapsto nx^{n-1}$.",
+            "On a : $n=7$.",
+            "Donc : $\\boxed{f'(x)=7x^{6}}$"
+          ],
+          "misconceptions": {
+            "e": "Tu as gardé l'exposant $7$ : la formule BAISSE l'exposant d'une unité, donc $x^{6}$.",
+            "f": "Tu as échangé le coefficient et l'exposant : le coefficient est l'ancien exposant $7$, et le nouvel exposant est $6$.",
+            "a": "Tu as oublié le coefficient $7$ : la dérivée de $x^{n}$ est $nx^{n-1}$, pas $x^{n-1}$.",
+            "b": "Tu as AUGMENTÉ l'exposant au lieu de le baisser, et divisé au lieu de multiplier : la dérivée de $x^{n}$ est $nx^{n-1}$, donc $7x^{6}$.",
+            "c": "$7$ est la dérivée de $7x$, pas celle de $x^{7}$ : la variable ne disparaît pas."
+          },
+          "verify": "simplify(diff(x**7, x) - 7*x**6) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d4-1-q2",
+          "capacites": [
+            "1bac.derivation.c3",
+            "1bac.derivation.c4"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f(x)=\\dfrac{1}{x^{3}}$. Déterminer $f'(x)$ sur $]0;+\\infty[$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\dfrac{1}{3x^{2}}$"
+            },
+            {
+              "id": "b",
+              "text": "$-\\dfrac{3}{x^{2}}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{1}{3x^{2}}$"
+            },
+            {
+              "id": "d",
+              "text": "$-3x^{2}$"
+            },
+            {
+              "id": "e",
+              "text": "$-\\dfrac{3}{x^{4}}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{3}{x^{4}}$"
+            }
+          ],
+          "answer": "e",
+          "hint": "La dérivée de $\\dfrac{1}{x^{n}}$ est $-\\dfrac{n}{x^{n+1}}$.",
+          "correction": [
+            "Or : pour $n\\in\\mathbb{N}^{*}$, la dérivée de $x\\mapsto\\dfrac{1}{x^{n}}$ est $x\\mapsto-\\dfrac{n}{x^{n+1}}$.",
+            "On a : $n=3$.",
+            "Donc : $\\boxed{f'(x)=-\\dfrac{3}{x^{4}}}$"
+          ],
+          "misconceptions": {
+            "f": "Le signe est faux : la fonction $x\\mapsto\\dfrac{1}{x^{3}}$ décroît sur $]0;+\\infty[$, donc sa dérivée y est négative.",
+            "a": "Le coefficient doit être $n=3$ et non $\\dfrac13$, et l'exposant du dénominateur doit passer de $3$ à $4$, pas à $2$.",
+            "b": "L'exposant du dénominateur doit augmenter de $1$ : on passe de $x^{3}$ à $x^{4}$, pas à $x^{2}$.",
+            "c": "Trois erreurs : le signe, le coefficient qui vaut $n=3$ et non $\\dfrac13$, et l'exposant du dénominateur qui doit être $4$ et non $2$.",
+            "d": "Tu as appliqué la formule de $x^{n}$ au lieu de celle de $\\frac{1}{x^{n}}$ : la variable reste au dénominateur."
+          },
+          "verify": "simplify(diff(1/x**3, x) + 3/x**4) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d4-1-q3",
+          "capacites": [
+            "1bac.derivation.c3",
+            "1bac.derivation.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=\\tan x$. Déterminer $f'(x)$ là où $f$ est définie.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\dfrac{1}{\\cos^{2}x}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\sin^{2}x$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{1}{\\sin^{2}x}$"
+            },
+            {
+              "id": "d",
+              "text": "$1-\\tan^{2}x$"
+            },
+            {
+              "id": "e",
+              "text": "$\\cos^{2}x$"
+            },
+            {
+              "id": "f",
+              "text": "$1+\\tan^{2}x$"
+            }
+          ],
+          "answer": "f",
+          "hint": "$\\tan'x=1+\\tan^{2}x=\\dfrac{1}{\\cos^{2}x}$.",
+          "correction": [
+            "Or : pour $x\\in\\left]-\\dfrac{\\pi}{2}+k\\pi;\\dfrac{\\pi}{2}+k\\pi\\right[$ avec $k\\in\\mathbb{Z}$, la dérivée de $\\tan$ est donnée par le cours.",
+            "On a : $\\tan'x=1+\\tan^{2}x=\\dfrac{1}{\\cos^{2}x}$.",
+            "Donc : $\\boxed{f'(x)=1+\\tan^{2}x=\\dfrac{1}{\\cos^{2}x}}$"
+          ],
+          "misconceptions": {
+            "a": "Le signe est faux : $\\dfrac{1}{\\cos^{2}x}$ est toujours strictement positif, car un carré est positif. La fonction $\\tan$ est croissante sur chacun de ses intervalles.",
+            "b": "$\\sin^{2}x$ n'est pas la dérivée de $\\tan$ : la bonne écriture est $\\dfrac{1}{\\cos^{2}x}$, avec le cosinus au DÉNOMINATEUR.",
+            "c": "Tu as mis $\\sin$ à la place de $\\cos$ : la formule est $\\dfrac{1}{\\cos^{2}x}$.",
+            "d": "Le signe du terme $\\tan^{2}x$ est faux : la formule est $1+\\tan^{2}x$, ce qui garantit une dérivée positive.",
+            "e": "$\\cos^{2}x$ est l'inverse de la bonne réponse : la dérivée est $\\dfrac{1}{\\cos^{2}x}$."
+          },
+          "verify": "simplify(diff(tan(x), x) - (1 + tan(x)**2)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d4-1-q4",
+          "capacites": [
+            "1bac.derivation.c3",
+            "1bac.derivation.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=\\cos(5x+1)$. Déterminer $f'(x)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-5\\sin(5x+1)$"
+            },
+            {
+              "id": "b",
+              "text": "$5\\sin(5x+1)$"
+            },
+            {
+              "id": "c",
+              "text": "$-\\sin(5x+1)$"
+            },
+            {
+              "id": "d",
+              "text": "$-5\\cos(5x+1)$"
+            },
+            {
+              "id": "e",
+              "text": "$\\sin(5x+1)$"
+            },
+            {
+              "id": "f",
+              "text": "$-5\\sin(5x)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "La dérivée de $\\cos(ax+b)$ est $-a\\sin(ax+b)$.",
+          "correction": [
+            "Or : la dérivée de $x\\mapsto\\cos(ax+b)$ est $x\\mapsto-a\\sin(ax+b)$.",
+            "On a : $a=5$ et $b=1$.",
+            "Donc : $\\boxed{f'(x)=-5\\sin(5x+1)}$"
+          ],
+          "misconceptions": {
+            "b": "Le signe est faux : la dérivée du cosinus fait apparaître un signe moins, celle du sinus non.",
+            "c": "Tu as oublié le facteur $a=5$ venant de la dérivée de $5x+1$.",
+            "d": "La dérivée du cosinus est un SINUS, pas un cosinus.",
+            "e": "Deux erreurs : il manque le signe moins et le facteur $5$.",
+            "f": "Le contenu de la parenthèse ne change pas : il reste $5x+1$, pas $5x$."
+          },
+          "verify": "simplify(diff(cos(5*x + 1), x) + 5*sin(5*x + 1)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
     },
     {
       "id": "d4-2",
       "number": 2,
       "title": "Somme, produit, quotient",
-      "exercises": []
+      "exercises": [
+        {
+          "id": "d4-2-q1",
+          "capacites": [
+            "1bac.derivation.c3",
+            "1bac.derivation.c4"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f(x)=4x^{3}-2x^{2}+7x-9$. Déterminer $f'(x)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$12x^{2}-2x+7$"
+            },
+            {
+              "id": "b",
+              "text": "$4x^{2}-2x+7$"
+            },
+            {
+              "id": "c",
+              "text": "$12x^{2}-4x+7-9$"
+            },
+            {
+              "id": "d",
+              "text": "$3x^{2}-2x+7$"
+            },
+            {
+              "id": "e",
+              "text": "$12x^{2}-4x+7$"
+            },
+            {
+              "id": "f",
+              "text": "$12x^{2}-4x-9$"
+            }
+          ],
+          "answer": "e",
+          "hint": "On dérive terme à terme ; la dérivée d'une constante est nulle.",
+          "correction": [
+            "Or : $(u+v)'=u'+v'$ et $(\\alpha u)'=\\alpha u'$.",
+            "On a : la dérivée de $4x^{3}$ est $12x^{2}$, celle de $-2x^{2}$ est $-4x$, celle de $7x$ est $7$, celle de $-9$ est $0$.",
+            "Donc : $\\boxed{f'(x)=12x^{2}-4x+7}$"
+          ],
+          "misconceptions": {
+            "f": "Tu as gardé la constante $-9$ : la dérivée d'une constante est NULLE, et tu as aussi perdu le terme $7$.",
+            "a": "La dérivée de $-2x^{2}$ est $-4x$, pas $-2x$ : il faut multiplier par l'exposant $2$.",
+            "b": "Deux erreurs : la dérivée de $4x^{3}$ est $12x^{2}$ et non $4x^{2}$, et celle de $-2x^{2}$ est $-4x$ et non $-2x$.",
+            "c": "Tu as gardé le $-9$ : la dérivée d'une constante vaut $0$, elle disparaît.",
+            "d": "Deux erreurs : $4x^{3}$ se dérive en $3\\times4x^{2}=12x^{2}$, et $-2x^{2}$ se dérive en $-4x$, pas en $-2x$."
+          },
+          "verify": "simplify(diff(4*x**3 - 2*x**2 + 7*x - 9, x) - (12*x**2 - 4*x + 7)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d4-2-q2",
+          "capacites": [
+            "1bac.derivation.c3",
+            "1bac.derivation.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=(2x+1)(x^{2}-3)$. Déterminer $f'(x)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$4x$"
+            },
+            {
+              "id": "b",
+              "text": "$2x^{2}-6$"
+            },
+            {
+              "id": "c",
+              "text": "$6x^{2}+2x+6$"
+            },
+            {
+              "id": "d",
+              "text": "$4x^{2}+2x$"
+            },
+            {
+              "id": "e",
+              "text": "$6x^{2}-2x-6$"
+            },
+            {
+              "id": "f",
+              "text": "$6x^{2}+2x-6$"
+            }
+          ],
+          "answer": "f",
+          "hint": "$(uv)'=u'v+uv'$ avec $u=2x+1$ et $v=x^{2}-3$.",
+          "correction": [
+            "On pose : $u(x)=2x+1$ et $v(x)=x^{2}-3$, donc $u'(x)=2$ et $v'(x)=2x$.",
+            "Or : $(uv)'=u'v+uv'$.",
+            "Alors : $f'(x)=2(x^{2}-3)+(2x+1)\\times2x=2x^{2}-6+4x^{2}+2x$.",
+            "Donc : $\\boxed{f'(x)=6x^{2}+2x-6}$"
+          ],
+          "misconceptions": {
+            "a": "Tu as multiplié les deux dérivées : $(uv)'\\neq u'v'$. La bonne formule est $u'v+uv'$.",
+            "b": "Tu n'as dérivé que le premier facteur : il faut aussi le terme $uv'$.",
+            "c": "Erreur de signe : $2\\times(-3)=-6$, donc le terme constant est $-6$.",
+            "d": "$4x^{2}+2x$ est le seul terme $uv'$ : tu as oublié $u'v=2(x^{2}-3)$. La formule est la SOMME $u'v+uv'$.",
+            "e": "Erreur de signe sur le terme en $x$ : $(2x+1)\\times2x=4x^{2}+2x$, donc $+2x$."
+          },
+          "verify": "simplify(diff((2*x + 1)*(x**2 - 3), x) - (6*x**2 + 2*x - 6)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d4-2-q3",
+          "capacites": [
+            "1bac.derivation.c3",
+            "1bac.derivation.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=\\dfrac{3x-1}{x+2}$. Déterminer $f'(x)$ sur $]-2;+\\infty[$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{7}{(x+2)^{2}}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{3}{(x+2)^{2}}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{-7}{(x+2)^{2}}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{5}{(x+2)^{2}}$"
+            },
+            {
+              "id": "e",
+              "text": "$3$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{7}{x+2}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^{2}}$ : ici $3(x+2)-(3x-1)\\times1=7$.",
+          "correction": [
+            "On pose : $u(x)=3x-1$ et $v(x)=x+2$, donc $u'(x)=3$ et $v'(x)=1$.",
+            "Or : $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^{2}}$.",
+            "Alors : $f'(x)=\\dfrac{3(x+2)-(3x-1)}{(x+2)^{2}}=\\dfrac{3x+6-3x+1}{(x+2)^{2}}$.",
+            "Donc : $\\boxed{f'(x)=\\dfrac{7}{(x+2)^{2}}}$"
+          ],
+          "misconceptions": {
+            "b": "Tu n'as gardé que $u'=3$ au numérateur : il faut $u'v-uv'=3(x+2)-(3x-1)=7$.",
+            "c": "Erreur de signe : $-(3x-1)=-3x+1$, donc le numérateur vaut $+7$. La fonction est d'ailleurs croissante.",
+            "d": "Erreur de calcul : $3\\times2-(-1)=6+1=7$, et non $5$.",
+            "e": "Tu as dérivé seulement le numérateur : un quotient ne se dérive pas terme à terme.",
+            "f": "Le dénominateur doit être $v^{2}=(x+2)^{2}$, au carré, pas $v$."
+          },
+          "verify": "simplify(diff((3*x - 1)/(x + 2), x) - 7/(x + 2)**2) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d4-2-q4",
+          "capacites": [
+            "1bac.derivation.c3",
+            "1bac.derivation.c4"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f(x)=x^{2}\\sin x$. Déterminer $f'(x)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2x\\cos x+x^{2}\\sin x$"
+            },
+            {
+              "id": "b",
+              "text": "$2x\\sin x+x^{2}\\cos x$"
+            },
+            {
+              "id": "c",
+              "text": "$2x\\cos x$"
+            },
+            {
+              "id": "d",
+              "text": "$2x\\sin x-x^{2}\\cos x$"
+            },
+            {
+              "id": "e",
+              "text": "$x^{2}\\cos x$"
+            },
+            {
+              "id": "f",
+              "text": "$2x\\sin x+x^{2}\\sin x$"
+            }
+          ],
+          "answer": "b",
+          "hint": "$(uv)'=u'v+uv'$ avec $u=x^{2}$ et $v=\\sin x$.",
+          "correction": [
+            "On pose : $u(x)=x^{2}$ et $v(x)=\\sin x$, donc $u'(x)=2x$ et $v'(x)=\\cos x$.",
+            "Or : $(uv)'=u'v+uv'$.",
+            "Donc : $\\boxed{f'(x)=2x\\sin x+x^{2}\\cos x}$"
+          ],
+          "misconceptions": {
+            "c": "Tu as multiplié les deux dérivées : $(uv)'\\neq u'v'$.",
+            "d": "Le signe est faux : la formule du produit est une SOMME, $u'v+uv'$. (Le signe moins apparaît dans la formule du quotient.)",
+            "e": "Tu n'as gardé que le terme $uv'$ : il manque $u'v=2x\\sin x$.",
+            "f": "La dérivée de $\\sin x$ est $\\cos x$, pas $\\sin x$ : le second terme est $x^{2}\\cos x$.",
+            "a": "Tu as échangé les dérivées : c'est $u'=2x$ qui multiplie $\\sin x$, et $u=x^{2}$ qui multiplie $\\cos x$."
+          },
+          "verify": "simplify(diff(x**2*sin(x), x) - (2*x*sin(x) + x**2*cos(x))) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
     },
     {
       "id": "d4-3",
       "number": 3,
       "title": "$\\sqrt{u}$, $u^{n}$ et $u(ax+b)$",
-      "exercises": [],
-      "problems": []
+      "exercises": [
+        {
+          "id": "d4-3-q1",
+          "capacites": [
+            "1bac.derivation.c3",
+            "1bac.derivation.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=\\sqrt{x^{2}+1}$. Déterminer $f'(x)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{1}{2\\sqrt{x^{2}+1}}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{2x}{\\sqrt{x^{2}+1}}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{x}{2\\sqrt{x^{2}+1}}$"
+            },
+            {
+              "id": "d",
+              "text": "$2x\\sqrt{x^{2}+1}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{1}{\\sqrt{x^{2}+1}}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{x}{\\sqrt{x^{2}+1}}$"
+            }
+          ],
+          "answer": "f",
+          "hint": "$(\\sqrt{u})'=\\dfrac{u'}{2\\sqrt{u}}$ avec $u=x^{2}+1$, donc $u'=2x$.",
+          "correction": [
+            "On pose : $u(x)=x^{2}+1$, donc $u'(x)=2x$, et $u(x)>0$ sur $\\mathbb{R}$.",
+            "Or : $\\left(\\sqrt{u}\\right)'=\\dfrac{u'}{2\\sqrt{u}}$.",
+            "Alors : $f'(x)=\\dfrac{2x}{2\\sqrt{x^{2}+1}}$.",
+            "Donc : $\\boxed{f'(x)=\\dfrac{x}{\\sqrt{x^{2}+1}}}$"
+          ],
+          "misconceptions": {
+            "a": "Tu as oublié $u'=2x$ au numérateur : la formule est $\\dfrac{u'}{2\\sqrt{u}}$, pas $\\dfrac{1}{2\\sqrt{u}}$.",
+            "b": "Tu as oublié le $2$ du DÉNOMINATEUR : la formule est $\\dfrac{u'}{2\\sqrt{u}}$, et $\\dfrac{2x}{2\\sqrt{u}}=\\dfrac{x}{\\sqrt{u}}$.",
+            "c": "Tu as mis $u'=x$ au lieu de $2x$ : la dérivée de $x^{2}+1$ est $2x$, et après simplification il reste $\\dfrac{x}{\\sqrt{u}}$.",
+            "d": "Tu as multiplié par $\\sqrt{u}$ au lieu de diviser : la racine reste au DÉNOMINATEUR.",
+            "e": "Il manque le facteur $x$ au numérateur, qui vient de $u'=2x$."
+          },
+          "verify": "simplify(diff(sqrt(x**2 + 1), x) - x/sqrt(x**2 + 1)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d4-3-q2",
+          "capacites": [
+            "1bac.derivation.c3",
+            "1bac.derivation.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=(3x-4)^{5}$. Déterminer $f'(x)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$15(3x-4)^{4}$"
+            },
+            {
+              "id": "b",
+              "text": "$5(3x-4)^{4}$"
+            },
+            {
+              "id": "c",
+              "text": "$3(3x-4)^{4}$"
+            },
+            {
+              "id": "d",
+              "text": "$15(3x-4)^{5}$"
+            },
+            {
+              "id": "e",
+              "text": "$5(3x-4)^{6}$"
+            },
+            {
+              "id": "f",
+              "text": "$15x(3x-4)^{4}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$(u^{n})'=nu'u^{n-1}$ avec $u=3x-4$ et $u'=3$.",
+          "correction": [
+            "On pose : $u(x)=3x-4$, donc $u'(x)=3$, et $n=5$.",
+            "Or : $\\left(u^{n}\\right)'=nu'u^{n-1}$.",
+            "Alors : $f'(x)=5\\times3\\times(3x-4)^{4}$.",
+            "Donc : $\\boxed{f'(x)=15(3x-4)^{4}}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as oublié le facteur $u'=3$ : la formule est $nu'u^{n-1}$, donc le coefficient vaut $5\\times3=15$.",
+            "c": "Tu as oublié le facteur $n=5$ : le coefficient vaut $5\\times3=15$.",
+            "d": "L'exposant doit baisser d'une unité : on passe de $5$ à $4$.",
+            "e": "L'exposant doit BAISSER, pas augmenter : $u^{n-1}=u^{4}$.",
+            "f": "Il n'y a pas de $x$ en facteur : $u'=3$ est une constante, pas $3x$."
+          },
+          "verify": "simplify(diff((3*x - 4)**5, x) - 15*(3*x - 4)**4) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d4-3-q3",
+          "capacites": [
+            "1bac.derivation.c3",
+            "1bac.derivation.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=\\dfrac{1}{(x^{2}+3)^{2}}$. Déterminer $f'(x)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{-4x}{(x^{2}+3)^{2}}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{-4x}{(x^{2}+3)^{3}}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{4x}{(x^{2}+3)^{3}}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{-2x}{(x^{2}+3)^{3}}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{-4x}{(x^{2}+3)^{4}}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{-1}{(x^{2}+3)^{3}}$"
+            }
+          ],
+          "answer": "b",
+          "hint": "Écris $f=u^{-2}$ avec $u=x^{2}+3$ : $(u^{n})'=nu'u^{n-1}$ vaut aussi pour $n$ entier négatif.",
+          "correction": [
+            "On pose : $u(x)=x^{2}+3$, donc $u'(x)=2x$, et $f=u^{-2}$ avec $n=-2\\in\\mathbb{Z}$.",
+            "Or : $x^{2}+3>0$ sur $\\mathbb{R}$, donc $u$ ne s'annule jamais.",
+            "Or : $\\left(u^{n}\\right)'=nu'u^{n-1}$ vaut aussi pour $n\\leq-1$ quand $u$ ne s'annule pas.",
+            "Alors : $f'(x)=-2\\times2x\\times(x^{2}+3)^{-3}$.",
+            "Donc : $\\boxed{f'(x)=\\dfrac{-4x}{(x^{2}+3)^{3}}}$"
+          ],
+          "misconceptions": {
+            "c": "Le signe est faux : avec $n=-2$, le coefficient $n$ rend la dérivée négative pour $x>0$. La fonction décroît quand $x^{2}+3$ augmente.",
+            "d": "Tu as perdu le facteur $2$ de $u'=2x$ : le coefficient complet est $n\\times2=-2\\times2=-4$.",
+            "e": "L'exposant du dénominateur passe de $2$ à $3$, pas à $4$ : $u^{n-1}=u^{-3}$.",
+            "f": "Il manque $u'=2x$ tout entier : le numérateur vaut $-2\\times2x=-4x$, pas $-1$.",
+            "a": "L'exposant du dénominateur doit augmenter d'une unité : $u^{-3}$, donc $(x^{2}+3)^{3}$."
+          },
+          "verify": "simplify(diff((x**2 + 3)**(-2), x) + 4*x/(x**2 + 3)**3) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d4-3-q4",
+          "capacites": [
+            "1bac.derivation.c3",
+            "1bac.derivation.c4"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f(x)=\\sqrt{\\sin x}$ sur $]0;\\pi[$. Déterminer $f'(x)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2\\cos x\\sqrt{\\sin x}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{\\sin x}{2\\sqrt{\\cos x}}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{\\cos x}{2\\sqrt{\\sin x}}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{1}{2\\sqrt{\\sin x}}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{\\cos x}{\\sqrt{\\sin x}}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{-\\cos x}{2\\sqrt{\\sin x}}$"
+            }
+          ],
+          "answer": "c",
+          "hint": "$(\\sqrt{u})'=\\dfrac{u'}{2\\sqrt{u}}$ avec $u=\\sin x$, donc $u'=\\cos x$.",
+          "correction": [
+            "On pose : $u(x)=\\sin x$, donc $u'(x)=\\cos x$, et $u(x)>0$ sur $]0;\\pi[$.",
+            "Or : $\\left(\\sqrt{u}\\right)'=\\dfrac{u'}{2\\sqrt{u}}$.",
+            "Donc : $\\boxed{f'(x)=\\dfrac{\\cos x}{2\\sqrt{\\sin x}}}$"
+          ],
+          "misconceptions": {
+            "d": "Tu as oublié $u'=\\cos x$ au numérateur.",
+            "e": "Tu as oublié le $2$ au dénominateur : la formule est $\\dfrac{u'}{2\\sqrt{u}}$.",
+            "f": "Il n'y a pas de signe moins : la dérivée de $\\sin x$ est $+\\cos x$. (Sur $\\left]0;\\frac{\\pi}{2}\\right[$, $f$ est d'ailleurs croissante.)",
+            "a": "Tu as multiplié par $\\sqrt{u}$ au lieu de diviser : la racine reste au dénominateur.",
+            "b": "Tu as échangé $\\sin$ et $\\cos$ : c'est $\\sin x$ qui est sous la racine, et $\\cos x$ au numérateur."
+          },
+          "verify": "simplify(diff(sqrt(sin(x)), x) - cos(x)/(2*sqrt(sin(x)))) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d4-3-m1",
+          "capacites": [
+            "1bac.derivation.c3",
+            "1bac.derivation.c4"
+          ],
+          "title": "Méthode : dériver une fonction qui mélange plusieurs règles",
+          "statement": "Soit $f$ la fonction définie sur $]0;+\\infty[$ par $f(x)=\\dfrac{x^{2}+1}{\\sqrt{x}}$.\n1) Écrire $f$ comme un quotient $\\dfrac{u}{v}$ et donner $u'$ et $v'$.\n2) En déduire $f'(x)$ et simplifier le résultat.\n3) Résoudre $f'(x)=0$ sur $]0;+\\infty[$.",
+          "method": [
+            "Repère la structure globale : ici un QUOTIENT, donc la formule $\\left(\\frac{u}{v}\\right)'=\\frac{u'v-uv'}{v^{2}}$.",
+            "Note $u$, $v$, puis $u'$ et $v'$ séparément avant de remplacer : c'est ce qui évite les erreurs de signe.",
+            "Remplace, puis multiplie le haut et le bas par $2\\sqrt{x}$ pour faire disparaître la fraction du numérateur.",
+            "Pour résoudre $f'(x)=0$, souviens-toi qu'un quotient est nul si et seulement si son NUMÉRATEUR est nul (le dénominateur ne s'annulant pas)."
+          ],
+          "correction": [
+            "1) On pose : $u(x)=x^{2}+1$ et $v(x)=\\sqrt{x}$ sur $]0;+\\infty[$.",
+            "On a : $u'(x)=2x$ et $v'(x)=\\dfrac{1}{2\\sqrt{x}}$.",
+            "2) Or : $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^{2}}$.",
+            "Alors : $f'(x)=\\dfrac{2x\\sqrt{x}-(x^{2}+1)\\times\\frac{1}{2\\sqrt{x}}}{x}$.",
+            "Alors : $f'(x)=\\dfrac{4x\\times x-(x^{2}+1)}{2x\\sqrt{x}}$ $\\{$on multiplie le haut et le bas par $2\\sqrt{x}\\}$.",
+            "D'où : $f'(x)=\\dfrac{3x^{2}-1}{2x\\sqrt{x}}$ pour tout $x\\in\\;]0;+\\infty[$.",
+            "3) Or : pour $x>0$, $2x\\sqrt{x}>0$.",
+            "Alors : $f'(x)=0\\iff3x^{2}-1=0\\iff x^{2}=\\dfrac13\\iff x=\\dfrac{1}{\\sqrt3}$ ou $x=-\\dfrac{1}{\\sqrt3}$.",
+            "Or : $x>0$, donc $-\\dfrac{1}{\\sqrt3}$ est rejeté.",
+            "Donc : $\\boxed{S=\\left\\{\\dfrac{1}{\\sqrt3}\\right\\}}$"
+          ],
+          "verify": "simplify(diff((x**2 + 1)/sqrt(x), x) - (3*x**2 - 1)/(2*x*sqrt(x))) == 0 and solveset(Eq(3*x**2 - 1, 0), x, Interval.open(0, oo)) == FiniteSet(1/sqrt(3))",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
     }
   ]
 }

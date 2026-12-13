@@ -25,20 +25,699 @@
       "id": "d5-1",
       "number": 1,
       "title": "Reconnaître un taux de variation",
-      "exercises": []
+      "exercises": [
+        {
+          "id": "d5-1-q1",
+          "capacites": [
+            "1bac.derivation.c9"
+          ],
+          "difficulty": "easy",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to2}\\dfrac{x^{3}-8}{x-2}$ en reconnaissant un taux de variation.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$4$"
+            },
+            {
+              "id": "b",
+              "text": "$6$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$3$"
+            },
+            {
+              "id": "e",
+              "text": "$12$"
+            },
+            {
+              "id": "f",
+              "text": "$8$"
+            }
+          ],
+          "answer": "e",
+          "hint": "C'est le taux de variation de $f(x)=x^{3}$ en $a=2$ : la limite vaut $f'(2)$.",
+          "correction": [
+            "On pose : $f(x)=x^{3}$ et $a=2$, donc $f(2)=8$.",
+            "On a : $\\dfrac{x^{3}-8}{x-2}=\\dfrac{f(x)-f(2)}{x-2}$, c'est le taux de variation de $f$ en $2$.",
+            "Or : $f$ est dérivable sur $\\mathbb{R}$ et $f'(x)=3x^{2}$, donc $f'(2)=12$.",
+            "Donc : $\\boxed{\\lim_{x\\to2}\\dfrac{x^{3}-8}{x-2}=12}$"
+          ],
+          "misconceptions": {
+            "f": "$8$ est la valeur de $f(2)=2^{3}$, pas celle de $f'(2)$.",
+            "a": "$4$ est la valeur de $2^{2}$ : il manque le facteur $3$ de la formule $f'(x)=3x^{2}$.",
+            "b": "$6$ serait $3\\times2$ : or il faut $3\\times2^{2}=12$, avec le carré.",
+            "c": "La limite n'est pas nulle : $\\frac00$ est une forme indéterminée, qu'il faut lever. Ici elle vaut $12$.",
+            "d": "$3$ est l'exposant de $x^{3}$ ; le nombre dérivé en $2$ vaut $3\\times2^{2}=12$."
+          },
+          "verify": "limit((x**3 - 8)/(x - 2), x, 2) == 12 and diff(x**3, x).subs(x, 2) == 12",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d5-1-q2",
+          "capacites": [
+            "1bac.derivation.c9"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to1}\\dfrac{\\sqrt{x}-1}{x-1}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$1$"
+            },
+            {
+              "id": "b",
+              "text": "$2$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac14$"
+            },
+            {
+              "id": "e",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac12$"
+            }
+          ],
+          "answer": "f",
+          "hint": "Taux de variation de $f(x)=\\sqrt{x}$ en $a=1$ : la limite vaut $f'(1)=\\dfrac{1}{2\\sqrt1}$.",
+          "correction": [
+            "On pose : $f(x)=\\sqrt{x}$ et $a=1$, donc $f(1)=1$.",
+            "On a : $\\dfrac{\\sqrt{x}-1}{x-1}=\\dfrac{f(x)-f(1)}{x-1}$.",
+            "Or : $f$ est dérivable sur $]0;+\\infty[$ et $f'(x)=\\dfrac{1}{2\\sqrt{x}}$, donc $f'(1)=\\dfrac12$.",
+            "Donc : $\\boxed{\\lim_{x\\to1}\\dfrac{\\sqrt{x}-1}{x-1}=\\dfrac12}$"
+          ],
+          "misconceptions": {
+            "a": "$1$ est la valeur de $f(1)=\\sqrt1$, pas celle de $f'(1)$. Le $2$ du dénominateur de $\\frac{1}{2\\sqrt{x}}$ ne disparaît pas.",
+            "b": "Tu as inversé : la limite vaut $\\dfrac{1}{2\\sqrt1}=\\dfrac12$, pas $2$.",
+            "c": "La limite n'est pas nulle : c'est une forme indéterminée $\\frac00$ qu'il faut lever, et elle vaut $\\frac12$.",
+            "d": "$\\dfrac14$ serait $f'(4)$, pas $f'(1)$ : ici $a=1$.",
+            "e": "La limite est finie : le numérateur et le dénominateur s'annulent tous les deux en $1$, ce qui permet une simplification."
+          },
+          "verify": "limit((sqrt(x) - 1)/(x - 1), x, 1) == Rational(1, 2) and diff(sqrt(x), x).subs(x, 1) == Rational(1, 2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d5-1-q3",
+          "capacites": [
+            "1bac.derivation.c9"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{h\\to0}\\dfrac{\\cos\\!\\left(\\frac{\\pi}{3}+h\\right)-\\frac12}{h}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\dfrac{\\sqrt3}{2}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{\\sqrt3}{2}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "d",
+              "text": "$-\\dfrac12$"
+            },
+            {
+              "id": "e",
+              "text": "$0$"
+            },
+            {
+              "id": "f",
+              "text": "$1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "C'est $f'\\!\\left(\\frac{\\pi}{3}\\right)$ avec $f=\\cos$, et $\\cos'=-\\sin$.",
+          "correction": [
+            "On pose : $f(x)=\\cos x$ et $a=\\dfrac{\\pi}{3}$, donc $f\\!\\left(\\dfrac{\\pi}{3}\\right)=\\dfrac12$.",
+            "On a : $\\dfrac{\\cos\\!\\left(\\frac{\\pi}{3}+h\\right)-\\frac12}{h}=\\dfrac{f\\!\\left(\\frac{\\pi}{3}+h\\right)-f\\!\\left(\\frac{\\pi}{3}\\right)}{h}$.",
+            "Or : $f'(x)=-\\sin x$, donc $f'\\!\\left(\\dfrac{\\pi}{3}\\right)=-\\dfrac{\\sqrt3}{2}$.",
+            "Donc : $\\boxed{\\lim_{h\\to0}\\dfrac{\\cos\\!\\left(\\frac{\\pi}{3}+h\\right)-\\frac12}{h}=-\\dfrac{\\sqrt3}{2}}$"
+          ],
+          "misconceptions": {
+            "b": "Le signe est faux : la dérivée du cosinus est $-\\sin$, donc $f'\\!\\left(\\frac{\\pi}{3}\\right)=-\\sin\\frac{\\pi}{3}=-\\frac{\\sqrt3}{2}$.",
+            "c": "$\\dfrac12$ est la valeur de $\\cos\\frac{\\pi}{3}$, pas celle de sa dérivée.",
+            "d": "$-\\dfrac12$ serait $-\\cos\\frac{\\pi}{3}$ : or la dérivée fait apparaître un SINUS, et $\\sin\\frac{\\pi}{3}=\\frac{\\sqrt3}{2}$.",
+            "e": "La limite n'est pas nulle : $\\sin\\frac{\\pi}{3}\\neq0$, donc la tangente n'est pas horizontale en ce point.",
+            "f": "$1$ serait $\\lim_{h\\to0}\\frac{\\sin h}{h}$, une autre limite du cours : ici il s'agit de $\\cos'\\!\\left(\\frac{\\pi}{3}\\right)$."
+          },
+          "verify": "limit((cos(pi/3 + y) - Rational(1,2))/y, y, 0) == -sqrt(3)/2",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d5-1-q4",
+          "capacites": [
+            "1bac.derivation.c9"
+          ],
+          "difficulty": "hard",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to4}\\dfrac{\\sqrt{x}-2}{x^{2}-16}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{1}{32}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{1}{4}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{1}{8}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{1}{16}$"
+            },
+            {
+              "id": "f",
+              "text": "$0$"
+            }
+          ],
+          "answer": "b",
+          "hint": "Écris le quotient comme $\\dfrac{\\sqrt{x}-2}{x-4}\\times\\dfrac{1}{x+4}$ : le premier facteur est un taux de variation.",
+          "correction": [
+            "On a : pour $x\\neq4$, $\\dfrac{\\sqrt{x}-2}{x^{2}-16}=\\dfrac{\\sqrt{x}-2}{x-4}\\times\\dfrac{1}{x+4}$.",
+            "Or : $\\dfrac{\\sqrt{x}-2}{x-4}$ est le taux de variation de $x\\mapsto\\sqrt{x}$ en $4$.",
+            "Alors : $\\displaystyle\\lim_{x\\to4}\\dfrac{\\sqrt{x}-2}{x-4}=\\dfrac{1}{2\\sqrt4}=\\dfrac14$ et $\\displaystyle\\lim_{x\\to4}\\dfrac{1}{x+4}=\\dfrac18$.",
+            "Donc : $\\boxed{\\lim_{x\\to4}\\dfrac{\\sqrt{x}-2}{x^{2}-16}=\\dfrac14\\times\\dfrac18=\\dfrac{1}{32}}$"
+          ],
+          "misconceptions": {
+            "c": "$\\dfrac14$ est seulement la limite du premier facteur : il reste à multiplier par $\\dfrac{1}{x+4}\\to\\dfrac18$.",
+            "d": "$\\dfrac18$ est seulement la limite du second facteur : il reste à multiplier par $\\dfrac14$.",
+            "e": "$\\dfrac{1}{16}$ serait $\\dfrac14\\times\\dfrac14$ : or le second facteur tend vers $\\dfrac{1}{4+4}=\\dfrac18$.",
+            "f": "La limite n'est pas nulle : la forme indéterminée $\\frac00$ se lève en faisant apparaître un taux de variation.",
+            "a": "La limite est finie : $x^{2}-16=(x-4)(x+4)$ contient le facteur $x-4$ qui se simplifie avec le numérateur."
+          },
+          "verify": "limit((sqrt(x) - 2)/(x**2 - 16), x, 4) == Rational(1, 32)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
     },
     {
       "id": "d5-2",
       "number": 2,
       "title": "Limites trigonométriques par la dérivée",
-      "exercises": []
+      "exercises": [
+        {
+          "id": "d5-2-q1",
+          "capacites": [
+            "1bac.derivation.c9"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to0}\\dfrac{\\tan x}{x}$ en reconnaissant un taux de variation.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$0$"
+            },
+            {
+              "id": "b",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "d",
+              "text": "$2$"
+            },
+            {
+              "id": "e",
+              "text": "la limite n'existe pas"
+            },
+            {
+              "id": "f",
+              "text": "$1$"
+            }
+          ],
+          "answer": "f",
+          "hint": "C'est $f'(0)$ avec $f=\\tan$, et $\\tan'x=1+\\tan^{2}x$, donc $\\tan'(0)=1$.",
+          "correction": [
+            "On pose : $f(x)=\\tan x$ et $a=0$, donc $f(0)=0$.",
+            "On a : $\\dfrac{\\tan x}{x}=\\dfrac{f(x)-f(0)}{x-0}$.",
+            "Or : $f'(x)=1+\\tan^{2}x$, donc $f'(0)=1+0=1$.",
+            "Donc : $\\boxed{\\lim_{x\\to0}\\dfrac{\\tan x}{x}=1}$"
+          ],
+          "misconceptions": {
+            "a": "La limite n'est pas nulle : le numérateur et le dénominateur tendent tous deux vers $0$, c'est une forme indéterminée qui vaut ici $1$.",
+            "b": "La limite est finie : $\\tan x$ et $x$ tendent vers $0$ à la même vitesse au voisinage de $0$.",
+            "c": "$\\dfrac12$ est la limite de $\\dfrac{1-\\cos x}{x^{2}}$, une autre limite du cours.",
+            "d": "$2$ ne correspond à rien ici : $\\tan'(0)=1+\\tan^{2}0=1$.",
+            "e": "La limite existe bien : c'est le nombre dérivé de $\\tan$ en $0$."
+          },
+          "verify": "limit(tan(x)/x, x, 0) == 1 and diff(tan(x), x).subs(x, 0) == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d5-2-q2",
+          "capacites": [
+            "1bac.derivation.c9"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to\\frac{\\pi}{4}}\\dfrac{\\sin x-\\frac{\\sqrt2}{2}}{x-\\frac{\\pi}{4}}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{\\sqrt2}{2}$"
+            },
+            {
+              "id": "b",
+              "text": "$-\\dfrac{\\sqrt2}{2}$"
+            },
+            {
+              "id": "c",
+              "text": "$1$"
+            },
+            {
+              "id": "d",
+              "text": "$0$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "f",
+              "text": "$\\sqrt2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "C'est $\\sin'\\!\\left(\\frac{\\pi}{4}\\right)=\\cos\\frac{\\pi}{4}$.",
+          "correction": [
+            "On pose : $f(x)=\\sin x$ et $a=\\dfrac{\\pi}{4}$, donc $f\\!\\left(\\dfrac{\\pi}{4}\\right)=\\dfrac{\\sqrt2}{2}$.",
+            "On a : le quotient proposé est le taux de variation de $f$ en $\\dfrac{\\pi}{4}$.",
+            "Or : $f'(x)=\\cos x$, donc $f'\\!\\left(\\dfrac{\\pi}{4}\\right)=\\cos\\dfrac{\\pi}{4}=\\dfrac{\\sqrt2}{2}$.",
+            "Donc : $\\boxed{\\lim_{x\\to\\frac{\\pi}{4}}\\dfrac{\\sin x-\\frac{\\sqrt2}{2}}{x-\\frac{\\pi}{4}}=\\dfrac{\\sqrt2}{2}}$"
+          ],
+          "misconceptions": {
+            "b": "Il n'y a pas de signe moins : c'est la dérivée du COSINUS qui en fait apparaître un, pas celle du sinus.",
+            "c": "$1$ serait $\\cos0$ : or ici on évalue le cosinus en $\\dfrac{\\pi}{4}$, ce qui donne $\\dfrac{\\sqrt2}{2}$.",
+            "d": "La limite n'est pas nulle : $\\cos\\dfrac{\\pi}{4}\\neq0$, donc la tangente n'est pas horizontale en ce point.",
+            "e": "$\\dfrac12$ n'est pas $\\cos\\dfrac{\\pi}{4}$ : $\\cos\\dfrac{\\pi}{4}=\\dfrac{\\sqrt2}{2}$, et $\\dfrac12=\\cos\\dfrac{\\pi}{3}$.",
+            "f": "$\\sqrt2$ est le double de la bonne valeur : $\\cos\\dfrac{\\pi}{4}=\\dfrac{\\sqrt2}{2}$."
+          },
+          "verify": "limit((sin(x) - sqrt(2)/2)/(x - pi/4), x, pi/4) == sqrt(2)/2",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d5-2-q3",
+          "capacites": [
+            "1bac.derivation.c9"
+          ],
+          "difficulty": "hard",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to0}\\dfrac{\\sin(2x)}{\\tan(5x)}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{1}{10}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac25$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac52$"
+            },
+            {
+              "id": "d",
+              "text": "$1$"
+            },
+            {
+              "id": "e",
+              "text": "$10$"
+            },
+            {
+              "id": "f",
+              "text": "$0$"
+            }
+          ],
+          "answer": "b",
+          "hint": "Divise le haut et le bas par $x$ : $\\dfrac{\\sin(2x)}{x}\\to2$ et $\\dfrac{\\tan(5x)}{x}\\to5$.",
+          "correction": [
+            "Soit $x$ voisin de $0$, $x\\neq0$.",
+            "On a : $\\dfrac{\\sin(2x)}{\\tan(5x)}=\\dfrac{\\;\\frac{\\sin(2x)}{x}\\;}{\\;\\frac{\\tan(5x)}{x}\\;}$.",
+            "Or : $\\displaystyle\\lim_{x\\to0}\\dfrac{\\sin(2x)}{x}=2$ et $\\displaystyle\\lim_{x\\to0}\\dfrac{\\tan(5x)}{x}=5$.",
+            "Donc : $\\boxed{\\lim_{x\\to0}\\dfrac{\\sin(2x)}{\\tan(5x)}=\\dfrac25}$"
+          ],
+          "misconceptions": {
+            "c": "Tu as inversé le quotient : c'est $\\sin(2x)$ qui est en haut, donc la limite est $\\dfrac25$.",
+            "d": "$1$ serait la limite si les deux coefficients étaient égaux ; ici ils valent $2$ et $5$.",
+            "e": "$10$ est le produit $2\\times5$ : or il faut en faire le QUOTIENT, soit $\\dfrac25$.",
+            "f": "La limite n'est pas nulle : les deux termes tendent vers $0$ à des vitesses proportionnelles, et le rapport tend vers $\\frac25$.",
+            "a": "$\\dfrac{1}{10}$ correspondrait à $\\dfrac{1}{2\\times5}$ : or la limite est le quotient $\\dfrac25$, pas l'inverse du produit."
+          },
+          "verify": "limit(sin(2*x)/tan(5*x), x, 0) == Rational(2, 5)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d5-2-q4",
+          "capacites": [
+            "1bac.derivation.c9"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f(x)=x^{3}-2x$. Déterminer $\\displaystyle\\lim_{h\\to0}\\dfrac{f(1+h)-f(1-h)}{h}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-2$"
+            },
+            {
+              "id": "b",
+              "text": "$-1$"
+            },
+            {
+              "id": "c",
+              "text": "$2$"
+            },
+            {
+              "id": "d",
+              "text": "$1$"
+            },
+            {
+              "id": "e",
+              "text": "$0$"
+            },
+            {
+              "id": "f",
+              "text": "$4$"
+            }
+          ],
+          "answer": "c",
+          "hint": "Écris le quotient comme $\\dfrac{f(1+h)-f(1)}{h}+\\dfrac{f(1)-f(1-h)}{h}$ : les deux tendent vers $f'(1)$.",
+          "correction": [
+            "Soit $h\\neq0$.",
+            "On a : $\\dfrac{f(1+h)-f(1-h)}{h}=\\dfrac{f(1+h)-f(1)}{h}+\\dfrac{f(1)-f(1-h)}{h}$.",
+            "Or : $\\displaystyle\\lim_{h\\to0}\\dfrac{f(1+h)-f(1)}{h}=f'(1)$ et $\\displaystyle\\lim_{h\\to0}\\dfrac{f(1)-f(1-h)}{h}=f'(1)$ $\\{$on pose $h'=-h\\}$.",
+            "On a : $f'(x)=3x^{2}-2$, donc $f'(1)=1$.",
+            "Donc : $\\boxed{\\lim_{h\\to0}\\dfrac{f(1+h)-f(1-h)}{h}=2f'(1)=2}$"
+          ],
+          "misconceptions": {
+            "d": "$1$ est la valeur de $f'(1)$ : or la limite vaut $2f'(1)$, car l'écart entre $1-h$ et $1+h$ est de $2h$, pas de $h$.",
+            "e": "La limite n'est pas nulle : les deux taux tendent chacun vers $f'(1)=1$.",
+            "f": "$4$ serait $4f'(1)$ : il n'y a que DEUX taux de variation, donc le facteur est $2$.",
+            "a": "Le signe est faux : les deux taux tendent chacun vers $f'(1)=1$ et ils s'AJOUTENT, donc la limite vaut $+2$.",
+            "b": "$-1$ est l'opposé de $f'(1)$ : les deux taux tendent tous deux vers $+1$."
+          },
+          "verify": "limit((((1 + y)**3 - 2*(1 + y)) - ((1 - y)**3 - 2*(1 - y)))/y, y, 0) == 2 and diff(x**3 - 2*x, x).subs(x, 1) == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
     },
     {
       "id": "d5-3",
       "number": 3,
       "title": "Dérivées successives",
-      "exercises": [],
-      "problems": []
+      "exercises": [
+        {
+          "id": "d5-3-q1",
+          "capacites": [
+            "1bac.derivation.c9"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f(x)=x^{4}$. Déterminer $f''(x)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$12x^{2}$"
+            },
+            {
+              "id": "b",
+              "text": "$4x^{3}$"
+            },
+            {
+              "id": "c",
+              "text": "$12x^{3}$"
+            },
+            {
+              "id": "d",
+              "text": "$24x$"
+            },
+            {
+              "id": "e",
+              "text": "$x^{2}$"
+            },
+            {
+              "id": "f",
+              "text": "$16x^{2}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "On dérive deux fois : $f'(x)=4x^{3}$, puis on dérive encore.",
+          "correction": [
+            "On a : $f'(x)=4x^{3}$.",
+            "Alors : $f''(x)=\\left(4x^{3}\\right)'=4\\times3x^{2}$.",
+            "Donc : $\\boxed{f''(x)=12x^{2}}$"
+          ],
+          "misconceptions": {
+            "b": "$4x^{3}$ est la dérivée PREMIÈRE : il faut dériver une seconde fois.",
+            "c": "Tu as gardé l'exposant $3$ : en dérivant $4x^{3}$ l'exposant baisse à $2$.",
+            "d": "$24x$ est la dérivée TROISIÈME, $f'''$ : tu as dérivé une fois de trop.",
+            "e": "Tu as oublié le coefficient : $f''(x)=4\\times3x^{2}=12x^{2}$.",
+            "f": "Tu as multiplié $4$ par $4$ : le second facteur est l'exposant $3$ de $4x^{3}$, donc $4\\times3=12$."
+          },
+          "verify": "simplify(diff(x**4, x, 2) - 12*x**2) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d5-3-q2",
+          "capacites": [
+            "1bac.derivation.c9"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=\\sin x$. Déterminer $f''(x)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\sin^{2}x$"
+            },
+            {
+              "id": "b",
+              "text": "$-\\sin x$"
+            },
+            {
+              "id": "c",
+              "text": "$\\sin x$"
+            },
+            {
+              "id": "d",
+              "text": "$\\cos x$"
+            },
+            {
+              "id": "e",
+              "text": "$-\\cos x$"
+            },
+            {
+              "id": "f",
+              "text": "$0$"
+            }
+          ],
+          "answer": "b",
+          "hint": "$f'=\\cos x$, puis $\\cos'=-\\sin x$.",
+          "correction": [
+            "On a : $f'(x)=\\cos x$.",
+            "Or : la dérivée de $\\cos$ est $-\\sin$.",
+            "Donc : $\\boxed{f''(x)=-\\sin x}$"
+          ],
+          "misconceptions": {
+            "c": "Il manque le signe moins : dériver deux fois le sinus redonne le sinus CHANGÉ de signe.",
+            "d": "$\\cos x$ est la dérivée première : il faut dériver encore une fois.",
+            "e": "$-\\cos x$ est la dérivée TROISIÈME de $\\sin$ : tu as dérivé une fois de trop.",
+            "f": "La dérivée seconde n'est pas nulle : seules les fonctions affines ont une dérivée seconde nulle.",
+            "a": "$-\\sin^{2}x$ est le carré de la réponse : dériver ne met pas au carré."
+          },
+          "verify": "simplify(diff(sin(x), x, 2) + sin(x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d5-3-q3",
+          "capacites": [
+            "1bac.derivation.c9"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=2x^{3}-5x^{2}+x$. Déterminer $f''(1)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$0$"
+            },
+            {
+              "id": "b",
+              "text": "$7$"
+            },
+            {
+              "id": "c",
+              "text": "$2$"
+            },
+            {
+              "id": "d",
+              "text": "$-10$"
+            },
+            {
+              "id": "e",
+              "text": "$12$"
+            },
+            {
+              "id": "f",
+              "text": "$-8$"
+            }
+          ],
+          "answer": "c",
+          "hint": "$f'(x)=6x^{2}-10x+1$, puis $f''(x)=12x-10$.",
+          "correction": [
+            "On a : $f'(x)=6x^{2}-10x+1$.",
+            "Alors : $f''(x)=12x-10$.",
+            "Alors : $f''(1)=12-10$.",
+            "Donc : $\\boxed{f''(1)=2}$"
+          ],
+          "misconceptions": {
+            "d": "$-10$ est la dérivée du seul terme $-10x$ : il manque la dérivée de $6x^{2}$, qui vaut $12x$, soit $12$ en $x=1$.",
+            "e": "$12$ est la valeur de $12x$ en $1$ : il reste à retrancher $10$.",
+            "f": "$-8$ ne correspond à rien ici : $f''(1)=12\\times1-10=2$.",
+            "a": "$f''(1)$ n'est pas nul : $12-10=2$.",
+            "b": "$7$ ne correspond à aucune étape : ici $f'(1)=6-10+1=-3$ et $f''(1)=12-10=2$."
+          },
+          "verify": "diff(2*x**3 - 5*x**2 + x, x, 2).subs(x, 1) == 2",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d5-3-q4",
+          "capacites": [
+            "1bac.derivation.c9"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f(x)=\\cos(3x)$. Déterminer $f''(x)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-9\\sin(3x)$"
+            },
+            {
+              "id": "b",
+              "text": "$-3\\sin(3x)$"
+            },
+            {
+              "id": "c",
+              "text": "$9\\sin(3x)$"
+            },
+            {
+              "id": "d",
+              "text": "$-9\\cos(3x)$"
+            },
+            {
+              "id": "e",
+              "text": "$9\\cos(3x)$"
+            },
+            {
+              "id": "f",
+              "text": "$-3\\cos(3x)$"
+            }
+          ],
+          "answer": "d",
+          "hint": "$f'(x)=-3\\sin(3x)$, puis la dérivée de $\\sin(3x)$ est $3\\cos(3x)$.",
+          "correction": [
+            "On a : $f'(x)=-3\\sin(3x)$ $\\{(\\cos(ax+b))'=-a\\sin(ax+b)\\}$.",
+            "Alors : $f''(x)=-3\\times3\\cos(3x)$ $\\{(\\sin(ax+b))'=a\\cos(ax+b)\\}$.",
+            "Donc : $\\boxed{f''(x)=-9\\cos(3x)}$"
+          ],
+          "misconceptions": {
+            "e": "Le signe est faux : dériver deux fois $\\cos(3x)$ donne $-3\\times3\\cos(3x)=-9\\cos(3x)$, donc un coefficient NÉGATIF.",
+            "f": "Tu n'as appliqué le facteur $3$ qu'une seule fois : chaque dérivation fait apparaître un facteur $3$, d'où $3\\times3=9$.",
+            "a": "$f''$ est un COSINUS : le sinus apparaît seulement dans la dérivée première.",
+            "b": "$-3\\sin(3x)$ est la dérivée PREMIÈRE : il faut dériver encore une fois.",
+            "c": "Deux erreurs : le signe, et le fait que la dérivée seconde du cosinus est un cosinus."
+          },
+          "verify": "simplify(diff(cos(3*x), x, 2) + 9*cos(3*x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d5-3-m1",
+          "capacites": [
+            "1bac.derivation.c9"
+          ],
+          "title": "Méthode : calculer une limite en reconnaissant un nombre dérivé",
+          "statement": "On veut calculer $L=\\displaystyle\\lim_{x\\to1}\\dfrac{x^{5}-1}{x^{3}-1}$ sans factoriser.\n1) Écrire le quotient sous la forme $\\dfrac{\\;\\frac{x^{5}-1}{x-1}\\;}{\\;\\frac{x^{3}-1}{x-1}\\;}$ pour $x\\neq1$.\n2) Reconnaître chaque quotient comme un taux de variation et donner sa limite.\n3) En déduire $L$.",
+          "method": [
+            "Quand le numérateur et le dénominateur s'annulent tous les deux en $a$, pense au taux de variation avant de factoriser.",
+            "Divise le haut et le bas par $x-a$ : tu fais apparaître deux taux de variation de fonctions connues.",
+            "Remplace chaque taux par le nombre dérivé correspondant.",
+            "Vérifie que le dénominateur obtenu n'est pas nul avant de conclure par le quotient des limites."
+          ],
+          "correction": [
+            "1) Soit $x\\neq1$.",
+            "On a : $\\dfrac{x^{5}-1}{x^{3}-1}=\\dfrac{\\;\\frac{x^{5}-1}{x-1}\\;}{\\;\\frac{x^{3}-1}{x-1}\\;}$ $\\{$on divise le haut et le bas par $x-1\\neq0\\}$.",
+            "2) On pose : $u(x)=x^{5}$ et $v(x)=x^{3}$, avec $u(1)=v(1)=1$.",
+            "On a : $\\dfrac{x^{5}-1}{x-1}=\\dfrac{u(x)-u(1)}{x-1}$ et $\\dfrac{x^{3}-1}{x-1}=\\dfrac{v(x)-v(1)}{x-1}$.",
+            "Or : $u'(x)=5x^{4}$ donc $u'(1)=5$, et $v'(x)=3x^{2}$ donc $v'(1)=3$.",
+            "Alors : $\\displaystyle\\lim_{x\\to1}\\dfrac{x^{5}-1}{x-1}=5$ et $\\displaystyle\\lim_{x\\to1}\\dfrac{x^{3}-1}{x-1}=3$.",
+            "3) Or : $3\\neq0$.",
+            "Donc : $\\boxed{L=\\dfrac53}$"
+          ],
+          "verify": "limit((x**5 - 1)/(x**3 - 1), x, 1) == Rational(5, 3) and diff(x**5, x).subs(x, 1) == 5 and diff(x**3, x).subs(x, 1) == 3",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
     }
   ]
 }

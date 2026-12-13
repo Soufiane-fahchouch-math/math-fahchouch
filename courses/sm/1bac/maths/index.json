@@ -229,7 +229,6 @@
       "number": 5,
       "mode": "entrainement",
       "semestre": "s2",
-      "locked": true,
       "title": {
         "fr": "Dérivation",
         "en": "Differentiation"

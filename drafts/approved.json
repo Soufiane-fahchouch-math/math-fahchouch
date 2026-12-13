@@ -2,6 +2,350 @@
   "schema": "mcf-approved/1",
   "_note": "Questions approuvees par le professeur. Ne pas modifier a la main : utiliser tools/review.html ou « node tools/publish-approved.mjs --approve <id> ». Guide : docs/GUIDE_RELECTURE.md",
   "approved": {
+    "sm/1bac/maths/derivation/partie-1-nombre-derive#d1-1-q1": {
+      "hash": "00f87468bf20aa86",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-1-nombre-derive#d1-1-q2": {
+      "hash": "8301a0f2105c2aec",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-1-nombre-derive#d1-1-q3": {
+      "hash": "a290218dd6889d39",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-1-nombre-derive#d1-1-q4": {
+      "hash": "da408e56711a184a",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-1-nombre-derive#d1-2-q1": {
+      "hash": "857025f06a15a243",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-1-nombre-derive#d1-2-q2": {
+      "hash": "6e48e4c1bb81c238",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-1-nombre-derive#d1-2-q3": {
+      "hash": "4bc2c1534d2a8056",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-1-nombre-derive#d1-2-q4": {
+      "hash": "9386e5fc887edb67",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-1-nombre-derive#d1-3-m1": {
+      "hash": "2ae594f7c85eb7b9",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-1-nombre-derive#d1-3-q1": {
+      "hash": "d92da54af2394f74",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-1-nombre-derive#d1-3-q2": {
+      "hash": "83802f7b972a641b",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-1-nombre-derive#d1-3-q3": {
+      "hash": "c90e1be330b396d0",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-1-nombre-derive#d1-3-q4": {
+      "hash": "4ae6a44d0520676f",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-2-tangente-approximation-affine#d2-1-q1": {
+      "hash": "7950e38005c2a2a1",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-2-tangente-approximation-affine#d2-1-q2": {
+      "hash": "953dd7d64d854c25",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-2-tangente-approximation-affine#d2-1-q3": {
+      "hash": "83b818b8e8755a15",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-2-tangente-approximation-affine#d2-1-q4": {
+      "hash": "a1ecd78941bd7e07",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-2-tangente-approximation-affine#d2-2-q1": {
+      "hash": "1fc4ba4723e98339",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-2-tangente-approximation-affine#d2-2-q2": {
+      "hash": "086c79a72e27ddab",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-2-tangente-approximation-affine#d2-2-q3": {
+      "hash": "46489935211e40be",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-2-tangente-approximation-affine#d2-2-q4": {
+      "hash": "95b7244472cc1bf1",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-2-tangente-approximation-affine#d2-3-m1": {
+      "hash": "3d4b92cc72ea5628",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-2-tangente-approximation-affine#d2-3-q1": {
+      "hash": "4d7097bc4b3a4c42",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-2-tangente-approximation-affine#d2-3-q2": {
+      "hash": "18cb3405da681e23",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-2-tangente-approximation-affine#d2-3-q3": {
+      "hash": "db0954bd795c1550",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-2-tangente-approximation-affine#d2-3-q4": {
+      "hash": "ab1b5147dedc6c2f",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-3-droite-gauche-point-anguleux#d3-1-q1": {
+      "hash": "ccde41fbee023b95",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-3-droite-gauche-point-anguleux#d3-1-q2": {
+      "hash": "2b170c26df31ed12",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-3-droite-gauche-point-anguleux#d3-1-q3": {
+      "hash": "0c465f7a7ee8d9ba",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-3-droite-gauche-point-anguleux#d3-1-q4": {
+      "hash": "2fead58efbdc5ef0",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-3-droite-gauche-point-anguleux#d3-2-q1": {
+      "hash": "8e8c690ed9320735",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-3-droite-gauche-point-anguleux#d3-2-q2": {
+      "hash": "fd8a222249359a31",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-3-droite-gauche-point-anguleux#d3-2-q3": {
+      "hash": "e99e048b2d34c9f7",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-3-droite-gauche-point-anguleux#d3-2-q4": {
+      "hash": "9d14413e313299cc",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-3-droite-gauche-point-anguleux#d3-3-m1": {
+      "hash": "5c36f5f1accef204",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-3-droite-gauche-point-anguleux#d3-3-q1": {
+      "hash": "08383d62fc4a3779",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-3-droite-gauche-point-anguleux#d3-3-q3": {
+      "hash": "74588291702b0a3a",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-3-droite-gauche-point-anguleux#d3-3-q4": {
+      "hash": "17811672bea5672b",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-4-fonction-derivee-operations#d4-1-q1": {
+      "hash": "1bd4fe78d3e412b5",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-4-fonction-derivee-operations#d4-1-q2": {
+      "hash": "621d3bc1fa3bbf81",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-4-fonction-derivee-operations#d4-1-q3": {
+      "hash": "ac48ad2c977c6ed4",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-4-fonction-derivee-operations#d4-1-q4": {
+      "hash": "11658e2ea66583be",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-4-fonction-derivee-operations#d4-2-q1": {
+      "hash": "b39e56932cf3d09e",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-4-fonction-derivee-operations#d4-2-q2": {
+      "hash": "3c1ee58407ee9d2c",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-4-fonction-derivee-operations#d4-2-q3": {
+      "hash": "309581f26488b01e",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-4-fonction-derivee-operations#d4-2-q4": {
+      "hash": "e9e760b95c46832e",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-4-fonction-derivee-operations#d4-3-m1": {
+      "hash": "abc75ce5c17dca70",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-4-fonction-derivee-operations#d4-3-q1": {
+      "hash": "46ed337e743bac23",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-4-fonction-derivee-operations#d4-3-q2": {
+      "hash": "9267b9103c4b993f",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-4-fonction-derivee-operations#d4-3-q3": {
+      "hash": "9c834dc200c6a56a",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-4-fonction-derivee-operations#d4-3-q4": {
+      "hash": "b27aef3041da18d6",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-5-limites-et-derivees-successives#d5-1-q1": {
+      "hash": "94d926ba411bb404",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-5-limites-et-derivees-successives#d5-1-q2": {
+      "hash": "3df3188898b2502b",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-5-limites-et-derivees-successives#d5-1-q3": {
+      "hash": "8a141b97f10c5e8d",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-5-limites-et-derivees-successives#d5-1-q4": {
+      "hash": "721d9b609d504ea3",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-5-limites-et-derivees-successives#d5-2-q1": {
+      "hash": "39169eb4e02a6f63",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-5-limites-et-derivees-successives#d5-2-q2": {
+      "hash": "b2593f3e6f8e1df8",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-5-limites-et-derivees-successives#d5-2-q3": {
+      "hash": "33b9e2ba4ac902ec",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-5-limites-et-derivees-successives#d5-2-q4": {
+      "hash": "b82d13dead411111",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-5-limites-et-derivees-successives#d5-3-m1": {
+      "hash": "aeb0bd57c1d843ff",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-5-limites-et-derivees-successives#d5-3-q1": {
+      "hash": "b12a258b4e8cf0e7",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-5-limites-et-derivees-successives#d5-3-q2": {
+      "hash": "4dcf7039eecec638",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-5-limites-et-derivees-successives#d5-3-q3": {
+      "hash": "a9b212f3c05f8b76",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-5-limites-et-derivees-successives#d5-3-q4": {
+      "hash": "8f540bf782d3377c",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-6-variations-et-signe#d6-1-q1": {
+      "hash": "cf9aaaf7f62e7cfa",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-6-variations-et-signe#d6-1-q2": {
+      "hash": "d1351eecff246798",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-6-variations-et-signe#d6-1-q4": {
+      "hash": "f5ba7248958f369d",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-6-variations-et-signe#d6-2-q1": {
+      "hash": "f74018543ed3f25b",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-6-variations-et-signe#d6-2-q2": {
+      "hash": "6d73b6c2613b0249",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-6-variations-et-signe#d6-2-q3": {
+      "hash": "89e18d1548d2acef",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-6-variations-et-signe#d6-2-q4": {
+      "hash": "db3f6e7b5600d9d1",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-6-variations-et-signe#d6-3-m1": {
+      "hash": "ba75b6ede4042592",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-6-variations-et-signe#d6-3-q3": {
+      "hash": "6baa2d02cec75a79",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-6-variations-et-signe#d6-3-q4": {
+      "hash": "102b48c07db31020",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-7-extremums-optimisation#d7-1-q1": {
+      "hash": "884d511404fff98c",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-7-extremums-optimisation#d7-1-q3": {
+      "hash": "a864a1c1bbd85afc",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-7-extremums-optimisation#d7-1-q4": {
+      "hash": "9e2b3499923dc093",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-7-extremums-optimisation#d7-2-q1": {
+      "hash": "7f95ef6d63c29e95",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-7-extremums-optimisation#d7-2-q2": {
+      "hash": "faa002fa52b89df3",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-7-extremums-optimisation#d7-2-q3": {
+      "hash": "aed951ecca15f2c3",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-7-extremums-optimisation#d7-2-q4": {
+      "hash": "d419dbb501a96ed7",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-7-extremums-optimisation#d7-3-m1": {
+      "hash": "deb6bb14313958a7",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-7-extremums-optimisation#d7-3-q1": {
+      "hash": "640e451f44e9df3d",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-7-extremums-optimisation#d7-3-q2": {
+      "hash": "0adef2cefb679fae",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-7-extremums-optimisation#d7-3-q3": {
+      "hash": "e2a90ed292badf48",
+      "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-7-extremums-optimisation#d7-3-q4": {
+      "hash": "9885866af1c3eba3",
+      "at": "2026-12-13"
+    },
     "sm/1bac/maths/ensembles-applications/partie-1-ensembles#p1-1-q1": {
       "hash": "4b8f11a785dd0c3a",
       "at": "2026-12-03"

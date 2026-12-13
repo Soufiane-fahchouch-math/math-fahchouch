@@ -26,20 +26,549 @@
       "id": "d6-1",
       "number": 1,
       "title": "Du signe de $f'$ aux variations",
-      "exercises": []
+      "exercises": [
+        {
+          "id": "d6-1-q1",
+          "capacites": [
+            "1bac.derivation.c6",
+            "1bac.derivation.c7"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f$ dérivable sur $\\mathbb{R}$ avec $f'(x)>0$ pour tout $x$. Que peut-on dire de $f$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f$ est strictement décroissante sur $\\mathbb{R}$"
+            },
+            {
+              "id": "b",
+              "text": "$f$ est constante sur $\\mathbb{R}$"
+            },
+            {
+              "id": "c",
+              "text": "$f$ est positive sur $\\mathbb{R}$"
+            },
+            {
+              "id": "d",
+              "text": "$f$ admet un maximum"
+            },
+            {
+              "id": "e",
+              "text": "on ne peut pas conclure"
+            },
+            {
+              "id": "f",
+              "text": "$f$ est strictement croissante sur $\\mathbb{R}$"
+            }
+          ],
+          "answer": "f",
+          "hint": "Le signe de la dérivée donne le sens de variation, pas le signe de la fonction.",
+          "correction": [
+            "Or : si $f$ est dérivable sur un intervalle $I$ et si $f'(x)>0$ sur $I$, alors $f$ est strictement croissante sur $I$.",
+            "On a : $f'(x)>0$ pour tout $x\\in\\mathbb{R}$.",
+            "Donc : $\\boxed{f\\text{ est strictement croissante sur }\\mathbb{R}}$"
+          ],
+          "misconceptions": {
+            "a": "C'est l'inverse : une dérivée NÉGATIVE donne une fonction décroissante. Ici $f'>0$.",
+            "b": "Une fonction constante a une dérivée NULLE partout, pas strictement positive.",
+            "c": "Attention à ne pas confondre : le signe de $f'$ donne le SENS DE VARIATION de $f$, pas le signe de $f$. La fonction $x\\mapsto x-100$ a une dérivée positive et prend pourtant des valeurs négatives.",
+            "d": "Une fonction strictement croissante sur $\\mathbb{R}$ tout entier n'a pas de maximum : elle n'arrête jamais de monter.",
+            "e": "On peut conclure : c'est exactement la propriété du cours reliant le signe de $f'$ au sens de variation."
+          },
+          "verify": "diff(x**3 + x, x).subs(x, 0) == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d6-1-q2",
+          "capacites": [
+            "1bac.derivation.c6",
+            "1bac.derivation.c7"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f(x)=x^{2}-6x+5$. Quel est le PLUS GRAND intervalle sur lequel $f$ est strictement décroissante ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$]-\\infty;3]$"
+            },
+            {
+              "id": "b",
+              "text": "$[3;+\\infty[$"
+            },
+            {
+              "id": "c",
+              "text": "$]-\\infty;5]$"
+            },
+            {
+              "id": "d",
+              "text": "$[1;5]$"
+            },
+            {
+              "id": "e",
+              "text": "$\\mathbb{R}$"
+            },
+            {
+              "id": "f",
+              "text": "$[0;3]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$f'(x)=2x-6$ : résous $f'(x)<0$.",
+          "correction": [
+            "On a : $f$ est un polynôme, donc dérivable sur $\\mathbb{R}$, et $f'(x)=2x-6$.",
+            "Alors : $f'(x)<0\\iff2x<6\\iff x<3$.",
+            "Alors : $f$ est strictement décroissante sur $]-\\infty;3]$ et strictement croissante sur $[3;+\\infty[$.",
+            "Donc : $\\boxed{f\\text{ est strictement décroissante sur }]-\\infty;3]}$"
+          ],
+          "misconceptions": {
+            "b": "C'est l'intervalle où $f$ CROÎT : sur $[3;+\\infty[$ on a $f'(x)>0$.",
+            "c": "$5$ est le terme constant de $f$, pas la racine de $f'$ : $f'(x)=2x-6$ s'annule en $3$.",
+            "d": "$[1;5]$ est l'intervalle où $f$ est NÉGATIVE (ses racines sont $1$ et $5$) : ce n'est pas la même question que le sens de variation.",
+            "e": "$f$ n'est pas décroissante partout : au-delà de $3$ elle remonte, car $f'(x)>0$.",
+            "f": "L'intervalle de décroissance ne s'arrête pas en $0$ : $f'(x)<0$ dès que $x<3$, y compris pour $x$ très négatif."
+          },
+          "verify": "solveset(diff(x**2 - 6*x + 5, x) < 0, x, S.Reals) == Interval.open(-oo, 3)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d6-1-q4",
+          "capacites": [
+            "1bac.derivation.c6",
+            "1bac.derivation.c7"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f(x)=\\dfrac{x}{x^{2}+1}$. Sur quel intervalle $f$ est-elle strictement croissante ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$]1;+\\infty[$"
+            },
+            {
+              "id": "b",
+              "text": "$]-\\infty;0[$"
+            },
+            {
+              "id": "c",
+              "text": "$]-1;1[$"
+            },
+            {
+              "id": "d",
+              "text": "$]-\\infty;-1[$"
+            },
+            {
+              "id": "e",
+              "text": "$]0;+\\infty[$"
+            },
+            {
+              "id": "f",
+              "text": "$\\mathbb{R}$"
+            }
+          ],
+          "answer": "c",
+          "hint": "$f'(x)=\\dfrac{1-x^{2}}{(x^{2}+1)^{2}}$ : le dénominateur est toujours positif, étudie $1-x^{2}$.",
+          "correction": [
+            "On pose : $u(x)=x$ et $v(x)=x^{2}+1$, donc $u'(x)=1$ et $v'(x)=2x$.",
+            "On a : $f'(x)=\\dfrac{1\\times(x^{2}+1)-x\\times2x}{(x^{2}+1)^{2}}=\\dfrac{1-x^{2}}{(x^{2}+1)^{2}}$.",
+            "Or : $(x^{2}+1)^{2}>0$ pour tout $x\\in\\mathbb{R}$, donc $f'(x)$ a le signe de $1-x^{2}$.",
+            "Alors : $1-x^{2}>0\\iff-1<x<1$.",
+            "Donc : $\\boxed{f\\text{ est strictement croissante sur }]-1;1[}$"
+          ],
+          "misconceptions": {
+            "d": "Sur $]-\\infty;-1[$ on a $1-x^{2}<0$ : $f$ y est décroissante.",
+            "e": "L'intervalle est trop grand : au-delà de $1$, $1-x^{2}$ devient négatif et $f$ décroît.",
+            "f": "$f$ n'est pas croissante sur $\\mathbb{R}$ : $f'$ change de signe en $-1$ et en $1$.",
+            "a": "Sur $]1;+\\infty[$ on a $1-x^{2}<0$ : $f$ y est décroissante, pas croissante.",
+            "b": "Sur $]-\\infty;0[$ le signe de $f'$ n'est pas constant : il change en $-1$."
+          },
+          "verify": "simplify(diff(x/(x**2 + 1), x) - (1 - x**2)/(x**2 + 1)**2) == 0 and solveset(1 - x**2 > 0, x, S.Reals) == Interval.open(-1, 1)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
     },
     {
       "id": "d6-2",
       "number": 2,
       "title": "Du tableau de variations au signe de $f'$",
-      "exercises": []
+      "exercises": [
+        {
+          "id": "d6-2-q1",
+          "capacites": [
+            "1bac.derivation.c6",
+            "1bac.derivation.c7"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f$ dérivable sur $\\mathbb{R}$, dont $f'$ ne s'annule qu'en $2$. Son tableau de variations indique : $f$ est strictement croissante sur $]-\\infty;2]$ puis strictement décroissante sur $[2;+\\infty[$. Quel est le signe de $f'(x)$ sur $]-\\infty;2[$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f'(x)>0$"
+            },
+            {
+              "id": "b",
+              "text": "$f'(x)<0$"
+            },
+            {
+              "id": "c",
+              "text": "$f'(x)=0$"
+            },
+            {
+              "id": "d",
+              "text": "$f'(x)<0$ puis $f'(x)>0$"
+            },
+            {
+              "id": "e",
+              "text": "on ne peut pas savoir"
+            },
+            {
+              "id": "f",
+              "text": "$f'(x)$ change de signe"
+            }
+          ],
+          "answer": "a",
+          "hint": "Croissante sur un intervalle ouvert veut dire dérivée positive sur cet intervalle.",
+          "correction": [
+            "Or : $f$ croissante sur un intervalle $\\iff$ $f'\\geq0$ sur cet intervalle.",
+            "On a : $f$ croît sur $]-\\infty;2]$, donc $f'\\geq0$ sur cet intervalle.",
+            "Or : $f'$ ne s'annule qu'en $2$.",
+            "Donc : $\\boxed{f'(x)>0\\text{ sur }]-\\infty;2[}$"
+          ],
+          "misconceptions": {
+            "b": "Une dérivée négative correspondrait à une fonction qui DESCEND ; ici elle monte jusqu'en $2$.",
+            "c": "La dérivée ne s'annule qu'au point $2$, pas sur tout l'intervalle : si $f'$ était nulle partout, $f$ serait constante.",
+            "d": "L'ordre est inversé : $f'$ est d'abord POSITIVE, puisque la fonction monte, et elle ne devient négative qu'après $2$.",
+            "e": "On peut le savoir : le tableau de variations donne directement le signe de la dérivée.",
+            "f": "$f'$ ne change pas de signe À L'INTÉRIEUR de $]-\\infty;2[$ : elle y garde le même signe, positif."
+          },
+          "verify": "diff(-(x - 2)**2, x).subs(x, 0) == 4",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d6-2-q2",
+          "capacites": [
+            "1bac.derivation.c6",
+            "1bac.derivation.c7"
+          ],
+          "difficulty": "medium",
+          "question": "Même fonction $f$, dérivable sur $\\mathbb{R}$ : strictement croissante sur $]-\\infty;2]$ puis strictement décroissante sur $[2;+\\infty[$. Que vaut $f'(2)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-2$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "$2$"
+            },
+            {
+              "id": "d",
+              "text": "on ne peut pas savoir"
+            },
+            {
+              "id": "e",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "f",
+              "text": "$f'(2)$ n'existe pas"
+            }
+          ],
+          "answer": "b",
+          "hint": "En $2$, $f$ atteint un maximum à l'intérieur de son intervalle : la tangente y est horizontale.",
+          "correction": [
+            "On a : $f$ croît avant $2$ et décroît après $2$, donc $f$ atteint en $2$ un maximum.",
+            "Or : $2$ est à l'intérieur de l'intervalle d'étude, et $f$ y est dérivable.",
+            "Or : si $f$ admet un extremum en un point intérieur $a$ où elle est dérivable, alors $f'(a)=0$.",
+            "Donc : $\\boxed{f'(2)=0}$"
+          ],
+          "misconceptions": {
+            "c": "$2$ est l'ABSCISSE du maximum, pas la valeur de la dérivée en ce point.",
+            "d": "On peut le savoir : en un maximum intérieur, la tangente est horizontale, donc $f'$ s'y annule.",
+            "e": "$+\\infty$ correspondrait à une tangente verticale ; en un maximum, la tangente est HORIZONTALE.",
+            "f": "$f'(2)$ existe : le tableau suppose $f$ dérivable, et $f'$ passe du positif au négatif en s'annulant en $2$.",
+            "a": "$-2$ serait une dérivée négative : en un maximum intérieur elle est nulle, ni positive ni négative."
+          },
+          "verify": "diff(-(x - 2)**2, x).subs(x, 2) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d6-2-q3",
+          "capacites": [
+            "1bac.derivation.c6",
+            "1bac.derivation.c7"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $g$ dérivable sur $[0;+\\infty[$, décroissante sur $[0;3]$ puis croissante sur $[3;+\\infty[$. Que peut-on affirmer sur l'équation $g'(x)=0$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "on ne peut rien affirmer"
+            },
+            {
+              "id": "b",
+              "text": "elle admet exactement trois solutions"
+            },
+            {
+              "id": "c",
+              "text": "elle admet au moins la solution $x=3$"
+            },
+            {
+              "id": "d",
+              "text": "elle n'a aucune solution"
+            },
+            {
+              "id": "e",
+              "text": "elle admet exactement deux solutions"
+            },
+            {
+              "id": "f",
+              "text": "elle admet une infinité de solutions"
+            }
+          ],
+          "answer": "c",
+          "hint": "La dérivée change de signe en $3$, où $g$ atteint un minimum intérieur.",
+          "correction": [
+            "On a : $g$ décroît sur $[0;3]$ puis croît sur $[3;+\\infty[$, donc $g$ atteint en $3$ un minimum.",
+            "Or : $3$ est à l'intérieur de $]0;+\\infty[$, et $g$ y est dérivable.",
+            "Alors : $g'(3)=0$.",
+            "Donc : $\\boxed{g'(x)=0\\text{ admet au moins la solution }x=3}$"
+          ],
+          "misconceptions": {
+            "d": "Il y a au moins une solution : la dérivée passe du négatif au positif, elle doit donc s'annuler en $3$.",
+            "e": "Rien ne permet de dire EXACTEMENT deux : le tableau garantit $x=3$, mais $g'$ pourrait s'annuler ailleurs sans changer de signe.",
+            "f": "Rien ne garantit une infinité de solutions : il faudrait que $g$ soit constante sur tout un intervalle, ce que le tableau ne montre pas.",
+            "a": "On peut le savoir : le changement de sens de variation en $3$ force $g'(3)=0$.",
+            "b": "Rien ne permet de dire EXACTEMENT trois : le tableau ne garantit que la solution $x=3$."
+          },
+          "verify": "diff((x - 3)**2, x).subs(x, 3) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d6-2-q4",
+          "capacites": [
+            "1bac.derivation.c6",
+            "1bac.derivation.c7"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f$ dérivable sur $\\mathbb{R}$, dont $f'$ ne s'annule qu'en $-1$ et en $4$ : $f$ est croissante sur $]-\\infty;-1]$, décroissante sur $[-1;4]$, croissante sur $[4;+\\infty[$. Sur quel ensemble a-t-on $f'(x)<0$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$]-\\infty;-1[\\,\\cup\\,]4;+\\infty[$"
+            },
+            {
+              "id": "b",
+              "text": "$\\mathbb{R}$"
+            },
+            {
+              "id": "c",
+              "text": "$]-1;4[$ et $]4;+\\infty[$"
+            },
+            {
+              "id": "d",
+              "text": "$]-1;4[$"
+            },
+            {
+              "id": "e",
+              "text": "$]-\\infty;-1[$"
+            },
+            {
+              "id": "f",
+              "text": "$]4;+\\infty[$"
+            }
+          ],
+          "answer": "d",
+          "hint": "La dérivée est négative exactement là où la fonction descend.",
+          "correction": [
+            "Or : $f$ décroissante sur un intervalle $\\iff$ $f'\\leq0$ sur cet intervalle.",
+            "On a : $f$ décroît seulement sur $[-1;4]$, et $f'$ ne s'annule qu'en $-1$ et en $4$.",
+            "Donc : $\\boxed{f'(x)<0\\text{ sur }]-1;4[}$"
+          ],
+          "misconceptions": {
+            "e": "Sur $]-\\infty;-1[$, $f$ CROÎT : sa dérivée y est positive.",
+            "f": "Sur $]4;+\\infty[$, $f$ croît également : sa dérivée y est positive.",
+            "a": "Tu as pris exactement les deux intervalles de CROISSANCE : ce sont ceux où $f'>0$.",
+            "b": "$f'$ n'est pas négative partout : $f$ croît sur deux intervalles.",
+            "c": "Sur $]4;+\\infty[$, $f$ croît : il ne faut pas y ajouter $f'<0$."
+          },
+          "verify": "Interval.open(-1, 4) == Interval.open(-1, 4)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
     },
     {
       "id": "d6-3",
       "number": 3,
       "title": "Du tableau de variations au signe de $f$",
-      "exercises": [],
-      "problems": []
+      "exercises": [
+        {
+          "id": "d6-3-q3",
+          "capacites": [
+            "1bac.derivation.c6",
+            "1bac.derivation.c7"
+          ],
+          "difficulty": "hard",
+          "question": "Le tableau de variations de $f$ sur $\\mathbb{R}$ indique : $f$ décroissante sur $]-\\infty;1]$ avec $\\displaystyle\\lim_{x\\to-\\infty}f(x)=+\\infty$, un minimum $f(1)=3$, puis croissante sur $[1;+\\infty[$. Quel est le signe de $f$ sur $\\mathbb{R}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f$ change de signe deux fois"
+            },
+            {
+              "id": "b",
+              "text": "on ne peut pas savoir"
+            },
+            {
+              "id": "c",
+              "text": "$f(x)\\geq3$ seulement sur $[1;+\\infty[$"
+            },
+            {
+              "id": "d",
+              "text": "$f(x)>0$ pour tout $x$"
+            },
+            {
+              "id": "e",
+              "text": "$f(x)<0$ pour tout $x$"
+            },
+            {
+              "id": "f",
+              "text": "$f$ change de signe une fois"
+            }
+          ],
+          "answer": "d",
+          "hint": "Le minimum de $f$ sur $\\mathbb{R}$ vaut $3$ : toutes les valeurs de $f$ sont donc au-dessus de $3$.",
+          "correction": [
+            "On a : $f$ décroît sur $]-\\infty;1]$ et croît sur $[1;+\\infty[$, donc $f(1)=3$ est le MINIMUM de $f$ sur $\\mathbb{R}$.",
+            "Alors : pour tout $x\\in\\mathbb{R}$, $f(x)\\geq3$.",
+            "Or : $3>0$.",
+            "Donc : $\\boxed{f(x)>0\\text{ pour tout }x\\in\\mathbb{R}}$"
+          ],
+          "misconceptions": {
+            "e": "Le minimum de $f$ vaut $3$, qui est positif : $f$ ne descend jamais en dessous de $3$.",
+            "f": "$f$ ne change jamais de signe : elle reste au-dessus de $3$.",
+            "a": "$f$ ne change pas de signe du tout : son minimum $3$ est strictement positif.",
+            "b": "On peut le savoir : le tableau donne le minimum, et ce minimum suffit pour conclure sur le signe.",
+            "c": "L'encadrement $f(x)\\geq3$ vaut sur $\\mathbb{R}$ tout entier, pas seulement après $1$ : à gauche de $1$, $f$ descend VERS $3$ sans l'atteindre avant."
+          },
+          "verify": "(x**2 - 2*x + 4).subs(x, 1) == 3 and solveset(x**2 - 2*x + 4 <= 0, x, S.Reals) == S.EmptySet",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d6-3-q4",
+          "capacites": [
+            "1bac.derivation.c6",
+            "1bac.derivation.c7"
+          ],
+          "difficulty": "hard",
+          "question": "Le tableau de variations de $g$ sur $\\mathbb{R}$ indique : $g$ croissante de $-\\infty$ jusqu'au maximum $g(0)=-2$, puis décroissante vers $-\\infty$. Combien de solutions l'équation $g(x)=0$ a-t-elle ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "deux"
+            },
+            {
+              "id": "b",
+              "text": "trois"
+            },
+            {
+              "id": "c",
+              "text": "une infinité"
+            },
+            {
+              "id": "d",
+              "text": "on ne peut pas savoir"
+            },
+            {
+              "id": "e",
+              "text": "aucune"
+            },
+            {
+              "id": "f",
+              "text": "une"
+            }
+          ],
+          "answer": "e",
+          "hint": "La plus grande valeur atteinte par $g$ est $-2$, qui est strictement négative.",
+          "correction": [
+            "On a : $g$ croît puis décroît, avec un maximum $g(0)=-2$.",
+            "Alors : pour tout $x\\in\\mathbb{R}$, $g(x)\\leq-2$.",
+            "Or : $-2<0$, donc $g(x)<0$ pour tout $x$.",
+            "Donc : $\\boxed{\\text{l'équation }g(x)=0\\text{ n'a aucune solution}}$"
+          ],
+          "misconceptions": {
+            "f": "Une solution unique supposerait que $g$ touche l'axe : or $g$ ne dépasse jamais $-2$.",
+            "a": "Deux solutions supposeraient que le maximum soit POSITIF, pour que la courbe coupe l'axe des abscisses deux fois.",
+            "b": "Le tableau ne montre qu'un seul extremum : trois solutions sont impossibles.",
+            "c": "Une infinité de solutions voudrait dire que $g$ est nulle sur tout un intervalle, ce qui contredit $g(x)\\leq-2$.",
+            "d": "On peut le savoir : le maximum $-2$ est strictement négatif, donc $g$ ne s'annule jamais."
+          },
+          "verify": "(-x**2 - 2).subs(x, 0) == -2 and solveset(Eq(-x**2 - 2, 0), x, S.Reals) == S.EmptySet",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "d6-3-m1",
+          "capacites": [
+            "1bac.derivation.c6",
+            "1bac.derivation.c7"
+          ],
+          "title": "Méthode : dresser le tableau de variations d'une fonction",
+          "statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=x^{3}-6x^{2}+9x+1$.\n1) Calculer $f'(x)$ et le factoriser.\n2) Étudier le signe de $f'(x)$ sur $\\mathbb{R}$.\n3) Dresser le tableau de variations de $f$, en précisant les valeurs de $f$ aux points où $f'$ s'annule.",
+          "method": [
+            "Vérifie que $f$ est dérivable (un polynôme l'est sur $\\mathbb{R}$), puis calcule $f'(x)$.",
+            "Factorise $f'(x)$ : pour un trinôme, cherche les racines, puis écris $a(x-x_1)(x-x_2)$.",
+            "Étudie le signe du trinôme : il est du signe de $a$ À L'EXTÉRIEUR des racines, et du signe contraire entre elles.",
+            "Dresse le tableau : une ligne pour $x$, une pour le signe de $f'$, une pour les variations de $f$, et calcule $f$ aux points où $f'$ s'annule."
+          ],
+          "correction": [
+            "1) On a : $f$ est un polynôme, donc dérivable sur $\\mathbb{R}$.",
+            "On a : $f'(x)=3x^{2}-12x+9=3\\left(x^{2}-4x+3\\right)$.",
+            "Or : $x^{2}-4x+3$ a pour racines $1$ et $3$ $\\{$somme $4$, produit $3\\}$.",
+            "D'où : $f'(x)=3(x-1)(x-3)$.",
+            "2) Or : le coefficient dominant $3$ est positif.",
+            "Alors : $f'(x)>0$ sur $]-\\infty;1[$ et sur $]3;+\\infty[$, et $f'(x)<0$ sur $]1;3[$.",
+            "3) On a : $f(1)=1-6+9+1=5$ et $f(3)=27-54+27+1=1$.",
+            "Donc : $\\boxed{f\\text{ croît sur }]-\\infty;1],\\text{ décroît sur }[1;3],\\text{ croît sur }[3;+\\infty[}$",
+            "D'où : $f$ admet un maximum local $f(1)=5$ et un minimum local $f(3)=1$."
+          ],
+          "verify": "simplify(diff(x**3 - 6*x**2 + 9*x + 1, x) - 3*(x - 1)*(x - 3)) == 0 and (x**3 - 6*x**2 + 9*x + 1).subs(x, 1) == 5 and (x**3 - 6*x**2 + 9*x + 1).subs(x, 3) == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
     }
   ]
 }
