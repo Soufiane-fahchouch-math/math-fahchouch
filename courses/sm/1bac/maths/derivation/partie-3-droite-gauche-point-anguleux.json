@@ -534,6 +534,60 @@
           }
         },
         {
+          "id": "d3-3-q2",
+          "capacites": [
+            "1bac.derivation.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f$ définie sur $\\mathbb{R}$ par $f(x)=\\sqrt{x}$ si $x\\geq0$ et $f(x)=-\\sqrt{-x}$ si $x<0$. On a $\\displaystyle\\lim_{x\\to0^{+}}\\dfrac{f(x)-f(0)}{x-0}=+\\infty$ et $\\displaystyle\\lim_{x\\to0^{-}}\\dfrac{f(x)-f(0)}{x-0}=+\\infty$. Que peut-on en déduire ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f$ est dérivable en $0$"
+            },
+            {
+              "id": "b",
+              "text": "$f'(0)=+\\infty$ est le nombre dérivé"
+            },
+            {
+              "id": "c",
+              "text": "$O$ est un point anguleux"
+            },
+            {
+              "id": "d",
+              "text": "$(C_f)$ admet en $O$ une tangente horizontale"
+            },
+            {
+              "id": "e",
+              "text": "on ne peut rien dire"
+            },
+            {
+              "id": "f",
+              "text": "$(C_f)$ admet en $O$ une tangente verticale"
+            }
+          ],
+          "answer": "f",
+          "hint": "Les deux limites valent $+\\infty$ : les deux demi-tangentes sont portées par la même droite. Et une limite infinie n'est pas un nombre dérivé.",
+          "correction": [
+            "On a : $f(0)=0$, et les deux limites du taux valent $+\\infty$.",
+            "Or : une limite infinie n'est pas un nombre réel, donc $f$ n'est pas dérivable en $0$.",
+            "Or : les deux limites sont TOUTES LES DEUX $+\\infty$, donc les deux demi-tangentes sont portées par la même droite $x=0$.",
+            "Donc : $\\boxed{(C_f)\\text{ admet en }O\\text{ une tangente verticale}}$"
+          ],
+          "misconceptions": {
+            "a": "$f$ n'est pas dérivable en $0$ : la définition exige que la limite du taux soit un nombre RÉEL.",
+            "b": "$+\\infty$ n'est pas un nombre réel, donc ce n'est pas un nombre dérivé. On dit seulement que la tangente est verticale.",
+            "c": "Un point anguleux demande deux demi-tangentes de directions DIFFÉRENTES. Ici les deux côtés donnent la même direction, verticale.",
+            "d": "Une tangente horizontale correspond à une limite nulle du taux, pas infinie.",
+            "e": "On peut conclure : une limite infinie du taux donne une tangente verticale."
+          },
+          "verify": "limit(sqrt(x)/x, x, 0, '+') == oo and limit(-sqrt(-x)/x, x, 0, '-') == oo",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
           "id": "d3-3-q3",
           "capacites": [
             "1bac.derivation.c2"

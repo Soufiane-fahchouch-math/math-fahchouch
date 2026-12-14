@@ -146,6 +146,10 @@
       "hash": "08383d62fc4a3779",
       "at": "2026-12-13"
     },
+    "sm/1bac/maths/derivation/partie-3-droite-gauche-point-anguleux#d3-3-q2": {
+      "hash": "b1430c32ae016dd4",
+      "at": "2026-12-14"
+    },
     "sm/1bac/maths/derivation/partie-3-droite-gauche-point-anguleux#d3-3-q3": {
       "hash": "74588291702b0a3a",
       "at": "2026-12-13"
@@ -266,6 +270,10 @@
       "hash": "d1351eecff246798",
       "at": "2026-12-13"
     },
+    "sm/1bac/maths/derivation/partie-6-variations-et-signe#d6-1-q3": {
+      "hash": "62d31d3c843e5f75",
+      "at": "2026-12-14"
+    },
     "sm/1bac/maths/derivation/partie-6-variations-et-signe#d6-1-q4": {
       "hash": "f5ba7248958f369d",
       "at": "2026-12-13"
@@ -290,6 +298,14 @@
       "hash": "ba75b6ede4042592",
       "at": "2026-12-13"
     },
+    "sm/1bac/maths/derivation/partie-6-variations-et-signe#d6-3-q1": {
+      "hash": "dfdc905a48b713d1",
+      "at": "2026-12-14"
+    },
+    "sm/1bac/maths/derivation/partie-6-variations-et-signe#d6-3-q2": {
+      "hash": "33602c68b873a972",
+      "at": "2026-12-14"
+    },
     "sm/1bac/maths/derivation/partie-6-variations-et-signe#d6-3-q3": {
       "hash": "6baa2d02cec75a79",
       "at": "2026-12-13"
@@ -301,6 +317,10 @@
     "sm/1bac/maths/derivation/partie-7-extremums-optimisation#d7-1-q1": {
       "hash": "884d511404fff98c",
       "at": "2026-12-13"
+    },
+    "sm/1bac/maths/derivation/partie-7-extremums-optimisation#d7-1-q2": {
+      "hash": "42fff242911e6ef5",
+      "at": "2026-12-14"
     },
     "sm/1bac/maths/derivation/partie-7-extremums-optimisation#d7-1-q3": {
       "hash": "a864a1c1bbd85afc",
@@ -1087,6 +1107,7 @@
     "2026-12-02 : le professeur a approuve 6 QCM une par une dans tools/review.html (Partie 1 d'Ensembles, p1-1-q1 a p1-1-q4, p1-2-q1, p1-2-q2).",
     "2026-12-03 : approbation EN BLOC des 107 questions restantes, sur demande explicite du professeur (« je veux toutes les questions sur le site »). Elles n'ont PAS ete lues une par une par lui : elles ont ete relues et verifiees par l'assistant (enonce, reponse unique, distracteurs faux, corrections, 167 verifications SymPy). Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>.",
     "2026-12-06 : approbation EN BLOC des 71 questions du chapitre des suites (sm/1bac/maths/suites-numeriques), sur ordre explicite du professeur (« 3awed verifie dakchi nta olo7o » : revois tout toi-meme et mets-le en ligne). Il avait lu le PDF de relecture ; il a demande a l'assistant de tout reverifier plutot que de cliquer question par question. Audit fait partie par partie : 4 vraies erreurs corrigees (s2-1-q3 correction, s2-2-q2 erreur frequente d, s3-3-q1 option f, s4-2-q3 erreur frequente c) et 8 formulations ameliorees, avant approbation. Ce n'est PAS la facon normale de faire : par defaut le professeur approuve une par une dans tools/review.html. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>.",
-    "2026-12-13 : approbation EN BLOC des 86 questions du chapitre de derivation (sm/1bac/maths/derivation) et retrait du verrou du chapitre, sur demande explicite du professeur. Il avait recu le PDF de relecture ; il a demande que l'assistant reverifie tout plutot que de cliquer question par question, comme le 2026-12-03 et le 2026-12-06. 5 questions ont ete laissees en brouillon : d3-3-q2, d6-1-q3, d6-3-q1, d6-3-q2, d7-1-q2. Le chapitre des limites reste verrouille. Ce n'est PAS la facon normale de faire : par defaut le professeur approuve une par une dans tools/review.html. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>."
+    "2026-12-13 : approbation EN BLOC des 86 questions du chapitre de derivation (sm/1bac/maths/derivation) et retrait du verrou du chapitre, sur demande explicite du professeur. Il avait recu le PDF de relecture ; il a demande que l'assistant reverifie tout plutot que de cliquer question par question, comme le 2026-12-03 et le 2026-12-06. 5 questions ont ete laissees en brouillon : d3-3-q2, d6-1-q3, d6-3-q1, d6-3-q2, d7-1-q2. Le chapitre des limites reste verrouille. Ce n'est PAS la facon normale de faire : par defaut le professeur approuve une par une dans tools/review.html. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>.",
+    "2026-12-14 : approbation des 5 dernieres questions de derivation (d3-3-q2, d6-1-q3, d6-3-q1, d6-3-q2, d7-1-q2), sur demande explicite du professeur (« lo7 dakchi » : mets ca en ligne), apres qu'il a lu les cinq enonces dans la conversation. Le chapitre de derivation est donc complet : 91 questions en ligne. Les quatre dernieres avaient ete mises de cote la veille parce que l'assistant avait corrige leur enonce apres relecture ; d3-3-q2 a ete reecrite le meme jour pour retirer la racine cubique, hors programme en 1re Bac. Le chapitre des limites reste verrouille. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>."
   ]
 }

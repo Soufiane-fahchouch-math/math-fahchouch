@@ -2,6 +2,15 @@
 
 Toutes les modifications notables du projet. Format : date — résumé.
 
+## 2026-12-14
+
+### Dérivation : les 5 dernières questions sont en ligne
+
+Approbation de `d3-3-q2`, `d6-1-q3`, `d6-3-q1`, `d6-3-q2` et `d7-1-q2`, sur demande du
+professeur. Le chapitre est complet : **91 questions** (84 QCM + 7 exercices de méthode).
+`d3-3-q2` avait été réécrite la veille pour retirer la racine cubique, hors programme en
+1re Bac. Le chapitre des limites reste verrouillé.
+
 ## 2026-12-13
 
 ### Chapitre « Dérivation » ouvert aux élèves, 86 questions approuvées

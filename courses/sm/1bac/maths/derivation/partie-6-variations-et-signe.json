@@ -137,6 +137,61 @@
           }
         },
         {
+          "id": "d6-1-q3",
+          "capacites": [
+            "1bac.derivation.c6",
+            "1bac.derivation.c7"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=x^{3}-3x$. Quel est le PLUS GRAND intervalle sur lequel $f$ est strictement décroissante ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$]0;1[$"
+            },
+            {
+              "id": "b",
+              "text": "$]-1;1[$"
+            },
+            {
+              "id": "c",
+              "text": "$]-\\infty;-1[$"
+            },
+            {
+              "id": "d",
+              "text": "$]1;+\\infty[$"
+            },
+            {
+              "id": "e",
+              "text": "$]-3;3[$"
+            },
+            {
+              "id": "f",
+              "text": "$\\mathbb{R}$"
+            }
+          ],
+          "answer": "b",
+          "hint": "$f'(x)=3x^{2}-3=3(x-1)(x+1)$ : ce trinôme est négatif entre ses racines.",
+          "correction": [
+            "On a : $f$ est un polynôme, donc dérivable sur $\\mathbb{R}$, et $f'(x)=3x^{2}-3=3(x-1)(x+1)$.",
+            "Or : un trinôme du second degré de coefficient dominant positif est négatif ENTRE ses racines.",
+            "Alors : $f'(x)<0\\iff-1<x<1$.",
+            "Donc : $\\boxed{f\\text{ est strictement décroissante sur }]-1;1[}$"
+          ],
+          "misconceptions": {
+            "c": "Sur $]-\\infty;-1[$ on a $f'(x)>0$ : $f$ y est croissante.",
+            "d": "Sur $]1;+\\infty[$ on a aussi $f'(x)>0$ : $f$ y est croissante.",
+            "e": "$-3$ et $3$ ne sont pas les racines de $f'$ : $3x^{2}-3=0$ donne $x^{2}=1$, donc $x=\\pm1$.",
+            "f": "$f$ n'est pas décroissante partout : $f'(x)=3x^{2}-3$ change de signe deux fois.",
+            "a": "L'intervalle est incomplet : $f'(x)<0$ aussi pour $-1<x<0$, donc la décroissance commence en $-1$."
+          },
+          "verify": "solveset(diff(x**3 - 3*x, x) < 0, x, S.Reals) == Interval.open(-1, 1)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
           "id": "d6-1-q4",
           "capacites": [
             "1bac.derivation.c6",
@@ -425,6 +480,118 @@
       "number": 3,
       "title": "Du tableau de variations au signe de $f$",
       "exercises": [
+        {
+          "id": "d6-3-q1",
+          "capacites": [
+            "1bac.derivation.c6",
+            "1bac.derivation.c7"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f$ STRICTEMENT croissante sur $\\mathbb{R}$ avec $f(2)=0$. Quel est le signe de $f(x)$ sur $]2;+\\infty[$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f(x)\\leq0$"
+            },
+            {
+              "id": "b",
+              "text": "$f(x)>0$"
+            },
+            {
+              "id": "c",
+              "text": "$f(x)<0$"
+            },
+            {
+              "id": "d",
+              "text": "$f(x)=0$"
+            },
+            {
+              "id": "e",
+              "text": "$f(x)$ change de signe"
+            },
+            {
+              "id": "f",
+              "text": "on ne peut pas savoir"
+            }
+          ],
+          "answer": "b",
+          "hint": "Si $x>2$ et $f$ est croissante, alors $f(x)>f(2)$.",
+          "correction": [
+            "Soit $x>2$.",
+            "Or : $f$ est croissante sur $\\mathbb{R}$ et $x>2$.",
+            "Alors : $f(x)>f(2)$.",
+            "On a : $f(2)=0$.",
+            "Donc : $\\boxed{f(x)>0\\text{ pour tout }x\\in\\;]2;+\\infty[}$"
+          ],
+          "misconceptions": {
+            "c": "C'est le signe de $f$ AVANT $2$ : pour $x<2$ on a $f(x)<f(2)=0$. Après $2$, $f$ est positive.",
+            "d": "$f$ ne s'annule qu'en $2$ : une fonction strictement croissante ne prend jamais deux fois la même valeur.",
+            "e": "$f$ ne change de signe qu'une seule fois, en $2$ : une fonction croissante ne peut pas redescendre.",
+            "f": "On peut le savoir : la croissance et la valeur $f(2)=0$ suffisent à déterminer le signe de $f$ partout.",
+            "a": "Le sens de l'inégalité est faux : pour $x>2$, la croissance donne $f(x)>f(2)=0$, donc $f$ y est strictement POSITIVE."
+          },
+          "verify": "(x - 2).subs(x, 3) > 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "d6-3-q2",
+          "capacites": [
+            "1bac.derivation.c6",
+            "1bac.derivation.c7"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f$ STRICTEMENT décroissante sur $\\mathbb{R}$ avec $f(-1)=0$. Quel est le signe de $f(x)$ sur $]-\\infty;-1[$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f(x)$ change de signe"
+            },
+            {
+              "id": "b",
+              "text": "$f(x)\\leq0$"
+            },
+            {
+              "id": "c",
+              "text": "$f(x)>0$"
+            },
+            {
+              "id": "d",
+              "text": "$f(x)<0$"
+            },
+            {
+              "id": "e",
+              "text": "$f(x)=0$"
+            },
+            {
+              "id": "f",
+              "text": "on ne peut pas savoir"
+            }
+          ],
+          "answer": "c",
+          "hint": "Si $x<-1$ et $f$ décroît, alors $f(x)>f(-1)=0$.",
+          "correction": [
+            "Soit $x<-1$.",
+            "Or : $f$ est décroissante sur $\\mathbb{R}$ et $x<-1$.",
+            "Alors : $f(x)>f(-1)$ $\\{$une fonction décroissante renverse l'ordre$\\}$.",
+            "On a : $f(-1)=0$.",
+            "Donc : $\\boxed{f(x)>0\\text{ pour tout }x\\in\\;]-\\infty;-1[}$"
+          ],
+          "misconceptions": {
+            "d": "C'est le signe de $f$ APRÈS $-1$ : une fonction décroissante renverse l'ordre, donc avant $-1$ elle est au-dessus de $0$.",
+            "e": "$f$ ne s'annule qu'en $-1$ : une fonction strictement décroissante ne prend jamais deux fois la même valeur.",
+            "f": "On peut le savoir : la décroissance et la valeur $f(-1)=0$ déterminent le signe de $f$ partout.",
+            "a": "$f$ ne change de signe qu'une seule fois, en $-1$.",
+            "b": "Le sens de l'inégalité est faux : pour $x<-1$, la décroissance donne $f(x)>f(-1)=0$, donc $f$ y est strictement POSITIVE."
+          },
+          "verify": "(-(x + 1)).subs(x, -2) > 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
         {
           "id": "d6-3-q3",
           "capacites": [

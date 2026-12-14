@@ -81,6 +81,61 @@
           }
         },
         {
+          "id": "d7-1-q2",
+          "capacites": [
+            "1bac.derivation.c8"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=x^{3}$. Que peut-on dire de $f$ en $0$, sachant que $f'(0)=0$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "on ne peut pas savoir"
+            },
+            {
+              "id": "b",
+              "text": "$f$ n'a ni maximum ni minimum en $0$"
+            },
+            {
+              "id": "c",
+              "text": "$f$ a un maximum en $0$"
+            },
+            {
+              "id": "d",
+              "text": "$f$ a un minimum en $0$"
+            },
+            {
+              "id": "e",
+              "text": "$f$ n'est pas dérivable en $0$"
+            },
+            {
+              "id": "f",
+              "text": "$f$ est constante au voisinage de $0$"
+            }
+          ],
+          "answer": "b",
+          "hint": "$f'(x)=3x^{2}\\geq0$ : la dérivée s'annule en $0$ mais NE CHANGE PAS de signe.",
+          "correction": [
+            "On a : $f'(x)=3x^{2}$.",
+            "Or : $3x^{2}\\geq0$ pour tout $x\\in\\mathbb{R}$, donc $f'$ ne change pas de signe en $0$.",
+            "Or : un extremum demande que $f'$ s'annule EN CHANGEANT de signe.",
+            "Alors : $f$ est croissante sur $\\mathbb{R}$ tout entier.",
+            "Donc : $\\boxed{f\\text{ n'a ni maximum ni minimum en }0}$"
+          ],
+          "misconceptions": {
+            "c": "Il n'y a pas de maximum : $f$ poursuit sa croissance après $0$, puisque $f'(x)=3x^{2}>0$ pour $x>0$.",
+            "d": "Il n'y a pas non plus de minimum : $f$ croissait déjà avant $0$, puisque $f'(x)=3x^{2}>0$ pour $x<0$.",
+            "e": "$f$ est dérivable en $0$, et $f'(0)=0$ : c'est l'énoncé lui-même qui le dit. C'est le CHANGEMENT de signe qui manque.",
+            "f": "$f$ n'est pas constante au voisinage de $0$ : elle est strictement croissante, seule sa tangente en $0$ est horizontale.",
+            "a": "On peut savoir : il suffit d'étudier le signe de $f'(x)=3x^{2}$, qui reste positif des deux côtés de $0$."
+          },
+          "verify": "diff(x**3, x).subs(x, 0) == 0 and solveset(diff(x**3, x) < 0, x, S.Reals) == S.EmptySet",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
           "id": "d7-1-q3",
           "capacites": [
             "1bac.derivation.c8"
