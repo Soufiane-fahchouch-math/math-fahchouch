@@ -101,6 +101,9 @@ function pendingApi(promise) {
 }
 
 async function main() {
+  // Dit au filet de securite d'index.html que l'application a demarre.
+  document.body.dataset.booted = '1';
+  document.dispatchEvent(new Event('mcf:booted'));
   renderHeader(location.hash.replace(/^#/, '').split('?')[0] || '/');
   document.querySelector('.skip-link').textContent = t('common.skipLink');
   // The data layer (mock or Supabase) is loaded IN THE BACKGROUND. Awaiting it here

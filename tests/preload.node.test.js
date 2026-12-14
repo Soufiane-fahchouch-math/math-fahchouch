@@ -52,3 +52,27 @@ describe('KaTeX en copie locale', () => {
     assert.ok(readFileSync(join(root, 'vendor/katex/LICENSE'), 'utf8').includes('MIT License'));
   });
 });
+
+// Le 2026-12-14, la connexion du professeur a lâché pendant le chargement :
+// src/app.js n'a jamais pu s'exécuter, et la page est restée sur son rond de
+// chargement, sans un mot d'explication. Un filet de sécurité doit l'éviter.
+describe('filet de sécurité au démarrage', () => {
+  const app = readFileSync(join(root, 'src/app.js'), 'utf8');
+  test('index.html surveille le démarrage et propose de réessayer', () => {
+    assert.ok(html.includes("dataset.booted"), 'index.html doit vérifier le démarrage');
+    assert.ok(html.includes('id="relancer"'), 'il faut un bouton Réessayer');
+    assert.ok(/location\.reload\(\)/.test(html));
+  });
+  test('le message ne dépend d’aucun fichier de langue (ce sont eux qui peuvent manquer)', () => {
+    const bloc = html.slice(html.indexOf('var DELAI'), html.indexOf('</script>', html.indexOf('var DELAI')));
+    assert.ok(bloc.includes('pas pu se charger'), 'phrase française écrite sur place');
+    assert.ok(bloc.includes('could not load'), 'phrase anglaise écrite sur place');
+    assert.ok(!bloc.includes("t('"), 'ce bloc ne doit pas appeler la traduction');
+  });
+  test('app.js signale bien son démarrage', () => {
+    assert.ok(app.includes("dataset.booted = '1'"));
+    assert.ok(app.includes("mcf:booted"));
+    assert.ok(app.indexOf("dataset.booted") < app.indexOf('renderHeader(location.hash'),
+      'le signal doit partir dès la première ligne de main()');
+  });
+});

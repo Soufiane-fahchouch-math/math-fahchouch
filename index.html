@@ -54,6 +54,44 @@
   <noscript>
     <p style="padding:16px">Ce site a besoin de JavaScript. / This site needs JavaScript.</p>
   </noscript>
+  <!-- Filet de sécurité : si un seul fichier de l'application n'arrive pas (coupure
+       réseau, CDN bloqué…), le module src/app.js ne s'exécute jamais et l'élève reste
+       devant un rond qui tourne, sans savoir quoi faire. Ce petit script surveille le
+       démarrage et affiche alors un vrai message. Il ne peut PAS utiliser les fichiers
+       de langue, puisque ce sont justement eux qui peuvent manquer : les deux phrases
+       sont donc écrites ici, en français et en anglais. -->
+  <script>
+    (function () {
+      var DELAI = 12000;
+      var fait = false;
+      function echec() {
+        if (fait || document.body.dataset.booted === '1') return;
+        fait = true;
+        var main = document.getElementById('main');
+        if (!main) return;
+        main.innerHTML =
+          '<div class="container stack" style="padding:24px;max-width:34rem">' +
+          '<h1 style="font-size:1.3rem">La page n\u2019a pas pu se charger</h1>' +
+          '<p>Ta connexion s\u2019est probablement coup\u00e9e pendant le chargement. ' +
+          'Le site, lui, fonctionne : il suffit de r\u00e9essayer.</p>' +
+          '<p><button type="button" id="relancer" style="font:inherit;padding:10px 18px;' +
+          'border-radius:10px;border:0;background:#4338ca;color:#fff;cursor:pointer">' +
+          'R\u00e9essayer</button></p>' +
+          '<p style="opacity:.7;font-size:.9rem" lang="en">The page could not load. ' +
+          'Your connection was probably interrupted \u2014 please try again.</p>' +
+          '</div>';
+        document.getElementById('relancer').onclick = function () { location.reload(); };
+      }
+      var minuteur = setTimeout(echec, DELAI);
+      window.addEventListener('error', function (e) {
+        // un fichier de l'application qui n'arrive pas
+        if (e && e.target && e.target !== window && !document.body.dataset.booted) {
+          clearTimeout(minuteur); setTimeout(echec, 1500);
+        }
+      }, true);
+      document.addEventListener('mcf:booted', function () { clearTimeout(minuteur); fait = true; });
+    })();
+  </script>
   <script type="module" src="src/app.js"></script>
 </body>
 </html>

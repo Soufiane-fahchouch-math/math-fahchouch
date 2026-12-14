@@ -4,6 +4,21 @@ Toutes les modifications notables du projet. Format : date — résumé.
 
 ## 2026-12-14
 
+### Plus jamais un rond qui tourne sans explication
+
+Quand la connexion lâche pendant le chargement, `src/app.js` ne s'exécute jamais : la page
+reste sur le rond de chargement d'`index.html`, sans un mot. C'est exactement ce qu'a vu le
+professeur ce jour-là, et il a cru le site en panne.
+
+`index.html` surveille maintenant le démarrage. Si l'application n'a pas démarré — un fichier
+en erreur, ou rien au bout de 12 secondes — le rond est remplacé par un message clair et un
+bouton **Réessayer**. Les deux phrases sont écrites sur place, en français et en anglais :
+elles ne peuvent pas venir des fichiers de langue, puisque ce sont justement eux qui peuvent
+manquer.
+
+Vérifié des deux côtés : avec un fichier de l'application en panne, le message s'affiche en
+1,5 s ; sur une connexion lente mais saine (300 ms par requête), aucun faux message.
+
 ### KaTeX est servi par le site, plus par un serveur étranger
 
 Le 14 décembre, `cdn.jsdelivr.net` a été injoignable depuis la connexion du professeur : le
