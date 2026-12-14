@@ -70,7 +70,10 @@ jobs:
           REQUIRE_PRODUCTION: ${{ vars.REQUIRE_PRODUCTION }}
         run: bash tools/build-site.sh
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      # v4 obligatoire : la v3 s'appuyait sur actions/upload-artifact@v3, que GitHub a
+      # retire. Le deploiement echouait alors avec « No artifacts named github-pages »
+      # alors que les tests et la construction du site etaient verts (2026-12-14).
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
       - id: deployment
