@@ -12,14 +12,10 @@
   <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
 
-  <!-- KaTeX (maths) vient d'un autre serveur : on ouvre la connexion tout de suite,
-       sinon le telephone paie DNS + TLS au moment ou il en a besoin. -->
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
-
-  <!-- KaTeX (maths). Pinned version; cached by the service worker for offline use. -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <!-- KaTeX (maths) : copie locale, voir vendor/katex/README.md. Aucune dependance a un
+       serveur etranger, qui peut etre bloque ou injoignable chez un eleve. -->
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <script defer src="vendor/katex/katex.min.js"></script>
 
   <!-- modulepreload: généré par tools/module-graph.mjs -->
   <link rel="modulepreload" href="config.js">

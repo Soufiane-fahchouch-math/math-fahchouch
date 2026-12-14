@@ -4,14 +4,16 @@
 //    Every app file is precached so the COURSES work offline after the first visit.
 //  • Course files (courses/*.json): also stored in the 'mcf-courses' cache by
 //    the courses page (src/courses/repo.js → prefetchAllCourses).
-//  • KaTeX from the CDN (pinned version): cache first (never changes).
+//  • KaTeX: a LOCAL copy (vendor/katex/), precached like the rest. No foreign
+//    server: the CDN it used to come from was unreachable for the teacher on
+//    2026-12-14, and may be blocked for a student. Fonts are cache first.
 //  • EXAMS are ONLINE ONLY: Supabase / API calls are never cached, and the
 //    exam screens refuse to start without network.
 // Bump CACHE_VERSION when the list below changes (a test checks the list).
 // ─────────────────────────────────────────────────────────────
-const CACHE_VERSION = 'mcf-v22';
+const CACHE_VERSION = 'mcf-v23';
 const COURSES_CACHE = 'mcf-courses';
-const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
+const KATEX = 'vendor/katex/';   // copie locale, voir vendor/katex/README.md
 
 const CORE = [
   './',
@@ -99,9 +101,29 @@ const CORE = [
   'src/ui/qcmCard.js',
   'src/ui/question.js',
   'src/ui/trainingRunner.js',
-  // maths rendering
+  // maths rendering (copie locale de KaTeX)
   `${KATEX}katex.min.css`,
   `${KATEX}katex.min.js`,
+  `${KATEX}fonts/KaTeX_AMS-Regular.woff2`,
+  `${KATEX}fonts/KaTeX_Caligraphic-Bold.woff2`,
+  `${KATEX}fonts/KaTeX_Caligraphic-Regular.woff2`,
+  `${KATEX}fonts/KaTeX_Fraktur-Bold.woff2`,
+  `${KATEX}fonts/KaTeX_Fraktur-Regular.woff2`,
+  `${KATEX}fonts/KaTeX_Main-Bold.woff2`,
+  `${KATEX}fonts/KaTeX_Main-BoldItalic.woff2`,
+  `${KATEX}fonts/KaTeX_Main-Italic.woff2`,
+  `${KATEX}fonts/KaTeX_Main-Regular.woff2`,
+  `${KATEX}fonts/KaTeX_Math-BoldItalic.woff2`,
+  `${KATEX}fonts/KaTeX_Math-Italic.woff2`,
+  `${KATEX}fonts/KaTeX_SansSerif-Bold.woff2`,
+  `${KATEX}fonts/KaTeX_SansSerif-Italic.woff2`,
+  `${KATEX}fonts/KaTeX_SansSerif-Regular.woff2`,
+  `${KATEX}fonts/KaTeX_Script-Regular.woff2`,
+  `${KATEX}fonts/KaTeX_Size1-Regular.woff2`,
+  `${KATEX}fonts/KaTeX_Size2-Regular.woff2`,
+  `${KATEX}fonts/KaTeX_Size3-Regular.woff2`,
+  `${KATEX}fonts/KaTeX_Size4-Regular.woff2`,
+  `${KATEX}fonts/KaTeX_Typewriter-Regular.woff2`,
 ];
 
 self.addEventListener('install', (event) => {
@@ -130,7 +152,8 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (isApiCall(url)) return; // exams & accounts: always live, never cached
 
-  if (req.url.startsWith(KATEX)) {
+  // Les polices de KaTeX ne changent jamais : cache d'abord, c'est le plus rapide.
+  if (url.pathname.includes('/vendor/katex/fonts/')) {
     event.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => {
       if (res.ok || res.type === 'opaque') { const copy = res.clone(); caches.open(CACHE_VERSION).then((c) => c.put(req, copy)); }
       return res;

@@ -8,7 +8,7 @@ mkdir -p _site
 
 # Only what the browser needs. supabase/, tests/, docs/, tools/ and drafts/ are NOT published.
 cp index.html manifest.webmanifest sw.js _site/
-cp -r src assets styleguide practice-bank courses resources devoirs demo _site/
+cp -r src assets styleguide practice-bank courses resources devoirs demo vendor _site/
 
 # Safety: a question that is not approved by the teacher is NEVER published.
 if grep -rlE '"status": *"draft"' _site/courses _site/devoirs; then

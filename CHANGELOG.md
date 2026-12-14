@@ -4,6 +4,22 @@ Toutes les modifications notables du projet. Format : date — résumé.
 
 ## 2026-12-14
 
+### KaTeX est servi par le site, plus par un serveur étranger
+
+Le 14 décembre, `cdn.jsdelivr.net` a été injoignable depuis la connexion du professeur : le
+site restait sur son rond de chargement. Un élève dont le réseau bloque ce CDN aurait vu les
+formules en texte brut (`$f(x)=x^2$` au lieu de la formule).
+
+KaTeX 0.16.11 — la même version, à l'identique — est maintenant dans `vendor/katex/`
+(`npm pack katex@0.16.11`, licence MIT conservée), avec ses 20 polices `.woff2`. Les
+variantes `.woff` et `.ttf` ne sont pas copiées : tout navigateur sorti depuis 2016 lit le
+woff2. `index.html`, `tools/review.html` et le cache hors-ligne pointent dessus ;
+`CACHE_VERSION` passe à `mcf-v23`.
+
+Vérifié sur un serveur local : 11 formules rendues, 0 en texte brut, **0 requête vers
+l'extérieur**, et seules 2 polices téléchargées. `tests/preload.node.test.js` refuse
+désormais toute adresse externe dans les pages du site.
+
 ### Premier chargement plus rapide sur téléphone
 
 La couche de données (`mock.js` et son arbre d'imports) était chargée AVANT de démarrer le

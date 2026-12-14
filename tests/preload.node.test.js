@@ -2,7 +2,7 @@
 // navigateur charge avant le premier affichage (les imports statiques de
 // src/app.js). Sans cela, il les découvre niveau par niveau, ce qui coûte
 // un aller-retour réseau par niveau — très lent sur un téléphone en 4G.
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, test, assert } from './harness.js';
@@ -22,5 +22,33 @@ describe('préchargement des modules', () => {
   });
   test('aucun module préchargé n’est absent du disque', () => {
     readPreload(html).forEach((m) => assert.ok(readFileSync(join(root, m), 'utf8').length > 0, m));
+  });
+});
+
+// KaTeX est servi depuis le dépôt, plus depuis cdn.jsdelivr.net : ce CDN a été
+// injoignable depuis la connexion du professeur le 2026-12-14, et peut l'être
+// chez un élève. Le site ne doit donc plus dépendre d'aucun serveur étranger.
+describe('KaTeX en copie locale', () => {
+  test('aucune page ne charge quoi que ce soit depuis un serveur etranger', () => {
+    // On cherche une ADRESSE chargee, pas le mot : un commentaire qui explique
+    // pourquoi on a quitte le CDN reste le bienvenu.
+    for (const f of ['index.html', 'tools/review.html', 'sw.js', 'styleguide/index.html']) {
+      const src = readFileSync(join(root, f), 'utf8');
+      const externes = [...src.matchAll(/(?:src|href)=["']https?:\/\/([^"'/]+)/g)].map((m) => m[1]);
+      assert.deepEqual(externes, [], `${f} charge depuis ${externes}`);
+    }
+  });
+  test('index.html charge le KaTeX du dépôt', () => {
+    assert.ok(html.includes('href="vendor/katex/katex.min.css"'));
+    assert.ok(html.includes('src="vendor/katex/katex.min.js"'));
+  });
+  test('tous les fichiers KaTeX précachés existent vraiment', () => {
+    const sw = readFileSync(join(root, 'sw.js'), 'utf8');
+    const cites = [...sw.matchAll(/\$\{KATEX\}([^`]+)`/g)].map((m) => m[1]);
+    assert.ok(cites.length >= 22, `attendu CSS + JS + 20 polices, trouvé ${cites.length}`);
+    cites.forEach((f) => assert.ok(existsSync(join(root, 'vendor/katex', f)), f));
+  });
+  test('la licence MIT de KaTeX est conservée', () => {
+    assert.ok(readFileSync(join(root, 'vendor/katex/LICENSE'), 'utf8').includes('MIT License'));
   });
 });
