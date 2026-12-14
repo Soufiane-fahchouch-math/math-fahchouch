@@ -1,3 +1,6 @@
+// NE PAS renommer en « analytics » : les bloqueurs de publicites refusent ce mot
+// dans un nom de fichier, et le compteur ne se chargerait jamais. Le site, lui,
+// fonctionne sans : src/app.js importe ce fichier a part et ignore toute erreur.
 // ─────────────────────────────────────────────────────────────
 // VISIT COUNTER (GoatCounter) — invisible, no personal data.
 //   • Nothing is shown on the site (no counter, no badge, no link).

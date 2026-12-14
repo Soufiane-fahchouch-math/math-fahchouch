@@ -64,7 +64,7 @@ describe('visit counter is invisible and loads no third-party script', () => {
   const src = (p) => readFileSync(join(root, p), 'utf8');
   test('no external counter script, nothing visible, no cookie or storage', () => {
     assert.ok(!src('index.html').includes('goatcounter') && !src('index.html').includes('gc.zgo.at'), 'no script tag in index.html');
-    const a = src('src/lib/analytics.js');
+    const a = src('src/lib/visites.js');
     for (const bad of ['document.cookie', 'localStorage', 'sessionStorage', 'gc.zgo.at', 'appendChild', 'location.search', 'document.title']) {
       assert.ok(!a.includes(bad), bad);
     }

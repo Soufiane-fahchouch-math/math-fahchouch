@@ -55,7 +55,7 @@ const CORE = [
   'src/lib/programme.js',
   'src/lib/questionImport.js',
   'src/lib/resources.js',
-  'src/lib/analytics.js',
+  'src/lib/visites.js',
   'src/lib/rescoring.js',
   'src/lib/scoring.js',
   'src/lib/shuffle.js',

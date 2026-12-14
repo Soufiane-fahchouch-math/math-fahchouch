@@ -7,7 +7,6 @@ import { confirmDialog, toast } from './ui/components.js';
 import { getApi, isDemo, unavailableApi } from './api/index.js';
 import { startRouter } from './router.js';
 import { SETTINGS } from './config/settings.js';
-import { startAnalytics } from './lib/analytics.js';
 import { resourcesLocked, resourcesLink } from './screens/resources.js';
 
 initLang();
@@ -120,7 +119,15 @@ async function main() {
   renderFooter();
   let currentPath = '/';
   const router = startRouter({ outlet, api, onRoute: (p) => { currentPath = p; renderHeader(p); } });
-  startAnalytics(SETTINGS.analytics.goatcounter);
+  // Le compteur de visites est FACULTATIF et ne doit jamais empêcher le site de
+  // fonctionner. Il était importé statiquement : un bloqueur de publicités, qui
+  // refuse tout fichier nommé « analytics », empêchait alors src/app.js de
+  // s'exécuter et le site entier restait blanc (constaté le 2026-12-14 sur le
+  // navigateur du professeur). Il est donc chargé à part, après coup, et toute
+  // erreur est ignorée.
+  import('./lib/visites.js')
+    .then((m) => m.startAnalytics(SETTINGS.analytics.goatcounter))
+    .catch(() => { /* compteur bloque ou absent : sans importance */ });
   onLangChange(() => {
     renderHeader(currentPath);
     renderDemoBanner(api);

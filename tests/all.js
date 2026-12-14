@@ -6,4 +6,4 @@ import './courses.test.js';
 import './training.test.js';
 import './papers.test.js';
 import './resources.test.js';
-import './analytics.test.js';
+import './visites.test.js';

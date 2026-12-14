@@ -4,6 +4,26 @@ Toutes les modifications notables du projet. Format : date — résumé.
 
 ## 2026-12-14
 
+### Le site était blanc pour qui a un bloqueur de publicités
+
+**La vraie cause de la panne.** Dans le Chrome du professeur, le site ne démarrait pas : page
+blanche, rond de chargement sans fin. Le diagnostic, fait dans son navigateur même, est net —
+`src/lib/analytics.js` revenait « Failed to fetch », tous les autres fichiers en 200. Les
+bloqueurs de publicités refusent tout fichier dont le nom contient *analytics*. Or `src/app.js`
+l'importait **statiquement** : un seul fichier refusé, et l'application entière ne s'exécutait
+jamais. Cela touchait **tout élève équipé d'un bloqueur**, depuis l'ajout du compteur le
+2026-12-12.
+
+Deux corrections :
+
+- le fichier s'appelle maintenant `src/lib/visites.js` ; aucun fichier de `src/` ne porte plus
+  ce mot, et un test le vérifie ;
+- le compteur est chargé par `import()` **après** le démarrage, avec un `.catch()` : s'il est
+  bloqué, le site n'en sait rien. Le noyau à précharger passe de 18 à 17 modules.
+
+Quatre tests gardent la règle : un module facultatif ne doit jamais se trouver sur le chemin
+du démarrage.
+
 ### Une page de secours : `reparer.html`
 
 Le navigateur garde une copie du site pour la lecture hors connexion. Si une coupure réseau

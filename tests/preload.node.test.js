@@ -2,7 +2,7 @@
 // navigateur charge avant le premier affichage (les imports statiques de
 // src/app.js). Sans cela, il les découvre niveau par niveau, ce qui coûte
 // un aller-retour réseau par niveau — très lent sur un téléphone en 4G.
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, test, assert } from './harness.js';
@@ -100,5 +100,35 @@ describe('page de réparation', () => {
   });
   test('build-site.sh la publie', () => {
     assert.ok(readFileSync(join(root, 'tools/build-site.sh'), 'utf8').includes('reparer.html'));
+  });
+});
+
+// Le 2026-12-14, le site était BLANC dans le Chrome du professeur : son bloqueur
+// de publicités refusait src/lib/analytics.js, que src/app.js importait
+// statiquement — un seul fichier bloqué tuait tout le site, pour lui comme pour
+// tout élève équipé d'un bloqueur. Le compteur de visites est facultatif : il ne
+// doit jamais se trouver sur le chemin du démarrage.
+describe('le compteur de visites ne peut pas casser le site', () => {
+  const app = readFileSync(join(root, 'src/app.js'), 'utf8');
+  test('aucun fichier ne s’appelle « analytics » (mot refusé par les bloqueurs)', () => {
+    const walk = (d) => readdirSync(d).flatMap((f) => {
+      const p = join(d, f);
+      return statSync(p).isDirectory() ? walk(p) : [p];
+    });
+    const fautifs = walk(join(root, 'src')).filter((p) => /analytics/i.test(p));
+    assert.deepEqual(fautifs, [], 'renommer : un bloqueur refuserait ce fichier');
+  });
+  test('app.js ne l’importe pas statiquement', () => {
+    // « import ... from » = statique ; « import( » = dynamique, c'est ce qu'on veut.
+    assert.ok(!/^\s*import\s+[^\n]*visites\.js/m.test(app),
+      'le compteur doit être chargé par import() et non en haut du fichier');
+    assert.ok(app.includes("import('./lib/visites.js')"), 'il doit être chargé à part');
+  });
+  test('et toute erreur de son chargement est ignorée', () => {
+    const bloc = app.slice(app.indexOf("import('./lib/visites.js')"));
+    assert.ok(/\.catch\(/.test(bloc.slice(0, 300)), 'il faut un .catch()');
+  });
+  test('il n’est donc pas dans la liste de préchargement', () => {
+    assert.ok(!readPreload(html).some((m) => /visites|analytics/.test(m)));
   });
 });

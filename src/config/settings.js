@@ -53,7 +53,7 @@ export const SETTINGS = Object.freeze({
   }),
 
   /** Invisible visit counter (GoatCounter, free, no cookie). Only a clean path such as
-   *  "/niveau/sm/1bac" is sent — see src/lib/analytics.js. '' = switched off. */
+   *  "/niveau/sm/1bac" is sent — see src/lib/visites.js. '' = switched off. */
   analytics: Object.freeze({
     goatcounter: 'https://soufiane-fahchouch.goatcounter.com/count',
   }),

@@ -1,5 +1,5 @@
 import { describe, test, assert } from './harness.js';
-import { cleanPath, shouldCount, pixelUrl } from '../src/lib/analytics.js';
+import { cleanPath, shouldCount, pixelUrl } from '../src/lib/visites.js';
 
 const EP = 'https://soufiane-fahchouch.goatcounter.com/count';
 const site = { endpoint: EP, hostname: 'soufiane-fahchouch-math.github.io', protocol: 'https:' };
