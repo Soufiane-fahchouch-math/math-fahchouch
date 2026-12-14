@@ -4,6 +4,20 @@ Toutes les modifications notables du projet. Format : date — résumé.
 
 ## 2026-12-14
 
+### Une page de secours : `reparer.html`
+
+Le navigateur garde une copie du site pour la lecture hors connexion. Si une coupure réseau
+tombe au mauvais moment, cette copie peut mélanger ancienne et nouvelle version, et plus rien
+ne démarre — même une fois la vraie correction déployée. C'est arrivé au professeur ce
+jour-là : le réseau était revenu, le correctif était en ligne, et il voyait toujours le rond.
+
+`reparer.html` retire les copies hors connexion, vide les caches, puis renvoie au site remis à
+neuf. Elle est **volontairement seule au monde** : aucun module, aucune feuille de style,
+aucun appel à un autre serveur — elle doit marcher quand plus rien ne marche. Elle ne touche
+ni à `localStorage` ni à la progression des élèves ; quatre tests le vérifient.
+
+Adresse : `…/math-fahchouch/reparer.html`
+
 ### Plus jamais un rond qui tourne sans explication
 
 Quand la connexion lâche pendant le chargement, `src/app.js` ne s'exécute jamais : la page

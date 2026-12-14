@@ -76,3 +76,29 @@ describe('filet de sécurité au démarrage', () => {
       'le signal doit partir dès la première ligne de main()');
   });
 });
+
+// Quand le navigateur a gardé un mélange d'ancienne et de nouvelle version, plus
+// rien ne démarre : il faut une page de secours qui ne dépende de RIEN.
+describe('page de réparation', () => {
+  const rep = readFileSync(join(root, 'reparer.html'), 'utf8');
+  test('elle ne dépend d’aucun fichier du site ni d’aucun serveur', () => {
+    const liens = [...rep.matchAll(/(?:src|href)=["']([^"']+)/g)].map((m) => m[1]);
+    assert.deepEqual(liens, [], `reparer.html doit être autonome, or elle charge ${liens}`);
+    assert.ok(!rep.includes('type="module"'), 'pas de module : il pourrait ne pas se charger');
+  });
+  test('elle retire les copies hors connexion et vide les caches', () => {
+    assert.ok(rep.includes('getRegistrations'));
+    assert.ok(rep.includes('unregister'));
+    assert.ok(rep.includes('caches.delete'));
+  });
+  test('elle ne touche pas à la progression des élèves', () => {
+    // On regarde le CODE, pas les commentaires : expliquer où est rangée la
+    // progression est utile, y toucher ne l'est pas.
+    const code = rep.replace(/<!--[\s\S]*?-->/g, '');
+    assert.ok(!/localStorage|sessionStorage|indexedDB/.test(code),
+      'reparer.html ne doit jamais effacer la progression');
+  });
+  test('build-site.sh la publie', () => {
+    assert.ok(readFileSync(join(root, 'tools/build-site.sh'), 'utf8').includes('reparer.html'));
+  });
+});
