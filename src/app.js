@@ -82,19 +82,38 @@ async function renderDemoBanner(api) {
   new ResizeObserver(setH).observe(banner);
 }
 
+/**
+ * Stand-in handed to the screens while the data layer loads.
+ * Each call waits for the real API, then forwards to it. No screen of the
+ * courses uses it: the exam screens, which do, are closed for now — so the
+ * courses must never wait for it.
+ */
+function pendingApi(promise) {
+  const forwards = new Map();
+  return new Proxy({ mode: 'loading' }, {
+    get(target, prop) {
+      if (prop === 'then' || typeof prop === 'symbol') return undefined; // pas une promesse
+      if (prop in target) return target[prop];
+      if (!forwards.has(prop)) forwards.set(prop, async (...args) => (await promise)[prop](...args));
+      return forwards.get(prop);
+    },
+  });
+}
+
 async function main() {
   renderHeader(location.hash.replace(/^#/, '').split('?')[0] || '/');
   document.querySelector('.skip-link').textContent = t('common.skipLink');
-  let api;
-  try {
-    api = await getApi();
-  } catch (err) {
-    // Data layer unavailable (offline, or not configured). Courses and the public
-    // space still work from cached files; anything needing data shows a clear message.
+  // The data layer (mock or Supabase) is loaded IN THE BACKGROUND. Awaiting it here
+  // used to add its whole module tree to the critical path of every page, including
+  // the courses, which never read it: about half a second on a phone.
+  const apiPromise = getApi().catch((err) => {
+    // Unavailable (offline, or not configured). Courses and the public space still
+    // work from cached files; anything needing data shows a clear message.
     console.warn('data layer unavailable', err);
-    api = unavailableApi(navigator.onLine ? 'config' : 'network');
-  }
-  await renderDemoBanner(api);
+    return unavailableApi(navigator.onLine ? 'config' : 'network');
+  });
+  let api = pendingApi(apiPromise);
+  apiPromise.then((real) => { api = real; renderDemoBanner(real); });
   renderFooter();
   let currentPath = '/';
   const router = startRouter({ outlet, api, onRoute: (p) => { currentPath = p; renderHeader(p); } });

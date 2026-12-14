@@ -6,6 +6,18 @@ Toutes les modifications notables du projet. Format : date — résumé.
 
 ### Premier chargement plus rapide sur téléphone
 
+La couche de données (`mock.js` et son arbre d'imports) était chargée AVANT de démarrer le
+routeur, sur toutes les pages. Aucun écran des cours ne s'en sert : les écrans de contrôle,
+eux, sont fermés. Elle part maintenant en arrière-plan, et les écrans reçoivent un
+intermédiaire qui attend la vraie couche à la première utilisation. Ses données de démo
+(`demo/demo-exam.json`, `practice-bank/skills.json`) ne sont plus lues au démarrage non plus,
+mais au premier appel.
+
+Mesuré sur un banc local à 120 ms de latence par requête, page d'un chapitre, 3 essais :
+contenu affiché à **2,95 s avant, 2,48 s après** (−16 %). Sur un téléphone en 4G l'écart est
+plus grand, la latence y étant plus forte.
+
+
 Le navigateur découvrait les modules de `src/` niveau par niveau : il lisait `app.js`, puis
 demandait ses imports, puis les imports de ceux-là. Quatre allers-retours réseau avant le
 premier affichage, ce qui se voit surtout en 4G.

@@ -53,10 +53,13 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export function isSimulatedOffline() { return store.get(OFFLINE_KEY, false) === true; }
 export function setSimulatedOffline(value) { store.set(OFFLINE_KEY, !!value); }
 
-/** Simulates a network call: small delay, fails when "offline", returns a copy. */
+/** Simulates a network call: small delay, fails when "offline", returns a copy.
+ *  Loads the demo content on FIRST USE, never at start-up: a course page must
+ *  not wait for demo/demo-exam.json, which it never reads. */
 async function call(fn) {
   await sleep(60 + Math.random() * 120);
   if (isSimulatedOffline() || (typeof navigator !== 'undefined' && navigator.onLine === false)) throw new ApiError('network');
+  await ready();
   return clone(await fn());
 }
 
@@ -314,9 +317,10 @@ function ensureDemoHistory(student) {
 }
 
 // ── the API object (same contract as supabase.js) ────────────
+// The demo data is NOT loaded here: every method awaits ready() itself (directly
+// or through call()). Starting the app must cost no network call, so that the
+// courses — which never touch this API — appear as early as possible.
 export async function createMockApi() {
-  await ready();
-
   return {
     mode: 'demo',
     demoClassCode: DEMO_CLASS_CODE,
