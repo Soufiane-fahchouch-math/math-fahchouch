@@ -4,6 +4,20 @@ Toutes les modifications notables du projet. Format : date — résumé.
 
 ## 2026-12-14
 
+### Premier chargement plus rapide sur téléphone
+
+Le navigateur découvrait les modules de `src/` niveau par niveau : il lisait `app.js`, puis
+demandait ses imports, puis les imports de ceux-là. Quatre allers-retours réseau avant le
+premier affichage, ce qui se voit surtout en 4G.
+
+`index.html` liste maintenant les 18 modules du noyau en `<link rel="modulepreload">` : le
+navigateur les demande tous en même temps, dès la première ligne. Il ouvre aussi la connexion
+au CDN de KaTeX d'avance (`preconnect`), au lieu de payer DNS + TLS au moment du besoin.
+
+La liste est générée par `node tools/update-preload.mjs` et `tests/preload.node.test.js`
+vérifie qu'elle correspond exactement aux imports statiques de `src/app.js` : elle ne peut pas
+se périmer en silence.
+
 ### Dérivation : les 5 dernières questions sont en ligne
 
 Approbation de `d3-3-q2`, `d6-1-q3`, `d6-3-q1`, `d6-3-q2` et `d7-1-q2`, sur demande du

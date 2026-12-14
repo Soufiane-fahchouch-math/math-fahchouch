@@ -12,9 +12,35 @@
   <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
 
+  <!-- KaTeX (maths) vient d'un autre serveur : on ouvre la connexion tout de suite,
+       sinon le telephone paie DNS + TLS au moment ou il en a besoin. -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+
   <!-- KaTeX (maths). Pinned version; cached by the service worker for offline use. -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+
+  <!-- modulepreload: généré par tools/module-graph.mjs -->
+  <link rel="modulepreload" href="config.js">
+  <link rel="modulepreload" href="src/api/contract.js">
+  <link rel="modulepreload" href="src/api/index.js">
+  <link rel="modulepreload" href="src/config/settings.js">
+  <link rel="modulepreload" href="src/i18n/i18n.js">
+  <link rel="modulepreload" href="src/i18n/locales/en.js">
+  <link rel="modulepreload" href="src/i18n/locales/fr.js">
+  <link rel="modulepreload" href="src/i18n/locales/index.js">
+  <link rel="modulepreload" href="src/lib/analytics.js">
+  <link rel="modulepreload" href="src/lib/resources.js">
+  <link rel="modulepreload" href="src/router.js">
+  <link rel="modulepreload" href="src/screens/resources.js">
+  <link rel="modulepreload" href="src/screens/soon.js">
+  <link rel="modulepreload" href="src/ui/components.js">
+  <link rel="modulepreload" href="src/ui/dom.js">
+  <link rel="modulepreload" href="src/ui/icons.js">
+  <link rel="modulepreload" href="src/ui/math.js">
+  <link rel="modulepreload" href="src/ui/prefs.js">
+  <!-- fin modulepreload -->
 
   <link rel="stylesheet" href="src/styles/tokens.css">
   <link rel="stylesheet" href="src/styles/base.css">
