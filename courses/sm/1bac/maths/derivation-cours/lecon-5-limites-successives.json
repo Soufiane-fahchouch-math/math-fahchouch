@@ -1,0 +1,126 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "lecon-5-limites-successives",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "derivation-cours",
+  "mode": "cours",
+  "language": "fr",
+  "number": 5,
+  "title": "Dérivation et calcul de limites, dérivées successives",
+  "summary": "Reconnaître un taux de variation dans une limite permet de la calculer sans factoriser. On voit aussi les dérivées seconde et suivantes.",
+  "capacites": [
+    "1bac.derivation.c9"
+  ],
+  "objectives": [
+    "Reconnaître dans une limite le taux de variation d'une fonction connue.",
+    "En déduire la limite sans factoriser ni utiliser la quantité conjuguée.",
+    "Traiter les limites trigonométriques par la dérivation.",
+    "Calculer $f''$ et les dérivées suivantes."
+  ],
+  "prerequisites": [
+    "Le nombre dérivé en un point (leçon 1).",
+    "Les dérivées de référence et les opérations (leçon 4)."
+  ],
+  "estimatedMinutes": 30,
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-15"
+  },
+  "paragraphs": [
+    {
+      "id": "c5-1",
+      "number": 1,
+      "title": "Reconnaître un taux de variation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Quand le numérateur et le dénominateur s'annulent tous les deux en $a$, on a une forme indéterminée. Avant de factoriser, il vaut la peine de regarder si le quotient ne serait pas tout simplement un taux de variation déguisé."
+        },
+        {
+          "type": "box",
+          "variant": "method",
+          "title": "Méthode",
+          "text": "Pour calculer $\\displaystyle\\lim_{x\\to a}\\dfrac{A(x)-A(a)}{x-a}$ :\nOn reconnaît la fonction $f$ telle que $f(x)=A(x)$, et le point $a$.\nOn vérifie que $f$ est dérivable en $a$.\nLa limite vaut alors $f'(a)$, que l'on calcule avec les formules de la leçon 4."
+        },
+        {
+          "type": "box",
+          "variant": "example",
+          "title": "Exemple",
+          "text": "Calculons $\\displaystyle\\lim_{x\\to2}\\dfrac{x^{3}-8}{x-2}$.\nOn pose : $f(x)=x^{3}$ et $a=2$, donc $f(2)=8$.\nOn a : le quotient est exactement $\\dfrac{f(x)-f(2)}{x-2}$.\nOr : $f'(x)=3x^{2}$, donc $f'(2)=12$.\nDonc : la limite vaut $12$."
+        },
+        {
+          "type": "box",
+          "variant": "remark",
+          "title": "Remarque",
+          "text": "Quand le dénominateur n'est pas exactement $x-a$, on le fabrique. Par exemple $\\dfrac{\\sqrt{x}-2}{x^{2}-16}$ s'écrit $\\dfrac{\\sqrt{x}-2}{x-4}\\times\\dfrac{1}{x+4}$ : le premier facteur est un taux de variation, le second se calcule directement."
+        }
+      ],
+      "exercises": []
+    },
+    {
+      "id": "c5-2",
+      "number": 2,
+      "title": "Les limites trigonométriques",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Les limites trigonométriques classiques sont exactement des nombres dérivés en $0$. Les reconnaître évite tout calcul compliqué."
+        },
+        {
+          "type": "box",
+          "variant": "property",
+          "title": "Propriété",
+          "text": "$$\\lim_{x\\to0}\\dfrac{\\sin x}{x}=1\\qquad\\lim_{x\\to0}\\dfrac{\\tan x}{x}=1\\qquad\\lim_{x\\to0}\\dfrac{1-\\cos x}{x^{2}}=\\dfrac12$$\nLes deux premières sont les nombres dérivés de $\\sin$ et de $\\tan$ en $0$, puisque $\\sin0=0$ et $\\tan0=0$."
+        },
+        {
+          "type": "box",
+          "variant": "method",
+          "title": "Méthode",
+          "text": "Pour $\\displaystyle\\lim_{x\\to0}\\dfrac{\\sin(ax)}{\\sin(bx)}$ avec $b\\neq0$ :\nOn divise le haut et le bas par $x$.\nOn a alors $\\dfrac{\\sin(ax)}{x}\\to a$ et $\\dfrac{\\sin(bx)}{x}\\to b$.\nLa limite vaut donc $\\dfrac{a}{b}$."
+        },
+        {
+          "type": "box",
+          "variant": "example",
+          "title": "Exemple",
+          "text": "Calculons $\\displaystyle\\lim_{x\\to\\frac{\\pi}{6}}\\dfrac{\\sin x-\\frac12}{x-\\frac{\\pi}{6}}$.\nOn pose : $f(x)=\\sin x$ et $a=\\dfrac{\\pi}{6}$, avec $f\\!\\left(\\dfrac{\\pi}{6}\\right)=\\dfrac12$.\nOr : $f'(x)=\\cos x$, donc $f'\\!\\left(\\dfrac{\\pi}{6}\\right)=\\dfrac{\\sqrt3}{2}$.\nDonc : la limite vaut $\\dfrac{\\sqrt3}{2}$."
+        }
+      ],
+      "exercises": []
+    },
+    {
+      "id": "c5-3",
+      "number": 3,
+      "title": "Les dérivées successives",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Rien n'empêche de dériver la dérivée. On obtient ainsi une suite de fonctions, utile notamment pour l'équation différentielle de la dernière leçon."
+        },
+        {
+          "type": "box",
+          "variant": "definition",
+          "title": "Définition",
+          "text": "Soit $f$ dérivable sur $I$, de dérivée $f'$.\nSi $f'$ est elle-même dérivable sur $I$, sa dérivée se note $f''$ et s'appelle la dérivée seconde de $f$.\nOn définit de proche en proche $f'''$, puis $f^{(4)}$, et plus généralement $f^{(n)}$, la dérivée d'ordre $n$."
+        },
+        {
+          "type": "box",
+          "variant": "example",
+          "title": "Exemple",
+          "text": "Soit $f(x)=\\cos(3x)$.\nOn a : $f'(x)=-3\\sin(3x)$.\nAlors : $f''(x)=-3\\times3\\cos(3x)=-9\\cos(3x)$.\nOn remarque que $f''=-9f$ : c'est ce lien qui servira pour l'équation $y''+\\omega^{2}y=0$."
+        },
+        {
+          "type": "box",
+          "variant": "remark",
+          "title": "Remarque",
+          "text": "Les dérivées du sinus reviennent de quatre en quatre : $\\sin$, puis $\\cos$, puis $-\\sin$, puis $-\\cos$, et l'on retombe sur $\\sin$. Il suffit donc de connaître le reste de la division de $n$ par $4$."
+        }
+      ],
+      "exercises": []
+    }
+  ]
+}

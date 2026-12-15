@@ -242,6 +242,60 @@
             "en": "The derivative number and differentiability at a point"
           },
           "file": "derivation-cours/lecon-1-nombre-derive.json"
+        },
+        {
+          "id": "lecon-2-tangente",
+          "number": 2,
+          "title": {
+            "fr": "Tangente et approximation affine",
+            "en": "Tangent line and affine approximation"
+          },
+          "file": "derivation-cours/lecon-2-tangente.json"
+        },
+        {
+          "id": "lecon-3-droite-gauche",
+          "number": 3,
+          "title": {
+            "fr": "Dérivabilité à droite et à gauche",
+            "en": "One-sided differentiability"
+          },
+          "file": "derivation-cours/lecon-3-droite-gauche.json"
+        },
+        {
+          "id": "lecon-4-operations",
+          "number": 4,
+          "title": {
+            "fr": "La fonction dérivée et les opérations",
+            "en": "The derivative function and the operations"
+          },
+          "file": "derivation-cours/lecon-4-operations.json"
+        },
+        {
+          "id": "lecon-5-limites-successives",
+          "number": 5,
+          "title": {
+            "fr": "Dérivation et calcul de limites, dérivées successives",
+            "en": "Derivatives for limits; higher derivatives"
+          },
+          "file": "derivation-cours/lecon-5-limites-successives.json"
+        },
+        {
+          "id": "lecon-6-variations",
+          "number": 6,
+          "title": {
+            "fr": "Dérivée et sens de variations",
+            "en": "The derivative and the direction of variation"
+          },
+          "file": "derivation-cours/lecon-6-variations.json"
+        },
+        {
+          "id": "lecon-7-extremums",
+          "number": 7,
+          "title": {
+            "fr": "Extremums, optimisation et équation différentielle",
+            "en": "Extrema, optimisation and the differential equation"
+          },
+          "file": "derivation-cours/lecon-7-extremums.json"
         }
       ]
     },

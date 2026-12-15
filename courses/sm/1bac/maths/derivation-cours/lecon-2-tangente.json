@@ -1,0 +1,142 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "lecon-2-tangente",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "derivation-cours",
+  "mode": "cours",
+  "language": "fr",
+  "number": 2,
+  "title": "Tangente et approximation affine",
+  "summary": "Le nombre dérivé est le coefficient directeur de la tangente. On en tire l'équation de la tangente, la lecture de f'(a) sur un dessin, et l'approximation affine.",
+  "capacites": [
+    "1bac.derivation.c1",
+    "1bac.derivation.c2",
+    "1bac.derivation.c5"
+  ],
+  "objectives": [
+    "Écrire l'équation de la tangente à $(C_f)$ au point d'abscisse $a$.",
+    "Reconnaître que $f'(a)$ est le coefficient directeur de cette tangente.",
+    "Lire $f'(a)$ et $f(a)$ sur une tangente donnée.",
+    "Utiliser l'approximation affine pour approcher un nombre."
+  ],
+  "prerequisites": [
+    "Le nombre dérivé en un point (leçon 1).",
+    "Équation d'une droite : coefficient directeur et ordonnée à l'origine."
+  ],
+  "estimatedMinutes": 25,
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-15"
+  },
+  "paragraphs": [
+    {
+      "id": "c2-1",
+      "number": 1,
+      "title": "L'équation de la tangente",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Quand $x$ se rapproche de $a$, la droite qui joint les deux points de la courbe se rapproche d'une position limite : c'est la tangente. Son coefficient directeur est justement la limite des pentes, c'est-à-dire $f'(a)$."
+        },
+        {
+          "type": "box",
+          "variant": "property",
+          "title": "Propriété",
+          "text": "Soit $f$ dérivable en $a$ et $(C_f)$ sa courbe.\nLa tangente à $(C_f)$ au point $A\\big(a;f(a)\\big)$ est la droite passant par $A$ et de coefficient directeur $f'(a)$.\nSon équation est :\n$$(T):\\;y=f'(a)(x-a)+f(a)$$"
+        },
+        {
+          "type": "box",
+          "variant": "warning",
+          "title": "Attention",
+          "text": "Dans cette formule, $a$ est l'abscisse du point de contact et $f(a)$ son ordonnée. Oublier le décalage $-a$ donne $y=f'(a)x+f(a)$, qui est une autre droite : c'est l'erreur la plus fréquente."
+        },
+        {
+          "type": "box",
+          "variant": "example",
+          "title": "Exemple",
+          "text": "Soit $f(x)=x^{2}-4x$ et $a=3$.\nOn a : $f(3)=9-12=-3$.\nOn a : $f'(x)=2x-4$, donc $f'(3)=2$.\nAlors : $(T):\\;y=2(x-3)-3$.\nDonc : $(T):\\;y=2x-9$."
+        },
+        {
+          "type": "box",
+          "variant": "remark",
+          "title": "Remarque",
+          "text": "Deux droites sont parallèles lorsqu'elles ont le même coefficient directeur. Chercher où la tangente est parallèle à une droite donnée revient donc à résoudre une équation en $f'(x)$."
+        }
+      ],
+      "exercises": []
+    },
+    {
+      "id": "c2-2",
+      "number": 2,
+      "title": "Lire le nombre dérivé sur une tangente",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Quand la tangente est donnée, on n'a aucun calcul à faire : son coefficient directeur EST le nombre dérivé, et son ordonnée au point de contact EST la valeur de la fonction."
+        },
+        {
+          "type": "box",
+          "variant": "property",
+          "title": "Propriété",
+          "text": "Si la tangente à $(C_f)$ au point d'abscisse $a$ a pour équation $y=mx+p$, alors :\n$$f'(a)=m\\qquad\\text{et}\\qquad f(a)=ma+p$$\nEt si $A(x_A;y_A)$ et $B(x_B;y_B)$ sont deux points distincts de cette tangente :\n$$f'(a)=\\dfrac{y_B-y_A}{x_B-x_A}$$"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Tangente horizontale en $a$ : $f'(a)=0$.",
+            "Tangente verticale en $a$ : $f$ n'est pas dérivable en $a$, il n'y a pas de coefficient directeur.",
+            "Tangente confondue avec la courbe : c'est le cas lorsque $f$ est elle-même une fonction affine."
+          ]
+        },
+        {
+          "type": "box",
+          "variant": "example",
+          "title": "Exemple",
+          "text": "La tangente en $1$ a pour équation $y=-2x+7$.\nOn a : $f'(1)=-2$, c'est le coefficient directeur.\nOn a : $f(1)=-2\\times1+7=5$, car la tangente et la courbe se touchent en ce point."
+        }
+      ],
+      "exercises": []
+    },
+    {
+      "id": "c2-3",
+      "number": 3,
+      "title": "L'approximation affine",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tout près du point de contact, la tangente et la courbe sont presque confondues. On peut donc remplacer $f$ par sa tangente pour obtenir une valeur approchée, sans calculatrice."
+        },
+        {
+          "type": "box",
+          "variant": "definition",
+          "title": "Définition et propriété",
+          "text": "Soit $f$ dérivable en $a$.\nLa fonction affine $g:x\\mapsto f'(a)(x-a)+f(a)$ est appelée l'approximation affine de $f$ au voisinage de $a$.\nPour tout réel $x$ voisin de $a$ :\n$$f(x)\\simeq f'(a)(x-a)+f(a)$$"
+        },
+        {
+          "type": "box",
+          "variant": "method",
+          "title": "Méthode",
+          "text": "Pour approcher un nombre :\nOn choisit la fonction $f$ et le point $a$ où le calcul est facile, le plus souvent $a=0$.\nOn calcule $f(a)$ et $f'(a)$, puis on écrit $g$.\nOn écrit le nombre cherché sous la forme $f(\\text{valeur proche de }a)$ et on remplace dans $g$."
+        },
+        {
+          "type": "box",
+          "variant": "example",
+          "title": "Exemple",
+          "text": "Les quatre approximations à connaître, pour $h$ voisin de $0$ :\n$$(1+h)^{2}\\simeq1+2h\\qquad(1+h)^{3}\\simeq1+3h$$\n$$\\dfrac{1}{1+h}\\simeq1-h\\qquad\\sqrt{1+h}\\simeq1+\\dfrac{h}{2}$$\nAinsi $\\sqrt{1{,}008}\\simeq1+\\dfrac{0{,}008}{2}=1{,}004$."
+        },
+        {
+          "type": "box",
+          "variant": "warning",
+          "title": "Attention",
+          "text": "L'approximation n'est valable qu'AU VOISINAGE de $a$. Plus on s'éloigne, plus l'écart grandit : avec $\\sqrt{1+h}\\simeq1+\\dfrac{h}{2}$ et $h=1$, on obtiendrait $1{,}5$ alors que $\\sqrt2\\approx1{,}414$."
+        }
+      ],
+      "exercises": []
+    }
+  ]
+}

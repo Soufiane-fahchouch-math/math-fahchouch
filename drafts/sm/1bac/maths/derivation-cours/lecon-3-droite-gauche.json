@@ -1,0 +1,322 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "lecon-3-droite-gauche",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "derivation-cours",
+  "mode": "cours",
+  "language": "fr",
+  "number": 3,
+  "title": "Dérivabilité à droite et à gauche",
+  "summary": "Ce qui se passe quand les deux côtés ne donnent pas la même chose : demi-tangentes, point anguleux, et tangente verticale.",
+  "capacites": ["1bac.derivation.c2"],
+  "objectives": [
+    "Calculer $f'_d(a)$ et $f'_g(a)$.",
+    "Conclure sur la dérivabilité en comparant les deux nombres dérivés latéraux.",
+    "Reconnaître un point anguleux et écrire les deux demi-tangentes.",
+    "Reconnaître une tangente ou une demi-tangente verticale."
+  ],
+  "prerequisites": [
+    "Le nombre dérivé en un point (leçon 1).",
+    "Limite à droite et limite à gauche.",
+    "Valeur absolue et fonctions définies par morceaux."
+  ],
+  "estimatedMinutes": 30,
+  "review": { "status": "draft" },
+  "source": { "generator": "claude-opus-5", "generatedAt": "2026-12-15" },
+  "paragraphs": [
+    {
+      "id": "c3-1",
+      "number": 1,
+      "title": "Dérivée à droite, dérivée à gauche",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Une fonction peut se comporter différemment selon le côté par lequel on approche le point. On regarde alors séparément ce qui vient de la droite et ce qui vient de la gauche."
+        },
+        {
+          "type": "box",
+          "variant": "definition",
+          "title": "Définition",
+          "text": "Soit $f$ définie sur un intervalle de la forme $[a;a+r[$ avec $r>0$.\nOn dit que $f$ est dérivable à droite en $a$ s'il existe $\\ell\\in\\mathbb{R}$ tel que $\\displaystyle\\lim_{x\\to a^{+}}\\dfrac{f(x)-f(a)}{x-a}=\\ell$. On note $\\ell=f'_d(a)$.\nOn définit de même la dérivabilité à gauche sur $]a-r;a]$, et on note $f'_g(a)$."
+        },
+        {
+          "type": "box",
+          "variant": "theorem",
+          "title": "Théorème",
+          "text": "Soit $f$ définie sur un intervalle ouvert contenant $a$.\n$$f\\text{ est dérivable en }a\\iff f'_d(a)\\text{ et }f'_g(a)\\text{ existent et sont ÉGAUX}$$\nDans ce cas : $f'(a)=f'_d(a)=f'_g(a)$."
+        },
+        {
+          "type": "box",
+          "variant": "method",
+          "title": "Méthode",
+          "text": "Pour une fonction définie par morceaux en $a$ :\nOn vérifie d'abord que les deux morceaux se raccordent, c'est-à-dire que les deux limites valent $f(a)$.\nOn calcule $f'_d(a)$ avec la SEULE expression valable à droite, et $f'_g(a)$ avec celle de gauche.\nOn compare les deux."
+        },
+        {
+          "type": "box",
+          "variant": "example",
+          "title": "Exemple",
+          "text": "Soit $f(x)=|x|$ et $a=0$, avec $f(0)=0$.\nSoit $x>0$ : $\\dfrac{|x|-0}{x-0}=\\dfrac{x}{x}=1$, donc $f'_d(0)=1$.\nSoit $x<0$ : $\\dfrac{|x|-0}{x-0}=\\dfrac{-x}{x}=-1$, donc $f'_g(0)=-1$.\nOr : $1\\neq-1$.\nDonc : $f$ n'est pas dérivable en $0$."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "c3-1-q1",
+          "capacites": ["1bac.derivation.c2"],
+          "difficulty": "easy",
+          "question": "Soit $f$ définie sur $\\mathbb{R}$ avec $f'_d(3)=5$ et $f'_g(3)=5$. Que peut-on dire ?",
+          "options": [
+            { "id": "a", "text": "$f$ est dérivable en $3$ et $f'(3)=5$" },
+            { "id": "b", "text": "$f$ est dérivable en $3$ et $f'(3)=10$" },
+            { "id": "c", "text": "$f$ n'est pas dérivable en $3$" },
+            { "id": "d", "text": "$3$ est un point anguleux" },
+            { "id": "e", "text": "la tangente en $3$ est verticale" },
+            { "id": "f", "text": "on ne peut pas conclure" }
+          ],
+          "answer": "a",
+          "hint": "Les deux nombres dérivés latéraux existent et sont égaux.",
+          "correction": [
+            "Or : $f$ est dérivable en $a$ si et seulement si $f'_d(a)$ et $f'_g(a)$ existent et sont égaux.",
+            "On a : $f'_d(3)=f'_g(3)=5$.",
+            "Donc : $\\boxed{f\\text{ est dérivable en }3\\text{ et }f'(3)=5}$"
+          ],
+          "misconceptions": {
+            "b": "On n'additionne pas les deux nombres dérivés : quand ils sont égaux, leur valeur commune EST le nombre dérivé.",
+            "c": "C'est exactement le contraire : l'égalité des deux côtés est la condition de dérivabilité.",
+            "d": "Un point anguleux demande deux demi-tangentes de directions DIFFÉRENTES.",
+            "e": "Une tangente verticale correspond à une limite infinie du taux ; ici elle vaut $5$.",
+            "f": "On peut conclure : le théorème du cours donne directement la réponse."
+          },
+          "verify": "Eq(5, 5) == True",
+          "origin": "new",
+          "review": { "status": "draft" }
+        },
+        {
+          "id": "c3-1-q2",
+          "capacites": ["1bac.derivation.c2"],
+          "difficulty": "medium",
+          "question": "Soit $f$ définie par $f(x)=3x-2$ si $x\\geq1$ et $f(x)=x^{2}$ si $x<1$. Déterminer $f'_g(1)$.",
+          "options": [
+            { "id": "a", "text": "$2$" },
+            { "id": "b", "text": "$3$" },
+            { "id": "c", "text": "$1$" },
+            { "id": "d", "text": "$0$" },
+            { "id": "e", "text": "$-1$" },
+            { "id": "f", "text": "$f'_g(1)$ n'existe pas" }
+          ],
+          "answer": "a",
+          "hint": "À gauche de $1$, $f$ coïncide avec $x^{2}$, dont la dérivée est $2x$.",
+          "correction": [
+            "On a : $f(1)=3-2=1$, et $\\displaystyle\\lim_{x\\to1^{-}}x^{2}=1$ : les deux morceaux se raccordent.",
+            "Soit $x<1$.",
+            "On a : $\\dfrac{f(x)-f(1)}{x-1}=\\dfrac{x^{2}-1}{x-1}=x+1$.",
+            "Alors : $\\displaystyle\\lim_{x\\to1^{-}}(x+1)=2$.",
+            "Donc : $\\boxed{f'_g(1)=2}$"
+          ],
+          "misconceptions": {
+            "b": "$3$ est la dérivée à DROITE : c'est le coefficient directeur de $3x-2$.",
+            "c": "$1$ est la valeur de $f(1)$, pas celle de la dérivée à gauche.",
+            "d": "La dérivée de $x^{2}$ en $1$ vaut $2\\times1=2$, elle n'est pas nulle.",
+            "e": "Le taux $x+1$ tend vers $2$, un nombre positif : la fonction monte à gauche de $1$.",
+            "f": "$f'_g(1)$ existe : à gauche de $1$, $f$ est un polynôme, donc dérivable."
+          },
+          "verify": "diff(x**2, x).subs(x, 1) == 2 and limit((x**2 - 1)/(x - 1), x, 1, '-') == 2 and (3*x - 2).subs(x, 1) == 1",
+          "origin": "new",
+          "review": { "status": "draft" }
+        }
+      ]
+    },
+    {
+      "id": "c3-2",
+      "number": 2,
+      "title": "Les demi-tangentes et le point anguleux",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Quand les deux côtés donnent des nombres dérivés différents, la courbe n'a pas de tangente au point : elle a deux demi-droites qui partent dans des directions différentes, et forment un angle."
+        },
+        {
+          "type": "box",
+          "variant": "property",
+          "title": "Propriété",
+          "text": "Si $f$ est dérivable à droite en $a$, alors $(C_f)$ admet au point $A\\big(a;f(a)\\big)$ une demi-tangente d'équation :\n$$y=f'_d(a)(x-a)+f(a)\\quad\\text{avec}\\quad x\\geq a$$\nDe même à gauche, avec $f'_g(a)$ et $x\\leq a$.\nSi ces deux demi-tangentes ont des directions différentes, le point $A$ est appelé un point anguleux de $(C_f)$."
+        },
+        {
+          "type": "box",
+          "variant": "example",
+          "title": "Exemple",
+          "text": "Pour $f(x)=|x|$, on a vu que $f'_d(0)=1$ et $f'_g(0)=-1$.\nAlors : $(C_f)$ admet en $O$ les deux demi-tangentes $y=x$ pour $x\\geq0$, et $y=-x$ pour $x\\leq0$.\nDonc : $O(0;0)$ est un point anguleux de $(C_f)$."
+        },
+        {
+          "type": "box",
+          "variant": "remark",
+          "title": "Remarque",
+          "text": "Une valeur absolue est le cas le plus courant : $|u(x)|$ change de formule là où $u$ s'annule en changeant de signe. C'est là qu'il faut regarder les deux côtés séparément."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "c3-2-q1",
+          "capacites": ["1bac.derivation.c2"],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=|x^{2}-9|$. Déterminer $f'_d(3)$.",
+          "options": [
+            { "id": "a", "text": "$6$" },
+            { "id": "b", "text": "$-6$" },
+            { "id": "c", "text": "$3$" },
+            { "id": "d", "text": "$9$" },
+            { "id": "e", "text": "$0$" },
+            { "id": "f", "text": "$f'_d(3)$ n'existe pas" }
+          ],
+          "answer": "a",
+          "hint": "Pour $x>3$, on a $x^{2}-9>0$, donc $f(x)=x^{2}-9$.",
+          "correction": [
+            "On a : $f(3)=|9-9|=0$.",
+            "Soit $x>3$.",
+            "On a : $x>3$ donc $x^{2}-9>0$, d'où $f(x)=x^{2}-9$.",
+            "Alors : $\\dfrac{f(x)-f(3)}{x-3}=\\dfrac{(x-3)(x+3)}{x-3}=x+3$.",
+            "Alors : $\\displaystyle\\lim_{x\\to3^{+}}(x+3)=6$.",
+            "Donc : $\\boxed{f'_d(3)=6}$"
+          ],
+          "misconceptions": {
+            "b": "$-6$ est la dérivée à GAUCHE : pour $x<3$ proche de $3$, $x^{2}-9<0$ et la valeur absolue retourne le signe.",
+            "c": "$3$ est l'abscisse du point, pas le nombre dérivé à droite.",
+            "d": "$9$ ne correspond à aucune étape : le taux se simplifie en $x+3$, qui vaut $6$ en $3$.",
+            "e": "Le taux tend vers $6$, pas vers $0$ : la demi-tangente à droite n'est pas horizontale.",
+            "f": "$f'_d(3)$ existe : à droite de $3$, $f$ coïncide avec le polynôme $x^{2}-9$."
+          },
+          "verify": "limit((x**2 - 9)/(x - 3), x, 3, '+') == 6 and limit((9 - x**2)/(x - 3), x, 3, '-') == -6",
+          "origin": "new",
+          "review": { "status": "draft" }
+        },
+        {
+          "id": "c3-2-q2",
+          "capacites": ["1bac.derivation.c2"],
+          "difficulty": "medium",
+          "question": "Soit $f$ avec $f(2)=1$, $f'_d(2)=4$ et $f'_g(2)=-1$. Quelle est l'équation de la demi-tangente à droite ?",
+          "options": [
+            { "id": "a", "text": "$y=4(x-2)+1$ avec $x\\geq2$" },
+            { "id": "b", "text": "$y=4(x-2)+1$ avec $x\\leq2$" },
+            { "id": "c", "text": "$y=-(x-2)+1$ avec $x\\geq2$" },
+            { "id": "d", "text": "$y=4x+1$ avec $x\\geq2$" },
+            { "id": "e", "text": "$y=(x-2)+4$ avec $x\\geq2$" },
+            { "id": "f", "text": "il n'y a pas de demi-tangente, car $f$ n'est pas dérivable en $2$" }
+          ],
+          "answer": "a",
+          "hint": "À droite, on utilise $f'_d(2)$ et on garde la condition $x\\geq a$.",
+          "correction": [
+            "Or : la demi-tangente à droite a pour équation $y=f'_d(a)(x-a)+f(a)$ avec $x\\geq a$.",
+            "On a : $a=2$, $f(2)=1$ et $f'_d(2)=4$.",
+            "Donc : $\\boxed{y=4(x-2)+1\\text{ avec }x\\geq2}$"
+          ],
+          "misconceptions": {
+            "b": "La condition est inversée : la demi-tangente à DROITE ne vit que pour $x\\geq a$.",
+            "c": "$-1$ est la dérivée à gauche : à droite, le coefficient est $4$.",
+            "d": "Il manque le décalage $-a$ : la formule est $f'_d(a)(x-a)+f(a)$, donc $4(x-2)+1$.",
+            "e": "Tu as échangé le coefficient directeur et l'ordonnée du point : $4$ multiplie $(x-2)$, et $1$ est la constante.",
+            "f": "$f$ n'est en effet pas dérivable en $2$, mais les demi-tangentes existent quand même : c'est tout l'intérêt de la notion."
+          },
+          "verify": "simplify(4*(x - 2) + 1 - (4*x - 7)) == 0",
+          "origin": "new",
+          "review": { "status": "draft" }
+        }
+      ]
+    },
+    {
+      "id": "c3-3",
+      "number": 3,
+      "title": "Tangente et demi-tangente verticales",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Il arrive que le taux de variation ne tende vers aucun nombre réel, mais vers l'infini. La fonction n'est alors pas dérivable, mais la courbe a quand même une direction : elle part verticalement."
+        },
+        {
+          "type": "box",
+          "variant": "property",
+          "title": "Propriété",
+          "text": "Soit $f$ définie au voisinage de $a$, avec $f(a)$ défini.\nSi $\\dfrac{f(x)-f(a)}{x-a}$ tend vers $+\\infty$ ou vers $-\\infty$ quand $x\\to a^{+}$, alors $f$ n'est pas dérivable à droite en $a$ et $(C_f)$ admet en $A$ une demi-tangente verticale. De même à gauche.\nSi les deux limites sont toutes les deux $+\\infty$, ou toutes les deux $-\\infty$, les deux demi-tangentes sont portées par la même droite : $(C_f)$ admet en $A$ une tangente verticale d'équation $x=a$."
+        },
+        {
+          "type": "box",
+          "variant": "warning",
+          "title": "Attention",
+          "text": "On n'écrit JAMAIS $f'(a)=+\\infty$. Le nombre dérivé est un réel par définition : quand la limite est infinie, on dit seulement que la fonction n'est pas dérivable et que la tangente est verticale."
+        },
+        {
+          "type": "box",
+          "variant": "example",
+          "title": "Exemple",
+          "text": "Soit $f(x)=\\sqrt{x}$ sur $[0;+\\infty[$, avec $f(0)=0$.\nSoit $x>0$ : $\\dfrac{\\sqrt{x}-0}{x-0}=\\dfrac{1}{\\sqrt{x}}$.\nAlors : $\\displaystyle\\lim_{x\\to0^{+}}\\dfrac{1}{\\sqrt{x}}=+\\infty$.\nDonc : $f$ n'est pas dérivable à droite en $0$, et $(C_f)$ admet en $O$ une demi-tangente verticale dirigée vers le haut."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "c3-3-q1",
+          "capacites": ["1bac.derivation.c2"],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=\\sqrt{x-5}$ sur $[5;+\\infty[$. Que peut-on dire de $(C_f)$ au point d'abscisse $5$ ?",
+          "options": [
+            { "id": "a", "text": "elle admet une demi-tangente verticale" },
+            { "id": "b", "text": "elle admet une tangente horizontale" },
+            { "id": "c", "text": "$f$ est dérivable en $5$ avec $f'(5)=0$" },
+            { "id": "d", "text": "le point est un point anguleux" },
+            { "id": "e", "text": "$f$ n'est pas définie en $5$" },
+            { "id": "f", "text": "elle admet une tangente verticale entière" }
+          ],
+          "answer": "a",
+          "hint": "Le taux vaut $\\dfrac{1}{\\sqrt{x-5}}$, et $f$ n'existe qu'à droite de $5$.",
+          "correction": [
+            "On a : $f(5)=0$.",
+            "Soit $x>5$ : $\\dfrac{f(x)-f(5)}{x-5}=\\dfrac{\\sqrt{x-5}}{x-5}=\\dfrac{1}{\\sqrt{x-5}}$.",
+            "Alors : $\\displaystyle\\lim_{x\\to5^{+}}\\dfrac{1}{\\sqrt{x-5}}=+\\infty$.",
+            "Or : $f$ n'est définie qu'à droite de $5$, il n'y a donc qu'un seul côté.",
+            "Donc : $\\boxed{(C_f)\\text{ admet une demi-tangente verticale en }5}$"
+          ],
+          "misconceptions": {
+            "b": "Une tangente horizontale correspond à un taux qui tend vers $0$ : ici il tend vers $+\\infty$.",
+            "c": "$f$ n'est pas dérivable en $5$ : la limite du taux est infinie, ce n'est pas un nombre réel.",
+            "d": "Un point anguleux demande DEUX demi-tangentes de directions différentes : ici $f$ n'existe qu'à droite.",
+            "e": "$f$ est bien définie en $5$ : $\\sqrt{5-5}=0$.",
+            "f": "Pour une tangente entière, il faudrait les deux côtés : or $f$ n'est pas définie à gauche de $5$."
+          },
+          "verify": "limit(sqrt(x - 5)/(x - 5), x, 5, '+') == oo",
+          "origin": "new",
+          "review": { "status": "draft" }
+        },
+        {
+          "id": "c3-3-q2",
+          "capacites": ["1bac.derivation.c2"],
+          "difficulty": "hard",
+          "question": "Parmi ces affirmations, laquelle est vraie ?",
+          "options": [
+            { "id": "a", "text": "une limite infinie du taux de variation interdit la dérivabilité" },
+            { "id": "b", "text": "une limite infinie du taux donne $f'(a)=+\\infty$" },
+            { "id": "c", "text": "une tangente verticale a pour coefficient directeur $0$" },
+            { "id": "d", "text": "si $f'_d(a)$ existe, alors $f$ est dérivable en $a$" },
+            { "id": "e", "text": "une fonction définie en $a$ y est toujours dérivable" },
+            { "id": "f", "text": "un point anguleux est un point où $f$ n'est pas définie" }
+          ],
+          "answer": "a",
+          "hint": "Relis la définition : le nombre dérivé doit être un nombre RÉEL.",
+          "correction": [
+            "Or : par définition, $f$ est dérivable en $a$ s'il existe un RÉEL $\\ell$ tel que le taux tende vers $\\ell$.",
+            "Or : $+\\infty$ et $-\\infty$ ne sont pas des nombres réels.",
+            "Donc : $\\boxed{\\text{une limite infinie du taux interdit la dérivabilité en }a}$"
+          ],
+          "misconceptions": {
+            "b": "On n'écrit jamais cela : le nombre dérivé est un réel. On dit seulement que la tangente est verticale.",
+            "c": "Un coefficient directeur nul correspond à une tangente HORIZONTALE ; une verticale n'en a aucun.",
+            "d": "Il faut aussi que $f'_g(a)$ existe, et que les deux soient égaux.",
+            "e": "La fonction $|x|$ est définie en $0$ et n'y est pas dérivable : être définie ne suffit jamais.",
+            "f": "Au contraire, $f$ y est définie : c'est la dérivabilité qui manque, parce que les deux côtés diffèrent."
+          },
+          "verify": "limit(sqrt(x)/x, x, 0, '+') == oo",
+          "origin": "new",
+          "review": { "status": "draft" }
+        }
+      ]
+    }
+  ]
+}

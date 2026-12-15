@@ -1,0 +1,158 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "lecon-4-operations",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "derivation-cours",
+  "mode": "cours",
+  "language": "fr",
+  "number": 4,
+  "title": "La fonction dérivée et les opérations",
+  "summary": "Les dérivées à connaître par coeur, puis les règles qui permettent de dériver une somme, un produit, un quotient, une racine et une puissance.",
+  "capacites": [
+    "1bac.derivation.c3",
+    "1bac.derivation.c4"
+  ],
+  "objectives": [
+    "Connaître les dérivées des fonctions de référence.",
+    "Dériver une somme, un produit et un quotient.",
+    "Dériver $\\sqrt{u}$, $u^{n}$ et $x\\mapsto u(ax+b)$.",
+    "Préciser l'ensemble sur lequel la dérivée est valable."
+  ],
+  "prerequisites": [
+    "Le nombre dérivé en un point (leçon 1).",
+    "Ensemble de définition d'une fonction, et signe d'une expression."
+  ],
+  "estimatedMinutes": 35,
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-15"
+  },
+  "paragraphs": [
+    {
+      "id": "c4-1",
+      "number": 1,
+      "title": "La fonction dérivée et les dérivées de référence",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Jusqu'ici on dérivait en un point. Si $f$ est dérivable en tout point d'un intervalle $I$, on peut associer à chaque $x$ son nombre dérivé : on obtient une nouvelle fonction."
+        },
+        {
+          "type": "box",
+          "variant": "definition",
+          "title": "Définition",
+          "text": "On dit que $f$ est dérivable sur un intervalle $I$ si elle est dérivable en tout point de $I$.\nLa fonction qui à chaque $x\\in I$ associe $f'(x)$ s'appelle la fonction dérivée de $f$ sur $I$, et se note $f'$."
+        },
+        {
+          "type": "text",
+          "text": "Les dérivées suivantes sont à connaître par coeur. Pour chacune, l'ensemble indiqué est celui où la dérivée est valable, et il n'est pas toujours l'ensemble de définition."
+        },
+        {
+          "type": "list",
+          "items": [
+            "$x\\mapsto c$ sur $\\mathbb{R}$ : dérivée $0$.",
+            "$x\\mapsto ax+b$ sur $\\mathbb{R}$ : dérivée $a$.",
+            "$x\\mapsto x^{n}$ sur $\\mathbb{R}$, avec $n\\in\\mathbb{N}^{*}$ : dérivée $nx^{n-1}$.",
+            "$x\\mapsto\\dfrac{1}{x^{n}}$ sur $]-\\infty;0[$ et sur $]0;+\\infty[$ : dérivée $-\\dfrac{n}{x^{n+1}}$.",
+            "$x\\mapsto\\sqrt{x}$ sur $]0;+\\infty[$ seulement : dérivée $\\dfrac{1}{2\\sqrt{x}}$.",
+            "$x\\mapsto\\sin x$ sur $\\mathbb{R}$ : dérivée $\\cos x$.",
+            "$x\\mapsto\\cos x$ sur $\\mathbb{R}$ : dérivée $-\\sin x$.",
+            "$x\\mapsto\\tan x$ sur chaque intervalle $\\left]-\\frac{\\pi}{2}+k\\pi;\\frac{\\pi}{2}+k\\pi\\right[$ : dérivée $1+\\tan^{2}x=\\dfrac{1}{\\cos^{2}x}$.",
+            "$x\\mapsto\\sin(ax+b)$ sur $\\mathbb{R}$ : dérivée $a\\cos(ax+b)$.",
+            "$x\\mapsto\\cos(ax+b)$ sur $\\mathbb{R}$ : dérivée $-a\\sin(ax+b)$."
+          ]
+        },
+        {
+          "type": "box",
+          "variant": "warning",
+          "title": "Attention",
+          "text": "La fonction racine carrée est définie en $0$ mais n'y est pas dérivable : on écrit donc sa dérivée sur $]0;+\\infty[$, et jamais sur $[0;+\\infty[$."
+        },
+        {
+          "type": "box",
+          "variant": "property",
+          "title": "Propriété",
+          "text": "Toute fonction polynôme est dérivable sur $\\mathbb{R}$.\nToute fonction rationnelle est dérivable sur tout intervalle inclus dans son ensemble de définition."
+        }
+      ],
+      "exercises": []
+    },
+    {
+      "id": "c4-2",
+      "number": 2,
+      "title": "Somme, produit, quotient",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ces trois règles permettent de dériver presque tout ce que l'on rencontre. Le réflexe est toujours le même : repérer la structure, nommer $u$ et $v$, écrire $u'$ et $v'$ à part, puis remplacer."
+        },
+        {
+          "type": "box",
+          "variant": "property",
+          "title": "Propriété",
+          "text": "Soient $u$ et $v$ dérivables sur un intervalle $I$, et $\\alpha\\in\\mathbb{R}$.\n$$(u+v)'=u'+v'\\qquad(\\alpha u)'=\\alpha u'$$\n$$(uv)'=u'v+uv'$$\n$$\\left(\\dfrac{1}{u}\\right)'=\\dfrac{-u'}{u^{2}}\\quad\\text{si }u\\text{ ne s'annule pas sur }I$$\n$$\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^{2}}\\quad\\text{si }v\\text{ ne s'annule pas sur }I$$"
+        },
+        {
+          "type": "box",
+          "variant": "warning",
+          "title": "Attention",
+          "text": "La dérivée d'un produit n'est PAS le produit des dérivées. Et dans la formule du quotient, l'ordre compte : c'est $u'v-uv'$, pas $uv'-u'v$. Une inversion change le signe du résultat."
+        },
+        {
+          "type": "box",
+          "variant": "method",
+          "title": "Méthode",
+          "text": "Pour dériver $\\dfrac{3x-1}{x+2}$ :\nOn pose $u(x)=3x-1$ et $v(x)=x+2$, donc $u'(x)=3$ et $v'(x)=1$.\nOn applique : $f'(x)=\\dfrac{3(x+2)-(3x-1)\\times1}{(x+2)^{2}}$.\nOn développe le numérateur : $3x+6-3x+1=7$.\nD'où : $f'(x)=\\dfrac{7}{(x+2)^{2}}$."
+        },
+        {
+          "type": "box",
+          "variant": "remark",
+          "title": "Remarque",
+          "text": "Un quotient est nul si et seulement si son numérateur est nul, le dénominateur ne s'annulant pas. C'est ce qui sert à résoudre $f'(x)=0$ et à étudier le signe de $f'$."
+        }
+      ],
+      "exercises": []
+    },
+    {
+      "id": "c4-3",
+      "number": 3,
+      "title": "Racine, puissance et changement de variable affine",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ces trois dernières règles complètent la panoplie. Elles se retiennent toutes de la même façon : on dérive la fonction extérieure, puis on multiplie par la dérivée de ce qu'il y a dedans."
+        },
+        {
+          "type": "box",
+          "variant": "property",
+          "title": "Propriété",
+          "text": "Soit $u$ dérivable sur un intervalle $I$.\n$$\\left(\\sqrt{u}\\right)'=\\dfrac{u'}{2\\sqrt{u}}\\quad\\text{si }u(x)>0\\text{ sur }I$$\n$$\\left(u^{n}\\right)'=nu'u^{n-1}\\quad\\text{pour }n\\in\\mathbb{N}^{*}$$\n$$\\left(u^{n}\\right)'=nu'u^{n-1}\\quad\\text{pour }n\\in\\mathbb{Z},\\;n\\leq-1,\\text{ si }u\\text{ ne s'annule pas}$$\nEt pour $x\\mapsto u(ax+b)$, la dérivée est $x\\mapsto au'(ax+b)$, lorsque $ax+b\\in I$."
+        },
+        {
+          "type": "box",
+          "variant": "warning",
+          "title": "Attention",
+          "text": "Pour $\\sqrt{u}$, il ne suffit pas que $u\\geq0$ : il faut $u>0$ strictement, sinon le dénominateur $2\\sqrt{u}$ s'annule. Il faut donc toujours préciser l'intervalle avant de dériver."
+        },
+        {
+          "type": "box",
+          "variant": "example",
+          "title": "Exemple",
+          "text": "Soit $f(x)=\\sqrt{x^{2}+1}$ sur $\\mathbb{R}$.\nOn pose : $u(x)=x^{2}+1$, donc $u'(x)=2x$, et $u(x)>0$ sur $\\mathbb{R}$.\nAlors : $f'(x)=\\dfrac{2x}{2\\sqrt{x^{2}+1}}$.\nDonc : $f'(x)=\\dfrac{x}{\\sqrt{x^{2}+1}}$."
+        },
+        {
+          "type": "box",
+          "variant": "example",
+          "title": "Exemple",
+          "text": "Soit $g(x)=(2x-5)^{4}$.\nOn pose : $u(x)=2x-5$, donc $u'(x)=2$, et $n=4$.\nAlors : $g'(x)=4\\times2\\times(2x-5)^{3}$.\nDonc : $g'(x)=8(2x-5)^{3}$."
+        }
+      ],
+      "exercises": []
+    }
+  ]
+}

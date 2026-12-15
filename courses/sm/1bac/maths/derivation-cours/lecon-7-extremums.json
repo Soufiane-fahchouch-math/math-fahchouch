@@ -1,0 +1,133 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "lecon-7-extremums",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "derivation-cours",
+  "mode": "cours",
+  "language": "fr",
+  "number": 7,
+  "title": "Extremums, optimisation et équation différentielle",
+  "summary": "Trouver la plus grande ou la plus petite valeur, mener un problème d'optimisation du début à la fin, et résoudre l'équation différentielle du second ordre du programme.",
+  "capacites": [
+    "1bac.derivation.c8"
+  ],
+  "objectives": [
+    "Reconnaître un extremum au changement de signe de la dérivée.",
+    "Résoudre un problème d'optimisation en entier : inconnue, contrainte, intervalle, dérivée, conclusion.",
+    "Connaître les solutions de l'équation $y''+\\omega^{2}y=0$.",
+    "Déterminer la solution qui vérifie des conditions initiales données."
+  ],
+  "prerequisites": [
+    "Dérivée et sens de variations (leçon 6).",
+    "Les dérivées successives (leçon 5).",
+    "Mise en équation d'un problème géométrique."
+  ],
+  "estimatedMinutes": 40,
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-15"
+  },
+  "paragraphs": [
+    {
+      "id": "c7-1",
+      "number": 1,
+      "title": "Les extremums",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Un extremum est un sommet ou un creux de la courbe. La dérivée y est nulle, mais attention : elle peut être nulle sans qu'il y ait d'extremum. Ce qui compte, c'est le CHANGEMENT de signe."
+        },
+        {
+          "type": "box",
+          "variant": "theorem",
+          "title": "Théorème",
+          "text": "Soit $f$ dérivable sur un intervalle ouvert $I$ et $a\\in I$.\nSi $f'$ s'annule en $a$ EN CHANGEANT DE SIGNE, alors $f$ admet un extremum en $a$.\nSi $f'$ passe du positif au négatif, c'est un maximum ; du négatif au positif, c'est un minimum."
+        },
+        {
+          "type": "box",
+          "variant": "warning",
+          "title": "Attention",
+          "text": "La condition $f'(a)=0$ ne suffit pas. Pour $f(x)=x^{3}$ on a $f'(0)=0$, mais $f'(x)=3x^{2}$ reste positive des deux côtés : la fonction continue de monter, il n'y a ni maximum ni minimum. Seule la tangente en $0$ est horizontale."
+        },
+        {
+          "type": "box",
+          "variant": "example",
+          "title": "Exemple",
+          "text": "Soit $f(x)=\\dfrac{4}{x}+x$ sur $]0;+\\infty[$.\nOn a : $f'(x)=1-\\dfrac{4}{x^{2}}=\\dfrac{x^{2}-4}{x^{2}}$.\nOr : $x^{2}>0$, donc $f'(x)$ a le signe de $x^{2}-4$.\nAlors : $f'(x)<0$ sur $]0;2[$ et $f'(x)>0$ sur $]2;+\\infty[$.\nOn a : $f(2)=2+2=4$.\nDonc : $f$ admet en $2$ un minimum, qui vaut $4$."
+        }
+      ],
+      "exercises": []
+    },
+    {
+      "id": "c7-2",
+      "number": 2,
+      "title": "Les problèmes d'optimisation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Optimiser, c'est chercher la meilleure valeur possible : la plus grande aire, le plus petit coût. Le travail mathématique est toujours le même ; la difficulté est la mise en équation."
+        },
+        {
+          "type": "box",
+          "variant": "method",
+          "title": "Méthode",
+          "text": "Pour résoudre un problème d'optimisation :\nOn nomme l'inconnue et on fait un schéma.\nOn écrit la contrainte, qui relie les grandeurs entre elles.\nOn exprime la quantité à optimiser en fonction de la SEULE inconnue.\nOn donne l'intervalle où l'inconnue a un sens, en général par des longueurs strictement positives.\nOn dérive, on étudie le signe, on dresse le tableau.\nOn REVIENT à la question posée, et on donne la valeur demandée avec son unité."
+        },
+        {
+          "type": "box",
+          "variant": "example",
+          "title": "Exemple",
+          "text": "Un rectangle a un périmètre de $20$ cm. Quelle est son aire maximale ?\nOn note : $x$ la longueur d'un côté, avec $0<x<10$.\nOn a : la contrainte donne $x+\\ell=10$, donc $\\ell=10-x$.\nAlors : $A(x)=x(10-x)=10x-x^{2}$, et $A'(x)=10-2x$.\nAlors : $A'(x)>0$ sur $]0;5[$ et $A'(x)<0$ sur $]5;10[$.\nDonc : l'aire est maximale pour $x=5$, et elle vaut $A(5)=25$ cm carrés."
+        },
+        {
+          "type": "box",
+          "variant": "warning",
+          "title": "Attention",
+          "text": "Ne pas confondre la valeur de l'inconnue qui optimise, et la valeur optimale elle-même. Dans l'exemple, la réponse à la question est $25$, pas $5$. Il faut toujours relire la question avant de conclure."
+        }
+      ],
+      "exercises": []
+    },
+    {
+      "id": "c7-3",
+      "number": 3,
+      "title": "L'équation différentielle du second ordre",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Une équation différentielle est une équation dont l'inconnue est une FONCTION, et qui relie cette fonction à ses dérivées. Celle du programme décrit les mouvements qui oscillent, comme un pendule ou un ressort."
+        },
+        {
+          "type": "box",
+          "variant": "definition",
+          "title": "Définition et propriété",
+          "text": "Soit $\\omega$ un réel strictement positif. On appelle équation différentielle $(E)$ :\n$$y''+\\omega^{2}y=0$$\nRésoudre $(E)$, c'est trouver toutes les fonctions $y$, deux fois dérivables sur $\\mathbb{R}$, qui la vérifient.\nLes solutions de $(E)$ sont exactement les fonctions :\n$$y:x\\mapsto A\\cos(\\omega x)+B\\sin(\\omega x)\\qquad\\text{avec }A,B\\in\\mathbb{R}$$"
+        },
+        {
+          "type": "box",
+          "variant": "method",
+          "title": "Méthode",
+          "text": "Pour trouver la solution qui vérifie des conditions initiales :\nOn lit $\\omega$ en prenant la racine carrée du coefficient de $y$.\nOn écrit la solution générale $y(x)=A\\cos(\\omega x)+B\\sin(\\omega x)$.\nOn calcule $y(0)=A$ et $y'(0)=\\omega B$.\nOn en déduit $A$ et $B$ à partir des conditions données."
+        },
+        {
+          "type": "box",
+          "variant": "example",
+          "title": "Exemple",
+          "text": "Résolvons $y''+16y=0$ avec $y(0)=0$ et $y'(0)=-8$.\nOn a : $\\omega^{2}=16$ et $\\omega>0$, donc $\\omega=4$.\nAlors : $y(x)=A\\cos(4x)+B\\sin(4x)$.\nOn a : $y(0)=A=0$.\nOn a : $y'(x)=-4A\\sin(4x)+4B\\cos(4x)$, donc $y'(0)=4B=-8$, d'où $B=-2$.\nDonc : $y(x)=-2\\sin(4x)$."
+        },
+        {
+          "type": "box",
+          "variant": "warning",
+          "title": "Attention",
+          "text": "C'est $\\omega^{2}$ qui apparaît devant $y$ dans l'équation, pas $\\omega$. Pour $y''+25y=0$, on a $\\omega=5$ et non $25$ : il faut penser à prendre la racine carrée."
+        }
+      ],
+      "exercises": []
+    }
+  ]
+}

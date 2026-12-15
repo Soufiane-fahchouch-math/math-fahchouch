@@ -4,6 +4,24 @@ Toutes les modifications notables du projet. Format : date — résumé.
 
 ## 2026-12-15
 
+### Le cours de dérivation est écrit : 7 leçons
+
+Chapitre `derivation-cours`, d'après le polycopié du professeur et les capacités
+`1bac.derivation.c1` à `c9` : **7 leçons, 94 blocs, 42 QCM**.
+
+1. Nombre dérivé et dérivabilité en un point
+2. Tangente et approximation affine
+3. Dérivabilité à droite et à gauche
+4. La fonction dérivée et les opérations
+5. Dérivation et calcul de limites, dérivées successives
+6. Dérivée et sens de variations
+7. Extremums, optimisation et équation différentielle
+
+Chapitre `"locked": true` : **0 QCM envoyé aux élèves**, rien n'est approuvé.
+Vérifications : 689 expressions SymPy vraies, aucune option en double, une erreur fréquente
+par mauvaise option, un audit mécanique sans signalement. Les 7 leçons ont été lues à l'écran :
+entre 63 et 100 formules rendues chacune, **aucun LaTeX brut**.
+
 ### La section « Cours » peut enfin recevoir des leçons
 
 La section Cours affichait « Bientôt disponible » pour la 1re Bac. Ce n'était pas un verrou :

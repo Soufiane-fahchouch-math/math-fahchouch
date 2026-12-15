@@ -1,0 +1,344 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "lecon-4-operations",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "derivation-cours",
+  "mode": "cours",
+  "language": "fr",
+  "number": 4,
+  "title": "La fonction dérivée et les opérations",
+  "summary": "Les dérivées à connaître par coeur, puis les règles qui permettent de dériver une somme, un produit, un quotient, une racine et une puissance.",
+  "capacites": ["1bac.derivation.c3", "1bac.derivation.c4"],
+  "objectives": [
+    "Connaître les dérivées des fonctions de référence.",
+    "Dériver une somme, un produit et un quotient.",
+    "Dériver $\\sqrt{u}$, $u^{n}$ et $x\\mapsto u(ax+b)$.",
+    "Préciser l'ensemble sur lequel la dérivée est valable."
+  ],
+  "prerequisites": [
+    "Le nombre dérivé en un point (leçon 1).",
+    "Ensemble de définition d'une fonction, et signe d'une expression."
+  ],
+  "estimatedMinutes": 35,
+  "review": { "status": "draft" },
+  "source": { "generator": "claude-opus-5", "generatedAt": "2026-12-15" },
+  "paragraphs": [
+    {
+      "id": "c4-1",
+      "number": 1,
+      "title": "La fonction dérivée et les dérivées de référence",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Jusqu'ici on dérivait en un point. Si $f$ est dérivable en tout point d'un intervalle $I$, on peut associer à chaque $x$ son nombre dérivé : on obtient une nouvelle fonction."
+        },
+        {
+          "type": "box",
+          "variant": "definition",
+          "title": "Définition",
+          "text": "On dit que $f$ est dérivable sur un intervalle $I$ si elle est dérivable en tout point de $I$.\nLa fonction qui à chaque $x\\in I$ associe $f'(x)$ s'appelle la fonction dérivée de $f$ sur $I$, et se note $f'$."
+        },
+        {
+          "type": "text",
+          "text": "Les dérivées suivantes sont à connaître par coeur. Pour chacune, l'ensemble indiqué est celui où la dérivée est valable, et il n'est pas toujours l'ensemble de définition."
+        },
+        {
+          "type": "list",
+          "items": [
+            "$x\\mapsto c$ sur $\\mathbb{R}$ : dérivée $0$.",
+            "$x\\mapsto ax+b$ sur $\\mathbb{R}$ : dérivée $a$.",
+            "$x\\mapsto x^{n}$ sur $\\mathbb{R}$, avec $n\\in\\mathbb{N}^{*}$ : dérivée $nx^{n-1}$.",
+            "$x\\mapsto\\dfrac{1}{x^{n}}$ sur $]-\\infty;0[$ et sur $]0;+\\infty[$ : dérivée $-\\dfrac{n}{x^{n+1}}$.",
+            "$x\\mapsto\\sqrt{x}$ sur $]0;+\\infty[$ seulement : dérivée $\\dfrac{1}{2\\sqrt{x}}$.",
+            "$x\\mapsto\\sin x$ sur $\\mathbb{R}$ : dérivée $\\cos x$.",
+            "$x\\mapsto\\cos x$ sur $\\mathbb{R}$ : dérivée $-\\sin x$.",
+            "$x\\mapsto\\tan x$ sur chaque intervalle $\\left]-\\frac{\\pi}{2}+k\\pi;\\frac{\\pi}{2}+k\\pi\\right[$ : dérivée $1+\\tan^{2}x=\\dfrac{1}{\\cos^{2}x}$.",
+            "$x\\mapsto\\sin(ax+b)$ sur $\\mathbb{R}$ : dérivée $a\\cos(ax+b)$.",
+            "$x\\mapsto\\cos(ax+b)$ sur $\\mathbb{R}$ : dérivée $-a\\sin(ax+b)$."
+          ]
+        },
+        {
+          "type": "box",
+          "variant": "warning",
+          "title": "Attention",
+          "text": "La fonction racine carrée est définie en $0$ mais n'y est pas dérivable : on écrit donc sa dérivée sur $]0;+\\infty[$, et jamais sur $[0;+\\infty[$."
+        },
+        {
+          "type": "box",
+          "variant": "property",
+          "title": "Propriété",
+          "text": "Toute fonction polynôme est dérivable sur $\\mathbb{R}$.\nToute fonction rationnelle est dérivable sur tout intervalle inclus dans son ensemble de définition."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "c4-1-q1",
+          "capacites": ["1bac.derivation.c3"],
+          "difficulty": "easy",
+          "question": "Soit $f(x)=\\dfrac{1}{x^{4}}$. Déterminer $f'(x)$ sur $]0;+\\infty[$.",
+          "options": [
+            { "id": "a", "text": "$-\\dfrac{4}{x^{5}}$" },
+            { "id": "b", "text": "$\\dfrac{4}{x^{5}}$" },
+            { "id": "c", "text": "$-\\dfrac{4}{x^{3}}$" },
+            { "id": "d", "text": "$-\\dfrac{1}{4x^{3}}$" },
+            { "id": "e", "text": "$-4x^{3}$" },
+            { "id": "f", "text": "$-\\dfrac{1}{x^{5}}$" }
+          ],
+          "answer": "a",
+          "hint": "La dérivée de $\\dfrac{1}{x^{n}}$ est $-\\dfrac{n}{x^{n+1}}$ : l'exposant AUGMENTE.",
+          "correction": [
+            "Or : la dérivée de $x\\mapsto\\dfrac{1}{x^{n}}$ est $x\\mapsto-\\dfrac{n}{x^{n+1}}$.",
+            "On a : $n=4$.",
+            "Donc : $\\boxed{f'(x)=-\\dfrac{4}{x^{5}}}$"
+          ],
+          "misconceptions": {
+            "b": "Le signe est faux : la fonction décroît sur $]0;+\\infty[$, sa dérivée y est négative.",
+            "c": "L'exposant du dénominateur AUGMENTE d'une unité : on passe de $4$ à $5$, pas à $3$.",
+            "d": "Le coefficient est $n=4$ au numérateur, pas $\\dfrac14$, et l'exposant doit être $5$.",
+            "e": "Tu as appliqué la formule de $x^{n}$ : ici la variable reste au dénominateur.",
+            "f": "Il manque le coefficient $n=4$ au numérateur."
+          },
+          "verify": "simplify(diff(1/x**4, x) + 4/x**5) == 0",
+          "origin": "new",
+          "review": { "status": "draft" }
+        },
+        {
+          "id": "c4-1-q2",
+          "capacites": ["1bac.derivation.c3"],
+          "difficulty": "medium",
+          "question": "Sur quel ensemble la dérivée de $x\\mapsto\\sqrt{x}$ est-elle valable ?",
+          "options": [
+            { "id": "a", "text": "sur $]0;+\\infty[$" },
+            { "id": "b", "text": "sur $[0;+\\infty[$" },
+            { "id": "c", "text": "sur $\\mathbb{R}$" },
+            { "id": "d", "text": "sur $]-\\infty;0[$" },
+            { "id": "e", "text": "sur $\\mathbb{R}^{*}$" },
+            { "id": "f", "text": "sur $[0;1]$ seulement" }
+          ],
+          "answer": "a",
+          "hint": "La racine est définie en $0$, mais le taux de variation y tend vers l'infini.",
+          "correction": [
+            "On a : $\\sqrt{\\;}$ est définie sur $[0;+\\infty[$.",
+            "Or : en $0$, le taux $\\dfrac{\\sqrt{x}}{x}=\\dfrac{1}{\\sqrt{x}}$ tend vers $+\\infty$.",
+            "Alors : la fonction n'est pas dérivable en $0$.",
+            "Donc : $\\boxed{\\text{la dérivée }\\dfrac{1}{2\\sqrt{x}}\\text{ est valable sur }]0;+\\infty[}$"
+          ],
+          "misconceptions": {
+            "b": "L'intervalle est fermé en $0$ : or $0$ doit être exclu, car la fonction n'y est pas dérivable.",
+            "c": "La racine carrée n'est même pas définie pour $x<0$.",
+            "d": "C'est l'ensemble où la racine n'existe pas.",
+            "e": "$\\mathbb{R}^{*}$ contient les négatifs, où la racine n'est pas définie.",
+            "f": "Rien n'arrête la dérivabilité en $1$ : elle vaut sur tout $]0;+\\infty[$."
+          },
+          "verify": "limit(sqrt(x)/x, x, 0, '+') == oo and diff(sqrt(x), x).subs(x, 4) == Rational(1, 4)",
+          "origin": "new",
+          "review": { "status": "draft" }
+        }
+      ]
+    },
+    {
+      "id": "c4-2",
+      "number": 2,
+      "title": "Somme, produit, quotient",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ces trois règles permettent de dériver presque tout ce que l'on rencontre. Le réflexe est toujours le même : repérer la structure, nommer $u$ et $v$, écrire $u'$ et $v'$ à part, puis remplacer."
+        },
+        {
+          "type": "box",
+          "variant": "property",
+          "title": "Propriété",
+          "text": "Soient $u$ et $v$ dérivables sur un intervalle $I$, et $\\alpha\\in\\mathbb{R}$.\n$$(u+v)'=u'+v'\\qquad(\\alpha u)'=\\alpha u'$$\n$$(uv)'=u'v+uv'$$\n$$\\left(\\dfrac{1}{u}\\right)'=\\dfrac{-u'}{u^{2}}\\quad\\text{si }u\\text{ ne s'annule pas sur }I$$\n$$\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^{2}}\\quad\\text{si }v\\text{ ne s'annule pas sur }I$$"
+        },
+        {
+          "type": "box",
+          "variant": "warning",
+          "title": "Attention",
+          "text": "La dérivée d'un produit n'est PAS le produit des dérivées. Et dans la formule du quotient, l'ordre compte : c'est $u'v-uv'$, pas $uv'-u'v$. Une inversion change le signe du résultat."
+        },
+        {
+          "type": "box",
+          "variant": "method",
+          "title": "Méthode",
+          "text": "Pour dériver $\\dfrac{3x-1}{x+2}$ :\nOn pose $u(x)=3x-1$ et $v(x)=x+2$, donc $u'(x)=3$ et $v'(x)=1$.\nOn applique : $f'(x)=\\dfrac{3(x+2)-(3x-1)\\times1}{(x+2)^{2}}$.\nOn développe le numérateur : $3x+6-3x+1=7$.\nD'où : $f'(x)=\\dfrac{7}{(x+2)^{2}}$."
+        },
+        {
+          "type": "box",
+          "variant": "remark",
+          "title": "Remarque",
+          "text": "Un quotient est nul si et seulement si son numérateur est nul, le dénominateur ne s'annulant pas. C'est ce qui sert à résoudre $f'(x)=0$ et à étudier le signe de $f'$."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "c4-2-q1",
+          "capacites": ["1bac.derivation.c4"],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=(x+3)(x^{2}-1)$. Déterminer $f'(x)$.",
+          "options": [
+            { "id": "a", "text": "$3x^{2}+6x-1$" },
+            { "id": "b", "text": "$2x$" },
+            { "id": "c", "text": "$x^{2}-1$" },
+            { "id": "d", "text": "$3x^{2}+6x+1$" },
+            { "id": "e", "text": "$2x(x+3)$" },
+            { "id": "f", "text": "$3x^{2}-1$" }
+          ],
+          "answer": "a",
+          "hint": "$(uv)'=u'v+uv'$ avec $u=x+3$ et $v=x^{2}-1$.",
+          "correction": [
+            "On pose : $u(x)=x+3$ et $v(x)=x^{2}-1$, donc $u'(x)=1$ et $v'(x)=2x$.",
+            "Or : $(uv)'=u'v+uv'$.",
+            "Alors : $f'(x)=1\\times(x^{2}-1)+(x+3)\\times2x=x^{2}-1+2x^{2}+6x$.",
+            "Donc : $\\boxed{f'(x)=3x^{2}+6x-1}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as multiplié les deux dérivées : $(uv)'\\neq u'v'$. La formule est une somme de deux produits.",
+            "c": "Tu n'as gardé que $u'v$ : il manque le terme $uv'=(x+3)\\times2x$.",
+            "d": "Erreur de signe sur le terme constant : $u'v$ apporte $-1$, donc le résultat se termine par $-1$.",
+            "e": "Tu n'as gardé que $uv'$ : il manque le terme $u'v=x^{2}-1$.",
+            "f": "Il manque le terme en $x$ : $uv'$ apporte $6x$ en plus de $2x^{2}$."
+          },
+          "verify": "simplify(diff((x + 3)*(x**2 - 1), x) - (3*x**2 + 6*x - 1)) == 0",
+          "origin": "new",
+          "review": { "status": "draft" }
+        },
+        {
+          "id": "c4-2-q2",
+          "capacites": ["1bac.derivation.c4"],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=\\dfrac{x}{x^{2}+1}$. Déterminer $f'(x)$.",
+          "options": [
+            { "id": "a", "text": "$\\dfrac{1-x^{2}}{(x^{2}+1)^{2}}$" },
+            { "id": "b", "text": "$\\dfrac{x^{2}-1}{(x^{2}+1)^{2}}$" },
+            { "id": "c", "text": "$\\dfrac{1}{2x}$" },
+            { "id": "d", "text": "$\\dfrac{1-x^{2}}{x^{2}+1}$" },
+            { "id": "e", "text": "$\\dfrac{1+x^{2}}{(x^{2}+1)^{2}}$" },
+            { "id": "f", "text": "$\\dfrac{1}{(x^{2}+1)^{2}}$" }
+          ],
+          "answer": "a",
+          "hint": "$u=x$, $v=x^{2}+1$ : le numérateur est $1\\times(x^{2}+1)-x\\times2x$.",
+          "correction": [
+            "On pose : $u(x)=x$ et $v(x)=x^{2}+1$, donc $u'(x)=1$ et $v'(x)=2x$.",
+            "Or : $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^{2}}$, et $x^{2}+1$ ne s'annule jamais.",
+            "Alors : $f'(x)=\\dfrac{(x^{2}+1)-2x^{2}}{(x^{2}+1)^{2}}$.",
+            "Donc : $\\boxed{f'(x)=\\dfrac{1-x^{2}}{(x^{2}+1)^{2}}}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as écrit $uv'-u'v$ au lieu de $u'v-uv'$ : l'ordre est inversé, donc le signe aussi.",
+            "c": "Tu as dérivé le haut et le bas séparément : un quotient ne se dérive pas ainsi.",
+            "d": "Le dénominateur doit être $v^{2}$, donc $(x^{2}+1)^{2}$, et non $v$.",
+            "e": "Erreur de signe : $(x^{2}+1)-2x^{2}=1-x^{2}$, et non $1+x^{2}$.",
+            "f": "Tu as oublié le terme $-uv'=-2x^{2}$ au numérateur."
+          },
+          "verify": "simplify(diff(x/(x**2 + 1), x) - (1 - x**2)/(x**2 + 1)**2) == 0",
+          "origin": "new",
+          "review": { "status": "draft" }
+        }
+      ]
+    },
+    {
+      "id": "c4-3",
+      "number": 3,
+      "title": "Racine, puissance et changement de variable affine",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ces trois dernières règles complètent la panoplie. Elles se retiennent toutes de la même façon : on dérive la fonction extérieure, puis on multiplie par la dérivée de ce qu'il y a dedans."
+        },
+        {
+          "type": "box",
+          "variant": "property",
+          "title": "Propriété",
+          "text": "Soit $u$ dérivable sur un intervalle $I$.\n$$\\left(\\sqrt{u}\\right)'=\\dfrac{u'}{2\\sqrt{u}}\\quad\\text{si }u(x)>0\\text{ sur }I$$\n$$\\left(u^{n}\\right)'=nu'u^{n-1}\\quad\\text{pour }n\\in\\mathbb{N}^{*}$$\n$$\\left(u^{n}\\right)'=nu'u^{n-1}\\quad\\text{pour }n\\in\\mathbb{Z},\\;n\\leq-1,\\text{ si }u\\text{ ne s'annule pas}$$\nEt pour $x\\mapsto u(ax+b)$, la dérivée est $x\\mapsto au'(ax+b)$, lorsque $ax+b\\in I$."
+        },
+        {
+          "type": "box",
+          "variant": "warning",
+          "title": "Attention",
+          "text": "Pour $\\sqrt{u}$, il ne suffit pas que $u\\geq0$ : il faut $u>0$ strictement, sinon le dénominateur $2\\sqrt{u}$ s'annule. Il faut donc toujours préciser l'intervalle avant de dériver."
+        },
+        {
+          "type": "box",
+          "variant": "example",
+          "title": "Exemple",
+          "text": "Soit $f(x)=\\sqrt{x^{2}+1}$ sur $\\mathbb{R}$.\nOn pose : $u(x)=x^{2}+1$, donc $u'(x)=2x$, et $u(x)>0$ sur $\\mathbb{R}$.\nAlors : $f'(x)=\\dfrac{2x}{2\\sqrt{x^{2}+1}}$.\nDonc : $f'(x)=\\dfrac{x}{\\sqrt{x^{2}+1}}$."
+        },
+        {
+          "type": "box",
+          "variant": "example",
+          "title": "Exemple",
+          "text": "Soit $g(x)=(2x-5)^{4}$.\nOn pose : $u(x)=2x-5$, donc $u'(x)=2$, et $n=4$.\nAlors : $g'(x)=4\\times2\\times(2x-5)^{3}$.\nDonc : $g'(x)=8(2x-5)^{3}$."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "c4-3-q1",
+          "capacites": ["1bac.derivation.c4"],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=(5x+2)^{3}$. Déterminer $f'(x)$.",
+          "options": [
+            { "id": "a", "text": "$15(5x+2)^{2}$" },
+            { "id": "b", "text": "$3(5x+2)^{2}$" },
+            { "id": "c", "text": "$5(5x+2)^{2}$" },
+            { "id": "d", "text": "$15(5x+2)^{3}$" },
+            { "id": "e", "text": "$3(5x+2)^{4}$" },
+            { "id": "f", "text": "$15x(5x+2)^{2}$" }
+          ],
+          "answer": "a",
+          "hint": "$(u^{n})'=nu'u^{n-1}$ avec $u=5x+2$, donc $u'=5$ et $n=3$.",
+          "correction": [
+            "On pose : $u(x)=5x+2$, donc $u'(x)=5$, et $n=3$.",
+            "Or : $\\left(u^{n}\\right)'=nu'u^{n-1}$.",
+            "Alors : $f'(x)=3\\times5\\times(5x+2)^{2}$.",
+            "Donc : $\\boxed{f'(x)=15(5x+2)^{2}}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as oublié le facteur $u'=5$ : le coefficient vaut $3\\times5=15$.",
+            "c": "Tu as oublié le facteur $n=3$ : le coefficient vaut $3\\times5=15$.",
+            "d": "L'exposant doit baisser d'une unité : on passe de $3$ à $2$.",
+            "e": "L'exposant baisse, il n'augmente pas, et il manque le facteur $u'=5$.",
+            "f": "$u'$ vaut $5$, une constante : il n'y a pas de $x$ en facteur."
+          },
+          "verify": "simplify(diff((5*x + 2)**3, x) - 15*(5*x + 2)**2) == 0",
+          "origin": "new",
+          "review": { "status": "draft" }
+        },
+        {
+          "id": "c4-3-q2",
+          "capacites": ["1bac.derivation.c4"],
+          "difficulty": "hard",
+          "question": "Soit $f(x)=\\sqrt{3x-6}$. Sur quel ensemble peut-on écrire $f'(x)=\\dfrac{3}{2\\sqrt{3x-6}}$ ?",
+          "options": [
+            { "id": "a", "text": "sur $]2;+\\infty[$" },
+            { "id": "b", "text": "sur $[2;+\\infty[$" },
+            { "id": "c", "text": "sur $\\mathbb{R}$" },
+            { "id": "d", "text": "sur $]-\\infty;2[$" },
+            { "id": "e", "text": "sur $]0;+\\infty[$" },
+            { "id": "f", "text": "sur $]6;+\\infty[$" }
+          ],
+          "answer": "a",
+          "hint": "La formule exige $u(x)>0$ strictement, donc $3x-6>0$.",
+          "correction": [
+            "On pose : $u(x)=3x-6$, donc $u'(x)=3$.",
+            "Or : $\\left(\\sqrt{u}\\right)'=\\dfrac{u'}{2\\sqrt{u}}$ exige $u(x)>0$ strictement.",
+            "Alors : $3x-6>0\\iff x>2$.",
+            "Donc : $\\boxed{\\text{la formule est valable sur }]2;+\\infty[}$"
+          ],
+          "misconceptions": {
+            "b": "En $x=2$ on aurait $\\sqrt0=0$ au dénominateur : il faut exclure $2$, l'intervalle est ouvert.",
+            "c": "Pour $x<2$, la quantité $3x-6$ est négative : la racine n'existe même pas.",
+            "d": "C'est l'ensemble où $3x-6<0$, donc là où la racine n'est pas définie.",
+            "e": "La condition porte sur $3x-6$, pas sur $x$ : entre $0$ et $2$, la racine n'existe pas.",
+            "f": "Tu as résolu $x>6$ au lieu de $3x-6>0$, qui donne $x>2$."
+          },
+          "verify": "solveset(3*x - 6 > 0, x, S.Reals) == Interval.open(2, oo) and simplify(diff(sqrt(3*x - 6), x) - 3/(2*sqrt(3*x - 6))) == 0",
+          "origin": "new",
+          "review": { "status": "draft" }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "lecon-7-extremums",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "derivation-cours",
+  "mode": "cours",
+  "language": "fr",
+  "number": 7,
+  "title": "Extremums, optimisation et équation différentielle",
+  "summary": "Trouver la plus grande ou la plus petite valeur, mener un problème d'optimisation du début à la fin, et résoudre l'équation différentielle du second ordre du programme.",
+  "capacites": ["1bac.derivation.c8"],
+  "objectives": [
+    "Reconnaître un extremum au changement de signe de la dérivée.",
+    "Résoudre un problème d'optimisation en entier : inconnue, contrainte, intervalle, dérivée, conclusion.",
+    "Connaître les solutions de l'équation $y''+\\omega^{2}y=0$.",
+    "Déterminer la solution qui vérifie des conditions initiales données."
+  ],
+  "prerequisites": [
+    "Dérivée et sens de variations (leçon 6).",
+    "Les dérivées successives (leçon 5).",
+    "Mise en équation d'un problème géométrique."
+  ],
+  "estimatedMinutes": 40,
+  "review": { "status": "draft" },
+  "source": { "generator": "claude-opus-5", "generatedAt": "2026-12-15" },
+  "paragraphs": [
+    {
+      "id": "c7-1",
+      "number": 1,
+      "title": "Les extremums",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Un extremum est un sommet ou un creux de la courbe. La dérivée y est nulle, mais attention : elle peut être nulle sans qu'il y ait d'extremum. Ce qui compte, c'est le CHANGEMENT de signe."
+        },
+        {
+          "type": "box",
+          "variant": "theorem",
+          "title": "Théorème",
+          "text": "Soit $f$ dérivable sur un intervalle ouvert $I$ et $a\\in I$.\nSi $f'$ s'annule en $a$ EN CHANGEANT DE SIGNE, alors $f$ admet un extremum en $a$.\nSi $f'$ passe du positif au négatif, c'est un maximum ; du négatif au positif, c'est un minimum."
+        },
+        {
+          "type": "box",
+          "variant": "warning",
+          "title": "Attention",
+          "text": "La condition $f'(a)=0$ ne suffit pas. Pour $f(x)=x^{3}$ on a $f'(0)=0$, mais $f'(x)=3x^{2}$ reste positive des deux côtés : la fonction continue de monter, il n'y a ni maximum ni minimum. Seule la tangente en $0$ est horizontale."
+        },
+        {
+          "type": "box",
+          "variant": "example",
+          "title": "Exemple",
+          "text": "Soit $f(x)=\\dfrac{4}{x}+x$ sur $]0;+\\infty[$.\nOn a : $f'(x)=1-\\dfrac{4}{x^{2}}=\\dfrac{x^{2}-4}{x^{2}}$.\nOr : $x^{2}>0$, donc $f'(x)$ a le signe de $x^{2}-4$.\nAlors : $f'(x)<0$ sur $]0;2[$ et $f'(x)>0$ sur $]2;+\\infty[$.\nOn a : $f(2)=2+2=4$.\nDonc : $f$ admet en $2$ un minimum, qui vaut $4$."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "c7-1-q1",
+          "capacites": ["1bac.derivation.c8"],
+          "difficulty": "medium",
+          "question": "Soit $f$ dérivable sur $\\mathbb{R}$ avec $f'(a)=0$. Que peut-on en conclure ?",
+          "options": [
+            { "id": "a", "text": "la tangente en $a$ est horizontale, mais il n'y a pas forcément d'extremum" },
+            { "id": "b", "text": "$f$ admet un maximum en $a$" },
+            { "id": "c", "text": "$f$ admet un minimum en $a$" },
+            { "id": "d", "text": "$f$ admet un extremum en $a$, sans pouvoir dire lequel" },
+            { "id": "e", "text": "$f$ est constante au voisinage de $a$" },
+            { "id": "f", "text": "$f$ n'est pas dérivable en $a$" }
+          ],
+          "answer": "a",
+          "hint": "Pense à $f(x)=x^{3}$ en $a=0$.",
+          "correction": [
+            "Or : $f'(a)=0$ signifie que le coefficient directeur de la tangente en $a$ est nul.",
+            "Or : il faut de plus que $f'$ CHANGE de signe pour avoir un extremum.",
+            "On a : pour $f(x)=x^{3}$, $f'(0)=0$ et $f'(x)=3x^{2}\\geq0$ des deux côtés.",
+            "Donc : $\\boxed{\\text{la tangente est horizontale, sans extremum nécessairement}}$"
+          ],
+          "misconceptions": {
+            "b": "Pour un maximum, il faudrait que $f'$ passe du positif au négatif : rien ne le dit ici.",
+            "c": "Pour un minimum, il faudrait que $f'$ passe du négatif au positif : rien ne le dit non plus.",
+            "d": "L'exemple de $x\\mapsto x^{3}$ en $0$ montre qu'il peut n'y avoir aucun extremum.",
+            "e": "Une dérivée nulle en UN point n'entraîne pas que la fonction soit constante autour.",
+            "f": "L'énoncé dit que $f$ est dérivable, et $f'(a)=0$ en est justement la preuve."
+          },
+          "verify": "diff(x**3, x).subs(x, 0) == 0 and solveset(diff(x**3, x) < 0, x, S.Reals) == S.EmptySet",
+          "origin": "new",
+          "review": { "status": "draft" }
+        },
+        {
+          "id": "c7-1-q2",
+          "capacites": ["1bac.derivation.c8"],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=x^{3}-27x$ sur $\\mathbb{R}$. En quel réel $f$ admet-elle un minimum local ?",
+          "options": [
+            { "id": "a", "text": "en $x=3$" },
+            { "id": "b", "text": "en $x=-3$" },
+            { "id": "c", "text": "en $x=0$" },
+            { "id": "d", "text": "en $x=27$" },
+            { "id": "e", "text": "en $x=9$" },
+            { "id": "f", "text": "$f$ n'admet pas de minimum local" }
+          ],
+          "answer": "a",
+          "hint": "$f'(x)=3x^{2}-27=3(x-3)(x+3)$ : où passe-t-elle du négatif au positif ?",
+          "correction": [
+            "On a : $f'(x)=3x^{2}-27=3(x-3)(x+3)$.",
+            "Or : ce trinôme est négatif entre ses racines et positif à l'extérieur.",
+            "Alors : $f'(x)<0$ sur $]-3;3[$ et $f'(x)>0$ sur $]3;+\\infty[$.",
+            "Alors : $f'$ s'annule en $3$ en passant du NÉGATIF au POSITIF.",
+            "Donc : $\\boxed{f\\text{ admet un minimum local en }x=3}$"
+          ],
+          "misconceptions": {
+            "b": "En $-3$, $f'$ passe du positif au négatif : c'est un MAXIMUM local.",
+            "c": "En $0$, $f'(0)=-27\\neq0$ : la fonction y descend, ce n'est pas un extremum.",
+            "d": "$27$ est le coefficient de $x$ dans $f$ : les racines de $f'$ sont $\\pm3$, car $3x^{2}=27$.",
+            "e": "$9$ est la valeur de $x^{2}$ aux points cherchés, pas celle de $x$.",
+            "f": "$f$ admet bien un minimum local : $f'$ change de signe deux fois."
+          },
+          "verify": "diff(x**3 - 27*x, x).subs(x, 3) == 0 and diff(x**3 - 27*x, x, 2).subs(x, 3) > 0 and diff(x**3 - 27*x, x, 2).subs(x, -3) < 0",
+          "origin": "new",
+          "review": { "status": "draft" }
+        }
+      ]
+    },
+    {
+      "id": "c7-2",
+      "number": 2,
+      "title": "Les problèmes d'optimisation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Optimiser, c'est chercher la meilleure valeur possible : la plus grande aire, le plus petit coût. Le travail mathématique est toujours le même ; la difficulté est la mise en équation."
+        },
+        {
+          "type": "box",
+          "variant": "method",
+          "title": "Méthode",
+          "text": "Pour résoudre un problème d'optimisation :\nOn nomme l'inconnue et on fait un schéma.\nOn écrit la contrainte, qui relie les grandeurs entre elles.\nOn exprime la quantité à optimiser en fonction de la SEULE inconnue.\nOn donne l'intervalle où l'inconnue a un sens, en général par des longueurs strictement positives.\nOn dérive, on étudie le signe, on dresse le tableau.\nOn REVIENT à la question posée, et on donne la valeur demandée avec son unité."
+        },
+        {
+          "type": "box",
+          "variant": "example",
+          "title": "Exemple",
+          "text": "Un rectangle a un périmètre de $20$ cm. Quelle est son aire maximale ?\nOn note : $x$ la longueur d'un côté, avec $0<x<10$.\nOn a : la contrainte donne $x+\\ell=10$, donc $\\ell=10-x$.\nAlors : $A(x)=x(10-x)=10x-x^{2}$, et $A'(x)=10-2x$.\nAlors : $A'(x)>0$ sur $]0;5[$ et $A'(x)<0$ sur $]5;10[$.\nDonc : l'aire est maximale pour $x=5$, et elle vaut $A(5)=25$ cm carrés."
+        },
+        {
+          "type": "box",
+          "variant": "warning",
+          "title": "Attention",
+          "text": "Ne pas confondre la valeur de l'inconnue qui optimise, et la valeur optimale elle-même. Dans l'exemple, la réponse à la question est $25$, pas $5$. Il faut toujours relire la question avant de conclure."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "c7-2-q1",
+          "capacites": ["1bac.derivation.c8"],
+          "difficulty": "medium",
+          "question": "On partage $16$ en deux nombres positifs. Quel est leur produit maximal ?",
+          "options": [
+            { "id": "a", "text": "$64$" },
+            { "id": "b", "text": "$8$" },
+            { "id": "c", "text": "$16$" },
+            { "id": "d", "text": "$256$" },
+            { "id": "e", "text": "$32$" },
+            { "id": "f", "text": "$128$" }
+          ],
+          "answer": "a",
+          "hint": "Les deux nombres sont $x$ et $16-x$ : étudie $P(x)=x(16-x)$ sur $]0;16[$.",
+          "correction": [
+            "On note : $x$ le premier nombre, avec $0<x<16$, donc le second vaut $16-x$.",
+            "On a : $P(x)=x(16-x)=16x-x^{2}$, et $P'(x)=16-2x$.",
+            "Alors : $P'(x)>0$ sur $]0;8[$ et $P'(x)<0$ sur $]8;16[$.",
+            "Alors : le produit est maximal en $x=8$.",
+            "On a : $P(8)=8\\times8$.",
+            "Donc : $\\boxed{\\text{le produit maximal vaut }64}$"
+          ],
+          "misconceptions": {
+            "b": "$8$ est la valeur de $x$ qui rend le produit maximal, pas le produit lui-même.",
+            "c": "$16$ est la somme donnée, pas le produit.",
+            "d": "$256$ serait $16\\times16$ : mais les deux nombres ont pour SOMME $16$, ils ne valent pas $16$ chacun.",
+            "e": "$32$ serait $2\\times16$ : le produit maximal est $8\\times8=64$.",
+            "f": "$128$ serait $8\\times16$ : or le second nombre vaut $16-8=8$, pas $16$."
+          },
+          "verify": "solveset(Eq(diff(x*(16 - x), x), 0), x, S.Reals) == FiniteSet(8) and (x*(16 - x)).subs(x, 8) == 64",
+          "origin": "new",
+          "review": { "status": "draft" }
+        },
+        {
+          "id": "c7-2-q2",
+          "capacites": ["1bac.derivation.c8"],
+          "difficulty": "hard",
+          "question": "Une boîte à base carrée de côté $x$, sans couvercle, a un volume de $4$ dm cubes. Sa surface est $S(x)=x^{2}+\\dfrac{16}{x}$. Pour quel $x$ la surface est-elle minimale ?",
+          "options": [
+            { "id": "a", "text": "$x=2$" },
+            { "id": "b", "text": "$x=4$" },
+            { "id": "c", "text": "$x=8$" },
+            { "id": "d", "text": "$x=16$" },
+            { "id": "e", "text": "$x=1$" },
+            { "id": "f", "text": "il n'y a pas de minimum" }
+          ],
+          "answer": "a",
+          "hint": "$S'(x)=2x-\\dfrac{16}{x^{2}}$ : résous $2x^{3}=16$.",
+          "correction": [
+            "On a : $S$ est dérivable sur $]0;+\\infty[$ et $S'(x)=2x-\\dfrac{16}{x^{2}}=\\dfrac{2x^{3}-16}{x^{2}}$.",
+            "Or : $x^{2}>0$, donc $S'(x)$ a le signe de $2x^{3}-16$.",
+            "Alors : $S'(x)=0\\iff x^{3}=8\\iff x=2$.",
+            "Alors : $S'(x)<0$ sur $]0;2[$ et $S'(x)>0$ sur $]2;+\\infty[$.",
+            "Donc : $\\boxed{\\text{la surface est minimale pour }x=2}$"
+          ],
+          "misconceptions": {
+            "b": "$4$ est le volume de la boîte, pas le côté. L'équation $x^{3}=8$ donne $x=2$.",
+            "c": "$8$ est la valeur de $x^{3}$, pas celle de $x$ : il reste à prendre la racine cubique.",
+            "d": "$16$ est le coefficient du terme $\\dfrac{16}{x}$, pas la solution.",
+            "e": "En $x=1$ on a $S'(1)=2-16=-14<0$ : la surface diminue encore, ce n'est pas le minimum.",
+            "f": "Il y a bien un minimum : $S'$ change de signe en $2$, en passant du négatif au positif."
+          },
+          "verify": "solveset(Eq(diff(x**2 + 16/x, x), 0), x, Interval.open(0, oo)) == FiniteSet(2)",
+          "origin": "new",
+          "review": { "status": "draft" }
+        }
+      ]
+    },
+    {
+      "id": "c7-3",
+      "number": 3,
+      "title": "L'équation différentielle du second ordre",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Une équation différentielle est une équation dont l'inconnue est une FONCTION, et qui relie cette fonction à ses dérivées. Celle du programme décrit les mouvements qui oscillent, comme un pendule ou un ressort."
+        },
+        {
+          "type": "box",
+          "variant": "definition",
+          "title": "Définition et propriété",
+          "text": "Soit $\\omega$ un réel strictement positif. On appelle équation différentielle $(E)$ :\n$$y''+\\omega^{2}y=0$$\nRésoudre $(E)$, c'est trouver toutes les fonctions $y$, deux fois dérivables sur $\\mathbb{R}$, qui la vérifient.\nLes solutions de $(E)$ sont exactement les fonctions :\n$$y:x\\mapsto A\\cos(\\omega x)+B\\sin(\\omega x)\\qquad\\text{avec }A,B\\in\\mathbb{R}$$"
+        },
+        {
+          "type": "box",
+          "variant": "method",
+          "title": "Méthode",
+          "text": "Pour trouver la solution qui vérifie des conditions initiales :\nOn lit $\\omega$ en prenant la racine carrée du coefficient de $y$.\nOn écrit la solution générale $y(x)=A\\cos(\\omega x)+B\\sin(\\omega x)$.\nOn calcule $y(0)=A$ et $y'(0)=\\omega B$.\nOn en déduit $A$ et $B$ à partir des conditions données."
+        },
+        {
+          "type": "box",
+          "variant": "example",
+          "title": "Exemple",
+          "text": "Résolvons $y''+16y=0$ avec $y(0)=0$ et $y'(0)=-8$.\nOn a : $\\omega^{2}=16$ et $\\omega>0$, donc $\\omega=4$.\nAlors : $y(x)=A\\cos(4x)+B\\sin(4x)$.\nOn a : $y(0)=A=0$.\nOn a : $y'(x)=-4A\\sin(4x)+4B\\cos(4x)$, donc $y'(0)=4B=-8$, d'où $B=-2$.\nDonc : $y(x)=-2\\sin(4x)$."
+        },
+        {
+          "type": "box",
+          "variant": "warning",
+          "title": "Attention",
+          "text": "C'est $\\omega^{2}$ qui apparaît devant $y$ dans l'équation, pas $\\omega$. Pour $y''+25y=0$, on a $\\omega=5$ et non $25$ : il faut penser à prendre la racine carrée."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "c7-3-q1",
+          "capacites": ["1bac.derivation.c8"],
+          "difficulty": "easy",
+          "question": "Quelles sont les solutions de l'équation différentielle $y''+36y=0$ ?",
+          "options": [
+            { "id": "a", "text": "$x\\mapsto A\\cos(6x)+B\\sin(6x)$" },
+            { "id": "b", "text": "$x\\mapsto A\\cos(36x)+B\\sin(36x)$" },
+            { "id": "c", "text": "$x\\mapsto A\\cos(18x)+B\\sin(18x)$" },
+            { "id": "d", "text": "$x\\mapsto Ax+B$" },
+            { "id": "e", "text": "$x\\mapsto A\\cos(6x)$ seulement" },
+            { "id": "f", "text": "$x\\mapsto 6A\\cos x+6B\\sin x$" }
+          ],
+          "answer": "a",
+          "hint": "On a $\\omega^{2}=36$, donc $\\omega=\\sqrt{36}$.",
+          "correction": [
+            "Or : les solutions de $y''+\\omega^{2}y=0$ sont les $x\\mapsto A\\cos(\\omega x)+B\\sin(\\omega x)$.",
+            "On a : $\\omega^{2}=36$ et $\\omega>0$, donc $\\omega=6$.",
+            "Donc : $\\boxed{y:x\\mapsto A\\cos(6x)+B\\sin(6x)}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as pris $\\omega=36$ : or c'est $\\omega^{2}$ qui vaut $36$, donc $\\omega=6$.",
+            "c": "$18$ est la moitié de $36$ : il faut la racine carrée, pas la moitié.",
+            "d": "$Ax+B$ est solution de $y''=0$, une équation sans terme en $y$.",
+            "e": "Il manque le terme en sinus : la solution générale combine les DEUX fonctions.",
+            "f": "Le facteur $6$ doit être à l'intérieur du cosinus et du sinus, pas devant."
+          },
+          "verify": "simplify(diff(cos(6*x), x, 2) + 36*cos(6*x)) == 0 and simplify(diff(sin(6*x), x, 2) + 36*sin(6*x)) == 0",
+          "origin": "new",
+          "review": { "status": "draft" }
+        },
+        {
+          "id": "c7-3-q2",
+          "capacites": ["1bac.derivation.c8"],
+          "difficulty": "hard",
+          "question": "Quelle solution de $y''+9y=0$ vérifie $y(0)=2$ et $y'(0)=3$ ?",
+          "options": [
+            { "id": "a", "text": "$y(x)=2\\cos(3x)+\\sin(3x)$" },
+            { "id": "b", "text": "$y(x)=2\\cos(3x)+3\\sin(3x)$" },
+            { "id": "c", "text": "$y(x)=3\\cos(3x)+2\\sin(3x)$" },
+            { "id": "d", "text": "$y(x)=2\\cos(3x)$" },
+            { "id": "e", "text": "$y(x)=2\\sin(3x)+\\cos(3x)$" },
+            { "id": "f", "text": "$y(x)=2\\cos(9x)+\\sin(9x)$" }
+          ],
+          "answer": "a",
+          "hint": "$y(0)=A$ et $y'(0)=3B$ : la seconde condition donne $3B=3$.",
+          "correction": [
+            "On a : $\\omega^{2}=9$ et $\\omega>0$, donc $\\omega=3$ et $y(x)=A\\cos(3x)+B\\sin(3x)$.",
+            "On a : $y(0)=A$, donc $A=2$.",
+            "On a : $y'(x)=-3A\\sin(3x)+3B\\cos(3x)$, donc $y'(0)=3B$.",
+            "Alors : $3B=3$, donc $B=1$.",
+            "Donc : $\\boxed{y(x)=2\\cos(3x)+\\sin(3x)}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as pris $B=3$ : or $y'(0)=3B$, donc $3B=3$ donne $B=1$, et non $3$.",
+            "c": "Tu as échangé $A$ et $B$ : c'est $y(0)=A=2$ qui fixe le coefficient du cosinus.",
+            "d": "Cette fonction vérifie $y'(0)=0$, et non $3$ : il manque le terme en sinus.",
+            "e": "Les rôles sont inversés : en $0$ le cosinus vaut $1$ et le sinus $0$, donc $A$ multiplie le cosinus.",
+            "f": "Tu as pris $\\omega=9$ : or $\\omega^{2}=9$, donc $\\omega=3$."
+          },
+          "verify": "simplify(diff(2*cos(3*x) + sin(3*x), x, 2) + 9*(2*cos(3*x) + sin(3*x))) == 0 and (2*cos(3*x) + sin(3*x)).subs(x, 0) == 2 and diff(2*cos(3*x) + sin(3*x), x).subs(x, 0) == 3",
+          "origin": "new",
+          "review": { "status": "draft" }
+        }
+      ]
+    }
+  ]
+}

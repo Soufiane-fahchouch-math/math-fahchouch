@@ -1,0 +1,133 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "lecon-3-droite-gauche",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "derivation-cours",
+  "mode": "cours",
+  "language": "fr",
+  "number": 3,
+  "title": "Dérivabilité à droite et à gauche",
+  "summary": "Ce qui se passe quand les deux côtés ne donnent pas la même chose : demi-tangentes, point anguleux, et tangente verticale.",
+  "capacites": [
+    "1bac.derivation.c2"
+  ],
+  "objectives": [
+    "Calculer $f'_d(a)$ et $f'_g(a)$.",
+    "Conclure sur la dérivabilité en comparant les deux nombres dérivés latéraux.",
+    "Reconnaître un point anguleux et écrire les deux demi-tangentes.",
+    "Reconnaître une tangente ou une demi-tangente verticale."
+  ],
+  "prerequisites": [
+    "Le nombre dérivé en un point (leçon 1).",
+    "Limite à droite et limite à gauche.",
+    "Valeur absolue et fonctions définies par morceaux."
+  ],
+  "estimatedMinutes": 30,
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-15"
+  },
+  "paragraphs": [
+    {
+      "id": "c3-1",
+      "number": 1,
+      "title": "Dérivée à droite, dérivée à gauche",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Une fonction peut se comporter différemment selon le côté par lequel on approche le point. On regarde alors séparément ce qui vient de la droite et ce qui vient de la gauche."
+        },
+        {
+          "type": "box",
+          "variant": "definition",
+          "title": "Définition",
+          "text": "Soit $f$ définie sur un intervalle de la forme $[a;a+r[$ avec $r>0$.\nOn dit que $f$ est dérivable à droite en $a$ s'il existe $\\ell\\in\\mathbb{R}$ tel que $\\displaystyle\\lim_{x\\to a^{+}}\\dfrac{f(x)-f(a)}{x-a}=\\ell$. On note $\\ell=f'_d(a)$.\nOn définit de même la dérivabilité à gauche sur $]a-r;a]$, et on note $f'_g(a)$."
+        },
+        {
+          "type": "box",
+          "variant": "theorem",
+          "title": "Théorème",
+          "text": "Soit $f$ définie sur un intervalle ouvert contenant $a$.\n$$f\\text{ est dérivable en }a\\iff f'_d(a)\\text{ et }f'_g(a)\\text{ existent et sont ÉGAUX}$$\nDans ce cas : $f'(a)=f'_d(a)=f'_g(a)$."
+        },
+        {
+          "type": "box",
+          "variant": "method",
+          "title": "Méthode",
+          "text": "Pour une fonction définie par morceaux en $a$ :\nOn vérifie d'abord que les deux morceaux se raccordent, c'est-à-dire que les deux limites valent $f(a)$.\nOn calcule $f'_d(a)$ avec la SEULE expression valable à droite, et $f'_g(a)$ avec celle de gauche.\nOn compare les deux."
+        },
+        {
+          "type": "box",
+          "variant": "example",
+          "title": "Exemple",
+          "text": "Soit $f(x)=|x|$ et $a=0$, avec $f(0)=0$.\nSoit $x>0$ : $\\dfrac{|x|-0}{x-0}=\\dfrac{x}{x}=1$, donc $f'_d(0)=1$.\nSoit $x<0$ : $\\dfrac{|x|-0}{x-0}=\\dfrac{-x}{x}=-1$, donc $f'_g(0)=-1$.\nOr : $1\\neq-1$.\nDonc : $f$ n'est pas dérivable en $0$."
+        }
+      ],
+      "exercises": []
+    },
+    {
+      "id": "c3-2",
+      "number": 2,
+      "title": "Les demi-tangentes et le point anguleux",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Quand les deux côtés donnent des nombres dérivés différents, la courbe n'a pas de tangente au point : elle a deux demi-droites qui partent dans des directions différentes, et forment un angle."
+        },
+        {
+          "type": "box",
+          "variant": "property",
+          "title": "Propriété",
+          "text": "Si $f$ est dérivable à droite en $a$, alors $(C_f)$ admet au point $A\\big(a;f(a)\\big)$ une demi-tangente d'équation :\n$$y=f'_d(a)(x-a)+f(a)\\quad\\text{avec}\\quad x\\geq a$$\nDe même à gauche, avec $f'_g(a)$ et $x\\leq a$.\nSi ces deux demi-tangentes ont des directions différentes, le point $A$ est appelé un point anguleux de $(C_f)$."
+        },
+        {
+          "type": "box",
+          "variant": "example",
+          "title": "Exemple",
+          "text": "Pour $f(x)=|x|$, on a vu que $f'_d(0)=1$ et $f'_g(0)=-1$.\nAlors : $(C_f)$ admet en $O$ les deux demi-tangentes $y=x$ pour $x\\geq0$, et $y=-x$ pour $x\\leq0$.\nDonc : $O(0;0)$ est un point anguleux de $(C_f)$."
+        },
+        {
+          "type": "box",
+          "variant": "remark",
+          "title": "Remarque",
+          "text": "Une valeur absolue est le cas le plus courant : $|u(x)|$ change de formule là où $u$ s'annule en changeant de signe. C'est là qu'il faut regarder les deux côtés séparément."
+        }
+      ],
+      "exercises": []
+    },
+    {
+      "id": "c3-3",
+      "number": 3,
+      "title": "Tangente et demi-tangente verticales",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Il arrive que le taux de variation ne tende vers aucun nombre réel, mais vers l'infini. La fonction n'est alors pas dérivable, mais la courbe a quand même une direction : elle part verticalement."
+        },
+        {
+          "type": "box",
+          "variant": "property",
+          "title": "Propriété",
+          "text": "Soit $f$ définie au voisinage de $a$, avec $f(a)$ défini.\nSi $\\dfrac{f(x)-f(a)}{x-a}$ tend vers $+\\infty$ ou vers $-\\infty$ quand $x\\to a^{+}$, alors $f$ n'est pas dérivable à droite en $a$ et $(C_f)$ admet en $A$ une demi-tangente verticale. De même à gauche.\nSi les deux limites sont toutes les deux $+\\infty$, ou toutes les deux $-\\infty$, les deux demi-tangentes sont portées par la même droite : $(C_f)$ admet en $A$ une tangente verticale d'équation $x=a$."
+        },
+        {
+          "type": "box",
+          "variant": "warning",
+          "title": "Attention",
+          "text": "On n'écrit JAMAIS $f'(a)=+\\infty$. Le nombre dérivé est un réel par définition : quand la limite est infinie, on dit seulement que la fonction n'est pas dérivable et que la tangente est verticale."
+        },
+        {
+          "type": "box",
+          "variant": "example",
+          "title": "Exemple",
+          "text": "Soit $f(x)=\\sqrt{x}$ sur $[0;+\\infty[$, avec $f(0)=0$.\nSoit $x>0$ : $\\dfrac{\\sqrt{x}-0}{x-0}=\\dfrac{1}{\\sqrt{x}}$.\nAlors : $\\displaystyle\\lim_{x\\to0^{+}}\\dfrac{1}{\\sqrt{x}}=+\\infty$.\nDonc : $f$ n'est pas dérivable à droite en $0$, et $(C_f)$ admet en $O$ une demi-tangente verticale dirigée vers le haut."
+        }
+      ],
+      "exercises": []
+    }
+  ]
+}

@@ -1,0 +1,453 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "lecon-5-limites-successives",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "derivation-cours",
+  "mode": "cours",
+  "language": "fr",
+  "number": 5,
+  "title": "Dérivation et calcul de limites, dérivées successives",
+  "summary": "Reconnaître un taux de variation dans une limite permet de la calculer sans factoriser. On voit aussi les dérivées seconde et suivantes.",
+  "capacites": [
+    "1bac.derivation.c9"
+  ],
+  "objectives": [
+    "Reconnaître dans une limite le taux de variation d'une fonction connue.",
+    "En déduire la limite sans factoriser ni utiliser la quantité conjuguée.",
+    "Traiter les limites trigonométriques par la dérivation.",
+    "Calculer $f''$ et les dérivées suivantes."
+  ],
+  "prerequisites": [
+    "Le nombre dérivé en un point (leçon 1).",
+    "Les dérivées de référence et les opérations (leçon 4)."
+  ],
+  "estimatedMinutes": 30,
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-15"
+  },
+  "paragraphs": [
+    {
+      "id": "c5-1",
+      "number": 1,
+      "title": "Reconnaître un taux de variation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Quand le numérateur et le dénominateur s'annulent tous les deux en $a$, on a une forme indéterminée. Avant de factoriser, il vaut la peine de regarder si le quotient ne serait pas tout simplement un taux de variation déguisé."
+        },
+        {
+          "type": "box",
+          "variant": "method",
+          "title": "Méthode",
+          "text": "Pour calculer $\\displaystyle\\lim_{x\\to a}\\dfrac{A(x)-A(a)}{x-a}$ :\nOn reconnaît la fonction $f$ telle que $f(x)=A(x)$, et le point $a$.\nOn vérifie que $f$ est dérivable en $a$.\nLa limite vaut alors $f'(a)$, que l'on calcule avec les formules de la leçon 4."
+        },
+        {
+          "type": "box",
+          "variant": "example",
+          "title": "Exemple",
+          "text": "Calculons $\\displaystyle\\lim_{x\\to2}\\dfrac{x^{3}-8}{x-2}$.\nOn pose : $f(x)=x^{3}$ et $a=2$, donc $f(2)=8$.\nOn a : le quotient est exactement $\\dfrac{f(x)-f(2)}{x-2}$.\nOr : $f'(x)=3x^{2}$, donc $f'(2)=12$.\nDonc : la limite vaut $12$."
+        },
+        {
+          "type": "box",
+          "variant": "remark",
+          "title": "Remarque",
+          "text": "Quand le dénominateur n'est pas exactement $x-a$, on le fabrique. Par exemple $\\dfrac{\\sqrt{x}-2}{x^{2}-16}$ s'écrit $\\dfrac{\\sqrt{x}-2}{x-4}\\times\\dfrac{1}{x+4}$ : le premier facteur est un taux de variation, le second se calcule directement."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "c5-1-q1",
+          "capacites": [
+            "1bac.derivation.c9"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to1}\\dfrac{x^{4}-1}{x-1}$ en reconnaissant un taux de variation.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$4$"
+            },
+            {
+              "id": "b",
+              "text": "$1$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$3$"
+            },
+            {
+              "id": "e",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "f",
+              "text": "la limite n'existe pas"
+            }
+          ],
+          "answer": "a",
+          "hint": "C'est le taux de variation de $f(x)=x^{4}$ en $a=1$ : la limite vaut $f'(1)$.",
+          "correction": [
+            "On pose : $f(x)=x^{4}$ et $a=1$, donc $f(1)=1$.",
+            "On a : $\\dfrac{x^{4}-1}{x-1}=\\dfrac{f(x)-f(1)}{x-1}$.",
+            "Or : $f'(x)=4x^{3}$, donc $f'(1)=4$.",
+            "Donc : $\\boxed{\\lim_{x\\to1}\\dfrac{x^{4}-1}{x-1}=4}$"
+          ],
+          "misconceptions": {
+            "b": "$1$ est la valeur de $f(1)$, pas celle de $f'(1)$.",
+            "c": "La limite n'est pas nulle : la forme $\\frac00$ est indéterminée, il faut la lever.",
+            "d": "$3$ serait l'exposant diminué de $1$ : le nombre dérivé vaut $4\\times1^{3}=4$.",
+            "e": "La limite est finie : le facteur $x-1$ se simplifie entre le haut et le bas.",
+            "f": "La limite existe : c'est le nombre dérivé de $x^{4}$ en $1$."
+          },
+          "verify": "limit((x**4 - 1)/(x - 1), x, 1) == 4 and diff(x**4, x).subs(x, 1) == 4",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "c5-1-q2",
+          "capacites": [
+            "1bac.derivation.c9"
+          ],
+          "difficulty": "hard",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to9}\\dfrac{\\sqrt{x}-3}{x^{2}-81}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{1}{108}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac16$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{1}{18}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{1}{36}$"
+            },
+            {
+              "id": "e",
+              "text": "$0$"
+            },
+            {
+              "id": "f",
+              "text": "$+\\infty$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris le quotient comme $\\dfrac{\\sqrt{x}-3}{x-9}\\times\\dfrac{1}{x+9}$.",
+          "correction": [
+            "On a : $x^{2}-81=(x-9)(x+9)$.",
+            "Alors : $\\dfrac{\\sqrt{x}-3}{x^{2}-81}=\\dfrac{\\sqrt{x}-3}{x-9}\\times\\dfrac{1}{x+9}$.",
+            "Or : $\\dfrac{\\sqrt{x}-3}{x-9}$ est le taux de variation de $\\sqrt{\\;}$ en $9$, de limite $\\dfrac{1}{2\\sqrt9}=\\dfrac16$.",
+            "Or : $\\displaystyle\\lim_{x\\to9}\\dfrac{1}{x+9}=\\dfrac{1}{18}$.",
+            "Donc : $\\boxed{\\lim_{x\\to9}\\dfrac{\\sqrt{x}-3}{x^{2}-81}=\\dfrac16\\times\\dfrac{1}{18}=\\dfrac{1}{108}}$"
+          ],
+          "misconceptions": {
+            "b": "$\\dfrac16$ est seulement la limite du premier facteur : il reste à multiplier par $\\dfrac{1}{18}$.",
+            "c": "$\\dfrac{1}{18}$ est seulement la limite du second facteur : il reste à multiplier par $\\dfrac16$.",
+            "d": "$\\dfrac{1}{36}$ serait $\\dfrac16\\times\\dfrac16$ : or le second facteur tend vers $\\dfrac{1}{9+9}$.",
+            "e": "La limite n'est pas nulle : le facteur $x-9$ se simplifie, il reste une valeur finie non nulle.",
+            "f": "La limite est finie : la forme indéterminée se lève complètement."
+          },
+          "verify": "limit((sqrt(x) - 3)/(x**2 - 81), x, 9) == Rational(1, 108)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c5-2",
+      "number": 2,
+      "title": "Les limites trigonométriques",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Les limites trigonométriques classiques sont exactement des nombres dérivés en $0$. Les reconnaître évite tout calcul compliqué."
+        },
+        {
+          "type": "box",
+          "variant": "property",
+          "title": "Propriété",
+          "text": "$$\\lim_{x\\to0}\\dfrac{\\sin x}{x}=1\\qquad\\lim_{x\\to0}\\dfrac{\\tan x}{x}=1\\qquad\\lim_{x\\to0}\\dfrac{1-\\cos x}{x^{2}}=\\dfrac12$$\nLes deux premières sont les nombres dérivés de $\\sin$ et de $\\tan$ en $0$, puisque $\\sin0=0$ et $\\tan0=0$."
+        },
+        {
+          "type": "box",
+          "variant": "method",
+          "title": "Méthode",
+          "text": "Pour $\\displaystyle\\lim_{x\\to0}\\dfrac{\\sin(ax)}{\\sin(bx)}$ avec $b\\neq0$ :\nOn divise le haut et le bas par $x$.\nOn a alors $\\dfrac{\\sin(ax)}{x}\\to a$ et $\\dfrac{\\sin(bx)}{x}\\to b$.\nLa limite vaut donc $\\dfrac{a}{b}$."
+        },
+        {
+          "type": "box",
+          "variant": "example",
+          "title": "Exemple",
+          "text": "Calculons $\\displaystyle\\lim_{x\\to\\frac{\\pi}{6}}\\dfrac{\\sin x-\\frac12}{x-\\frac{\\pi}{6}}$.\nOn pose : $f(x)=\\sin x$ et $a=\\dfrac{\\pi}{6}$, avec $f\\!\\left(\\dfrac{\\pi}{6}\\right)=\\dfrac12$.\nOr : $f'(x)=\\cos x$, donc $f'\\!\\left(\\dfrac{\\pi}{6}\\right)=\\dfrac{\\sqrt3}{2}$.\nDonc : la limite vaut $\\dfrac{\\sqrt3}{2}$."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "c5-2-q1",
+          "capacites": [
+            "1bac.derivation.c9"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to0}\\dfrac{\\sin(3x)}{\\sin(7x)}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac37$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac73$"
+            },
+            {
+              "id": "c",
+              "text": "$1$"
+            },
+            {
+              "id": "d",
+              "text": "$21$"
+            },
+            {
+              "id": "e",
+              "text": "$0$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{1}{21}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Divise le haut et le bas par $x$ : chaque quotient tend vers son coefficient.",
+          "correction": [
+            "Soit $x$ voisin de $0$, $x\\neq0$.",
+            "On a : $\\dfrac{\\sin(3x)}{\\sin(7x)}=\\dfrac{\\;\\frac{\\sin(3x)}{x}\\;}{\\;\\frac{\\sin(7x)}{x}\\;}$.",
+            "Or : $\\displaystyle\\lim_{x\\to0}\\dfrac{\\sin(3x)}{x}=3$ et $\\displaystyle\\lim_{x\\to0}\\dfrac{\\sin(7x)}{x}=7$.",
+            "Donc : $\\boxed{\\lim_{x\\to0}\\dfrac{\\sin(3x)}{\\sin(7x)}=\\dfrac37}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as inversé le quotient : c'est $\\sin(3x)$ qui est au numérateur.",
+            "c": "La limite vaudrait $1$ si les deux coefficients étaient égaux : ici ils valent $3$ et $7$.",
+            "d": "$21$ est le produit $3\\times7$ : il faut en faire le quotient.",
+            "e": "La limite n'est pas nulle : les deux termes tendent vers $0$ à des vitesses proportionnelles.",
+            "f": "$\\dfrac{1}{21}$ est l'inverse du produit : la bonne réponse est le quotient $\\dfrac37$."
+          },
+          "verify": "limit(sin(3*x)/sin(7*x), x, 0) == Rational(3, 7)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "c5-2-q2",
+          "capacites": [
+            "1bac.derivation.c9"
+          ],
+          "difficulty": "medium",
+          "question": "Déterminer $\\displaystyle\\lim_{x\\to\\frac{\\pi}{3}}\\dfrac{\\cos x-\\frac12}{x-\\frac{\\pi}{3}}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\dfrac{\\sqrt3}{2}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{\\sqrt3}{2}$"
+            },
+            {
+              "id": "c",
+              "text": "$-\\dfrac12$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "e",
+              "text": "$0$"
+            },
+            {
+              "id": "f",
+              "text": "$1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "C'est le nombre dérivé de $\\cos$ en $\\dfrac{\\pi}{3}$, et $\\cos'=-\\sin$.",
+          "correction": [
+            "On pose : $f(x)=\\cos x$ et $a=\\dfrac{\\pi}{3}$, avec $f\\!\\left(\\dfrac{\\pi}{3}\\right)=\\dfrac12$.",
+            "On a : le quotient est le taux de variation de $f$ en $\\dfrac{\\pi}{3}$.",
+            "Or : $f'(x)=-\\sin x$, donc $f'\\!\\left(\\dfrac{\\pi}{3}\\right)=-\\sin\\dfrac{\\pi}{3}$.",
+            "Donc : $\\boxed{\\lim_{x\\to\\frac{\\pi}{3}}\\dfrac{\\cos x-\\frac12}{x-\\frac{\\pi}{3}}=-\\dfrac{\\sqrt3}{2}}$"
+          ],
+          "misconceptions": {
+            "b": "Le signe est faux : la dérivée du cosinus est $-\\sin$, elle fait apparaître un signe moins.",
+            "c": "$\\dfrac12$ est la valeur de $\\cos\\dfrac{\\pi}{3}$ ; la dérivée fait intervenir le SINUS.",
+            "d": "Même remarque, et le signe moins manque aussi.",
+            "e": "La limite n'est pas nulle : $\\sin\\dfrac{\\pi}{3}\\neq0$, la tangente n'est pas horizontale.",
+            "f": "$1$ est la limite de $\\dfrac{\\sin x}{x}$ en $0$, une autre limite du cours."
+          },
+          "verify": "limit((cos(x) - Rational(1,2))/(x - pi/3), x, pi/3) == -sqrt(3)/2",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c5-3",
+      "number": 3,
+      "title": "Les dérivées successives",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Rien n'empêche de dériver la dérivée. On obtient ainsi une suite de fonctions, utile notamment pour l'équation différentielle de la dernière leçon."
+        },
+        {
+          "type": "box",
+          "variant": "definition",
+          "title": "Définition",
+          "text": "Soit $f$ dérivable sur $I$, de dérivée $f'$.\nSi $f'$ est elle-même dérivable sur $I$, sa dérivée se note $f''$ et s'appelle la dérivée seconde de $f$.\nOn définit de proche en proche $f'''$, puis $f^{(4)}$, et plus généralement $f^{(n)}$, la dérivée d'ordre $n$."
+        },
+        {
+          "type": "box",
+          "variant": "example",
+          "title": "Exemple",
+          "text": "Soit $f(x)=\\cos(3x)$.\nOn a : $f'(x)=-3\\sin(3x)$.\nAlors : $f''(x)=-3\\times3\\cos(3x)=-9\\cos(3x)$.\nOn remarque que $f''=-9f$ : c'est ce lien qui servira pour l'équation $y''+\\omega^{2}y=0$."
+        },
+        {
+          "type": "box",
+          "variant": "remark",
+          "title": "Remarque",
+          "text": "Les dérivées du sinus reviennent de quatre en quatre : $\\sin$, puis $\\cos$, puis $-\\sin$, puis $-\\cos$, et l'on retombe sur $\\sin$. Il suffit donc de connaître le reste de la division de $n$ par $4$."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "c5-3-q1",
+          "capacites": [
+            "1bac.derivation.c9"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=x^{5}$. Déterminer $f''(x)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$20x^{3}$"
+            },
+            {
+              "id": "b",
+              "text": "$5x^{4}$"
+            },
+            {
+              "id": "c",
+              "text": "$20x^{4}$"
+            },
+            {
+              "id": "d",
+              "text": "$60x^{2}$"
+            },
+            {
+              "id": "e",
+              "text": "$25x^{3}$"
+            },
+            {
+              "id": "f",
+              "text": "$4x^{3}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$f'(x)=5x^{4}$, puis on dérive encore une fois.",
+          "correction": [
+            "On a : $f'(x)=5x^{4}$.",
+            "Alors : $f''(x)=5\\times4x^{3}$.",
+            "Donc : $\\boxed{f''(x)=20x^{3}}$"
+          ],
+          "misconceptions": {
+            "b": "$5x^{4}$ est la dérivée PREMIÈRE : il faut dériver une seconde fois.",
+            "c": "L'exposant doit baisser à chaque dérivation : après deux fois, il vaut $3$ et non $4$.",
+            "d": "$60x^{2}$ est la dérivée TROISIÈME : tu as dérivé une fois de trop.",
+            "e": "Tu as multiplié $5$ par $5$ : le second facteur est le nouvel exposant $4$, donc $5\\times4=20$.",
+            "f": "Il manque le coefficient venant de la première dérivation : $5\\times4=20$."
+          },
+          "verify": "simplify(diff(x**5, x, 2) - 20*x**3) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "c5-3-q2",
+          "capacites": [
+            "1bac.derivation.c9"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f(x)=\\sin(2x)$. Déterminer $f''(x)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-4\\sin(2x)$"
+            },
+            {
+              "id": "b",
+              "text": "$4\\sin(2x)$"
+            },
+            {
+              "id": "c",
+              "text": "$-2\\sin(2x)$"
+            },
+            {
+              "id": "d",
+              "text": "$-4\\cos(2x)$"
+            },
+            {
+              "id": "e",
+              "text": "$2\\cos(2x)$"
+            },
+            {
+              "id": "f",
+              "text": "$-\\sin(2x)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$f'(x)=2\\cos(2x)$, puis la dérivée de $\\cos(2x)$ est $-2\\sin(2x)$.",
+          "correction": [
+            "On a : $f'(x)=2\\cos(2x)$.",
+            "Alors : $f''(x)=2\\times\\big(-2\\sin(2x)\\big)$.",
+            "On remarque que $f''=-4f$ : c'est le lien utilisé par l'equation différentielle.",
+            "Donc : $\\boxed{f''(x)=-4\\sin(2x)}$"
+          ],
+          "misconceptions": {
+            "b": "Le signe est faux : dériver deux fois le sinus redonne le sinus CHANGÉ de signe.",
+            "c": "Le facteur $2$ apparaît à chaque dérivation : le coefficient vaut $2\\times2=4$.",
+            "d": "$f''$ est un SINUS : le cosinus n'apparaît que dans la dérivée première.",
+            "e": "$2\\cos(2x)$ est la dérivée première : il faut dériver encore une fois.",
+            "f": "Il manque le facteur $4$ : chaque dérivation fait sortir un $2$."
+          },
+          "verify": "simplify(diff(sin(2*x), x, 2) + 4*sin(2*x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}
