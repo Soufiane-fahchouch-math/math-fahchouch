@@ -121,10 +121,19 @@ def chapter_title(chapter_rel, lessons):
     return lessons[0].get("chapter", chapter_rel).replace("-", " ")
 
 
+VARIANTES = {
+    "definition": "Definition", "theorem": "Theoreme", "property": "Propriete",
+    "method": "Methode", "example": "Exemple", "remark": "Remarque",
+    "warning": "Attention",
+}
+
+
 def render(chapter_rel, published=False):
     """published=False : les brouillons. True : exactement ce que les élèves voient."""
     src = ROOT / ("courses" if published else "drafts") / chapter_rel
-    files = sorted(src.glob("partie-*.json"))
+    # « partie-*.json » pour un chapitre d'entrainement, « lecon-*.json » pour un
+    # chapitre de cours : le professeur relit les deux de la meme facon.
+    files = sorted(src.glob("partie-*.json")) + sorted(src.glob("lecon-*.json"))
     if not files:
         sys.exit("aucun fichier dans %s" % src)
     L = [HEAD]
@@ -153,8 +162,9 @@ def render(chapter_rel, published=False):
         # commence parfois déjà par « Partie 1 — » : on ne le répète pas.
         num = d.get("number") or rank
         head = tex(d.get("title") or "")
-        if not str(d.get("title", "")).lower().startswith("partie"):
-            head = "Partie %s --- %s" % (num, head)
+        mot = "Lecon" if d.get("mode") == "cours" else "Partie"
+        if not str(d.get("title", "")).lower().startswith(("partie", "lecon", "leçon")):
+            head = "%s %s --- %s" % (mot, num, head)
         L.append(r"\newpage" if rank != 1 else "")
         L.append(r"{\Large\bfseries\color{bleu}%s}\par\vspace{4pt}" % head)
         if d.get("summary"):
@@ -164,6 +174,21 @@ def render(chapter_rel, published=False):
         for rank_p, p in enumerate(d.get("paragraphs", []), 1):
             L.append(r"\vspace{8pt}{\large\bfseries %s.%s~~%s}\par\vspace{3pt}"
                      % (num, p.get("number") or rank_p, tex(p.get("title"))))
+            # Les blocs de cours : c'est le corps de la lecon, le professeur doit
+            # les relire en premier. Un chapitre d'entrainement n'en a pas.
+            for b in p.get("blocks", []):
+                t = b.get("type")
+                if t == "text":
+                    L.append(tex(b.get("text")) + r"\par\vspace{3pt}")
+                elif t == "box":
+                    titre = tex(b.get("title") or VARIANTES.get(b.get("variant"), ""))
+                    L.append(r"\vspace{3pt}\etiq{%s}" % titre)
+                    L.append(tex(b.get("text")) + r"\par\vspace{3pt}")
+                elif t == "list":
+                    L.append(r"\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]")
+                    for it in b.get("items", []):
+                        L.append(r"\item " + tex(it))
+                    L.append(r"\end{itemize}")
             for q in p.get("exercises", []):
                 L.append(r"\vspace{2pt}\hrule\vspace{4pt}")
                 L.append(r"\etiq{QCM \texttt{%s} --- %s --- %s}"

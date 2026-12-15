@@ -4,6 +4,13 @@ Toutes les modifications notables du projet. Format : date — résumé.
 
 ## 2026-12-15
 
+### Le PDF de relecture contient enfin les leçons
+
+`tools/drafts_pdf.py` ne lisait que les fichiers `partie-*.json` et n'imprimait que les
+questions. Il prend maintenant aussi les `lecon-*.json`, et imprime les blocs de cours —
+texte, encadrés (définition, théorème, propriété, méthode, exemple, remarque, attention) et
+listes — avant les QCM. Sans cela, le professeur relisait un cours dont le cours était absent.
+
 ### Le cours de dérivation est écrit : 7 leçons
 
 Chapitre `derivation-cours`, d'après le polycopié du professeur et les capacités
