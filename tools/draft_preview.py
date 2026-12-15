@@ -24,6 +24,12 @@ def _read(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+# Les deux modes que le professeur relit ici : « entrainement » (questions seules)
+# et « cours » (blocs de lecon + QCM). Un chapitre verrouille pour les eleves
+# reste ouvert dans cet apercu, qui est sa copie de lecture, jamais publiee.
+MODES_LUS = ("entrainement", "cours")
+
+
 def draft_lessons(root):
     """[(relative path without .json, lesson)] for every draft practice lesson (not drafts/legacy/)."""
     drafts = Path(root) / "drafts"
@@ -83,14 +89,14 @@ def preview_index(root, rel_dir):
         if not rel.startswith(rel_dir + "/"):
             continue
         for ch in index.get("chapters", []):
-            if ch.get("mode") != "entrainement" or ch.get("id") != lesson.get("chapter"):
+            if ch.get("mode") not in MODES_LUS or ch.get("id") != lesson.get("chapter"):
                 continue
             listed = {l.get("file") for l in ch.get("lessons", [])}
             entry = _entry_from_lesson(rel, lesson, phase_b)
             if entry["file"] not in listed:
                 ch.setdefault("lessons", []).append(entry)
     for ch in index.get("chapters", []):
-        if ch.get("mode") == "entrainement":
+        if ch.get("mode") in MODES_LUS:
             ch["lessons"] = sorted(ch.get("lessons", []), key=lambda l: l.get("number", 99))
             # A chapter locked for the students stays open HERE: this preview is the
             # teacher's own reading copy, on his computer only, and it is never published.

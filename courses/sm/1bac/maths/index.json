@@ -225,6 +225,27 @@
       ]
     },
     {
+      "id": "derivation-cours",
+      "number": 5,
+      "mode": "cours",
+      "locked": true,
+      "title": {
+        "fr": "Dérivation — le cours",
+        "en": "Differentiation — the lesson"
+      },
+      "lessons": [
+        {
+          "id": "lecon-1-nombre-derive",
+          "number": 1,
+          "title": {
+            "fr": "Nombre dérivé et dérivabilité en un point",
+            "en": "The derivative number and differentiability at a point"
+          },
+          "file": "derivation-cours/lecon-1-nombre-derive.json"
+        }
+      ]
+    },
+    {
       "id": "derivation",
       "number": 5,
       "mode": "entrainement",

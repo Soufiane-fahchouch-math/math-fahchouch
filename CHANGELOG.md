@@ -2,6 +2,30 @@
 
 Toutes les modifications notables du projet. Format : date — résumé.
 
+## 2026-12-15
+
+### La section « Cours » peut enfin recevoir des leçons
+
+La section Cours affichait « Bientôt disponible » pour la 1re Bac. Ce n'était pas un verrou :
+elle n'affiche que les chapitres dont le mode n'est PAS « entrainement », et les cinq
+chapitres existants sont tous en mode entraînement. Il n'y avait donc aucune leçon à lire sur
+le site, pour aucun chapitre.
+
+Trois outils ne connaissaient que le mode « entrainement » et ignoraient un chapitre de cours ;
+ils acceptent maintenant les deux :
+
+- `tools/publish-approved.mjs` : les blocs de leçon passent tels quels, les QCM restent
+  soumis à l'approbation du professeur ;
+- `tools/validate-courses.mjs` : un brouillon est validé selon SON mode ;
+- `tools/draft_preview.py` : l'aperçu ouvre aussi les chapitres de cours verrouillés.
+
+Première leçon écrite : « Nombre dérivé et dérivabilité en un point » (3 paragraphes,
+13 blocs, 6 QCM), d'après le polycopié du professeur. Chapitre `derivation-cours`,
+`"locked": true` : **rien n'est envoyé aux élèves**, aucune question approuvée.
+
+À savoir pour la suite : l'écran de leçon n'affiche pas les formules dans les prérequis ni
+dans les titres de paragraphes. Ces champs s'écrivent donc en toutes lettres.
+
 ## 2026-12-14
 
 ### Le site était blanc pour qui a un bloqueur de publicités

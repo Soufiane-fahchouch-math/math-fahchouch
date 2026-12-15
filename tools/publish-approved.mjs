@@ -34,12 +34,17 @@ export function loadApproved(path = APPROVED) {
   return existsSync(path) ? readJson(path) : emptyApproved();
 }
 
-/** Draft practice lessons (drafts/**, except drafts/legacy/): [{ file, path, lesson }] */
+/** Les modes de chapitre publies : « entrainement » (questions seules) et « cours »
+ *  (blocs de lecon + QCM sous chaque paragraphe). Les blocs passent tels quels,
+ *  les questions restent soumises a l'approbation du professeur. */
+const MODES_PUBLIES = ['entrainement', 'cours'];
+
+/** Draft lessons (drafts/**, except drafts/legacy/): [{ file, path, lesson }] */
 export function draftLessons(drafts = DRAFTS) {
   return walk(drafts)
     .filter((p) => p.endsWith('.json') && !rel(drafts, p).startsWith('legacy/') && rel(drafts, p) !== 'approved.json')
     .map((p) => ({ file: rel(drafts, p), path: lessonPathOf(rel(drafts, p)), lesson: readJson(p) }))
-    .filter((d) => d.lesson.schema === 'mcf-lesson/1' && d.lesson.mode === 'entrainement');
+    .filter((d) => d.lesson.schema === 'mcf-lesson/1' && MODES_PUBLIES.includes(d.lesson.mode));
 }
 
 /** Parties listed in the courses indexes (= what the site shows): Set of "f/n/m/<file>" */
@@ -50,7 +55,7 @@ export function listedFiles(courses = COURSES) {
     const idxPath = join(courses, matiere.index);
     if (!existsSync(idxPath)) continue;
     for (const ch of readJson(idxPath).chapters || []) {
-      if (ch.mode !== 'entrainement') continue;
+      if (!MODES_PUBLIES.includes(ch.mode)) continue;
       (ch.lessons || []).forEach((l) => out.add(`${key}/${l.file}`));
     }
   }
@@ -67,7 +72,7 @@ export function lockedFiles(courses = COURSES) {
     const idxPath = join(courses, matiere.index);
     if (!existsSync(idxPath)) continue;
     for (const ch of readJson(idxPath).chapters || []) {
-      if (ch.mode !== 'entrainement' || ch.locked !== true) continue;
+      if (!MODES_PUBLIES.includes(ch.mode) || ch.locked !== true) continue;
       (ch.lessons || []).forEach((l) => out.add(`${key}/${l.file}`));
     }
   }

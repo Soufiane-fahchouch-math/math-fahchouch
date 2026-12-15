@@ -1,0 +1,133 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "lecon-1-nombre-derive",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "derivation-cours",
+  "mode": "cours",
+  "language": "fr",
+  "number": 1,
+  "title": "Nombre dérivé et dérivabilité en un point",
+  "summary": "La définition du nombre dérivé, le changement h = x - a, et le cas d'une racine carrée que l'on traite par la quantité conjuguée.",
+  "capacites": [
+    "1bac.derivation.c2"
+  ],
+  "objectives": [
+    "Écrire le taux de variation d'une fonction entre $a$ et $x$.",
+    "Montrer qu'une fonction est dérivable en un point et calculer son nombre dérivé.",
+    "Utiliser le changement $h=x-a$ quand il simplifie le calcul.",
+    "Traiter une racine carrée par la quantité conjuguée."
+  ],
+  "prerequisites": [
+    "Limite d'une fonction en un point (chapitre 4).",
+    "Identités remarquables et factorisation.",
+    "Les deux limites du cours de trigonométrie : sinus de x sur x tend vers 1, et un moins cosinus de x sur x au carré tend vers un demi."
+  ],
+  "estimatedMinutes": 25,
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5",
+    "generatedAt": "2026-12-15"
+  },
+  "paragraphs": [
+    {
+      "id": "c1-1",
+      "number": 1,
+      "title": "Le nombre dérivé",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Entre deux points d'abscisses $a$ et $x$, la courbe de $f$ monte ou descend d'une certaine quantité. Le quotient $\\dfrac{f(x)-f(a)}{x-a}$ mesure cette pente moyenne : on l'appelle le taux de variation de $f$ entre $a$ et $x$. Dériver, c'est regarder ce que devient ce taux quand $x$ se rapproche de $a$."
+        },
+        {
+          "type": "box",
+          "variant": "definition",
+          "title": "Définition",
+          "text": "Soit $f$ une fonction définie sur un intervalle ouvert $I$ et soit $a\\in I$.\nOn dit que $f$ est dérivable en $a$ s'il existe un réel $\\ell$ tel que :\n$$\\lim_{x\\to a}\\dfrac{f(x)-f(a)}{x-a}=\\ell$$\nLe réel $\\ell$ s'appelle le nombre dérivé de $f$ en $a$ ; on le note $f'(a)$."
+        },
+        {
+          "type": "box",
+          "variant": "warning",
+          "title": "Attention",
+          "text": "Le nombre dérivé doit être un nombre RÉEL. Si le taux de variation tend vers $+\\infty$ ou vers $-\\infty$, la fonction n'est pas dérivable en $a$ : on n'écrit jamais $f'(a)=+\\infty$."
+        },
+        {
+          "type": "box",
+          "variant": "method",
+          "title": "Méthode",
+          "text": "Pour étudier la dérivabilité de $f$ en $a$ :\nOn calcule d'abord $f(a)$.\nOn écrit le taux $\\dfrac{f(x)-f(a)}{x-a}$ pour $x\\neq a$, puis on le simplifie en factorisant par $x-a$.\nOn passe à la limite quand $x$ tend vers $a$."
+        },
+        {
+          "type": "box",
+          "variant": "example",
+          "title": "Exemple",
+          "text": "Soit $f(x)=x^{2}$ et $a=3$.\nOn a : $f(3)=9$.\nSoit $x\\in\\mathbb{R}\\setminus\\{3\\}$.\nOn a : $\\dfrac{f(x)-f(3)}{x-3}=\\dfrac{x^{2}-9}{x-3}=\\dfrac{(x-3)(x+3)}{x-3}=x+3$.\nAlors : $\\displaystyle\\lim_{x\\to3}(x+3)=6$.\nDonc : $f$ est dérivable en $3$ et $f'(3)=6$."
+        }
+      ],
+      "exercises": []
+    },
+    {
+      "id": "c1-2",
+      "number": 2,
+      "title": "Avec le changement h = x − a",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Il est souvent plus commode de poser $h=x-a$, c'est-à-dire $x=a+h$. Quand $x$ tend vers $a$, le nombre $h$ tend vers $0$, et les calculs se font autour de $0$, ce qui est plus simple."
+        },
+        {
+          "type": "box",
+          "variant": "property",
+          "title": "Propriété",
+          "text": "En posant $h=x-a$ :\n$$\\lim_{x\\to a}\\dfrac{f(x)-f(a)}{x-a}=\\ell\\iff\\lim_{h\\to0}\\dfrac{f(a+h)-f(a)}{h}=\\ell$$\nLes deux écritures disent exactement la même chose."
+        },
+        {
+          "type": "box",
+          "variant": "example",
+          "title": "Exemple",
+          "text": "Soit $f(x)=x^{2}$ et $a=3$.\nSoit $h\\in\\mathbb{R}^{*}$.\nOn a : $f(3+h)=(3+h)^{2}=9+6h+h^{2}$.\nAlors : $\\dfrac{f(3+h)-f(3)}{h}=\\dfrac{6h+h^{2}}{h}=6+h$.\nAlors : $\\displaystyle\\lim_{h\\to0}(6+h)=6$.\nDonc : on retrouve $f'(3)=6$."
+        },
+        {
+          "type": "box",
+          "variant": "remark",
+          "title": "Remarque",
+          "text": "Ce changement est particulièrement utile en $a=0$ et pour les fonctions trigonométriques, où l'on se ramène aux limites du cours : $\\displaystyle\\lim_{x\\to0}\\dfrac{\\sin x}{x}=1$ et $\\displaystyle\\lim_{x\\to0}\\dfrac{1-\\cos x}{x^{2}}=\\dfrac12$."
+        }
+      ],
+      "exercises": []
+    },
+    {
+      "id": "c1-3",
+      "number": 3,
+      "title": "Avec une racine carrée : la quantité conjuguée",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Quand $f$ contient une racine carrée, le taux de variation ne se factorise pas directement. On multiplie alors le haut et le bas par la quantité conjuguée, ce qui fait disparaître la racine du numérateur."
+        },
+        {
+          "type": "box",
+          "variant": "method",
+          "title": "Méthode",
+          "text": "Pour $\\dfrac{\\sqrt{u(x)}-\\sqrt{u(a)}}{x-a}$, on multiplie le haut et le bas par $\\sqrt{u(x)}+\\sqrt{u(a)}$.\nLe numérateur devient $u(x)-u(a)$, sans racine, et il se simplifie avec $x-a$.\nIl reste $\\dfrac{\\;\\cdot\\;}{\\sqrt{u(x)}+\\sqrt{u(a)}}$, dont la limite se lit directement."
+        },
+        {
+          "type": "box",
+          "variant": "example",
+          "title": "Exemple",
+          "text": "Soit $f(x)=\\sqrt{x}$ et $a=9$.\nOn a : $f(9)=3$.\nSoit $x\\in\\;]0;+\\infty[\\;\\setminus\\{9\\}$.\nOn a : $\\dfrac{\\sqrt{x}-3}{x-9}=\\dfrac{(\\sqrt{x}-3)(\\sqrt{x}+3)}{(x-9)(\\sqrt{x}+3)}=\\dfrac{x-9}{(x-9)(\\sqrt{x}+3)}=\\dfrac{1}{\\sqrt{x}+3}$.\nAlors : $\\displaystyle\\lim_{x\\to9}\\dfrac{1}{\\sqrt{x}+3}=\\dfrac16$.\nDonc : $f$ est dérivable en $9$ et $f'(9)=\\dfrac16$."
+        },
+        {
+          "type": "box",
+          "variant": "warning",
+          "title": "Attention",
+          "text": "En $0$, la fonction racine carrée n'est pas dérivable : le taux $\\dfrac{\\sqrt{x}}{x}=\\dfrac{1}{\\sqrt{x}}$ tend vers $+\\infty$. La courbe y admet une demi-tangente verticale."
+        }
+      ],
+      "exercises": []
+    }
+  ]
+}

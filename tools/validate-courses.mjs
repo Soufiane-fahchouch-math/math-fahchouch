@@ -159,7 +159,10 @@ export async function validateDraftsTree(root = DRAFTS_ROOT, programmeDir = PROG
   for (const d of drafts) {
     const [f, n, m, c] = d.file.split('/');
     const l = d.lesson;
-    errors.push(...validateLesson(l, { filiere: f, niveau: n, matiere: m, chapter: c, id: d.file.split('/').pop().replace(/\.json$/, ''), mode: 'entrainement' }, progFor(programmes.byKey, f, m)).map((e) => `drafts/${d.file}: ${e}`));
+    errors.push(...validateLesson(l, { filiere: f, niveau: n, matiere: m, chapter: c, id: d.file.split('/').pop().replace(/\.json$/, ''),
+      // le brouillon porte lui-meme son mode : « entrainement » (questions seules)
+      // ou « cours » (blocs de lecon + QCM sous chaque paragraphe)
+      mode: l.mode ?? 'entrainement' }, progFor(programmes.byKey, f, m)).map((e) => `drafts/${d.file}: ${e}`));
     const st = lessonStats(l); counts.items += st.exercises + (st.problems || 0);
   }
   counts.approved = Object.keys(loadApproved(join(root, 'approved.json')).approved || {}).length;
