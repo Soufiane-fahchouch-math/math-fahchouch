@@ -1,17 +1,17 @@
-// LEVEL (#/niveau/:f/:n): the two things a student can do at this level.
-//   • Entraînement → #/niveau/:f/:n/entrainement (all the chapters of the level, in order)
-//   • Contrôle 🔒  → #/controle/:f/:n (demo code only)
-//     …replaced by a « Devoir » card when resources/catalog.json has a non-demo devoir
-//     for this level → #/niveau/:f/:n/devoir (Devoir maison / Devoir surveillé).
+// LEVEL (#/niveau/:f/:n): three equal choices.
+//   • Entraînement de cours → #/niveau/:f/:n/entrainement (all the chapters, in order)
+//   • Séries d'exercices    → #/niveau/:f/:n/series
+//   • Devoir                → #/niveau/:f/:n/devoir
+// A choice with nothing to show is closed (« Bientôt disponible »), see levelChoices().
+// The Contrôle demo has no card here any more; #/controle/:f/:n still works.
 // There is NO semester in the site: a level lists all its chapters directly.
-// Locks are data: "locked": true on a level in courses/catalog.json closes the level,
-// "controleLocked": true closes only its Contrôle card.
+// Locks are data: "locked": true on a level or on its "series" in courses/catalog.json.
 import { h } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { t } from '../i18n/i18n.js';
 import { badge } from '../ui/components.js';
 import { loadCatalog, loadMatiere } from '../courses/repo.js';
-import { isLocked, isControleLocked, chaptersOfNiveau } from '../lib/courses.js';
+import { isLocked, chaptersOfNiveau, levelChoices } from '../lib/courses.js';
 import { breadcrumb, label } from './courses.js';
 import { soonPage } from './soon.js';
 import { loadResourcesCatalog } from './resources.js';
@@ -56,46 +56,27 @@ export function lockableCard({ locked, href, iconName, titleText, text, hero = f
     h('span', { class: ['btn', hero ? 'btn-primary' : 'btn-outline'] }, t('level.open'), icon('arrowRight')));
 }
 
+/** One of the three choices: the whole card is the link; a closed one is not a link. */
+function choice({ locked, href, titleKey, textKey }) {
+  const body = [h('h2', null, t(titleKey)), h('p', null, t(textKey))];
+  return locked
+    ? h('div', { class: 'card choice is-closed', 'aria-disabled': 'true' }, body,
+      h('span', { class: 'choice-end' }, badge(t('level.soon'), '', 'lock')))
+    : h('a', { class: 'card card-link choice', href }, body,
+      h('span', { class: 'choice-end' }, icon('arrowRight')));
+}
+
 export async function render({ params }) {
   const { f, n } = params;
   const { niv } = await levelInfo(f, n);
   currentTitle = label(niv.label);
   if (isLocked(niv)) return soonPage({ titleText: label(niv.label) });
   const chapters = await niveauChapters(f, niv);
-  const hasDevoirs = await loadResourcesCatalog().then((cat) => levelDevoirs(cat, f, n).length > 0).catch(() => false);
-  // A chapter with "locked": true is not offered: if every chapter is locked, the card stays closed.
-  const open = chapters.filter(({ chapter }) => !isLocked(chapter));
-  const train = open.length
-    ? h('a', { class: 'card card-lg card-link entry card-hero hero-card', href: `${niveauHref(f, n)}/entrainement` },
-      h('span', { class: 'icon-tile' }, icon('target')),
-      h('h2', null, t('level.trainTitle')),
-      h('p', null, t('level.trainText')),
-      h('span', { class: 'btn btn-primary' }, t('level.trainCta'), icon('arrowRight')))
-    : h('div', { class: 'card card-lg entry is-disabled', 'aria-disabled': 'true' },
-      h('span', { class: 'icon-tile' }, icon('target')),
-      h('h2', null, t('level.trainTitle')),
-      h('p', null, t('level.trainSoonText')),
-      badge(t('level.soon'), '', 'calendar'));
+  const devoirs = await loadResourcesCatalog().then((cat) => levelDevoirs(cat, f, n).length).catch(() => 0);
+  // A chapter with "locked": true is not offered: if every chapter is locked, the choice stays closed.
+  const openChapters = chapters.filter(({ chapter }) => !isLocked(chapter)).length;
   return h('div', { class: 'container stack-lg' },
     breadcrumb([{ label: t('common.home'), href: '#/' }, { label: label(niv.label) }]),
     h('div', null, h('h1', null, label(niv.label)), h('p', { class: 'muted' }, t('level.chooseMode'))),
-    h('div', { class: 'grid-2 home-entries' },
-      train,
-      hasDevoirs
-        ? h('a', { class: 'card card-lg card-link entry', href: `${niveauHref(f, n)}/devoir` },
-          h('span', { class: 'icon-tile accent' }, icon('eye')),
-          h('h2', null, t('level.devoirTitle')),
-          h('p', null, t('level.devoirText')),
-          h('span', { class: 'btn btn-outline' }, t('level.open'), icon('arrowRight')))
-        : isControleLocked(niv)
-        ? h('div', { class: 'card card-lg entry is-disabled', 'aria-disabled': 'true' },
-          h('span', { class: 'icon-tile accent' }, icon('lock')),
-          h('h2', null, t('level.examTitle')),
-          h('p', null, t('level.examSoonText')),
-          badge(t('level.soon'), '', 'lock'))
-        : h('a', { class: 'card card-lg card-link entry', href: `#/controle/${f}/${n}` },
-          h('span', { class: 'icon-tile accent' }, icon('lock')),
-          h('h2', null, t('level.examTitle'), ' ', badge(t('level.demo'), 'warning')),
-          h('p', null, t('level.examText')),
-          h('span', { class: 'btn btn-outline' }, t('level.examCta'), icon('arrowRight')))));
+    h('div', { class: 'choices' }, levelChoices({ f, n, niv, openChapters, devoirs }).map(choice)));
 }

@@ -4,6 +4,19 @@ Toutes les modifications notables du projet. Format : date — résumé.
 
 ## 2026-12-15
 
+### La page d'un niveau : trois choix
+
+**Entraînement de cours**, **Séries d'exercices**, **Devoir** : trois choix de même poids
+(sans dégradé ni pastille d'icône), empilés sur téléphone, en trois colonnes sur ordinateur.
+Un choix sans contenu affiche « Bientôt disponible » et n'est pas cliquable.
+
+- Nouvelle adresse `#/niveau/:f/:n/series` (`src/screens/series.js`). Les séries sont des
+  données : `"series"` sur le niveau dans `courses/catalog.json` (guide §3 ter). Aujourd'hui
+  `"locked": true` et aucune série.
+- `#/niveau/:f/:n/devoir` sans aucun devoir maison affiche « Bientôt disponible ».
+- La carte Contrôle n'est plus sur cette page ; `#/controle/:f/:n` existe toujours.
+- `sw.js` : CACHE_VERSION passe à `mcf-v24`.
+
 ### Le PDF de relecture contient enfin les leçons
 
 `tools/drafts_pdf.py` ne lisait que les fichiers `partie-*.json` et n'imprimait que les

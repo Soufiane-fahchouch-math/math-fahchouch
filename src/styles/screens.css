@@ -19,6 +19,15 @@
 .features span { display: inline-flex; gap: var(--space-2); align-items: center; }
 .features .icon { color: var(--accent-text); }
 
+/* ── Level page: three equal choices (stacked on a phone, three columns from 720px) ── */
+.choices { display: grid; gap: var(--space-4); }
+@media (min-width: 720px) { .choices { grid-template-columns: repeat(3, 1fr); } }
+.choice { display: flex; flex-direction: column; gap: var(--space-2); min-block-size: calc(var(--tap-lg) * 2); }
+.choice h2 { margin: 0; font-size: var(--text-lg); }
+.choice p { margin: 0; flex: 1; color: var(--text-muted); }
+.choice .choice-end { align-self: flex-end; color: var(--primary-text); }
+.choice.is-closed { background: var(--surface-2); border-style: dashed; box-shadow: none; cursor: not-allowed; }
+
 /* ── Auth forms ── */
 .auth { max-inline-size: 460px; margin-inline: auto; }
 .auth .card-lg { display: grid; gap: var(--space-4); }

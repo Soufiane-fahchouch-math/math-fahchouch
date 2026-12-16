@@ -71,6 +71,7 @@ export function validateCatalog(cat) {
       checkLabel(n.label, wn, errors);
       checkLocked(n, wn, errors);
       if (n.controleLocked !== undefined && typeof n.controleLocked !== 'boolean') errors.push(`${wn}: controleLocked doit être true ou false`);
+      checkSeries(n.series, `${wn}.series`, errors);
       // Il n'y a plus de semestre dans le site : un niveau liste tous ses chapitres.
       if (n.semestres !== undefined) errors.push(`${wn}: semestres n'existe plus (le niveau liste directement ses chapitres)`);
       const seenM = new Set();
@@ -84,6 +85,25 @@ export function validateCatalog(cat) {
     });
   });
   return errors;
+}
+
+/** "series" of a level: { locked?, items?: [{ id, chapter, title, file, correction? }] }, PDF paths relative to courses/. */
+function checkSeries(s, where, errors) {
+  if (s === undefined) return;
+  if (!isObj(s)) { errors.push(`${where}: doit être un objet`); return; }
+  checkLocked(s, where, errors);
+  if (s.items === undefined) return;
+  if (!Array.isArray(s.items)) { errors.push(`${where}: items doit être une liste`); return; }
+  const seen = new Set();
+  const isPdf = (x) => typeof x === 'string' && /^[a-z0-9_-]+(\/[a-z0-9_-]+)*\.pdf$/i.test(x);
+  s.items.forEach((it, i) => {
+    const w = `${where}.items[${i}]`;
+    checkIdUnique(it?.id, seen, w, errors);
+    checkLabel(it?.title, w, errors);
+    if (!nonEmpty(it?.chapter)) errors.push(`${w}: chapter manquant (id du chapitre)`);
+    if (!isPdf(it?.file)) errors.push(`${w}: file doit être un PDF, chemin relatif à courses/`);
+    if (it?.correction !== undefined && !isPdf(it.correction)) errors.push(`${w}: correction doit être un PDF, chemin relatif à courses/`);
+  });
 }
 
 function checkLocked(x, where, errors) {
@@ -122,6 +142,23 @@ export function listMatieres(cat) {
   return (cat.filieres || []).flatMap((f) => (f.niveaux || []).flatMap((n) => (n.matieres || []).map((m) => ({
     filiere: f, niveau: n, matiere: m, key: `${f.id}/${n.id}/${m.id}`,
   }))));
+}
+
+// ── level page: the three choices ───────────────────────────
+/** Series a student can open: none while the section is locked. */
+export const seriesItems = (niveau) => (isLocked(niveau?.series) ? [] : niveau?.series?.items ?? []);
+
+/**
+ * Entraînement de cours · Séries d'exercices · Devoir, always in this order.
+ * A choice with nothing to show is locked and has NO address.
+ */
+export function levelChoices({ f, n, niv, openChapters, devoirs }) {
+  const base = `#/niveau/${f}/${n}`;
+  return [
+    ['cours', openChapters, `${base}/entrainement`, 'level.trainTitle', 'level.trainText'],
+    ['series', seriesItems(niv).length, `${base}/series`, 'level.seriesTitle', 'level.seriesText'],
+    ['devoir', devoirs, `${base}/devoir`, 'level.devoirTitle', 'level.devoirText'],
+  ].map(([id, count, href, titleKey, textKey]) => ({ id, locked: !count, href: count ? href : null, titleKey, textKey }));
 }
 
 // ── matière index ───────────────────────────────────────────

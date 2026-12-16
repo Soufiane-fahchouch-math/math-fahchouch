@@ -40,7 +40,6 @@ describe('level « Devoir » card: Devoir maison / Devoir surveillé', () => {
     assert.ok(src('sw.js').includes("'src/screens/niveauDevoir.js'"), 'screen precached');
   });
   test('the level page links to the choice; the choice offers maison and surveillé', () => {
-    assert.ok(src('src/screens/niveau.js').includes('/devoir`'), 'Devoir card → #/niveau/:f/:n/devoir');
     const screen = src('src/screens/niveauDevoir.js');
     assert.ok(screen.includes("'maison'") && screen.includes("'surveille'"));
     assert.ok(screen.includes("t('level.dsSoon')"), 'Devoir surveillé shows « Bientôt »');
@@ -69,5 +68,35 @@ describe('visit counter is invisible and loads no third-party script', () => {
       assert.ok(!a.includes(bad), bad);
     }
     assert.ok(src('src/app.js').includes('startAnalytics(SETTINGS.analytics.goatcounter)'));
+  });
+});
+
+describe('level page: three equal choices', () => {
+  const src = (p) => readFileSync(join(root, p), 'utf8');
+  test('the screen draws levelChoices with no gradient card, icon tile or contrôle card', () => {
+    const s = src('src/screens/niveau.js');
+    const render = s.slice(s.indexOf('export async function render'));
+    assert.ok(render.includes('levelChoices('));
+    for (const bad of ['card-hero', 'icon-tile', '#/controle']) assert.ok(!render.includes(bad), bad);
+  });
+  test('series route exists, before the old semester redirects, and the screen is precached', () => {
+    const router = src('src/router.js');
+    const i = router.indexOf("path: '/niveau/:f/:n/series'");
+    assert.ok(i > 0 && i < router.indexOf("path: '/niveau/:f/:n/:s'"));
+    assert.ok(src('sw.js').includes("'src/screens/series.js'"));
+  });
+  test('typing the address of a closed section gives « Bientôt disponible »', () => {
+    assert.ok(src('src/screens/series.js').includes('soonPage('));
+    assert.ok(src('src/screens/niveauDevoir.js').includes('!levelDevoirs('));
+  });
+  test('the wording, in French and English', async () => {
+    const { default: fr } = await import('../src/i18n/locales/fr.js');
+    const { default: en } = await import('../src/i18n/locales/en.js');
+    assert.equal(fr.level.trainTitle, 'Entraînement de cours');
+    assert.equal(fr.level.trainText, 'Questions à choix multiples avec indice et correction détaillée. Sans code, sans compte.');
+    assert.equal(fr.level.seriesTitle, "Séries d'exercices");
+    assert.equal(fr.level.seriesText, 'Exercices à chercher et rédiger, avec corrections.');
+    assert.equal(fr.level.devoirText, 'Les devoirs maison du professeur.');
+    for (const k of ['seriesTitle', 'seriesText', 'seriesCorrection', 'seriesOpen']) assert.ok(fr.level[k] && en.level[k], k);
   });
 });

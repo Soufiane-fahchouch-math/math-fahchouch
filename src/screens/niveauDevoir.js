@@ -47,6 +47,9 @@ export async function render({ params }) {
   const crumbs = [{ label: t('common.home'), href: '#/' }, { label: label(niv.label), href: niveauHref(f, n) }];
 
   if (!kind) {
+    // Nothing to give yet: the same « Bientôt disponible » as the level page.
+    const none = await loadResourcesCatalog().then((cat) => !levelDevoirs(cat, f, n).length).catch(() => true);
+    if (none) { currentTitle = t('level.devoirTitle'); return soonPage({ titleText: currentTitle }); }
     currentTitle = t('level.devoirTitle');
     return h('div', { class: 'container stack-lg' },
       breadcrumb([...crumbs, { label: t('level.devoirTitle') }]),

@@ -1,5 +1,5 @@
 import { describe, test, assert } from './harness.js';
-import { validateCatalog, validateMatiereIndex, validateLesson, validateExercise, validateFiche, listMatieres, lessonStats, isLocked, isControleLocked, chaptersOfNiveau, approvedOnly, paraCount } from '../src/lib/courses.js';
+import { validateCatalog, validateMatiereIndex, validateLesson, validateExercise, validateFiche, listMatieres, lessonStats, isLocked, isControleLocked, chaptersOfNiveau, approvedOnly, paraCount, levelChoices, seriesItems } from '../src/lib/courses.js';
 
 const opt = (ids = 'abcdef') => ids.split('').map((id, i) => ({ id, text: `$${i + 1}$` }));
 const exercise = (over = {}) => ({ id: 'p1-q1', capacites: ['1bac.suites.c3'], difficulty: 'easy', question: 'Combien ?', options: opt(), answer: 'a', hint: 'Indice', correction: ['Étape'], ...over });
@@ -275,5 +275,43 @@ describe('courses: a draft is never published to students', () => {
     const l = approvedOnly(lesson([ex('q1', ok), ex('q2', dr), ex('q3', undefined)]));
     assert.deepEqual(l.paragraphs[0].exercises.map((e) => e.id), ['q1']);
     assert.equal(paraCount(l.paragraphs[1]), 0);
+  });
+});
+
+describe('level page: three choices', () => {
+  const niv = (series) => ({ id: '1bac', series });
+  const item = { id: 's1', chapter: 'ensembles-applications', title: { fr: 'Série 1' }, file: 'sm/1bac/maths/series/s1.pdf' };
+  const choices = (over = {}) => levelChoices({ f: 'sm', n: '1bac', niv: niv({ locked: true }), openChapters: 3, devoirs: 1, ...over });
+
+  test('always three, in order: cours, séries, devoir', () => {
+    assert.deepEqual(choices().map((c) => c.id), ['cours', 'series', 'devoir']);
+    assert.deepEqual(choices({ openChapters: 0, devoirs: 0 }).map((c) => c.id), ['cours', 'series', 'devoir']);
+  });
+  test('open choices keep the existing addresses', () => {
+    const [cours, , devoir] = choices();
+    assert.equal(cours.href, '#/niveau/sm/1bac/entrainement');
+    assert.equal(devoir.href, '#/niveau/sm/1bac/devoir');
+  });
+  test('a locked choice has no address at all', () => {
+    const all = choices({ openChapters: 0, devoirs: 0 });
+    assert.ok(all.every((c) => c.locked === true && c.href === null));
+  });
+  test('séries: removing the lock opens it once there is a series', () => {
+    const series = (s) => choices({ niv: niv(s) })[1];
+    assert.equal(series({ locked: true, items: [item] }).href, null, 'locked');
+    assert.equal(series({ items: [] }).href, null, 'unlocked but empty stays closed');
+    assert.equal(series(undefined).href, null, 'no section');
+    assert.equal(series({ items: [item] }).href, '#/niveau/sm/1bac/series');
+    assert.equal(seriesItems(niv({ locked: true, items: [item] })).length, 0, 'a locked section shows nothing');
+  });
+  test('validator: accepts the series section, refuses a malformed one', () => {
+    const cat = (series) => ({ schema: 'mcf-catalog/1', filieres: [{ id: 'sm', label: { fr: 'SM' }, niveaux: [{ id: '1bac', label: { fr: '1' }, series, matieres: [] }] }] });
+    assert.deepEqual(validateCatalog(cat({ locked: true })), []);
+    assert.deepEqual(validateCatalog(cat({ items: [item] })), []);
+    assert.deepEqual(validateCatalog(cat({ items: [{ ...item, correction: 'sm/1bac/maths/series/s1-c.pdf' }] })), []);
+    for (const bad of [[], { locked: 'yes' }, { items: {} }, { items: [{ ...item, chapter: '' }] }, { items: [{ ...item, title: {} }] },
+      { items: [{ ...item, file: '../secret.pdf' }] }, { items: [{ ...item, file: 'a.docx' }] }, { items: [item, item] }]) {
+      assert.ok(validateCatalog(cat(bad)).length > 0, JSON.stringify(bad));
+    }
   });
 });

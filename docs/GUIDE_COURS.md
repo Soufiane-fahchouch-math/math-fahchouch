@@ -57,12 +57,42 @@ Les **identifiants** (`id`) : minuscules, chiffres et tirets, sans accent (`suit
 - **Cadenas d'un chapitre** : `"locked": true` sur le chapitre dans son `index.json`.
   Le chapitre est listé avec un cadenas, ne s'ouvre pas, et **rien de son contenu n'est
   envoyé** (ni au site, ni à la recherche, ni au cache hors ligne).
-- **Carte Contrôle** : `"controleLocked": true` sur le **niveau** ferme seulement cette carte.
+- **Séries d'exercices** : `"series": { "locked": true }` sur le niveau (voir §3 ter).
+- **Contrôle** : la page du niveau n'a plus de carte Contrôle ; `"controleLocked": true` ferme
+  l'adresse de démonstration `#/controle/…`.
 - **Semestre d'un chapitre** : `"semestre": "s1"` reste **obligatoire** dans `index.json`,
   mais c'est une simple information pour vous : le site ne s'en sert pas pour ranger les
   chapitres. Pour changer l'ordre affiché, changez le `"number"` du chapitre.
 - Le **Contrôle** reste une démonstration (code `DEMO` affiché à l'écran). Jamais un vrai
   code dans le dépôt.
+
+## 3 ter. Ajouter une série d'exercices
+
+La page d'un niveau a trois choix : **Entraînement de cours**, **Séries d'exercices**,
+**Devoir**. Les séries sont fermées (« Bientôt disponible ») tant que vous n'avez rien ajouté.
+
+1. Mettez le PDF de l'énoncé (et, si vous voulez, celui de la correction) dans
+   `courses/sm/1bac/maths/series/`. Attention : tout ce qui est là est **public**.
+2. Dans `courses/catalog.json`, sur le niveau, remplacez `"series": { "locked": true }` par :
+
+```json
+"series": {
+  "items": [
+    {
+      "id": "serie-1-ensembles",
+      "chapter": "ensembles-applications",
+      "title": { "fr": "Série 1 — Les ensembles", "en": "Series 1 — Sets" },
+      "file": "sm/1bac/maths/series/serie-1-ensembles.pdf",
+      "correction": "sm/1bac/maths/series/serie-1-ensembles-correction.pdf"
+    }
+  ]
+}
+```
+
+- `chapter` = l'`id` du chapitre dans `index.json`. `correction` est facultatif : ne l'ajoutez
+  que le jour où les élèves peuvent la voir (le dépôt est public, il n'y a pas de date ici).
+- `"locked": true` (même avec des séries) referme la section ; une liste vide reste fermée.
+- Vérifiez : `node tools/validate-courses.mjs`.
 
 ## 4. Le fichier d'une leçon
 

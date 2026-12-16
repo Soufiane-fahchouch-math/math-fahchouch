@@ -1,7 +1,7 @@
 {
   "schema": "mcf-ressources/1",
   "locked": true,
-  "_note": "PDF documents and devoirs maison. One entry per resource. File in the repo (resources/files/...) OR a Google Drive link (url). PUBLIC: never put exam questions or exam answers here. Guide: docs/GUIDE_RESSOURCES.md. \"locked\": true = Ressources page closed (padlock + Bientôt disponible); remove it to open. Items with \"demo\": true are never shown to students. A non-demo devoir of a level makes the level page show a « Devoir » card (in place of Contrôle) → Devoir maison (its subject PDF, no date shown) / Devoir surveillé (empty for now), even while this page is locked.",
+  "_note": "PDF documents and devoirs maison. One entry per resource. File in the repo (resources/files/...) OR a Google Drive link (url). PUBLIC: never put exam questions or exam answers here. Guide: docs/GUIDE_RESSOURCES.md. \"locked\": true = Ressources page closed (padlock + Bientôt disponible); remove it to open. Items with \"demo\": true are never shown to students. A non-demo devoir of a level opens the « Devoir » choice of the level page (otherwise « Bientôt disponible ») → Devoir maison (its subject PDF, no date shown) / Devoir surveillé (empty for now), even while this page is locked.",
   "items": [
     {
       "id": "dm2-ensembles-applications",

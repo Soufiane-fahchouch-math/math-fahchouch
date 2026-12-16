@@ -11,7 +11,7 @@
 //    exam screens refuse to start without network.
 // Bump CACHE_VERSION when the list below changes (a test checks the list).
 // ─────────────────────────────────────────────────────────────
-const CACHE_VERSION = 'mcf-v23';
+const CACHE_VERSION = 'mcf-v24';
 const COURSES_CACHE = 'mcf-courses';
 const KATEX = 'vendor/katex/';   // copie locale, voir vendor/katex/README.md
 
@@ -74,6 +74,7 @@ const CORE = [
   'src/screens/niveau.js',
   'src/screens/niveauDevoir.js',
   'src/screens/entrainement.js',
+  'src/screens/series.js',
   'src/screens/soon.js',
   'src/screens/nationalExams.js',
   'src/screens/paper.js',

@@ -1,6 +1,6 @@
 {
   "schema": "mcf-catalog/1",
-  "_note": "Course catalogue: Filiere -> Niveau -> Matiere. To add a subject or a level, add an entry here and its index.json file. No code change. Guide: docs/GUIDE_COURS.md Lock a level with \"locked\": true (padlock, « Bientot disponible », not clickable); remove it to open. \"controleLocked\": true on a level closes only its Controle card. There is no semester in the site: a level lists all its entrainement chapters, in order.",
+  "_note": "Course catalogue: Filiere -> Niveau -> Matiere. To add a subject or a level, add an entry here and its index.json file. No code change. Guide: docs/GUIDE_COURS.md Lock a level with \"locked\": true (padlock, « Bientot disponible », not clickable); remove it to open. \"controleLocked\": true on a level closes only its Controle card. \"series\" = the exercise series of a level (\"locked\": true = Bientôt disponible). There is no semester in the site: a level lists all its entrainement chapters, in order.",
   "filieres": [
     {
       "id": "sm",
@@ -16,6 +16,7 @@
             "en": "1st year Bac — Mathematical Sciences"
           },
           "controleLocked": true,
+          "series": { "locked": true },
           "matieres": [
             {
               "id": "maths",
@@ -36,6 +37,7 @@
           },
           "locked": true,
           "controleLocked": true,
+          "series": { "locked": true },
           "matieres": [
             {
               "id": "maths",

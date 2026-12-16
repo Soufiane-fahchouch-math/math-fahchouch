@@ -82,6 +82,19 @@ export function validateCoursesTree(root = ROOT, programmeDir = PROGRAMME_DIR) {
       }
     }
   }
+  // Series d'exercices: the PDFs must exist and point at a real chapter.
+  for (const fil of catalog.filieres || []) for (const niv of fil.niveaux || []) {
+    const items = niv.series?.items;
+    if (!Array.isArray(items)) continue;
+    const chapterIds = new Set((niv.matieres || []).flatMap((m) => {
+      const p = join(root, m.index || '');
+      return existsSync(p) ? (readJson(p, errors)?.chapters || []).map((c) => c.id) : [];
+    }));
+    for (const it of items) {
+      if (it.chapter && !chapterIds.has(it.chapter)) errors.push(`catalog.json: série ${it.id}: chapitre inconnu « ${it.chapter} »`);
+      for (const file of [it.file, it.correction]) if (file && !existsSync(join(root, file))) errors.push(`courses/${file}: fichier PDF manquant (série ${it.id})`);
+    }
+  }
   // National exams catalogue (structure only; publishing rules enforced)
   const examCat = join(root, 'examens', 'catalog.json');
   if (existsSync(examCat)) {

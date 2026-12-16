@@ -33,6 +33,7 @@ const ROUTES = [
   // Devoir: choice Devoir maison / Devoir surveillé (before the old /:s redirects).
   { path: '/niveau/:f/:n/devoir', load: () => import('./screens/niveauDevoir.js') },
   { path: '/niveau/:f/:n/devoir/:kind', load: () => import('./screens/niveauDevoir.js') },
+  { path: '/niveau/:f/:n/series', load: () => import('./screens/series.js') },
   // Old addresses with a semester (#/niveau/sm/1bac/s1…), kept working for anyone
   // who bookmarked one: they lead to the same page without the semester.
   { path: '/niveau/:f/:n/:s/entrainement', redirect: ({ f, n }) => `/niveau/${f}/${n}/entrainement` },
