@@ -11,7 +11,7 @@
 //    exam screens refuse to start without network.
 // Bump CACHE_VERSION when the list below changes (a test checks the list).
 // ─────────────────────────────────────────────────────────────
-const CACHE_VERSION = 'mcf-v24';
+const CACHE_VERSION = 'mcf-v25';
 const COURSES_CACHE = 'mcf-courses';
 const KATEX = 'vendor/katex/';   // copie locale, voir vendor/katex/README.md
 

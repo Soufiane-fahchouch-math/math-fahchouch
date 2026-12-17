@@ -15,7 +15,7 @@ Read `SPEC.md` first (the master brief). It holds every product, design and secu
 - The repo is PUBLIC: never commit **exam** questions, answers, student data, `service_role` key, DB password or `.env`. Only the public **practice bank** (SPEC 6c) may live in the repo. Only the public `anon` key in front-end code.
 - Grade on the server; never send the answer key to the browser during an exam. RLS on every table, with tests.
 - Server time is the source of truth; client timer/leave-tab are UX only.
-- Mobile-first design, light + dark mode, accessible, KaTeX for math.
+- Mobile-first design, light + dark mode, accessible, KaTeX for math. Look = « cahier de maths » (SPEC §6): only the tokens of `src/styles/tokens.css`, no gradient, no emoji, no hard-coded colour, serif headings, lists as numbered lines (`.lines` / `.toc-list`).
 - **i18n from day one**: French default, English selectable, all texts in locale files, RTL-ready layout. Exam content language is set per exam.
 - The site must stay easy to modify and extend for years: modular code, versioned SQL migrations, tests, `CHANGELOG.md`, and keep `SPEC.md` and this file updated whenever something changes.
 - **Difficulty of QCM must be real** (teacher's order, 2026-12-17): when a course becomes QCM, `easy` and `medium` are done well, but `hard` must be genuinely hard: several steps, a trap or a combination of capacités, never an easy question relabelled. Check each `hard` question is harder than the `medium` ones of the same sous-partie, and still inside the Tawjihat programme.

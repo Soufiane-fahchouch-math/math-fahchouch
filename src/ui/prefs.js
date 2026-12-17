@@ -23,7 +23,7 @@ export function applyTheme(theme = getPref('theme', 'auto')) {
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
     const dark = theme === 'dark' || (theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
-    meta.setAttribute('content', dark ? '#0c0f1f' : '#4338ca');
+    meta.setAttribute('content', dark ? '#131821' : '#f8f4ea');
   }
 }
 

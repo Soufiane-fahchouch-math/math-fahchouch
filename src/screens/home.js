@@ -8,7 +8,7 @@ import { t } from '../i18n/i18n.js';
 import { loadCatalog } from '../courses/repo.js';
 import { isLocked } from '../lib/courses.js';
 import { label } from './courses.js';
-import { lockableCard } from './niveau.js';
+import { levelLine } from './niveau.js';
 import { SETTINGS } from '../config/settings.js';
 
 export function title() { return ''; }
@@ -37,7 +37,7 @@ export async function render() {
     teacherBar(),
     h('section', { class: 'stack' },
       h('h1', null, t('home.chooseLevel')),
-      h('div', { class: 'grid-2 home-entries' }, levels.map(({ fil, niv }, i) => lockableCard({
-        locked: isLocked(niv), href: `#/niveau/${fil.id}/${niv.id}`, iconName: 'school', titleText: label(niv.label), text: t('home.levelText'), hero: i === 0,
-      })))));
+      h('ol', { class: 'lines' }, levels.map(({ fil, niv }, i) => h('li', null, levelLine({
+        locked: isLocked(niv), href: `#/niveau/${fil.id}/${niv.id}`, num: String(i + 1), titleText: label(niv.label), text: t('home.levelText'),
+      }))))));
 }

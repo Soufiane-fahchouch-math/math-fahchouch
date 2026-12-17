@@ -6,7 +6,7 @@
 import { h } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { t } from '../i18n/i18n.js';
-import { badge, notice, emptyState } from '../ui/components.js';
+import { notice, emptyState } from '../ui/components.js';
 import { isLocked } from '../lib/courses.js';
 import { breadcrumb, label } from './courses.js';
 import { levelInfo, niveauChapters, niveauHref } from './niveau.js';
@@ -33,16 +33,16 @@ export async function render({ params }) {
     h('div', null, h('h1', null, t('training.title')), h('p', { class: 'muted' }, label(niv.label))),
     notice(t('training.intro'), 'info', 'target'),
     chapters.length
-      ? h('div', { class: 'stack' }, chapters.map(({ matiere, chapter }) => (isLocked(chapter)
+      ? h('ol', { class: 'toc-list' }, chapters.map(({ matiere, chapter }) => h('li', null, isLocked(chapter)
         // Locked chapter: a padlock and « Bientôt disponible », no link, nothing to open.
-        ? h('div', { class: 'card course-card is-disabled', 'aria-disabled': 'true' },
-          h('span', { class: 'icon-tile' }, icon('lock')),
-          h('div', { class: 'grow' }, h('h3', null, label(chapter.title)), h('p', { class: 'muted' }, label(matiere.label), ' · ', t('level.chapterLocked'))),
-          badge(t('level.soon'), '', 'lock'))
-        : h('a', { class: 'card card-link course-card', href: `#/entrainement/${f}/${n}/${matiere.id}/${chapter.id}` },
-          h('span', { class: 'icon-tile' }, String(chapter.number)),
-          h('div', { class: 'grow' }, h('h3', null, label(chapter.title)), h('p', { class: 'muted' }, label(matiere.label), ' · ', t('training.parts', { count: (chapter.lessons || []).length }))),
-          icon('arrowRight')))))
+        ? h('div', { class: 'toc-item is-closed', 'aria-disabled': 'true' },
+          h('span', { class: 'toc-n' }, String(chapter.number)),
+          h('span', { class: 'toc-t' }, label(chapter.title)), h('span', { class: 'toc-dots' }),
+          h('span', { class: 'toc-p' }, icon('lock'), t('level.soon')))
+        : h('a', { class: 'toc-item', href: `#/entrainement/${f}/${n}/${matiere.id}/${chapter.id}` },
+          h('span', { class: 'toc-n' }, String(chapter.number)),
+          h('span', { class: 'toc-t' }, label(chapter.title)), h('span', { class: 'toc-dots' }),
+          h('span', { class: 'toc-p' }, t('training.parts', { count: (chapter.lessons || []).length }))))))
       : emptyState(t('training.soon'), 'calendar'),
     devoirs.length ? h('a', { class: 'card card-link course-card', href: '#/devoirs' },
       h('span', { class: 'icon-tile accent' }, icon('calendar')),

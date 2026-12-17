@@ -9,7 +9,6 @@
 import { h } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { t } from '../i18n/i18n.js';
-import { badge } from '../ui/components.js';
 import { loadCatalog, loadMatiere } from '../courses/repo.js';
 import { isLocked, chaptersOfNiveau, levelChoices } from '../lib/courses.js';
 import { breadcrumb, label } from './courses.js';
@@ -40,31 +39,16 @@ export async function niveauChapters(f, niv) {
   return lists.flat();
 }
 
-/** A card that opens (link) or, when locked, a padlocked non-clickable block. */
-export function lockableCard({ locked, href, iconName, titleText, text, hero = false }) {
-  if (locked) {
-    return h('div', { class: 'card card-lg entry is-disabled is-locked', 'aria-disabled': 'true' },
-      h('span', { class: 'icon-tile' }, icon('lock')),
-      h('h2', null, titleText),
-      h('p', null, t('level.lockedText')),
-      badge(t('level.soon'), '', 'lock'));
-  }
-  return h('a', { class: ['card card-lg card-link entry', hero && 'card-hero hero-card'], href },
-    h('span', { class: 'icon-tile' }, icon(iconName)),
-    h('h2', null, titleText),
-    text ? h('p', null, text) : null,
-    h('span', { class: ['btn', hero ? 'btn-primary' : 'btn-outline'] }, t('level.open'), icon('arrowRight')));
+/** One numbered line of a list (home levels, level choices): a link, or when closed a
+ *  non-clickable line with a padlock and « Bientôt disponible ». Drawn as « cahier » lines. */
+export function levelLine({ locked, href, num, titleText, text }) {
+  const body = [h('span', { class: 'line-num' }, num), h('span', { class: 'line-title' }, titleText), text ? h('span', { class: 'line-text' }, text) : null];
+  return locked
+    ? h('div', { class: 'line is-closed', 'aria-disabled': 'true' }, body, h('span', { class: 'line-end' }, icon('lock'), t('level.soon')))
+    : h('a', { class: 'line', href }, body, h('span', { class: 'line-end' }, t('level.open'), ' ', icon('arrowRight')));
 }
 
-/** One of the three choices: the whole card is the link; a closed one is not a link. */
-function choice({ locked, href, titleKey, textKey }) {
-  const body = [h('h2', null, t(titleKey)), h('p', null, t(textKey))];
-  return locked
-    ? h('div', { class: 'card choice is-closed', 'aria-disabled': 'true' }, body,
-      h('span', { class: 'choice-end' }, badge(t('level.soon'), '', 'lock')))
-    : h('a', { class: 'card card-link choice', href }, body,
-      h('span', { class: 'choice-end' }, icon('arrowRight')));
-}
+const ROMAN = ['I', 'II', 'III'];
 
 export async function render({ params }) {
   const { f, n } = params;
@@ -78,5 +62,6 @@ export async function render({ params }) {
   return h('div', { class: 'container stack-lg' },
     breadcrumb([{ label: t('common.home'), href: '#/' }, { label: label(niv.label) }]),
     h('div', null, h('h1', null, label(niv.label)), h('p', { class: 'muted' }, t('level.chooseMode'))),
-    h('div', { class: 'choices' }, levelChoices({ f, n, niv, openChapters, devoirs }).map(choice)));
+    h('ol', { class: 'lines' }, levelChoices({ f, n, niv, openChapters, devoirs }).map((c, i) => h('li', null, levelLine({
+      locked: c.locked, href: c.href, num: ROMAN[i], titleText: t(c.titleKey), text: t(c.textKey) })))));
 }

@@ -32,7 +32,7 @@ function panel(theme) {
       button('Grand', { variant: 'primary', size: 'lg' }), button('Petit', { size: 'sm' }))),
     section(t('styleguide.cards'), h('div', { class: 'grid-2' },
       card([h('p', null, 'Carte standard.')], { title: 'Titre', titleIcon: 'book' }),
-      h('div', { class: 'card card-hero' }, h('b', null, 'Carte héro'), h('p', null, 'Dégradé indigo → violet.')))),
+      h('div', { class: 'card card-hero' }, h('b', null, 'Carte héro'), h('p', null, 'Bloc d\'encre, texte couleur papier.')))),
     section(t('styleguide.inputs'), h('div', { class: 'stack' },
       field({ label: t('login.classCode'), hint: t('login.classCodeHint') }), err,
       field({ label: t('public.difficulty'), options: [{ value: 'e', label: t('difficulty.easy') }, { value: 'm', label: t('difficulty.medium') }] }))),

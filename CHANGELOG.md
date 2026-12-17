@@ -2,6 +2,21 @@
 
 Toutes les modifications notables du projet. Format : date — résumé.
 
+## 2026-12-17
+
+### Nouveau design : « cahier de maths »
+
+Sur ordre du professeur, tout le site change de look : papier quadrillé, encre bleu-noir,
+stylo bleu, marge rouge, titres en empattement (polices du système, rien à télécharger).
+Plus de dégradé violet, plus de verre dépoli, plus de pastilles d'icônes colorées.
+Les cartes deviennent des lignes numérotées (niveaux, trois choix du niveau) et une table
+des matières à points de conduite (chapitres). Clair et sombre (tableau noir).
+
+- Tout passe par `src/styles/tokens.css` (les noms `--grad-*` restent, en couleurs unies).
+- Classes nouvelles : `.lines` / `.line` (`levelLine()` dans `src/screens/niveau.js`) et `.toc-list` / `.toc-item`.
+- Couleur de la barre du navigateur et du manifeste : papier. Les icônes PNG de l'application installée gardent l'ancienne couleur (à refaire).
+- `sw.js` : CACHE_VERSION passe à `mcf-v25`.
+
 ## 2026-12-15
 
 ### La page d'un niveau : trois choix

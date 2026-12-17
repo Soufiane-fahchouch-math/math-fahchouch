@@ -45,7 +45,7 @@ Constraints: 100% free (GitHub Pages + Supabase free plan, no credit card, no pa
 
 ## 6. Design (the site must look excellent)
 - Style: **modern and colorful**: soft gradients, rounded cards, clear icons, generous spacing, smooth but light animations. Not childish; teenagers and parents should find it trustworthy.
-- Colors: primary **indigo→violet-blue gradient**, **teal accent**; semantic green (correct), red (wrong), amber (warning/unanswered). Verify contrast (WCAG AA).
+- **Design « cahier de maths » (decision 2026-12-17, replaces the indigo gradient)**: squared paper background, ink blue-black text, blue pen for links and selection, red margin colour for numerals and markers, serif headings (system fonts only, no web font), square-ish corners (2–4 px), hard offset shadows, no gradient, no glass, no emoji, no coloured icon tiles. Lists (home levels, level choices, chapters) are numbered lines / a table of contents with dotted leaders, not cards. Semantic green (correct), red (wrong), amber (warning). Verify contrast (WCAG AA). All values live in `src/styles/tokens.css`.
 - **Light and dark modes**, following the phone/system setting.
 - Typography: a clean modern sans-serif with excellent legibility; math always crisp via KaTeX.
 - **Mobile-first**, fully usable on phones; teacher dashboard optimised for **computer**, usable on phone.

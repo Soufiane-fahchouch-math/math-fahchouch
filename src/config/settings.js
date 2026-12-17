@@ -14,8 +14,8 @@ export const SETTINGS = Object.freeze({
     shortName: 'Math Contrôle',
     /** The header shows the name split on " · " with a coloured dot. */
     separator: ' · ',
-    themeColor: '#4338ca',
-    backgroundColor: '#f5f6fb',
+    themeColor: '#f8f4ea',
+    backgroundColor: '#f8f4ea',
     /** Author shown on the home page (small card) and in the footer. */
     author: Object.freeze({
       name: 'Soufiane Fahchouch',

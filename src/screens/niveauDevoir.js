@@ -11,7 +11,7 @@ import { emptyState } from '../ui/components.js';
 import { levelDevoirs } from '../lib/resources.js';
 import { loadResourcesCatalog } from './resources.js';
 import { breadcrumb, label } from './courses.js';
-import { levelInfo, niveauHref } from './niveau.js';
+import { levelInfo, niveauHref, levelLine } from './niveau.js';
 import { soonPage } from './soon.js';
 import { isLocked } from '../lib/courses.js';
 
@@ -22,12 +22,8 @@ export function title() { return currentTitle; }
 
 const devoirHref = (f, n, kind) => `${niveauHref(f, n)}/devoir${kind ? `/${kind}` : ''}`;
 
-function choiceCard(href, iconName, titleText, text) {
-  return h('a', { class: 'card card-lg card-link entry', href },
-    h('span', { class: 'icon-tile accent' }, icon(iconName)),
-    h('h2', null, titleText),
-    h('p', null, text),
-    h('span', { class: 'btn btn-outline' }, t('level.open'), icon('arrowRight')));
+function choiceCard(href, num, titleText, text) {
+  return levelLine({ locked: false, href, num, titleText, text });
 }
 
 function dmCard(d) {
@@ -54,9 +50,9 @@ export async function render({ params }) {
     return h('div', { class: 'container stack-lg' },
       breadcrumb([...crumbs, { label: t('level.devoirTitle') }]),
       h('div', null, h('h1', null, t('level.devoirTitle')), h('p', { class: 'muted' }, t('level.devoirChoose'))),
-      h('div', { class: 'grid-2 home-entries' },
-        choiceCard(devoirHref(f, n, 'maison'), 'eye', t('level.dmTitle'), t('level.dmText')),
-        choiceCard(devoirHref(f, n, 'surveille'), 'calendar', t('level.dsTitle'), t('level.dsText'))));
+      h('ol', { class: 'lines' },
+        h('li', null, choiceCard(devoirHref(f, n, 'maison'), 'I', t('level.dmTitle'), t('level.dmText'))),
+        h('li', null, choiceCard(devoirHref(f, n, 'surveille'), 'II', t('level.dsTitle'), t('level.dsText')))));
   }
 
   const isDm = kind === 'maison';
