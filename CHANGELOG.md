@@ -2,6 +2,10 @@
 
 Toutes les modifications notables du projet. Format : date — résumé.
 
+## 2026-12-19
+
+- **Séries d'exercices ouvertes pour la 1ère Bac SM** : un PDF du professeur sous « Ensembles et applications » (série corrigée, 12 exercices avec corrections ; la série générale a été retirée le jour même). Fichiers dans `courses/sm/1bac/maths/series/`, entrées dans `courses/catalog.json` (aucun changement de code). Décision du professeur : les PDF sont publics, correction comprise. Maths des deux PDF vérifiées (aucune erreur trouvée).
+
 ## 2026-12-17
 
 ### Nouveau design : « cahier de maths »

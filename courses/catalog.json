@@ -16,7 +16,16 @@
             "en": "1st year Bac — Mathematical Sciences"
           },
           "controleLocked": true,
-          "series": { "locked": true },
+          "series": {
+            "items": [
+              {
+                "id": "applications-serie-corrigee",
+                "chapter": "ensembles-applications",
+                "title": { "fr": "Les applications : série corrigée (12 exercices)", "en": "Applications: worked series (12 exercises)" },
+                "file": "sm/1bac/maths/series/applications-serie-corrigee.pdf"
+              }
+            ]
+          },
           "matieres": [
             {
               "id": "maths",
