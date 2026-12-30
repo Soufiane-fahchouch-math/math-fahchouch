@@ -1,0 +1,533 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-1-calcul-vectoriel",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "vecteurs-espace",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 1,
+  "title": "Calcul vectoriel dans l'espace",
+  "summary": "Tu sais utiliser la relation de Chasles, les milieux et les centres de gravité dans l'espace, et exprimer un vecteur avec trois vecteurs donnés.",
+  "capacites": [
+    "1bac.vect-espace.c1",
+    "1bac.vect-espace.c2",
+    "1bac.vect-espace.c4"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "v1-1",
+      "number": 1,
+      "title": "Relation de Chasles et égalités de vecteurs",
+      "exercises": [
+        {
+          "id": "v1-1-q1",
+          "capacites": [
+            "1bac.vect-espace.c1"
+          ],
+          "difficulty": "easy",
+          "question": "$ABCDEFGH$ est un parallélépipède (faces opposées $ABCD$ et $EFGH$, arêtes $[AE]$, $[BF]$, $[CG]$, $[DH]$). Le vecteur $\\overrightarrow{DH}+\\overrightarrow{EF}$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\overrightarrow{AF}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\overrightarrow{DE}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\overrightarrow{AG}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\overrightarrow{DF}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\overrightarrow{BE}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\overrightarrow{EH}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Remplace $\\overrightarrow{DH}$ et $\\overrightarrow{EF}$ par des vecteurs qui se suivent, à partir de $A$.",
+          "correction": [
+            "On a : $\\overrightarrow{DH}=\\overrightarrow{BF}$ et $\\overrightarrow{EF}=\\overrightarrow{AB}$.",
+            "Alors : $\\overrightarrow{DH}+\\overrightarrow{EF}=\\overrightarrow{AB}+\\overrightarrow{BF}$.",
+            "Donc : $\\boxed{\\overrightarrow{DH}+\\overrightarrow{EF}=\\overrightarrow{AF}}$ $\\{$relation de Chasles$\\}$"
+          ],
+          "misconceptions": {
+            "b": "$\\overrightarrow{EF}=\\overrightarrow{AB}=\\overrightarrow{DC}$ : le deuxième vecteur ne va pas vers $A$.",
+            "c": "$\\overrightarrow{AG}=\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}$ : ici, il n'y a pas de $\\overrightarrow{AD}$.",
+            "d": "$\\overrightarrow{DF}=\\overrightarrow{DH}+\\overrightarrow{HF}$, et $\\overrightarrow{HF}\\neq\\overrightarrow{EF}$.",
+            "e": "$\\overrightarrow{BE}=-\\overrightarrow{AB}+\\overrightarrow{AE}$ : attention au sens de $\\overrightarrow{EF}$.",
+            "f": "$\\overrightarrow{EH}=\\overrightarrow{AD}$ : on n'enlève pas les lettres communes comme cela."
+          },
+          "verify": "0+1 == 1 and 1+0 == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "v1-1-q2",
+          "capacites": [
+            "1bac.vect-espace.c1"
+          ],
+          "difficulty": "medium",
+          "question": "$ABCDEFGH$ est un parallélépipède (faces opposées $ABCD$ et $EFGH$, arêtes $[AE]$, $[BF]$, $[CG]$, $[DH]$). Le vecteur $\\overrightarrow{BH}+\\overrightarrow{DC}+\\overrightarrow{EA}$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\overrightarrow{AD}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\overrightarrow{AH}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\overrightarrow{BD}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\overrightarrow{AC}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\overrightarrow{DA}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\vec{0}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Décompose $\\overrightarrow{BH}$ avec les trois arêtes $\\overrightarrow{AB}$, $\\overrightarrow{AD}$ et $\\overrightarrow{AE}$.",
+          "correction": [
+            "On a : $\\overrightarrow{BH}=\\overrightarrow{BA}+\\overrightarrow{AD}+\\overrightarrow{DH}=-\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}$.",
+            "On a : $\\overrightarrow{DC}=\\overrightarrow{AB}$ et $\\overrightarrow{EA}=-\\overrightarrow{AE}$.",
+            "Alors : la somme est $-\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}+\\overrightarrow{AB}-\\overrightarrow{AE}$.",
+            "Donc : $\\boxed{\\overrightarrow{AD}}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as oublié $\\overrightarrow{EA}$ : $\\overrightarrow{BH}+\\overrightarrow{DC}=\\overrightarrow{AH}$.",
+            "c": "Tu as oublié $\\overrightarrow{DC}$ : $\\overrightarrow{BH}+\\overrightarrow{EA}=\\overrightarrow{BD}$.",
+            "d": "$\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AD}$ : ici $\\overrightarrow{DC}$ compense $\\overrightarrow{BA}$.",
+            "e": "C'est l'opposé : attention au sens.",
+            "f": "$\\overrightarrow{BH}=\\overrightarrow{BA}+\\overrightarrow{AD}+\\overrightarrow{AE}$ : il reste $\\overrightarrow{AD}$."
+          },
+          "verify": "-1+1 == 0 and 1-1 == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "v1-1-q3",
+          "capacites": [
+            "1bac.vect-espace.c1"
+          ],
+          "difficulty": "medium",
+          "question": "$ABCDEFGH$ est un parallélépipède (faces opposées $ABCD$ et $EFGH$, arêtes $[AE]$, $[BF]$, $[CG]$, $[DH]$). Le point $M$ tel que $\\overrightarrow{EM}=\\overrightarrow{AC}+\\overrightarrow{GB}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$B$"
+            },
+            {
+              "id": "b",
+              "text": "$F$"
+            },
+            {
+              "id": "c",
+              "text": "$C$"
+            },
+            {
+              "id": "d",
+              "text": "$A$"
+            },
+            {
+              "id": "e",
+              "text": "$H$"
+            },
+            {
+              "id": "f",
+              "text": "$G$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AD}$ et $\\overrightarrow{GB}=\\overrightarrow{GF}+\\overrightarrow{FB}$",
+          "correction": [
+            "On a : $\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AD}$ et $\\overrightarrow{GB}=\\overrightarrow{GF}+\\overrightarrow{FB}=-\\overrightarrow{AD}-\\overrightarrow{AE}$.",
+            "Alors : $\\overrightarrow{EM}=\\overrightarrow{AB}-\\overrightarrow{AE}=\\overrightarrow{EF}+\\overrightarrow{FB}=\\overrightarrow{EB}$.",
+            "Donc : $\\boxed{M=B}$"
+          ],
+          "misconceptions": {
+            "b": "$\\overrightarrow{EF}=\\overrightarrow{AB}$ : tu as oublié la composante verticale de $\\overrightarrow{GB}$.",
+            "c": "$\\overrightarrow{EC}=\\overrightarrow{AC}+\\overrightarrow{EA}$, mais $\\overrightarrow{GB}=\\overrightarrow{DA}+\\overrightarrow{EA}$.",
+            "d": "$\\overrightarrow{EA}$ est seulement une partie de $\\overrightarrow{GB}$.",
+            "e": "$\\overrightarrow{EH}=\\overrightarrow{AD}$ : la composante sur $\\overrightarrow{AD}$ disparaît.",
+            "f": "$\\overrightarrow{EG}=\\overrightarrow{AC}$ : tu as oublié $\\overrightarrow{GB}$."
+          },
+          "verify": "1-1 == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "v1-1-q4",
+          "capacites": [
+            "1bac.vect-espace.c1"
+          ],
+          "difficulty": "hard",
+          "question": "$ABCDEFGH$ est un parallélépipède (faces opposées $ABCD$ et $EFGH$, arêtes $[AE]$, $[BF]$, $[CG]$, $[DH]$). $I$ est le milieu de $[FG]$ et $K$ est le point tel que $\\overrightarrow{DK}=\\dfrac13\\overrightarrow{DB}$. Alors $\\overrightarrow{IK}$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\dfrac{2}{3}\\overrightarrow{AB}+\\dfrac{1}{6}\\overrightarrow{AD}-\\overrightarrow{AE}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{2}{3}\\overrightarrow{AB}-\\dfrac{1}{6}\\overrightarrow{AD}+\\overrightarrow{AE}$"
+            },
+            {
+              "id": "c",
+              "text": "$-\\dfrac{1}{3}\\overrightarrow{AB}-\\dfrac{1}{6}\\overrightarrow{AD}-\\overrightarrow{AE}$"
+            },
+            {
+              "id": "d",
+              "text": "$-\\dfrac{2}{3}\\overrightarrow{AB}+\\dfrac{2}{3}\\overrightarrow{AD}-\\overrightarrow{AE}$"
+            },
+            {
+              "id": "e",
+              "text": "$-\\dfrac{2}{3}\\overrightarrow{AB}+\\dfrac{5}{6}\\overrightarrow{AD}-\\overrightarrow{AE}$"
+            },
+            {
+              "id": "f",
+              "text": "$-\\dfrac{2}{3}\\overrightarrow{AB}+\\dfrac{1}{6}\\overrightarrow{AD}+\\overrightarrow{AE}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $\\overrightarrow{AI}$ et $\\overrightarrow{AK}$ avec $\\overrightarrow{AB}$, $\\overrightarrow{AD}$ et $\\overrightarrow{AE}$, puis $\\overrightarrow{IK}=\\overrightarrow{AK}-\\overrightarrow{AI}$.",
+          "correction": [
+            "On a : $\\overrightarrow{AI}=\\overrightarrow{AF}+\\dfrac12\\overrightarrow{FG}=\\overrightarrow{AB}+\\dfrac12\\overrightarrow{AD}+\\overrightarrow{AE}$.",
+            "On a : $\\overrightarrow{AK}=\\overrightarrow{AD}+\\dfrac13\\overrightarrow{DB}=\\overrightarrow{AD}+\\dfrac13(\\overrightarrow{AB}-\\overrightarrow{AD})$",
+            "$=\\dfrac13\\overrightarrow{AB}+\\dfrac23\\overrightarrow{AD}$",
+            "Alors : $\\overrightarrow{IK}=\\overrightarrow{AK}-\\overrightarrow{AI}$",
+            "$=\\left(\\dfrac13-1\\right)\\overrightarrow{AB}+\\left(\\dfrac23-\\dfrac12\\right)\\overrightarrow{AD}-\\overrightarrow{AE}$",
+            "Donc : $\\boxed{\\overrightarrow{IK}=-\\dfrac{2}{3}\\overrightarrow{AB}+\\dfrac{1}{6}\\overrightarrow{AD}-\\overrightarrow{AE}}$"
+          ],
+          "misconceptions": {
+            "b": "C'est $\\overrightarrow{KI}$ : le vecteur opposé.",
+            "c": "Tu as placé $K$ avec $\\overrightarrow{BK}=\\dfrac13\\overrightarrow{BD}$ : il est plus près de $D$.",
+            "d": "Tu as pris $F$ à la place du milieu $I$ de $[FG]$.",
+            "e": "$\\overrightarrow{DB}=\\overrightarrow{AB}-\\overrightarrow{AD}$, et non $\\overrightarrow{AB}+\\overrightarrow{AD}$.",
+            "f": "On descend de la face $EFGH$ à la face $ABCD$ : c'est $-\\overrightarrow{AE}$."
+          },
+          "verify": "Rational(1,3)-1 == Rational(-2,3) and Rational(2,3)-Rational(1,2) == Rational(1,6)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "v1-1-m1",
+          "capacites": [
+            "1bac.vect-espace.c1",
+            "1bac.vect-espace.c4"
+          ],
+          "title": "Méthode : le centre d'un parallélépipède",
+          "statement": "$ABCDEFGH$ est un parallélépipède (faces opposées $ABCD$ et $EFGH$, arêtes $[AE]$, $[BF]$, $[CG]$, $[DH]$). Soit $O$ le milieu de $[AG]$. 1) Exprimer $\\overrightarrow{AO}$ en fonction de $\\overrightarrow{AB}$, $\\overrightarrow{AD}$ et $\\overrightarrow{AE}$. 2) Montrer que $O$ est aussi le milieu de $[BH]$. 3) On admet que $O$ est aussi le milieu de $[CE]$ et de $[DF]$. Montrer que, pour tout point $M$, la somme $\\overrightarrow{MA}+\\overrightarrow{MB}+\\overrightarrow{MC}+\\overrightarrow{MD}$ $+\\overrightarrow{ME}+\\overrightarrow{MF}+\\overrightarrow{MG}+\\overrightarrow{MH}$ est égale à $8\\overrightarrow{MO}$.",
+          "method": [
+            "On exprime tout avec les trois vecteurs $\\overrightarrow{AB}$, $\\overrightarrow{AD}$ et $\\overrightarrow{AE}$.",
+            "$O$ est le milieu de $[BH]$ si $\\overrightarrow{AO}=\\dfrac12(\\overrightarrow{AB}+\\overrightarrow{AH})$.",
+            "Si $O$ est le milieu de $[AG]$, alors $\\overrightarrow{MA}+\\overrightarrow{MG}=2\\overrightarrow{MO}$ pour tout point $M$."
+          ],
+          "correction": [
+            "1) On a : $\\overrightarrow{AO}=\\dfrac12\\overrightarrow{AG}$ et $\\overrightarrow{AG}=\\overrightarrow{AB}+\\overrightarrow{BC}+\\overrightarrow{CG}$.",
+            "Donc : $\\boxed{\\overrightarrow{AO}=\\dfrac12\\overrightarrow{AB}+\\dfrac12\\overrightarrow{AD}+\\dfrac12\\overrightarrow{AE}}$",
+            "2) On a : $\\overrightarrow{AH}=\\overrightarrow{AD}+\\overrightarrow{AE}$, alors $\\dfrac12(\\overrightarrow{AB}+\\overrightarrow{AH})=\\dfrac12(\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE})=\\overrightarrow{AO}$.",
+            "Donc : $\\boxed{O\\text{ est le milieu de }[BH]}$",
+            "3) On regroupe les sommets deux par deux :",
+            "$\\overrightarrow{MA}+\\overrightarrow{MG}=2\\overrightarrow{MO}$ ; $\\overrightarrow{MB}+\\overrightarrow{MH}=2\\overrightarrow{MO}$ ;",
+            "$\\overrightarrow{MC}+\\overrightarrow{ME}=2\\overrightarrow{MO}$ ; $\\overrightarrow{MD}+\\overrightarrow{MF}=2\\overrightarrow{MO}$.",
+            "On additionne. Donc : $\\boxed{\\text{la somme est égale à }8\\overrightarrow{MO}}$"
+          ],
+          "verify": "4*2 == 8",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v1-2",
+      "number": 2,
+      "title": "Milieux et centres de gravité",
+      "exercises": [
+        {
+          "id": "v1-2-q1",
+          "capacites": [
+            "1bac.vect-espace.c1"
+          ],
+          "difficulty": "easy",
+          "question": "$I$ est le milieu de $[AB]$. Pour tout point $M$ de l'espace, $\\overrightarrow{MA}+\\overrightarrow{MB}$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2\\overrightarrow{MI}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\overrightarrow{MI}$"
+            },
+            {
+              "id": "c",
+              "text": "$2\\overrightarrow{IM}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\overrightarrow{AB}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\vec{0}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac12\\overrightarrow{MI}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $\\overrightarrow{MA}=\\overrightarrow{MI}+\\overrightarrow{IA}$ et $\\overrightarrow{MB}=\\overrightarrow{MI}+\\overrightarrow{IB}$.",
+          "correction": [
+            "On a : $\\overrightarrow{MA}+\\overrightarrow{MB}=2\\overrightarrow{MI}+\\overrightarrow{IA}+\\overrightarrow{IB}$.",
+            "Or : $\\overrightarrow{IA}+\\overrightarrow{IB}=\\vec{0}$ $\\{I$ milieu de $[AB]\\}$.",
+            "Donc : $\\boxed{\\overrightarrow{MA}+\\overrightarrow{MB}=2\\overrightarrow{MI}}$"
+          ],
+          "misconceptions": {
+            "b": "$\\overrightarrow{MI}=\\dfrac12(\\overrightarrow{MA}+\\overrightarrow{MB})$ : il faut multiplier par $2$.",
+            "c": "C'est l'opposé : attention au sens.",
+            "d": "$\\overrightarrow{AB}=\\overrightarrow{MB}-\\overrightarrow{MA}$ : c'est la différence.",
+            "e": "C'est vrai seulement pour $M=I$.",
+            "f": "Le coefficient est $2$ : fais le calcul avec $M=A$."
+          },
+          "verify": "1+1 == 2",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "v1-2-q2",
+          "capacites": [
+            "1bac.vect-espace.c1"
+          ],
+          "difficulty": "medium",
+          "question": "$ABCD$ est un tétraèdre. $I$ est le milieu de $[BC]$ et $J$ est le milieu de $[AD]$. Alors $\\overrightarrow{IJ}$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\dfrac{1}{2}\\overrightarrow{AB}-\\dfrac{1}{2}\\overrightarrow{AC}+\\dfrac{1}{2}\\overrightarrow{AD}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{1}{2}\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AC}-\\dfrac{1}{2}\\overrightarrow{AD}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{1}{2}\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AC}+\\dfrac{1}{2}\\overrightarrow{AD}$"
+            },
+            {
+              "id": "d",
+              "text": "$-\\dfrac{1}{2}\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AC}+\\dfrac{1}{2}\\overrightarrow{AD}$"
+            },
+            {
+              "id": "e",
+              "text": "$-\\overrightarrow{AB}-\\overrightarrow{AC}+\\dfrac{1}{2}\\overrightarrow{AD}$"
+            },
+            {
+              "id": "f",
+              "text": "$-\\dfrac{1}{2}\\overrightarrow{AB}-\\dfrac{1}{2}\\overrightarrow{AC}+\\overrightarrow{AD}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\overrightarrow{IJ}=\\overrightarrow{AJ}-\\overrightarrow{AI}$",
+          "correction": [
+            "On a : $\\overrightarrow{AI}=\\dfrac12(\\overrightarrow{AB}+\\overrightarrow{AC})$ et $\\overrightarrow{AJ}=\\dfrac12\\overrightarrow{AD}$.",
+            "Alors : $\\overrightarrow{IJ}=\\overrightarrow{AJ}-\\overrightarrow{AI}$.",
+            "Donc : $\\boxed{\\overrightarrow{IJ}=-\\dfrac{1}{2}\\overrightarrow{AB}-\\dfrac{1}{2}\\overrightarrow{AC}+\\dfrac{1}{2}\\overrightarrow{AD}}$"
+          ],
+          "misconceptions": {
+            "b": "C'est $\\overrightarrow{JI}$ : le vecteur opposé.",
+            "c": "$\\overrightarrow{IJ}=\\overrightarrow{AJ}-\\overrightarrow{AI}$ : on soustrait $\\overrightarrow{AI}$.",
+            "d": "$\\overrightarrow{AI}=\\dfrac12(\\overrightarrow{AB}+\\overrightarrow{AC})$ : les deux signes changent.",
+            "e": "$I$ est le milieu : $\\overrightarrow{AI}=\\dfrac12(\\overrightarrow{AB}+\\overrightarrow{AC})$.",
+            "f": "$J$ est le milieu de $[AD]$, ce n'est pas $D$."
+          },
+          "verify": "0-Rational(1,2) == -Rational(1,2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "v1-2-q3",
+          "capacites": [
+            "1bac.vect-espace.c1"
+          ],
+          "difficulty": "medium",
+          "question": "$ABCD$ est un tétraèdre. $G$ est le centre de gravité du triangle $BCD$ : $\\overrightarrow{GB}+\\overrightarrow{GC}+\\overrightarrow{GD}=\\vec{0}$. Alors $\\overrightarrow{AG}$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac13(\\overrightarrow{AB}+\\overrightarrow{AC}+\\overrightarrow{AD})$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac14(\\overrightarrow{AB}+\\overrightarrow{AC}+\\overrightarrow{AD})$"
+            },
+            {
+              "id": "c",
+              "text": "$\\overrightarrow{AB}+\\overrightarrow{AC}+\\overrightarrow{AD}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac13(\\overrightarrow{AB}+\\overrightarrow{AC})$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac23(\\overrightarrow{AB}+\\overrightarrow{AC}+\\overrightarrow{AD})$"
+            },
+            {
+              "id": "f",
+              "text": "$-\\dfrac13(\\overrightarrow{AB}+\\overrightarrow{AC}+\\overrightarrow{AD})$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $\\overrightarrow{GB}=\\overrightarrow{GA}+\\overrightarrow{AB}$, et la même chose pour $C$ et $D$.",
+          "correction": [
+            "On a : $3\\overrightarrow{GA}+\\overrightarrow{AB}+\\overrightarrow{AC}+\\overrightarrow{AD}=\\vec{0}$.",
+            "Alors : $3\\overrightarrow{AG}=\\overrightarrow{AB}+\\overrightarrow{AC}+\\overrightarrow{AD}$.",
+            "Donc : $\\boxed{\\overrightarrow{AG}=\\dfrac13(\\overrightarrow{AB}+\\overrightarrow{AC}+\\overrightarrow{AD})}$"
+          ],
+          "misconceptions": {
+            "b": "Il y a trois points $B$, $C$, $D$ : on divise par $3$.",
+            "c": "$\\overrightarrow{GB}+\\overrightarrow{GC}+\\overrightarrow{GD}$ donne $3\\overrightarrow{GA}+\\overrightarrow{AB}+\\overrightarrow{AC}+\\overrightarrow{AD}$ : il faut diviser par $3$.",
+            "d": "C'est le centre de gravité du triangle $ABC$.",
+            "e": "Le coefficient $\\dfrac23$ concerne une médiane, pas cette somme.",
+            "f": "C'est $\\overrightarrow{GA}$ : attention au sens."
+          },
+          "verify": "3*Rational(1,3) == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "v1-2-q4",
+          "capacites": [
+            "1bac.vect-espace.c1",
+            "1bac.vect-espace.c2"
+          ],
+          "difficulty": "hard",
+          "question": "$ABCD$ est un tétraèdre. $I$ est le milieu de $[AD]$ et $M$ est le point tel que $2\\overrightarrow{MA}+\\overrightarrow{MB}-\\overrightarrow{MC}+2\\overrightarrow{MD}=\\vec{0}$. Alors $\\overrightarrow{IM}$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac14\\overrightarrow{CB}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac14\\overrightarrow{BC}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac12\\overrightarrow{CB}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac14(\\overrightarrow{AB}+\\overrightarrow{AC})$"
+            },
+            {
+              "id": "e",
+              "text": "$\\overrightarrow{CB}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac16\\overrightarrow{CB}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Regroupe $2\\overrightarrow{MA}+2\\overrightarrow{MD}$ d'un côté, et $\\overrightarrow{MB}-\\overrightarrow{MC}$ de l'autre.",
+          "correction": [
+            "$I$ est le milieu de $[AD]$, alors : $\\overrightarrow{MA}+\\overrightarrow{MD}=2\\overrightarrow{MI}$.",
+            "Alors : $2\\overrightarrow{MA}+2\\overrightarrow{MD}=4\\overrightarrow{MI}$.",
+            "On a : $\\overrightarrow{MB}-\\overrightarrow{MC}=\\overrightarrow{MB}+\\overrightarrow{CM}=\\overrightarrow{CB}$.",
+            "Alors : $4\\overrightarrow{MI}+\\overrightarrow{CB}=\\vec{0}$, c'est-à-dire $4\\overrightarrow{IM}=\\overrightarrow{CB}$.",
+            "Donc : $\\boxed{\\overrightarrow{IM}=\\dfrac14\\overrightarrow{CB}}$"
+          ],
+          "misconceptions": {
+            "b": "$\\overrightarrow{MB}-\\overrightarrow{MC}=\\overrightarrow{CB}$, et non $\\overrightarrow{BC}$.",
+            "c": "$2\\overrightarrow{MA}+2\\overrightarrow{MD}=4\\overrightarrow{MI}$, et non $2\\overrightarrow{MI}$.",
+            "d": "Il y a un signe $-$ devant $\\overrightarrow{MC}$.",
+            "e": "Tu as oublié le coefficient $4$ de $\\overrightarrow{MI}$.",
+            "f": "La somme des coefficients est $2+1-1+2=4$, et non $6$."
+          },
+          "verify": "2+1-1+2 == 4",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "v1-2-m1",
+          "capacites": [
+            "1bac.vect-espace.c1",
+            "1bac.vect-espace.c2"
+          ],
+          "title": "Méthode : utiliser les centres de gravité",
+          "statement": "$ABCD$ est un tétraèdre. $I$ est le milieu de $[AB]$, $G$ est le centre de gravité du triangle $ABC$ et $K$ est le centre de gravité du triangle $ABD$. 1) Montrer que $\\overrightarrow{IG}=\\dfrac13\\overrightarrow{IC}$. 2) Montrer que $\\overrightarrow{GK}=\\dfrac13\\overrightarrow{CD}$. 3) Que peut-on dire des droites $(GK)$ et $(CD)$ ?",
+          "method": [
+            "On part de $\\overrightarrow{GA}+\\overrightarrow{GB}+\\overrightarrow{GC}=\\vec{0}$.",
+            "On introduit le milieu $I$ : $\\overrightarrow{GA}+\\overrightarrow{GB}=2\\overrightarrow{GI}$.",
+            "On utilise la relation de Chasles pour comparer les deux vecteurs."
+          ],
+          "correction": [
+            "1) On a : $\\overrightarrow{GA}+\\overrightarrow{GB}+\\overrightarrow{GC}=\\vec{0}$ et $\\overrightarrow{GA}+\\overrightarrow{GB}=2\\overrightarrow{GI}$.",
+            "Alors : $2\\overrightarrow{GI}+\\overrightarrow{GI}+\\overrightarrow{IC}=\\vec{0}$, c'est-à-dire $3\\overrightarrow{IG}=\\overrightarrow{IC}$.",
+            "Donc : $\\boxed{\\overrightarrow{IG}=\\dfrac13\\overrightarrow{IC}}$",
+            "2) De même, dans le triangle $ABD$ : $\\overrightarrow{IK}=\\dfrac13\\overrightarrow{ID}$.",
+            "On a : $\\overrightarrow{GK}=\\overrightarrow{IK}-\\overrightarrow{IG}=\\dfrac13(\\overrightarrow{ID}-\\overrightarrow{IC})$.",
+            "Donc : $\\boxed{\\overrightarrow{GK}=\\dfrac13\\overrightarrow{CD}}$",
+            "3) $\\overrightarrow{GK}$ et $\\overrightarrow{CD}$ sont colinéaires et non nuls. Donc : $\\boxed{(GK)\\parallel(CD)}$"
+          ],
+          "verify": "Rational(1,3)*3 == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,509 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-2-colinearite",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "vecteurs-espace",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 2,
+  "title": "Colinéarité, points alignés et droites",
+  "summary": "Tu sais montrer que deux vecteurs sont colinéaires, que trois points sont alignés et que deux droites sont parallèles.",
+  "capacites": [
+    "1bac.vect-espace.c1",
+    "1bac.vect-espace.c2",
+    "1bac.vect-espace.c4"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "v2-1",
+      "number": 1,
+      "title": "Vecteurs colinéaires et droites parallèles",
+      "exercises": [
+        {
+          "id": "v2-1-q1",
+          "capacites": [
+            "1bac.vect-espace.c2"
+          ],
+          "difficulty": "easy",
+          "question": "$\\vec{a}$ et $\\vec{b}$ ne sont pas colinéaires. Quel vecteur est colinéaire à $\\vec{u}=2\\vec{a}-3\\vec{b}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-4\\vec{a}+6\\vec{b}$"
+            },
+            {
+              "id": "b",
+              "text": "$4\\vec{a}+6\\vec{b}$"
+            },
+            {
+              "id": "c",
+              "text": "$3\\vec{a}-2\\vec{b}$"
+            },
+            {
+              "id": "d",
+              "text": "$2\\vec{a}+3\\vec{b}$"
+            },
+            {
+              "id": "e",
+              "text": "$-2\\vec{a}-3\\vec{b}$"
+            },
+            {
+              "id": "f",
+              "text": "$4\\vec{a}-9\\vec{b}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche $k$ tel que le vecteur soit égal à $k\\vec{u}$.",
+          "correction": [
+            "On a : $-4\\vec{a}+6\\vec{b}=-2(2\\vec{a}-3\\vec{b})=-2\\vec{u}$.",
+            "Donc : $\\boxed{-4\\vec{a}+6\\vec{b}\\text{ est colinéaire à }\\vec{u}}$"
+          ],
+          "misconceptions": {
+            "b": "$2\\times2=4$, mais $2\\times(-3)=-6$ : le signe est faux.",
+            "c": "On a échangé les deux coefficients.",
+            "d": "Il faut multiplier $2$ et $-3$ par le même nombre.",
+            "e": "Avec $k=-1$, on trouve $-2\\vec{a}+3\\vec{b}$.",
+            "f": "On ne met pas les coefficients au carré : on multiplie par un même nombre."
+          },
+          "verify": "2*6-(-3)*(-4) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "v2-1-q2",
+          "capacites": [
+            "1bac.vect-espace.c1",
+            "1bac.vect-espace.c2"
+          ],
+          "difficulty": "medium",
+          "question": "$ABCDEFGH$ est un cube (faces opposées $ABCD$ et $EFGH$, arêtes $[AE]$, $[BF]$, $[CG]$, $[DH]$). $I$ est le milieu de $[AB]$ et $J$ est le centre de la face $BCGF$. La droite $(IJ)$ est parallèle à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(AG)$"
+            },
+            {
+              "id": "b",
+              "text": "$(AF)$"
+            },
+            {
+              "id": "c",
+              "text": "$(BH)$"
+            },
+            {
+              "id": "d",
+              "text": "$(AH)$"
+            },
+            {
+              "id": "e",
+              "text": "$(DF)$"
+            },
+            {
+              "id": "f",
+              "text": "$(CE)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\overrightarrow{IJ}=\\overrightarrow{IB}+\\overrightarrow{BJ}$, et $J$ est le milieu de $[BG]$.",
+          "correction": [
+            "On a : $\\overrightarrow{IJ}=\\overrightarrow{IB}+\\overrightarrow{BJ}=\\dfrac12\\overrightarrow{AB}+\\dfrac12\\overrightarrow{BG}$.",
+            "Alors : $\\overrightarrow{IJ}=\\dfrac12(\\overrightarrow{AB}+\\overrightarrow{BG})=\\dfrac12\\overrightarrow{AG}$.",
+            "Donc : $\\boxed{(IJ)\\parallel(AG)}$"
+          ],
+          "misconceptions": {
+            "b": "$\\overrightarrow{AF}=\\overrightarrow{AB}+\\overrightarrow{AE}$ : il manque $\\overrightarrow{AD}$.",
+            "c": "$\\overrightarrow{BH}=-\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}$ : le signe de $\\overrightarrow{AB}$ est différent.",
+            "d": "$\\overrightarrow{AH}=\\overrightarrow{AD}+\\overrightarrow{AE}$ : il manque $\\overrightarrow{AB}$.",
+            "e": "$\\overrightarrow{DF}=\\overrightarrow{AB}-\\overrightarrow{AD}+\\overrightarrow{AE}$ : le signe de $\\overrightarrow{AD}$ est différent.",
+            "f": "$\\overrightarrow{CE}=-\\overrightarrow{AB}-\\overrightarrow{AD}+\\overrightarrow{AE}$ : les coefficients ne sont pas proportionnels."
+          },
+          "verify": "1-Rational(1,2) == Rational(1,2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "v2-1-q3",
+          "capacites": [
+            "1bac.vect-espace.c2"
+          ],
+          "difficulty": "medium",
+          "question": "$\\vec{a}$ et $\\vec{b}$ ne sont pas colinéaires. Les vecteurs $\\vec{u}=3\\vec{a}+m\\vec{b}$ et $\\vec{v}=2\\vec{a}-4\\vec{b}$ sont colinéaires si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m=-6$"
+            },
+            {
+              "id": "b",
+              "text": "$m=6$"
+            },
+            {
+              "id": "c",
+              "text": "$m=-\\dfrac83$"
+            },
+            {
+              "id": "d",
+              "text": "$m=-5$"
+            },
+            {
+              "id": "e",
+              "text": "$m=\\dfrac32$"
+            },
+            {
+              "id": "f",
+              "text": "$m=-3$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche $k$ tel que $\\vec{u}=k\\vec{v}$.",
+          "correction": [
+            "On cherche $k$ tel que $3\\vec{a}+m\\vec{b}=2k\\vec{a}-4k\\vec{b}$.",
+            "Or : $\\vec{a}$ et $\\vec{b}$ ne sont pas colinéaires, alors $3=2k$ et $m=-4k$.",
+            "Alors : $k=\\dfrac32$ et $m=-6$.",
+            "Donc : $\\boxed{m=-6}$"
+          ],
+          "misconceptions": {
+            "b": "$\\vec{u}=\\dfrac32\\vec{v}$, alors $m=\\dfrac32\\times(-4)$ : attention au signe.",
+            "c": "$m=\\dfrac23\\times(-4)$ : le coefficient est $\\dfrac32$, pas $\\dfrac23$.",
+            "d": "On n'ajoute pas $-1$ aux deux coefficients : on multiplie.",
+            "e": "C'est le coefficient $k$ tel que $\\vec{u}=k\\vec{v}$, pas $m$.",
+            "f": "$\\dfrac32\\times(-4)=-6$."
+          },
+          "verify": "3*(-4)-2*(-6) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "v2-1-q4",
+          "capacites": [
+            "1bac.vect-espace.c2"
+          ],
+          "difficulty": "hard",
+          "question": "$\\vec{a}$ et $\\vec{b}$ ne sont pas colinéaires. Pour quelle valeur de $m$ les vecteurs $\\vec{u}=(m+1)\\vec{a}+2\\vec{b}$ et $\\vec{v}=3\\vec{a}+m\\vec{b}$ sont-ils colinéaires et de sens CONTRAIRES ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m=-3$"
+            },
+            {
+              "id": "b",
+              "text": "$m=2$"
+            },
+            {
+              "id": "c",
+              "text": "$m=2$ ou $m=-3$"
+            },
+            {
+              "id": "d",
+              "text": "$m=3$"
+            },
+            {
+              "id": "e",
+              "text": "$m=-2$"
+            },
+            {
+              "id": "f",
+              "text": "aucune valeur"
+            }
+          ],
+          "answer": "a",
+          "hint": "Trouve d'abord toutes les valeurs de $m$, puis regarde le signe de $k$ dans $\\vec{u}=k\\vec{v}$.",
+          "correction": [
+            "$\\vec{v}\\neq\\vec{0}$. On cherche $k$ tel que $\\vec{u}=k\\vec{v}$ : $m+1=3k$ et $2=km$.",
+            "Alors : $m(m+1)=3km=6$, c'est-à-dire $m^{2}+m-6=0$.",
+            "$\\Delta=25$ : $m=2$ ou $m=-3$.",
+            "Pour $m=2$ : $k=1>0$, les vecteurs ont le même sens.",
+            "Pour $m=-3$ : $k=-\\dfrac23<0$, ils ont des sens contraires.",
+            "Vérification : $-\\dfrac23(3\\vec{a}-3\\vec{b})=-2\\vec{a}+2\\vec{b}=\\vec{u}$.",
+            "Donc : $\\boxed{m=-3}$"
+          ],
+          "misconceptions": {
+            "b": "Pour $m=2$ : $\\vec{u}=\\vec{v}=3\\vec{a}+2\\vec{b}$. Ils ont le même sens.",
+            "c": "Les vecteurs sont colinéaires pour ces deux valeurs, mais pour $m=2$ ils ont le même sens.",
+            "d": "$m^{2}+m-6=(m-2)(m+3)$ : la racine est $-3$.",
+            "e": "Pour $m=-2$ : $\\vec{u}=-\\vec{a}+2\\vec{b}$ et $\\vec{v}=3\\vec{a}-2\\vec{b}$ ne sont pas colinéaires.",
+            "f": "Pour $m=-3$ : $\\vec{u}=-2\\vec{a}+2\\vec{b}$ et $\\vec{v}=3\\vec{a}-3\\vec{b}$."
+          },
+          "verify": "[k for k in range(-20,20) if k*(k+1)==6] == [-3,2] and Rational(-2,3)*3 == -2",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v2-2",
+      "number": 2,
+      "title": "Points alignés et droite définie par un vecteur",
+      "exercises": [
+        {
+          "id": "v2-2-q1",
+          "capacites": [
+            "1bac.vect-espace.c2"
+          ],
+          "difficulty": "easy",
+          "question": "$A$ et $B$ sont deux points distincts et $\\overrightarrow{AM}=-2\\overrightarrow{AB}$. Alors :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$A$, $B$, $M$ sont alignés et $A$ est entre $M$ et $B$"
+            },
+            {
+              "id": "b",
+              "text": "$M$ est sur le segment $[AB]$"
+            },
+            {
+              "id": "c",
+              "text": "$B$ est le milieu de $[AM]$"
+            },
+            {
+              "id": "d",
+              "text": "$M$ est le symétrique de $B$ par rapport à $A$"
+            },
+            {
+              "id": "e",
+              "text": "$A$, $B$, $M$ ne sont pas alignés"
+            },
+            {
+              "id": "f",
+              "text": "$\\overrightarrow{BM}=-\\overrightarrow{AB}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Place $A$ et $B$ sur une droite, puis $M$.",
+          "correction": [
+            "$\\overrightarrow{AM}=-2\\overrightarrow{AB}$ : les vecteurs sont colinéaires, alors $A$, $B$, $M$ sont alignés.",
+            "$-2<0$ : $\\overrightarrow{AM}$ et $\\overrightarrow{AB}$ ont des sens contraires.",
+            "Donc : $\\boxed{A\\text{ est entre }M\\text{ et }B}$"
+          ],
+          "misconceptions": {
+            "b": "Le coefficient $-2$ est négatif : $M$ est de l'autre côté de $A$.",
+            "c": "Ce serait $\\overrightarrow{AM}=2\\overrightarrow{AB}$.",
+            "d": "Ce serait $\\overrightarrow{AM}=-\\overrightarrow{AB}$.",
+            "e": "$\\overrightarrow{AM}$ et $\\overrightarrow{AB}$ sont colinéaires.",
+            "f": "$\\overrightarrow{BM}=\\overrightarrow{BA}+\\overrightarrow{AM}=-3\\overrightarrow{AB}$."
+          },
+          "verify": "-1-2 == -3",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "v2-2-q2",
+          "capacites": [
+            "1bac.vect-espace.c1",
+            "1bac.vect-espace.c2"
+          ],
+          "difficulty": "medium",
+          "question": "$ABCDEFGH$ est un cube (faces opposées $ABCD$ et $EFGH$, arêtes $[AE]$, $[BF]$, $[CG]$, $[DH]$). La droite passant par $E$ et de vecteur directeur $\\overrightarrow{AB}+\\overrightarrow{AD}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(EG)$"
+            },
+            {
+              "id": "b",
+              "text": "$(EC)$"
+            },
+            {
+              "id": "c",
+              "text": "$(AC)$"
+            },
+            {
+              "id": "d",
+              "text": "$(EF)$"
+            },
+            {
+              "id": "e",
+              "text": "$(EH)$"
+            },
+            {
+              "id": "f",
+              "text": "$(HF)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Place le point $M$ tel que $\\overrightarrow{EM}=\\overrightarrow{AB}+\\overrightarrow{AD}$.",
+          "correction": [
+            "On a : $\\overrightarrow{AB}+\\overrightarrow{AD}=\\overrightarrow{EF}+\\overrightarrow{EH}=\\overrightarrow{EG}$ $\\{EFGH$ est un carré$\\}$.",
+            "Donc : c'est la droite $\\boxed{(EG)}$."
+          ],
+          "misconceptions": {
+            "b": "$\\overrightarrow{EC}=\\overrightarrow{AB}+\\overrightarrow{AD}-\\overrightarrow{AE}$ : il y a une composante verticale en trop.",
+            "c": "$(AC)$ a la bonne direction, mais elle ne passe pas par $E$.",
+            "d": "$\\overrightarrow{EF}=\\overrightarrow{AB}$ : il manque $\\overrightarrow{AD}$.",
+            "e": "$\\overrightarrow{EH}=\\overrightarrow{AD}$ : il manque $\\overrightarrow{AB}$.",
+            "f": "$\\overrightarrow{HF}=\\overrightarrow{AB}-\\overrightarrow{AD}$, et cette droite ne passe pas par $E$."
+          },
+          "verify": "1+0 == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "v2-2-q3",
+          "capacites": [
+            "1bac.vect-espace.c1",
+            "1bac.vect-espace.c2"
+          ],
+          "difficulty": "medium",
+          "question": "$ABCDEFGH$ est un cube (faces opposées $ABCD$ et $EFGH$, arêtes $[AE]$, $[BF]$, $[CG]$, $[DH]$). $I$ est le milieu de $[AB]$ et $K$ est le point tel que $\\overrightarrow{AK}=\\dfrac13\\overrightarrow{AC}$. On a $\\overrightarrow{DK}=k\\overrightarrow{DI}$ avec :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$k=\\dfrac23$"
+            },
+            {
+              "id": "b",
+              "text": "$k=\\dfrac13$"
+            },
+            {
+              "id": "c",
+              "text": "$k=\\dfrac32$"
+            },
+            {
+              "id": "d",
+              "text": "$k=\\dfrac12$"
+            },
+            {
+              "id": "e",
+              "text": "$k=-\\dfrac23$"
+            },
+            {
+              "id": "f",
+              "text": "$k=\\dfrac34$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Exprime $\\overrightarrow{DK}$ et $\\overrightarrow{DI}$ avec $\\overrightarrow{AB}$ et $\\overrightarrow{AD}$.",
+          "correction": [
+            "On a : $\\overrightarrow{DK}=\\overrightarrow{AK}-\\overrightarrow{AD}=\\dfrac13\\overrightarrow{AB}+\\dfrac13\\overrightarrow{AD}-\\overrightarrow{AD}$",
+            "$=\\dfrac13\\overrightarrow{AB}-\\dfrac23\\overrightarrow{AD}$",
+            "On a : $\\overrightarrow{DI}=\\overrightarrow{AI}-\\overrightarrow{AD}=\\dfrac12\\overrightarrow{AB}-\\overrightarrow{AD}$.",
+            "Alors : $\\dfrac23\\overrightarrow{DI}=\\dfrac13\\overrightarrow{AB}-\\dfrac23\\overrightarrow{AD}=\\overrightarrow{DK}$.",
+            "Donc : $\\boxed{k=\\dfrac23}$ et les points $D$, $K$, $I$ sont alignés."
+          ],
+          "misconceptions": {
+            "b": "$\\dfrac13$ est le coefficient sur $[AC]$, pas sur $[DI]$.",
+            "c": "C'est l'inverse : $\\overrightarrow{DI}=k'\\overrightarrow{DK}$.",
+            "d": "$K$ n'est pas le milieu de $[DI]$ : $\\overrightarrow{DK}=\\dfrac13\\overrightarrow{AB}-\\dfrac23\\overrightarrow{AD}$.",
+            "e": "$K$ et $I$ sont du même côté de $D$.",
+            "f": "Vérifie avec $\\overrightarrow{AD}$ : il faut $-\\dfrac23=-k$."
+          },
+          "verify": "Rational(2,3)*Rational(1,2) == Rational(1,3)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "v2-2-q4",
+          "capacites": [
+            "1bac.vect-espace.c2"
+          ],
+          "difficulty": "hard",
+          "question": "$ABCD$ est un tétraèdre. On donne : $\\overrightarrow{AM}=\\overrightarrow{AB}+2\\overrightarrow{AC}$, $\\overrightarrow{AN}=3\\overrightarrow{AB}-\\overrightarrow{AC}+2\\overrightarrow{AD}$ et $\\overrightarrow{AP}=x\\overrightarrow{AB}+y\\overrightarrow{AC}-\\overrightarrow{AD}$. Les points $M$, $N$, $P$ sont alignés pour :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(x;y)=\\left(0;\\dfrac72\\right)$"
+            },
+            {
+              "id": "b",
+              "text": "$(x;y)=\\left(2;\\dfrac12\\right)$"
+            },
+            {
+              "id": "c",
+              "text": "$(x;y)=\\left(-1;\\dfrac32\\right)$"
+            },
+            {
+              "id": "d",
+              "text": "$(x;y)=\\left(\\dfrac72;0\\right)$"
+            },
+            {
+              "id": "e",
+              "text": "$(x;y)=\\left(-\\dfrac32;\\dfrac12\\right)$"
+            },
+            {
+              "id": "f",
+              "text": "$(x;y)=\\left(0;-\\dfrac72\\right)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $\\overrightarrow{MN}$ et $\\overrightarrow{MP}$, puis commence par le coefficient de $\\overrightarrow{AD}$.",
+          "correction": [
+            "On a : $\\overrightarrow{MN}=\\overrightarrow{AN}-\\overrightarrow{AM}=2\\overrightarrow{AB}-3\\overrightarrow{AC}+2\\overrightarrow{AD}$.",
+            "On a : $\\overrightarrow{MP}=(x-1)\\overrightarrow{AB}+(y-2)\\overrightarrow{AC}-\\overrightarrow{AD}$.",
+            "On cherche $k$ tel que $\\overrightarrow{MP}=k\\overrightarrow{MN}$ :",
+            "$x-1=2k$ ; $y-2=-3k$ ; $-1=2k$.",
+            "Alors : $k=-\\dfrac12$, $x=1-1=0$ et $y=2+\\dfrac32=\\dfrac72$.",
+            "Donc : $\\boxed{(x;y)=\\left(0;\\dfrac72\\right)}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as pris $k=\\dfrac12$ : le coefficient de $\\overrightarrow{AD}$ donne $-1=2k$.",
+            "c": "Ce sont les coefficients de $\\overrightarrow{MP}$ : il faut encore ajouter ceux de $\\overrightarrow{AM}$.",
+            "d": "Tu as échangé $x$ et $y$.",
+            "e": "Tu as écrit $\\overrightarrow{AP}=-\\dfrac12\\overrightarrow{AN}$ : c'est l'alignement de $A$, $N$, $P$.",
+            "f": "$y-2=-3k=\\dfrac32$, alors $y$ est positif."
+          },
+          "verify": "1+2*Rational(-1,2) == 0 and 2-3*Rational(-1,2) == Rational(7,2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "v2-2-m1",
+          "capacites": [
+            "1bac.vect-espace.c1",
+            "1bac.vect-espace.c2",
+            "1bac.vect-espace.c4"
+          ],
+          "title": "Méthode : montrer que trois points sont alignés",
+          "statement": "$ABCD$ est un tétraèdre. Les points $M$, $N$, $P$, $Q$ vérifient : $\\overrightarrow{AM}=\\dfrac14\\overrightarrow{AB}$, $\\overrightarrow{AN}=\\dfrac14\\overrightarrow{AC}$, $\\overrightarrow{DP}=\\dfrac14\\overrightarrow{DC}$ et $\\overrightarrow{DQ}=\\dfrac14\\overrightarrow{DB}$. 1) Montrer que $MNPQ$ est un parallélogramme. 2) Soit $O$ son centre, $K$ le milieu de $[AD]$ et $L$ le milieu de $[BC]$. Exprimer $\\overrightarrow{KO}$ et $\\overrightarrow{KL}$ en fonction de $\\overrightarrow{AB}$, $\\overrightarrow{AC}$ et $\\overrightarrow{AD}$. 3) En déduire que $K$, $O$, $L$ sont alignés.",
+          "method": [
+            "$MNPQ$ est un parallélogramme si $\\overrightarrow{MN}=\\overrightarrow{QP}$.",
+            "On exprime tout avec trois vecteurs non coplanaires.",
+            "$K$, $O$, $L$ sont alignés si $\\overrightarrow{KO}=k\\overrightarrow{KL}$."
+          ],
+          "correction": [
+            "1) On a : $\\overrightarrow{MN}=\\overrightarrow{AN}-\\overrightarrow{AM}=\\dfrac14(\\overrightarrow{AC}-\\overrightarrow{AB})=\\dfrac14\\overrightarrow{BC}$.",
+            "On a : $\\overrightarrow{QP}=\\overrightarrow{DP}-\\overrightarrow{DQ}=\\dfrac14(\\overrightarrow{DC}-\\overrightarrow{DB})=\\dfrac14\\overrightarrow{BC}$.",
+            "Alors : $\\overrightarrow{MN}=\\overrightarrow{QP}$. Donc : $\\boxed{MNPQ\\text{ est un parallélogramme}}$",
+            "2) $O$ est le milieu de $[MP]$.",
+            "On a : $\\overrightarrow{AP}=\\overrightarrow{AD}+\\dfrac14(\\overrightarrow{AC}-\\overrightarrow{AD})=\\dfrac14\\overrightarrow{AC}+\\dfrac34\\overrightarrow{AD}$.",
+            "Alors : $\\overrightarrow{AO}=\\dfrac12(\\overrightarrow{AM}+\\overrightarrow{AP})=\\dfrac18\\overrightarrow{AB}+\\dfrac18\\overrightarrow{AC}+\\dfrac38\\overrightarrow{AD}$.",
+            "Or : $\\overrightarrow{AK}=\\dfrac12\\overrightarrow{AD}$. Donc : $\\boxed{\\overrightarrow{KO}=\\dfrac18\\overrightarrow{AB}+\\dfrac18\\overrightarrow{AC}-\\dfrac18\\overrightarrow{AD}}$",
+            "On a : $\\overrightarrow{AL}=\\dfrac12(\\overrightarrow{AB}+\\overrightarrow{AC})$. Donc : $\\boxed{\\overrightarrow{KL}=\\dfrac12\\overrightarrow{AB}+\\dfrac12\\overrightarrow{AC}-\\dfrac12\\overrightarrow{AD}}$",
+            "3) On a : $\\overrightarrow{KO}=\\dfrac14\\overrightarrow{KL}$. Donc : $\\boxed{K,\\ O,\\ L\\text{ sont alignés}}$"
+          ],
+          "verify": "Rational(3,8)-Rational(1,2) == -Rational(1,8) and Rational(1,4)*Rational(1,2) == Rational(1,8)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

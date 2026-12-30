@@ -784,12 +784,48 @@
       "number": 15,
       "mode": "entrainement",
       "semestre": "s2",
-      "locked": true,
       "title": {
         "fr": "Vecteurs de l'espace",
         "en": "Vectors in space"
       },
-      "lessons": []
+      "lessons": [
+        {
+          "id": "partie-1-calcul-vectoriel",
+          "number": 1,
+          "title": {
+            "fr": "Calcul vectoriel dans l'espace",
+            "en": "Vectors in space"
+          },
+          "file": "vecteurs-espace/partie-1-calcul-vectoriel.json"
+        },
+        {
+          "id": "partie-2-colinearite",
+          "number": 2,
+          "title": {
+            "fr": "Colinéarité, points alignés et droites",
+            "en": "Collinearity, aligned points and lines"
+          },
+          "file": "vecteurs-espace/partie-2-colinearite.json"
+        },
+        {
+          "id": "partie-3-plans",
+          "number": 3,
+          "title": {
+            "fr": "Plans de l'espace et parallélisme",
+            "en": "Planes and parallelism"
+          },
+          "file": "vecteurs-espace/partie-3-plans.json"
+        },
+        {
+          "id": "partie-4-coplanarite",
+          "number": 4,
+          "title": {
+            "fr": "Coplanarité et problèmes",
+            "en": "Coplanarity and problems"
+          },
+          "file": "vecteurs-espace/partie-4-coplanarite.json"
+        }
+      ]
     },
     {
       "id": "analytique-espace",

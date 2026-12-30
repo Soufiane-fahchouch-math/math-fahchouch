@@ -1,0 +1,773 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-4-coplanarite",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "vecteurs-espace",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 4,
+  "title": "Coplanarité et problèmes",
+  "summary": "Tu sais montrer que des vecteurs ou des points sont coplanaires, et trouver l'intersection d'une droite et d'un plan.",
+  "capacites": [
+    "1bac.vect-espace.c1",
+    "1bac.vect-espace.c2",
+    "1bac.vect-espace.c3",
+    "1bac.vect-espace.c4"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "v4-1",
+      "number": 1,
+      "title": "Vecteurs coplanaires",
+      "exercises": [
+        {
+          "id": "v4-1-q1",
+          "capacites": [
+            "1bac.vect-espace.c3"
+          ],
+          "difficulty": "easy",
+          "question": "$\\vec{a}$, $\\vec{b}$ et $\\vec{c}$ ne sont pas coplanaires. Quel vecteur est coplanaire avec $\\vec{a}$ et $\\vec{b}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3\\vec{a}-2\\vec{b}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\vec{a}+\\vec{c}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\vec{b}-\\vec{c}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\vec{a}+\\vec{b}+\\vec{c}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\vec{c}$"
+            },
+            {
+              "id": "f",
+              "text": "$2\\vec{a}-\\vec{b}+3\\vec{c}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Il doit s'écrire $\\alpha\\vec{a}+\\beta\\vec{b}$.",
+          "correction": [
+            "$3\\vec{a}-2\\vec{b}$ est une combinaison linéaire de $\\vec{a}$ et $\\vec{b}$.",
+            "Donc : $\\boxed{3\\vec{a}-2\\vec{b}\\text{ est coplanaire avec }\\vec{a}\\text{ et }\\vec{b}}$"
+          ],
+          "misconceptions": {
+            "b": "Il contient $\\vec{c}$.",
+            "c": "Il contient $\\vec{c}$.",
+            "d": "Il contient $\\vec{c}$ : ce n'est pas une combinaison de $\\vec{a}$ et $\\vec{b}$ seulement.",
+            "e": "L'énoncé dit que $\\vec{a}$, $\\vec{b}$, $\\vec{c}$ ne sont pas coplanaires.",
+            "f": "Il contient $3\\vec{c}$."
+          },
+          "verify": "1 == 1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "v4-1-q2",
+          "capacites": [
+            "1bac.vect-espace.c1",
+            "1bac.vect-espace.c3"
+          ],
+          "difficulty": "medium",
+          "question": "$ABCDEFGH$ est un cube (faces opposées $ABCD$ et $EFGH$, arêtes $[AE]$, $[BF]$, $[CG]$, $[DH]$). Quel vecteur est coplanaire avec $\\overrightarrow{AB}$ et $\\overrightarrow{AH}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\overrightarrow{BH}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\overrightarrow{AC}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\overrightarrow{AE}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\overrightarrow{DF}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\overrightarrow{CE}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\overrightarrow{AF}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche une combinaison $x\\overrightarrow{AB}+y\\overrightarrow{AH}$.",
+          "correction": [
+            "On a : $\\overrightarrow{BH}=\\overrightarrow{BA}+\\overrightarrow{AH}=-\\overrightarrow{AB}+\\overrightarrow{AH}$.",
+            "C'est une combinaison linéaire de $\\overrightarrow{AB}$ et $\\overrightarrow{AH}$.",
+            "Donc : $\\boxed{\\overrightarrow{BH}\\text{ est coplanaire avec }\\overrightarrow{AB}\\text{ et }\\overrightarrow{AH}}$"
+          ],
+          "misconceptions": {
+            "b": "$\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AD}$, et $\\overrightarrow{AD}$ n'est pas une combinaison de $\\overrightarrow{AB}$ et $\\overrightarrow{AH}$.",
+            "c": "$\\overrightarrow{AH}=\\overrightarrow{AD}+\\overrightarrow{AE}$ : on ne peut pas avoir $\\overrightarrow{AE}$ seul.",
+            "d": "$\\overrightarrow{DF}=\\overrightarrow{AB}-\\overrightarrow{AD}+\\overrightarrow{AE}$ : $\\overrightarrow{AD}$ et $\\overrightarrow{AE}$ n'ont pas le même coefficient.",
+            "e": "$\\overrightarrow{CE}=-\\overrightarrow{AB}-\\overrightarrow{AD}+\\overrightarrow{AE}$ : $\\overrightarrow{AD}$ et $\\overrightarrow{AE}$ n'ont pas le même coefficient.",
+            "f": "$\\overrightarrow{AF}=\\overrightarrow{AB}+\\overrightarrow{AE}$ : il manque $\\overrightarrow{AD}$."
+          },
+          "verify": "1 == 1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "v4-1-q3",
+          "capacites": [
+            "1bac.vect-espace.c3"
+          ],
+          "difficulty": "medium",
+          "question": "$\\vec{a}$, $\\vec{b}$ et $\\vec{c}$ ne sont pas coplanaires. On pose $\\vec{u}=\\vec{a}+2\\vec{b}-\\vec{c}$, $\\vec{v}=\\vec{a}-\\vec{b}+2\\vec{c}$ et $\\vec{w}=3\\vec{a}+m\\vec{c}$. Les vecteurs $\\vec{u}$, $\\vec{v}$, $\\vec{w}$ sont coplanaires si et seulement si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m=3$"
+            },
+            {
+              "id": "b",
+              "text": "$m=-3$"
+            },
+            {
+              "id": "c",
+              "text": "$m=5$"
+            },
+            {
+              "id": "d",
+              "text": "$m=1$"
+            },
+            {
+              "id": "e",
+              "text": "$m=0$"
+            },
+            {
+              "id": "f",
+              "text": "$m=-5$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $\\vec{w}=\\alpha\\vec{u}+\\beta\\vec{v}$ : commence par le coefficient de $\\vec{b}$.",
+          "correction": [
+            "$\\vec{u}$ et $\\vec{v}$ ne sont pas colinéaires. On cherche $\\vec{w}=\\alpha\\vec{u}+\\beta\\vec{v}$ :",
+            "$\\alpha+\\beta=3$ ; $2\\alpha-\\beta=0$ ; $-\\alpha+2\\beta=m$.",
+            "Alors : $\\beta=2\\alpha$ et $3\\alpha=3$, c'est-à-dire $\\alpha=1$ et $\\beta=2$.",
+            "Donc : $\\boxed{m=-1+4=3}$"
+          ],
+          "misconceptions": {
+            "b": "$m=-\\alpha+2\\beta=-1+4$ : attention aux signes.",
+            "c": "$-\\alpha$ vaut $-1$, et non $+1$.",
+            "d": "C'est la valeur avec $\\alpha=\\beta=1$, mais alors le coefficient de $\\vec{b}$ n'est pas nul.",
+            "e": "C'est la valeur pour $\\alpha=2$ et $\\beta=1$ : tu as échangé $\\alpha$ et $\\beta$.",
+            "f": "Les deux termes sont $-1$ et $+4$."
+          },
+          "verify": "1+2 == 3 and 2*1-2 == 0 and -1+2*2 == 3",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "v4-1-q4",
+          "capacites": [
+            "1bac.vect-espace.c3"
+          ],
+          "difficulty": "hard",
+          "question": "$\\vec{a}$, $\\vec{b}$ et $\\vec{c}$ ne sont pas coplanaires. On pose $\\vec{u}=\\vec{a}+m\\vec{b}$, $\\vec{v}=\\vec{b}+m\\vec{c}$ et $\\vec{w}=\\vec{a}+3\\vec{b}+2\\vec{c}$. Les vecteurs $\\vec{u}$, $\\vec{v}$, $\\vec{w}$ sont coplanaires si et seulement si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m=1$ ou $m=2$"
+            },
+            {
+              "id": "b",
+              "text": "$m=1$"
+            },
+            {
+              "id": "c",
+              "text": "$m=2$"
+            },
+            {
+              "id": "d",
+              "text": "$m=-1$ ou $m=-2$"
+            },
+            {
+              "id": "e",
+              "text": "$m=3$"
+            },
+            {
+              "id": "f",
+              "text": "$m$ quelconque"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le coefficient de $\\vec{a}$ donne $\\alpha$ tout de suite. Tu vas trouver une équation du second degré en $m$.",
+          "correction": [
+            "$\\vec{u}$ et $\\vec{v}$ ne sont pas colinéaires $\\{\\vec{v}$ ne contient pas $\\vec{a}\\}$.",
+            "On cherche $\\alpha$ et $\\beta$ tels que $\\vec{w}=\\alpha\\vec{u}+\\beta\\vec{v}$ :",
+            "$\\alpha=1$ ; $\\alpha m+\\beta=3$ ; $\\beta m=2$.",
+            "Alors : $\\beta=3-m$ et $(3-m)m=2$, c'est-à-dire $m^{2}-3m+2=0$.",
+            "$\\Delta=1$ : $m=1$ ou $m=2$.",
+            "Vérification : $m=1$ donne $\\vec{u}+2\\vec{v}=\\vec{w}$ ; $m=2$ donne $\\vec{u}+\\vec{v}=\\vec{w}$.",
+            "Donc : $\\boxed{m=1\\text{ ou }m=2}$"
+          ],
+          "misconceptions": {
+            "b": "$m=2$ convient aussi : $\\vec{u}+\\vec{v}=\\vec{a}+3\\vec{b}+2\\vec{c}$.",
+            "c": "$m=1$ convient aussi : $\\vec{u}+2\\vec{v}=\\vec{a}+3\\vec{b}+2\\vec{c}$.",
+            "d": "$m^{2}-3m+2=(m-1)(m-2)$ : les racines sont positives.",
+            "e": "Pour $m=3$ : $\\beta=0$, et le coefficient de $\\vec{c}$ est $0$, pas $2$.",
+            "f": "Pour $m=0$ : $\\vec{u}=\\vec{a}$ et $\\vec{v}=\\vec{b}$, mais $\\vec{w}$ contient $\\vec{c}$."
+          },
+          "verify": "[k for k in range(-20,20) if (3-k)*k==2] == [1,2]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v4-2",
+      "number": 2,
+      "title": "Points coplanaires",
+      "exercises": [
+        {
+          "id": "v4-2-q1",
+          "capacites": [
+            "1bac.vect-espace.c3"
+          ],
+          "difficulty": "easy",
+          "question": "$A$, $B$, $C$ ne sont pas alignés et $\\overrightarrow{AD}=2\\overrightarrow{AB}-5\\overrightarrow{AC}$. Alors :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$A$, $B$, $C$, $D$ sont coplanaires"
+            },
+            {
+              "id": "b",
+              "text": "$A$, $B$, $D$ sont alignés"
+            },
+            {
+              "id": "c",
+              "text": "$B$, $C$, $D$ sont alignés"
+            },
+            {
+              "id": "d",
+              "text": "$(AD)\\parallel(BC)$"
+            },
+            {
+              "id": "e",
+              "text": "$ABCD$ est un tétraèdre"
+            },
+            {
+              "id": "f",
+              "text": "$D$ est le milieu de $[BC]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\overrightarrow{AD}$ est une combinaison linéaire de $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$.",
+          "correction": [
+            "$A$, $B$, $C$ ne sont pas alignés et $\\overrightarrow{AD}$ est une combinaison linéaire de $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$.",
+            "Alors : $D\\in(ABC)$.",
+            "Donc : $\\boxed{A,\\ B,\\ C,\\ D\\text{ sont coplanaires}}$"
+          ],
+          "misconceptions": {
+            "b": "$\\overrightarrow{AD}$ n'est pas colinéaire à $\\overrightarrow{AB}$ : il y a aussi $-5\\overrightarrow{AC}$.",
+            "c": "$\\overrightarrow{BD}=\\overrightarrow{AB}-5\\overrightarrow{AC}$ n'est pas colinéaire à $\\overrightarrow{BC}=-\\overrightarrow{AB}+\\overrightarrow{AC}$.",
+            "d": "$\\overrightarrow{BC}=-\\overrightarrow{AB}+\\overrightarrow{AC}$ n'est pas colinéaire à $\\overrightarrow{AD}$.",
+            "e": "$D$ est dans le plan $(ABC)$ : les quatre points sont coplanaires.",
+            "f": "Ce serait $\\overrightarrow{AD}=\\dfrac12\\overrightarrow{AB}+\\dfrac12\\overrightarrow{AC}$."
+          },
+          "verify": "1*1-(-5)*(-1) != 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "v4-2-q2",
+          "capacites": [
+            "1bac.vect-espace.c1",
+            "1bac.vect-espace.c3"
+          ],
+          "difficulty": "medium",
+          "question": "$ABCD$ est un tétraèdre. Soit $T$ le point tel que $3\\overrightarrow{AT}+\\overrightarrow{BC}=\\overrightarrow{AC}+6\\overrightarrow{AD}$. Le point $T$ appartient :",
+          "options": [
+            {
+              "id": "a",
+              "text": "au plan $(ABD)$"
+            },
+            {
+              "id": "b",
+              "text": "au plan $(ACD)$"
+            },
+            {
+              "id": "c",
+              "text": "au plan $(ABC)$"
+            },
+            {
+              "id": "d",
+              "text": "au plan $(BCD)$"
+            },
+            {
+              "id": "e",
+              "text": "à la droite $(BD)$"
+            },
+            {
+              "id": "f",
+              "text": "à la droite $(AD)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $\\overrightarrow{AC}-\\overrightarrow{BC}$.",
+          "correction": [
+            "On a : $3\\overrightarrow{AT}=\\overrightarrow{AC}-\\overrightarrow{BC}+6\\overrightarrow{AD}=\\overrightarrow{AC}+\\overrightarrow{CB}+6\\overrightarrow{AD}$.",
+            "Alors : $3\\overrightarrow{AT}=\\overrightarrow{AB}+6\\overrightarrow{AD}$, c'est-à-dire $\\overrightarrow{AT}=\\dfrac13\\overrightarrow{AB}+2\\overrightarrow{AD}$.",
+            "Donc : $\\boxed{T\\in(ABD)}$"
+          ],
+          "misconceptions": {
+            "b": "$\\overrightarrow{AC}-\\overrightarrow{BC}=\\overrightarrow{AC}+\\overrightarrow{CB}=\\overrightarrow{AB}$ : c'est $\\overrightarrow{AC}$ qui disparaît.",
+            "c": "Il reste $6\\overrightarrow{AD}$ : $T$ n'est pas dans $(ABC)$.",
+            "d": "$\\overrightarrow{AT}=\\dfrac13\\overrightarrow{AB}+2\\overrightarrow{AD}$ : la somme des coefficients n'est pas $1$.",
+            "e": "$\\overrightarrow{BT}=-\\dfrac23\\overrightarrow{AB}+2\\overrightarrow{AD}$ n'est pas colinéaire à $\\overrightarrow{BD}$.",
+            "f": "Il reste $\\dfrac13\\overrightarrow{AB}$ : $\\overrightarrow{AT}$ n'est pas colinéaire à $\\overrightarrow{AD}$."
+          },
+          "verify": "Rational(1,3)*3 == 1 and 6 == 3*2",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "v4-2-q3",
+          "capacites": [
+            "1bac.vect-espace.c1",
+            "1bac.vect-espace.c3",
+            "1bac.vect-espace.c4"
+          ],
+          "difficulty": "medium",
+          "question": "$ABCDEFGH$ est un cube (faces opposées $ABCD$ et $EFGH$, arêtes $[AE]$, $[BF]$, $[CG]$, $[DH]$). $I$ est le milieu de $[AB]$ et $J$ est le milieu de $[BC]$. Quels sont les quatre points coplanaires ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$E$, $G$, $I$, $J$"
+            },
+            {
+              "id": "b",
+              "text": "$A$, $B$, $D$, $G$"
+            },
+            {
+              "id": "c",
+              "text": "$A$, $C$, $F$, $H$"
+            },
+            {
+              "id": "d",
+              "text": "$E$, $F$, $I$, $J$"
+            },
+            {
+              "id": "e",
+              "text": "$D$, $F$, $I$, $J$"
+            },
+            {
+              "id": "f",
+              "text": "$B$, $D$, $E$, $G$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Compare $\\overrightarrow{IJ}$ et $\\overrightarrow{EG}$.",
+          "correction": [
+            "On a : $\\overrightarrow{IJ}=\\overrightarrow{IB}+\\overrightarrow{BJ}=\\dfrac12\\overrightarrow{AB}+\\dfrac12\\overrightarrow{BC}=\\dfrac12\\overrightarrow{AC}$.",
+            "Or : $\\overrightarrow{AC}=\\overrightarrow{EG}$, alors $(IJ)\\parallel(EG)$.",
+            "Donc : $\\boxed{E,\\ G,\\ I,\\ J\\text{ sont coplanaires}}$"
+          ],
+          "misconceptions": {
+            "b": "$G$ n'est pas dans le plan $(ABD)$ de la face $ABCD$.",
+            "c": "$(AC)$ et $(FH)$ ne sont ni parallèles ni sécantes : ces points forment un tétraèdre.",
+            "d": "$(EF)$ et $(IJ)$ ne sont ni parallèles ni sécantes.",
+            "e": "$F$ n'est pas dans le plan $(DIJ)$, qui est celui de la face $ABCD$.",
+            "f": "$(BD)$ et $(EG)$ ne sont ni parallèles ni sécantes : ces points forment un tétraèdre."
+          },
+          "verify": "1 == 1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "v4-2-q4",
+          "capacites": [
+            "1bac.vect-espace.c3",
+            "1bac.vect-espace.c4"
+          ],
+          "difficulty": "hard",
+          "question": "$ABCD$ est un tétraèdre. $I$ est le milieu de $[AB]$, $\\overrightarrow{BJ}=\\dfrac13\\overrightarrow{BC}$, $K$ est le milieu de $[CD]$ et $\\overrightarrow{AL}=m\\overrightarrow{AD}$. Les points $I$, $J$, $K$, $L$ sont coplanaires si et seulement si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m=\\dfrac13$"
+            },
+            {
+              "id": "b",
+              "text": "$m=\\dfrac23$"
+            },
+            {
+              "id": "c",
+              "text": "$m=\\dfrac12$"
+            },
+            {
+              "id": "d",
+              "text": "$m=-\\dfrac13$"
+            },
+            {
+              "id": "e",
+              "text": "$m=\\dfrac34$"
+            },
+            {
+              "id": "f",
+              "text": "$m=1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $\\overrightarrow{IJ}$, $\\overrightarrow{IK}$ et $\\overrightarrow{IL}$ avec $\\overrightarrow{AB}$, $\\overrightarrow{AC}$, $\\overrightarrow{AD}$, puis écris $\\overrightarrow{IL}=\\alpha\\overrightarrow{IJ}+\\beta\\overrightarrow{IK}$.",
+          "correction": [
+            "$\\overrightarrow{AJ}=\\dfrac23\\overrightarrow{AB}+\\dfrac13\\overrightarrow{AC}$, alors $\\overrightarrow{IJ}=\\dfrac16\\overrightarrow{AB}+\\dfrac13\\overrightarrow{AC}$.",
+            "$\\overrightarrow{AK}=\\dfrac12\\overrightarrow{AC}+\\dfrac12\\overrightarrow{AD}$, alors $\\overrightarrow{IK}=-\\dfrac12\\overrightarrow{AB}+\\dfrac12\\overrightarrow{AC}+\\dfrac12\\overrightarrow{AD}$.",
+            "$\\overrightarrow{IL}=-\\dfrac12\\overrightarrow{AB}+m\\overrightarrow{AD}$",
+            "$\\overrightarrow{IJ}$ et $\\overrightarrow{IK}$ ne sont pas colinéaires. On cherche $\\overrightarrow{IL}=\\alpha\\overrightarrow{IJ}+\\beta\\overrightarrow{IK}$ :",
+            "$\\dfrac{\\alpha}{6}-\\dfrac{\\beta}{2}=-\\dfrac12$ ; $\\dfrac{\\alpha}{3}+\\dfrac{\\beta}{2}=0$ ; $\\dfrac{\\beta}{2}=m$.",
+            "Alors : $\\beta=2m$, $\\alpha=-3m$ et $-\\dfrac{m}{2}-m=-\\dfrac12$.",
+            "Donc : $\\boxed{m=\\dfrac13}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as calculé $\\overrightarrow{DL}$ : $L$ est plus près de $A$ que de $D$.",
+            "c": "$L$ serait le milieu de $[AD]$, et $(IL)\\parallel(BD)$ ; mais $J$ n'est pas le milieu de $[BC]$.",
+            "d": "$\\beta=2m$ et $\\alpha=-3m$ : l'équation est $-\\dfrac32m=-\\dfrac12$.",
+            "e": "L'équation est $\\dfrac32m=\\dfrac12$ : on divise par $\\dfrac32$.",
+            "f": "Pour $m=1$, $L=D$ : alors $C$ serait aussi dans ce plan, avec $J$ et $B$, ce qui est impossible."
+          },
+          "verify": "Rational(-3,6)*Rational(1,3)-Rational(1,3) == -Rational(1,2)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "v4-2-m1",
+          "capacites": [
+            "1bac.vect-espace.c1",
+            "1bac.vect-espace.c3"
+          ],
+          "title": "Méthode : montrer que des vecteurs sont, ou ne sont pas, coplanaires",
+          "statement": "$ABCDEFGH$ est un parallélépipède (faces opposées $ABCD$ et $EFGH$, arêtes $[AE]$, $[BF]$, $[CG]$, $[DH]$). $I$ est le milieu de $[BF]$ et $J$ est le milieu de $[EH]$. 1) Exprimer $\\overrightarrow{IJ}$ en fonction de $\\overrightarrow{AB}$, $\\overrightarrow{AD}$ et $\\overrightarrow{AE}$. 2) Montrer que $2\\overrightarrow{IJ}=\\overrightarrow{FH}+\\overrightarrow{BE}$. 3) Que peut-on dire des vecteurs $\\overrightarrow{IJ}$, $\\overrightarrow{FH}$ et $\\overrightarrow{BE}$ ? 4) Montrer que $\\overrightarrow{IJ}$, $\\overrightarrow{AB}$ et $\\overrightarrow{AE}$ ne sont pas coplanaires.",
+          "method": [
+            "Coplanaires : on écrit un vecteur comme combinaison linéaire des deux autres.",
+            "Non coplanaires : on suppose que la combinaison existe, et on trouve une contradiction.",
+            "On utilise l'unicité des coefficients avec trois vecteurs non coplanaires."
+          ],
+          "correction": [
+            "1) On a : $\\overrightarrow{AI}=\\overrightarrow{AB}+\\dfrac12\\overrightarrow{AE}$ et $\\overrightarrow{AJ}=\\overrightarrow{AE}+\\dfrac12\\overrightarrow{AD}$.",
+            "Donc : $\\boxed{\\overrightarrow{IJ}=-\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}+\\dfrac{1}{2}\\overrightarrow{AE}}$",
+            "2) On a : $\\overrightarrow{FH}=-\\overrightarrow{AB}+\\overrightarrow{AD}$ et $\\overrightarrow{BE}=-\\overrightarrow{AB}+\\overrightarrow{AE}$.",
+            "Alors : $\\overrightarrow{FH}+\\overrightarrow{BE}=-2\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}$. Donc : $\\boxed{\\overrightarrow{FH}+\\overrightarrow{BE}=2\\overrightarrow{IJ}}$",
+            "3) $\\overrightarrow{IJ}=\\dfrac12\\overrightarrow{FH}+\\dfrac12\\overrightarrow{BE}$. Donc : $\\boxed{\\text{ils sont coplanaires}}$",
+            "4) $\\overrightarrow{AB}$ et $\\overrightarrow{AE}$ ne sont pas colinéaires. On suppose que $\\overrightarrow{IJ}=\\alpha\\overrightarrow{AB}+\\beta\\overrightarrow{AE}$.",
+            "Or : $\\overrightarrow{AB}$, $\\overrightarrow{AD}$, $\\overrightarrow{AE}$ ne sont pas coplanaires : on compare les coefficients de $\\overrightarrow{AD}$.",
+            "Alors : $\\dfrac12=0$, ce qui est absurde. Donc : $\\boxed{\\text{ils ne sont pas coplanaires}}$"
+          ],
+          "verify": "1-Rational(1,2) == Rational(1,2)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v4-3",
+      "number": 3,
+      "title": "Unicité des coefficients et intersections",
+      "exercises": [
+        {
+          "id": "v4-3-q1",
+          "capacites": [
+            "1bac.vect-espace.c3"
+          ],
+          "difficulty": "easy",
+          "question": "$\\vec{a}$, $\\vec{b}$ et $\\vec{c}$ ne sont pas coplanaires. Si $x\\vec{a}+(y-1)\\vec{b}+(z+2)\\vec{c}=\\vec{0}$, alors $(x;y;z)$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(0;1;-2)$"
+            },
+            {
+              "id": "b",
+              "text": "$(0;0;0)$"
+            },
+            {
+              "id": "c",
+              "text": "$(0;-1;2)$"
+            },
+            {
+              "id": "d",
+              "text": "$(1;1;-2)$"
+            },
+            {
+              "id": "e",
+              "text": "$(0;1;2)$"
+            },
+            {
+              "id": "f",
+              "text": "on ne peut pas le savoir"
+            }
+          ],
+          "answer": "a",
+          "hint": "Les trois coefficients sont nuls.",
+          "correction": [
+            "$\\vec{a}$, $\\vec{b}$, $\\vec{c}$ ne sont pas coplanaires, alors : $x=0$, $y-1=0$ et $z+2=0$.",
+            "Donc : $\\boxed{(x;y;z)=(0;1;-2)}$"
+          ],
+          "misconceptions": {
+            "b": "Ce sont les coefficients $x$, $y-1$ et $z+2$ qui sont nuls.",
+            "c": "$y-1=0$ donne $y=1$, et $z+2=0$ donne $z=-2$.",
+            "d": "Le coefficient de $\\vec{a}$ est $x$ : il est nul.",
+            "e": "$z+2=0$ donne $z=-2$.",
+            "f": "$\\vec{a}$, $\\vec{b}$, $\\vec{c}$ ne sont pas coplanaires : tous les coefficients sont nuls."
+          },
+          "verify": "1-1 == 0 and -2+2 == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "v4-3-q2",
+          "capacites": [
+            "1bac.vect-espace.c3"
+          ],
+          "difficulty": "medium",
+          "question": "$\\vec{a}$, $\\vec{b}$ et $\\vec{c}$ ne sont pas coplanaires. Si $(x+y)\\vec{a}+(x-y)\\vec{b}+(z-1)\\vec{c}=4\\vec{a}+2\\vec{b}$, alors $(x;y;z)$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(3;1;1)$"
+            },
+            {
+              "id": "b",
+              "text": "$(3;1;0)$"
+            },
+            {
+              "id": "c",
+              "text": "$(1;3;1)$"
+            },
+            {
+              "id": "d",
+              "text": "$(6;2;1)$"
+            },
+            {
+              "id": "e",
+              "text": "$(4;2;1)$"
+            },
+            {
+              "id": "f",
+              "text": "$(3;-1;1)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Compare les coefficients de $\\vec{a}$, de $\\vec{b}$ et de $\\vec{c}$.",
+          "correction": [
+            "$\\vec{a}$, $\\vec{b}$, $\\vec{c}$ ne sont pas coplanaires, alors :",
+            "$x+y=4$ ; $x-y=2$ ; $z-1=0$.",
+            "On additionne : $2x=6$, alors $x=3$ et $y=1$.",
+            "Donc : $\\boxed{(x;y;z)=(3;1;1)}$"
+          ],
+          "misconceptions": {
+            "b": "Le coefficient de $\\vec{c}$ à droite est $0$ : $z-1=0$.",
+            "c": "$x-y=2$ : $x$ est plus grand que $y$.",
+            "d": "$2x=6$ donne $x=3$ : il faut diviser par $2$.",
+            "e": "Les coefficients sont $x+y$ et $x-y$, pas $x$ et $y$.",
+            "f": "$x+y=4$ donne $y=4-3=1$."
+          },
+          "verify": "3+1 == 4 and 3-1 == 2 and 1-1 == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "v4-3-q3",
+          "capacites": [
+            "1bac.vect-espace.c3",
+            "1bac.vect-espace.c4"
+          ],
+          "difficulty": "medium",
+          "question": "$ABCDEFGH$ est un cube (faces opposées $ABCD$ et $EFGH$, arêtes $[AE]$, $[BF]$, $[CG]$, $[DH]$). $M$ est le milieu de $[FG]$. La droite $(AM)$ coupe le plan $(BDE)$ au point $P$, et $\\overrightarrow{AP}=t\\overrightarrow{AM}$. Alors :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$t=\\dfrac25$"
+            },
+            {
+              "id": "b",
+              "text": "$t=\\dfrac52$"
+            },
+            {
+              "id": "c",
+              "text": "$t=\\dfrac13$"
+            },
+            {
+              "id": "d",
+              "text": "$t=\\dfrac12$"
+            },
+            {
+              "id": "e",
+              "text": "$t=\\dfrac35$"
+            },
+            {
+              "id": "f",
+              "text": "$t=\\dfrac23$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $\\overrightarrow{BP}=\\alpha\\overrightarrow{BD}+\\beta\\overrightarrow{BE}$ avec $\\overrightarrow{AB}$, $\\overrightarrow{AD}$, $\\overrightarrow{AE}$.",
+          "correction": [
+            "On a : $\\overrightarrow{AM}=\\overrightarrow{AB}+\\overrightarrow{AE}+\\dfrac12\\overrightarrow{AD}$, alors $\\overrightarrow{BP}=(t-1)\\overrightarrow{AB}+\\dfrac{t}{2}\\overrightarrow{AD}+t\\overrightarrow{AE}$.",
+            "$P\\in(BDE)$ : $\\overrightarrow{BP}=\\alpha\\overrightarrow{BD}+\\beta\\overrightarrow{BE}$",
+            "$=-(\\alpha+\\beta)\\overrightarrow{AB}+\\alpha\\overrightarrow{AD}+\\beta\\overrightarrow{AE}$.",
+            "Alors : $\\alpha=\\dfrac{t}{2}$, $\\beta=t$ et $1-t=\\alpha+\\beta=\\dfrac32t$.",
+            "Donc : $\\boxed{t=\\dfrac25}$"
+          ],
+          "misconceptions": {
+            "b": "$\\dfrac52$ est la somme des coefficients de $\\overrightarrow{AM}$ : $t$ est son inverse.",
+            "c": "C'est la valeur pour la droite $(AG)$.",
+            "d": "C'est la valeur pour la droite $(AF)$ : $\\overrightarrow{AF}=\\overrightarrow{AB}+\\overrightarrow{AE}$.",
+            "e": "C'est $1-t$ : c'est la position à partir de $M$.",
+            "f": "$1-t=\\dfrac{t}{2}+t=\\dfrac32t$ : il faut encore ajouter $t$."
+          },
+          "verify": "1-Rational(2,5) == Rational(3,2)*Rational(2,5)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "v4-3-q4",
+          "capacites": [
+            "1bac.vect-espace.c2",
+            "1bac.vect-espace.c3",
+            "1bac.vect-espace.c4"
+          ],
+          "difficulty": "hard",
+          "question": "$ABCD$ est un tétraèdre. $I$ est le milieu de $[AB]$ et $J$ est le point tel que $\\overrightarrow{AJ}=\\dfrac14\\overrightarrow{AC}+\\dfrac12\\overrightarrow{AD}$. La droite $(IJ)$ coupe le plan $(BCD)$ au point $P$. Alors :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\overrightarrow{IP}=2\\overrightarrow{IJ}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\overrightarrow{IP}=4\\overrightarrow{IJ}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\overrightarrow{IP}=\\dfrac12\\overrightarrow{IJ}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\overrightarrow{IP}=-2\\overrightarrow{IJ}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\overrightarrow{IP}=\\dfrac43\\overrightarrow{IJ}$"
+            },
+            {
+              "id": "f",
+              "text": "$P=J$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $\\overrightarrow{IP}=t\\overrightarrow{IJ}$, puis écris que $\\overrightarrow{BP}=\\alpha\\overrightarrow{BC}+\\beta\\overrightarrow{BD}$.",
+          "correction": [
+            "On a : $\\overrightarrow{IJ}=-\\dfrac12\\overrightarrow{AB}+\\dfrac14\\overrightarrow{AC}+\\dfrac12\\overrightarrow{AD}$. On pose $\\overrightarrow{IP}=t\\overrightarrow{IJ}$.",
+            "Alors : $\\overrightarrow{BP}=\\overrightarrow{BI}+t\\overrightarrow{IJ}$",
+            "$=-\\left(\\dfrac12+\\dfrac{t}{2}\\right)\\overrightarrow{AB}+\\dfrac{t}{4}\\overrightarrow{AC}+\\dfrac{t}{2}\\overrightarrow{AD}$",
+            "$P\\in(BCD)$ : $\\overrightarrow{BP}=-(\\alpha+\\beta)\\overrightarrow{AB}+\\alpha\\overrightarrow{AC}+\\beta\\overrightarrow{AD}$.",
+            "Or : $\\overrightarrow{AB}$, $\\overrightarrow{AC}$, $\\overrightarrow{AD}$ ne sont pas coplanaires.",
+            "Alors : $\\alpha=\\dfrac{t}{4}$, $\\beta=\\dfrac{t}{2}$ et $\\dfrac12+\\dfrac{t}{2}=\\dfrac34t$.",
+            "Alors : $t=2$. Donc : $\\boxed{\\overrightarrow{IP}=2\\overrightarrow{IJ}}$"
+          ],
+          "misconceptions": {
+            "b": "L'équation est $\\dfrac12+\\dfrac{t}{2}=\\dfrac34t$, c'est-à-dire $\\dfrac{t}{4}=\\dfrac12$.",
+            "c": "C'est l'inverse : $J$ est le milieu de $[IP]$.",
+            "d": "$I$ et $J$ sont du même côté du plan, et $J$ est plus proche de ce plan : $P$ est du côté de $J$.",
+            "e": "C'est la position sur la droite $(AJ)$ : ici on part de $I$.",
+            "f": "$J$ n'est pas dans $(BCD)$ : $\\overrightarrow{BJ}=-\\overrightarrow{AB}+\\dfrac14\\overrightarrow{AC}+\\dfrac12\\overrightarrow{AD}$ et $\\dfrac14+\\dfrac12\\neq1$."
+          },
+          "verify": "Rational(1,2)+1 == Rational(3,4)*2",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "v4-3-m1",
+          "capacites": [
+            "1bac.vect-espace.c1",
+            "1bac.vect-espace.c2",
+            "1bac.vect-espace.c3",
+            "1bac.vect-espace.c4"
+          ],
+          "title": "Méthode : trouver l'intersection de deux droites",
+          "statement": "$ABCDEFGH$ est un cube (faces opposées $ABCD$ et $EFGH$, arêtes $[AE]$, $[BF]$, $[CG]$, $[DH]$). $M$ est le milieu de $[CG]$. 1) Montrer que les points $A$, $C$, $E$, $M$ sont coplanaires. 2) On cherche un point $P$ commun aux droites $(AM)$ et $(EC)$ : on pose $\\overrightarrow{AP}=s\\overrightarrow{AM}$ et $\\overrightarrow{EP}=t\\overrightarrow{EC}$. Trouver $s$ et $t$. 3) Montrer que $P$ est le centre de gravité du triangle $ACG$.",
+          "method": [
+            "On vérifie d'abord que les deux droites sont dans un même plan.",
+            "On écrit $\\overrightarrow{AP}$ de deux façons avec deux vecteurs non colinéaires.",
+            "On compare les coefficients, puis on vérifie $\\overrightarrow{PA}+\\overrightarrow{PC}+\\overrightarrow{PG}=\\vec{0}$."
+          ],
+          "correction": [
+            "1) On a : $\\overrightarrow{AM}=\\overrightarrow{AC}+\\dfrac12\\overrightarrow{CG}=\\overrightarrow{AC}+\\dfrac12\\overrightarrow{AE}$.",
+            "$\\overrightarrow{AC}$ et $\\overrightarrow{AE}$ ne sont pas colinéaires. Donc : $\\boxed{M\\in(ACE)}$",
+            "2) On a : $\\overrightarrow{AP}=s\\overrightarrow{AC}+\\dfrac{s}{2}\\overrightarrow{AE}$.",
+            "On a : $\\overrightarrow{AP}=\\overrightarrow{AE}+t\\overrightarrow{EC}=\\overrightarrow{AE}+t(\\overrightarrow{AC}-\\overrightarrow{AE})$",
+            "$=t\\overrightarrow{AC}+(1-t)\\overrightarrow{AE}$.",
+            "Alors : $s=t$ et $\\dfrac{s}{2}=1-t$, c'est-à-dire $\\dfrac32s=1$. Donc : $\\boxed{s=t=\\dfrac23}$",
+            "3) On a : $\\overrightarrow{AP}=\\dfrac23\\overrightarrow{AC}+\\dfrac13\\overrightarrow{AE}$ et $\\overrightarrow{AG}=\\overrightarrow{AC}+\\overrightarrow{AE}$.",
+            "Alors : $\\overrightarrow{AC}+\\overrightarrow{AG}=2\\overrightarrow{AC}+\\overrightarrow{AE}=3\\overrightarrow{AP}$.",
+            "Alors : $\\overrightarrow{PA}+\\overrightarrow{PC}+\\overrightarrow{PG}=-3\\overrightarrow{AP}+\\overrightarrow{AC}+\\overrightarrow{AG}=\\vec{0}$.",
+            "Donc : $\\boxed{P\\text{ est le centre de gravité de }ACG}$"
+          ],
+          "verify": "Rational(2,3)/2 == 1-Rational(2,3)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

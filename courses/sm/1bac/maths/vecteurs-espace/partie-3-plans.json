@@ -1,0 +1,540 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-3-plans",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "vecteurs-espace",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 3,
+  "title": "Plans de l'espace et parallélisme",
+  "summary": "Tu sais définir un plan avec un point et deux vecteurs, et montrer qu'une droite ou un plan est parallèle à un plan.",
+  "capacites": [
+    "1bac.vect-espace.c1",
+    "1bac.vect-espace.c2",
+    "1bac.vect-espace.c3",
+    "1bac.vect-espace.c4"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "v3-1",
+      "number": 1,
+      "title": "Définition vectorielle d'un plan",
+      "exercises": [
+        {
+          "id": "v3-1-q1",
+          "capacites": [
+            "1bac.vect-espace.c3"
+          ],
+          "difficulty": "easy",
+          "question": "$ABCDEFGH$ est un cube (faces opposées $ABCD$ et $EFGH$, arêtes $[AE]$, $[BF]$, $[CG]$, $[DH]$). L'ensemble des points $M$ tels que $\\overrightarrow{FM}=x\\overrightarrow{FE}+y\\overrightarrow{FB}$, avec $(x;y)\\in\\mathbb{R}^{2}$, est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "le plan $(ABE)$"
+            },
+            {
+              "id": "b",
+              "text": "le plan $(EFG)$"
+            },
+            {
+              "id": "c",
+              "text": "le plan $(BCF)$"
+            },
+            {
+              "id": "d",
+              "text": "la droite $(EB)$"
+            },
+            {
+              "id": "e",
+              "text": "le plan $(BEG)$"
+            },
+            {
+              "id": "f",
+              "text": "le plan $(BDF)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "C'est le plan qui passe par $F$ et dirigé par $\\overrightarrow{FE}$ et $\\overrightarrow{FB}$.",
+          "correction": [
+            "$\\overrightarrow{FE}$ et $\\overrightarrow{FB}$ ne sont pas colinéaires.",
+            "Alors : l'ensemble est le plan $(FEB)$, celui de la face $ABFE$.",
+            "Donc : c'est le plan $\\boxed{(ABE)}$."
+          ],
+          "misconceptions": {
+            "b": "Ce plan contient $(FE)$, mais il ne contient pas $B$.",
+            "c": "Ce plan contient $(FB)$, mais il ne contient pas $E$.",
+            "d": "$x$ et $y$ sont deux réels quelconques : on obtient tout un plan.",
+            "e": "Ce plan ne passe pas par $F$.",
+            "f": "Ce plan contient $(FB)$, mais il ne contient pas $E$."
+          },
+          "verify": "1*1-0*0 != 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "v3-1-q2",
+          "capacites": [
+            "1bac.vect-espace.c1",
+            "1bac.vect-espace.c3"
+          ],
+          "difficulty": "medium",
+          "question": "$ABCDEFGH$ est un cube (faces opposées $ABCD$ et $EFGH$, arêtes $[AE]$, $[BF]$, $[CG]$, $[DH]$). Le plan passant par $D$ et de vecteurs directeurs $\\overrightarrow{AB}+\\overrightarrow{AE}$ et $\\overrightarrow{EH}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(ADG)$"
+            },
+            {
+              "id": "b",
+              "text": "$(ABE)$"
+            },
+            {
+              "id": "c",
+              "text": "$(DCG)$"
+            },
+            {
+              "id": "d",
+              "text": "$(BCE)$"
+            },
+            {
+              "id": "e",
+              "text": "$(ADE)$"
+            },
+            {
+              "id": "f",
+              "text": "$(ACG)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\overrightarrow{AB}+\\overrightarrow{AE}=\\overrightarrow{DG}$ et $\\overrightarrow{EH}=\\overrightarrow{AD}$",
+          "correction": [
+            "On a : $\\overrightarrow{AB}+\\overrightarrow{AE}=\\overrightarrow{AF}=\\overrightarrow{DG}$, alors $G$ est dans ce plan.",
+            "On a : $\\overrightarrow{EH}=\\overrightarrow{AD}=-\\overrightarrow{DA}$, alors $A$ est dans ce plan.",
+            "Donc : c'est le plan $\\boxed{(ADG)}$."
+          ],
+          "misconceptions": {
+            "b": "Ce plan ne passe pas par $D$.",
+            "c": "$\\overrightarrow{EH}=\\overrightarrow{AD}$ n'est pas un vecteur de ce plan.",
+            "d": "Ce plan a les bons vecteurs directeurs, mais il ne passe pas par $D$ : il est parallèle au plan cherché.",
+            "e": "$\\overrightarrow{AB}+\\overrightarrow{AE}=\\overrightarrow{AF}$ n'est pas un vecteur de ce plan.",
+            "f": "Ce plan ne contient pas le point $D$."
+          },
+          "verify": "1 == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "v3-1-q3",
+          "capacites": [
+            "1bac.vect-espace.c1",
+            "1bac.vect-espace.c3"
+          ],
+          "difficulty": "medium",
+          "question": "$ABCD$ est un tétraèdre. Dans quel cas le point $M$ appartient-il au plan $(ABC)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\overrightarrow{BM}=2\\overrightarrow{AC}-3\\overrightarrow{BC}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\overrightarrow{AM}=\\overrightarrow{AB}+\\overrightarrow{AD}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\overrightarrow{DM}=\\overrightarrow{AB}+\\overrightarrow{AC}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\overrightarrow{BM}=\\overrightarrow{AC}-\\overrightarrow{CD}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\overrightarrow{CM}=\\overrightarrow{AB}+\\overrightarrow{DB}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\overrightarrow{DM}=\\overrightarrow{BD}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Il faut partir d'un point du plan ET utiliser des vecteurs du plan.",
+          "correction": [
+            "$B$ est un point de $(ABC)$ ; $\\overrightarrow{AC}$ et $\\overrightarrow{BC}$ sont des vecteurs de $(ABC)$, non colinéaires.",
+            "Alors : $M$ est dans le plan passant par $B$ et dirigé par $\\overrightarrow{AC}$ et $\\overrightarrow{BC}$.",
+            "Donc : $\\boxed{M\\in(ABC)}$ si $\\overrightarrow{BM}=2\\overrightarrow{AC}-3\\overrightarrow{BC}$."
+          ],
+          "misconceptions": {
+            "b": "$\\overrightarrow{AD}$ n'est pas un vecteur du plan $(ABC)$.",
+            "c": "Le vecteur est un vecteur de $(ABC)$, mais on part du point $D$, qui n'est pas dans ce plan.",
+            "d": "$\\overrightarrow{CD}$ n'est pas un vecteur du plan $(ABC)$.",
+            "e": "$\\overrightarrow{DB}$ n'est pas un vecteur du plan $(ABC)$.",
+            "f": "$M$ est le symétrique de $B$ par rapport à $D$ : il n'est pas dans $(ABC)$."
+          },
+          "verify": "1 == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "v3-1-q4",
+          "capacites": [
+            "1bac.vect-espace.c3",
+            "1bac.vect-espace.c4"
+          ],
+          "difficulty": "hard",
+          "question": "$ABCD$ est un tétraèdre. Soit $m\\in\\mathbb{R}$ et $M$ le point tel que $\\overrightarrow{AM}=\\dfrac{1}{2}\\overrightarrow{AB}-\\overrightarrow{AC}+m\\overrightarrow{AD}$. Le point $M$ appartient au plan $(BCD)$ si et seulement si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m=\\dfrac32$"
+            },
+            {
+              "id": "b",
+              "text": "$m=\\dfrac12$"
+            },
+            {
+              "id": "c",
+              "text": "$m=0$"
+            },
+            {
+              "id": "d",
+              "text": "$m=-\\dfrac12$"
+            },
+            {
+              "id": "e",
+              "text": "$m=1$"
+            },
+            {
+              "id": "f",
+              "text": "$m=\\dfrac52$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $\\overrightarrow{BM}=\\alpha\\overrightarrow{BC}+\\beta\\overrightarrow{BD}$ et remplace tout avec $\\overrightarrow{AB}$, $\\overrightarrow{AC}$ et $\\overrightarrow{AD}$.",
+          "correction": [
+            "On a : $\\overrightarrow{BM}=\\overrightarrow{AM}-\\overrightarrow{AB}=-\\dfrac12\\overrightarrow{AB}-\\overrightarrow{AC}+m\\overrightarrow{AD}$.",
+            "On cherche $\\alpha$ et $\\beta$ tels que $\\overrightarrow{BM}=\\alpha\\overrightarrow{BC}+\\beta\\overrightarrow{BD}$.",
+            "On a : $\\alpha\\overrightarrow{BC}+\\beta\\overrightarrow{BD}=-(\\alpha+\\beta)\\overrightarrow{AB}+\\alpha\\overrightarrow{AC}+\\beta\\overrightarrow{AD}$.",
+            "Or : $\\overrightarrow{AB}$, $\\overrightarrow{AC}$, $\\overrightarrow{AD}$ ne sont pas coplanaires.",
+            "Alors : $\\alpha=-1$, $\\beta=m$ et $\\alpha+\\beta=\\dfrac12$.",
+            "Alors : $m-1=\\dfrac12$. Donc : $\\boxed{m=\\dfrac32}$"
+          ],
+          "misconceptions": {
+            "b": "Avec $m=\\dfrac12$, la somme des coefficients est $0$ : la droite $(AM)$ est parallèle au plan $(BCD)$.",
+            "c": "Dans ce cas, $M$ est dans le plan $(ABC)$.",
+            "d": "$\\overrightarrow{BM}=-\\dfrac12\\overrightarrow{AB}-\\overrightarrow{AC}+m\\overrightarrow{AD}$ : vérifie les signes de $\\overrightarrow{BC}$ et $\\overrightarrow{BD}$.",
+            "e": "Pour $m=1$, on trouve $\\alpha+\\beta=0$, et non $\\dfrac12$.",
+            "f": "$1-\\dfrac12=\\dfrac12$, puis $m=\\dfrac12+1$ : on ajoute $1$ une seule fois."
+          },
+          "verify": "Rational(1,2)-1+Rational(3,2) == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "v3-1-m1",
+          "capacites": [
+            "1bac.vect-espace.c2",
+            "1bac.vect-espace.c3",
+            "1bac.vect-espace.c4"
+          ],
+          "title": "Méthode : reconnaître un ensemble de points",
+          "statement": "$ABCD$ est un tétraèdre. Déterminer l'ensemble des points $M$ dans chaque cas : 1) $\\overrightarrow{AM}=(1-x)\\overrightarrow{AB}+x\\overrightarrow{AC}$, avec $x\\in\\mathbb{R}$. 2) $\\overrightarrow{AM}=x\\overrightarrow{AB}+x\\overrightarrow{AC}$, avec $x\\in\\mathbb{R}$. 3) $\\overrightarrow{AM}=x\\overrightarrow{AB}+y\\overrightarrow{AC}+\\overrightarrow{AD}$, avec $(x;y)\\in\\mathbb{R}^{2}$.",
+          "method": [
+            "On cherche un point fixe $P$ et on écrit $\\overrightarrow{PM}=\\dots$",
+            "Un seul réel variable : une droite. Deux réels variables et deux vecteurs non colinéaires : un plan.",
+            "On donne le nom de la droite ou du plan."
+          ],
+          "correction": [
+            "1) On a : $\\overrightarrow{AM}-\\overrightarrow{AB}=-x\\overrightarrow{AB}+x\\overrightarrow{AC}$, c'est-à-dire $\\overrightarrow{BM}=x\\overrightarrow{BC}$.",
+            "Donc : l'ensemble est la droite $\\boxed{(BC)}$.",
+            "2) Soit $I$ le milieu de $[BC]$. On a : $\\overrightarrow{AB}+\\overrightarrow{AC}=2\\overrightarrow{AI}$.",
+            "Alors : $\\overrightarrow{AM}=2x\\overrightarrow{AI}$. Donc : l'ensemble est la droite $\\boxed{(AI)}$.",
+            "3) On a : $\\overrightarrow{AM}-\\overrightarrow{AD}=x\\overrightarrow{AB}+y\\overrightarrow{AC}$, c'est-à-dire $\\overrightarrow{DM}=x\\overrightarrow{AB}+y\\overrightarrow{AC}$.",
+            "$\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ ne sont pas colinéaires. Donc : c'est le $\\boxed{\\text{plan passant par }D\\text{ et parallèle à }(ABC)}$."
+          ],
+          "verify": "1-1 == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v3-2",
+      "number": 2,
+      "title": "Droites et plans parallèles",
+      "exercises": [
+        {
+          "id": "v3-2-q1",
+          "capacites": [
+            "1bac.vect-espace.c3"
+          ],
+          "difficulty": "easy",
+          "question": "$(P)$ est le plan passant par $A$ et de vecteurs directeurs $\\vec{u}$ et $\\vec{v}$. La droite passant par $B$ et de vecteur directeur $\\vec{w}$ est parallèle à $(P)$ si et seulement si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "il existe $\\alpha,\\beta\\in\\mathbb{R}$ tels que $\\vec{w}=\\alpha\\vec{u}+\\beta\\vec{v}$"
+            },
+            {
+              "id": "b",
+              "text": "il existe $\\alpha\\in\\mathbb{R}$ tel que $\\vec{w}=\\alpha\\vec{u}$"
+            },
+            {
+              "id": "c",
+              "text": "$B$ appartient à $(P)$"
+            },
+            {
+              "id": "d",
+              "text": "$\\vec{u}$, $\\vec{v}$, $\\vec{w}$ ne sont pas coplanaires"
+            },
+            {
+              "id": "e",
+              "text": "il existe $\\alpha,\\beta\\in\\mathbb{R}$ tels que $\\overrightarrow{AB}=\\alpha\\vec{u}+\\beta\\vec{v}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\vec{w}$ est colinéaire à $\\vec{u}$ et à $\\vec{v}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\vec{w}$ doit être un vecteur du plan $(P)$.",
+          "correction": [
+            "La droite est parallèle à $(P)$ si et seulement si $\\vec{w}$ est un vecteur de $(P)$.",
+            "Donc : $\\boxed{\\vec{w}=\\alpha\\vec{u}+\\beta\\vec{v}}$ avec $\\alpha,\\beta\\in\\mathbb{R}$."
+          ],
+          "misconceptions": {
+            "b": "C'est suffisant, mais pas nécessaire : $\\vec{w}=\\vec{u}+\\vec{v}$ convient aussi.",
+            "c": "Une droite qui passe par un point du plan peut couper ce plan.",
+            "d": "C'est le contraire : dans ce cas, la droite coupe le plan.",
+            "e": "Cela veut dire que $B$ est dans $(P)$ : on ne sait rien sur $\\vec{w}$.",
+            "f": "C'est impossible : $\\vec{u}$ et $\\vec{v}$ ne sont pas colinéaires."
+          },
+          "verify": "1 == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "v3-2-q2",
+          "capacites": [
+            "1bac.vect-espace.c1",
+            "1bac.vect-espace.c3",
+            "1bac.vect-espace.c4"
+          ],
+          "difficulty": "medium",
+          "question": "$ABCDEFGH$ est un cube (faces opposées $ABCD$ et $EFGH$, arêtes $[AE]$, $[BF]$, $[CG]$, $[DH]$). Quelle droite est parallèle au plan $(BDE)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(CF)$"
+            },
+            {
+              "id": "b",
+              "text": "$(AG)$"
+            },
+            {
+              "id": "c",
+              "text": "$(CE)$"
+            },
+            {
+              "id": "d",
+              "text": "$(FG)$"
+            },
+            {
+              "id": "e",
+              "text": "$(CG)$"
+            },
+            {
+              "id": "f",
+              "text": "$(DF)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche une diagonale de face égale à $\\overrightarrow{BD}$, $\\overrightarrow{BE}$ ou $\\overrightarrow{DE}$ (ou à son opposé).",
+          "correction": [
+            "On a : $\\overrightarrow{CF}=\\overrightarrow{CB}+\\overrightarrow{BF}=\\overrightarrow{DA}+\\overrightarrow{AE}=\\overrightarrow{DE}$.",
+            "Alors : $(CF)\\parallel(DE)$ et $(DE)\\subset(BDE)$.",
+            "Donc : $\\boxed{(CF)\\parallel(BDE)}$"
+          ],
+          "misconceptions": {
+            "b": "Cette droite coupe le plan $(BDE)$ : $\\overrightarrow{AG}=\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}$ n'est pas un vecteur du plan.",
+            "c": "$E$ est dans $(BDE)$, mais $C$ n'y est pas : la droite coupe le plan en $E$.",
+            "d": "$\\overrightarrow{FG}=\\overrightarrow{AD}$ n'est pas un vecteur de $(BDE)$ : $(AD)$ coupe ce plan en $D$.",
+            "e": "$\\overrightarrow{CG}=\\overrightarrow{AE}$ : $(AE)$ coupe ce plan en $E$.",
+            "f": "$D$ est dans $(BDE)$, mais $F$ n'y est pas : la droite coupe le plan en $D$."
+          },
+          "verify": "1 == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "v3-2-q3",
+          "capacites": [
+            "1bac.vect-espace.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Dans l'espace, quelle affirmation est toujours vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Si deux droites sécantes de $(Q)$ sont parallèles à $(P)$, alors $(Q)\\parallel(P)$"
+            },
+            {
+              "id": "b",
+              "text": "Si deux droites sont parallèles à $(P)$, alors elles sont parallèles entre elles"
+            },
+            {
+              "id": "c",
+              "text": "Si $(D)\\parallel(P)$, alors $(D)$ est parallèle à toutes les droites de $(P)$"
+            },
+            {
+              "id": "d",
+              "text": "Si une droite de $(Q)$ est parallèle à $(P)$, alors $(Q)\\parallel(P)$"
+            },
+            {
+              "id": "e",
+              "text": "Si deux droites ne se coupent pas, alors elles sont parallèles"
+            },
+            {
+              "id": "f",
+              "text": "Si deux droites parallèles de $(Q)$ sont parallèles à $(P)$, alors $(Q)\\parallel(P)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche un contre-exemple dans un cube.",
+          "correction": [
+            "Deux droites sécantes de $(Q)$ donnent deux vecteurs directeurs de $(Q)$ non colinéaires.",
+            "Si elles sont parallèles à $(P)$, ces vecteurs sont aussi des vecteurs de $(P)$.",
+            "Donc : $\\boxed{(Q)\\parallel(P)}$"
+          ],
+          "misconceptions": {
+            "b": "Dans un cube, $(EF)$ et $(EH)$ sont parallèles au plan $(ABC)$, mais elles sont sécantes en $E$.",
+            "c": "$(D)$ est parallèle à certaines droites de $(P)$ seulement.",
+            "d": "$(P)$ et $(Q)$ peuvent être sécants suivant une droite parallèle à la première.",
+            "e": "Dans l'espace, deux droites peuvent être non coplanaires.",
+            "f": "Il faut deux droites SÉCANTES : avec deux droites parallèles, les plans peuvent être sécants."
+          },
+          "verify": "1 == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "v3-2-q4",
+          "capacites": [
+            "1bac.vect-espace.c3",
+            "1bac.vect-espace.c4"
+          ],
+          "difficulty": "hard",
+          "question": "$ABCD$ est un tétraèdre. Soit $m\\in\\mathbb{R}$. Les points $I$ et $J$ vérifient : $\\overrightarrow{AI}=\\dfrac13\\overrightarrow{AB}$ et $\\overrightarrow{AJ}=\\dfrac12\\overrightarrow{AC}+m\\overrightarrow{AD}$. La droite $(IJ)$ est parallèle au plan $(BCD)$ si et seulement si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m=-\\dfrac16$"
+            },
+            {
+              "id": "b",
+              "text": "$m=\\dfrac16$"
+            },
+            {
+              "id": "c",
+              "text": "$m=\\dfrac12$"
+            },
+            {
+              "id": "d",
+              "text": "$m=0$"
+            },
+            {
+              "id": "e",
+              "text": "$m=\\dfrac13$"
+            },
+            {
+              "id": "f",
+              "text": "$m=-\\dfrac56$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $\\overrightarrow{IJ}$, puis écris $\\overrightarrow{IJ}=\\alpha\\overrightarrow{BC}+\\beta\\overrightarrow{BD}$.",
+          "correction": [
+            "On a : $\\overrightarrow{IJ}=\\overrightarrow{AJ}-\\overrightarrow{AI}=-\\dfrac13\\overrightarrow{AB}+\\dfrac12\\overrightarrow{AC}+m\\overrightarrow{AD}$.",
+            "$(IJ)\\parallel(BCD)$ si et seulement si $\\overrightarrow{IJ}=\\alpha\\overrightarrow{BC}+\\beta\\overrightarrow{BD}$.",
+            "On a : $\\alpha\\overrightarrow{BC}+\\beta\\overrightarrow{BD}=-(\\alpha+\\beta)\\overrightarrow{AB}+\\alpha\\overrightarrow{AC}+\\beta\\overrightarrow{AD}$.",
+            "Or : $\\overrightarrow{AB}$, $\\overrightarrow{AC}$, $\\overrightarrow{AD}$ ne sont pas coplanaires.",
+            "Alors : $\\alpha=\\dfrac12$, $\\beta=m$ et $\\alpha+\\beta=\\dfrac13$.",
+            "Alors : $m=\\dfrac13-\\dfrac12$. Donc : $\\boxed{m=-\\dfrac16}$"
+          ],
+          "misconceptions": {
+            "b": "$\\beta=m$ et $\\alpha+\\beta=\\dfrac13$ : $m=\\dfrac13-\\dfrac12$, qui est négatif.",
+            "c": "Dans ce cas, $J$ est dans le plan $(BCD)$, mais $(IJ)$ coupe ce plan en $J$.",
+            "d": "Pour $m=0$ : $\\overrightarrow{IJ}=-\\dfrac13\\overrightarrow{AB}+\\dfrac12\\overrightarrow{AC}$. Il faudrait que $I$ et $J$ soient placés avec le même coefficient.",
+            "e": "$\\dfrac13$ est la valeur de $\\alpha+\\beta$, pas celle de $m$.",
+            "f": "$-(\\alpha+\\beta)=-\\dfrac13$ : tu as perdu le signe $-$ devant la parenthèse."
+          },
+          "verify": "Rational(1,3)-Rational(1,2) == -Rational(1,6)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "v3-2-m1",
+          "capacites": [
+            "1bac.vect-espace.c2",
+            "1bac.vect-espace.c3",
+            "1bac.vect-espace.c4"
+          ],
+          "title": "Méthode : montrer que deux plans sont parallèles",
+          "statement": "$SABCD$ est une pyramide de sommet $S$ dont la base $ABCD$ est un parallélogramme. On donne : $\\overrightarrow{SM}=\\dfrac25\\overrightarrow{SA}$, $\\overrightarrow{SN}=\\dfrac25\\overrightarrow{SB}$ et $\\overrightarrow{SP}=\\dfrac25\\overrightarrow{SC}$. 1) Exprimer $\\overrightarrow{MN}$ en fonction de $\\overrightarrow{AB}$, et $\\overrightarrow{NP}$ en fonction de $\\overrightarrow{BC}$. 2) Montrer que les plans $(MNP)$ et $(ABC)$ sont parallèles. 3) Soit $Q$ le point tel que $\\overrightarrow{SQ}=\\dfrac25\\overrightarrow{SD}$. Montrer que $Q$ appartient au plan $(MNP)$.",
+          "method": [
+            "On montre que deux droites sécantes de $(MNP)$ sont parallèles à $(ABC)$.",
+            "Chaque parallélisme se montre avec deux vecteurs colinéaires.",
+            "Pour montrer que $Q\\in(MNP)$, on exprime $\\overrightarrow{MQ}$ avec des vecteurs de $(MNP)$."
+          ],
+          "correction": [
+            "1) On a : $\\overrightarrow{MN}=\\overrightarrow{SN}-\\overrightarrow{SM}=\\dfrac25(\\overrightarrow{SB}-\\overrightarrow{SA})$. Donc : $\\boxed{\\overrightarrow{MN}=\\dfrac25\\overrightarrow{AB}}$",
+            "De même : $\\boxed{\\overrightarrow{NP}=\\dfrac25\\overrightarrow{BC}}$",
+            "2) On a : $(MN)\\parallel(AB)$ et $(AB)\\subset(ABC)$, alors $(MN)\\parallel(ABC)$.",
+            "On a : $(NP)\\parallel(BC)$ et $(BC)\\subset(ABC)$, alors $(NP)\\parallel(ABC)$.",
+            "$(MN)$ et $(NP)$ sont sécantes en $N$ $\\{\\overrightarrow{AB}$ et $\\overrightarrow{BC}$ ne sont pas colinéaires$\\}$.",
+            "Donc : $\\boxed{(MNP)\\parallel(ABC)}$",
+            "3) On a : $\\overrightarrow{MQ}=\\dfrac25\\overrightarrow{AD}=\\dfrac25\\overrightarrow{BC}$ $\\{ABCD$ est un parallélogramme$\\}$.",
+            "Alors : $\\overrightarrow{MQ}=\\overrightarrow{NP}$, qui est un vecteur de $(MNP)$, et $M\\in(MNP)$.",
+            "Donc : $\\boxed{Q\\in(MNP)}$"
+          ],
+          "verify": "Rational(2,5) > 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

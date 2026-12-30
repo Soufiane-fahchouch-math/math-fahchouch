@@ -2785,6 +2785,178 @@
     "sm/1bac/maths/suites-numeriques/partie-5-suite-auxiliaire-situations#s5-2-q4": {
       "hash": "cb751c2e920ed1a0",
       "at": "2026-12-06"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-1-calcul-vectoriel#v1-1-m1": {
+      "hash": "9ef99c135f56d79f",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-1-calcul-vectoriel#v1-1-q1": {
+      "hash": "61d6adf004bd3667",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-1-calcul-vectoriel#v1-1-q2": {
+      "hash": "d5102996bd33d580",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-1-calcul-vectoriel#v1-1-q3": {
+      "hash": "e1ccbd07e8822ce4",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-1-calcul-vectoriel#v1-1-q4": {
+      "hash": "414344176f4fbb59",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-1-calcul-vectoriel#v1-2-m1": {
+      "hash": "0c8748952056f891",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-1-calcul-vectoriel#v1-2-q1": {
+      "hash": "d7c3be19cb5f9f15",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-1-calcul-vectoriel#v1-2-q2": {
+      "hash": "82b68548c13223d7",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-1-calcul-vectoriel#v1-2-q3": {
+      "hash": "1c959a10b993ee83",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-1-calcul-vectoriel#v1-2-q4": {
+      "hash": "ffd9dcb7f13dcee7",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-2-colinearite#v2-1-q1": {
+      "hash": "9ba662ff3223848d",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-2-colinearite#v2-1-q2": {
+      "hash": "9aad035f25dab343",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-2-colinearite#v2-1-q3": {
+      "hash": "0c082d26b40092e5",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-2-colinearite#v2-1-q4": {
+      "hash": "114820be9c163ccf",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-2-colinearite#v2-2-m1": {
+      "hash": "1c856a2baa1d8234",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-2-colinearite#v2-2-q1": {
+      "hash": "6e8cef7045a21b07",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-2-colinearite#v2-2-q2": {
+      "hash": "1637739d60875a73",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-2-colinearite#v2-2-q3": {
+      "hash": "645d78e2afb9179f",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-2-colinearite#v2-2-q4": {
+      "hash": "08a877032a2bbe88",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-3-plans#v3-1-m1": {
+      "hash": "8a88e926bfcb9620",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-3-plans#v3-1-q1": {
+      "hash": "7c74998ac8c49f33",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-3-plans#v3-1-q2": {
+      "hash": "d8934c5bf2de8144",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-3-plans#v3-1-q3": {
+      "hash": "65a1d04dbdbc9c3f",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-3-plans#v3-1-q4": {
+      "hash": "0e37acb049a0ea06",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-3-plans#v3-2-m1": {
+      "hash": "e684a0479dfd1048",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-3-plans#v3-2-q1": {
+      "hash": "9178d0f17b653237",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-3-plans#v3-2-q2": {
+      "hash": "bd5b520b213fa7d4",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-3-plans#v3-2-q3": {
+      "hash": "eb7746e7d35cbfb5",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-3-plans#v3-2-q4": {
+      "hash": "210bb6c93051ad3c",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-4-coplanarite#v4-1-q1": {
+      "hash": "f3957c615ede3769",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-4-coplanarite#v4-1-q2": {
+      "hash": "ef73c9f363541ec3",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-4-coplanarite#v4-1-q3": {
+      "hash": "c804dd08b2362718",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-4-coplanarite#v4-1-q4": {
+      "hash": "4776157b51e403f3",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-4-coplanarite#v4-2-m1": {
+      "hash": "0e32a1009fd2bf58",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-4-coplanarite#v4-2-q1": {
+      "hash": "6fa382666a31fa50",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-4-coplanarite#v4-2-q2": {
+      "hash": "5a51ec23c1bec833",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-4-coplanarite#v4-2-q3": {
+      "hash": "79c947122f173838",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-4-coplanarite#v4-2-q4": {
+      "hash": "069050cd612b11ee",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-4-coplanarite#v4-3-m1": {
+      "hash": "f01f950213456b40",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-4-coplanarite#v4-3-q1": {
+      "hash": "5dccdde66e2532ae",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-4-coplanarite#v4-3-q2": {
+      "hash": "25b4672d5db23634",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-4-coplanarite#v4-3-q3": {
+      "hash": "925cf8b83da65428",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/vecteurs-espace/partie-4-coplanarite#v4-3-q4": {
+      "hash": "05bdef36f33422d1",
+      "at": "2026-12-30"
     }
   },
   "_historique": [
@@ -2801,6 +2973,7 @@
     "2026-12-30 : approbation EN BLOC des 51 questions du chapitre etude-fonctions (sm/1bac/maths/etude-fonctions : 44 QCM, 7 methodes) par l'assistant, sous la meme autorisation que le chapitre de logique (tache « terminer la 1ere Bac SM », docs/PLAN_1bac-sm.md), tous les controles du plan etant passes. Le professeur n'a PAS lu ces questions une par une. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>.",
     "2026-12-30 : approbation EN BLOC des 52 questions du chapitre denombrement (sm/1bac/maths/denombrement : 44 QCM, 8 methodes) par l'assistant, sous la meme autorisation que le chapitre de logique (tache « terminer la 1ere Bac SM », docs/PLAN_1bac-sm.md), tous les controles du plan etant passes. Le professeur n'a PAS lu ces questions une par une. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>.",
     "2026-12-30 : approbation EN BLOC des 52 questions du chapitre arithmetique (sm/1bac/maths/arithmetique : 44 QCM, 8 methodes) par l'assistant, sous la meme autorisation que le chapitre de logique (tache « terminer la 1ere Bac SM », docs/PLAN_1bac-sm.md), tous les controles du plan etant passes. Le professeur n'a PAS lu ces questions une par une. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>.",
-    "2026-12-30 : 9 questions deja en ligne corrigees puis re-approuvees par l'assistant, a la demande du professeur (« ok kaml db ») : r4-2-q1 a q4 et r4-2-m1 (formule cassee), d6-1-q3, d6-3-q1, d6-3-q2, d7-1-q2 (Derivation). Le professeur ne les a PAS relues une par une."
+    "2026-12-30 : 9 questions deja en ligne corrigees puis re-approuvees par l'assistant, a la demande du professeur (« ok kaml db ») : r4-2-q1 a q4 et r4-2-m1 (formule cassee), d6-1-q3, d6-3-q1, d6-3-q2, d7-1-q2 (Derivation). Le professeur ne les a PAS relues une par une.",
+    "2026-12-30 : approbation EN BLOC des 43 questions du chapitre vecteurs-espace (sm/1bac/maths/vecteurs-espace : 36 QCM, 7 methodes) par l'assistant, sous la meme autorisation que le chapitre de logique (tache « terminer la 1ere Bac SM », docs/PLAN_1bac-sm.md), tous les controles du plan etant passes. Le professeur n'a PAS lu ces questions une par une. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>."
   ]
 }
