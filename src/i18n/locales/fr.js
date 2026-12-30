@@ -35,7 +35,6 @@ export default {
     levelText: 'Entraînement par chapitre, et bientôt les contrôles de ta classe.',
     mailLabel: 'Écrire à {name}',
     authorLabel: 'Le professeur',
-    authorRole: 'Professeur de mathématiques, enseignement public',
   },
 
   footer: {

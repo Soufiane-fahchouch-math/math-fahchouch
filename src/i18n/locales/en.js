@@ -33,7 +33,6 @@ export default {
     levelText: 'Practice by chapter, and soon your class tests.',
     mailLabel: 'Write to {name}',
     authorLabel: 'The teacher',
-    authorRole: 'Mathematics teacher, public education',
   },
 
   footer: {

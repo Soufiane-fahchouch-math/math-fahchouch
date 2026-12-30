@@ -236,7 +236,7 @@ a.toc-item:hover { background: var(--surface-2); }
 }
 @keyframes float-sym { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(-18px) rotate(6deg); } }
 
-/* Compact teacher bar (one line): name · role · mail icon */
+/* Compact teacher bar (one line): name · mail icon */
 .teacher-bar {
   display: flex; align-items: center; gap: var(--space-2); flex-wrap: nowrap; white-space: nowrap;
   padding: var(--space-2) var(--space-3); margin-block-end: var(--space-3);
@@ -244,8 +244,6 @@ a.toc-item:hover { background: var(--surface-2); }
   font-size: var(--text-sm); inline-size: 100%; max-inline-size: 100%;
 }
 .teacher-bar strong { color: var(--text); white-space: nowrap; }
-.teacher-role { color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; min-inline-size: 0; }
-.teacher-role::before { content: '·'; margin-inline-end: var(--space-2); }
 .teacher-bar .btn { min-block-size: 32px; }
 /* The address stays whole (never cut): it is there to be read and copied. */
 .teacher-mail { flex: none; gap: var(--space-2); padding-inline: var(--space-2); }
@@ -253,9 +251,6 @@ a.toc-item:hover { background: var(--surface-2); }
 /* Phone: the bar becomes two lines, the address on its own line, nothing truncated. */
 @media (max-width: 640px) {
   .teacher-bar { flex-wrap: wrap; white-space: normal; }
-  /* Each item is on its own line: the « · » separator would start a line, so drop it. */
-  .teacher-role { flex-basis: 100%; }
-  .teacher-role::before { content: none; }
   .teacher-mail { flex-basis: 100%; justify-content: flex-start; margin-inline-start: calc(var(--space-2) * -1); }
 }
 @media (max-width: 480px) { .teacher-bar { font-size: var(--text-xs); } }

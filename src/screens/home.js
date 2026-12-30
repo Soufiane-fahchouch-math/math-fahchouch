@@ -13,14 +13,13 @@ import { SETTINGS } from '../config/settings.js';
 
 export function title() { return ''; }
 
-/** Teacher bar: name · role · ✉ + the e-mail ADDRESS in clear (hidden if no e-mail in
+/** Teacher bar: name · ✉ + the e-mail ADDRESS in clear (hidden if no e-mail in
  *  settings.js). The address is shown as text so it can be read and copied even when the
  *  computer has no mail application set up; it wraps to its own line on a phone. */
 export function teacherBar() {
   const { name, email } = SETTINGS.site.author;
   return h('aside', { class: 'teacher-bar', 'aria-label': t('home.authorLabel') },
     h('strong', null, name),
-    h('span', { class: 'teacher-role', title: t('home.authorRole') }, t('home.authorRole')),
     email ? h('a', {
       class: 'btn btn-ghost btn-sm teacher-mail',
       href: `mailto:${email}`,

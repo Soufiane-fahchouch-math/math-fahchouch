@@ -80,7 +80,7 @@ Constraints: 100% free (GitHub Pages + Supabase free plan, no credit card, no pa
 - Data model must leave room for later features (parameterized questions with changing numbers, spaced revision of weak skills, 5-minute "flash" quizzes, pre-exam revision paths, numeric/expression answers, interactive graphs, student progress sheet, Arabic UI). Do not build these yet.
 
 ## 6f. Home page & resources (decision 2026-12-02, updated the same day — see 6g)
-- Home page shows a **compact one-line teacher bar**: name · role « Professeur de mathématiques, enseignement public » · ✉ (`SETTINGS.site.author`). No school name, phone or address anywhere.
+- Home page shows a **compact one-line teacher bar**: name · ✉ (`SETTINGS.site.author`). No role line (removed 2026-12-30, teacher's decision), no school name, phone or address anywhere.
 - **Email**: `soufiane.fahchouch.1@gmail.com`, a **single value** in `src/config/settings.js` (`SETTINGS.site.author.email`), used by the teacher bar, the footer and every « Signaler une erreur » link. Empty value → no mail link. (The old address remains in old git history only.)
 - **Ressources** section: PDF documents and devoirs maison listed in `resources/catalog.json` (file in the repo or Google Drive link). Devoirs have a due date; their correction unlocks on a date (display only: add the correction file on that date). Public: never exam material. Guide: `docs/GUIDE_RESSOURCES.md`.
 
