@@ -5,47 +5,45 @@ Commencé le 2026-12-30. À lire en premier par toute session qui continue ce tr
 ## État
 
 - [x] Étape 0 : inventaire, ordre officiel, copie privée des sources.
-- [ ] Étape 1 : chapitres manquants, un par un (voir le tableau). **3 sur 12 sont faits** (voir le tableau). Prochain : Calcul trigonométrique (Ch08).
+- [ ] Étape 1 : chapitres manquants, un par un (voir le tableau). **3 sur 12 sont faits** (voir le tableau). Prochain : Trigonométrie (Ch08).
 
 **Consignes du professeur (2026-12-30).** Travailler seul, un chapitre à la fois, sans poser de questions. Pour cette tâche seulement, l'assistant peut approuver, committer et pousser un chapitre lui-même, mais uniquement quand tous les contrôles passent. Son message est arrivé coupé (fin de l'étape 1, parties CHECKS et DRIVE absentes) ; il a répondu « kamal mn 3andk » (complète de ton côté). Lecture retenue, qui lui a été dite :
 
 - CHECKS : les contrôles écrits plus bas, tous obligatoires.
 - DRIVE : rien n'est modifié dans ses cours ; les erreurs trouvées sont notées ici.
 
-## Ordre officiel
+## Ordre des chapitres
 
-Source : note ministérielle 126, « التوزيع الدوري لبرنامج الرياضيات بشعبة العلوم الرياضية، السنة الأولى » (pages 5 à 7 du PDF, trouvé dans le dossier 1 bac SM du Drive). Elle fixe les semaines, les devoirs maison et les devoirs surveillés.
+**Décision du professeur (2026-12-30)** : l'ordre est celui de la table des matières de son manuel, le même que ses dossiers du Drive. Il remplace l'ordre de la note 126 suivi jusque-là. Les `number` de `index.json` sont définitifs : un chapitre manquant y est déjà, verrouillé et sans leçon ; pour le publier, on remplit ses leçons et on retire `"locked"`.
 
-| N° | Chapitre | Semestre | Semaines | Cours (Drive) | Version | Sur le site |
-|---|---|---|---|---|---|---|
-| 1 | Notions de logique | 1 | 1-2 | Ch01 | 1.00 | en ligne (57), publié le 2026-12-30 |
-| 2 | Ensembles et applications | 1 | 2-3 | Ch02, Ch03 | 1.01, 1.02 | en ligne (58) |
-| 3 | Fonctions numériques | 1 | 3-5 | Ch04 | 1.02 | en ligne (55) |
-| 4 | Barycentre | 1 | 5-7 | Ch05 | 1.00 | en ligne (57), publié le 2026-12-30 |
-| 5 | Produit scalaire, étude analytique | 1 | 7-10 | Ch06 | 1.00 | en ligne (56), publié le 2026-12-30 |
-| 6 | Calcul trigonométrique | 1 | 10-11 | Ch08 | 1.00 | **manquant** |
-| 7 | Suites numériques | 1 | 11-13 | Ch07 | 1.00 | en ligne (71) |
-| 8 | Limite d'une fonction | 1 | 13-14 | Ch09 | 1.00 | 80 questions en brouillon, verrouillé |
-| 9 | Rotation | 1 | 15-16 | Ch10 | 1.00 | **manquant** |
-| 10 | Dérivation | 2 | 1-2 | Ch11 | 1.00 | en ligne (91) |
-| 11 | Étude et représentation des fonctions | 2 | 3-5 | Ch12 | 1.00 | **manquant** |
-| 12 | Vecteurs de l'espace | 2 | 5-6 | Ch15 | 1.00 | **manquant** |
-| 13 | Géométrie analytique de l'espace | 2 | 6-9 | Ch16 | 1.00 | **manquant** |
-| 14 | Dénombrement | 2 | 9-11 | Ch13 | 1.00 | **manquant** |
-| 15 | Produit scalaire dans l'espace | 2 | 11-13 | Ch17, §1-2 | 1.01 | **manquant** |
-| 16 | Arithmétique dans ℤ | 2 | 14-16 | Ch14 | 1.00 | **manquant** |
-| 17 | Produit vectoriel | 2 | 16-17 | Ch17, §3 | 1.01 | **manquant** |
+| N° | Chapitre | Cours (Drive) | Sur le site |
+|---|---|---|---|
+| 1 | Notions de logique | Ch01 | en ligne (57) |
+| 2 | Les ensembles | Ch02 | en ligne (19) |
+| 3 | Les applications (id `ensembles-applications`) | Ch03 | en ligne (39) |
+| 4 | Fonctions numériques | Ch04 | en ligne (55) |
+| 5 | Barycentre | Ch05 | en ligne (57) |
+| 6 | Analytique du produit scalaire dans le plan | Ch06 | en ligne (56) |
+| 7 | Suites numériques | Ch07 | en ligne (71) |
+| 8 | Trigonométrie | Ch08 | **manquant** |
+| 9 | Limite d'une fonction | Ch09 | 80 questions en brouillon, verrouillé |
+| 10 | Rotation | Ch10 | **manquant** |
+| 11 | Dérivation | Ch11 | en ligne (91) |
+| 12 | Étude de fonctions | Ch12 | **manquant** |
+| 13 | Dénombrement | Ch13 | **manquant** |
+| 14 | Arithmétique dans ℤ | Ch14 | **manquant** |
+| 15 | Vecteurs de l'espace | Ch15 | **manquant** |
+| 16 | Analytique de l'espace | Ch16 | **manquant** |
+| 17 | Produit scalaire dans l'espace (+ Produit vectoriel) | Ch17 | **manquant** |
 
 Entre parenthèses : nombre de questions en ligne (QCM et exercices de méthode).
 
 Pour chaque chapitre, le Drive contient le polycopié du prof, la série du cours et la série générale avec corrections, aux mêmes versions. Seule exception : la série générale de Ch03 n'a pas de numéro de version (fichier du 2026-11-25).
 
-### Écarts à connaître
+### À savoir
 
-- La numérotation des dossiers du professeur n'est pas l'ordre officiel : trigonométrie avant suites ; vecteurs et analytique de l'espace avant dénombrement ; produit scalaire de l'espace avant arithmétique. Le site suivra l'ordre officiel.
-- Le site classe « Limites » au semestre 2 ; la note 126 le met au semestre 1. Champ `semestre` corrigé le 2026-12-30 (information seulement, sans effet à l'écran).
-- Le produit vectoriel n'a pas de dossier à lui : il est dans Ch17, section 3.
-- Les `number` de `courses/sm/1bac/maths/index.json` seront changés à la publication de chaque chapitre, pas avant.
+- « Ensembles et applications » a été séparé en deux chapitres. L'id `ensembles-applications` désigne maintenant « Les applications » : les anciens liens et la série continuent de marcher.
+- La note 126 (répartition officielle par semaines) suit un autre ordre : trigonométrie avant suites, espace avant dénombrement et arithmétique. Vérifier qu'une question n'utilise pas un chapitre placé après dans l'ordre ci-dessus.
 
 ## Pour chaque chapitre manquant
 

@@ -7,7 +7,7 @@
   "chapter": "ensembles-applications",
   "mode": "entrainement",
   "language": "fr",
-  "title": "Partie 2 — Applications, images directe et réciproque",
+  "title": "Partie 1 — Applications, images directe et réciproque",
   "summary": "Notion d'application, égalité, restriction, prolongement, $f(A)$ et $f^{-1}(B)$.",
   "capacites": [
     "1bac.applications.c1"
@@ -873,5 +873,6 @@
         }
       ]
     }
-  ]
+  ],
+  "number": 1
 }

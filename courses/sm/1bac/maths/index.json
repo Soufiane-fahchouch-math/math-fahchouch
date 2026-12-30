@@ -10,7 +10,7 @@
       "mode": "entrainement",
       "semestre": "s1",
       "title": {
-        "fr": "Logique",
+        "fr": "Notions de logique",
         "en": "Logic"
       },
       "lessons": [
@@ -53,13 +53,13 @@
       ]
     },
     {
-      "id": "ensembles-applications",
+      "id": "ensembles",
       "number": 2,
       "mode": "entrainement",
       "semestre": "s1",
       "title": {
-        "fr": "Ensembles et applications",
-        "en": "Sets and maps"
+        "fr": "Les ensembles",
+        "en": "Sets"
       },
       "lessons": [
         {
@@ -69,11 +69,23 @@
             "fr": "Ensembles",
             "en": "Sets"
           },
-          "file": "ensembles-applications/partie-1-ensembles.json"
-        },
+          "file": "ensembles/partie-1-ensembles.json"
+        }
+      ]
+    },
+    {
+      "id": "ensembles-applications",
+      "number": 3,
+      "mode": "entrainement",
+      "semestre": "s1",
+      "title": {
+        "fr": "Les applications",
+        "en": "Maps"
+      },
+      "lessons": [
         {
           "id": "partie-2-applications",
-          "number": 2,
+          "number": 1,
           "title": {
             "fr": "Applications, images directe et réciproque",
             "en": "Maps, direct and inverse images"
@@ -82,7 +94,7 @@
         },
         {
           "id": "partie-3-injection-surjection-bijection",
-          "number": 3,
+          "number": 2,
           "title": {
             "fr": "Injection, surjection, bijection",
             "en": "Injections, surjections, bijections"
@@ -91,7 +103,7 @@
         },
         {
           "id": "partie-4-composition",
-          "number": 4,
+          "number": 3,
           "title": {
             "fr": "Composition",
             "en": "Composition"
@@ -102,11 +114,11 @@
     },
     {
       "id": "fonctions-numeriques",
-      "number": 3,
+      "number": 4,
       "mode": "entrainement",
       "semestre": "s1",
       "title": {
-        "fr": "Les fonctions numériques",
+        "fr": "Fonctions numériques",
         "en": "Numerical functions"
       },
       "lessons": [
@@ -150,12 +162,12 @@
     },
     {
       "id": "barycentre",
-      "number": 4,
+      "number": 5,
       "mode": "entrainement",
       "semestre": "s1",
       "title": {
-        "fr": "Barycentre dans le plan",
-        "en": "Barycentre in the plane"
+        "fr": "Barycentre",
+        "en": "Barycentre"
       },
       "lessons": [
         {
@@ -207,12 +219,12 @@
     },
     {
       "id": "produit-scalaire",
-      "number": 5,
+      "number": 6,
       "mode": "entrainement",
       "semestre": "s1",
       "title": {
-        "fr": "Produit scalaire : étude analytique",
-        "en": "Dot product: analytic study"
+        "fr": "Analytique du produit scalaire dans le plan",
+        "en": "Dot product in the plane: analytic study"
       },
       "lessons": [
         {
@@ -255,12 +267,12 @@
     },
     {
       "id": "suites-numeriques",
-      "number": 6,
+      "number": 7,
       "mode": "entrainement",
       "semestre": "s1",
       "title": {
-        "fr": "Généralités sur les suites numériques",
-        "en": "Introduction to numerical sequences"
+        "fr": "Suites numériques",
+        "en": "Numerical sequences"
       },
       "lessons": [
         {
@@ -311,14 +323,26 @@
       ]
     },
     {
-      "id": "limites-fonction",
-      "number": 7,
+      "id": "calcul-trigonometrique",
+      "number": 8,
       "mode": "entrainement",
       "semestre": "s1",
       "locked": true,
       "title": {
-        "fr": "Limite d'une fonction numérique",
-        "en": "Limit of a numerical function"
+        "fr": "Trigonométrie",
+        "en": "Trigonometry"
+      },
+      "lessons": []
+    },
+    {
+      "id": "limites-fonction",
+      "number": 9,
+      "mode": "entrainement",
+      "semestre": "s1",
+      "locked": true,
+      "title": {
+        "fr": "Limite d'une fonction",
+        "en": "Limit of a function"
       },
       "lessons": [
         {
@@ -378,8 +402,20 @@
       ]
     },
     {
+      "id": "rotation",
+      "number": 10,
+      "mode": "entrainement",
+      "semestre": "s1",
+      "locked": true,
+      "title": {
+        "fr": "Rotation",
+        "en": "Rotation"
+      },
+      "lessons": []
+    },
+    {
       "id": "derivation-cours",
-      "number": 8,
+      "number": 11,
       "mode": "cours",
       "locked": true,
       "title": {
@@ -454,7 +490,7 @@
     },
     {
       "id": "derivation",
-      "number": 8,
+      "number": 11,
       "mode": "entrainement",
       "semestre": "s2",
       "title": {
@@ -526,6 +562,78 @@
           "file": "derivation/partie-7-extremums-optimisation.json"
         }
       ]
+    },
+    {
+      "id": "etude-fonctions",
+      "number": 12,
+      "mode": "entrainement",
+      "semestre": "s2",
+      "locked": true,
+      "title": {
+        "fr": "Étude de fonctions",
+        "en": "Study of functions"
+      },
+      "lessons": []
+    },
+    {
+      "id": "denombrement",
+      "number": 13,
+      "mode": "entrainement",
+      "semestre": "s2",
+      "locked": true,
+      "title": {
+        "fr": "Dénombrement",
+        "en": "Counting"
+      },
+      "lessons": []
+    },
+    {
+      "id": "arithmetique",
+      "number": 14,
+      "mode": "entrainement",
+      "semestre": "s2",
+      "locked": true,
+      "title": {
+        "fr": "Arithmétique dans ℤ",
+        "en": "Arithmetic in ℤ"
+      },
+      "lessons": []
+    },
+    {
+      "id": "vecteurs-espace",
+      "number": 15,
+      "mode": "entrainement",
+      "semestre": "s2",
+      "locked": true,
+      "title": {
+        "fr": "Vecteurs de l'espace",
+        "en": "Vectors in space"
+      },
+      "lessons": []
+    },
+    {
+      "id": "analytique-espace",
+      "number": 16,
+      "mode": "entrainement",
+      "semestre": "s2",
+      "locked": true,
+      "title": {
+        "fr": "Analytique de l'espace",
+        "en": "Analytic geometry in space"
+      },
+      "lessons": []
+    },
+    {
+      "id": "produit-scalaire-espace",
+      "number": 17,
+      "mode": "entrainement",
+      "semestre": "s2",
+      "locked": true,
+      "title": {
+        "fr": "Produit scalaire dans l'espace (+ Produit vectoriel)",
+        "en": "Dot product in space and cross product"
+      },
+      "lessons": []
     }
   ]
 }

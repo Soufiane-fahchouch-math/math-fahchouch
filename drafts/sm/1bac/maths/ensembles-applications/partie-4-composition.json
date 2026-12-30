@@ -7,7 +7,7 @@
   "chapter": "ensembles-applications",
   "mode": "entrainement",
   "language": "fr",
-  "title": "Partie 4 — Composition",
+  "title": "Partie 3 — Composition",
   "summary": "Composée de deux applications, décomposition, réciproque d'une composée.",
   "capacites": [
     "1bac.applications.c3"
@@ -436,5 +436,6 @@
         }
       ]
     }
-  ]
+  ],
+  "number": 3
 }

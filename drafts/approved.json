@@ -594,82 +594,6 @@
       "hash": "9885866af1c3eba3",
       "at": "2026-12-13"
     },
-    "sm/1bac/maths/ensembles-applications/partie-1-ensembles#p1-1-q1": {
-      "hash": "4b8f11a785dd0c3a",
-      "at": "2026-12-03"
-    },
-    "sm/1bac/maths/ensembles-applications/partie-1-ensembles#p1-1-q2": {
-      "hash": "e8c982e2f0e3ca16",
-      "at": "2026-12-03"
-    },
-    "sm/1bac/maths/ensembles-applications/partie-1-ensembles#p1-1-q3": {
-      "hash": "6b14bbc5a37f02fb",
-      "at": "2026-12-03"
-    },
-    "sm/1bac/maths/ensembles-applications/partie-1-ensembles#p1-1-q4": {
-      "hash": "fb1d1b39cc59c5d8",
-      "at": "2026-12-03"
-    },
-    "sm/1bac/maths/ensembles-applications/partie-1-ensembles#p1-2-m1": {
-      "hash": "d03a38f4be5aa1ac",
-      "at": "2026-12-03"
-    },
-    "sm/1bac/maths/ensembles-applications/partie-1-ensembles#p1-2-q1": {
-      "hash": "2a23dc39f67f7a41",
-      "at": "2026-12-03"
-    },
-    "sm/1bac/maths/ensembles-applications/partie-1-ensembles#p1-2-q2": {
-      "hash": "9620ab4816e8efc7",
-      "at": "2026-12-03"
-    },
-    "sm/1bac/maths/ensembles-applications/partie-1-ensembles#p1-2-q3": {
-      "hash": "785758b9030947be",
-      "at": "2026-12-03"
-    },
-    "sm/1bac/maths/ensembles-applications/partie-1-ensembles#p1-2-q4": {
-      "hash": "c1d9d102d5092984",
-      "at": "2026-12-03"
-    },
-    "sm/1bac/maths/ensembles-applications/partie-1-ensembles#p1-3-m1": {
-      "hash": "22f3347290e62401",
-      "at": "2026-12-03"
-    },
-    "sm/1bac/maths/ensembles-applications/partie-1-ensembles#p1-3-q1": {
-      "hash": "6d0e102945fd9bfa",
-      "at": "2026-12-03"
-    },
-    "sm/1bac/maths/ensembles-applications/partie-1-ensembles#p1-3-q2": {
-      "hash": "a6d8c7ce9e47582f",
-      "at": "2026-12-03"
-    },
-    "sm/1bac/maths/ensembles-applications/partie-1-ensembles#p1-3-q3": {
-      "hash": "e2b6d4c11621a86e",
-      "at": "2026-12-03"
-    },
-    "sm/1bac/maths/ensembles-applications/partie-1-ensembles#p1-3-q4": {
-      "hash": "a822725131902dc9",
-      "at": "2026-12-03"
-    },
-    "sm/1bac/maths/ensembles-applications/partie-1-ensembles#p1-3-q5": {
-      "hash": "dcdaa069d6fac14b",
-      "at": "2026-12-03"
-    },
-    "sm/1bac/maths/ensembles-applications/partie-1-ensembles#p1-4-q1": {
-      "hash": "fc2dd4d816d4e4b9",
-      "at": "2026-12-03"
-    },
-    "sm/1bac/maths/ensembles-applications/partie-1-ensembles#p1-4-q2": {
-      "hash": "d4e055a1a958d610",
-      "at": "2026-12-03"
-    },
-    "sm/1bac/maths/ensembles-applications/partie-1-ensembles#p1-4-q3": {
-      "hash": "f37d302a8a033606",
-      "at": "2026-12-03"
-    },
-    "sm/1bac/maths/ensembles-applications/partie-1-ensembles#p1-4-q4": {
-      "hash": "bc42cdde8e0688a5",
-      "at": "2026-12-03"
-    },
     "sm/1bac/maths/ensembles-applications/partie-2-applications#p2-1-q1": {
       "hash": "56df55f6d96fe3c4",
       "at": "2026-12-06"
@@ -825,6 +749,82 @@
     "sm/1bac/maths/ensembles-applications/partie-4-composition#p4-2-q3": {
       "hash": "b3c136d266282181",
       "at": "2026-12-06"
+    },
+    "sm/1bac/maths/ensembles/partie-1-ensembles#p1-1-q1": {
+      "hash": "4b8f11a785dd0c3a",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/ensembles/partie-1-ensembles#p1-1-q2": {
+      "hash": "e8c982e2f0e3ca16",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/ensembles/partie-1-ensembles#p1-1-q3": {
+      "hash": "6b14bbc5a37f02fb",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/ensembles/partie-1-ensembles#p1-1-q4": {
+      "hash": "fb1d1b39cc59c5d8",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/ensembles/partie-1-ensembles#p1-2-m1": {
+      "hash": "d03a38f4be5aa1ac",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/ensembles/partie-1-ensembles#p1-2-q1": {
+      "hash": "2a23dc39f67f7a41",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/ensembles/partie-1-ensembles#p1-2-q2": {
+      "hash": "9620ab4816e8efc7",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/ensembles/partie-1-ensembles#p1-2-q3": {
+      "hash": "785758b9030947be",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/ensembles/partie-1-ensembles#p1-2-q4": {
+      "hash": "c1d9d102d5092984",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/ensembles/partie-1-ensembles#p1-3-m1": {
+      "hash": "22f3347290e62401",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/ensembles/partie-1-ensembles#p1-3-q1": {
+      "hash": "6d0e102945fd9bfa",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/ensembles/partie-1-ensembles#p1-3-q2": {
+      "hash": "a6d8c7ce9e47582f",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/ensembles/partie-1-ensembles#p1-3-q3": {
+      "hash": "e2b6d4c11621a86e",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/ensembles/partie-1-ensembles#p1-3-q4": {
+      "hash": "a822725131902dc9",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/ensembles/partie-1-ensembles#p1-3-q5": {
+      "hash": "dcdaa069d6fac14b",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/ensembles/partie-1-ensembles#p1-4-q1": {
+      "hash": "fc2dd4d816d4e4b9",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/ensembles/partie-1-ensembles#p1-4-q2": {
+      "hash": "d4e055a1a958d610",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/ensembles/partie-1-ensembles#p1-4-q3": {
+      "hash": "f37d302a8a033606",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/ensembles/partie-1-ensembles#p1-4-q4": {
+      "hash": "bc42cdde8e0688a5",
+      "at": "2026-12-30"
     },
     "sm/1bac/maths/fonctions-numeriques/partie-1-domaine-parite#f1-1-m1": {
       "hash": "f9b02f4c1eb073a5",
