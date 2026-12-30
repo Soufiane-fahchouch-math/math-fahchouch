@@ -101,7 +101,7 @@ export default {
     chapterSoon: 'Coming soon: the questions of this chapter are being reviewed by the teacher.',
     report: 'Report a mistake',
     reportSubject: 'Mistake to check — {ref}',
-    reportInvite: 'Do you think you found a mistake? Send me an e-mail.',
+    reportInvite: 'If you find a mistake, please contact me at this e-mail address. Thank you!',
     wholeTitle: 'Test the whole chapter',
     wholeText: 'All sub-parts, in order. You can stop and resume later on this device.',
     chooseTitle: 'Choose a part or a sub-part',

@@ -473,7 +473,7 @@
             "b": "La limite $-\\infty$ n'est que la limite à gauche : à droite de $0$, $x^{7}>0$ et $\\dfrac{1}{x^{7}}$ tend vers $+\\infty$ ; les deux côtés diffèrent.",
             "c": "La limite $0$ est celle de $\\dfrac{1}{x^{7}}$ en $\\pm\\infty$ : en $0$, le dénominateur tend vers $0$ et le quotient devient très grand en valeur absolue.",
             "e": "Le nombre $7$ est l'exposant et non la limite : $\\dfrac{1}{x^{7}}$ n'est pas borné près de $0$, il ne peut pas tendre vers un nombre réel.",
-            "f": "Le nombre $1$ est le numérateur : quand $x\\to0$, le dénominateur tend vers $0$, le quotient ne reste pas égal à $1$ (il vaut $\\pm\\infty$ selon le côté)."
+            "f": "Le nombre $1$ est le numérateur : quand $x\\to0$, le dénominateur tend vers $0$, le quotient ne reste pas égal à $1$ (il tend vers $+\\infty$ ou vers $-\\infty$ selon le côté)."
           },
           "verify": "limit(1/x**7, x, 0, '+') == oo and limit(1/x**7, x, 0, '-') == -oo",
           "origin": "new",

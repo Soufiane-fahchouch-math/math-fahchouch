@@ -28,25 +28,29 @@
                 "id": "logique-serie-generale",
                 "chapter": "logique",
                 "title": { "fr": "Logique : série générale (7 exercices)", "en": "Logic: general series (7 exercises)" },
-                "file": "sm/1bac/maths/series/logique-serie-generale.pdf"
+                "file": "sm/1bac/maths/series/logique-serie-generale.pdf",
+                "correction": "sm/1bac/maths/series/logique-serie-generale-correction.pdf"
               },
               {
                 "id": "ensembles-serie-generale",
                 "chapter": "ensembles",
                 "title": { "fr": "Les ensembles : série générale (7 exercices)", "en": "Sets: general series (7 exercises)" },
-                "file": "sm/1bac/maths/series/ensembles-serie-generale.pdf"
+                "file": "sm/1bac/maths/series/ensembles-serie-generale.pdf",
+                "correction": "sm/1bac/maths/series/ensembles-serie-generale-correction.pdf"
               },
               {
                 "id": "applications-serie-generale",
                 "chapter": "ensembles-applications",
                 "title": { "fr": "Les applications : série générale (7 exercices)", "en": "Applications: general series (7 exercises)" },
-                "file": "sm/1bac/maths/series/applications-serie-generale.pdf"
+                "file": "sm/1bac/maths/series/applications-serie-generale.pdf",
+                "correction": "sm/1bac/maths/series/applications-serie-generale-correction.pdf"
               },
               {
                 "id": "fonctions-serie-generale",
                 "chapter": "fonctions-numeriques",
                 "title": { "fr": "Les fonctions numériques : série générale (20 exercices et une synthèse)", "en": "Numerical functions: general series (20 exercises and a final problem)" },
-                "file": "sm/1bac/maths/series/fonctions-serie-generale.pdf"
+                "file": "sm/1bac/maths/series/fonctions-serie-generale.pdf",
+                "correction": "sm/1bac/maths/series/fonctions-serie-generale-correction.pdf"
               },
               {
                 "id": "barycentre-serie-generale",
@@ -71,6 +75,12 @@
                 "chapter": "calcul-trigonometrique",
                 "title": { "fr": "Trigonométrie : série générale (7 exercices)", "en": "Trigonometry: general series (7 exercises)" },
                 "file": "sm/1bac/maths/series/trigonometrie-serie-generale.pdf"
+              },
+              {
+                "id": "limites-serie-generale",
+                "chapter": "limites-fonction",
+                "title": { "fr": "Limite d'une fonction : série générale (7 exercices)", "en": "Limit of a function: general series (7 exercises)" },
+                "file": "sm/1bac/maths/series/limites-serie-generale.pdf"
               },
               {
                 "id": "rotation-serie-generale",

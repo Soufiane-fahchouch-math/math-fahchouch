@@ -375,7 +375,6 @@
       "number": 9,
       "mode": "entrainement",
       "semestre": "s1",
-      "locked": true,
       "title": {
         "fr": "Limite d'une fonction",
         "en": "Limit of a function"

@@ -4,6 +4,9 @@ Toutes les modifications notables du projet. Format : date — résumé.
 
 ## 2026-12-30
 
+- **Nouveau chapitre en ligne : Limite d'une fonction** (1ère Bac SM, chapitre 9), sur demande du professeur : 6 Parties, 80 questions (QCM et méthodes), capacités `1bac.limites.c1` à `c3`. Sa série générale est en ligne (7 exercices, énoncés seulement) ; la question avec E(1/x) n'y est pas, car E(f(x)) est hors programme. Service worker `mcf-v36`.
+- **Corrections des séries générales de 4 chapitres en ligne** (Logique, Les ensembles, Les applications, Les fonctions numériques), sur ordre du professeur. Rédaction revue selon sa méthode, aucun résultat changé. Les corrections des autres séries attendent une date.
+- **Phrase « Signaler une erreur » plus polie** : « S'il te plaît, si tu trouves une erreur, contacte-moi à cette adresse e-mail. Merci ! »
 - **Série générale des fonctions numériques : exercices 17, 18 et 22 retirés** (1ère Bac SM), décision du professeur : f(E(x)) et E(f(x)) sont hors programme dans les Tawjihat. La série revient à 20 exercices et une synthèse. Service worker `mcf-v35`.
 - **Série générale des fonctions numériques complète** (1ère Bac SM) : les exercices 17, 18 et 22 avec E(x), mis de côté le matin, sont remis sur ordre du professeur ; la série a 23 exercices et une synthèse, avec les numéros d'origine. Ces formes, f(E(x)) et E(f(x)), sont hors programme dans les Tawjihat : ils portent la mention « approfondissement ». Énoncés seulement. Service worker `mcf-v34`.
 - **Séries générales en ligne pour 12 autres chapitres** (1ère Bac SM : chapitres 5 à 8 et 10 à 17), sur ordre du professeur : énoncés seulement, sans correction (elles attendent une date). « Limite d'une fonction » (chapitre 9) est verrouillé, donc sa série n'est pas en ligne. Rotation, exercice 3 : deux hypothèses ajoutées (carrés distincts, M ≠ A). Service worker `mcf-v33`.

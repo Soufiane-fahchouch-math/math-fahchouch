@@ -540,7 +540,7 @@
           ],
           "misconceptions": {
             "a": "$x$ : la formule $\\sqrt{x^{2}}=x$ n'est vraie que si $x\\geq0$ ; pour $x<0$, $x$ est négatif alors qu'une racine carrée est positive, et $\\sqrt{x^{2}}=|x|=-x$.",
-            "c": "L'écriture $\\sqrt{-x}$ fait entrer le signe moins sous la racine : ce n'est pas la même chose. On simplifie d'abord la racine, $\\sqrt{x^{2}}=|x|$, et c'est ensuite que la valeur absolue donne $|x|=-x$ pour $x<0$. Avec $x=-9$ : $\\sqrt{(-9)^{2}}=9$, alors que $\\sqrt{9}=3$.",
+            "c": "L'écriture $\\sqrt{-x}$ fait entrer le signe moins sous la racine : ce n'est pas la même chose. On simplifie d'abord la racine, $\\sqrt{x^{2}}=|x|$, et c'est ensuite que la valeur absolue donne $|x|=-x$ pour $x<0$. Avec $x=-9$ : $\\sqrt{(-9)^{2}}=9$, alors que $\\sqrt{-x}=\\sqrt{9}=3$.",
             "d": "$x^{2}$ : c'est le nombre placé sous la racine et non sa racine ; avec $x=-3$, $x^{2}=9$ mais $\\sqrt9=3$, donc $\\sqrt{x^{2}}=-x$.",
             "e": "$0$ : $\\sqrt{x^{2}}=0$ seulement si $x=0$ ; pour $x<0$ on a $x^{2}>0$, donc la racine est strictement positive, et elle vaut $-x$.",
             "f": "$x^{2}\\geq0$ pour tout réel $x$, négatif ou non, donc $\\sqrt{x^{2}}$ est toujours définie ; c'est $\\sqrt{x}$ qui demande $x\\geq0$, et ici $\\sqrt{x^{2}}=-x$."

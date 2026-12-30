@@ -26,7 +26,7 @@ Commencé le 2026-12-30. À lire en premier par toute session qui continue ce tr
 | 6 | Analytique du produit scalaire dans le plan | Ch06 | en ligne (56) |
 | 7 | Suites numériques | Ch07 | en ligne (71) |
 | 8 | Trigonométrie | Ch08 | en ligne (48), publié le 2026-12-30 |
-| 9 | Limite d'une fonction | Ch09 | 80 questions en brouillon, verrouillé |
+| 9 | Limite d'une fonction | Ch09 | en ligne (80 questions) |
 | 10 | Rotation | Ch10 | en ligne (48), publié le 2026-12-30 |
 | 11 | Dérivation | Ch11 | en ligne (91) |
 | 12 | Étude de fonctions | Ch12 | en ligne (51), publié le 2026-12-30 |
@@ -64,7 +64,7 @@ En cas de doute mathématique : la question reste en brouillon et va dans la lis
 
 ## Doutes et erreurs à signaler au professeur
 
-- **Rapports de relecture de Gemini et de ChatGPT (2026-12-30, chapitres 1 à 14)** : chaque remarque recalculée ; aucune erreur dans les questions en ligne. Une erreur trouvée par Claude dans un brouillon et corrigée : « Limite d'une fonction », `l3-1-q1`, explication f). Ce chapitre reste fermé jusqu'à l'accord du professeur.
+- **Rapports de relecture de Gemini et de ChatGPT (2026-12-30, chapitres 1 à 14)** : chaque remarque recalculée ; aucune erreur dans les questions en ligne. Une erreur trouvée par Claude dans un brouillon et corrigée : « Limite d'une fonction », `l3-1-q1`, explication f). Le chapitre a été ouvert le 2026-12-30, sur demande du professeur.
 - **Logique (Ch01)** : aucune erreur trouvée à la lecture du polycopié ; aucune question laissée en brouillon.
 - **Produit scalaire dans l'espace et produit vectoriel (Ch17)** : aucune erreur trouvée à la lecture du polycopié ; aucune question laissée en brouillon.
 - **Géométrie analytique de l'espace (Ch16)** : aucune erreur trouvée à la lecture du polycopié ; aucune question laissée en brouillon.
@@ -89,14 +89,14 @@ En cas de doute mathématique : la question reste en brouillon et va dans la lis
 
 ## Vérification des séries générales (2026-12-30)
 
-- En ligne, énoncés seulement : chapitres 1 à 8 et 10 à 17. Les corrections attendent la date donnée par le professeur.
+- En ligne : énoncés des chapitres 1 à 17. Corrections en ligne pour les chapitres 1 à 4 seulement (ordre du professeur, 2026-12-30) ; les autres attendent la date donnée par le professeur.
 - Chaque résultat recalculé par Claude (chapitres 1 à 4 : 34 contrôles ; 5 à 8 : 41 ; 10 à 17 : 55), puis relecture séparée par Gemini, DeepSeek et ChatGPT. Chaque remarque a été recalculée ; aucun résultat faux.
 - Rotation, exercice 3 : si B = E, la droite (BE) n'existe pas ; si A est le milieu de [BE], alors M = A et le triangle AMN n'existe pas. Hypothèses « carrés distincts » et « M ≠ A » ajoutées ; version v1.01 enregistrée dans le Drive, à côté de la v1.00.
-- Les fonctions numériques : exercices 17, 18 et 22 du fichier d'origine (avec E(x)) retirés, décision du professeur (2026-12-30) : les Tawjihat excluent les formes f(E(x)) et E(f(x)). Dans la correction de l'exercice 6, il manque la ligne « D_f = ℝ » (à ajouter avant de publier la correction).
-- « Limite d'une fonction » (Ch09) : série pas en ligne, le chapitre est verrouillé.
+- Les fonctions numériques : exercices 17, 18 et 22 du fichier d'origine (avec E(x)) retirés, décision du professeur (2026-12-30) : les Tawjihat excluent les formes f(E(x)) et E(f(x)). Dans la correction de l'exercice 6, la ligne « D_f = ℝ » manquait : ajoutée.
+- « Limite d'une fonction » (Ch09) : énoncé en ligne ; la question 3 de l'exercice 4, avec E(1/x), est retirée de la version du site (même décision que pour les fonctions numériques). Chaque résultat recalculé.
+- Corrections des chapitres 1 à 4 : rédaction refaite selon la méthode du professeur, puis relecture par Gemini, DeepSeek et ChatGPT. Remarques retenues : « strictement » ajouté dans l'étude des composées, quelques précisions. Aucun résultat faux.
 
 ## Ce qui reste (2026-12-30)
 
-- Séries générales : il reste celle du chapitre 9 et la date de publication des corrections.
+- Séries générales : la date de publication des corrections des chapitres 5 à 17.
 - Relecture par les IA de ce qui a été mis en ligne avant cette règle : rapports de Gemini et de ChatGPT déjà recalculés pour les chapitres 1 à 14 ; les chapitres 15 et 16 restent à faire relire.
-- « Limite d'une fonction » (Ch09) : 80 questions en brouillon, verrouillé jusqu'à l'accord du professeur.
