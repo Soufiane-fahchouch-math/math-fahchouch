@@ -77,3 +77,5 @@ En cas de doute mathématique : la question reste en brouillon et va dans la lis
 
 - **Dérivation** : `d6-1-q3` (le plus grand intervalle est [−1 ; 1]), `d7-1-q2`, `d6-3-q1` et `d6-3-q2` (« strictement ») **corrigées le 2026-12-30**.
 - **Rotation** : formule cassée (`\circr`) dans `r4-2-q1` à `q4` et `r4-2-m1`, **corrigée le 2026-12-30**.
+
+**État au 2026-12-30, chapitre 17 (Produit scalaire dans l'espace)** : brouillon complet, contrôles personnels passés ; relecture par les IA commencée, pas finie ; non publié. Suite : `sources-private/verification/produit-scalaire-espace/ETAT.md`.
