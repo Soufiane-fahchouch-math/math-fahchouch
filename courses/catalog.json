@@ -23,6 +23,30 @@
                 "chapter": "ensembles-applications",
                 "title": { "fr": "Les applications : série corrigée (12 exercices)", "en": "Applications: worked series (12 exercises)" },
                 "file": "sm/1bac/maths/series/applications-serie-corrigee.pdf"
+              },
+              {
+                "id": "logique-serie-generale",
+                "chapter": "logique",
+                "title": { "fr": "Logique : série générale (7 exercices)", "en": "Logic: general series (7 exercises)" },
+                "file": "sm/1bac/maths/series/logique-serie-generale.pdf"
+              },
+              {
+                "id": "ensembles-serie-generale",
+                "chapter": "ensembles",
+                "title": { "fr": "Les ensembles : série générale (7 exercices)", "en": "Sets: general series (7 exercises)" },
+                "file": "sm/1bac/maths/series/ensembles-serie-generale.pdf"
+              },
+              {
+                "id": "applications-serie-generale",
+                "chapter": "ensembles-applications",
+                "title": { "fr": "Les applications : série générale (7 exercices)", "en": "Applications: general series (7 exercises)" },
+                "file": "sm/1bac/maths/series/applications-serie-generale.pdf"
+              },
+              {
+                "id": "fonctions-serie-generale",
+                "chapter": "fonctions-numeriques",
+                "title": { "fr": "Les fonctions numériques : série générale (20 exercices et une synthèse)", "en": "Numerical functions: general series (20 exercises and a final problem)" },
+                "file": "sm/1bac/maths/series/fonctions-serie-generale.pdf"
               }
             ]
           },
