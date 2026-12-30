@@ -1,0 +1,757 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-2-transformations",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "calcul-trigonometrique",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 2,
+  "title": "Transformer des sommes et des produits",
+  "summary": "Tu sais transformer un produit en somme, une somme en produit, et écrire $a\\cos x+b\\sin x$ sous la forme $r\\cos(x-\\alpha)$.",
+  "capacites": [
+    "1bac.trigo.c1",
+    "1bac.trigo.c2"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "t2-1",
+      "number": 1,
+      "title": "Produits en sommes",
+      "exercises": [
+        {
+          "id": "t2-1-q1",
+          "capacites": [
+            "1bac.trigo.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Pour tout réel $x$, $\\cos(4x)\\cos(2x)$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac12\\left[\\cos(6x)+\\cos(2x)\\right]$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac12\\left[\\cos(6x)-\\cos(2x)\\right]$"
+            },
+            {
+              "id": "c",
+              "text": "$\\cos(6x)+\\cos(2x)$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac12\\left[\\sin(6x)+\\sin(2x)\\right]$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac12\\left[\\cos(8x)+\\cos(2x)\\right]$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac12\\cos(6x)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\cos a\\cos b=\\dfrac12\\left[\\cos(a+b)+\\cos(a-b)\\right]$.",
+          "correction": [
+            "On prend $a=4x$ et $b=2x$ : $a+b=6x$ et $a-b=2x$.",
+            "Donc : $\\boxed{\\cos(4x)\\cos(2x)=\\dfrac12\\left[\\cos(6x)+\\cos(2x)\\right]}$"
+          ],
+          "misconceptions": {
+            "b": "Le signe moins est dans la formule de $\\sin a\\sin b$.",
+            "c": "Tu as oublié le facteur $\\dfrac12$.",
+            "d": "C'est la formule de $\\sin(4x)\\cos(2x)$.",
+            "e": "On additionne les angles : $4x+2x=6x$, on ne les multiplie pas.",
+            "f": "Tu as oublié le terme $\\cos(a-b)=\\cos(2x)$."
+          },
+          "verify": "Abs(N((cos(4*x)*cos(2*x)-(cos(6*x)+cos(2*x))/2).subs(x,0.73))) < 1e-9",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "t2-1-q2",
+          "capacites": [
+            "1bac.trigo.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Pour tout réel $x$, $\\sin(5x)\\sin(3x)$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac12\\left[\\cos(2x)-\\cos(8x)\\right]$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac12\\left[\\cos(8x)-\\cos(2x)\\right]$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac12\\left[\\cos(8x)+\\cos(2x)\\right]$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac12\\left[\\sin(8x)+\\sin(2x)\\right]$"
+            },
+            {
+              "id": "e",
+              "text": "$\\cos(2x)-\\cos(8x)$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac12\\left[\\cos(2x)-\\cos(15x)\\right]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\sin a\\sin b=-\\dfrac12\\left[\\cos(a+b)-\\cos(a-b)\\right]$.",
+          "correction": [
+            "On prend $a=5x$ et $b=3x$ : $a+b=8x$ et $a-b=2x$.",
+            "Alors : $\\sin(5x)\\sin(3x)=-\\dfrac12\\left[\\cos(8x)-\\cos(2x)\\right]$.",
+            "Donc : $\\boxed{\\sin(5x)\\sin(3x)=\\dfrac12\\left[\\cos(2x)-\\cos(8x)\\right]}$"
+          ],
+          "misconceptions": {
+            "b": "Erreur de signe : la formule commence par $-\\dfrac12$.",
+            "c": "C'est la formule de $\\cos(5x)\\cos(3x)$.",
+            "d": "C'est la formule de $\\sin(5x)\\cos(3x)$.",
+            "e": "Tu as oublié le facteur $\\dfrac12$.",
+            "f": "On additionne les angles : $5x+3x=8x$."
+          },
+          "verify": "Abs(N((sin(5*x)*sin(3*x)-(cos(2*x)-cos(8*x))/2).subs(x,0.73))) < 1e-9",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "t2-1-q3",
+          "capacites": [
+            "1bac.trigo.c1"
+          ],
+          "difficulty": "medium",
+          "question": "La valeur exacte de $\\cos\\dfrac{5\\pi}{24}\\times\\cos\\dfrac{\\pi}{24}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{\\sqrt3+\\sqrt2}{4}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{\\sqrt3+\\sqrt2}{2}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{\\sqrt3-\\sqrt2}{4}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{1+\\sqrt2}{4}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{\\sqrt6}{4}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{\\sqrt2-\\sqrt3}{4}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $a+b$ et $a-b$ : ce sont des angles connus.",
+          "correction": [
+            "On a : $\\dfrac{5\\pi}{24}+\\dfrac{\\pi}{24}=\\dfrac{\\pi}{4}$ et $\\dfrac{5\\pi}{24}-\\dfrac{\\pi}{24}=\\dfrac{\\pi}{6}$.",
+            "Alors : le produit est égal à $\\dfrac12\\left[\\cos\\dfrac{\\pi}{4}+\\cos\\dfrac{\\pi}{6}\\right]=\\dfrac12\\left[\\dfrac{\\sqrt2}{2}+\\dfrac{\\sqrt3}{2}\\right]$.",
+            "Donc : $\\boxed{\\cos\\dfrac{5\\pi}{24}\\cos\\dfrac{\\pi}{24}=\\dfrac{\\sqrt3+\\sqrt2}{4}}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as oublié le facteur $\\dfrac12$. Ce nombre est plus grand que $1$ : c'est impossible.",
+            "c": "C'est $\\sin\\dfrac{5\\pi}{24}\\times\\sin\\dfrac{\\pi}{24}$.",
+            "d": "$\\cos\\dfrac{\\pi}{6}=\\dfrac{\\sqrt3}{2}$, et non $\\dfrac12$.",
+            "e": "C'est le produit $\\cos\\dfrac{\\pi}{4}\\times\\cos\\dfrac{\\pi}{6}$ : il faut la moitié de leur somme.",
+            "f": "Les deux cosinus sont positifs : le produit ne peut pas être négatif."
+          },
+          "verify": "Abs(N(cos(5*pi/24)*cos(pi/24)-(sqrt(3)+sqrt(2))/4)) < 1e-9",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "t2-1-q4",
+          "capacites": [
+            "1bac.trigo.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Pour tout réel $x$, $\\cos x\\cos\\left(x+\\dfrac{\\pi}{3}\\right)\\cos\\left(x-\\dfrac{\\pi}{3}\\right)$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac14\\cos(3x)$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac14\\cos(3x)+\\dfrac12\\cos x$"
+            },
+            {
+              "id": "c",
+              "text": "$-\\dfrac14\\cos(3x)$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac12\\cos(3x)$"
+            },
+            {
+              "id": "e",
+              "text": "$\\cos(3x)$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac14\\cos(3x)-\\dfrac14\\cos x$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Transforme d'abord le produit des deux derniers facteurs, puis multiplie par $\\cos x$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On a : $\\cos\\left(x+\\dfrac{\\pi}{3}\\right)\\cos\\left(x-\\dfrac{\\pi}{3}\\right)=\\dfrac12\\left[\\cos(2x)+\\cos\\dfrac{2\\pi}{3}\\right]$",
+            "$=\\dfrac12\\cos(2x)-\\dfrac14$",
+            "Alors : le produit est $\\dfrac12\\cos(2x)\\cos x-\\dfrac14\\cos x$.",
+            "Or : $\\cos(2x)\\cos x=\\dfrac12\\left[\\cos(3x)+\\cos x\\right]$.",
+            "Alors : le produit est $\\dfrac14\\cos(3x)+\\dfrac14\\cos x-\\dfrac14\\cos x$.",
+            "Donc : $\\boxed{\\text{le produit est égal à }\\dfrac14\\cos(3x)}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as pris $\\cos\\dfrac{2\\pi}{3}=+\\dfrac12$ ; c'est $-\\dfrac12$, et les termes en $\\cos x$ se simplifient.",
+            "c": "Pour $x=0$ le produit vaut $1\\times\\dfrac12\\times\\dfrac12=\\dfrac14$, qui est positif.",
+            "d": "La formule produit en somme est utilisée deux fois : on a $\\dfrac12\\times\\dfrac12$.",
+            "e": "Pour $x=0$ le produit vaut $\\dfrac14$, et non $1$.",
+            "f": "Il reste un terme $+\\dfrac14\\cos x$ venant de $\\cos x\\cos(2x)$ : les deux termes en $\\cos x$ se simplifient."
+          },
+          "verify": "Abs(N((cos(x)*cos(x+pi/3)*cos(x-pi/3)-cos(3*x)/4).subs(x,0.73))) < 1e-9",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "t2-2",
+      "number": 2,
+      "title": "Sommes en produits",
+      "exercises": [
+        {
+          "id": "t2-2-q1",
+          "capacites": [
+            "1bac.trigo.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Pour tout réel $x$, $\\sin(7x)+\\sin x$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2\\sin(4x)\\cos(3x)$"
+            },
+            {
+              "id": "b",
+              "text": "$2\\cos(4x)\\sin(3x)$"
+            },
+            {
+              "id": "c",
+              "text": "$\\sin(8x)$"
+            },
+            {
+              "id": "d",
+              "text": "$2\\sin(8x)\\cos(6x)$"
+            },
+            {
+              "id": "e",
+              "text": "$2\\cos(4x)\\cos(3x)$"
+            },
+            {
+              "id": "f",
+              "text": "$\\sin(4x)\\cos(3x)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\sin p+\\sin q=2\\sin\\left(\\dfrac{p+q}{2}\\right)\\cos\\left(\\dfrac{p-q}{2}\\right)$.",
+          "correction": [
+            "On prend $p=7x$ et $q=x$ : $\\dfrac{p+q}{2}=4x$ et $\\dfrac{p-q}{2}=3x$.",
+            "Donc : $\\boxed{\\sin(7x)+\\sin x=2\\sin(4x)\\cos(3x)}$"
+          ],
+          "misconceptions": {
+            "b": "C'est $\\sin(7x)-\\sin x$.",
+            "c": "$\\sin p+\\sin q$ n'est pas égal à $\\sin(p+q)$.",
+            "d": "Il faut diviser par $2$ : $\\dfrac{p+q}{2}=4x$ et $\\dfrac{p-q}{2}=3x$.",
+            "e": "C'est $\\cos(7x)+\\cos x$.",
+            "f": "Tu as oublié le facteur $2$."
+          },
+          "verify": "Abs(N((sin(7*x)+sin(x)-2*sin(4*x)*cos(3*x)).subs(x,0.73))) < 1e-9",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "t2-2-q2",
+          "capacites": [
+            "1bac.trigo.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Pour tout réel $x$, $\\cos x-\\cos(5x)$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2\\sin(3x)\\sin(2x)$"
+            },
+            {
+              "id": "b",
+              "text": "$-2\\sin(3x)\\sin(2x)$"
+            },
+            {
+              "id": "c",
+              "text": "$2\\cos(3x)\\cos(2x)$"
+            },
+            {
+              "id": "d",
+              "text": "$2\\sin(3x)\\cos(2x)$"
+            },
+            {
+              "id": "e",
+              "text": "$2\\sin(6x)\\sin(4x)$"
+            },
+            {
+              "id": "f",
+              "text": "$\\sin(3x)\\sin(2x)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\cos p-\\cos q=-2\\sin\\left(\\dfrac{p+q}{2}\\right)\\sin\\left(\\dfrac{p-q}{2}\\right)$ : attention à l'ordre de $p$ et $q$.",
+          "correction": [
+            "On prend $p=x$ et $q=5x$ : $\\dfrac{p+q}{2}=3x$ et $\\dfrac{p-q}{2}=-2x$.",
+            "Alors : $\\cos x-\\cos(5x)=-2\\sin(3x)\\sin(-2x)$.",
+            "Or : $\\sin(-2x)=-\\sin(2x)$.",
+            "Donc : $\\boxed{\\cos x-\\cos(5x)=2\\sin(3x)\\sin(2x)}$"
+          ],
+          "misconceptions": {
+            "b": "$\\dfrac{p-q}{2}=\\dfrac{x-5x}{2}=-2x$ et $\\sin(-2x)=-\\sin(2x)$ : les deux signes moins se simplifient.",
+            "c": "C'est $\\cos x+\\cos(5x)$.",
+            "d": "C'est $\\sin(5x)+\\sin x$.",
+            "e": "Il faut diviser les angles par $2$.",
+            "f": "Tu as oublié le facteur $2$."
+          },
+          "verify": "Abs(N((cos(x)-cos(5*x)-2*sin(3*x)*sin(2*x)).subs(x,0.73))) < 1e-9",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "t2-2-q3",
+          "capacites": [
+            "1bac.trigo.c1"
+          ],
+          "difficulty": "medium",
+          "question": "$\\cos\\dfrac{\\pi}{9}+\\cos\\dfrac{5\\pi}{9}$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\cos\\dfrac{2\\pi}{9}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\cos\\dfrac{2\\pi}{3}$"
+            },
+            {
+              "id": "c",
+              "text": "$2\\cos\\dfrac{2\\pi}{9}$"
+            },
+            {
+              "id": "d",
+              "text": "$-\\cos\\dfrac{2\\pi}{9}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\sqrt3\\cos\\dfrac{2\\pi}{9}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\sin\\dfrac{2\\pi}{9}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Transforme la somme en produit : un des deux angles obtenus est connu.",
+          "correction": [
+            "On a : $\\cos\\dfrac{\\pi}{9}+\\cos\\dfrac{5\\pi}{9}=2\\cos\\left(\\dfrac{6\\pi}{18}\\right)\\cos\\left(-\\dfrac{4\\pi}{18}\\right)$",
+            "$=2\\cos\\dfrac{\\pi}{3}\\cos\\dfrac{2\\pi}{9}$",
+            "Or : $2\\cos\\dfrac{\\pi}{3}=1$.",
+            "Donc : $\\boxed{\\cos\\dfrac{\\pi}{9}+\\cos\\dfrac{5\\pi}{9}=\\cos\\dfrac{2\\pi}{9}}$"
+          ],
+          "misconceptions": {
+            "b": "$\\cos p+\\cos q$ n'est pas égal à $\\cos(p+q)$.",
+            "c": "$2\\cos\\dfrac{\\pi}{3}=1$ : le facteur $2$ se simplifie.",
+            "d": "Le cosinus est pair : $\\cos\\left(-\\dfrac{2\\pi}{9}\\right)=+\\cos\\dfrac{2\\pi}{9}$.",
+            "e": "$\\cos\\dfrac{\\pi}{3}=\\dfrac12$, et non $\\dfrac{\\sqrt3}{2}$.",
+            "f": "Une somme de deux cosinus donne un produit de deux cosinus."
+          },
+          "verify": "Abs(N(cos(pi/9)+cos(5*pi/9)-cos(2*pi/9))) < 1e-9",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "t2-2-q4",
+          "capacites": [
+            "1bac.trigo.c1",
+            "1bac.trigo.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Pour $x\\in\\left]0;\\dfrac{\\pi}{6}\\right[$, on pose $A(x)=\\dfrac{\\sin x+\\sin(3x)+\\sin(5x)}{\\cos x+\\cos(3x)+\\cos(5x)}$. L'équation $A(x)=1$ a pour solution :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x=\\dfrac{\\pi}{12}$"
+            },
+            {
+              "id": "b",
+              "text": "$x=\\dfrac{\\pi}{4}$"
+            },
+            {
+              "id": "c",
+              "text": "$x=\\dfrac{\\pi}{36}$"
+            },
+            {
+              "id": "d",
+              "text": "$x=\\dfrac{\\pi}{8}$"
+            },
+            {
+              "id": "e",
+              "text": "$x=\\dfrac{\\pi}{9}$"
+            },
+            {
+              "id": "f",
+              "text": "Aucune solution"
+            }
+          ],
+          "answer": "a",
+          "hint": "Regroupe les termes en $x$ et $5x$, puis factorise le numérateur et le dénominateur.",
+          "correction": [
+            "Soit $x\\in\\left]0;\\dfrac{\\pi}{6}\\right[$. On a : $\\sin(5x)+\\sin x=2\\sin(3x)\\cos(2x)$ et $\\cos(5x)+\\cos x=2\\cos(3x)\\cos(2x)$.",
+            "Alors : $A(x)=\\dfrac{\\sin(3x)(2\\cos(2x)+1)}{\\cos(3x)(2\\cos(2x)+1)}$.",
+            "Or : $0<2x<\\dfrac{\\pi}{3}$ et $0<3x<\\dfrac{\\pi}{2}$, alors $2\\cos(2x)+1>0$ et $\\cos(3x)>0$.",
+            "Alors : $A(x)=\\tan(3x)$.",
+            "$A(x)=1\\iff3x=\\dfrac{\\pi}{4}$ $\\{0<3x<\\dfrac{\\pi}{2}\\}$",
+            "Donc : $\\boxed{x=\\dfrac{\\pi}{12}}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as résolu $\\tan x=1$. On trouve $A(x)=\\tan(3x)$, et $\\dfrac{\\pi}{4}$ n'est pas dans l'intervalle.",
+            "c": "On ne peut pas additionner les angles : $A(x)=\\tan(3x)$, et non $\\tan(9x)$.",
+            "d": "Tu as résolu $\\tan(2x)=1$ ; l'angle qui reste après simplification est $3x$.",
+            "e": "$\\tan\\dfrac{\\pi}{3}=\\sqrt3$ : c'est la solution de $A(x)=\\sqrt3$.",
+            "f": "$3x$ décrit $\\left]0;\\dfrac{\\pi}{2}\\right[$ et $\\tan$ y prend la valeur $1$."
+          },
+          "verify": "Abs(N(((sin(x)+sin(3*x)+sin(5*x))/(cos(x)+cos(3*x)+cos(5*x))).subs(x,pi/12)-1)) < 1e-9",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "t2-2-m1",
+          "capacites": [
+            "1bac.trigo.c1"
+          ],
+          "title": "Méthode : transformer une somme de trois termes en produit",
+          "statement": "Montrer que, pour tout réel $x$ : $\\sin(2x)+\\sin(4x)+\\sin(6x)=4\\cos x\\cos(2x)\\sin(3x)$.",
+          "method": [
+            "On regroupe les deux termes dont la demi-somme des angles donne le troisième angle.",
+            "On transforme cette somme en produit, puis on factorise.",
+            "On recommence dans la parenthèse."
+          ],
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "On a : $\\sin(6x)+\\sin(2x)=2\\sin(4x)\\cos(2x)$.",
+            "On a : $\\sin(4x)=2\\sin(2x)\\cos(2x)$ $\\{$duplication$\\}$.",
+            "Alors : la somme est $2\\cos(2x)\\left[\\sin(4x)+\\sin(2x)\\right]$.",
+            "Or : $\\sin(4x)+\\sin(2x)=2\\sin(3x)\\cos x$.",
+            "Alors : la somme est $2\\cos(2x)\\times2\\sin(3x)\\cos x$.",
+            "Donc : $\\boxed{\\text{la somme est }4\\cos x\\cos(2x)\\sin(3x)}$"
+          ],
+          "verify": "Abs(N((sin(2*x)+sin(4*x)+sin(6*x)-4*cos(x)*cos(2*x)*sin(3*x)).subs(x,0.73))) < 1e-9",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "t2-3",
+      "number": 3,
+      "title": "Transformer $a\\cos x+b\\sin x$",
+      "exercises": [
+        {
+          "id": "t2-3-q1",
+          "capacites": [
+            "1bac.trigo.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Pour tout réel $x$, $\\sqrt3\\cos x+\\sin x$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2\\cos\\left(x-\\dfrac{\\pi}{6}\\right)$"
+            },
+            {
+              "id": "b",
+              "text": "$2\\cos\\left(x+\\dfrac{\\pi}{6}\\right)$"
+            },
+            {
+              "id": "c",
+              "text": "$2\\cos\\left(x-\\dfrac{\\pi}{3}\\right)$"
+            },
+            {
+              "id": "d",
+              "text": "$4\\cos\\left(x-\\dfrac{\\pi}{6}\\right)$"
+            },
+            {
+              "id": "e",
+              "text": "$(\\sqrt3+1)\\cos\\left(x-\\dfrac{\\pi}{6}\\right)$"
+            },
+            {
+              "id": "f",
+              "text": "$\\cos\\left(x-\\dfrac{\\pi}{6}\\right)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $r=\\sqrt{a^{2}+b^{2}}$, puis factorise par $r$.",
+          "correction": [
+            "On a : $r=\\sqrt{3+1}=2$.",
+            "Alors : $\\sqrt3\\cos x+\\sin x=2\\left(\\dfrac{\\sqrt3}{2}\\cos x+\\dfrac12\\sin x\\right)$",
+            "$=2\\left(\\cos\\dfrac{\\pi}{6}\\cos x+\\sin\\dfrac{\\pi}{6}\\sin x\\right)$",
+            "Donc : $\\boxed{\\sqrt3\\cos x+\\sin x=2\\cos\\left(x-\\dfrac{\\pi}{6}\\right)}$"
+          ],
+          "misconceptions": {
+            "b": "C'est $\\sqrt3\\cos x-\\sin x$.",
+            "c": "$\\cos\\alpha=\\dfrac{\\sqrt3}{2}$ et $\\sin\\alpha=\\dfrac12$ donnent $\\alpha=\\dfrac{\\pi}{6}$.",
+            "d": "$r=\\sqrt{(\\sqrt3)^{2}+1^{2}}=\\sqrt4=2$.",
+            "e": "$r=\\sqrt{a^{2}+b^{2}}$, et non $a+b$.",
+            "f": "Tu as oublié le facteur $r=2$."
+          },
+          "verify": "simplify(expand_trig(2*cos(x-pi/6))-sqrt(3)*cos(x)-sin(x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "t2-3-q2",
+          "capacites": [
+            "1bac.trigo.c1"
+          ],
+          "difficulty": "medium",
+          "question": "La valeur maximale de $f(x)=5\\cos x-12\\sin x$ lorsque $x$ décrit $\\mathbb{R}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$13$"
+            },
+            {
+              "id": "b",
+              "text": "$17$"
+            },
+            {
+              "id": "c",
+              "text": "$5$"
+            },
+            {
+              "id": "d",
+              "text": "$12$"
+            },
+            {
+              "id": "e",
+              "text": "$169$"
+            },
+            {
+              "id": "f",
+              "text": "$\\sqrt{119}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $f(x)=r\\cos(x-\\alpha)$ : quelle est la plus grande valeur d'un cosinus ?",
+          "correction": [
+            "On a : $r=\\sqrt{5^{2}+(-12)^{2}}=\\sqrt{169}=13$.",
+            "Alors : il existe $\\alpha\\in\\mathbb{R}$ tel que $f(x)=13\\cos(x-\\alpha)$ pour tout $x\\in\\mathbb{R}$.",
+            "Alors : $f(x)\\leq13$, et $f(\\alpha)=13$.",
+            "Donc : $\\boxed{\\text{la valeur maximale est }13}$"
+          ],
+          "misconceptions": {
+            "b": "$\\cos x$ et $-\\sin x$ ne valent pas $1$ en même temps : $17$ n'est jamais atteint.",
+            "c": "C'est $f(0)$, mais $f$ prend des valeurs plus grandes, par exemple $f\\left(-\\dfrac{\\pi}{2}\\right)=12$.",
+            "d": "C'est $f\\left(-\\dfrac{\\pi}{2}\\right)$, mais ce n'est pas la valeur maximale.",
+            "e": "C'est $r^{2}$ : il faut $r=\\sqrt{169}=13$.",
+            "f": "Erreur de signe : $r=\\sqrt{5^{2}+(-12)^{2}}$, on additionne les carrés."
+          },
+          "verify": "sqrt(25+144) == 13",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "t2-3-q3",
+          "capacites": [
+            "1bac.trigo.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Pour tout réel $x$, $-\\cos x+\\sqrt3\\sin x$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2\\cos\\left(x-\\dfrac{2\\pi}{3}\\right)$"
+            },
+            {
+              "id": "b",
+              "text": "$2\\cos\\left(x-\\dfrac{\\pi}{3}\\right)$"
+            },
+            {
+              "id": "c",
+              "text": "$2\\cos\\left(x+\\dfrac{2\\pi}{3}\\right)$"
+            },
+            {
+              "id": "d",
+              "text": "$2\\cos\\left(x+\\dfrac{\\pi}{3}\\right)$"
+            },
+            {
+              "id": "e",
+              "text": "$2\\cos\\left(x-\\dfrac{5\\pi}{6}\\right)$"
+            },
+            {
+              "id": "f",
+              "text": "$-2\\cos\\left(x-\\dfrac{\\pi}{3}\\right)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche $\\alpha$ tel que $\\cos\\alpha=-\\dfrac12$ ET $\\sin\\alpha=\\dfrac{\\sqrt3}{2}$.",
+          "correction": [
+            "On a : $r=\\sqrt{1+3}=2$.",
+            "Alors : $-\\cos x+\\sqrt3\\sin x=2\\left(-\\dfrac12\\cos x+\\dfrac{\\sqrt3}{2}\\sin x\\right)$.",
+            "Or : $\\cos\\dfrac{2\\pi}{3}=-\\dfrac12$ et $\\sin\\dfrac{2\\pi}{3}=\\dfrac{\\sqrt3}{2}$.",
+            "Donc : $\\boxed{-\\cos x+\\sqrt3\\sin x=2\\cos\\left(x-\\dfrac{2\\pi}{3}\\right)}$"
+          ],
+          "misconceptions": {
+            "b": "$\\cos\\alpha=-\\dfrac12$ est négatif : $\\alpha=\\dfrac{2\\pi}{3}$, et non $\\dfrac{\\pi}{3}$.",
+            "c": "C'est $-\\cos x-\\sqrt3\\sin x$.",
+            "d": "C'est $\\cos x-\\sqrt3\\sin x$, l'opposé de l'expression.",
+            "e": "$\\cos\\dfrac{5\\pi}{6}=-\\dfrac{\\sqrt3}{2}$ : tu as échangé le cosinus et le sinus de $\\alpha$.",
+            "f": "C'est $-\\cos x-\\sqrt3\\sin x$ : le signe moins change les deux termes."
+          },
+          "verify": "simplify(expand_trig(2*cos(x-2*pi/3))+cos(x)-sqrt(3)*sin(x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "t2-3-q4",
+          "capacites": [
+            "1bac.trigo.c1",
+            "1bac.trigo.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $m\\in\\mathbb{R}$. L'équation $m\\cos x+(m+1)\\sin x=m+2$, d'inconnue $x\\in\\mathbb{R}$, a au moins une solution si et seulement si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m\\in\\;]-\\infty;-1]\\cup[3;+\\infty[$"
+            },
+            {
+              "id": "b",
+              "text": "$m\\in[-1;3]$"
+            },
+            {
+              "id": "c",
+              "text": "$m\\in\\;]-\\infty;-1[\\;\\cup\\;]3;+\\infty[$"
+            },
+            {
+              "id": "d",
+              "text": "$m\\in[3;+\\infty[$"
+            },
+            {
+              "id": "e",
+              "text": "$m\\in\\mathbb{R}$"
+            },
+            {
+              "id": "f",
+              "text": "$m\\in\\{-1;3\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "L'équation $r\\cos(x-\\alpha)=c$ a une solution si et seulement si $c^{2}\\leq r^{2}$.",
+          "correction": [
+            "On a : $m$ et $m+1$ ne sont pas nuls en même temps, alors $r=\\sqrt{m^{2}+(m+1)^{2}}>0$.",
+            "L'équation s'écrit $r\\cos(x-\\alpha)=m+2$, c'est-à-dire $\\cos(x-\\alpha)=\\dfrac{m+2}{r}$.",
+            "Elle a une solution $\\iff-1\\leq\\dfrac{m+2}{r}\\leq1$",
+            "$\\iff(m+2)^{2}\\leq m^{2}+(m+1)^{2}$",
+            "$\\iff m^{2}-2m-3\\geq0$",
+            "$\\iff(m+1)(m-3)\\geq0$",
+            "Donc : $\\boxed{m\\in\\;]-\\infty;-1]\\cup[3;+\\infty[}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as inversé le sens : il faut $(m+2)^{2}\\leq r^{2}$, c'est-à-dire $m^{2}-2m-3\\geq0$.",
+            "c": "Pour $m=-1$ et $m=3$, on a $\\cos(x-\\alpha)=1$ ou $-1$ : l'équation a bien des solutions.",
+            "d": "Tu as oublié $m\\leq-1$ : pour $m=-1$, l'équation est $-\\cos x=1$, qui a des solutions.",
+            "e": "Pour $m=0$, l'équation est $\\sin x=2$ : elle n'a pas de solution.",
+            "f": "Ce sont seulement les cas limites, où $(m+2)^{2}=r^{2}$."
+          },
+          "verify": "expand(x**2+(x+1)**2-(x+2)**2) == x**2-2*x-3 and solve(x**2-2*x-3, x) == [-1, 3]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "t2-3-m1",
+          "capacites": [
+            "1bac.trigo.c1"
+          ],
+          "title": "Méthode : maximum et minimum de $a\\cos x+b\\sin x+c$",
+          "statement": "Pour tout réel $x$, on pose $f(x)=3-2\\cos x+2\\sin x$. 1) Écrire $2\\cos x-2\\sin x$ sous la forme $r\\cos(x-\\alpha)$. 2) En déduire la valeur maximale et la valeur minimale de $f$, et une valeur de $x$ où chacune est atteinte.",
+          "method": [
+            "On calcule $r=\\sqrt{a^{2}+b^{2}}$ et on cherche $\\alpha$.",
+            "On part de $-1\\leq\\cos(x-\\alpha)\\leq1$.",
+            "On vérifie que les deux bornes sont atteintes."
+          ],
+          "correction": [
+            "1) On a : $r=\\sqrt{4+4}=2\\sqrt2$.",
+            "Alors : $2\\cos x-2\\sin x=2\\sqrt2\\left(\\dfrac{\\sqrt2}{2}\\cos x-\\dfrac{\\sqrt2}{2}\\sin x\\right)$.",
+            "Donc : $\\boxed{2\\cos x-2\\sin x=2\\sqrt2\\cos\\left(x+\\dfrac{\\pi}{4}\\right)}$",
+            "2) Soit $x\\in\\mathbb{R}$. On a : $-1\\leq\\cos\\left(x+\\dfrac{\\pi}{4}\\right)\\leq1$.",
+            "Or : $f(x)=3-2\\sqrt2\\cos\\left(x+\\dfrac{\\pi}{4}\\right)$.",
+            "Alors : $3-2\\sqrt2\\leq f(x)\\leq3+2\\sqrt2$.",
+            "On a : $f\\left(-\\dfrac{\\pi}{4}\\right)=3-2\\sqrt2$ et $f\\left(\\dfrac{3\\pi}{4}\\right)=3+2\\sqrt2$.",
+            "Donc : $\\boxed{\\text{le maximum est }3+2\\sqrt2}$ et $\\boxed{\\text{le minimum est }3-2\\sqrt2}$."
+          ],
+          "verify": "3-2*cos(-pi/4)+2*sin(-pi/4) == 3-2*sqrt(2) and 3-2*cos(3*pi/4)+2*sin(3*pi/4) == 3+2*sqrt(2)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

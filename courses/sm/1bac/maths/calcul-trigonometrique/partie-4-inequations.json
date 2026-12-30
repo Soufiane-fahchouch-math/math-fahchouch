@@ -1,0 +1,542 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-4-inequations",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "calcul-trigonometrique",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 4,
+  "title": "Inéquations trigonométriques",
+  "summary": "Tu sais lire les solutions d'une inéquation sur le cercle trigonométrique, les écrire dans l'intervalle demandé et résoudre des inéquations qui se ramènent aux formes simples.",
+  "capacites": [
+    "1bac.trigo.c1",
+    "1bac.trigo.c2",
+    "1bac.trigo.c3"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "t4-1",
+      "number": 1,
+      "title": "Lire sur le cercle trigonométrique",
+      "exercises": [
+        {
+          "id": "t4-1-q1",
+          "capacites": [
+            "1bac.trigo.c2",
+            "1bac.trigo.c3"
+          ],
+          "difficulty": "easy",
+          "question": "L'ensemble des solutions dans $[0;2\\pi]$ de l'inéquation $\\sin x>\\dfrac12$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\left]\\dfrac{\\pi}{6};\\dfrac{5\\pi}{6}\\right[$"
+            },
+            {
+              "id": "b",
+              "text": "$\\left[\\dfrac{\\pi}{6};\\dfrac{5\\pi}{6}\\right]$"
+            },
+            {
+              "id": "c",
+              "text": "$\\left[0;\\dfrac{\\pi}{6}\\right[\\cup\\left]\\dfrac{5\\pi}{6};2\\pi\\right]$"
+            },
+            {
+              "id": "d",
+              "text": "$\\left]\\dfrac{\\pi}{3};\\dfrac{2\\pi}{3}\\right[$"
+            },
+            {
+              "id": "e",
+              "text": "$\\left]\\dfrac{\\pi}{6};\\dfrac{11\\pi}{6}\\right[$"
+            },
+            {
+              "id": "f",
+              "text": "$\\left]\\dfrac{\\pi}{6};2\\pi\\right]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Sur le cercle, repère l'arc où l'ordonnée est plus grande que $\\dfrac12$.",
+          "correction": [
+            "Dans $[0;2\\pi]$ : $\\sin x=\\dfrac12\\iff x=\\dfrac{\\pi}{6}$ ou $x=\\dfrac{5\\pi}{6}$.",
+            "Sur le cercle trigonométrique, les points d'ordonnée plus grande que $\\dfrac12$ sont sur l'arc entre $\\dfrac{\\pi}{6}$ et $\\dfrac{5\\pi}{6}$.",
+            "Donc : $\\boxed{S=\\left]\\dfrac{\\pi}{6};\\dfrac{5\\pi}{6}\\right[}$"
+          ],
+          "misconceptions": {
+            "b": "L'inégalité est stricte : $\\dfrac{\\pi}{6}$ et $\\dfrac{5\\pi}{6}$ ne sont pas solutions.",
+            "c": "C'est l'ensemble des solutions de $\\sin x<\\dfrac12$.",
+            "d": "$\\sin\\dfrac{\\pi}{3}=\\dfrac{\\sqrt3}{2}$ : les bornes viennent de $\\sin\\dfrac{\\pi}{6}=\\dfrac12$.",
+            "e": "$\\sin\\dfrac{11\\pi}{6}=-\\dfrac12$ : l'autre solution de l'équation est $\\pi-\\dfrac{\\pi}{6}$.",
+            "f": "Pour $x=\\pi$, on a $\\sin\\pi=0$, qui n'est pas plus grand que $\\dfrac12$."
+          },
+          "verify": "sin(pi/2) > Rational(1,2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "t4-1-q2",
+          "capacites": [
+            "1bac.trigo.c2",
+            "1bac.trigo.c3"
+          ],
+          "difficulty": "medium",
+          "question": "L'ensemble des solutions dans $]-\\pi;\\pi]$ de l'inéquation $\\cos x\\leq\\dfrac12$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\left]-\\pi;-\\dfrac{\\pi}{3}\\right]\\cup\\left[\\dfrac{\\pi}{3};\\pi\\right]$"
+            },
+            {
+              "id": "b",
+              "text": "$\\left[-\\dfrac{\\pi}{3};\\dfrac{\\pi}{3}\\right]$"
+            },
+            {
+              "id": "c",
+              "text": "$\\left[\\dfrac{\\pi}{3};\\pi\\right]$"
+            },
+            {
+              "id": "d",
+              "text": "$\\left]-\\pi;-\\dfrac{\\pi}{3}\\right[\\cup\\left]\\dfrac{\\pi}{3};\\pi\\right]$"
+            },
+            {
+              "id": "e",
+              "text": "$\\left[\\dfrac{\\pi}{3};\\dfrac{5\\pi}{3}\\right]$"
+            },
+            {
+              "id": "f",
+              "text": "$\\left]-\\pi;-\\dfrac{\\pi}{6}\\right]\\cup\\left[\\dfrac{\\pi}{6};\\pi\\right]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Repère l'arc où l'abscisse est plus petite que $\\dfrac12$, puis lis-le dans $]-\\pi;\\pi]$.",
+          "correction": [
+            "Dans $]-\\pi;\\pi]$ : $\\cos x=\\dfrac12\\iff x=-\\dfrac{\\pi}{3}$ ou $x=\\dfrac{\\pi}{3}$.",
+            "Les points d'abscisse plus petite que $\\dfrac12$ sont sur l'arc de gauche, qui contient $\\pi$.",
+            "Dans $]-\\pi;\\pi]$, cet arc est coupé en deux intervalles.",
+            "Donc : $\\boxed{S=\\left]-\\pi;-\\dfrac{\\pi}{3}\\right]\\cup\\left[\\dfrac{\\pi}{3};\\pi\\right]}$"
+          ],
+          "misconceptions": {
+            "b": "C'est l'ensemble des solutions de $\\cos x\\geq\\dfrac12$.",
+            "c": "Tu as oublié les solutions négatives : par exemple $\\cos\\left(-\\dfrac{\\pi}{2}\\right)=0\\leq\\dfrac12$.",
+            "d": "L'inégalité est large : $-\\dfrac{\\pi}{3}$ et $\\dfrac{\\pi}{3}$ sont solutions.",
+            "e": "C'est la réponse dans $[0;2\\pi]$ ; ici l'intervalle est $]-\\pi;\\pi]$.",
+            "f": "$\\cos\\dfrac{\\pi}{6}=\\dfrac{\\sqrt3}{2}$ : les bornes viennent de $\\cos\\dfrac{\\pi}{3}=\\dfrac12$."
+          },
+          "verify": "cos(pi/3) == Rational(1,2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "t4-1-q3",
+          "capacites": [
+            "1bac.trigo.c2",
+            "1bac.trigo.c3"
+          ],
+          "difficulty": "medium",
+          "question": "L'ensemble des solutions dans $[0;\\pi]$ de l'inéquation $\\tan x<\\sqrt3$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\left[0;\\dfrac{\\pi}{3}\\right[\\cup\\left]\\dfrac{\\pi}{2};\\pi\\right]$"
+            },
+            {
+              "id": "b",
+              "text": "$\\left[0;\\dfrac{\\pi}{3}\\right[$"
+            },
+            {
+              "id": "c",
+              "text": "$\\left[0;\\dfrac{\\pi}{3}\\right[\\cup\\left[\\dfrac{\\pi}{2};\\pi\\right]$"
+            },
+            {
+              "id": "d",
+              "text": "$\\left[0;\\dfrac{\\pi}{3}\\right]\\cup\\left]\\dfrac{\\pi}{2};\\pi\\right]$"
+            },
+            {
+              "id": "e",
+              "text": "$\\left]\\dfrac{\\pi}{3};\\dfrac{\\pi}{2}\\right[$"
+            },
+            {
+              "id": "f",
+              "text": "$\\left[0;\\dfrac{\\pi}{6}\\right[\\cup\\left]\\dfrac{\\pi}{2};\\pi\\right]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "La tangente n'existe pas en $\\dfrac{\\pi}{2}$ : étudie séparément $\\left[0;\\dfrac{\\pi}{2}\\right[$ et $\\left]\\dfrac{\\pi}{2};\\pi\\right]$.",
+          "correction": [
+            "Condition : $x\\neq\\dfrac{\\pi}{2}$.",
+            "Sur $\\left[0;\\dfrac{\\pi}{2}\\right[$ : $\\tan x<\\sqrt3\\iff x<\\dfrac{\\pi}{3}$ $\\{\\tan$ strictement croissante$\\}$.",
+            "Sur $\\left]\\dfrac{\\pi}{2};\\pi\\right]$ : $\\tan x\\leq0<\\sqrt3$, alors tous ces réels sont solutions.",
+            "Donc : $\\boxed{S=\\left[0;\\dfrac{\\pi}{3}\\right[\\cup\\left]\\dfrac{\\pi}{2};\\pi\\right]}$"
+          ],
+          "misconceptions": {
+            "b": "Sur $\\left]\\dfrac{\\pi}{2};\\pi\\right]$, la tangente est négative ou nulle : ces réels sont aussi solutions.",
+            "c": "$\\tan\\dfrac{\\pi}{2}$ n'existe pas : il faut enlever $\\dfrac{\\pi}{2}$.",
+            "d": "L'inégalité est stricte : $\\tan\\dfrac{\\pi}{3}=\\sqrt3$, donc $\\dfrac{\\pi}{3}$ n'est pas solution.",
+            "e": "C'est l'ensemble des solutions de $\\tan x>\\sqrt3$.",
+            "f": "$\\tan\\dfrac{\\pi}{6}=\\dfrac{\\sqrt3}{3}$ : la borne est $\\dfrac{\\pi}{3}$."
+          },
+          "verify": "tan(pi/3) == sqrt(3)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "t4-1-q4",
+          "capacites": [
+            "1bac.trigo.c2",
+            "1bac.trigo.c3"
+          ],
+          "difficulty": "hard",
+          "question": "L'ensemble des solutions dans $[0;2\\pi]$ de l'inéquation $\\cos(2x)>\\dfrac12$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\left[0;\\dfrac{\\pi}{6}\\right[\\cup\\left]\\dfrac{5\\pi}{6};\\dfrac{7\\pi}{6}\\right[\\cup\\left]\\dfrac{11\\pi}{6};2\\pi\\right]$"
+            },
+            {
+              "id": "b",
+              "text": "$\\left[0;\\dfrac{\\pi}{6}\\right[\\cup\\left]\\dfrac{11\\pi}{6};2\\pi\\right]$"
+            },
+            {
+              "id": "c",
+              "text": "$\\left[0;\\dfrac{\\pi}{6}\\right[\\cup\\left]\\dfrac{5\\pi}{6};\\pi\\right]$"
+            },
+            {
+              "id": "d",
+              "text": "$\\left[0;\\dfrac{\\pi}{3}\\right[\\cup\\left]\\dfrac{5\\pi}{3};2\\pi\\right]$"
+            },
+            {
+              "id": "e",
+              "text": "$\\left]\\dfrac{\\pi}{6};\\dfrac{5\\pi}{6}\\right[\\cup\\left]\\dfrac{7\\pi}{6};\\dfrac{11\\pi}{6}\\right[$"
+            },
+            {
+              "id": "f",
+              "text": "$\\left[0;\\dfrac{\\pi}{3}\\right[\\cup\\left]\\dfrac{2\\pi}{3};\\dfrac{4\\pi}{3}\\right[\\cup\\left]\\dfrac{5\\pi}{3};2\\pi\\right]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $X=2x$ : dans quel intervalle est $X$ ?",
+          "correction": [
+            "On pose $X=2x$. Quand $x$ décrit $[0;2\\pi]$, $X$ décrit $[0;4\\pi]$ (deux tours).",
+            "Dans $[0;4\\pi]$, $\\cos X>\\dfrac12$ équivaut à :",
+            "$X\\in\\left[0;\\dfrac{\\pi}{3}\\right[\\cup\\left]\\dfrac{5\\pi}{3};\\dfrac{7\\pi}{3}\\right[\\cup\\left]\\dfrac{11\\pi}{3};4\\pi\\right]$.",
+            "On divise toutes les bornes par $2$.",
+            "Donc : $S=\\left[0;\\dfrac{\\pi}{6}\\right[\\cup\\left]\\dfrac{5\\pi}{6};\\dfrac{7\\pi}{6}\\right[\\cup\\left]\\dfrac{11\\pi}{6};2\\pi\\right]$."
+          ],
+          "misconceptions": {
+            "b": "Quand $x$ décrit $[0;2\\pi]$, $2x$ décrit $[0;4\\pi]$ : il faut faire deux tours, et tu as oublié la partie autour de $\\pi$.",
+            "c": "Tu as fait un seul tour pour $2x$ : c'est la réponse dans $[0;\\pi]$.",
+            "d": "C'est la réponse pour $\\cos x>\\dfrac12$ : tu as oublié de diviser par $2$.",
+            "e": "C'est l'ensemble des solutions de $\\cos(2x)<\\dfrac12$.",
+            "f": "$\\cos\\left(2\\times\\dfrac{\\pi}{4}\\right)=0$ : les bornes sont $\\dfrac{\\pi}{6}$ et $\\dfrac{5\\pi}{6}$, pas $\\dfrac{\\pi}{3}$ et $\\dfrac{2\\pi}{3}$."
+          },
+          "verify": "cos(2*pi) > Rational(1,2) and cos(2*pi/6) == Rational(1,2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "t4-1-m1",
+          "capacites": [
+            "1bac.trigo.c2",
+            "1bac.trigo.c3"
+          ],
+          "title": "Méthode : lire les solutions sur le cercle trigonométrique",
+          "statement": "Résoudre dans $]-\\pi;\\pi]$ l'inéquation $\\sin x\\geq-\\dfrac{\\sqrt2}{2}$, puis en déduire ses solutions dans $[0;2\\pi]$.",
+          "method": [
+            "On résout l'équation associée dans l'intervalle.",
+            "On place les solutions sur le cercle et on repère le bon arc (ordonnée pour le sinus).",
+            "On lit cet arc dans l'intervalle demandé, dans l'ordre croissant."
+          ],
+          "correction": [
+            "Dans $]-\\pi;\\pi]$ : $\\sin x=-\\dfrac{\\sqrt2}{2}\\iff x=-\\dfrac{\\pi}{4}$ ou $x=-\\dfrac{3\\pi}{4}$.",
+            "Les points d'ordonnée strictement plus petite que $-\\dfrac{\\sqrt2}{2}$ sont sur l'arc entre $-\\dfrac{3\\pi}{4}$ et $-\\dfrac{\\pi}{4}$ : on enlève cet arc.",
+            "Donc, dans $]-\\pi;\\pi]$ : $\\boxed{S=\\left]-\\pi;-\\dfrac{3\\pi}{4}\\right]\\cup\\left[-\\dfrac{\\pi}{4};\\pi\\right]}$",
+            "Dans $[0;2\\pi]$ : les mêmes points du cercle s'écrivent $-\\dfrac{3\\pi}{4}+2\\pi=\\dfrac{5\\pi}{4}$ et $-\\dfrac{\\pi}{4}+2\\pi=\\dfrac{7\\pi}{4}$.",
+            "Donc, dans $[0;2\\pi]$ : $\\boxed{S'=\\left[0;\\dfrac{5\\pi}{4}\\right]\\cup\\left[\\dfrac{7\\pi}{4};2\\pi\\right]}$"
+          ],
+          "verify": "sin(-pi/4) == -sqrt(2)/2 and sin(5*pi/4) == -sqrt(2)/2",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "t4-2",
+      "number": 2,
+      "title": "Inéquations qui se ramènent aux formes simples",
+      "exercises": [
+        {
+          "id": "t4-2-q1",
+          "capacites": [
+            "1bac.trigo.c2"
+          ],
+          "difficulty": "easy",
+          "question": "L'inéquation $2\\cos^{2}x+\\cos x-1<0$ équivaut à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-1<\\cos x<\\dfrac12$"
+            },
+            {
+              "id": "b",
+              "text": "$-\\dfrac12<\\cos x<1$"
+            },
+            {
+              "id": "c",
+              "text": "$\\cos x>\\dfrac12$"
+            },
+            {
+              "id": "d",
+              "text": "$\\cos x<\\dfrac12$"
+            },
+            {
+              "id": "e",
+              "text": "$-1\\leq\\cos x\\leq\\dfrac12$"
+            },
+            {
+              "id": "f",
+              "text": "$\\cos x<-1$ ou $\\cos x>\\dfrac12$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $X=\\cos x$ et étudie le signe de $2X^{2}+X-1$.",
+          "correction": [
+            "On pose $X=\\cos x$. On a : $2X^{2}+X-1=0\\iff X=-1$ ou $X=\\dfrac12$.",
+            "Or : le coefficient de $X^{2}$ est positif, alors le trinôme est strictement négatif entre ses racines.",
+            "Donc : $\\boxed{-1<\\cos x<\\dfrac12}$"
+          ],
+          "misconceptions": {
+            "b": "Erreur de signe : les racines de $2X^{2}+X-1$ sont $-1$ et $\\dfrac12$.",
+            "c": "Le trinôme $2X^{2}+X-1$ est négatif ENTRE ses racines, car $2>0$.",
+            "d": "Pour $\\cos x=-1$, le trinôme est nul : cette valeur ne vérifie pas l'inégalité stricte.",
+            "e": "L'inégalité est stricte : les racines ne conviennent pas.",
+            "f": "C'est la condition pour que le trinôme soit positif."
+          },
+          "verify": "solve(2*x**2+x-1, x) == [-1, Rational(1,2)]",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "t4-2-q2",
+          "capacites": [
+            "1bac.trigo.c2",
+            "1bac.trigo.c3"
+          ],
+          "difficulty": "medium",
+          "question": "L'ensemble des solutions dans $[0;2\\pi]$ de l'inéquation $2\\sin^{2}x-3\\sin x+1\\leq0$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\left[\\dfrac{\\pi}{6};\\dfrac{5\\pi}{6}\\right]$"
+            },
+            {
+              "id": "b",
+              "text": "$\\left[\\dfrac{\\pi}{6};\\dfrac{\\pi}{2}\\right[\\cup\\left]\\dfrac{\\pi}{2};\\dfrac{5\\pi}{6}\\right]$"
+            },
+            {
+              "id": "c",
+              "text": "$\\left[0;\\dfrac{\\pi}{6}\\right]\\cup\\left[\\dfrac{5\\pi}{6};2\\pi\\right]$"
+            },
+            {
+              "id": "d",
+              "text": "$\\left]\\dfrac{\\pi}{6};\\dfrac{5\\pi}{6}\\right[$"
+            },
+            {
+              "id": "e",
+              "text": "$\\left[\\dfrac{\\pi}{6};\\dfrac{\\pi}{2}\\right]$"
+            },
+            {
+              "id": "f",
+              "text": "$\\left[\\dfrac{\\pi}{3};\\dfrac{2\\pi}{3}\\right]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $X=\\sin x$ : le trinôme $2X^{2}-3X+1$ a pour racines $\\dfrac12$ et $1$.",
+          "correction": [
+            "On pose $X=\\sin x$. On a : $2X^{2}-3X+1\\leq0\\iff\\dfrac12\\leq X\\leq1$.",
+            "Or : $\\sin x\\leq1$ est toujours vrai, alors l'inéquation équivaut à $\\sin x\\geq\\dfrac12$.",
+            "Donc : $\\boxed{S=\\left[\\dfrac{\\pi}{6};\\dfrac{5\\pi}{6}\\right]}$"
+          ],
+          "misconceptions": {
+            "b": "Pour $x=\\dfrac{\\pi}{2}$, $\\sin x=1$ et le trinôme est nul : l'inégalité est large, donc $\\dfrac{\\pi}{2}$ est solution.",
+            "c": "C'est là que $\\sin x\\leq\\dfrac12$ : le trinôme y est positif ou nul.",
+            "d": "L'inégalité est large : $\\dfrac{\\pi}{6}$ et $\\dfrac{5\\pi}{6}$ sont solutions.",
+            "e": "$\\sin x\\geq\\dfrac12$ est vrai jusqu'à $\\dfrac{5\\pi}{6}$, pas seulement jusqu'à $\\dfrac{\\pi}{2}$.",
+            "f": "$\\sin\\dfrac{\\pi}{3}=\\dfrac{\\sqrt3}{2}$ : la borne vient de $\\sin\\dfrac{\\pi}{6}=\\dfrac12$."
+          },
+          "verify": "solve(2*x**2-3*x+1, x) == [Rational(1,2), 1]",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "t4-2-q3",
+          "capacites": [
+            "1bac.trigo.c1",
+            "1bac.trigo.c2",
+            "1bac.trigo.c3"
+          ],
+          "difficulty": "medium",
+          "question": "L'ensemble des solutions dans $[0;2\\pi]$ de l'inéquation $\\sqrt3\\cos x+\\sin x>\\sqrt3$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\left]0;\\dfrac{\\pi}{3}\\right[$"
+            },
+            {
+              "id": "b",
+              "text": "$\\left[0;\\dfrac{\\pi}{3}\\right]$"
+            },
+            {
+              "id": "c",
+              "text": "$\\left]0;\\dfrac{\\pi}{6}\\right[$"
+            },
+            {
+              "id": "d",
+              "text": "$\\left]\\dfrac{\\pi}{3};2\\pi\\right[$"
+            },
+            {
+              "id": "e",
+              "text": "$\\left]0;\\dfrac{\\pi}{2}\\right[$"
+            },
+            {
+              "id": "f",
+              "text": "$\\left[0;\\dfrac{\\pi}{3}\\right[\\cup\\left]\\dfrac{11\\pi}{6};2\\pi\\right]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris le premier membre sous la forme $2\\cos\\left(x-\\dfrac{\\pi}{6}\\right)$, puis encadre $x-\\dfrac{\\pi}{6}$.",
+          "correction": [
+            "On a : $\\sqrt3\\cos x+\\sin x=2\\cos\\left(x-\\dfrac{\\pi}{6}\\right)$.",
+            "L'inéquation devient $\\cos\\left(x-\\dfrac{\\pi}{6}\\right)>\\dfrac{\\sqrt3}{2}$.",
+            "On pose $X=x-\\dfrac{\\pi}{6}$ : $X\\in\\left[-\\dfrac{\\pi}{6};\\dfrac{11\\pi}{6}\\right]$.",
+            "Dans cet intervalle : $\\cos X>\\dfrac{\\sqrt3}{2}\\iff-\\dfrac{\\pi}{6}<X<\\dfrac{\\pi}{6}$.",
+            "Alors : $0<x<\\dfrac{\\pi}{3}$.",
+            "Donc : $\\boxed{S=\\left]0;\\dfrac{\\pi}{3}\\right[}$"
+          ],
+          "misconceptions": {
+            "b": "L'inégalité est stricte : pour $x=0$ et $x=\\dfrac{\\pi}{3}$, les deux membres sont égaux.",
+            "c": "Tu as oublié d'ajouter $\\dfrac{\\pi}{6}$ pour revenir à $x$.",
+            "d": "C'est l'ensemble des solutions de $\\sqrt3\\cos x+\\sin x<\\sqrt3$.",
+            "e": "$\\cos X>\\dfrac{\\sqrt3}{2}$ donne $X<\\dfrac{\\pi}{6}$, et non $X<\\dfrac{\\pi}{3}$.",
+            "f": "Pour $x=0$ et $x=2\\pi$ il y a égalité, et entre $\\dfrac{11\\pi}{6}$ et $2\\pi$ le premier membre est plus petit que $\\sqrt3$."
+          },
+          "verify": "sqrt(3)*cos(pi/3)+sin(pi/3) == sqrt(3)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "t4-2-q4",
+          "capacites": [
+            "1bac.trigo.c1",
+            "1bac.trigo.c2",
+            "1bac.trigo.c3"
+          ],
+          "difficulty": "hard",
+          "question": "L'ensemble des solutions dans $[0;\\pi]$ de l'inéquation $\\sin(2x)\\leq\\sin x$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\{0\\}\\cup\\left[\\dfrac{\\pi}{3};\\pi\\right]$"
+            },
+            {
+              "id": "b",
+              "text": "$\\left[\\dfrac{\\pi}{3};\\pi\\right]$"
+            },
+            {
+              "id": "c",
+              "text": "$\\left[0;\\dfrac{\\pi}{3}\\right]$"
+            },
+            {
+              "id": "d",
+              "text": "$\\left[0;\\dfrac{\\pi}{3}\\right]\\cup\\{\\pi\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\{0\\}\\cup\\left]\\dfrac{\\pi}{3};\\pi\\right]$"
+            },
+            {
+              "id": "f",
+              "text": "$\\left[0;\\pi\\right]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $\\sin(2x)-\\sin x$ sous la forme d'un produit et n'oublie pas le cas $\\sin x=0$.",
+          "correction": [
+            "$\\sin(2x)\\leq\\sin x\\iff\\sin x\\,(2\\cos x-1)\\leq0$.",
+            "Pour $x\\in[0;\\pi]$ : $\\sin x\\geq0$.",
+            "Si $\\sin x=0$, c'est-à-dire $x=0$ ou $x=\\pi$ : le produit est nul, alors $0$ et $\\pi$ sont solutions.",
+            "Si $x\\in\\;]0;\\pi[$ : $\\sin x>0$, alors l'inéquation équivaut à $\\cos x\\leq\\dfrac12$, c'est-à-dire $x\\geq\\dfrac{\\pi}{3}$.",
+            "Donc : $\\boxed{S=\\{0\\}\\cup\\left[\\dfrac{\\pi}{3};\\pi\\right]}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as divisé par $\\sin x$ sans étudier $\\sin x=0$ : pour $x=0$, on a $0\\leq0$, donc $0$ est solution.",
+            "c": "Sens inversé : pour $x=\\dfrac{\\pi}{4}$, $\\sin(2x)=1$ est plus grand que $\\dfrac{\\sqrt2}{2}$.",
+            "d": "C'est l'ensemble des solutions de $\\sin(2x)\\geq\\sin x$.",
+            "e": "Pour $x=\\dfrac{\\pi}{3}$ : $\\sin\\dfrac{2\\pi}{3}=\\sin\\dfrac{\\pi}{3}$, donc $\\dfrac{\\pi}{3}$ est solution.",
+            "f": "Pour $x=\\dfrac{\\pi}{4}$, l'inégalité est fausse : $1>\\dfrac{\\sqrt2}{2}$."
+          },
+          "verify": "sin(2*pi/3) == sin(pi/3) and sin(pi/2) > sin(pi/4)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "t4-2-m1",
+          "capacites": [
+            "1bac.trigo.c2",
+            "1bac.trigo.c3"
+          ],
+          "title": "Méthode : signe d'un produit",
+          "statement": "Résoudre dans $[0;2\\pi]$ l'inéquation $(I) : (2\\cos x-\\sqrt2)(2\\sin x+1)>0$.",
+          "method": [
+            "On étudie le signe de chaque facteur sur le cercle trigonométrique.",
+            "On range toutes les bornes dans l'ordre croissant.",
+            "On applique la règle des signes sur chaque intervalle."
+          ],
+          "correction": [
+            "Dans $[0;2\\pi]$ : $2\\cos x-\\sqrt2>0\\iff\\cos x>\\dfrac{\\sqrt2}{2}$",
+            "$\\iff x\\in\\left[0;\\dfrac{\\pi}{4}\\right[\\cup\\left]\\dfrac{7\\pi}{4};2\\pi\\right]$",
+            "Dans $[0;2\\pi]$ : $2\\sin x+1>0\\iff\\sin x>-\\dfrac12$",
+            "$\\iff x\\in\\left[0;\\dfrac{7\\pi}{6}\\right[\\cup\\left]\\dfrac{11\\pi}{6};2\\pi\\right]$",
+            "Les bornes dans l'ordre sont : $\\dfrac{\\pi}{4}$ ; $\\dfrac{7\\pi}{6}$ ; $\\dfrac{7\\pi}{4}$ ; $\\dfrac{11\\pi}{6}$.",
+            "Les deux facteurs sont positifs sur $\\left[0;\\dfrac{\\pi}{4}\\right[$ et sur $\\left]\\dfrac{11\\pi}{6};2\\pi\\right]$.",
+            "Les deux facteurs sont négatifs sur $\\left]\\dfrac{7\\pi}{6};\\dfrac{7\\pi}{4}\\right[$.",
+            "Donc : $S=\\left[0;\\dfrac{\\pi}{4}\\right[\\cup\\left]\\dfrac{7\\pi}{6};\\dfrac{7\\pi}{4}\\right[\\cup\\left]\\dfrac{11\\pi}{6};2\\pi\\right]$."
+          ],
+          "verify": "(2*cos(3*pi/2)-sqrt(2))*(2*sin(3*pi/2)+1) > 0 and (2*cos(pi)-sqrt(2))*(2*sin(pi)+1) < 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,749 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-1-addition-duplication",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "calcul-trigonometrique",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 1,
+  "title": "Formules d'addition et de duplication",
+  "summary": "Tu sais utiliser les formules de $\\cos(a+b)$, $\\sin(a+b)$, $\\tan(a+b)$ et celles de l'angle double, et choisir le bon signe avec l'intervalle.",
+  "capacites": [
+    "1bac.trigo.c1"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "t1-1",
+      "number": 1,
+      "title": "Formules d'addition",
+      "exercises": [
+        {
+          "id": "t1-1-q1",
+          "capacites": [
+            "1bac.trigo.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Pour tout réel $x$, $\\cos\\left(x+\\dfrac{\\pi}{6}\\right)$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{\\sqrt3}{2}\\cos x-\\dfrac12\\sin x$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{\\sqrt3}{2}\\cos x+\\dfrac12\\sin x$"
+            },
+            {
+              "id": "c",
+              "text": "$\\cos x+\\dfrac{\\sqrt3}{2}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac12\\cos x-\\dfrac{\\sqrt3}{2}\\sin x$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{\\sqrt3}{2}\\sin x+\\dfrac12\\cos x$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{\\sqrt3}{2}\\cos x$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\cos(a+b)=\\cos a\\cos b-\\sin a\\sin b$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On a : $\\cos\\left(x+\\dfrac{\\pi}{6}\\right)=\\cos x\\cos\\dfrac{\\pi}{6}-\\sin x\\sin\\dfrac{\\pi}{6}$.",
+            "Donc : $\\boxed{\\cos\\left(x+\\dfrac{\\pi}{6}\\right)=\\dfrac{\\sqrt3}{2}\\cos x-\\dfrac12\\sin x}$"
+          ],
+          "misconceptions": {
+            "b": "C'est $\\cos\\left(x-\\dfrac{\\pi}{6}\\right)$ : pour $\\cos(a+b)$, il y a un signe moins.",
+            "c": "$\\cos(a+b)$ n'est pas égal à $\\cos a+\\cos b$.",
+            "d": "Tu as échangé $\\cos\\dfrac{\\pi}{6}=\\dfrac{\\sqrt3}{2}$ et $\\sin\\dfrac{\\pi}{6}=\\dfrac12$.",
+            "e": "C'est $\\sin\\left(x+\\dfrac{\\pi}{6}\\right)$.",
+            "f": "Tu as oublié le terme $-\\sin x\\sin\\dfrac{\\pi}{6}$."
+          },
+          "verify": "cos(pi/6) == sqrt(3)/2 and sin(pi/6) == Rational(1,2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "t1-1-q2",
+          "capacites": [
+            "1bac.trigo.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Sachant que $\\dfrac{7\\pi}{12}=\\dfrac{\\pi}{3}+\\dfrac{\\pi}{4}$, la valeur exacte de $\\sin\\dfrac{7\\pi}{12}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{\\sqrt6+\\sqrt2}{4}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{\\sqrt6-\\sqrt2}{4}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{\\sqrt2-\\sqrt6}{4}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{\\sqrt3+\\sqrt2}{2}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{\\sqrt3+\\sqrt2}{4}$"
+            },
+            {
+              "id": "f",
+              "text": "$-\\dfrac{\\sqrt6+\\sqrt2}{4}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\sin(a+b)=\\sin a\\cos b+\\cos a\\sin b$.",
+          "correction": [
+            "On a : $\\sin\\dfrac{7\\pi}{12}=\\sin\\dfrac{\\pi}{3}\\cos\\dfrac{\\pi}{4}+\\cos\\dfrac{\\pi}{3}\\sin\\dfrac{\\pi}{4}$",
+            "$=\\dfrac{\\sqrt3}{2}\\times\\dfrac{\\sqrt2}{2}+\\dfrac12\\times\\dfrac{\\sqrt2}{2}$",
+            "Donc : $\\boxed{\\sin\\dfrac{7\\pi}{12}=\\dfrac{\\sqrt6+\\sqrt2}{4}}$"
+          ],
+          "misconceptions": {
+            "b": "C'est $\\sin\\left(\\dfrac{\\pi}{3}-\\dfrac{\\pi}{4}\\right)=\\sin\\dfrac{\\pi}{12}$.",
+            "c": "C'est $\\cos\\dfrac{7\\pi}{12}$, qui est négatif.",
+            "d": "Tu as additionné $\\sin\\dfrac{\\pi}{3}$ et $\\sin\\dfrac{\\pi}{4}$. Ce nombre est plus grand que $1$ : c'est impossible pour un sinus.",
+            "e": "$\\sqrt3\\times\\sqrt2=\\sqrt6$, et non $\\sqrt3$.",
+            "f": "$\\dfrac{7\\pi}{12}$ est dans $]0;\\pi[$ : son sinus est positif."
+          },
+          "verify": "sqrt(3)/2*sqrt(2)/2+Rational(1,2)*sqrt(2)/2 == expand((sqrt(6)+sqrt(2))/4)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "t1-1-q3",
+          "capacites": [
+            "1bac.trigo.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soient $a\\in\\left]0;\\dfrac{\\pi}{2}\\right[$ et $b\\in\\left]\\dfrac{\\pi}{2};\\pi\\right[$ tels que $\\cos a=\\dfrac45$ et $\\sin b=\\dfrac{5}{13}$. Alors $\\cos(a-b)$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\dfrac{33}{65}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{63}{65}$"
+            },
+            {
+              "id": "c",
+              "text": "$-\\dfrac{63}{65}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{33}{65}$"
+            },
+            {
+              "id": "e",
+              "text": "$-\\dfrac{56}{65}$"
+            },
+            {
+              "id": "f",
+              "text": "$-\\dfrac{16}{65}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule d'abord $\\sin a$ et $\\cos b$ : attention au signe sur chaque intervalle.",
+          "correction": [
+            "On a : $\\sin^{2}a=1-\\dfrac{16}{25}=\\dfrac{9}{25}$ et $\\sin a>0$, alors $\\sin a=\\dfrac35$.",
+            "On a : $\\cos^{2}b=1-\\dfrac{25}{169}=\\dfrac{144}{169}$ et $\\cos b<0$, alors $\\cos b=-\\dfrac{12}{13}$.",
+            "Alors : $\\cos(a-b)=\\dfrac45\\times\\left(-\\dfrac{12}{13}\\right)+\\dfrac35\\times\\dfrac{5}{13}=\\dfrac{-48+15}{65}$.",
+            "Donc : $\\boxed{\\cos(a-b)=-\\dfrac{33}{65}}$"
+          ],
+          "misconceptions": {
+            "b": "$b\\in\\left]\\dfrac{\\pi}{2};\\pi\\right[$ : $\\cos b=-\\dfrac{12}{13}$ est négatif.",
+            "c": "C'est $\\cos(a+b)$ : dans $\\cos(a-b)$, on ajoute $\\sin a\\sin b$.",
+            "d": "Deux erreurs : le signe de $\\cos b$ et le signe devant $\\sin a\\sin b$.",
+            "e": "C'est $\\sin(a-b)$.",
+            "f": "C'est $\\sin(a+b)$."
+          },
+          "verify": "Rational(4,5)*Rational(-12,13)+Rational(3,5)*Rational(5,13) == -Rational(33,65)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "t1-1-q4",
+          "capacites": [
+            "1bac.trigo.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Soient $a$ et $b$ dans $\\left]0;\\dfrac{\\pi}{2}\\right[$ tels que $\\cos a=\\dfrac17$ et $\\cos b=\\dfrac{13}{14}$. Alors $a-b$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{\\pi}{3}$"
+            },
+            {
+              "id": "b",
+              "text": "$-\\dfrac{\\pi}{3}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{\\pi}{6}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{2\\pi}{3}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{\\pi}{4}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{5\\pi}{3}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $\\cos(a-b)$, puis utilise un encadrement de $a-b$ et compare $a$ et $b$.",
+          "correction": [
+            "On a : $\\sin a>0$ et $\\sin b>0$, alors $\\sin a=\\sqrt{1-\\dfrac{1}{49}}=\\dfrac{4\\sqrt3}{7}$ et $\\sin b=\\sqrt{1-\\dfrac{169}{196}}=\\dfrac{3\\sqrt3}{14}$.",
+            "Alors : $\\cos(a-b)=\\dfrac17\\times\\dfrac{13}{14}+\\dfrac{4\\sqrt3}{7}\\times\\dfrac{3\\sqrt3}{14}=\\dfrac{13+36}{98}=\\dfrac12$.",
+            "Or : $\\cos a<\\cos b$ et $\\cos$ est strictement décroissante sur $\\left]0;\\dfrac{\\pi}{2}\\right[$, alors $a>b$.",
+            "Alors : $0<a-b<\\dfrac{\\pi}{2}$ et $\\cos(a-b)=\\dfrac12$.",
+            "Donc : $\\boxed{a-b=\\dfrac{\\pi}{3}}$"
+          ],
+          "misconceptions": {
+            "b": "$\\cos(a-b)=\\dfrac12$ donne aussi $-\\dfrac{\\pi}{3}$, mais $\\cos a<\\cos b$ sur $\\left]0;\\dfrac{\\pi}{2}\\right[$ donne $a>b$.",
+            "c": "$\\cos\\dfrac{\\pi}{6}=\\dfrac{\\sqrt3}{2}$, alors qu'on trouve $\\cos(a-b)=\\dfrac12$.",
+            "d": "$a-b$ est dans $\\left]-\\dfrac{\\pi}{2};\\dfrac{\\pi}{2}\\right[$ : cette valeur est trop grande.",
+            "e": "$\\cos\\dfrac{\\pi}{4}=\\dfrac{\\sqrt2}{2}$, alors qu'on trouve $\\cos(a-b)=\\dfrac12$.",
+            "f": "Son cosinus est $\\dfrac12$, mais $a-b$ est dans $\\left]-\\dfrac{\\pi}{2};\\dfrac{\\pi}{2}\\right[$."
+          },
+          "verify": "Rational(1,7)*Rational(13,14)+4*sqrt(3)/7*3*sqrt(3)/14 == Rational(1,2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "t1-1-m1",
+          "capacites": [
+            "1bac.trigo.c1"
+          ],
+          "title": "Méthode : trouver un angle avec les formules d'addition",
+          "statement": "Soient $a$ et $b$ dans $\\left]0;\\dfrac{\\pi}{2}\\right[$ tels que $\\sin a=\\dfrac{\\sqrt5}{5}$ et $\\sin b=\\dfrac{\\sqrt{10}}{10}$. 1) Calculer $\\cos a$ et $\\cos b$. 2) Calculer $\\cos(a+b)$. 3) En déduire $a+b$.",
+          "method": [
+            "On calcule les cosinus avec $\\cos^{2}x+\\sin^{2}x=1$, en justifiant le signe.",
+            "On applique la formule d'addition.",
+            "On encadre $a+b$ : le cosinus ne suffit pas pour trouver l'angle."
+          ],
+          "correction": [
+            "1) On a : $\\cos^{2}a=1-\\dfrac15=\\dfrac45$ et $\\cos a>0$.",
+            "Donc : $\\boxed{\\cos a=\\dfrac{2\\sqrt5}{5}}$",
+            "On a : $\\cos^{2}b=1-\\dfrac{1}{10}=\\dfrac{9}{10}$ et $\\cos b>0$.",
+            "Donc : $\\boxed{\\cos b=\\dfrac{3\\sqrt{10}}{10}}$",
+            "2) On a : $\\cos(a+b)=\\cos a\\cos b-\\sin a\\sin b$",
+            "$=\\dfrac{6\\sqrt{50}}{50}-\\dfrac{\\sqrt{50}}{50}=\\dfrac{\\sqrt{50}}{10}$",
+            "Donc : $\\boxed{\\cos(a+b)=\\dfrac{\\sqrt2}{2}}$",
+            "3) Or : $0<a+b<\\pi$.",
+            "Donc : $\\boxed{a+b=\\dfrac{\\pi}{4}}$"
+          ],
+          "verify": "2*sqrt(5)/5*3*sqrt(10)/10-sqrt(5)/5*sqrt(10)/10 == sqrt(2)/2",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "t1-2",
+      "number": 2,
+      "title": "Formules de duplication",
+      "exercises": [
+        {
+          "id": "t1-2-q1",
+          "capacites": [
+            "1bac.trigo.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Pour tout réel $x$, $2\\sin(3x)\\cos(3x)$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\sin(6x)$"
+            },
+            {
+              "id": "b",
+              "text": "$2\\sin(6x)$"
+            },
+            {
+              "id": "c",
+              "text": "$\\cos(6x)$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac12\\sin(6x)$"
+            },
+            {
+              "id": "e",
+              "text": "$\\sin(3x)$"
+            },
+            {
+              "id": "f",
+              "text": "$\\sin(9x)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\sin(2a)=2\\sin a\\cos a$ : que vaut $a$ ici ?",
+          "correction": [
+            "On prend $a=3x$ dans $\\sin(2a)=2\\sin a\\cos a$.",
+            "Donc : $\\boxed{2\\sin(3x)\\cos(3x)=\\sin(6x)}$"
+          ],
+          "misconceptions": {
+            "b": "Le facteur $2$ est déjà dans la formule : $2\\sin a\\cos a=\\sin(2a)$.",
+            "c": "$\\cos(2a)=\\cos^{2}a-\\sin^{2}a$ ; ici on a le produit $2\\sin a\\cos a$.",
+            "d": "C'est $\\sin(3x)\\cos(3x)$, sans le facteur $2$.",
+            "e": "L'angle double : avec $a=3x$, on obtient $2a=6x$.",
+            "f": "On double l'angle $3x$, on ne le multiplie pas par $3$."
+          },
+          "verify": "expand_trig(sin(2*x))-2*sin(x)*cos(x) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "t1-2-q2",
+          "capacites": [
+            "1bac.trigo.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $x\\in\\left]\\pi;\\dfrac{3\\pi}{2}\\right[$ tel que $\\cos x=-\\dfrac13$. Alors $\\sin(2x)$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{4\\sqrt2}{9}$"
+            },
+            {
+              "id": "b",
+              "text": "$-\\dfrac{4\\sqrt2}{9}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{2\\sqrt2}{9}$"
+            },
+            {
+              "id": "d",
+              "text": "$-\\dfrac79$"
+            },
+            {
+              "id": "e",
+              "text": "$-\\dfrac{4\\sqrt2}{3}$"
+            },
+            {
+              "id": "f",
+              "text": "$-\\dfrac{2\\sqrt2}{3}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Trouve d'abord le signe de $\\sin x$ sur $\\left]\\pi;\\dfrac{3\\pi}{2}\\right[$.",
+          "correction": [
+            "On a : $\\sin^{2}x=1-\\dfrac19=\\dfrac89$.",
+            "Or : $x\\in\\left]\\pi;\\dfrac{3\\pi}{2}\\right[$, alors $\\sin x<0$ et $\\sin x=-\\dfrac{2\\sqrt2}{3}$.",
+            "Alors : $\\sin(2x)=2\\sin x\\cos x=2\\times\\left(-\\dfrac{2\\sqrt2}{3}\\right)\\times\\left(-\\dfrac13\\right)$.",
+            "Donc : $\\boxed{\\sin(2x)=\\dfrac{4\\sqrt2}{9}}$"
+          ],
+          "misconceptions": {
+            "b": "Sur $\\left]\\pi;\\dfrac{3\\pi}{2}\\right[$, le sinus est aussi négatif : le produit $2\\sin x\\cos x$ est positif.",
+            "c": "Tu as oublié le facteur $2$ dans $\\sin(2x)=2\\sin x\\cos x$.",
+            "d": "C'est $\\cos(2x)=2\\cos^{2}x-1$.",
+            "e": "Tu as calculé $2\\sin x$. Ce nombre est plus petit que $-1$ : c'est impossible pour un sinus.",
+            "f": "C'est $\\sin x$, pas $\\sin(2x)$."
+          },
+          "verify": "2*(-2*sqrt(2)/3)*(-Rational(1,3)) == 4*sqrt(2)/9",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "t1-2-q3",
+          "capacites": [
+            "1bac.trigo.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Pour tout réel $x$, $6\\sin^{2}x+2\\cos^{2}x$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$4-2\\cos(2x)$"
+            },
+            {
+              "id": "b",
+              "text": "$4+2\\cos(2x)$"
+            },
+            {
+              "id": "c",
+              "text": "$8-4\\cos(2x)$"
+            },
+            {
+              "id": "d",
+              "text": "$4-4\\cos(2x)$"
+            },
+            {
+              "id": "e",
+              "text": "$4-2\\cos x$"
+            },
+            {
+              "id": "f",
+              "text": "$8$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Remplace $\\sin^{2}x$ et $\\cos^{2}x$ avec $\\cos(2x)$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On a : $6\\sin^{2}x=3(1-\\cos(2x))$ et $2\\cos^{2}x=1+\\cos(2x)$.",
+            "Alors : la somme est $3-3\\cos(2x)+1+\\cos(2x)$.",
+            "Donc : $\\boxed{6\\sin^{2}x+2\\cos^{2}x=4-2\\cos(2x)}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as échangé les formules : $\\sin^{2}x=\\dfrac{1-\\cos(2x)}{2}$ et $\\cos^{2}x=\\dfrac{1+\\cos(2x)}{2}$.",
+            "c": "Tu as oublié de diviser par $2$.",
+            "d": "Les termes en $\\cos(2x)$ sont $-3\\cos(2x)$ et $+\\cos(2x)$ : leur somme est $-2\\cos(2x)$.",
+            "e": "L'angle est doublé : on obtient $\\cos(2x)$, pas $\\cos x$.",
+            "f": "$\\cos^{2}x+\\sin^{2}x=1$, mais ici les coefficients $6$ et $2$ sont différents."
+          },
+          "verify": "simplify(6*sin(x)**2+2*cos(x)**2-4+2*cos(2*x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "t1-2-q4",
+          "capacites": [
+            "1bac.trigo.c1"
+          ],
+          "difficulty": "hard",
+          "question": "La valeur exacte de $P=\\cos\\dfrac{\\pi}{7}\\times\\cos\\dfrac{2\\pi}{7}\\times\\cos\\dfrac{4\\pi}{7}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\dfrac18$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac18$"
+            },
+            {
+              "id": "c",
+              "text": "$-\\dfrac14$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac14$"
+            },
+            {
+              "id": "e",
+              "text": "$-\\dfrac{1}{16}$"
+            },
+            {
+              "id": "f",
+              "text": "$0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Multiplie $P$ par $\\sin\\dfrac{\\pi}{7}$ et utilise plusieurs fois $\\sin a\\cos a=\\dfrac12\\sin(2a)$.",
+          "correction": [
+            "On a : $\\sin\\dfrac{\\pi}{7}\\times P=\\dfrac12\\sin\\dfrac{2\\pi}{7}\\cos\\dfrac{2\\pi}{7}\\cos\\dfrac{4\\pi}{7}$",
+            "$=\\dfrac14\\sin\\dfrac{4\\pi}{7}\\cos\\dfrac{4\\pi}{7}$",
+            "$=\\dfrac18\\sin\\dfrac{8\\pi}{7}$",
+            "Or : $\\sin\\dfrac{8\\pi}{7}=\\sin\\left(\\pi+\\dfrac{\\pi}{7}\\right)=-\\sin\\dfrac{\\pi}{7}$.",
+            "Alors : $\\sin\\dfrac{\\pi}{7}\\times P=-\\dfrac18\\sin\\dfrac{\\pi}{7}$, et $\\sin\\dfrac{\\pi}{7}\\neq0$.",
+            "Donc : $\\boxed{P=-\\dfrac18}$"
+          ],
+          "misconceptions": {
+            "b": "$\\sin\\dfrac{8\\pi}{7}=\\sin\\left(\\pi+\\dfrac{\\pi}{7}\\right)=-\\sin\\dfrac{\\pi}{7}$ : tu as oublié le signe moins.",
+            "c": "La formule $\\sin(2a)=2\\sin a\\cos a$ est utilisée trois fois : on divise par $2^{3}=8$.",
+            "d": "On divise par $2^{3}=8$, et le signe est négatif car $\\cos\\dfrac{4\\pi}{7}<0$.",
+            "e": "La formule $\\sin(2a)=2\\sin a\\cos a$ est utilisée trois fois, pas quatre.",
+            "f": "Aucun des trois cosinus n'est nul, donc le produit n'est pas nul."
+          },
+          "verify": "Abs(N(cos(pi/7)*cos(2*pi/7)*cos(4*pi/7))+0.125) < 1e-9",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "t1-2-m1",
+          "capacites": [
+            "1bac.trigo.c1"
+          ],
+          "title": "Méthode : passer de l'angle à la moitié de l'angle",
+          "statement": "Soit $x\\in\\left]\\dfrac{3\\pi}{2};2\\pi\\right[$ tel que $\\cos x=\\dfrac{7}{25}$. 1) Dans quel intervalle est $\\dfrac{x}{2}$ ? 2) Calculer $\\cos\\dfrac{x}{2}$ et $\\sin\\dfrac{x}{2}$. 3) En déduire $\\tan\\dfrac{x}{2}$.",
+          "method": [
+            "On remplace $a$ par $\\dfrac{x}{2}$ dans $\\cos^{2}a=\\dfrac{1+\\cos(2a)}{2}$ et $\\sin^{2}a=\\dfrac{1-\\cos(2a)}{2}$.",
+            "L'intervalle de $\\dfrac{x}{2}$ donne les signes.",
+            "On prend la racine carrée avec le bon signe."
+          ],
+          "correction": [
+            "1) On a : $\\dfrac{3\\pi}{2}<x<2\\pi$.",
+            "Donc : $\\boxed{\\dfrac{3\\pi}{4}<\\dfrac{x}{2}<\\pi}$",
+            "2) On a : $\\cos^{2}\\dfrac{x}{2}=\\dfrac{1+\\frac{7}{25}}{2}=\\dfrac{16}{25}$ et $\\cos\\dfrac{x}{2}<0$.",
+            "Donc : $\\boxed{\\cos\\dfrac{x}{2}=-\\dfrac45}$",
+            "On a : $\\sin^{2}\\dfrac{x}{2}=\\dfrac{1-\\frac{7}{25}}{2}=\\dfrac{9}{25}$ et $\\sin\\dfrac{x}{2}>0$.",
+            "Donc : $\\boxed{\\sin\\dfrac{x}{2}=\\dfrac35}$",
+            "3) Donc : $\\boxed{\\tan\\dfrac{x}{2}=-\\dfrac34}$"
+          ],
+          "verify": "(1+Rational(7,25))/2 == Rational(16,25) and (1-Rational(7,25))/2 == Rational(9,25)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "t1-3",
+      "number": 3,
+      "title": "Formules avec la tangente",
+      "exercises": [
+        {
+          "id": "t1-3-q1",
+          "capacites": [
+            "1bac.trigo.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Soient $a$ et $b$ deux réels tels que $\\tan a=2$ et $\\tan b=\\dfrac13$. Alors $\\tan(a+b)$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$7$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac73$"
+            },
+            {
+              "id": "c",
+              "text": "$1$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac75$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac23$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac17$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\tan(a+b)=\\dfrac{\\tan a+\\tan b}{1-\\tan a\\tan b}$.",
+          "correction": [
+            "On a : $\\tan(a+b)=\\dfrac{2+\\frac13}{1-2\\times\\frac13}$",
+            "$=\\dfrac{\\frac73}{\\frac13}$",
+            "Donc : $\\boxed{\\tan(a+b)=7}$"
+          ],
+          "misconceptions": {
+            "b": "$\\tan(a+b)$ n'est pas égal à $\\tan a+\\tan b$ : il faut diviser par $1-\\tan a\\tan b$.",
+            "c": "C'est $\\tan(a-b)$.",
+            "d": "Erreur de signe : le dénominateur est $1-\\tan a\\tan b=\\dfrac13$.",
+            "e": "C'est le produit $\\tan a\\tan b$.",
+            "f": "Tu as inversé la fraction."
+          },
+          "verify": "(2+Rational(1,3))/(1-Rational(2,3)) == 7",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "t1-3-q2",
+          "capacites": [
+            "1bac.trigo.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $x$ un réel tel que $\\tan x=3$. Alors $\\tan(2x)$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\dfrac34$"
+            },
+            {
+              "id": "b",
+              "text": "$6$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac34$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac35$"
+            },
+            {
+              "id": "e",
+              "text": "$-3$"
+            },
+            {
+              "id": "f",
+              "text": "$-\\dfrac43$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\tan(2x)=\\dfrac{2\\tan x}{1-\\tan^{2}x}$.",
+          "correction": [
+            "On a : $\\tan(2x)=\\dfrac{2\\times3}{1-3^{2}}=\\dfrac{6}{-8}$.",
+            "Donc : $\\boxed{\\tan(2x)=-\\dfrac34}$"
+          ],
+          "misconceptions": {
+            "b": "$\\tan(2x)$ n'est pas égal à $2\\tan x$.",
+            "c": "Erreur de signe : $1-\\tan^{2}x=1-9=-8$.",
+            "d": "C'est $\\dfrac{2\\tan x}{1+\\tan^{2}x}=\\sin(2x)$ : au dénominateur, il faut un signe moins.",
+            "e": "Tu as oublié le carré : $1-\\tan^{2}x=1-9$, et non $1-3$.",
+            "f": "Tu as inversé la fraction."
+          },
+          "verify": "Rational(6,1-9) == -Rational(3,4)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "t1-3-q3",
+          "capacites": [
+            "1bac.trigo.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Sachant que $\\dfrac{7\\pi}{12}=\\dfrac{\\pi}{3}+\\dfrac{\\pi}{4}$, la valeur exacte de $\\tan\\dfrac{7\\pi}{12}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-2-\\sqrt3$"
+            },
+            {
+              "id": "b",
+              "text": "$2+\\sqrt3$"
+            },
+            {
+              "id": "c",
+              "text": "$-2+\\sqrt3$"
+            },
+            {
+              "id": "d",
+              "text": "$2-\\sqrt3$"
+            },
+            {
+              "id": "e",
+              "text": "$1+\\sqrt3$"
+            },
+            {
+              "id": "f",
+              "text": "$1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Applique la formule, puis multiplie le numérateur et le dénominateur par $1+\\sqrt3$.",
+          "correction": [
+            "On a : $\\tan\\dfrac{7\\pi}{12}=\\dfrac{\\sqrt3+1}{1-\\sqrt3\\times1}$",
+            "$=\\dfrac{(1+\\sqrt3)^{2}}{(1-\\sqrt3)(1+\\sqrt3)}$",
+            "$=\\dfrac{4+2\\sqrt3}{-2}$",
+            "Donc : $\\boxed{\\tan\\dfrac{7\\pi}{12}=-2-\\sqrt3}$"
+          ],
+          "misconceptions": {
+            "b": "$\\dfrac{7\\pi}{12}$ est dans $\\left]\\dfrac{\\pi}{2};\\pi\\right[$ : sa tangente est négative.",
+            "c": "$(1+\\sqrt3)^{2}=4+2\\sqrt3$ : en divisant par $-2$, on obtient $-2-\\sqrt3$.",
+            "d": "C'est $\\tan\\left(\\dfrac{\\pi}{3}-\\dfrac{\\pi}{4}\\right)=\\tan\\dfrac{\\pi}{12}$.",
+            "e": "Tu as additionné $\\tan\\dfrac{\\pi}{3}$ et $\\tan\\dfrac{\\pi}{4}$, sans le dénominateur.",
+            "f": "Erreur de signe au dénominateur : c'est $1-\\sqrt3$, et non $1+\\sqrt3$."
+          },
+          "verify": "expand((-2-sqrt(3))*(1-sqrt(3))) == 1+sqrt(3)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "t1-3-q4",
+          "capacites": [
+            "1bac.trigo.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Soient $a$ et $b$ dans $\\left]\\dfrac{\\pi}{2};\\pi\\right[$ tels que $\\tan a=-2$ et $\\tan b=-3$. Alors $a+b$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{5\\pi}{4}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{\\pi}{4}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{3\\pi}{4}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{7\\pi}{4}$"
+            },
+            {
+              "id": "e",
+              "text": "$-\\dfrac{3\\pi}{4}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{9\\pi}{4}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $\\tan(a+b)$, puis cherche dans quel intervalle est $a+b$.",
+          "correction": [
+            "On a : $\\tan(a+b)=\\dfrac{-2-3}{1-(-2)\\times(-3)}=\\dfrac{-5}{-5}=1$.",
+            "Alors : $a+b=\\dfrac{\\pi}{4}+k\\pi$ avec $k\\in\\mathbb{Z}$.",
+            "Or : $\\dfrac{\\pi}{2}<a<\\pi$ et $\\dfrac{\\pi}{2}<b<\\pi$, alors $\\pi<a+b<2\\pi$.",
+            "Alors : $k=1$.",
+            "Donc : $\\boxed{a+b=\\dfrac{5\\pi}{4}}$"
+          ],
+          "misconceptions": {
+            "b": "$\\tan\\dfrac{\\pi}{4}=1$, mais $a+b$ est dans $]\\pi;2\\pi[$ : il faut ajouter $\\pi$.",
+            "c": "$\\tan\\dfrac{3\\pi}{4}=-1$, et $a+b$ est plus grand que $\\pi$.",
+            "d": "$\\tan\\dfrac{7\\pi}{4}=-1$ : erreur de signe, car $\\dfrac{-5}{1-6}=+1$.",
+            "e": "Sa tangente est $1$, mais $a+b$ est positif.",
+            "f": "Sa tangente est $1$, mais $a+b<2\\pi$."
+          },
+          "verify": "Rational(-5,1-6) == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

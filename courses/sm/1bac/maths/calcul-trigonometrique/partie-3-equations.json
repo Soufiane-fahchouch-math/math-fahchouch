@@ -1,0 +1,543 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-3-equations",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "calcul-trigonometrique",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 3,
+  "title": "Équations trigonométriques",
+  "summary": "Tu sais résoudre les équations avec un cosinus, un sinus ou une tangente dans $\\mathbb{R}$ ou dans un intervalle, et ramener d'autres équations à ces formes.",
+  "capacites": [
+    "1bac.trigo.c1",
+    "1bac.trigo.c2",
+    "1bac.trigo.c3"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "t3-1",
+      "number": 1,
+      "title": "Équations fondamentales",
+      "exercises": [
+        {
+          "id": "t3-1-q1",
+          "capacites": [
+            "1bac.trigo.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Les solutions dans $\\mathbb{R}$ de l'équation $\\sin x=\\dfrac12$ sont, avec $k\\in\\mathbb{Z}$ :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{\\pi}{6}+2k\\pi$ et $\\dfrac{5\\pi}{6}+2k\\pi$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{\\pi}{6}+2k\\pi$ et $-\\dfrac{\\pi}{6}+2k\\pi$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{\\pi}{6}+2k\\pi$ seulement"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{\\pi}{6}+k\\pi$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{\\pi}{3}+2k\\pi$ et $\\dfrac{2\\pi}{3}+2k\\pi$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{\\pi}{6}+2k\\pi$ et $\\dfrac{7\\pi}{6}+2k\\pi$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\sin x=\\sin\\alpha\\iff x=\\alpha+2k\\pi$ ou $x=\\pi-\\alpha+2k\\pi$.",
+          "correction": [
+            "On a : $\\dfrac12=\\sin\\dfrac{\\pi}{6}$.",
+            "$\\sin x=\\sin\\dfrac{\\pi}{6}\\iff x=\\dfrac{\\pi}{6}+2k\\pi$ ou $x=\\pi-\\dfrac{\\pi}{6}+2k\\pi$",
+            "Donc : $\\boxed{x=\\dfrac{\\pi}{6}+2k\\pi\\ \\text{ ou }\\ x=\\dfrac{5\\pi}{6}+2k\\pi}$ avec $k\\in\\mathbb{Z}$."
+          ],
+          "misconceptions": {
+            "b": "C'est la règle du cosinus : pour le sinus, la deuxième famille est $\\pi-\\alpha+2k\\pi$.",
+            "c": "Il manque la famille $\\pi-\\dfrac{\\pi}{6}+2k\\pi$.",
+            "d": "C'est la règle de la tangente : $\\sin\\left(\\dfrac{\\pi}{6}+\\pi\\right)=-\\dfrac12$.",
+            "e": "$\\sin\\dfrac{\\pi}{3}=\\dfrac{\\sqrt3}{2}$ : c'est $\\sin\\dfrac{\\pi}{6}$ qui vaut $\\dfrac12$.",
+            "f": "$\\sin\\dfrac{7\\pi}{6}=-\\dfrac12$ : la deuxième famille est $\\pi-\\alpha$, et non $\\pi+\\alpha$."
+          },
+          "verify": "sin(pi/6) == Rational(1,2) and sin(5*pi/6) == Rational(1,2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "t3-1-q2",
+          "capacites": [
+            "1bac.trigo.c2",
+            "1bac.trigo.c3"
+          ],
+          "difficulty": "medium",
+          "question": "L'ensemble des solutions dans $[0;\\pi]$ de l'équation $\\cos(2x)=-\\dfrac{\\sqrt2}{2}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\left\\{\\dfrac{3\\pi}{8};\\dfrac{5\\pi}{8}\\right\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\left\\{\\dfrac{3\\pi}{8}\\right\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\left\\{\\dfrac{\\pi}{8};\\dfrac{7\\pi}{8}\\right\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\left\\{\\dfrac{3\\pi}{4}\\right\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\left\\{-\\dfrac{3\\pi}{8};\\dfrac{3\\pi}{8}\\right\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\left\\{\\dfrac{3\\pi}{8};\\dfrac{7\\pi}{8}\\right\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris les deux familles pour $2x$, divise par $2$ (aussi $2k\\pi$), puis choisis $k$.",
+          "correction": [
+            "$\\cos(2x)=\\cos\\dfrac{3\\pi}{4}\\iff2x=\\dfrac{3\\pi}{4}+2k\\pi$ ou $2x=-\\dfrac{3\\pi}{4}+2k\\pi$",
+            "$\\iff x=\\dfrac{3\\pi}{8}+k\\pi$ ou $x=-\\dfrac{3\\pi}{8}+k\\pi$, avec $k\\in\\mathbb{Z}$.",
+            "Dans $[0;\\pi]$ : la première famille donne $\\dfrac{3\\pi}{8}$ ($k=0$), la deuxième donne $\\dfrac{5\\pi}{8}$ ($k=1$).",
+            "Donc : $\\boxed{S=\\left\\{\\dfrac{3\\pi}{8};\\dfrac{5\\pi}{8}\\right\\}}$"
+          ],
+          "misconceptions": {
+            "b": "Il manque la famille $2x=-\\dfrac{3\\pi}{4}+2k\\pi$, qui donne $\\dfrac{5\\pi}{8}$ pour $k=1$.",
+            "c": "$\\cos\\dfrac{\\pi}{4}=+\\dfrac{\\sqrt2}{2}$ : il faut partir de $\\cos\\dfrac{3\\pi}{4}=-\\dfrac{\\sqrt2}{2}$.",
+            "d": "Tu as résolu $\\cos x=-\\dfrac{\\sqrt2}{2}$ : il faut encore diviser $2x$ par $2$.",
+            "e": "$-\\dfrac{3\\pi}{8}$ n'est pas dans $[0;\\pi]$ : il faut lui ajouter $\\pi$.",
+            "f": "$\\cos\\left(2\\times\\dfrac{7\\pi}{8}\\right)=\\cos\\dfrac{7\\pi}{4}=+\\dfrac{\\sqrt2}{2}$."
+          },
+          "verify": "cos(3*pi/4) == -sqrt(2)/2 and cos(5*pi/4) == -sqrt(2)/2",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "t3-1-q3",
+          "capacites": [
+            "1bac.trigo.c2",
+            "1bac.trigo.c3"
+          ],
+          "difficulty": "medium",
+          "question": "L'ensemble des solutions dans $[0;2\\pi]$ de l'équation $\\tan\\left(x-\\dfrac{\\pi}{6}\\right)=\\sqrt3$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\left\\{\\dfrac{\\pi}{2};\\dfrac{3\\pi}{2}\\right\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\varnothing$, car $\\tan\\dfrac{\\pi}{2}$ n'existe pas"
+            },
+            {
+              "id": "c",
+              "text": "$\\left\\{\\dfrac{\\pi}{2}\\right\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\left\\{\\dfrac{\\pi}{3};\\dfrac{4\\pi}{3}\\right\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\left\\{\\dfrac{\\pi}{6};\\dfrac{7\\pi}{6}\\right\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\left\\{\\dfrac{\\pi}{3};\\dfrac{5\\pi}{3}\\right\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $X=x-\\dfrac{\\pi}{6}$ et résous $\\tan X=\\tan\\dfrac{\\pi}{3}$.",
+          "correction": [
+            "$\\tan\\left(x-\\dfrac{\\pi}{6}\\right)=\\tan\\dfrac{\\pi}{3}\\iff x-\\dfrac{\\pi}{6}=\\dfrac{\\pi}{3}+k\\pi$",
+            "$\\iff x=\\dfrac{\\pi}{2}+k\\pi$, avec $k\\in\\mathbb{Z}$.",
+            "Dans $[0;2\\pi]$ : $k=0$ donne $\\dfrac{\\pi}{2}$ et $k=1$ donne $\\dfrac{3\\pi}{2}$.",
+            "Donc : $\\boxed{S=\\left\\{\\dfrac{\\pi}{2};\\dfrac{3\\pi}{2}\\right\\}}$"
+          ],
+          "misconceptions": {
+            "b": "La condition porte sur $x-\\dfrac{\\pi}{6}$, pas sur $x$ : pour $x=\\dfrac{\\pi}{2}$, on a $\\tan\\dfrac{\\pi}{3}=\\sqrt3$.",
+            "c": "Pour la tangente, on ajoute $k\\pi$ : $\\dfrac{\\pi}{2}+\\pi=\\dfrac{3\\pi}{2}$ convient aussi.",
+            "d": "Ce sont les solutions de $\\tan x=\\sqrt3$ : il faut encore ajouter $\\dfrac{\\pi}{6}$.",
+            "e": "Erreur de signe : $x-\\dfrac{\\pi}{6}=\\dfrac{\\pi}{3}$ donne $x=\\dfrac{\\pi}{3}+\\dfrac{\\pi}{6}$.",
+            "f": "C'est la règle du cosinus. Pour la tangente : $X=\\alpha+k\\pi$."
+          },
+          "verify": "tan(pi/2-pi/6) == sqrt(3) and tan(3*pi/2-pi/6) == sqrt(3)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "t3-1-q4",
+          "capacites": [
+            "1bac.trigo.c1",
+            "1bac.trigo.c2",
+            "1bac.trigo.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Combien de solutions l'équation $\\sin(3x)=\\cos x$ a-t-elle dans $[0;2\\pi[$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$6$"
+            },
+            {
+              "id": "b",
+              "text": "$4$"
+            },
+            {
+              "id": "c",
+              "text": "$2$"
+            },
+            {
+              "id": "d",
+              "text": "$3$"
+            },
+            {
+              "id": "e",
+              "text": "$5$"
+            },
+            {
+              "id": "f",
+              "text": "$8$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $\\cos x=\\sin\\left(\\dfrac{\\pi}{2}-x\\right)$, puis compte les solutions de chaque famille.",
+          "correction": [
+            "$\\sin(3x)=\\sin\\left(\\dfrac{\\pi}{2}-x\\right)$",
+            "$\\iff3x=\\dfrac{\\pi}{2}-x+2k\\pi$ ou $3x=\\dfrac{\\pi}{2}+x+2k\\pi$",
+            "$\\iff x=\\dfrac{\\pi}{8}+\\dfrac{k\\pi}{2}$ ou $x=\\dfrac{\\pi}{4}+k\\pi$, avec $k\\in\\mathbb{Z}$.",
+            "Dans $[0;2\\pi[$, première famille : $\\dfrac{\\pi}{8}$ ; $\\dfrac{5\\pi}{8}$ ; $\\dfrac{9\\pi}{8}$ ; $\\dfrac{13\\pi}{8}$.",
+            "Dans $[0;2\\pi[$, deuxième famille : $\\dfrac{\\pi}{4}$ ; $\\dfrac{5\\pi}{4}$.",
+            "Donc : $\\boxed{\\text{l'équation a }6\\text{ solutions}}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as compté seulement la famille $x=\\dfrac{\\pi}{8}+\\dfrac{k\\pi}{2}$ : il y a aussi $x=\\dfrac{\\pi}{4}+k\\pi$.",
+            "c": "Dans chaque famille, il faut prendre TOUTES les valeurs de $k$ qui donnent un nombre de $[0;2\\pi[$.",
+            "d": "La première famille donne quatre solutions : en divisant par $4$, $2k\\pi$ devient $\\dfrac{k\\pi}{2}$.",
+            "e": "Aucune solution n'est commune aux deux familles : $4+2=6$.",
+            "f": "La deuxième famille est $x=\\dfrac{\\pi}{4}+k\\pi$ : elle donne deux solutions, pas quatre."
+          },
+          "verify": "sin(3*pi/8) == cos(pi/8) and sin(3*pi/4) == cos(pi/4)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "t3-1-m1",
+          "capacites": [
+            "1bac.trigo.c1",
+            "1bac.trigo.c2"
+          ],
+          "title": "Méthode : résoudre une équation avec un sinus et un cosinus",
+          "statement": "On considère l'équation $(E) : \\sin(2x)=\\cos\\left(x+\\dfrac{\\pi}{3}\\right)$. 1) Résoudre $(E)$ dans $\\mathbb{R}$. 2) En déduire ses solutions dans $]-\\pi;\\pi]$.",
+          "method": [
+            "On transforme le cosinus en sinus : $\\cos X=\\sin\\left(\\dfrac{\\pi}{2}-X\\right)$.",
+            "On écrit les deux familles de solutions.",
+            "On cherche les valeurs de $k$ qui donnent un nombre de l'intervalle."
+          ],
+          "correction": [
+            "1) Soit $x\\in\\mathbb{R}$. On a : $\\cos\\left(x+\\dfrac{\\pi}{3}\\right)=\\sin\\left(\\dfrac{\\pi}{2}-x-\\dfrac{\\pi}{3}\\right)=\\sin\\left(\\dfrac{\\pi}{6}-x\\right)$.",
+            "$(E)\\iff2x=\\dfrac{\\pi}{6}-x+2k\\pi$ ou $2x=\\pi-\\dfrac{\\pi}{6}+x+2k\\pi$",
+            "Donc : $\\boxed{x=\\dfrac{\\pi}{18}+\\dfrac{2k\\pi}{3}\\ \\text{ ou }\\ x=\\dfrac{5\\pi}{6}+2k\\pi}$ avec $k\\in\\mathbb{Z}$.",
+            "2) Première famille dans $]-\\pi;\\pi]$ : $k=-1$ donne $-\\dfrac{11\\pi}{18}$ ; $k=0$ donne $\\dfrac{\\pi}{18}$ ; $k=1$ donne $\\dfrac{13\\pi}{18}$.",
+            "Deuxième famille : $k=0$ donne $\\dfrac{5\\pi}{6}$.",
+            "Donc : $\\boxed{S=\\left\\{-\\dfrac{11\\pi}{18};\\dfrac{\\pi}{18};\\dfrac{13\\pi}{18};\\dfrac{5\\pi}{6}\\right\\}}$"
+          ],
+          "verify": "Abs(N(sin(pi/9)-cos(pi/18+pi/3))) < 1e-9 and Abs(N(sin(13*pi/9)-cos(13*pi/18+pi/3))) < 1e-9 and Abs(N(sin(5*pi/3)-cos(5*pi/6+pi/3))) < 1e-9",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "t3-2",
+      "number": 2,
+      "title": "Équations qui se ramènent aux équations fondamentales",
+      "exercises": [
+        {
+          "id": "t3-2-q1",
+          "capacites": [
+            "1bac.trigo.c2"
+          ],
+          "difficulty": "easy",
+          "question": "L'équation $2\\sin^{2}x+\\sin x-1=0$ équivaut à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\sin x=-1$ ou $\\sin x=\\dfrac12$"
+            },
+            {
+              "id": "b",
+              "text": "$\\sin x=1$ ou $\\sin x=-\\dfrac12$"
+            },
+            {
+              "id": "c",
+              "text": "$\\sin x=-1$ seulement"
+            },
+            {
+              "id": "d",
+              "text": "$\\sin x=\\dfrac12$ seulement"
+            },
+            {
+              "id": "e",
+              "text": "$\\sin x=-2$ ou $\\sin x=1$"
+            },
+            {
+              "id": "f",
+              "text": "$\\sin x=-1$ ou $\\sin x=\\dfrac14$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $X=\\sin x$ et résous $2X^{2}+X-1=0$.",
+          "correction": [
+            "On pose $X=\\sin x$ : $2X^{2}+X-1=0$, avec $\\Delta=1+8=9$.",
+            "Alors : $X=\\dfrac{-1-3}{4}=-1$ ou $X=\\dfrac{-1+3}{4}=\\dfrac12$.",
+            "Donc : $\\boxed{\\sin x=-1\\ \\text{ ou }\\ \\sin x=\\dfrac12}$"
+          ],
+          "misconceptions": {
+            "b": "Erreur de signe : le produit des racines est $-\\dfrac12$ et leur somme est $-\\dfrac12$.",
+            "c": "L'équation $2X^{2}+X-1=0$ a deux solutions.",
+            "d": "$X=-1$ est aussi une solution, et $\\sin x=-1$ est possible.",
+            "e": "Tu as oublié de diviser par $2a=4$ dans la formule des racines.",
+            "f": "$\\dfrac{-1+3}{4}=\\dfrac12$, et non $\\dfrac14$."
+          },
+          "verify": "solve(2*x**2+x-1, x) == [-1, Rational(1,2)]",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "t3-2-q2",
+          "capacites": [
+            "1bac.trigo.c1",
+            "1bac.trigo.c2"
+          ],
+          "difficulty": "medium",
+          "question": "L'ensemble des solutions dans $[0;2\\pi]$ de l'équation $\\cos(2x)+3\\cos x+2=0$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\left\\{\\dfrac{2\\pi}{3};\\pi;\\dfrac{4\\pi}{3}\\right\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\left\\{\\dfrac{2\\pi}{3};\\dfrac{4\\pi}{3}\\right\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\left\\{\\pi\\right\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\left\\{0;\\dfrac{\\pi}{3};\\dfrac{5\\pi}{3};2\\pi\\right\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\left\\{\\dfrac{2\\pi}{3};\\pi\\right\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\left\\{\\dfrac{5\\pi}{6};\\pi;\\dfrac{7\\pi}{6}\\right\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Remplace $\\cos(2x)$ par $2\\cos^{2}x-1$.",
+          "correction": [
+            "On a : $\\cos(2x)=2\\cos^{2}x-1$, alors l'équation s'écrit $2\\cos^{2}x+3\\cos x+1=0$.",
+            "On pose $X=\\cos x$ : $2X^{2}+3X+1=0\\iff X=-1$ ou $X=-\\dfrac12$.",
+            "$\\cos x=-1$ donne $x=\\pi$ ; $\\cos x=-\\dfrac12$ donne $x=\\dfrac{2\\pi}{3}$ ou $x=\\dfrac{4\\pi}{3}$.",
+            "Donc : $\\boxed{S=\\left\\{\\dfrac{2\\pi}{3};\\pi;\\dfrac{4\\pi}{3}\\right\\}}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as oublié $\\cos x=-1$, qui donne $x=\\pi$.",
+            "c": "Tu as oublié $\\cos x=-\\dfrac12$.",
+            "d": "Erreur de signe : les racines de $2X^{2}+3X+1=0$ sont $-1$ et $-\\dfrac12$.",
+            "e": "Dans $[0;2\\pi]$, $\\cos x=-\\dfrac12$ a deux solutions : $\\dfrac{2\\pi}{3}$ et $\\dfrac{4\\pi}{3}$.",
+            "f": "$\\cos\\dfrac{5\\pi}{6}=-\\dfrac{\\sqrt3}{2}$, et non $-\\dfrac12$."
+          },
+          "verify": "solve(2*x**2+3*x+1, x) == [-1, -Rational(1,2)]",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "t3-2-q3",
+          "capacites": [
+            "1bac.trigo.c1",
+            "1bac.trigo.c2"
+          ],
+          "difficulty": "medium",
+          "question": "L'ensemble des solutions dans $[0;2\\pi[$ de l'équation $\\cos x-\\sin x=1$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\left\\{0;\\dfrac{3\\pi}{2}\\right\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\left\\{0;\\dfrac{\\pi}{2};\\pi;\\dfrac{3\\pi}{2}\\right\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\left\\{0\\right\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\left\\{\\dfrac{7\\pi}{4}\\right\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\left\\{\\dfrac{\\pi}{4};\\dfrac{7\\pi}{4}\\right\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\left\\{0;\\dfrac{\\pi}{2}\\right\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $\\cos x-\\sin x=\\sqrt2\\cos\\left(x+\\dfrac{\\pi}{4}\\right)$.",
+          "correction": [
+            "On a : $\\cos x-\\sin x=\\sqrt2\\cos\\left(x+\\dfrac{\\pi}{4}\\right)$.",
+            "L'équation devient $\\cos\\left(x+\\dfrac{\\pi}{4}\\right)=\\dfrac{\\sqrt2}{2}=\\cos\\dfrac{\\pi}{4}$",
+            "$\\iff x+\\dfrac{\\pi}{4}=\\dfrac{\\pi}{4}+2k\\pi$ ou $x+\\dfrac{\\pi}{4}=-\\dfrac{\\pi}{4}+2k\\pi$",
+            "$\\iff x=2k\\pi$ ou $x=-\\dfrac{\\pi}{2}+2k\\pi$, avec $k\\in\\mathbb{Z}$.",
+            "Dans $[0;2\\pi[$ : $x=0$ ou $x=-\\dfrac{\\pi}{2}+2\\pi=\\dfrac{3\\pi}{2}$.",
+            "Donc : $\\boxed{S=\\left\\{0;\\dfrac{3\\pi}{2}\\right\\}}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as élevé au carré : cela ajoute de fausses solutions. Par exemple $\\cos\\pi-\\sin\\pi=-1$.",
+            "c": "$\\cos\\left(x+\\dfrac{\\pi}{4}\\right)=\\cos\\dfrac{\\pi}{4}$ donne deux familles : $x=\\dfrac{3\\pi}{2}$ convient aussi.",
+            "d": "Pour $x=\\dfrac{7\\pi}{4}$, la différence est $\\sqrt2$ : c'est la valeur maximale.",
+            "e": "Tu as résolu $\\cos X=\\dfrac{\\sqrt2}{2}$ avec $X=x+\\dfrac{\\pi}{4}$, mais tu n'es pas revenu à $x$.",
+            "f": "Ce sont les solutions de $\\cos x+\\sin x=1$ ; ici $\\cos\\dfrac{\\pi}{2}-\\sin\\dfrac{\\pi}{2}=-1$."
+          },
+          "verify": "cos(0)-sin(0) == 1 and cos(3*pi/2)-sin(3*pi/2) == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "t3-2-q4",
+          "capacites": [
+            "1bac.trigo.c2",
+            "1bac.trigo.c3"
+          ],
+          "difficulty": "hard",
+          "question": "L'ensemble des solutions dans $[0;2\\pi]$ de l'équation $\\dfrac{\\sin(3x)}{\\sin x}=1$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\left\\{\\dfrac{\\pi}{4};\\dfrac{3\\pi}{4};\\dfrac{5\\pi}{4};\\dfrac{7\\pi}{4}\\right\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\left\\{0;\\dfrac{\\pi}{4};\\dfrac{3\\pi}{4};\\pi;\\dfrac{5\\pi}{4};\\dfrac{7\\pi}{4};2\\pi\\right\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\left\\{0;\\pi;2\\pi\\right\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\left\\{\\dfrac{\\pi}{4};\\dfrac{3\\pi}{4}\\right\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\left\\{\\dfrac{\\pi}{4};\\dfrac{5\\pi}{4}\\right\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\left\\{\\dfrac{\\pi}{3};\\dfrac{2\\pi}{3};\\dfrac{4\\pi}{3};\\dfrac{5\\pi}{3}\\right\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris d'abord la condition $\\sin x\\neq0$, puis résous $\\sin(3x)=\\sin x$.",
+          "correction": [
+            "Condition : $\\sin x\\neq0$, c'est-à-dire $x\\notin\\{0;\\pi;2\\pi\\}$.",
+            "$\\sin(3x)=\\sin x\\iff3x=x+2k\\pi$ ou $3x=\\pi-x+2k\\pi$",
+            "$\\iff x=k\\pi$ ou $x=\\dfrac{\\pi}{4}+\\dfrac{k\\pi}{2}$, avec $k\\in\\mathbb{Z}$.",
+            "Les valeurs $x=k\\pi$ sont interdites : on les enlève.",
+            "Dans $[0;2\\pi]$, la deuxième famille donne $\\dfrac{\\pi}{4}$, $\\dfrac{3\\pi}{4}$, $\\dfrac{5\\pi}{4}$ et $\\dfrac{7\\pi}{4}$.",
+            "Donc : $\\boxed{S=\\left\\{\\dfrac{\\pi}{4};\\dfrac{3\\pi}{4};\\dfrac{5\\pi}{4};\\dfrac{7\\pi}{4}\\right\\}}$"
+          ],
+          "misconceptions": {
+            "b": "Pour $x\\in\\{0;\\pi;2\\pi\\}$, $\\sin x=0$ : le quotient n'existe pas, il faut enlever ces valeurs.",
+            "c": "Ce sont justement les valeurs interdites : $\\sin x=0$.",
+            "d": "Tu as oublié les solutions de $[\\pi;2\\pi]$ : pour $x=\\dfrac{5\\pi}{4}$ le quotient vaut aussi $1$.",
+            "e": "La famille est $\\dfrac{\\pi}{4}+\\dfrac{k\\pi}{2}$ : en divisant par $4$, $2k\\pi$ devient $\\dfrac{k\\pi}{2}$.",
+            "f": "Ce sont les solutions de $\\dfrac{\\sin(3x)}{\\sin x}=0$."
+          },
+          "verify": "sin(3*pi/4)/sin(pi/4) == 1 and sin(9*pi/4)/sin(3*pi/4) == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "t3-2-m1",
+          "capacites": [
+            "1bac.trigo.c1",
+            "1bac.trigo.c2"
+          ],
+          "title": "Méthode : changer de variable",
+          "statement": "Résoudre dans $]-\\pi;\\pi]$ l'équation $(E) : 2\\cos^{2}x+5\\sin x-4=0$.",
+          "method": [
+            "On écrit tout avec une seule fonction : ici $\\cos^{2}x=1-\\sin^{2}x$.",
+            "On pose $X=\\sin x$ et on résout l'équation du second degré.",
+            "On élimine les valeurs de $X$ qui ne sont pas dans $[-1;1]$."
+          ],
+          "correction": [
+            "Soit $x\\in\\;]-\\pi;\\pi]$.",
+            "$(E)\\iff2(1-\\sin^{2}x)+5\\sin x-4=0$",
+            "$\\iff2\\sin^{2}x-5\\sin x+2=0$",
+            "On pose $X=\\sin x$ : $\\Delta=25-16=9$, alors $X=2$ ou $X=\\dfrac12$.",
+            "Or : $-1\\leq\\sin x\\leq1$, alors $\\sin x=2$ n'a pas de solution.",
+            "$\\sin x=\\dfrac12\\iff x=\\dfrac{\\pi}{6}$ ou $x=\\dfrac{5\\pi}{6}$ $\\{x\\in\\;]-\\pi;\\pi]\\}$",
+            "Donc : $\\boxed{S=\\left\\{\\dfrac{\\pi}{6};\\dfrac{5\\pi}{6}\\right\\}}$"
+          ],
+          "verify": "solve(2*x**2-5*x+2, x) == [Rational(1,2), 2]",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

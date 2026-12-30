@@ -327,12 +327,48 @@
       "number": 8,
       "mode": "entrainement",
       "semestre": "s1",
-      "locked": true,
       "title": {
         "fr": "Trigonométrie",
         "en": "Trigonometry"
       },
-      "lessons": []
+      "lessons": [
+        {
+          "id": "partie-1-addition-duplication",
+          "number": 1,
+          "title": {
+            "fr": "Formules d'addition et de duplication",
+            "en": "Addition and double-angle formulas"
+          },
+          "file": "calcul-trigonometrique/partie-1-addition-duplication.json"
+        },
+        {
+          "id": "partie-2-transformations",
+          "number": 2,
+          "title": {
+            "fr": "Transformer des sommes et des produits",
+            "en": "Transforming sums and products"
+          },
+          "file": "calcul-trigonometrique/partie-2-transformations.json"
+        },
+        {
+          "id": "partie-3-equations",
+          "number": 3,
+          "title": {
+            "fr": "Équations trigonométriques",
+            "en": "Trigonometric equations"
+          },
+          "file": "calcul-trigonometrique/partie-3-equations.json"
+        },
+        {
+          "id": "partie-4-inequations",
+          "number": 4,
+          "title": {
+            "fr": "Inéquations trigonométriques",
+            "en": "Trigonometric inequalities"
+          },
+          "file": "calcul-trigonometrique/partie-4-inequations.json"
+        }
+      ]
     },
     {
       "id": "limites-fonction",
