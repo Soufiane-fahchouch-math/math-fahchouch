@@ -403,7 +403,14 @@ eq1$ n'est jamais arithmétique ni géométrique : faux si $b=0$ (géométrique)
 - **Capacités sur chaque QCM** : champ `capacites` (codes du programme officiel, ex. `2bac.integrale.c3`). Obligatoire pour les QCM des leçons et des sujets type bac (validateur + schéma JSON) ; conseillé pour l'import des questions de contrôle (colonne CSV `capacites`, séparateur `|`, avertissement `no_capacites` si absent) et la banque d'entraînement. Le validateur refuse un code inconnu, mal écrit ou d'un autre niveau. Nouveau module `src/lib/programme.js`, migration `0004_capacites.sql` (colonnes `capacites` sur `questions` et `practice_items`, copiées à l'approbation d'un brouillon). Leçon, sujet, modèles et banque de démo étiquetés. 112 tests OK.
 - Ajout de `sources-private/programme/tawjihat-sm-maths.json` : programme officiel, capacités attendues (144, avec ids) et orientations pédagogiques de maths 1BAC et 2BAC SM, traduits en français depuis le document du ministère. Base obligatoire de tout cours, QCM et contrôle (règle ajoutée dans `CLAUDE.md`).
 
-## Where we stopped (2026-12-06)
+## Where we stopped (2026-12-30)
+
+- **Travail en cours : terminer le contenu 1ère Bac SM.** Plan, ordre officiel et état chapitre par chapitre : `docs/PLAN_1bac-sm.md`. L'inventaire est fait, aucun nouveau chapitre n'est commencé (consignes du professeur reçues incomplètes).
+- En ligne : Ensembles et applications, Fonctions numériques, Suites, Dérivation (275 questions). Limites : 80 questions en brouillon, verrouillé.
+- Séries d'exercices : une série corrigée (Applications).
+- En attente du professeur : aperçu du design « cahier du prof » (`tools/design-preview.html`, local, non commité).
+
+## Ancien point d'arrêt (2026-12-06)
 
 **En ligne** (https://soufiane-fahchouch-math.github.io/math-fahchouch/) :
 - Accueil : barre du professeur (une ligne) + niveaux + pied de page. « 2ème Bac SM » verrouillé.
