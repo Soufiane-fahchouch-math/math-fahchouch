@@ -74,7 +74,7 @@
             "c": "Le résultat $0$ vient des termes $\\frac{100}{x}$ et $\\frac{7}{x^{3}}$ qui tendent vers $0$, mais ils sont dans la parenthèse : le facteur $x^{3}$ tend vers $+\\infty$, donc le polynôme ne tend pas vers $0$.",
             "d": "Le nombre $-5$ est le coefficient dominant, pas la limite : il faut encore multiplier par $x^{3}$ qui tend vers $+\\infty$, ce qui donne $-\\infty$.",
             "e": "Le nombre $7$ est la valeur du polynôme en $0$ (son terme constant), mais ici $x\\to+\\infty$ : c'est le terme de plus haut degré $-5x^{3}$ qui décide.",
-            "f": "Ce n'est pas une forme indéterminée : après factorisation par $x^{3}$ on obtient un produit $x^{3}\\times(-5+\\dots)$ de limite $(+\\infty)\\times(-5)=-\\infty$, sans aucune indétermination."
+            "f": "Au départ, c'est bien une forme indéterminée, car $-5x^{3}\\to-\\infty$ et $100x^{2}\\to+\\infty$, mais ce n'est pas une réponse : en factorisant par $x^{3}$ on obtient un produit de limite $(+\\infty)\\times(-5)=-\\infty$."
           },
           "verify": "limit(-5*x**3 + 100*x**2 + 7, x, oo) == -oo",
           "origin": "new",

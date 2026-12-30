@@ -64,6 +64,7 @@ En cas de doute mathématique : la question reste en brouillon et va dans la lis
 
 ## Doutes et erreurs à signaler au professeur
 
+- **Rapports de relecture de Gemini et de ChatGPT (2026-12-30, chapitres 1 à 14)** : chaque remarque recalculée ; aucune erreur dans les questions en ligne. Une erreur trouvée par Claude dans un brouillon et corrigée : « Limite d'une fonction », `l3-1-q1`, explication f). Ce chapitre reste fermé jusqu'à l'accord du professeur.
 - **Logique (Ch01)** : aucune erreur trouvée à la lecture du polycopié ; aucune question laissée en brouillon.
 - **Géométrie analytique de l'espace (Ch16)** : aucune erreur trouvée à la lecture du polycopié ; aucune question laissée en brouillon.
 - **Vecteurs de l'espace (Ch15)** : aucune erreur trouvée à la lecture du polycopié ; aucune question laissée en brouillon.
