@@ -1,0 +1,768 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-3-trois-quatre-points",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "barycentre",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 3,
+  "title": "Barycentre de trois et de quatre points",
+  "summary": "Tu sais construire le barycentre de trois points, calculer ses coordonnées (aussi avec quatre points), et utiliser l'associativité et le centre de gravité.",
+  "capacites": [
+    "1bac.barycentre.c1",
+    "1bac.barycentre.c2",
+    "1bac.barycentre.c4",
+    "1bac.barycentre.c5"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "b3-1",
+      "number": 1,
+      "title": "Définition et construction",
+      "exercises": [
+        {
+          "id": "b3-1-q1",
+          "capacites": [
+            "1bac.barycentre.c4"
+          ],
+          "difficulty": "easy",
+          "question": "Soient $ABC$ un triangle et $G$ le barycentre de $\\{(A;2);(B;3);(C;-1)\\}$. Alors :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\overrightarrow{AG}=\\dfrac34\\overrightarrow{AB}-\\dfrac14\\overrightarrow{AC}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\overrightarrow{AG}=3\\overrightarrow{AB}-\\overrightarrow{AC}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\overrightarrow{AG}=\\dfrac34\\overrightarrow{AB}+\\dfrac14\\overrightarrow{AC}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\overrightarrow{AG}=\\dfrac12\\overrightarrow{AB}-\\dfrac16\\overrightarrow{AC}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\overrightarrow{AG}=-\\dfrac14\\overrightarrow{AB}+\\dfrac34\\overrightarrow{AC}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\overrightarrow{AG}=\\dfrac12\\overrightarrow{AB}+\\dfrac34\\overrightarrow{AC}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\overrightarrow{AG}=\\dfrac{b}{s}\\overrightarrow{AB}+\\dfrac{c}{s}\\overrightarrow{AC}$, où $s$ est la somme des trois poids.",
+          "correction": [
+            "On a : $s=2+3+(-1)=4\\neq0$, alors $G$ existe.",
+            "Alors : $\\overrightarrow{AG}=\\dfrac{3}{4}\\overrightarrow{AB}+\\dfrac{-1}{4}\\overrightarrow{AC}$.",
+            "Donc : $\\boxed{\\overrightarrow{AG}=\\dfrac34\\overrightarrow{AB}-\\dfrac14\\overrightarrow{AC}}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as oublié de diviser par la somme des poids, qui vaut $4$.",
+            "c": "Tu as perdu le signe du poids de $C$, qui est $-1$.",
+            "d": "Tu as divisé par $6$ : la somme des poids est $2+3-1=4$.",
+            "e": "Tu as échangé les poids de $B$ et de $C$.",
+            "f": "Tu as utilisé le poids de $A$ : dans $\\overrightarrow{AG}$, seuls les poids de $B$ et de $C$ sont aux numérateurs."
+          },
+          "verify": "2+3-1 == 4",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "b3-1-q2",
+          "capacites": [
+            "1bac.barycentre.c1",
+            "1bac.barycentre.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soient $ABC$ un triangle et $G$ le point tel que $\\overrightarrow{AG}=2\\overrightarrow{AB}-\\dfrac12\\overrightarrow{AC}$. De quel système $G$ est-il le barycentre ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\{(A;-1);(B;4);(C;-1)\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\{(A;1);(B;4);(C;-1)\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\{(A;0);(B;4);(C;-1)\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\{(A;2);(B;4);(C;-1)\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\{(A;-1);(B;-1);(C;4)\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\{(A;-1);(B;2);(C;-\\dfrac12)\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Choisis une somme $s$ simple, par exemple $s=2$ : alors $\\dfrac{b}{s}=2$ et $\\dfrac{c}{s}=-\\dfrac12$.",
+          "correction": [
+            "On a : $2\\overrightarrow{AG}=4\\overrightarrow{AB}-\\overrightarrow{AC}$.",
+            "$\\iff2\\overrightarrow{AG}=4\\overrightarrow{AG}+4\\overrightarrow{GB}-\\overrightarrow{AG}-\\overrightarrow{GC}$ $\\{$relation de Chasles$\\}$",
+            "$\\iff-\\overrightarrow{GA}+4\\overrightarrow{GB}-\\overrightarrow{GC}=\\vec{0}$",
+            "Or : $-1+4-1=2\\neq0$.",
+            "Donc : $\\boxed{G\\text{ est le barycentre de }\\{(A;-1);(B;4);(C;-1)\\}}$"
+          ],
+          "misconceptions": {
+            "b": "La somme des poids serait $4$ et on aurait $\\overrightarrow{AG}=\\overrightarrow{AB}-\\dfrac14\\overrightarrow{AC}$.",
+            "c": "Le poids de $A$ n'est pas nul : il se calcule avec $a=s-b-c$.",
+            "d": "$2$ est la somme des poids, pas le poids de $A$.",
+            "e": "Tu as échangé les poids de $B$ et de $C$.",
+            "f": "Si $b=2$ et $c=-\\dfrac12$, la somme doit être $1$, donc $a=1-2+\\dfrac12=-\\dfrac12$ et non $-1$."
+          },
+          "verify": "-1+4-1 == 2 and Rational(4,2) == 2",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "b3-1-q3",
+          "capacites": [
+            "1bac.barycentre.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $ABCD$ un parallélogramme. De quel système le point $D$ est-il le barycentre ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\{(A;1);(B;-1);(C;1)\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\{(A;1);(B;1);(C;-1)\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\{(A;-1);(B;1);(C;1)\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\{(A;1);(B;1);(C;1)\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\{(A;1);(B;-2);(C;1)\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\{(A;1);(B;0);(C;1)\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Exprime la diagonale $\\overrightarrow{DB}$ avec les deux côtés $\\overrightarrow{DA}$ et $\\overrightarrow{DC}$.",
+          "correction": [
+            "On a : $ABCD$ est un parallélogramme, alors $\\overrightarrow{DB}=\\overrightarrow{DA}+\\overrightarrow{DC}$.",
+            "Alors : $\\overrightarrow{DA}-\\overrightarrow{DB}+\\overrightarrow{DC}=\\vec{0}$.",
+            "Or : $1-1+1=1\\neq0$.",
+            "Donc : $\\boxed{D\\text{ est le barycentre de }\\{(A;1);(B;-1);(C;1)\\}}$"
+          ],
+          "misconceptions": {
+            "b": "On aurait $\\overrightarrow{DA}+\\overrightarrow{DB}=\\overrightarrow{DC}$ ; dans le parallélogramme $ABCD$, c'est $\\overrightarrow{DB}=\\overrightarrow{DA}+\\overrightarrow{DC}$.",
+            "c": "On aurait $\\overrightarrow{DB}+\\overrightarrow{DC}=\\overrightarrow{DA}$ ; or la diagonale issue de $D$ est $\\overrightarrow{DB}$.",
+            "d": "C'est le centre de gravité du triangle $ABC$.",
+            "e": "La somme des poids est nulle : ce système n'a pas de barycentre.",
+            "f": "C'est le milieu de $[AC]$, donc le centre du parallélogramme."
+          },
+          "verify": "1-1+1 != 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "b3-1-q4",
+          "capacites": [
+            "1bac.barycentre.c1",
+            "1bac.barycentre.c4",
+            "1bac.barycentre.c5"
+          ],
+          "difficulty": "hard",
+          "question": "Soient $ABC$ un triangle et $m\\in\\mathbb{R}$. On considère le système $\\{(A;m-2);(B;m);(C;2)\\}$. Pour quelle valeur de $m$ son barycentre $G$ existe-t-il et vérifie-t-il $(AG)\\parallel(BC)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m=-2$"
+            },
+            {
+              "id": "b",
+              "text": "$m=2$"
+            },
+            {
+              "id": "c",
+              "text": "$m=0$"
+            },
+            {
+              "id": "d",
+              "text": "$m=-1$"
+            },
+            {
+              "id": "e",
+              "text": "$m=1$"
+            },
+            {
+              "id": "f",
+              "text": "Aucune valeur de $m$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Exprime $\\overrightarrow{AG}$ et $\\overrightarrow{BC}$ avec $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$, puis écris la colinéarité. N'oublie pas l'existence.",
+          "correction": [
+            "La somme des poids est $2m$ : $G$ existe $\\iff m\\neq0$.",
+            "On suppose que $m\\neq0$. On a : $2m\\overrightarrow{AG}=m\\overrightarrow{AB}+2\\overrightarrow{AC}$ et $\\overrightarrow{BC}=-\\overrightarrow{AB}+\\overrightarrow{AC}$.",
+            "$(AG)\\parallel(BC)\\iff m\\overrightarrow{AB}+2\\overrightarrow{AC}$ et $-\\overrightarrow{AB}+\\overrightarrow{AC}$ sont colinéaires",
+            "$\\iff m\\times1-2\\times(-1)=0$ $\\{\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ non colinéaires$\\}$",
+            "$\\iff m=-2$",
+            "Or : $-2\\neq0$, et $\\overrightarrow{AG}=-\\dfrac12\\overrightarrow{BC}\\neq\\vec{0}$.",
+            "Donc : $\\boxed{m=-2}$"
+          ],
+          "misconceptions": {
+            "b": "Pour $m=2$, $\\overrightarrow{AG}=\\dfrac12(\\overrightarrow{AB}+\\overrightarrow{AC})$ : $G$ est le milieu de $[BC]$, donc $(AG)$ coupe $(BC)$.",
+            "c": "La somme des poids est $2m$ : pour $m=0$, le barycentre n'existe pas.",
+            "d": "Pour $m=-1$, $-2\\overrightarrow{AG}=-\\overrightarrow{AB}+2\\overrightarrow{AC}$, qui n'est pas colinéaire à $\\overrightarrow{BC}=-\\overrightarrow{AB}+\\overrightarrow{AC}$.",
+            "e": "Pour $m=1$, $2\\overrightarrow{AG}=\\overrightarrow{AB}+2\\overrightarrow{AC}$, qui n'est pas colinéaire à $\\overrightarrow{BC}=-\\overrightarrow{AB}+\\overrightarrow{AC}$.",
+            "f": "Pour $m=-2$ : la somme des poids est $-4\\neq0$ et $\\overrightarrow{AG}=-\\dfrac12\\overrightarrow{BC}$."
+          },
+          "verify": "solve(x*1-2*(-1), x) == [-2]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "b3-1-m1",
+          "capacites": [
+            "1bac.barycentre.c4"
+          ],
+          "title": "Méthode : construire le barycentre de trois points",
+          "statement": "Soient $ABC$ un triangle et $G$ le barycentre de $\\{(A;1);(B;-2);(C;3)\\}$. 1) Justifier que $G$ existe. 2) Exprimer $\\overrightarrow{AG}$ en fonction de $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$. 3) Expliquer comment construire $G$.",
+          "method": [
+            "On calcule la somme $s$ des poids.",
+            "On écrit $\\overrightarrow{AG}=\\dfrac{b}{s}\\overrightarrow{AB}+\\dfrac{c}{s}\\overrightarrow{AC}$.",
+            "Pour construire, on place l'extrémité du premier vecteur, puis on ajoute le second."
+          ],
+          "correction": [
+            "1) On a : $1-2+3=2\\neq0$.",
+            "Donc : $G$ existe.",
+            "2) On a : $\\overrightarrow{AG}=\\dfrac{-2}{2}\\overrightarrow{AB}+\\dfrac{3}{2}\\overrightarrow{AC}$.",
+            "Donc : $\\boxed{\\overrightarrow{AG}=-\\overrightarrow{AB}+\\dfrac32\\overrightarrow{AC}}$",
+            "3) On place le point $E$ tel que $\\overrightarrow{AE}=-\\overrightarrow{AB}$ : c'est le symétrique de $B$ par rapport à $A$.",
+            "On place ensuite $G$ tel que $\\overrightarrow{EG}=\\dfrac32\\overrightarrow{AC}$.",
+            "Vérification : $\\overrightarrow{AG}=\\overrightarrow{AE}+\\overrightarrow{EG}=-\\overrightarrow{AB}+\\dfrac32\\overrightarrow{AC}$."
+          ],
+          "verify": "1-2+3 == 2",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b3-2",
+      "number": 2,
+      "title": "Coordonnées et centre de gravité",
+      "exercises": [
+        {
+          "id": "b3-2-q1",
+          "capacites": [
+            "1bac.barycentre.c4"
+          ],
+          "difficulty": "easy",
+          "question": "Dans un repère, on donne $A(1;5)$, $B(-4;2)$ et $C(6;-1)$. Quelles sont les coordonnées du centre de gravité $G$ du triangle $ABC$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$G(1;2)$"
+            },
+            {
+              "id": "b",
+              "text": "$G(3;6)$"
+            },
+            {
+              "id": "c",
+              "text": "$G\\left(\\dfrac32;3\\right)$"
+            },
+            {
+              "id": "d",
+              "text": "$G\\left(1;\\dfrac83\\right)$"
+            },
+            {
+              "id": "e",
+              "text": "$G\\left(\\dfrac{11}{3};2\\right)$"
+            },
+            {
+              "id": "f",
+              "text": "$G(2;1)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le centre de gravité est le barycentre des trois sommets avec des poids égaux.",
+          "correction": [
+            "On a : $x_G=\\dfrac{1+(-4)+6}{3}=\\dfrac33=1$.",
+            "On a : $y_G=\\dfrac{5+2+(-1)}{3}=\\dfrac63=2$.",
+            "Donc : $\\boxed{G(1;2)}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as oublié de diviser par $3$.",
+            "c": "Tu as divisé par $2$ : il y a trois points, chacun de poids $1$.",
+            "d": "Tu as oublié le signe de $-1$ : $5+2-1=6$.",
+            "e": "Tu as oublié le signe de $-4$ : $1-4+6=3$.",
+            "f": "Tu as échangé l'abscisse et l'ordonnée."
+          },
+          "verify": "Rational(1-4+6,3) == 1 and Rational(5+2-1,3) == 2",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "b3-2-q2",
+          "capacites": [
+            "1bac.barycentre.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Dans un repère, on donne $A(1;-2)$, $B(4;2)$ et $C(0;3)$. Quelles sont les coordonnées du barycentre $G$ de $\\{(A;2);(B;-1);(C;3)\\}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$G\\left(-\\dfrac12;\\dfrac34\\right)$"
+            },
+            {
+              "id": "b",
+              "text": "$G(-2;3)$"
+            },
+            {
+              "id": "c",
+              "text": "$G\\left(-\\dfrac13;\\dfrac12\\right)$"
+            },
+            {
+              "id": "d",
+              "text": "$G\\left(\\dfrac32;\\dfrac74\\right)$"
+            },
+            {
+              "id": "e",
+              "text": "$G\\left(\\dfrac34;-\\dfrac12\\right)$"
+            },
+            {
+              "id": "f",
+              "text": "$G\\left(\\dfrac12;-\\dfrac34\\right)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule d'abord la somme des poids, puis chaque numérateur en gardant les signes.",
+          "correction": [
+            "On a : $2-1+3=4\\neq0$.",
+            "Alors : $x_G=\\dfrac{2\\times1-1\\times4+3\\times0}{4}=\\dfrac{-2}{4}=-\\dfrac12$.",
+            "Alors : $y_G=\\dfrac{2\\times(-2)-1\\times2+3\\times3}{4}=\\dfrac34$.",
+            "Donc : $\\boxed{G\\left(-\\dfrac12;\\dfrac34\\right)}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as oublié de diviser par la somme des poids, qui vaut $4$.",
+            "c": "Tu as divisé par $6$ : la somme des poids est $2-1+3=4$.",
+            "d": "Tu as oublié le signe du poids de $B$, qui est $-1$.",
+            "e": "Tu as échangé l'abscisse et l'ordonnée.",
+            "f": "Erreur de signe : $2\\times1-4+0=-2$ et la somme des poids est positive."
+          },
+          "verify": "Rational(2-4,4) == -Rational(1,2) and Rational(-4-2+9,4) == Rational(3,4)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "b3-2-q3",
+          "capacites": [
+            "1bac.barycentre.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Dans un repère, on donne $A(0;1)$, $B(2;3)$, $C(4;-1)$ et $D(1;2)$. Quelles sont les coordonnées du barycentre $G$ de $\\{(A;1);(B;1);(C;1);(D;-1)\\}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$G\\left(\\dfrac52;\\dfrac12\\right)$"
+            },
+            {
+              "id": "b",
+              "text": "$G\\left(\\dfrac54;\\dfrac14\\right)$"
+            },
+            {
+              "id": "c",
+              "text": "$G\\left(\\dfrac72;\\dfrac52\\right)$"
+            },
+            {
+              "id": "d",
+              "text": "$G\\left(\\dfrac74;\\dfrac54\\right)$"
+            },
+            {
+              "id": "e",
+              "text": "$G(5;1)$"
+            },
+            {
+              "id": "f",
+              "text": "$G(2;1)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Avec quatre points, la formule est la même : on divise par la somme des quatre poids.",
+          "correction": [
+            "On a : $1+1+1-1=2\\neq0$.",
+            "Alors : $x_G=\\dfrac{0+2+4-1}{2}=\\dfrac52$.",
+            "Alors : $y_G=\\dfrac{1+3-1-2}{2}=\\dfrac12$.",
+            "Donc : $\\boxed{G\\left(\\dfrac52;\\dfrac12\\right)}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as divisé par $4$ (le nombre de points) : il faut diviser par la somme des poids, qui vaut $2$.",
+            "c": "Tu as ajouté les coordonnées de $D$ au lieu de les soustraire : son poids est $-1$.",
+            "d": "C'est l'isobarycentre des quatre points : le poids de $D$ est $-1$ et non $1$.",
+            "e": "Tu as oublié de diviser par la somme des poids.",
+            "f": "C'est le centre de gravité du triangle $ABC$ : tu as oublié le point $D$."
+          },
+          "verify": "Rational(0+2+4-1,2) == Rational(5,2) and Rational(1+3-1-2,2) == Rational(1,2)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "b3-2-q4",
+          "capacites": [
+            "1bac.barycentre.c4",
+            "1bac.barycentre.c5"
+          ],
+          "difficulty": "hard",
+          "question": "Dans un repère, on donne $A(1;0)$, $B(0;2)$ et $C(3;1)$. Pour $m\\in[0;1]$, on note $G_m$ le barycentre de $\\{(A;m+1);(B;-m);(C;1)\\}$. Quel est l'ensemble des points $G_m$ lorsque $m$ décrit $[0;1]$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Le segment d'extrémités $\\left(2;\\dfrac12\\right)$ et $\\left(\\dfrac52;-\\dfrac12\\right)$"
+            },
+            {
+              "id": "b",
+              "text": "La droite d'équation $4x+2y-9=0$"
+            },
+            {
+              "id": "c",
+              "text": "La demi-droite d'origine $\\left(2;\\dfrac12\\right)$ passant par $\\left(\\dfrac52;-\\dfrac12\\right)$"
+            },
+            {
+              "id": "d",
+              "text": "Le segment d'extrémités $(4;1)$ et $(5;-1)$"
+            },
+            {
+              "id": "e",
+              "text": "Le segment $[AC]$"
+            },
+            {
+              "id": "f",
+              "text": "Les deux points $\\left(2;\\dfrac12\\right)$ et $\\left(\\dfrac52;-\\dfrac12\\right)$ seulement"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule les coordonnées de $G_m$ en fonction de $m$, puis regarde ce qui se passe quand $m$ va de $0$ à $1$.",
+          "correction": [
+            "On a : $(m+1)-m+1=2\\neq0$, alors $G_m$ existe pour tout $m$.",
+            "On a : $x=\\dfrac{(m+1)+3}{2}=2+\\dfrac{m}{2}$ et $y=\\dfrac{-2m+1}{2}=\\dfrac12-m$.",
+            "Alors : $G_0\\left(2;\\dfrac12\\right)$, $G_1\\left(\\dfrac52;-\\dfrac12\\right)$ et $\\overrightarrow{G_0G_m}\\left(\\dfrac{m}{2};-m\\right)=m\\overrightarrow{G_0G_1}$.",
+            "Or : $m$ décrit $[0;1]$.",
+            "Donc : $\\boxed{\\text{l'ensemble est le segment }[G_0G_1]}$"
+          ],
+          "misconceptions": {
+            "b": "Tous les $G_m$ sont sur cette droite, mais $m$ décrit seulement $[0;1]$ : on n'obtient qu'une partie de la droite.",
+            "c": "C'est l'ensemble obtenu pour $m\\geq0$ ; ici on a aussi $m\\leq1$.",
+            "d": "Tu as oublié de diviser par la somme des poids, qui vaut $2$.",
+            "e": "Pour $m=0$, $G_0$ est le milieu de $[AC]$ ; ensuite $G_m$ s'éloigne de $[AC]$, car le poids de $B$ n'est plus nul.",
+            "f": "$m$ prend toutes les valeurs de $[0;1]$, pas seulement $0$ et $1$."
+          },
+          "verify": "Rational(1+3,2) == 2 and Rational(2+3,2) == Rational(5,2) and Rational(-2+1,2) == -Rational(1,2)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b3-3",
+      "number": 3,
+      "title": "Associativité",
+      "exercises": [
+        {
+          "id": "b3-3-q1",
+          "capacites": [
+            "1bac.barycentre.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Soient $G$ le barycentre de $\\{(A;1);(B;3);(C;2)\\}$ et $H$ le barycentre de $\\{(A;1);(B;3)\\}$. Alors $G$ est le barycentre de :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\{(H;4);(C;2)\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\{(H;1);(C;2)\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\{(H;3);(C;2)\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\{(H;4);(C;6)\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\{(H;2);(C;2)\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\{(H;-4);(C;2)\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Associativité : on remplace $A$ et $B$ par $H$, avec la somme de leurs poids.",
+          "correction": [
+            "On a : $1+3=4\\neq0$, alors $H$ existe.",
+            "Alors : on remplace $A$ et $B$ par $H$ affecté du poids $1+3=4$ $\\{$associativité$\\}$.",
+            "Donc : $\\boxed{G\\text{ est le barycentre de }\\{(H;4);(C;2)\\}}$"
+          ],
+          "misconceptions": {
+            "b": "Le poids de $H$ est la somme des poids de $A$ et de $B$, soit $1+3=4$.",
+            "c": "Tu as pris le poids de $B$ : il faut $1+3=4$, et non $1\\times3$.",
+            "d": "Le poids de $C$ ne change pas : il reste égal à $2$.",
+            "e": "Le poids de $H$ est la somme des poids, pas leur moyenne.",
+            "f": "Erreur de signe : la somme $1+3$ est positive."
+          },
+          "verify": "1+3 == 4",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "b3-3-q2",
+          "capacites": [
+            "1bac.barycentre.c1",
+            "1bac.barycentre.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soient $ABC$ un triangle, $I$ le milieu de $[BC]$ et $G$ le barycentre de $\\{(A;4);(B;1);(C;1)\\}$. Alors :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\overrightarrow{AG}=\\dfrac13\\overrightarrow{AI}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\overrightarrow{AG}=\\dfrac23\\overrightarrow{AI}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\overrightarrow{AG}=\\dfrac12\\overrightarrow{AI}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\overrightarrow{AG}=\\dfrac16\\overrightarrow{AI}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\overrightarrow{AG}=\\dfrac15\\overrightarrow{AI}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\overrightarrow{AG}=3\\overrightarrow{AI}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Remplace $B$ et $C$ par $I$ : quel est alors le poids de $I$ ?",
+          "correction": [
+            "On a : $I$ est le barycentre de $\\{(B;1);(C;1)\\}$.",
+            "Alors : $G$ est le barycentre de $\\{(A;4);(I;2)\\}$ $\\{$associativité$\\}$.",
+            "Alors : $\\overrightarrow{AG}=\\dfrac{2}{4+2}\\overrightarrow{AI}$.",
+            "Donc : $\\boxed{\\overrightarrow{AG}=\\dfrac13\\overrightarrow{AI}}$"
+          ],
+          "misconceptions": {
+            "b": "C'est la relation du centre de gravité, où les trois poids sont égaux ; ici le poids de $A$ est $4$.",
+            "c": "Tu as calculé $\\dfrac24$ : il faut diviser par la somme $4+2=6$.",
+            "d": "Le poids de $I$ est $1+1=2$, et non $1$.",
+            "e": "Tu as donné le poids $1$ à $I$ : c'est la somme des poids de $B$ et de $C$, soit $2$.",
+            "f": "Tu as inversé la fraction : $\\dfrac{2}{4+2}=\\dfrac13$."
+          },
+          "verify": "Rational(2,4+2) == Rational(1,3)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "b3-3-q3",
+          "capacites": [
+            "1bac.barycentre.c1",
+            "1bac.barycentre.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soient $A$, $B$, $C$, $D$ quatre points, $I$ le milieu de $[AC]$, $J$ le milieu de $[BD]$ et $G$ le barycentre de $\\{(A;1);(B;2);(C;1);(D;2)\\}$. Alors :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\overrightarrow{IG}=\\dfrac23\\overrightarrow{IJ}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\overrightarrow{IG}=\\dfrac12\\overrightarrow{IJ}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\overrightarrow{IG}=\\dfrac13\\overrightarrow{IJ}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\overrightarrow{IG}=\\dfrac43\\overrightarrow{IJ}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\overrightarrow{IG}=\\dfrac34\\overrightarrow{IJ}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\overrightarrow{IG}=2\\overrightarrow{IJ}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Regroupe $A$ avec $C$, puis $B$ avec $D$.",
+          "correction": [
+            "On a : $I$ est le barycentre de $\\{(A;1);(C;1)\\}$ et $J$ celui de $\\{(B;2);(D;2)\\}$.",
+            "Alors : $G$ est le barycentre de $\\{(I;2);(J;4)\\}$ $\\{$associativité$\\}$.",
+            "Alors : $\\overrightarrow{IG}=\\dfrac{4}{2+4}\\overrightarrow{IJ}$.",
+            "Donc : $\\boxed{\\overrightarrow{IG}=\\dfrac23\\overrightarrow{IJ}}$"
+          ],
+          "misconceptions": {
+            "b": "Les poids de $I$ et de $J$ sont différents : $1+1=2$ et $2+2=4$.",
+            "c": "Au numérateur on met le poids de $J$, pas celui de $I$.",
+            "d": "La somme des poids est $2+4=6$, et non $3$.",
+            "e": "Le poids de $I$ est $2$ et celui de $J$ est $4$ : la fraction est $\\dfrac46$.",
+            "f": "$2$ est le rapport des poids ; il faut diviser le poids de $J$ par la somme des poids."
+          },
+          "verify": "Rational(4,2+4) == Rational(2,3)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "b3-3-q4",
+          "capacites": [
+            "1bac.barycentre.c1",
+            "1bac.barycentre.c2",
+            "1bac.barycentre.c4"
+          ],
+          "difficulty": "hard",
+          "question": "Soient $ABC$ un triangle et $G$ le barycentre de $\\{(A;2);(B;-2);(C;1)\\}$. Quelle affirmation est vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(CG)\\parallel(AB)$ et $CG=2AB$"
+            },
+            {
+              "id": "b",
+              "text": "$G$ est sur la droite $(CH)$, où $H$ est le barycentre de $\\{(A;2);(B;-2)\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$G=C$, car les poids de $A$ et de $B$ s'annulent"
+            },
+            {
+              "id": "d",
+              "text": "$G$ n'existe pas, car $2+(-2)=0$"
+            },
+            {
+              "id": "e",
+              "text": "$G$ est sur la droite $(AB)$"
+            },
+            {
+              "id": "f",
+              "text": "$(CG)\\parallel(AB)$ et $CG=AB$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le barycentre partiel de $A$ et $B$ n'existe pas. Utilise la propriété caractéristique avec $M=C$.",
+          "correction": [
+            "On a : $2-2+1=1\\neq0$, alors $G$ existe.",
+            "Pour tout point $M$ : $2\\overrightarrow{MA}-2\\overrightarrow{MB}+\\overrightarrow{MC}=\\overrightarrow{MG}$.",
+            "Pour $M=C$ : $\\overrightarrow{CG}=2\\overrightarrow{CA}-2\\overrightarrow{CB}=2(\\overrightarrow{BC}+\\overrightarrow{CA})=2\\overrightarrow{BA}$.",
+            "Alors : $\\overrightarrow{CG}$ et $\\overrightarrow{BA}$ sont colinéaires, et $CG=2AB$.",
+            "Donc : $\\boxed{(CG)\\parallel(AB)\\ \\text{ et }\\ CG=2AB}$",
+            "Attention : l'associativité demande que le barycentre partiel existe."
+          ],
+          "misconceptions": {
+            "b": "Le point $H$ n'existe pas : $2+(-2)=0$. On ne peut pas utiliser l'associativité ici.",
+            "c": "$2\\overrightarrow{CA}-2\\overrightarrow{CB}=2\\overrightarrow{BA}$ n'est pas le vecteur nul : $G\\neq C$.",
+            "d": "C'est la somme des TROIS poids qui compte : $2-2+1=1\\neq0$.",
+            "e": "$\\overrightarrow{CG}=2\\overrightarrow{BA}$ : $G$ est sur la parallèle à $(AB)$ passant par $C$, et $C\\notin(AB)$.",
+            "f": "Tu as oublié le coefficient $2$ : $\\overrightarrow{CG}=2\\overrightarrow{BA}$."
+          },
+          "verify": "2-2 == 0 and 2-2+1 == 1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "b3-3-m1",
+          "capacites": [
+            "1bac.barycentre.c1",
+            "1bac.barycentre.c4"
+          ],
+          "title": "Méthode : utiliser l'associativité",
+          "statement": "Soient $ABC$ un triangle, $K$ le barycentre de $\\{(A;2);(B;1)\\}$ et $G$ le barycentre de $\\{(A;2);(B;1);(C;-6)\\}$. 1) Exprimer $\\overrightarrow{AK}$ en fonction de $\\overrightarrow{AB}$. 2) Montrer que $C$ est le milieu de $[KG]$.",
+          "method": [
+            "On regroupe deux points dont la somme des poids n'est pas nulle.",
+            "On remplace ces deux points par leur barycentre, avec la somme de leurs poids.",
+            "On simplifie les poids, puis on lit la position de $G$ sur la droite."
+          ],
+          "correction": [
+            "1) On a : $2+1=3\\neq0$.",
+            "Donc : $\\boxed{\\overrightarrow{AK}=\\dfrac13\\overrightarrow{AB}}$",
+            "2) On a : $2+1-6=-3\\neq0$, alors $G$ existe.",
+            "Alors : $G$ est le barycentre de $\\{(K;3);(C;-6)\\}$ $\\{$associativité$\\}$.",
+            "Alors : $G$ est le barycentre de $\\{(K;1);(C;-2)\\}$ $\\{$on divise par $3\\}$.",
+            "Alors : $\\overrightarrow{KG}=\\dfrac{-2}{1-2}\\overrightarrow{KC}=2\\overrightarrow{KC}$.",
+            "Donc : $\\boxed{C\\text{ est le milieu de }[KG]}$"
+          ],
+          "verify": "Rational(-2,1-2) == 2",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -149,8 +149,65 @@
       ]
     },
     {
-      "id": "suites-numeriques",
+      "id": "barycentre",
       "number": 4,
+      "mode": "entrainement",
+      "semestre": "s1",
+      "title": {
+        "fr": "Barycentre dans le plan",
+        "en": "Barycentre in the plane"
+      },
+      "lessons": [
+        {
+          "id": "partie-1-deux-points",
+          "number": 1,
+          "title": {
+            "fr": "Barycentre de deux points",
+            "en": "Barycentre of two points"
+          },
+          "file": "barycentre/partie-1-deux-points.json"
+        },
+        {
+          "id": "partie-2-reduction-ensembles",
+          "number": 2,
+          "title": {
+            "fr": "Réduire une somme vectorielle, ensembles de points",
+            "en": "Reducing a vector sum, sets of points"
+          },
+          "file": "barycentre/partie-2-reduction-ensembles.json"
+        },
+        {
+          "id": "partie-3-trois-quatre-points",
+          "number": 3,
+          "title": {
+            "fr": "Barycentre de trois et de quatre points",
+            "en": "Barycentre of three and four points"
+          },
+          "file": "barycentre/partie-3-trois-quatre-points.json"
+        },
+        {
+          "id": "partie-4-alignement-concours",
+          "number": 4,
+          "title": {
+            "fr": "Points alignés et droites concourantes",
+            "en": "Aligned points and concurrent lines"
+          },
+          "file": "barycentre/partie-4-alignement-concours.json"
+        },
+        {
+          "id": "partie-5-lieux-geometriques",
+          "number": 5,
+          "title": {
+            "fr": "Lieux géométriques et produit scalaire",
+            "en": "Loci and dot product"
+          },
+          "file": "barycentre/partie-5-lieux-geometriques.json"
+        }
+      ]
+    },
+    {
+      "id": "suites-numeriques",
+      "number": 5,
       "mode": "entrainement",
       "semestre": "s1",
       "title": {
@@ -207,7 +264,7 @@
     },
     {
       "id": "limites-fonction",
-      "number": 5,
+      "number": 6,
       "mode": "entrainement",
       "semestre": "s1",
       "locked": true,
@@ -274,7 +331,7 @@
     },
     {
       "id": "derivation-cours",
-      "number": 6,
+      "number": 7,
       "mode": "cours",
       "locked": true,
       "title": {
@@ -349,7 +406,7 @@
     },
     {
       "id": "derivation",
-      "number": 6,
+      "number": 7,
       "mode": "entrainement",
       "semestre": "s2",
       "title": {

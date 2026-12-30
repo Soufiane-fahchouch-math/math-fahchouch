@@ -1,0 +1,735 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-1-deux-points",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "barycentre",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 1,
+  "title": "Barycentre de deux points",
+  "summary": "Tu sais dire si un barycentre existe, trouver les poids à partir d'une égalité vectorielle, construire le barycentre de deux points, préciser sa position et calculer ses coordonnées.",
+  "capacites": [
+    "1bac.barycentre.c1",
+    "1bac.barycentre.c4",
+    "1bac.barycentre.c5"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "b1-1",
+      "number": 1,
+      "title": "Définition et existence",
+      "exercises": [
+        {
+          "id": "b1-1-q1",
+          "capacites": [
+            "1bac.barycentre.c4"
+          ],
+          "difficulty": "easy",
+          "question": "Soient $A$ et $B$ deux points distincts. Lequel de ces systèmes admet un barycentre ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\{(A;4);(B;-1)\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\{(A;3);(B;-3)\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\{(A;-\\sqrt{2});(B;\\sqrt{2})\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\{(A;\\dfrac12);(B;-0{,}5)\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\{(A;1-\\sqrt{3});(B;\\sqrt{3}-1)\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\{(A;-7);(B;7)\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le barycentre existe si et seulement si la somme des poids n'est pas nulle.",
+          "correction": [
+            "On a : $4+(-1)=3\\neq0$.",
+            "Or : le système $\\{(A;a);(B;b)\\}$ admet un barycentre quand $a+b\\neq0$.",
+            "Dans les autres systèmes, la somme des poids est nulle et $A\\neq B$ : il n'y a pas de barycentre.",
+            "Donc : $\\boxed{\\{(A;4);(B;-1)\\}\\text{ admet un barycentre}}$"
+          ],
+          "misconceptions": {
+            "b": "La somme des poids est $3+(-3)=0$ : ce système n'a pas de barycentre.",
+            "c": "La somme des poids est $-\\sqrt{2}+\\sqrt{2}=0$ : ce système n'a pas de barycentre.",
+            "d": "$\\dfrac12=0{,}5$, donc la somme des poids est nulle.",
+            "e": "$\\sqrt{3}-1$ est l'opposé de $1-\\sqrt{3}$ : la somme des poids est nulle.",
+            "f": "La somme des poids est $-7+7=0$ : ce système n'a pas de barycentre."
+          },
+          "verify": "4-1 != 0 and (1-sqrt(3))+(sqrt(3)-1) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "b1-1-q2",
+          "capacites": [
+            "1bac.barycentre.c1",
+            "1bac.barycentre.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soient $A$ et $B$ deux points distincts et $G$ le point tel que $3\\overrightarrow{GA}=2\\overrightarrow{AB}$. Alors $G$ est le barycentre de :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\{(A;5);(B;-2)\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\{(A;3);(B;-2)\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\{(A;5);(B;2)\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\{(A;1);(B;-2)\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\{(A;-2);(B;5)\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\{(A;2);(B;3)\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris l'égalité sous la forme $a\\overrightarrow{GA}+b\\overrightarrow{GB}=\\vec{0}$, en utilisant $\\overrightarrow{AB}=\\overrightarrow{AG}+\\overrightarrow{GB}$.",
+          "correction": [
+            "On a : $3\\overrightarrow{GA}=2\\overrightarrow{AB}\\iff3\\overrightarrow{GA}=2(\\overrightarrow{AG}+\\overrightarrow{GB})$",
+            "$\\iff3\\overrightarrow{GA}=-2\\overrightarrow{GA}+2\\overrightarrow{GB}$",
+            "$\\iff5\\overrightarrow{GA}-2\\overrightarrow{GB}=\\vec{0}$",
+            "Or : $5+(-2)=3\\neq0$.",
+            "Donc : $\\boxed{G\\text{ est le barycentre de }\\{(A;5);(B;-2)\\}}$"
+          ],
+          "misconceptions": {
+            "b": "$\\overrightarrow{AB}$ n'est pas $\\overrightarrow{GB}$ : il faut d'abord écrire $\\overrightarrow{AB}=\\overrightarrow{AG}+\\overrightarrow{GB}$.",
+            "c": "Erreur de signe : on obtient $5\\overrightarrow{GA}-2\\overrightarrow{GB}=\\vec{0}$, donc le poids de $B$ est $-2$.",
+            "d": "Tu as écrit $\\overrightarrow{AB}=\\overrightarrow{GA}+\\overrightarrow{GB}$ ; la relation de Chasles donne $\\overrightarrow{AB}=\\overrightarrow{AG}+\\overrightarrow{GB}=-\\overrightarrow{GA}+\\overrightarrow{GB}$.",
+            "e": "Tu as échangé les poids de $A$ et de $B$.",
+            "f": "Les poids ne se lisent pas directement sur $3\\overrightarrow{GA}=2\\overrightarrow{AB}$ : on doit arriver à la forme $a\\overrightarrow{GA}+b\\overrightarrow{GB}=\\vec{0}$."
+          },
+          "verify": "Rational(-2,5-2) == -Rational(2,3)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "b1-1-q3",
+          "capacites": [
+            "1bac.barycentre.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $m\\in\\mathbb{R}$. Pour quelles valeurs de $m$ le système $\\{(A;m^{2});(B;2m-3)\\}$ admet-il un barycentre ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m\\in\\mathbb{R}\\setminus\\{-3;1\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$m\\in\\mathbb{R}\\setminus\\{-1;3\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$m\\in\\mathbb{R}\\setminus\\{1\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$m\\in\\{-3;1\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$m\\in\\mathbb{R}\\setminus\\left\\{0;\\dfrac32\\right\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$m\\in\\mathbb{R}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris la condition sur la somme des poids, puis résous une équation du second degré.",
+          "correction": [
+            "Le barycentre existe $\\iff m^{2}+2m-3\\neq0$.",
+            "On a : $m^{2}+2m-3=(m-1)(m+3)$.",
+            "Alors : $m^{2}+2m-3=0\\iff m=1\\text{ ou }m=-3$.",
+            "Donc : $\\boxed{m\\in\\mathbb{R}\\setminus\\{-3;1\\}}$"
+          ],
+          "misconceptions": {
+            "b": "Erreur de signe : $m^{2}+2m-3=(m-1)(m+3)$, qui s'annule pour $m=1$ et $m=-3$.",
+            "c": "L'équation $m^{2}+2m-3=0$ a deux solutions : tu as oublié $m=-3$.",
+            "d": "Ce sont justement les valeurs à enlever : pour elles, la somme des poids est nulle.",
+            "e": "Un poids peut être nul : c'est la SOMME des poids qui ne doit pas être nulle.",
+            "f": "Pour $m=1$, les poids sont $1$ et $-1$ : leur somme est nulle."
+          },
+          "verify": "solve(x**2+2*x-3, x) == [-3, 1]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "b1-1-q4",
+          "capacites": [
+            "1bac.barycentre.c4",
+            "1bac.barycentre.c5"
+          ],
+          "difficulty": "hard",
+          "question": "Soient $A$ et $B$ deux points distincts et $m\\in\\mathbb{R}$. Pour quelles valeurs de $m$ le barycentre de $\\{(A;m^{2}-4);(B;m-2)\\}$ existe-t-il et est-il le milieu de $[AB]$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m=-1$"
+            },
+            {
+              "id": "b",
+              "text": "$m\\in\\{-1;2\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$m=2$"
+            },
+            {
+              "id": "d",
+              "text": "$m\\in\\{-3;2\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$m=-2$"
+            },
+            {
+              "id": "f",
+              "text": "$m=-3$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le milieu correspond à deux poids égaux. Mais vérifie l'existence du barycentre pour chaque valeur trouvée.",
+          "correction": [
+            "Le barycentre est le milieu de $[AB]$ $\\iff$ les poids sont égaux et leur somme n'est pas nulle.",
+            "On a : $m^{2}-4=m-2\\iff m^{2}-m-2=0$",
+            "$\\iff m=2\\text{ ou }m=-1$.",
+            "Pour $m=2$ : les poids sont $0$ et $0$, leur somme est nulle. Cette valeur est rejetée.",
+            "Pour $m=-1$ : les poids sont $-3$ et $-3$, leur somme est $-6\\neq0$.",
+            "Donc : $\\boxed{m=-1}$"
+          ],
+          "misconceptions": {
+            "b": "Pour $m=2$ les deux poids sont égaux, mais ils sont nuls : le barycentre n'existe pas.",
+            "c": "Pour $m=2$ les poids sont $0$ et $0$ : leur somme est nulle et il n'y a pas de barycentre.",
+            "d": "Tu as résolu $a+b=0$ : ce sont les valeurs pour lesquelles le barycentre n'existe pas.",
+            "e": "Pour $m=-2$ le poids de $A$ est nul et celui de $B$ est $-4$ : le barycentre est $B$, pas le milieu.",
+            "f": "Pour $m=-3$ les poids sont $5$ et $-5$ : ils sont opposés, pas égaux, et le barycentre n'existe pas."
+          },
+          "verify": "solve(x**2-4-(x-2), x) == [-1, 2] and 2**2-4+2-2 == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b1-2",
+      "number": 2,
+      "title": "Construction et position",
+      "exercises": [
+        {
+          "id": "b1-2-q1",
+          "capacites": [
+            "1bac.barycentre.c4"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $G$ le barycentre de $\\{(A;1);(B;4)\\}$. Alors :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\overrightarrow{AG}=\\dfrac45\\overrightarrow{AB}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\overrightarrow{AG}=\\dfrac15\\overrightarrow{AB}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\overrightarrow{AG}=4\\overrightarrow{AB}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\overrightarrow{AG}=\\dfrac14\\overrightarrow{AB}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\overrightarrow{AG}=-\\dfrac45\\overrightarrow{AB}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\overrightarrow{AG}=\\dfrac54\\overrightarrow{AB}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Utilise $\\overrightarrow{AG}=\\dfrac{b}{a+b}\\overrightarrow{AB}$, où $b$ est le poids de $B$.",
+          "correction": [
+            "On a : $1+4=5\\neq0$, alors $G$ existe.",
+            "Alors : $\\overrightarrow{AG}=\\dfrac{b}{a+b}\\overrightarrow{AB}=\\dfrac{4}{1+4}\\overrightarrow{AB}$.",
+            "Donc : $\\boxed{\\overrightarrow{AG}=\\dfrac45\\overrightarrow{AB}}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as pris le poids de $A$ au numérateur : dans $\\overrightarrow{AG}=\\dfrac{b}{a+b}\\overrightarrow{AB}$, c'est le poids de $B$.",
+            "c": "Tu as oublié de diviser par la somme des poids.",
+            "d": "Le dénominateur est la somme $1+4=5$, et le numérateur est le poids de $B$.",
+            "e": "Les deux poids sont positifs, donc $\\dfrac{b}{a+b}$ est positif.",
+            "f": "Tu as inversé la fraction : c'est $\\dfrac{b}{a+b}=\\dfrac45$."
+          },
+          "verify": "Rational(4,1+4) == Rational(4,5)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "b1-2-q2",
+          "capacites": [
+            "1bac.barycentre.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soient $A$ et $B$ tels que $AB=6$ et $G$ le barycentre de $\\{(A;-2);(B;5)\\}$. Où se trouve $G$ sur la droite $(AB)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Hors de $[AB]$, du côté de $B$, avec $BG=4$"
+            },
+            {
+              "id": "b",
+              "text": "Hors de $[AB]$, du côté de $B$, avec $BG=10$"
+            },
+            {
+              "id": "c",
+              "text": "Hors de $[AB]$, du côté de $A$, avec $AG=4$"
+            },
+            {
+              "id": "d",
+              "text": "Hors de $[AB]$, du côté de $A$, avec $AG=10$"
+            },
+            {
+              "id": "e",
+              "text": "Dans $[AB]$, avec $AG=\\dfrac{30}{7}$"
+            },
+            {
+              "id": "f",
+              "text": "Dans $[AB]$, avec $BG=4$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $\\overrightarrow{AG}$ en fonction de $\\overrightarrow{AB}$ et compare le coefficient à $1$.",
+          "correction": [
+            "On a : $-2+5=3\\neq0$, alors $\\overrightarrow{AG}=\\dfrac53\\overrightarrow{AB}$.",
+            "Alors : $AG=\\dfrac53\\times6=10$, et $G$ est sur la demi-droite $[AB)$.",
+            "Or : $\\dfrac53>1$, alors $G$ est après $B$, et $BG=10-6=4$.",
+            "Donc : $\\boxed{G\\notin[AB],\\ G\\text{ est du côté de }B\\text{ et }BG=4}$"
+          ],
+          "misconceptions": {
+            "b": "$10$ est la distance $AG$ ; on a $BG=AG-AB=10-6=4$.",
+            "c": "$\\dfrac{b}{a+b}=\\dfrac53$ est positif : $G$ est du même côté que $B$ par rapport à $A$.",
+            "d": "La distance $AG=10$ est juste, mais $\\overrightarrow{AG}=\\dfrac53\\overrightarrow{AB}$ va de $A$ vers $B$.",
+            "e": "Tu as oublié le signe de $-2$ : la somme des poids est $3$, pas $7$.",
+            "f": "Les poids sont de signes contraires, donc $G$ n'est pas dans $[AB]$."
+          },
+          "verify": "Rational(5,3)*6 == 10",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "b1-2-q3",
+          "capacites": [
+            "1bac.barycentre.c1",
+            "1bac.barycentre.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $K$ le point tel que $\\overrightarrow{BK}=\\dfrac34\\overrightarrow{BA}$. Alors $K$ est le barycentre de :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\{(A;3);(B;1)\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\{(A;1);(B;3)\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\{(A;3);(B;4)\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\{(A;4);(B;3)\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\{(A;3);(B;-1)\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\{(A;-3);(B;4)\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "En partant de $B$, la formule devient $\\overrightarrow{BK}=\\dfrac{a}{a+b}\\overrightarrow{BA}$, où $a$ est le poids de $A$.",
+          "correction": [
+            "On a : $\\overrightarrow{BK}=\\dfrac{a}{a+b}\\overrightarrow{BA}$ pour le barycentre de $\\{(A;a);(B;b)\\}$.",
+            "On cherche $a$ et $b$ tels que $\\dfrac{a}{a+b}=\\dfrac34$ : on prend $a=3$ et $a+b=4$, alors $b=1$.",
+            "Vérification : $4\\overrightarrow{BK}=3\\overrightarrow{BA}\\iff4\\overrightarrow{BK}=3\\overrightarrow{BK}+3\\overrightarrow{KA}$, c'est-à-dire $3\\overrightarrow{KA}+\\overrightarrow{KB}=\\vec{0}$.",
+            "Donc : $\\boxed{K\\text{ est le barycentre de }\\{(A;3);(B;1)\\}}$"
+          ],
+          "misconceptions": {
+            "b": "Avec ces poids, $\\overrightarrow{AK}=\\dfrac34\\overrightarrow{AB}$. Ici le vecteur part de $B$ : le numérateur est le poids de $A$.",
+            "c": "$4$ est la somme des poids, pas le poids de $B$ : le poids de $B$ est $4-3=1$.",
+            "d": "$4$ est la somme des poids : elle vient du dénominateur, ce n'est pas le poids de $A$.",
+            "e": "La somme des poids serait $2$ et on aurait $\\overrightarrow{BK}=\\dfrac32\\overrightarrow{BA}$.",
+            "f": "La somme des poids serait $1$ et on aurait $\\overrightarrow{BK}=-3\\overrightarrow{BA}$."
+          },
+          "verify": "Rational(3,3+1) == Rational(3,4)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "b1-2-q4",
+          "capacites": [
+            "1bac.barycentre.c4",
+            "1bac.barycentre.c5"
+          ],
+          "difficulty": "hard",
+          "question": "Soient $A$ et $B$ deux points distincts et $G_m$ le barycentre de $\\{(A;m-1);(B;4-m)\\}$. Pour quelles valeurs de $m$ le point $G_m$ est-il sur le segment $[AB]$ et plus proche de $B$ que de $A$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m\\in\\left[1;\\dfrac52\\right[$"
+            },
+            {
+              "id": "b",
+              "text": "$m\\in[1;4]$"
+            },
+            {
+              "id": "c",
+              "text": "$m\\in\\left]\\dfrac52;4\\right]$"
+            },
+            {
+              "id": "d",
+              "text": "$m\\in\\left]-\\infty;\\dfrac52\\right[$"
+            },
+            {
+              "id": "e",
+              "text": "$m\\in\\left[1;\\dfrac52\\right]$"
+            },
+            {
+              "id": "f",
+              "text": "$m\\in\\left]1;\\dfrac52\\right[$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Deux conditions : les poids ont le même signe (l'un peut être nul), et le poids de $B$ est le plus grand. Étudie les valeurs limites.",
+          "correction": [
+            "On a : $(m-1)+(4-m)=3\\neq0$, alors $G_m$ existe et $\\overrightarrow{AG_m}=\\dfrac{4-m}{3}\\overrightarrow{AB}$.",
+            "$G_m\\in[AB]\\iff0\\leq\\dfrac{4-m}{3}\\leq1\\iff1\\leq m\\leq4$.",
+            "$G_m$ est plus proche de $B$ que de $A$ sur $[AB]$ $\\iff\\dfrac{4-m}{3}>\\dfrac12\\iff m<\\dfrac52$.",
+            "Donc : $\\boxed{m\\in\\left[1;\\dfrac52\\right[}$"
+          ],
+          "misconceptions": {
+            "b": "C'est la condition pour $G_m\\in[AB]$ ; il faut encore que $G_m$ soit plus proche de $B$.",
+            "c": "Tu as inversé : $G$ est plus proche du point qui a le plus grand poids, donc il faut $4-m>m-1$.",
+            "d": "Pour $m<1$ les poids sont de signes contraires : $G_m$ est plus proche de $B$, mais hors du segment.",
+            "e": "Pour $m=\\dfrac52$ les poids sont égaux : $G_m$ est le milieu, à égale distance de $A$ et de $B$.",
+            "f": "Pour $m=1$ le poids de $A$ est nul et $G_1=B$ : ce point est sur $[AB]$ et plus proche de $B$, donc $m=1$ convient."
+          },
+          "verify": "solve(Rational(1,3)*(4-x)-Rational(1,2), x) == [Rational(5,2)]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "b1-2-m1",
+          "capacites": [
+            "1bac.barycentre.c4"
+          ],
+          "title": "Méthode : construire le barycentre de deux points",
+          "statement": "Soient $A$ et $B$ deux points tels que $AB=6$ cm et $G$ le barycentre de $\\{(A;-1);(B;4)\\}$. 1) Justifier que $G$ existe. 2) Exprimer $\\overrightarrow{AG}$ en fonction de $\\overrightarrow{AB}$. 3) Préciser la position de $G$ et calculer $BG$.",
+          "method": [
+            "Existence : on vérifie que la somme des poids n'est pas nulle.",
+            "Construction : $\\overrightarrow{AG}=\\dfrac{b}{a+b}\\overrightarrow{AB}$, où $b$ est le poids de $B$.",
+            "Position : si $0\\leq\\dfrac{b}{a+b}\\leq1$, $G$ est dans $[AB]$ ; si ce nombre est plus grand que $1$, $G$ est après $B$ ; s'il est négatif, $G$ est avant $A$."
+          ],
+          "correction": [
+            "1) On a : $-1+4=3\\neq0$.",
+            "Donc : $G$ existe.",
+            "2) On a : $\\overrightarrow{AG}=\\dfrac{4}{-1+4}\\overrightarrow{AB}$.",
+            "Donc : $\\boxed{\\overrightarrow{AG}=\\dfrac43\\overrightarrow{AB}}$",
+            "3) On a : $\\dfrac43>1$, alors $G$ est sur la droite $(AB)$, après $B$.",
+            "On a : $AG=\\dfrac43\\times6=8$, alors $BG=8-6=2$.",
+            "Donc : $\\boxed{G\\notin[AB],\\ AG=8\\text{ cm et }BG=2\\text{ cm}}$"
+          ],
+          "verify": "Rational(4,3)*6 == 8",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b1-3",
+      "number": 3,
+      "title": "Homogénéité et coordonnées",
+      "exercises": [
+        {
+          "id": "b1-3-q1",
+          "capacites": [
+            "1bac.barycentre.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Le barycentre de $\\{(A;-12);(B;18)\\}$ est aussi le barycentre de :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\{(A;-2);(B;3)\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\{(A;2);(B;3)\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\{(A;3);(B;-2)\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\{(A;-6);(B;12)\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\{(A;-11);(B;19)\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\{(A;-12);(B;9)\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "On peut diviser tous les poids par un même nombre non nul.",
+          "correction": [
+            "On a : $-12+18=6\\neq0$.",
+            "On divise les deux poids par $6$ : $\\dfrac{-12}{6}=-2$ et $\\dfrac{18}{6}=3$.",
+            "Donc : $\\boxed{\\text{c'est aussi le barycentre de }\\{(A;-2);(B;3)\\}}$"
+          ],
+          "misconceptions": {
+            "b": "Il faut diviser les deux poids par le même nombre : tu as perdu le signe de $-12$.",
+            "c": "Tu as échangé les poids de $A$ et de $B$.",
+            "d": "Tu as ajouté $6$ au poids de $A$ et enlevé $6$ à celui de $B$ : l'homogénéité permet de multiplier ou de diviser, pas d'ajouter.",
+            "e": "Tu as ajouté $1$ aux deux poids : cela change le barycentre.",
+            "f": "Tu as divisé seulement le poids de $B$ : il faut diviser les deux."
+          },
+          "verify": "Rational(18,6) == Rational(3,1)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "b1-3-q2",
+          "capacites": [
+            "1bac.barycentre.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Dans un repère, on donne $A(-1;4)$ et $B(3;-2)$. Quelles sont les coordonnées du barycentre $G$ de $\\{(A;3);(B;-1)\\}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$G(-3;7)$"
+            },
+            {
+              "id": "b",
+              "text": "$G(0;5)$"
+            },
+            {
+              "id": "c",
+              "text": "$G(-6;14)$"
+            },
+            {
+              "id": "d",
+              "text": "$G\\left(-\\dfrac32;\\dfrac72\\right)$"
+            },
+            {
+              "id": "e",
+              "text": "$G(5;-5)$"
+            },
+            {
+              "id": "f",
+              "text": "$G(3;-7)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$x_G=\\dfrac{ax_A+bx_B}{a+b}$ et $y_G=\\dfrac{ay_A+by_B}{a+b}$. Attention au signe de $b=-1$.",
+          "correction": [
+            "On a : $3+(-1)=2\\neq0$.",
+            "Alors : $x_G=\\dfrac{3\\times(-1)+(-1)\\times3}{2}=\\dfrac{-6}{2}=-3$.",
+            "Alors : $y_G=\\dfrac{3\\times4+(-1)\\times(-2)}{2}=\\dfrac{14}{2}=7$.",
+            "Donc : $\\boxed{G(-3;7)}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as oublié le signe du poids $-1$ : $x_G=\\dfrac{3\\times(-1)+(-1)\\times3}{2}$.",
+            "c": "Tu as oublié de diviser par la somme des poids, qui vaut $2$.",
+            "d": "Tu as divisé par $4$ : la somme des poids est $3+(-1)=2$.",
+            "e": "Tu as échangé les poids : $3$ est le poids de $A$.",
+            "f": "Erreur de signe : la somme des poids est $2$, elle est positive."
+          },
+          "verify": "Rational(3*(-1)-3,2) == -3 and Rational(3*4+2,2) == 7",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "b1-3-q3",
+          "capacites": [
+            "1bac.barycentre.c4",
+            "1bac.barycentre.c5"
+          ],
+          "difficulty": "medium",
+          "question": "Dans un repère, on donne $A(2;1)$ et $G(4;-1)$. Quelles sont les coordonnées du point $B$ tel que $G$ soit le barycentre de $\\{(A;1);(B;2)\\}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$B(5;-2)$"
+            },
+            {
+              "id": "b",
+              "text": "$B\\left(\\dfrac{10}{3};-\\dfrac13\\right)$"
+            },
+            {
+              "id": "c",
+              "text": "$B(10;-4)$"
+            },
+            {
+              "id": "d",
+              "text": "$B(7;-1)$"
+            },
+            {
+              "id": "e",
+              "text": "$B(6;-3)$"
+            },
+            {
+              "id": "f",
+              "text": "$B(8;-5)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $x_G=\\dfrac{x_A+2x_B}{3}$ et résous l'équation d'inconnue $x_B$. Même chose pour $y_B$.",
+          "correction": [
+            "On a : $4=\\dfrac{2+2x_B}{3}\\iff2x_B=10$",
+            "$\\iff x_B=5$.",
+            "On a : $-1=\\dfrac{1+2y_B}{3}\\iff2y_B=-4$",
+            "$\\iff y_B=-2$.",
+            "Donc : $\\boxed{B(5;-2)}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as calculé le barycentre de $\\{(A;1);(G;2)\\}$ : ici $G$ est connu et c'est $B$ qu'on cherche.",
+            "c": "Tu as trouvé $2x_B=10$ et $2y_B=-4$, mais oublié de diviser par $2$.",
+            "d": "Erreur de signe : $2x_B=3x_G-x_A$, et non $3x_G+x_A$.",
+            "e": "Tu as fait comme si $G$ était le milieu de $[AB]$, mais les poids sont différents.",
+            "f": "Tu as échangé les poids : tu as utilisé $\\{(A;2);(B;1)\\}$."
+          },
+          "verify": "Rational(2+2*5,3) == 4 and Rational(1+2*(-2),3) == -1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "b1-3-q4",
+          "capacites": [
+            "1bac.barycentre.c1",
+            "1bac.barycentre.c4",
+            "1bac.barycentre.c5"
+          ],
+          "difficulty": "hard",
+          "question": "Dans un repère, on donne $A(-1;2)$ et $B(3;6)$. La droite $(AB)$ coupe l'axe des abscisses en $P$. De quel système $P$ est-il le barycentre ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\{(A;3);(B;-1)\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\{(A;3);(B;1)\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\{(A;-1);(B;3)\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\{(A;2);(B;-1)\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\{(A;1);(B;3)\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\{(A;-1);(B;2)\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$P$ est sur l'axe des abscisses : son ordonnée est nulle. Écris cette condition avec les poids $a$ et $b$.",
+          "correction": [
+            "$P$ est sur $(AB)$, alors $P$ est le barycentre d'un système $\\{(A;a);(B;b)\\}$ avec $a+b\\neq0$.",
+            "$P$ est sur l'axe des abscisses : $y_P=0\\iff\\dfrac{2a+6b}{a+b}=0\\iff a=-3b$.",
+            "On prend $b=-1$, alors $a=3$ et $a+b=2\\neq0$.",
+            "Vérification : $x_P=\\dfrac{3\\times(-1)+(-1)\\times3}{2}=-3$ et $y_P=\\dfrac{3\\times2-6}{2}=0$.",
+            "Donc : $\\boxed{P\\text{ est le barycentre de }\\{(A;3);(B;-1)\\}}$"
+          ],
+          "misconceptions": {
+            "b": "L'abscisse serait $\\dfrac{-3+3}{4}=0$ : c'est le point où $(AB)$ coupe l'axe des ordonnées.",
+            "c": "Tu as échangé les poids : l'ordonnée serait $\\dfrac{-2+18}{2}=8\\neq0$.",
+            "d": "De $\\overrightarrow{AP}=-\\dfrac12\\overrightarrow{AB}$ on ne lit pas directement les poids : $\\dfrac{b}{a+b}=-\\dfrac12$ avec $b=-1$ donne $a+b=2$, donc $a=3$.",
+            "e": "Les ordonnées $2$ et $6$ sont positives : avec deux poids positifs, l'ordonnée de $P$ ne peut pas être nulle.",
+            "f": "Avec ces poids, $\\overrightarrow{AP}=2\\overrightarrow{AB}$ et l'ordonnée serait $-2+12=10\\neq0$."
+          },
+          "verify": "Rational(3*2-6,2) == 0 and Rational(3*(-1)-3,2) == -3",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

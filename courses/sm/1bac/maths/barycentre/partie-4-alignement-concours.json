@@ -1,0 +1,542 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-4-alignement-concours",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "barycentre",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 4,
+  "title": "Points alignés et droites concourantes",
+  "summary": "Tu sais montrer avec le barycentre que trois points sont alignés et que trois droites sont concourantes, en choisissant les bons poids.",
+  "capacites": [
+    "1bac.barycentre.c1",
+    "1bac.barycentre.c2",
+    "1bac.barycentre.c3",
+    "1bac.barycentre.c5"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "b4-1",
+      "number": 1,
+      "title": "Points alignés",
+      "exercises": [
+        {
+          "id": "b4-1-q1",
+          "capacites": [
+            "1bac.barycentre.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Soient $ABC$ un triangle, $H$ le barycentre de $\\{(B;3);(C;4)\\}$ et $G$ le barycentre de $\\{(A;2);(B;3);(C;4)\\}$. Quels points sont toujours alignés ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$A$, $G$ et $H$"
+            },
+            {
+              "id": "b",
+              "text": "$B$, $G$ et $H$"
+            },
+            {
+              "id": "c",
+              "text": "$C$, $G$ et $H$"
+            },
+            {
+              "id": "d",
+              "text": "$A$, $B$ et $G$"
+            },
+            {
+              "id": "e",
+              "text": "$A$, $C$ et $H$"
+            },
+            {
+              "id": "f",
+              "text": "$B$, $C$ et $G$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Utilise l'associativité : remplace $B$ et $C$ par $H$.",
+          "correction": [
+            "On a : $3+4=7\\neq0$, alors $G$ est le barycentre de $\\{(A;2);(H;7)\\}$ $\\{$associativité$\\}$.",
+            "Or : le barycentre de deux points est sur la droite qui passe par ces deux points.",
+            "Donc : $\\boxed{A,\\ G\\text{ et }H\\text{ sont alignés}}$"
+          ],
+          "misconceptions": {
+            "b": "$G$ est le barycentre de $A$ et de $H$ : il est sur $(AH)$, pas sur $(BH)=(BC)$.",
+            "c": "$(CH)$ est la droite $(BC)$, et $G$ n'est pas sur $(BC)$ car le poids de $A$ n'est pas nul.",
+            "d": "$G$ serait sur $(AB)$ si le poids de $C$ était nul ; ici il vaut $4$.",
+            "e": "$H$ est sur $(BC)$ et $H\\neq C$ : il n'est pas sur $(AC)$.",
+            "f": "$G$ serait sur $(BC)$ si le poids de $A$ était nul ; ici il vaut $2$."
+          },
+          "verify": "3+4 == 7",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "b4-1-q2",
+          "capacites": [
+            "1bac.barycentre.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soient $ABC$ un triangle, $I$ le barycentre de $\\{(A;1);(B;2)\\}$, $J$ celui de $\\{(B;2);(C;5)\\}$ et $G$ celui de $\\{(A;1);(B;2);(C;5)\\}$. À quelles droites $G$ appartient-il ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(CI)$ et $(AJ)$"
+            },
+            {
+              "id": "b",
+              "text": "$(AI)$ et $(CJ)$"
+            },
+            {
+              "id": "c",
+              "text": "$(BI)$ et $(BJ)$"
+            },
+            {
+              "id": "d",
+              "text": "$(IJ)$ seulement"
+            },
+            {
+              "id": "e",
+              "text": "$(CI)$ seulement"
+            },
+            {
+              "id": "f",
+              "text": "$(AJ)$ et $(BI)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Regroupe d'abord $A$ et $B$, puis recommence en regroupant $B$ et $C$.",
+          "correction": [
+            "On regroupe $A$ et $B$ : $G$ est le barycentre de $\\{(I;3);(C;5)\\}$, alors $G\\in(CI)$.",
+            "On regroupe $B$ et $C$ : $G$ est le barycentre de $\\{(A;1);(J;7)\\}$, alors $G\\in(AJ)$.",
+            "Donc : $\\boxed{G\\in(CI)\\ \\text{ et }\\ G\\in(AJ)}$"
+          ],
+          "misconceptions": {
+            "b": "$(AI)=(AB)$ et $(CJ)=(BC)$ : $G$ n'est sur aucun côté, car aucun poids n'est nul.",
+            "c": "$(BI)=(AB)$ et $(BJ)=(BC)$ : $G$ n'est sur aucun côté du triangle.",
+            "d": "$I$ et $J$ utilisent tous les deux le point $B$ : on ne peut pas remplacer $A,B,C$ par $I$ et $J$ avec ces poids.",
+            "e": "On peut aussi regrouper $B$ et $C$ : $G$ est le barycentre de $\\{(A;1);(J;7)\\}$, donc $G\\in(AJ)$.",
+            "f": "$G\\in(AJ)$ est juste, mais $(BI)=(AB)$ ne contient pas $G$."
+          },
+          "verify": "1+2 == 3 and 2+5 == 7",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "b4-1-q3",
+          "capacites": [
+            "1bac.barycentre.c1",
+            "1bac.barycentre.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $ABC$ un triangle. On donne deux points $I$ et $J$ tels que, pour tout point $M$ : $\\overrightarrow{MA}+2\\overrightarrow{MB}=3\\overrightarrow{MI}$ et $\\overrightarrow{MA}-3\\overrightarrow{MC}=-2\\overrightarrow{MJ}$. Quel point $K$ de la droite $(BC)$ est aligné avec $I$ et $J$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Le barycentre de $\\{(B;2);(C;3)\\}$"
+            },
+            {
+              "id": "b",
+              "text": "Le barycentre de $\\{(B;2);(C;-3)\\}$"
+            },
+            {
+              "id": "c",
+              "text": "Le barycentre de $\\{(B;3);(C;2)\\}$"
+            },
+            {
+              "id": "d",
+              "text": "Le milieu de $[BC]$"
+            },
+            {
+              "id": "e",
+              "text": "Le barycentre de $\\{(B;-2);(C;3)\\}$"
+            },
+            {
+              "id": "f",
+              "text": "Le barycentre de $\\{(B;1);(C;3)\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Fais disparaître $\\overrightarrow{MA}$ en soustrayant les deux égalités, puis lis le résultat des deux côtés.",
+          "correction": [
+            "Soit $M$ un point du plan. On soustrait : $2\\overrightarrow{MB}+3\\overrightarrow{MC}=3\\overrightarrow{MI}+2\\overrightarrow{MJ}$.",
+            "On pose : $K$ le barycentre de $\\{(B;2);(C;3)\\}$. Alors : $5\\overrightarrow{MK}=3\\overrightarrow{MI}+2\\overrightarrow{MJ}$.",
+            "Pour $M=K$ : $3\\overrightarrow{KI}+2\\overrightarrow{KJ}=\\vec{0}$, alors $K$ est aussi le barycentre de $\\{(I;3);(J;2)\\}$.",
+            "Alors : $K\\in(BC)$ et $K\\in(IJ)$.",
+            "Donc : $\\boxed{K\\text{ est le barycentre de }\\{(B;2);(C;3)\\}}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as additionné les deux égalités : $\\overrightarrow{MA}$ ne disparaît pas. Il faut les soustraire, et $-(-3\\overrightarrow{MC})=+3\\overrightarrow{MC}$.",
+            "c": "Les poids $3$ et $2$ sont ceux de $I$ et de $J$ ; pour $B$ et $C$ on trouve $2$ et $3$.",
+            "d": "Après soustraction les coefficients de $\\overrightarrow{MB}$ et $\\overrightarrow{MC}$ sont $2$ et $3$ : ils ne sont pas égaux.",
+            "e": "Erreur de signe : $2\\overrightarrow{MB}$ garde le signe $+$ dans la soustraction.",
+            "f": "Le coefficient de $\\overrightarrow{MB}$ est $2$, pas $1$."
+          },
+          "verify": "2+3 == 3+2",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "b4-1-q4",
+          "capacites": [
+            "1bac.barycentre.c2",
+            "1bac.barycentre.c5"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $ABC$ un triangle. On note $I$ le barycentre de $\\{(A;1);(B;2)\\}$, $J$ celui de $\\{(B;3);(C;1)\\}$ et, pour $m\\neq-1$, $K$ celui de $\\{(A;1);(C;m)\\}$. Pour quelle valeur de $m$ les points $I$, $J$ et $K$ sont-ils alignés ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m=-\\dfrac23$"
+            },
+            {
+              "id": "b",
+              "text": "$m=\\dfrac23$"
+            },
+            {
+              "id": "c",
+              "text": "$m=-\\dfrac32$"
+            },
+            {
+              "id": "d",
+              "text": "$m=-2$"
+            },
+            {
+              "id": "e",
+              "text": "$m=\\dfrac32$"
+            },
+            {
+              "id": "f",
+              "text": "$m=2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris les égalités pour $I$ et $J$ avec un point $M$ quelconque, puis donne à $B$ le même coefficient dans les deux.",
+          "correction": [
+            "Soit $M$ un point du plan. On a : $\\overrightarrow{MA}+2\\overrightarrow{MB}=3\\overrightarrow{MI}$ et $3\\overrightarrow{MB}+\\overrightarrow{MC}=4\\overrightarrow{MJ}$.",
+            "On multiplie par $3$ et par $2$ : $3\\overrightarrow{MA}+6\\overrightarrow{MB}=9\\overrightarrow{MI}$ et $6\\overrightarrow{MB}+2\\overrightarrow{MC}=8\\overrightarrow{MJ}$.",
+            "On soustrait : $3\\overrightarrow{MA}-2\\overrightarrow{MC}=9\\overrightarrow{MI}-8\\overrightarrow{MJ}$.",
+            "Alors : le barycentre de $\\{(A;3);(C;-2)\\}$ est aussi celui de $\\{(I;9);(J;-8)\\}$. C'est le point commun à $(AC)$ et $(IJ)$.",
+            "Or : $K$ est le barycentre de $\\{(A;1);(C;m)\\}$, c'est-à-dire de $\\{(A;3);(C;3m)\\}$.",
+            "Alors : $I$, $J$, $K$ sont alignés $\\iff3m=-2$.",
+            "Donc : $\\boxed{m=-\\dfrac23}$"
+          ],
+          "misconceptions": {
+            "b": "Erreur de signe : pour éliminer $B$ on soustrait, donc les coefficients de $A$ et de $C$ sont de signes contraires.",
+            "c": "Tu as inversé les poids de $A$ et de $C$ : on obtient $\\{(A;3);(C;-2)\\}$, donc $m=\\dfrac{-2}{3}$.",
+            "d": "$-2$ est le poids de $C$ quand celui de $A$ est $3$ : il faut diviser par $3$ pour avoir le poids $1$ en $A$.",
+            "e": "Tu as inversé les poids et perdu un signe.",
+            "f": "Avec $m=2$, $K$ est dans $[AC]$, comme $I$ dans $[AB]$ et $J$ dans $[BC]$ : une droite ne peut pas couper les trois côtés d'un triangle à l'intérieur."
+          },
+          "verify": "solve(3*x+2, x) == [-Rational(2,3)]",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "b4-1-m1",
+          "capacites": [
+            "1bac.barycentre.c2"
+          ],
+          "title": "Méthode : montrer que trois points sont alignés",
+          "statement": "Soient $ABC$ un triangle, $D$ le point tel que $\\overrightarrow{BD}=\\dfrac34\\overrightarrow{BC}$ et $G$ le barycentre de $\\{(A;2);(B;1);(C;3)\\}$. 1) Écrire $D$ comme barycentre de $B$ et $C$. 2) Montrer que $A$, $D$ et $G$ sont alignés et exprimer $\\overrightarrow{AG}$ en fonction de $\\overrightarrow{AD}$.",
+          "method": [
+            "On écrit chaque point donné comme barycentre de deux sommets.",
+            "On utilise l'associativité pour écrire $G$ comme barycentre de deux points.",
+            "Le barycentre de deux points est sur la droite qui passe par ces points."
+          ],
+          "correction": [
+            "1) On a : $\\overrightarrow{BD}=\\dfrac34\\overrightarrow{BC}=\\dfrac{3}{1+3}\\overrightarrow{BC}$.",
+            "Donc : $\\boxed{D\\text{ est le barycentre de }\\{(B;1);(C;3)\\}}$",
+            "2) On a : $2+1+3=6\\neq0$ et $1+3=4\\neq0$.",
+            "Alors : $G$ est le barycentre de $\\{(A;2);(D;4)\\}$ $\\{$associativité$\\}$.",
+            "Alors : $\\overrightarrow{AG}=\\dfrac{4}{2+4}\\overrightarrow{AD}=\\dfrac23\\overrightarrow{AD}$.",
+            "Donc : $\\boxed{A,\\ D\\text{ et }G\\text{ sont alignés et }\\overrightarrow{AG}=\\dfrac23\\overrightarrow{AD}}$"
+          ],
+          "verify": "Rational(4,6) == Rational(2,3)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b4-2",
+      "number": 2,
+      "title": "Droites concourantes",
+      "exercises": [
+        {
+          "id": "b4-2-q1",
+          "capacites": [
+            "1bac.barycentre.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $ABC$ un triangle. On note $G$ le barycentre de $\\{(A;1);(B;2);(C;5)\\}$, $I$ celui de $\\{(A;1);(B;2)\\}$, $J$ celui de $\\{(B;2);(C;5)\\}$ et $K$ celui de $\\{(A;1);(C;5)\\}$. Quelles droites sont concourantes en $G$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(CI)$, $(AJ)$ et $(BK)$"
+            },
+            {
+              "id": "b",
+              "text": "$(AI)$, $(BJ)$ et $(CK)$"
+            },
+            {
+              "id": "c",
+              "text": "$(IJ)$, $(JK)$ et $(KI)$"
+            },
+            {
+              "id": "d",
+              "text": "$(CI)$, $(BJ)$ et $(AK)$"
+            },
+            {
+              "id": "e",
+              "text": "$(BI)$, $(CJ)$ et $(AK)$"
+            },
+            {
+              "id": "f",
+              "text": "$(AB)$, $(BC)$ et $(CA)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Chaque barycentre partiel utilise deux sommets : relie-le au troisième sommet.",
+          "correction": [
+            "$I$ regroupe $A$ et $B$ : $G$ est le barycentre de $I$ et $C$, alors $G\\in(CI)$.",
+            "$J$ regroupe $B$ et $C$ : alors $G\\in(AJ)$.",
+            "$K$ regroupe $A$ et $C$ : alors $G\\in(BK)$.",
+            "Donc : $\\boxed{(CI),\\ (AJ)\\text{ et }(BK)\\text{ sont concourantes en }G}$"
+          ],
+          "misconceptions": {
+            "b": "Ce sont les côtés $(AB)$, $(BC)$ et $(AC)$ : ils ne passent pas par $G$.",
+            "c": "Ce sont les côtés du triangle $IJK$ : ils ne sont pas concourants.",
+            "d": "$(CI)$ passe par $G$, mais $(BJ)$ est le côté $(BC)$ et $(AK)$ est le côté $(AC)$.",
+            "e": "Ce sont encore les trois côtés du triangle.",
+            "f": "Les côtés d'un triangle ne sont pas concourants."
+          },
+          "verify": "1+2 != 0 and 2+5 != 0 and 1+5 != 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "b4-2-q2",
+          "capacites": [
+            "1bac.barycentre.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $ABC$ un triangle. On note $R$ le barycentre de $\\{(A;3);(B;1)\\}$ et $Q$ celui de $\\{(A;3);(C;2)\\}$. Quel point $P$ de $(BC)$ rend les droites $(AP)$, $(BQ)$ et $(CR)$ concourantes ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Le barycentre de $\\{(B;1);(C;2)\\}$"
+            },
+            {
+              "id": "b",
+              "text": "Le barycentre de $\\{(B;2);(C;1)\\}$"
+            },
+            {
+              "id": "c",
+              "text": "Le milieu de $[BC]$"
+            },
+            {
+              "id": "d",
+              "text": "Le barycentre de $\\{(B;1);(C;-2)\\}$"
+            },
+            {
+              "id": "e",
+              "text": "Le barycentre de $\\{(B;4);(C;5)\\}$"
+            },
+            {
+              "id": "f",
+              "text": "Le barycentre de $\\{(B;3);(C;2)\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche trois poids $a$, $b$, $c$ qui marchent en même temps pour $R$ et pour $Q$.",
+          "correction": [
+            "On pose : $G$ le barycentre de $\\{(A;3);(B;1);(C;2)\\}$ $\\{3+1+2=6\\neq0\\}$.",
+            "On a : $G$ est le barycentre de $\\{(R;4);(C;2)\\}$, alors $G\\in(CR)$.",
+            "On a : $G$ est le barycentre de $\\{(Q;5);(B;1)\\}$, alors $G\\in(BQ)$.",
+            "On pose : $P$ le barycentre de $\\{(B;1);(C;2)\\}$. Alors : $G$ est le barycentre de $\\{(A;3);(P;3)\\}$, donc $G\\in(AP)$.",
+            "Donc : $\\boxed{P\\text{ est le barycentre de }\\{(B;1);(C;2)\\}}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as échangé les poids : $B$ a le poids $1$ (dans $R$) et $C$ le poids $2$ (dans $Q$).",
+            "c": "Les poids de $B$ et de $C$ sont différents : $1$ et $2$.",
+            "d": "Tous les poids donnés sont positifs : il n'y a pas de raison de changer un signe.",
+            "e": "$4$ et $5$ sont les sommes des poids de $R$ et de $Q$, pas les poids de $B$ et de $C$.",
+            "f": "$3$ est le poids de $A$ ; celui de $B$ est $1$."
+          },
+          "verify": "3+1+2 == 6",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "b4-2-q3",
+          "capacites": [
+            "1bac.barycentre.c1",
+            "1bac.barycentre.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $ABC$ un triangle. On note $R$ le barycentre de $\\{(A;2);(B;1)\\}$ et $Q$ celui de $\\{(A;3);(C;1)\\}$. Les droites $(BQ)$ et $(CR)$ se coupent au barycentre de :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\{(A;6);(B;3);(C;2)\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\{(A;2);(B;1);(C;1)\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\{(A;3);(B;1);(C;1)\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\{(A;5);(B;1);(C;1)\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\{(A;6);(B;2);(C;3)\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\{(A;6);(B;1);(C;1)\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le point $A$ doit avoir le même poids dans les deux systèmes : utilise l'homogénéité.",
+          "correction": [
+            "On a : $R$ est le barycentre de $\\{(A;6);(B;3)\\}$ $\\{$on multiplie par $3\\}$.",
+            "On a : $Q$ est le barycentre de $\\{(A;6);(C;2)\\}$ $\\{$on multiplie par $2\\}$.",
+            "On pose : $G$ le barycentre de $\\{(A;6);(B;3);(C;2)\\}$ $\\{6+3+2=11\\neq0\\}$.",
+            "Alors : $G\\in(CR)$ et $G\\in(BQ)$ $\\{$associativité$\\}$.",
+            "Donc : $\\boxed{\\text{c'est le barycentre de }\\{(A;6);(B;3);(C;2)\\}}$"
+          ],
+          "misconceptions": {
+            "b": "$R$ convient, mais $Q$ serait le barycentre de $\\{(A;2);(C;1)\\}$ au lieu de $\\{(A;3);(C;1)\\}$.",
+            "c": "$Q$ convient, mais $R$ serait le barycentre de $\\{(A;3);(B;1)\\}$ au lieu de $\\{(A;2);(B;1)\\}$.",
+            "d": "On n'additionne pas les deux poids de $A$ : on les rend égaux avec l'homogénéité.",
+            "e": "Tu as échangé : on multiplie $\\{(A;2);(B;1)\\}$ par $3$, donc $B$ a le poids $3$.",
+            "f": "Quand on multiplie le poids de $A$, il faut aussi multiplier celui de $B$ ou de $C$."
+          },
+          "verify": "Rational(6,3) == 2 and Rational(6,2) == 3",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "b4-2-q4",
+          "capacites": [
+            "1bac.barycentre.c3",
+            "1bac.barycentre.c5"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $ABC$ un triangle. On donne $\\overrightarrow{AR}=\\dfrac13\\overrightarrow{AB}$, $\\overrightarrow{BP}=\\dfrac14\\overrightarrow{BC}$ et $\\overrightarrow{AQ}=x\\overrightarrow{AC}$ avec $x\\in\\;]0;1[$. Pour quelle valeur de $x$ les droites $(AP)$, $(BQ)$ et $(CR)$ sont-elles concourantes ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x=\\dfrac17$"
+            },
+            {
+              "id": "b",
+              "text": "$x=\\dfrac67$"
+            },
+            {
+              "id": "c",
+              "text": "$x=\\dfrac16$"
+            },
+            {
+              "id": "d",
+              "text": "$x=\\dfrac13$"
+            },
+            {
+              "id": "e",
+              "text": "$x=\\dfrac35$"
+            },
+            {
+              "id": "f",
+              "text": "$x=\\dfrac12$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $R$ et $P$ comme barycentres, puis donne à $B$ le même poids dans les deux systèmes.",
+          "correction": [
+            "On a : $\\overrightarrow{AR}=\\dfrac13\\overrightarrow{AB}$, alors $R$ est le barycentre de $\\{(A;2);(B;1)\\}$, donc de $\\{(A;6);(B;3)\\}$.",
+            "On a : $\\overrightarrow{BP}=\\dfrac14\\overrightarrow{BC}$, alors $P$ est le barycentre de $\\{(B;3);(C;1)\\}$.",
+            "On pose : $G$ le barycentre de $\\{(A;6);(B;3);(C;1)\\}$. Alors : $G\\in(CR)$ et $G\\in(AP)$.",
+            "Alors : les trois droites sont concourantes $\\iff G\\in(BQ)$ $\\iff Q$ est le barycentre de $\\{(A;6);(C;1)\\}$.",
+            "$\\iff\\overrightarrow{AQ}=\\dfrac{1}{6+1}\\overrightarrow{AC}$",
+            "Donc : $\\boxed{x=\\dfrac17}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as pris le poids de $A$ au numérateur : dans $\\overrightarrow{AQ}=\\dfrac{c}{a+c}\\overrightarrow{AC}$, c'est le poids de $C$.",
+            "c": "$\\dfrac16$ est le rapport des poids de $C$ et de $A$ ; il faut diviser par leur somme $6+1=7$.",
+            "d": "Tu as pris $a=2$ et $c=1$ sans rendre égaux les deux poids de $B$ ($1$ dans $R$ et $3$ dans $P$).",
+            "e": "Tu as inversé les poids dans $P$ : $\\overrightarrow{BP}=\\dfrac14\\overrightarrow{BC}$ donne le poids $3$ à $B$ et $1$ à $C$.",
+            "f": "Le milieu de $[AC]$ convient si $A$ et $C$ ont le même poids ; ici les poids sont $6$ et $1$."
+          },
+          "verify": "Rational(3,6+3) == Rational(1,3) and Rational(1,3+1) == Rational(1,4) and Rational(1,6+1) == Rational(1,7)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "b4-2-m1",
+          "capacites": [
+            "1bac.barycentre.c3"
+          ],
+          "title": "Méthode : montrer que trois droites sont concourantes",
+          "statement": "Soit $ABC$ un triangle. On définit $I$, $J$ et $K$ par : $\\overrightarrow{AI}=\\dfrac34\\overrightarrow{AB}$, $\\overrightarrow{BJ}=\\dfrac25\\overrightarrow{BC}$ et $\\overrightarrow{CK}=\\dfrac13\\overrightarrow{CA}$. Montrer que les droites $(AJ)$, $(BK)$ et $(CI)$ sont concourantes.",
+          "method": [
+            "On écrit $I$, $J$ et $K$ comme barycentres de deux sommets.",
+            "On cherche trois poids $a$, $b$, $c$ qui conviennent aux trois points en même temps.",
+            "On montre que le barycentre $G$ de $A$, $B$, $C$ avec ces poids est sur chaque droite."
+          ],
+          "correction": [
+            "On a : $\\overrightarrow{AI}=\\dfrac34\\overrightarrow{AB}$, alors $I$ est le barycentre de $\\{(A;1);(B;3)\\}$.",
+            "On a : $\\overrightarrow{BJ}=\\dfrac25\\overrightarrow{BC}$, alors $J$ est le barycentre de $\\{(B;3);(C;2)\\}$.",
+            "On a : $\\overrightarrow{CK}=\\dfrac13\\overrightarrow{CA}$, alors $K$ est le barycentre de $\\{(C;2);(A;1)\\}$.",
+            "On pose : $G$ le barycentre de $\\{(A;1);(B;3);(C;2)\\}$ $\\{1+3+2=6\\neq0\\}$.",
+            "Alors, par associativité : $G$ est le barycentre de $\\{(I;4);(C;2)\\}$, donc $G\\in(CI)$.",
+            "De même : $G$ est le barycentre de $\\{(A;1);(J;5)\\}$, donc $G\\in(AJ)$.",
+            "De même : $G$ est le barycentre de $\\{(K;3);(B;3)\\}$, donc $G\\in(BK)$.",
+            "Donc : $\\boxed{(AJ),\\ (BK)\\text{ et }(CI)\\text{ sont concourantes en }G}$"
+          ],
+          "verify": "Rational(3,4) == Rational(3,1+3) and Rational(2,3+2) == Rational(2,5) and Rational(1,2+1) == Rational(1,3)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

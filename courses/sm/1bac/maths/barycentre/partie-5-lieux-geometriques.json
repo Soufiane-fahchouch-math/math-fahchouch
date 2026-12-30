@@ -1,0 +1,541 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-5-lieux-geometriques",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "barycentre",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 5,
+  "title": "Lieux géométriques et produit scalaire",
+  "summary": "Tu sais déterminer un lieu géométrique (cercle, droite, médiatrice, point ou ensemble vide) à partir d'une condition sur $MA^{2}+MB^{2}$, $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}$, $MA^{2}-MB^{2}$, $\\overrightarrow{AB}\\cdot\\overrightarrow{AM}$ ou $\\dfrac{MA}{MB}$.",
+  "capacites": [
+    "1bac.barycentre.c1",
+    "1bac.barycentre.c5"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "b5-1",
+      "number": 1,
+      "title": "$MA^{2}+MB^{2}=k$ et $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=k$",
+      "exercises": [
+        {
+          "id": "b5-1-q1",
+          "capacites": [
+            "1bac.barycentre.c5"
+          ],
+          "difficulty": "easy",
+          "question": "Soient $A$ et $B$ deux points distincts et $I$ le milieu de $[AB]$. Pour tout point $M$ du plan, $MA^{2}+MB^{2}$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2MI^{2}+\\dfrac{AB^{2}}{2}$"
+            },
+            {
+              "id": "b",
+              "text": "$2MI^{2}$"
+            },
+            {
+              "id": "c",
+              "text": "$MI^{2}+\\dfrac{AB^{2}}{2}$"
+            },
+            {
+              "id": "d",
+              "text": "$2MI^{2}+\\dfrac{AB^{2}}{4}$"
+            },
+            {
+              "id": "e",
+              "text": "$2MI^{2}-\\dfrac{AB^{2}}{2}$"
+            },
+            {
+              "id": "f",
+              "text": "$4MI^{2}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Teste chaque formule avec $M=I$, puis avec $M=A$.",
+          "correction": [
+            "On a : $\\overrightarrow{MA}=\\overrightarrow{MI}+\\overrightarrow{IA}$ et $\\overrightarrow{MB}=\\overrightarrow{MI}-\\overrightarrow{IA}$ $\\{I$ milieu de $[AB]\\}$.",
+            "Alors : $MA^{2}=MI^{2}+2\\overrightarrow{MI}\\cdot\\overrightarrow{IA}+IA^{2}$ et $MB^{2}=MI^{2}-2\\overrightarrow{MI}\\cdot\\overrightarrow{IA}+IA^{2}$.",
+            "Alors : $MA^{2}+MB^{2}=2MI^{2}+2IA^{2}$. Or : $IA^{2}=\\dfrac{AB^{2}}{4}$.",
+            "Donc : $\\boxed{MA^{2}+MB^{2}=2MI^{2}+\\dfrac{AB^{2}}{2}}$"
+          ],
+          "misconceptions": {
+            "b": "Pour $M=I$, on a $IA^{2}+IB^{2}=\\dfrac{AB^{2}}{2}$, qui n'est pas nul.",
+            "c": "Il y a deux termes $MA^{2}$ et $MB^{2}$ : chacun donne un $MI^{2}$.",
+            "d": "$IA^{2}=\\dfrac{AB^{2}}{4}$, mais il faut $IA^{2}+IB^{2}=\\dfrac{AB^{2}}{2}$.",
+            "e": "Erreur de signe : pour $M=I$, la somme de deux carrés ne peut pas être négative.",
+            "f": "$\\overrightarrow{MA}+\\overrightarrow{MB}=2\\overrightarrow{MI}$, mais $MA^{2}+MB^{2}$ n'est pas $\\|\\overrightarrow{MA}+\\overrightarrow{MB}\\|^{2}$."
+          },
+          "verify": "expand((x-k)**2+y**2+(x+k)**2+y**2-2*(x**2+y**2)-(2*k)**2/2) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "b5-1-q2",
+          "capacites": [
+            "1bac.barycentre.c5"
+          ],
+          "difficulty": "medium",
+          "question": "Soient $A$ et $B$ tels que $AB=8$ et $I$ le milieu de $[AB]$. L'ensemble des points $M$ tels que $MA^{2}+MB^{2}=82$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "le cercle de centre $I$ et de rayon $5$"
+            },
+            {
+              "id": "b",
+              "text": "le cercle de centre $I$ et de rayon $25$"
+            },
+            {
+              "id": "c",
+              "text": "le cercle de centre $I$ et de rayon $\\sqrt{33}$"
+            },
+            {
+              "id": "d",
+              "text": "le cercle de centre $I$ et de rayon $5\\sqrt{2}$"
+            },
+            {
+              "id": "e",
+              "text": "le cercle de centre $A$ et de rayon $5$"
+            },
+            {
+              "id": "f",
+              "text": "l'ensemble vide"
+            }
+          ],
+          "answer": "a",
+          "hint": "Remplace $MA^{2}+MB^{2}$ par $2MI^{2}+\\dfrac{AB^{2}}{2}$.",
+          "correction": [
+            "Soit $M$ un point du plan. On a : $MA^{2}+MB^{2}=2MI^{2}+\\dfrac{64}{2}=2MI^{2}+32$.",
+            "$MA^{2}+MB^{2}=82\\iff2MI^{2}=50$",
+            "$\\iff MI^{2}=25\\iff MI=5$ $\\{MI\\geq0\\}$",
+            "Donc : $\\boxed{\\text{c'est le cercle de centre }I\\text{ et de rayon }5}$"
+          ],
+          "misconceptions": {
+            "b": "On trouve $MI^{2}=25$ : le rayon est la racine carrée, $5$.",
+            "c": "Tu as utilisé $\\dfrac{AB^{2}}{4}=16$ : dans la somme c'est $\\dfrac{AB^{2}}{2}=32$.",
+            "d": "On a $2MI^{2}=50$ : tu as oublié de diviser par $2$.",
+            "e": "Le centre est $I$, le milieu de $[AB]$ : c'est la distance $MI$ qui est constante.",
+            "f": "L'ensemble serait vide si $2MI^{2}$ était négatif ; ici $82-32=50>0$."
+          },
+          "verify": "Rational(82-32,2) == 25",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "b5-1-q3",
+          "capacites": [
+            "1bac.barycentre.c5"
+          ],
+          "difficulty": "medium",
+          "question": "Soient $A$ et $B$ tels que $AB=8$ et $I$ le milieu de $[AB]$. L'ensemble des points $M$ tels que $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=-7$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "le cercle de centre $I$ et de rayon $3$"
+            },
+            {
+              "id": "b",
+              "text": "le cercle de centre $I$ et de rayon $9$"
+            },
+            {
+              "id": "c",
+              "text": "le cercle de centre $I$ et de rayon $\\sqrt{23}$"
+            },
+            {
+              "id": "d",
+              "text": "le cercle de centre $I$ et de rayon $5$"
+            },
+            {
+              "id": "e",
+              "text": "le cercle de diamètre $[AB]$"
+            },
+            {
+              "id": "f",
+              "text": "l'ensemble vide, car $-7$ est négatif"
+            }
+          ],
+          "answer": "a",
+          "hint": "Utilise $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^{2}-\\dfrac{AB^{2}}{4}$.",
+          "correction": [
+            "Soit $M$ un point du plan. On a : $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^{2}-\\dfrac{64}{4}=MI^{2}-16$.",
+            "$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=-7\\iff MI^{2}=9$",
+            "$\\iff MI=3$ $\\{MI\\geq0\\}$",
+            "Donc : $\\boxed{\\text{c'est le cercle de centre }I\\text{ et de rayon }3}$"
+          ],
+          "misconceptions": {
+            "b": "On trouve $MI^{2}=9$ : le rayon est $3$.",
+            "c": "Erreur de signe : $MI^{2}=16+(-7)=9$, et non $16+7$.",
+            "d": "Tu as utilisé $\\dfrac{AB^{2}}{2}=32$ : pour le produit scalaire c'est $\\dfrac{AB^{2}}{4}=16$.",
+            "e": "C'est l'ensemble des points où le produit scalaire est nul.",
+            "f": "Un produit scalaire peut être négatif : c'est le cas quand $M$ est à l'intérieur du cercle de diamètre $[AB]$."
+          },
+          "verify": "16-7 == 9",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "b5-1-q4",
+          "capacites": [
+            "1bac.barycentre.c5"
+          ],
+          "difficulty": "hard",
+          "question": "Soient $A$ et $B$ tels que $AB=6$ et $k\\in\\mathbb{R}$. On note $(E_k)$ l'ensemble des points $M$ tels que $MA^{2}+MB^{2}=k$. Pour quelles valeurs de $k$ l'ensemble $(E_k)$ est-il un cercle qui laisse les points $A$ et $B$ à l'extérieur ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$k\\in\\;]18;36[$"
+            },
+            {
+              "id": "b",
+              "text": "$k\\in\\;]18;+\\infty[$"
+            },
+            {
+              "id": "c",
+              "text": "$k\\in[18;36]$"
+            },
+            {
+              "id": "d",
+              "text": "$k\\in\\;]0;36[$"
+            },
+            {
+              "id": "e",
+              "text": "$k\\in\\;]36;+\\infty[$"
+            },
+            {
+              "id": "f",
+              "text": "$k\\in\\;]9;27[$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Exprime $MI^{2}$ en fonction de $k$. Il faut un rayon strictement positif et strictement plus petit que $IA$.",
+          "correction": [
+            "Soit $M$ un point du plan. On a : $MA^{2}+MB^{2}=2MI^{2}+18$, avec $I$ le milieu de $[AB]$.",
+            "Alors : $M\\in(E_k)\\iff MI^{2}=\\dfrac{k-18}{2}$.",
+            "$(E_k)$ est un cercle $\\iff\\dfrac{k-18}{2}>0\\iff k>18$. Son rayon vérifie $r^{2}=\\dfrac{k-18}{2}$.",
+            "$A$ et $B$ sont à l'extérieur $\\iff r<IA=3\\iff\\dfrac{k-18}{2}<9\\iff k<36$.",
+            "Donc : $\\boxed{k\\in\\;]18;36[}$"
+          ],
+          "misconceptions": {
+            "b": "C'est la condition pour avoir un cercle ; si $k$ est grand, $A$ et $B$ sont à l'intérieur.",
+            "c": "Pour $k=18$ l'ensemble est le point $I$, et pour $k=36$ le cercle passe par $A$ et $B$.",
+            "d": "Pour $k<18$ on a $2MI^{2}<0$ : l'ensemble est vide.",
+            "e": "Tu as inversé : pour $k>36$ le rayon est plus grand que $3$, donc $A$ et $B$ sont à l'intérieur.",
+            "f": "Tu as utilisé $\\dfrac{AB^{2}}{4}=9$ : dans la somme $MA^{2}+MB^{2}$, c'est $\\dfrac{AB^{2}}{2}=18$."
+          },
+          "verify": "solve((x-18)/2-9, x) == [36]",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "b5-1-m1",
+          "capacites": [
+            "1bac.barycentre.c5"
+          ],
+          "title": "Méthode : utiliser le milieu dans un produit scalaire",
+          "statement": "Soient $A$ et $B$ tels que $AB=4$ et $I$ le milieu de $[AB]$. 1) Montrer que, pour tout point $M$ du plan : $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^{2}-4$. 2) Déterminer l'ensemble $(E)$ des points $M$ tels que $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=12$.",
+          "method": [
+            "On fait apparaître $I$ avec la relation de Chasles.",
+            "On utilise $\\overrightarrow{IB}=-\\overrightarrow{IA}$, car $I$ est le milieu de $[AB]$.",
+            "On arrive à $MI^{2}=r^{2}$ : c'est un cercle si $r>0$."
+          ],
+          "correction": [
+            "1) Soit $M$ un point du plan.",
+            "On a : $\\overrightarrow{MA}=\\overrightarrow{MI}+\\overrightarrow{IA}$ et $\\overrightarrow{MB}=\\overrightarrow{MI}-\\overrightarrow{IA}$ $\\{\\overrightarrow{IB}=-\\overrightarrow{IA}\\}$.",
+            "Alors : $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=(\\overrightarrow{MI}+\\overrightarrow{IA})\\cdot(\\overrightarrow{MI}-\\overrightarrow{IA})$",
+            "$=MI^{2}-IA^{2}$",
+            "Or : $IA=\\dfrac{AB}{2}=2$.",
+            "Donc : $\\boxed{\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^{2}-4}$",
+            "2) $M\\in(E)\\iff MI^{2}-4=12\\iff MI^{2}=16$",
+            "$\\iff MI=4$ $\\{MI\\geq0\\}$",
+            "Donc : $\\boxed{(E)\\text{ est le cercle de centre }I\\text{ et de rayon }4}$"
+          ],
+          "verify": "12+4 == 16",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b5-2",
+      "number": 2,
+      "title": "$MA^{2}-MB^{2}=k$, $\\overrightarrow{AB}\\cdot\\overrightarrow{AM}=k$ et $\\dfrac{MA}{MB}=k$",
+      "exercises": [
+        {
+          "id": "b5-2-q1",
+          "capacites": [
+            "1bac.barycentre.c5"
+          ],
+          "difficulty": "easy",
+          "question": "Soient $A$ et $B$ deux points distincts et $I$ le milieu de $[AB]$. L'ensemble des points $M$ tels que $MA^{2}-MB^{2}=0$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "la médiatrice de $[AB]$"
+            },
+            {
+              "id": "b",
+              "text": "le point $I$ seulement"
+            },
+            {
+              "id": "c",
+              "text": "le cercle de diamètre $[AB]$"
+            },
+            {
+              "id": "d",
+              "text": "la droite $(AB)$"
+            },
+            {
+              "id": "e",
+              "text": "le cercle de centre $I$ passant par $A$"
+            },
+            {
+              "id": "f",
+              "text": "l'ensemble vide"
+            }
+          ],
+          "answer": "a",
+          "hint": "$MA^{2}=MB^{2}$ : que peut-on dire des distances $MA$ et $MB$ ?",
+          "correction": [
+            "Soit $M$ un point du plan.",
+            "$MA^{2}-MB^{2}=0\\iff MA^{2}=MB^{2}$",
+            "$\\iff MA=MB$ $\\{$distances positives$\\}$",
+            "Donc : $\\boxed{\\text{c'est la médiatrice de }[AB]}$"
+          ],
+          "misconceptions": {
+            "b": "$I$ convient, mais tous les points à égale distance de $A$ et de $B$ conviennent aussi.",
+            "c": "Ce cercle vient de $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=0$.",
+            "d": "Sur $(AB)$, seul le milieu $I$ vérifie $MA=MB$.",
+            "e": "Pour $M=A$ : $0-AB^{2}\\neq0$, donc $A$ ne convient pas.",
+            "f": "Le milieu $I$ vérifie $IA=IB$ : l'ensemble n'est pas vide."
+          },
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "b5-2-q2",
+          "capacites": [
+            "1bac.barycentre.c5"
+          ],
+          "difficulty": "medium",
+          "question": "Soient $A$ et $B$ tels que $AB=5$. L'ensemble des points $M$ tels que $\\overrightarrow{AB}\\cdot\\overrightarrow{AM}=10$ est la droite :",
+          "options": [
+            {
+              "id": "a",
+              "text": "perpendiculaire à $(AB)$ au point $H$ tel que $\\overrightarrow{AH}=\\dfrac25\\overrightarrow{AB}$"
+            },
+            {
+              "id": "b",
+              "text": "perpendiculaire à $(AB)$ au point $H$ tel que $\\overrightarrow{AH}=2\\overrightarrow{AB}$"
+            },
+            {
+              "id": "c",
+              "text": "parallèle à $(AB)$ passant par $H$ tel que $\\overrightarrow{AH}=\\dfrac25\\overrightarrow{AB}$"
+            },
+            {
+              "id": "d",
+              "text": "perpendiculaire à $(AB)$ au point $H$ tel que $\\overrightarrow{AH}=-\\dfrac25\\overrightarrow{AB}$"
+            },
+            {
+              "id": "e",
+              "text": "perpendiculaire à $(AB)$ au point $H$ tel que $\\overrightarrow{BH}=\\dfrac25\\overrightarrow{BA}$"
+            },
+            {
+              "id": "f",
+              "text": "médiatrice de $[AB]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche d'abord un point $H$ de $(AB)$ qui vérifie l'égalité : pose $\\overrightarrow{AH}=t\\overrightarrow{AB}$.",
+          "correction": [
+            "On cherche $H\\in(AB)$ avec $\\overrightarrow{AH}=t\\overrightarrow{AB}$ : $\\overrightarrow{AB}\\cdot\\overrightarrow{AH}=25t=10\\iff t=\\dfrac25$.",
+            "Soit $M$ un point du plan.",
+            "$\\overrightarrow{AB}\\cdot\\overrightarrow{AM}=10\\iff\\overrightarrow{AB}\\cdot\\overrightarrow{AM}=\\overrightarrow{AB}\\cdot\\overrightarrow{AH}$",
+            "$\\iff\\overrightarrow{AB}\\cdot\\overrightarrow{HM}=0$",
+            "Donc : c'est la droite perpendiculaire à $(AB)$ en $H$, avec $\\boxed{\\overrightarrow{AH}=\\dfrac25\\overrightarrow{AB}}$."
+          ],
+          "misconceptions": {
+            "b": "Tu as divisé par $AB=5$ : si $\\overrightarrow{AH}=t\\overrightarrow{AB}$, alors $\\overrightarrow{AB}\\cdot\\overrightarrow{AH}=t\\,AB^{2}=25t$.",
+            "c": "$\\overrightarrow{AB}\\cdot\\overrightarrow{HM}=0$ veut dire que $(HM)$ est perpendiculaire à $(AB)$.",
+            "d": "Le produit scalaire $10$ est positif : $H$ est du même côté que $B$ par rapport à $A$.",
+            "e": "Le vecteur $\\overrightarrow{AM}$ part de $A$ : on place $H$ à partir de $A$.",
+            "f": "Pour la médiatrice, $\\overrightarrow{AH}=\\dfrac12\\overrightarrow{AB}$ et le produit scalaire vaut $\\dfrac{25}{2}$."
+          },
+          "verify": "25*Rational(2,5) == 10",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "b5-2-q3",
+          "capacites": [
+            "1bac.barycentre.c5"
+          ],
+          "difficulty": "medium",
+          "question": "Soient $A$ et $B$ tels que $AB=4$ et $I$ le milieu de $[AB]$. L'ensemble des points $M$ tels que $MA^{2}-MB^{2}=24$ est la perpendiculaire à $(AB)$ au point $H$ tel que :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\overrightarrow{IH}=\\dfrac34\\overrightarrow{AB}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\overrightarrow{IH}=\\dfrac32\\overrightarrow{AB}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\overrightarrow{IH}=-\\dfrac34\\overrightarrow{AB}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\overrightarrow{AH}=\\dfrac34\\overrightarrow{AB}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\overrightarrow{IH}=3\\overrightarrow{AB}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\overrightarrow{IH}=6\\overrightarrow{AB}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Utilise $MA^{2}-MB^{2}=2\\overrightarrow{IM}\\cdot\\overrightarrow{AB}$, puis cherche $H$ sur $(AB)$ avec $\\overrightarrow{IH}=t\\overrightarrow{AB}$.",
+          "correction": [
+            "Soit $M$ un point du plan. On a : $MA^{2}-MB^{2}=24\\iff2\\overrightarrow{IM}\\cdot\\overrightarrow{AB}=24$",
+            "$\\iff\\overrightarrow{IM}\\cdot\\overrightarrow{AB}=12$.",
+            "On cherche $H$ avec $\\overrightarrow{IH}=t\\overrightarrow{AB}$ : $t\\,AB^{2}=16t=12\\iff t=\\dfrac34$.",
+            "Alors : $\\overrightarrow{IM}\\cdot\\overrightarrow{AB}=\\overrightarrow{IH}\\cdot\\overrightarrow{AB}\\iff\\overrightarrow{HM}\\cdot\\overrightarrow{AB}=0$.",
+            "Donc : $\\boxed{\\overrightarrow{IH}=\\dfrac34\\overrightarrow{AB}}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as oublié le facteur $2$ : $MA^{2}-MB^{2}=2\\overrightarrow{IM}\\cdot\\overrightarrow{AB}$.",
+            "c": "Erreur de signe : $MA^{2}>MB^{2}$, donc $M$ est plus proche de $B$ et $H$ est du côté de $B$.",
+            "d": "Dans la formule, le vecteur part du milieu $I$ et non de $A$.",
+            "e": "Tu as divisé $12$ par $AB=4$ : il faut diviser par $AB^{2}=16$.",
+            "f": "Tu as divisé $24$ par $4$ : il faut diviser par $2AB^{2}=32$."
+          },
+          "verify": "2*16*Rational(3,4) == 24",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "b5-2-q4",
+          "capacites": [
+            "1bac.barycentre.c1",
+            "1bac.barycentre.c5"
+          ],
+          "difficulty": "hard",
+          "question": "Soient $A$ et $B$ tels que $AB=6$. L'ensemble $(\\Gamma)$ des points $M$ tels que $\\dfrac{MA}{MB}=\\dfrac12$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "le cercle de rayon $4$ et de centre $\\Omega$ tel que $\\overrightarrow{A\\Omega}=-\\dfrac13\\overrightarrow{AB}$"
+            },
+            {
+              "id": "b",
+              "text": "le cercle de rayon $8$ et de centre $\\Omega$ tel que $\\overrightarrow{A\\Omega}=-\\dfrac13\\overrightarrow{AB}$"
+            },
+            {
+              "id": "c",
+              "text": "le cercle de rayon $4$ et de centre $\\Omega$ tel que $\\overrightarrow{A\\Omega}=\\dfrac13\\overrightarrow{AB}$"
+            },
+            {
+              "id": "d",
+              "text": "le cercle de centre $A$ et de rayon $2$"
+            },
+            {
+              "id": "e",
+              "text": "la médiatrice de $[GG']$, où $\\overrightarrow{AG}=\\dfrac13\\overrightarrow{AB}$ et $\\overrightarrow{AG'}=-\\overrightarrow{AB}$"
+            },
+            {
+              "id": "f",
+              "text": "les deux points $G$ et $G'$ tels que $\\overrightarrow{AG}=\\dfrac13\\overrightarrow{AB}$ et $\\overrightarrow{AG'}=-\\overrightarrow{AB}$ seulement"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $4MA^{2}-MB^{2}=0$, factorise avec un produit scalaire, puis introduis deux barycentres.",
+          "correction": [
+            "Soit $M\\neq B$. On a : $\\dfrac{MA}{MB}=\\dfrac12\\iff4MA^{2}-MB^{2}=0$",
+            "$\\iff(2\\overrightarrow{MA}+\\overrightarrow{MB})\\cdot(2\\overrightarrow{MA}-\\overrightarrow{MB})=0$.",
+            "On pose : $G$ le barycentre de $\\{(A;2);(B;1)\\}$ et $G'$ celui de $\\{(A;2);(B;-1)\\}$.",
+            "Alors : $3\\overrightarrow{MG}\\cdot\\overrightarrow{MG'}=0$, donc $M$ est sur le cercle de diamètre $[GG']$.",
+            "On a : $\\overrightarrow{AG}=\\dfrac13\\overrightarrow{AB}$ et $\\overrightarrow{AG'}=-\\overrightarrow{AB}$, alors $GG'=\\dfrac43\\times6=8$ et le rayon est $4$.",
+            "Le centre est le milieu $\\Omega$ de $[GG']$ : $\\overrightarrow{A\\Omega}=\\dfrac12\\left(\\dfrac13-1\\right)\\overrightarrow{AB}=-\\dfrac13\\overrightarrow{AB}$.",
+            "On a : $B\\Omega=\\dfrac43\\times6=8\\neq4$, alors $B$ n'est pas sur ce cercle.",
+            "Donc : $\\boxed{(\\Gamma)\\text{ est le cercle de centre }\\Omega\\text{ et de rayon }4}$"
+          ],
+          "misconceptions": {
+            "b": "$8$ est le diamètre $GG'$ : le rayon est $4$.",
+            "c": "$\\overrightarrow{AG}=\\dfrac13\\overrightarrow{AB}$ donne le point $G$ du cercle ; le centre est le milieu de $[GG']$, de l'autre côté de $A$.",
+            "d": "Le point $G$ de $[AB]$ avec $AG=2$ convient, mais la distance $MA$ n'est pas constante quand $MB$ varie.",
+            "e": "On obtient $\\overrightarrow{MG}\\cdot\\overrightarrow{MG'}=0$, donc le cercle de diamètre $[GG']$, et non $MG=MG'$.",
+            "f": "Ce sont les points de $(\\Gamma)$ situés sur la droite $(AB)$ ; il y en a d'autres hors de cette droite."
+          },
+          "verify": "Rational(1,2)*(Rational(1,3)-1) == -Rational(1,3) and Rational(4,3)*6 == 8 and expand(4*((x+2)**2-4*(x+2)+4+y**2)-((x+2)**2-16*(x+2)+64+y**2)-3*((x+2)**2+y**2-16)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "b5-2-m1",
+          "capacites": [
+            "1bac.barycentre.c1",
+            "1bac.barycentre.c5"
+          ],
+          "title": "Méthode : l'ensemble des points $M$ tels que $\\dfrac{MA}{MB}=k$",
+          "statement": "Soient $A$ et $B$ tels que $AB=5$. Déterminer l'ensemble $(\\Gamma)$ des points $M$ tels que $\\dfrac{MA}{MB}=\\dfrac32$.",
+          "method": [
+            "On élève au carré : les distances sont positives.",
+            "On factorise : $\\vec{u}^{\\,2}-\\vec{v}^{\\,2}=(\\vec{u}+\\vec{v})\\cdot(\\vec{u}-\\vec{v})$.",
+            "On introduit deux barycentres $G$ et $G'$ et on obtient $\\overrightarrow{MG}\\cdot\\overrightarrow{MG'}=0$ : cercle de diamètre $[GG']$."
+          ],
+          "correction": [
+            "Soit $M$ un point du plan tel que $M\\neq B$.",
+            "$\\dfrac{MA}{MB}=\\dfrac32\\iff4MA^{2}-9MB^{2}=0$",
+            "$\\iff(2\\overrightarrow{MA}+3\\overrightarrow{MB})\\cdot(2\\overrightarrow{MA}-3\\overrightarrow{MB})=0$",
+            "On pose : $G$ le barycentre de $\\{(A;2);(B;3)\\}$ et $G'$ celui de $\\{(A;2);(B;-3)\\}$.",
+            "$\\iff5\\overrightarrow{MG}\\cdot(-\\overrightarrow{MG'})=0\\iff\\overrightarrow{MG}\\cdot\\overrightarrow{MG'}=0$",
+            "On a : $\\overrightarrow{AG}=\\dfrac35\\overrightarrow{AB}$ et $\\overrightarrow{AG'}=3\\overrightarrow{AB}$, alors $AG=3$, $AG'=15$ et $GG'=12$.",
+            "Or : $B\\in[GG']$ avec $B\\neq G$ et $B\\neq G'$, alors $B$ n'est pas sur le cercle de diamètre $[GG']$.",
+            "Donc : $\\boxed{(\\Gamma)\\text{ est le cercle de diamètre }[GG']\\text{, de rayon }6}$"
+          ],
+          "verify": "Rational(3,5)*5 == 3 and Rational(-3,2-3)*5 == 15 and Rational(15-3,2) == 6",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,234 @@
   "schema": "mcf-approved/1",
   "_note": "Questions approuvees par le professeur. Ne pas modifier a la main : utiliser tools/review.html ou « node tools/publish-approved.mjs --approve <id> ». Guide : docs/GUIDE_RELECTURE.md",
   "approved": {
+    "sm/1bac/maths/barycentre/partie-1-deux-points#b1-1-q1": {
+      "hash": "91c35b384a5f6600",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-1-deux-points#b1-1-q2": {
+      "hash": "7624b799082792d0",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-1-deux-points#b1-1-q3": {
+      "hash": "e1af2988793cc758",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-1-deux-points#b1-1-q4": {
+      "hash": "755b6aff603b1427",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-1-deux-points#b1-2-m1": {
+      "hash": "6d03d2b4c304db9e",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-1-deux-points#b1-2-q1": {
+      "hash": "31e21e16e1c15220",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-1-deux-points#b1-2-q2": {
+      "hash": "0966c1d5761c3ac2",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-1-deux-points#b1-2-q3": {
+      "hash": "24e8fd2bab4d0c1a",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-1-deux-points#b1-2-q4": {
+      "hash": "9b6526c5e8c519ea",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-1-deux-points#b1-3-q1": {
+      "hash": "e9d945cc9dee06b4",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-1-deux-points#b1-3-q2": {
+      "hash": "e401f02a731c5ab3",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-1-deux-points#b1-3-q3": {
+      "hash": "197074a150ab6acb",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-1-deux-points#b1-3-q4": {
+      "hash": "fcf5a58285909f9c",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-2-reduction-ensembles#b2-1-m1": {
+      "hash": "2c11ba46a7e64891",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-2-reduction-ensembles#b2-1-q1": {
+      "hash": "bcd52770c37906b2",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-2-reduction-ensembles#b2-1-q2": {
+      "hash": "e91d434fe89aa1ae",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-2-reduction-ensembles#b2-1-q3": {
+      "hash": "1be0bead3faa2bda",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-2-reduction-ensembles#b2-1-q4": {
+      "hash": "a40bc5450f9ba0bf",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-2-reduction-ensembles#b2-2-m1": {
+      "hash": "51560b8a41d35e58",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-2-reduction-ensembles#b2-2-q1": {
+      "hash": "590ed2767d6093d1",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-2-reduction-ensembles#b2-2-q2": {
+      "hash": "3fdf4124e6ebbde9",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-2-reduction-ensembles#b2-2-q3": {
+      "hash": "3eed8dff9b2c5c2e",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-2-reduction-ensembles#b2-2-q4": {
+      "hash": "3ceff1649aaf0ddd",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-3-trois-quatre-points#b3-1-m1": {
+      "hash": "4550fb9cb0e17933",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-3-trois-quatre-points#b3-1-q1": {
+      "hash": "540ad4da86e1b963",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-3-trois-quatre-points#b3-1-q2": {
+      "hash": "bf25763bb2a80949",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-3-trois-quatre-points#b3-1-q3": {
+      "hash": "265756543b05ddb1",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-3-trois-quatre-points#b3-1-q4": {
+      "hash": "9accabaa9ce709ea",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-3-trois-quatre-points#b3-2-q1": {
+      "hash": "68695f936637b0a4",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-3-trois-quatre-points#b3-2-q2": {
+      "hash": "0733f2a2faf526fc",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-3-trois-quatre-points#b3-2-q3": {
+      "hash": "c393d2097b93500a",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-3-trois-quatre-points#b3-2-q4": {
+      "hash": "924c820d4c788eac",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-3-trois-quatre-points#b3-3-m1": {
+      "hash": "fa848f0b28ae4a7c",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-3-trois-quatre-points#b3-3-q1": {
+      "hash": "0fe54c17cf4f869a",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-3-trois-quatre-points#b3-3-q2": {
+      "hash": "d5f74a6706af4578",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-3-trois-quatre-points#b3-3-q3": {
+      "hash": "844ebbe4b5959a36",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-3-trois-quatre-points#b3-3-q4": {
+      "hash": "939678e8704615ff",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-4-alignement-concours#b4-1-m1": {
+      "hash": "f63458a6073dc002",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-4-alignement-concours#b4-1-q1": {
+      "hash": "bb173f29167c652c",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-4-alignement-concours#b4-1-q2": {
+      "hash": "d9796aface307ff5",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-4-alignement-concours#b4-1-q3": {
+      "hash": "17c06cd4a4c82b2d",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-4-alignement-concours#b4-1-q4": {
+      "hash": "4421c5ed4d9b1849",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-4-alignement-concours#b4-2-m1": {
+      "hash": "7db48102298877c6",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-4-alignement-concours#b4-2-q1": {
+      "hash": "6b00ad012b9ee586",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-4-alignement-concours#b4-2-q2": {
+      "hash": "2d5026daff8c1a47",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-4-alignement-concours#b4-2-q3": {
+      "hash": "619da4cb48249ecf",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-4-alignement-concours#b4-2-q4": {
+      "hash": "6fde13c59b08eb76",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-5-lieux-geometriques#b5-1-m1": {
+      "hash": "bce91fa067258f73",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-5-lieux-geometriques#b5-1-q1": {
+      "hash": "60e09a939a4a885a",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-5-lieux-geometriques#b5-1-q2": {
+      "hash": "d8c154e9fdb4367c",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-5-lieux-geometriques#b5-1-q3": {
+      "hash": "7c82af2de34815e1",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-5-lieux-geometriques#b5-1-q4": {
+      "hash": "049a7675d7f3a65a",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-5-lieux-geometriques#b5-2-m1": {
+      "hash": "7d44496ff81bf69c",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-5-lieux-geometriques#b5-2-q1": {
+      "hash": "f9a291543a2d2efe",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-5-lieux-geometriques#b5-2-q2": {
+      "hash": "f794d9f5d3088a7c",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-5-lieux-geometriques#b5-2-q3": {
+      "hash": "0f024a9fc5d935b2",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/barycentre/partie-5-lieux-geometriques#b5-2-q4": {
+      "hash": "3ba82269ae6a9fe9",
+      "at": "2026-12-30"
+    },
     "sm/1bac/maths/derivation/partie-1-nombre-derive#d1-1-q1": {
       "hash": "00f87468bf20aa86",
       "at": "2026-12-13"
@@ -1337,6 +1565,7 @@
     "2026-12-06 : approbation EN BLOC des 71 questions du chapitre des suites (sm/1bac/maths/suites-numeriques), sur ordre explicite du professeur (« 3awed verifie dakchi nta olo7o » : revois tout toi-meme et mets-le en ligne). Il avait lu le PDF de relecture ; il a demande a l'assistant de tout reverifier plutot que de cliquer question par question. Audit fait partie par partie : 4 vraies erreurs corrigees (s2-1-q3 correction, s2-2-q2 erreur frequente d, s3-3-q1 option f, s4-2-q3 erreur frequente c) et 8 formulations ameliorees, avant approbation. Ce n'est PAS la facon normale de faire : par defaut le professeur approuve une par une dans tools/review.html. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>.",
     "2026-12-13 : approbation EN BLOC des 86 questions du chapitre de derivation (sm/1bac/maths/derivation) et retrait du verrou du chapitre, sur demande explicite du professeur. Il avait recu le PDF de relecture ; il a demande que l'assistant reverifie tout plutot que de cliquer question par question, comme le 2026-12-03 et le 2026-12-06. 5 questions ont ete laissees en brouillon : d3-3-q2, d6-1-q3, d6-3-q1, d6-3-q2, d7-1-q2. Le chapitre des limites reste verrouille. Ce n'est PAS la facon normale de faire : par defaut le professeur approuve une par une dans tools/review.html. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>.",
     "2026-12-14 : approbation des 5 dernieres questions de derivation (d3-3-q2, d6-1-q3, d6-3-q1, d6-3-q2, d7-1-q2), sur demande explicite du professeur (« lo7 dakchi » : mets ca en ligne), apres qu'il a lu les cinq enonces dans la conversation. Le chapitre de derivation est donc complet : 91 questions en ligne. Les quatre dernieres avaient ete mises de cote la veille parce que l'assistant avait corrige leur enonce apres relecture ; d3-3-q2 a ete reecrite le meme jour pour retirer la racine cubique, hors programme en 1re Bac. Le chapitre des limites reste verrouille. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>.",
-    "2026-12-30 : approbation EN BLOC des 57 questions du chapitre de logique (sm/1bac/maths/logique : 48 QCM, 9 methodes) par l'assistant. Le professeur l'a autorise, pour la seule tache « terminer la 1ere Bac SM » (docs/PLAN_1bac-sm.md), a approuver et publier lui-meme un chapitre une fois tous les controles passes ; ses consignes etant arrivees coupees, il a demande a l'assistant de les completer (« kamal mn 3andk »), donc les controles sont ceux ecrits dans le plan. Le professeur n'a PAS lu ces questions une par une. Ce n'est PAS la facon normale de faire : par defaut le professeur approuve une par une dans tools/review.html. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>."
+    "2026-12-30 : approbation EN BLOC des 57 questions du chapitre de logique (sm/1bac/maths/logique : 48 QCM, 9 methodes) par l'assistant. Le professeur l'a autorise, pour la seule tache « terminer la 1ere Bac SM » (docs/PLAN_1bac-sm.md), a approuver et publier lui-meme un chapitre une fois tous les controles passes ; ses consignes etant arrivees coupees, il a demande a l'assistant de les completer (« kamal mn 3andk »), donc les controles sont ceux ecrits dans le plan. Le professeur n'a PAS lu ces questions une par une. Ce n'est PAS la facon normale de faire : par defaut le professeur approuve une par une dans tools/review.html. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>.",
+    "2026-12-30 : approbation EN BLOC des 57 questions du chapitre barycentre (sm/1bac/maths/barycentre : 48 QCM, 9 methodes) par l'assistant, sous la meme autorisation que le chapitre de logique (tache « terminer la 1ere Bac SM », docs/PLAN_1bac-sm.md), tous les controles du plan etant passes. Le professeur n'a PAS lu ces questions une par une. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>."
   ]
 }

@@ -5,7 +5,7 @@ Commencé le 2026-12-30. À lire en premier par toute session qui continue ce tr
 ## État
 
 - [x] Étape 0 : inventaire, ordre officiel, copie privée des sources.
-- [ ] Étape 1 : chapitres manquants, un par un (voir le tableau). **1 sur 12 est fait : Logique.** Prochain : Barycentre (Ch05).
+- [ ] Étape 1 : chapitres manquants, un par un (voir le tableau). **2 sur 12 sont faits** (voir le tableau). Prochain : Produit scalaire, étude analytique (Ch06).
 
 **Consignes du professeur (2026-12-30).** Travailler seul, un chapitre à la fois, sans poser de questions. Pour cette tâche seulement, l'assistant peut approuver, committer et pousser un chapitre lui-même, mais uniquement quand tous les contrôles passent. Son message est arrivé coupé (fin de l'étape 1, parties CHECKS et DRIVE absentes) ; il a répondu « kamal mn 3andk » (complète de ton côté). Lecture retenue, qui lui a été dite :
 
@@ -21,7 +21,7 @@ Source : note ministérielle 126, « التوزيع الدوري لبرنامج 
 | 1 | Notions de logique | 1 | 1-2 | Ch01 | 1.00 | en ligne (57), publié le 2026-12-30 |
 | 2 | Ensembles et applications | 1 | 2-3 | Ch02, Ch03 | 1.01, 1.02 | en ligne (58) |
 | 3 | Fonctions numériques | 1 | 3-5 | Ch04 | 1.02 | en ligne (55) |
-| 4 | Barycentre | 1 | 5-7 | Ch05 | 1.00 | **manquant** |
+| 4 | Barycentre | 1 | 5-7 | Ch05 | 1.00 | en ligne (57), publié le 2026-12-30 |
 | 5 | Produit scalaire, étude analytique | 1 | 7-10 | Ch06 | 1.00 | **manquant** |
 | 6 | Calcul trigonométrique | 1 | 10-11 | Ch08 | 1.00 | **manquant** |
 | 7 | Suites numériques | 1 | 11-13 | Ch07 | 1.00 | en ligne (71) |
@@ -67,6 +67,7 @@ En cas de doute mathématique : la question reste en brouillon et va dans la lis
 ## Doutes et erreurs à signaler au professeur
 
 - **Logique (Ch01)** : aucune erreur trouvée à la lecture du polycopié ; aucune question laissée en brouillon.
+- **Barycentre dans le plan (Ch05)** : aucune erreur trouvée à la lecture du polycopié ; aucune question laissée en brouillon.
 
 - **En ligne, Dérivation, `d6-1-q3`** : on demande le « plus grand intervalle » où x³ − 3x est strictement décroissante et la réponse est ]−1 ; 1[. Le plus grand est [−1 ; 1]. À corriger.
 - **En ligne, Dérivation, `d7-1-q2`** : la réponse est juste, mais la correction affirme « un extremum demande que f′ s'annule en changeant de signe ». C'est une condition suffisante, pas nécessaire. À reformuler.

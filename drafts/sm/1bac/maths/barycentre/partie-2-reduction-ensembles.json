@@ -1,0 +1,542 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-2-reduction-ensembles",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "barycentre",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 2,
+  "title": "Réduire une somme vectorielle, ensembles de points",
+  "summary": "Tu sais remplacer une somme de vecteurs par un seul vecteur avec le barycentre, traiter le cas où la somme des poids est nulle, et trouver un cercle ou une médiatrice à partir d'une égalité de normes.",
+  "capacites": [
+    "1bac.barycentre.c1",
+    "1bac.barycentre.c5"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "b2-1",
+      "number": 1,
+      "title": "Propriété caractéristique : réduire",
+      "exercises": [
+        {
+          "id": "b2-1-q1",
+          "capacites": [
+            "1bac.barycentre.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $G$ le barycentre de $\\{(A;5);(B;-2)\\}$. Pour tout point $M$ du plan, $5\\overrightarrow{MA}-2\\overrightarrow{MB}$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3\\overrightarrow{MG}$"
+            },
+            {
+              "id": "b",
+              "text": "$7\\overrightarrow{MG}$"
+            },
+            {
+              "id": "c",
+              "text": "$3\\overrightarrow{GM}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\overrightarrow{MG}$"
+            },
+            {
+              "id": "e",
+              "text": "$3\\overrightarrow{AB}$"
+            },
+            {
+              "id": "f",
+              "text": "$-10\\overrightarrow{MG}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Propriété caractéristique : $a\\overrightarrow{MA}+b\\overrightarrow{MB}=(a+b)\\overrightarrow{MG}$.",
+          "correction": [
+            "On a : $5+(-2)=3\\neq0$.",
+            "Alors, pour tout point $M$ : $5\\overrightarrow{MA}-2\\overrightarrow{MB}=(5-2)\\overrightarrow{MG}$.",
+            "Donc : $\\boxed{5\\overrightarrow{MA}-2\\overrightarrow{MB}=3\\overrightarrow{MG}}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as oublié le signe de $-2$ : la somme des poids est $5-2=3$.",
+            "c": "Le vecteur part de $M$, comme $\\overrightarrow{MA}$ et $\\overrightarrow{MB}$ : c'est $\\overrightarrow{MG}$ et non $\\overrightarrow{GM}$.",
+            "d": "Tu as oublié le coefficient : c'est la somme des poids.",
+            "e": "Le résultat dépend de $M$, car la somme des poids n'est pas nulle.",
+            "f": "Tu as multiplié les poids : il faut les additionner."
+          },
+          "verify": "5-2 == 3",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "b2-1-q2",
+          "capacites": [
+            "1bac.barycentre.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soient $A$, $B$, $C$ trois points et $I$ le milieu de $[BC]$. Pour tout point $M$ du plan, $2\\overrightarrow{MA}-\\overrightarrow{MB}-\\overrightarrow{MC}$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2\\overrightarrow{IA}$"
+            },
+            {
+              "id": "b",
+              "text": "$2\\overrightarrow{AI}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\vec{0}$"
+            },
+            {
+              "id": "d",
+              "text": "$2\\overrightarrow{MI}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\overrightarrow{IA}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\overrightarrow{BC}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Commence par réduire $\\overrightarrow{MB}+\\overrightarrow{MC}$ avec le milieu $I$ de $[BC]$.",
+          "correction": [
+            "Soit $M$ un point du plan. On a : $\\overrightarrow{MB}+\\overrightarrow{MC}=2\\overrightarrow{MI}$ $\\{I$ milieu de $[BC]\\}$.",
+            "Alors : $2\\overrightarrow{MA}-\\overrightarrow{MB}-\\overrightarrow{MC}=2\\overrightarrow{MA}-2\\overrightarrow{MI}$",
+            "$=2(\\overrightarrow{MA}+\\overrightarrow{IM})$.",
+            "Donc : $\\boxed{2\\overrightarrow{MA}-\\overrightarrow{MB}-\\overrightarrow{MC}=2\\overrightarrow{IA}}$",
+            "Remarque : la somme des coefficients est nulle, et le vecteur ne dépend pas de $M$."
+          ],
+          "misconceptions": {
+            "b": "Erreur de sens : $2\\overrightarrow{MA}-2\\overrightarrow{MI}=2(\\overrightarrow{IM}+\\overrightarrow{MA})=2\\overrightarrow{IA}$.",
+            "c": "La somme des coefficients est nulle, mais le vecteur obtenu est constant, il n'est pas forcément nul.",
+            "d": "$\\overrightarrow{MB}+\\overrightarrow{MC}=2\\overrightarrow{MI}$, mais il reste le terme $2\\overrightarrow{MA}$ et un signe moins.",
+            "e": "Tu as oublié le facteur $2$ : $\\overrightarrow{MB}+\\overrightarrow{MC}=2\\overrightarrow{MI}$.",
+            "f": "On a $-\\overrightarrow{MB}-\\overrightarrow{MC}$ et non $-\\overrightarrow{MB}+\\overrightarrow{MC}$."
+          },
+          "verify": "2-1-1 == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "b2-1-q3",
+          "capacites": [
+            "1bac.barycentre.c1",
+            "1bac.barycentre.c5"
+          ],
+          "difficulty": "medium",
+          "question": "Soient $A$ et $B$ deux points distincts. Quel point $M$ vérifie $2\\overrightarrow{MA}+3\\overrightarrow{MB}=5\\overrightarrow{AB}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Le point $M$ tel que $\\overrightarrow{AM}=-\\dfrac25\\overrightarrow{AB}$"
+            },
+            {
+              "id": "b",
+              "text": "Le point $M$ tel que $\\overrightarrow{AM}=\\dfrac85\\overrightarrow{AB}$"
+            },
+            {
+              "id": "c",
+              "text": "Le point $M$ tel que $\\overrightarrow{AM}=\\dfrac35\\overrightarrow{AB}$"
+            },
+            {
+              "id": "d",
+              "text": "Le point $M$ tel que $\\overrightarrow{AM}=\\dfrac25\\overrightarrow{AB}$"
+            },
+            {
+              "id": "e",
+              "text": "Le point $M$ tel que $\\overrightarrow{AM}=-\\overrightarrow{AB}$"
+            },
+            {
+              "id": "f",
+              "text": "Aucun point $M$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Remplace $2\\overrightarrow{MA}+3\\overrightarrow{MB}$ par $5\\overrightarrow{MG}$, puis utilise $\\overrightarrow{AM}=\\overrightarrow{AG}+\\overrightarrow{GM}$.",
+          "correction": [
+            "On pose : $G$ le barycentre de $\\{(A;2);(B;3)\\}$ $\\{2+3=5\\neq0\\}$.",
+            "On a : $2\\overrightarrow{MA}+3\\overrightarrow{MB}=5\\overrightarrow{AB}\\iff5\\overrightarrow{MG}=5\\overrightarrow{AB}$",
+            "$\\iff\\overrightarrow{GM}=-\\overrightarrow{AB}$.",
+            "Or : $\\overrightarrow{AG}=\\dfrac35\\overrightarrow{AB}$.",
+            "Alors : $\\overrightarrow{AM}=\\overrightarrow{AG}+\\overrightarrow{GM}=\\dfrac35\\overrightarrow{AB}-\\overrightarrow{AB}$.",
+            "Donc : $\\boxed{\\overrightarrow{AM}=-\\dfrac25\\overrightarrow{AB}}$"
+          ],
+          "misconceptions": {
+            "b": "Erreur de signe : de $5\\overrightarrow{MG}=5\\overrightarrow{AB}$ on tire $\\overrightarrow{GM}=-\\overrightarrow{AB}$.",
+            "c": "C'est le barycentre $G$ : pour $M=G$, le membre de gauche est $\\vec{0}$ et non $5\\overrightarrow{AB}$.",
+            "d": "On trouve $\\overrightarrow{MA}=\\dfrac25\\overrightarrow{AB}$ : il faut prendre l'opposé pour obtenir $\\overrightarrow{AM}$.",
+            "e": "Tu as trouvé $\\overrightarrow{GM}=-\\overrightarrow{AB}$, mais le vecteur demandé part de $A$ : il faut ajouter $\\overrightarrow{AG}$.",
+            "f": "La somme des poids est $5\\neq0$ : l'équation a une solution unique."
+          },
+          "verify": "Rational(3,5)-1 == -Rational(2,5)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "b2-1-q4",
+          "capacites": [
+            "1bac.barycentre.c1",
+            "1bac.barycentre.c5"
+          ],
+          "difficulty": "hard",
+          "question": "Soient $ABC$ un triangle, $I$ le milieu de $[AB]$ et $G$ son centre de gravité ; on rappelle que $\\overrightarrow{MA}+\\overrightarrow{MB}+\\overrightarrow{MC}=3\\overrightarrow{MG}$ pour tout $M$. Quel est l'ensemble des points $M$ tels que les vecteurs $\\overrightarrow{MA}+\\overrightarrow{MB}+\\overrightarrow{MC}$ et $\\overrightarrow{MA}+\\overrightarrow{MB}-2\\overrightarrow{MC}$ soient colinéaires ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "La droite $(CI)$"
+            },
+            {
+              "id": "b",
+              "text": "Le point $G$ seulement"
+            },
+            {
+              "id": "c",
+              "text": "La droite $(AB)$"
+            },
+            {
+              "id": "d",
+              "text": "La droite passant par $G$ et parallèle à $(AB)$"
+            },
+            {
+              "id": "e",
+              "text": "Le cercle de centre $G$ passant par $C$"
+            },
+            {
+              "id": "f",
+              "text": "La médiatrice de $[CI]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Réduis chaque vecteur : le premier avec $G$, le second avec le milieu $I$. Lequel ne dépend pas de $M$ ?",
+          "correction": [
+            "Soit $M$ un point du plan. On a : $\\overrightarrow{MA}+\\overrightarrow{MB}+\\overrightarrow{MC}=3\\overrightarrow{MG}$.",
+            "On a : $\\overrightarrow{MA}+\\overrightarrow{MB}-2\\overrightarrow{MC}=2\\overrightarrow{MI}-2\\overrightarrow{MC}=2\\overrightarrow{CI}$, vecteur constant et non nul.",
+            "Alors : les deux vecteurs sont colinéaires $\\iff\\overrightarrow{MG}$ et $\\overrightarrow{CI}$ sont colinéaires.",
+            "$\\iff M$ est sur la droite passant par $G$ et de vecteur directeur $\\overrightarrow{CI}$.",
+            "Or : $G$ est sur la médiane $(CI)$.",
+            "Donc : $\\boxed{\\text{l'ensemble est la droite }(CI)}$"
+          ],
+          "misconceptions": {
+            "b": "Pour $M=G$ le premier vecteur est nul, donc $G$ convient, mais d'autres points conviennent aussi.",
+            "c": "Le second vecteur est $2\\overrightarrow{CI}$ : il dirige la droite $(CI)$ et non la droite $(AB)$.",
+            "d": "La droite passe bien par $G$, mais sa direction est celle de $\\overrightarrow{CI}$.",
+            "e": "Un cercle vient d'une égalité de normes ; ici on parle de vecteurs colinéaires.",
+            "f": "Une médiatrice vient d'une égalité de distances ; la colinéarité donne une droite de direction $\\overrightarrow{CI}$."
+          },
+          "verify": "1+1-2 == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "b2-1-m1",
+          "capacites": [
+            "1bac.barycentre.c1",
+            "1bac.barycentre.c5"
+          ],
+          "title": "Méthode : réduire une expression vectorielle",
+          "statement": "Soient $A$ et $B$ deux points distincts. 1) Réduire, pour tout point $M$ : $\\vec{u}=\\overrightarrow{MA}-3\\overrightarrow{MB}$ et $\\vec{v}=3\\overrightarrow{MA}-3\\overrightarrow{MB}$. 2) Déterminer le point $M$ tel que $\\overrightarrow{MA}-3\\overrightarrow{MB}=2\\overrightarrow{AB}$.",
+          "method": [
+            "On calcule d'abord la somme des coefficients.",
+            "Si elle n'est pas nulle : on introduit le barycentre $G$ et on remplace par $(a+b)\\overrightarrow{MG}$.",
+            "Si elle est nulle : le vecteur est constant ; on le calcule avec la relation de Chasles."
+          ],
+          "correction": [
+            "1) On a : $1-3=-2\\neq0$. On pose : $G$ le barycentre de $\\{(A;1);(B;-3)\\}$.",
+            "Alors : $\\boxed{\\vec{u}=-2\\overrightarrow{MG}}$",
+            "On a : $3-3=0$, alors $\\vec{v}=3(\\overrightarrow{MA}+\\overrightarrow{BM})$.",
+            "Alors : $\\boxed{\\vec{v}=3\\overrightarrow{BA}}$",
+            "2) On a : $\\overrightarrow{MA}-3\\overrightarrow{MB}=2\\overrightarrow{AB}\\iff-2\\overrightarrow{MG}=2\\overrightarrow{AB}$",
+            "$\\iff\\overrightarrow{GM}=\\overrightarrow{AB}$.",
+            "Or : $\\overrightarrow{AG}=\\dfrac{-3}{1-3}\\overrightarrow{AB}=\\dfrac32\\overrightarrow{AB}$.",
+            "Alors : $\\overrightarrow{AM}=\\overrightarrow{AG}+\\overrightarrow{GM}=\\dfrac32\\overrightarrow{AB}+\\overrightarrow{AB}$.",
+            "Donc : $\\boxed{\\overrightarrow{AM}=\\dfrac52\\overrightarrow{AB}}$"
+          ],
+          "verify": "Rational(-3,1-3)+1 == Rational(5,2)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b2-2",
+      "number": 2,
+      "title": "Ensembles de points avec des normes",
+      "exercises": [
+        {
+          "id": "b2-2-q1",
+          "capacites": [
+            "1bac.barycentre.c5"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $G$ le barycentre de $\\{(A;1);(B;3)\\}$. L'ensemble des points $M$ tels que $\\|\\overrightarrow{MA}+3\\overrightarrow{MB}\\|=12$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "le cercle de centre $G$ et de rayon $3$"
+            },
+            {
+              "id": "b",
+              "text": "le cercle de centre $G$ et de rayon $12$"
+            },
+            {
+              "id": "c",
+              "text": "le cercle de centre $G$ et de rayon $4$"
+            },
+            {
+              "id": "d",
+              "text": "le cercle de centre le milieu de $[AB]$ et de rayon $3$"
+            },
+            {
+              "id": "e",
+              "text": "la médiatrice de $[AB]$"
+            },
+            {
+              "id": "f",
+              "text": "le point $G$ seulement"
+            }
+          ],
+          "answer": "a",
+          "hint": "Remplace $\\overrightarrow{MA}+3\\overrightarrow{MB}$ par un seul vecteur, avec le point $G$.",
+          "correction": [
+            "Soit $M$ un point du plan. On a : $\\overrightarrow{MA}+3\\overrightarrow{MB}=4\\overrightarrow{MG}$ $\\{1+3=4\\neq0\\}$.",
+            "$\\|\\overrightarrow{MA}+3\\overrightarrow{MB}\\|=12\\iff4MG=12$",
+            "$\\iff MG=3$",
+            "Donc : $\\boxed{\\text{c'est le cercle de centre }G\\text{ et de rayon }3}$"
+          ],
+          "misconceptions": {
+            "b": "On a $4MG=12$ : il faut diviser par la somme des poids.",
+            "c": "$4$ est la somme des poids ; le rayon est $\\dfrac{12}{4}=3$.",
+            "d": "Les poids sont différents : le centre est $G$ et non le milieu de $[AB]$.",
+            "e": "Une médiatrice vient d'une égalité du type $MA=MB$ ; ici la distance $MG$ est constante.",
+            "f": "$M=G$ donne une norme nulle, et non $12$."
+          },
+          "verify": "Rational(12,1+3) == 3",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "b2-2-q2",
+          "capacites": [
+            "1bac.barycentre.c5"
+          ],
+          "difficulty": "medium",
+          "question": "Soient $A$ et $B$ deux points distincts, $G$ le barycentre de $\\{(A;5);(B;-1)\\}$ et $G'$ celui de $\\{(A;1);(B;3)\\}$. L'ensemble des points $M$ tels que $\\|5\\overrightarrow{MA}-\\overrightarrow{MB}\\|=\\|\\overrightarrow{MA}+3\\overrightarrow{MB}\\|$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "la médiatrice de $[GG']$"
+            },
+            {
+              "id": "b",
+              "text": "la médiatrice de $[AB]$"
+            },
+            {
+              "id": "c",
+              "text": "le cercle de diamètre $[GG']$"
+            },
+            {
+              "id": "d",
+              "text": "la droite $(GG')$"
+            },
+            {
+              "id": "e",
+              "text": "le cercle de centre $G$ passant par $G'$"
+            },
+            {
+              "id": "f",
+              "text": "l'ensemble vide"
+            }
+          ],
+          "answer": "a",
+          "hint": "Réduis chaque membre : les deux sommes de poids sont égales à $4$.",
+          "correction": [
+            "Soit $M$ un point du plan. On a : $5\\overrightarrow{MA}-\\overrightarrow{MB}=4\\overrightarrow{MG}$ et $\\overrightarrow{MA}+3\\overrightarrow{MB}=4\\overrightarrow{MG'}$.",
+            "Alors : l'égalité devient $4MG=4MG'\\iff MG=MG'$.",
+            "Or : $\\overrightarrow{AG}=-\\dfrac14\\overrightarrow{AB}$ et $\\overrightarrow{AG'}=\\dfrac34\\overrightarrow{AB}$, alors $G\\neq G'$.",
+            "Donc : $\\boxed{\\text{c'est la médiatrice de }[GG']}$"
+          ],
+          "misconceptions": {
+            "b": "On obtient $MG=MG'$, pas $MA=MB$ ; et le milieu de $[GG']$ n'est pas celui de $[AB]$.",
+            "c": "Ce cercle vient de $\\overrightarrow{MG}\\cdot\\overrightarrow{MG'}=0$ ; ici on a $MG=MG'$.",
+            "d": "Sur $(GG')$, un seul point est à égale distance de $G$ et de $G'$ : leur milieu.",
+            "e": "Ce cercle vient de $MG=GG'$ ; ici les deux distances $MG$ et $MG'$ varient.",
+            "f": "Le milieu de $[GG']$ vérifie l'égalité : l'ensemble n'est pas vide."
+          },
+          "verify": "5-1 == 1+3 and Rational(-1,4) != Rational(3,4)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "b2-2-q3",
+          "capacites": [
+            "1bac.barycentre.c5"
+          ],
+          "difficulty": "medium",
+          "question": "Soient $A$ et $B$ tels que $AB=6$ et $G$ le barycentre de $\\{(A;1);(B;2)\\}$. L'ensemble des points $M$ tels que $\\|\\overrightarrow{MA}+2\\overrightarrow{MB}\\|=\\|\\overrightarrow{MA}-\\overrightarrow{MB}\\|$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "le cercle de centre $G$ et de rayon $2$"
+            },
+            {
+              "id": "b",
+              "text": "la médiatrice de $[AB]$"
+            },
+            {
+              "id": "c",
+              "text": "le cercle de centre $G$ et de rayon $6$"
+            },
+            {
+              "id": "d",
+              "text": "le cercle de centre $G$ et de rayon $18$"
+            },
+            {
+              "id": "e",
+              "text": "le cercle de centre le milieu de $[AB]$ et de rayon $2$"
+            },
+            {
+              "id": "f",
+              "text": "le plan tout entier"
+            }
+          ],
+          "answer": "a",
+          "hint": "Dans le second membre, la somme des coefficients est nulle : calcule ce vecteur constant.",
+          "correction": [
+            "Soit $M$ un point du plan. On a : $\\overrightarrow{MA}+2\\overrightarrow{MB}=3\\overrightarrow{MG}$ et $\\overrightarrow{MA}-\\overrightarrow{MB}=\\overrightarrow{BA}$.",
+            "Alors : l'égalité devient $3MG=AB\\iff3MG=6$",
+            "$\\iff MG=2$",
+            "Donc : $\\boxed{\\text{c'est le cercle de centre }G\\text{ et de rayon }2}$"
+          ],
+          "misconceptions": {
+            "b": "Le second membre n'est pas une distance qui dépend de $M$ : $\\overrightarrow{MA}-\\overrightarrow{MB}=\\overrightarrow{BA}$ est constant.",
+            "c": "On a $3MG=6$ : il faut diviser par $3$.",
+            "d": "Tu as multiplié par $3$ au lieu de diviser : $3MG=6$ donne $MG=2$.",
+            "e": "Les poids $1$ et $2$ sont différents : le centre est $G$.",
+            "f": "Pour $M=G$ le premier membre est nul et le second vaut $6$ : l'égalité n'est pas toujours vraie."
+          },
+          "verify": "Rational(6,3) == 2",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "b2-2-q4",
+          "capacites": [
+            "1bac.barycentre.c1",
+            "1bac.barycentre.c5"
+          ],
+          "difficulty": "hard",
+          "question": "Soient $A$ et $B$ tels que $AB=6$ et $(\\Gamma)$ l'ensemble des points $M$ tels que $\\|2\\overrightarrow{MA}+\\overrightarrow{MB}\\|=\\|2\\overrightarrow{MA}-2\\overrightarrow{MB}\\|$. Quelle affirmation est vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(\\Gamma)$ est un cercle de rayon $4$ qui passe par $B$"
+            },
+            {
+              "id": "b",
+              "text": "$(\\Gamma)$ est un cercle de rayon $4$ qui passe par $A$"
+            },
+            {
+              "id": "c",
+              "text": "$(\\Gamma)$ est un cercle de rayon $2$ qui passe par $A$"
+            },
+            {
+              "id": "d",
+              "text": "$(\\Gamma)$ est un cercle de rayon $12$ de centre $G$"
+            },
+            {
+              "id": "e",
+              "text": "$(\\Gamma)$ est une médiatrice"
+            },
+            {
+              "id": "f",
+              "text": "$(\\Gamma)$ est un cercle de rayon $4$ qui ne passe ni par $A$ ni par $B$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Trouve d'abord le centre et le rayon, puis compare le rayon avec $GA$ et $GB$.",
+          "correction": [
+            "On pose : $G$ le barycentre de $\\{(A;2);(B;1)\\}$ $\\{2+1=3\\neq0\\}$.",
+            "Soit $M$ un point du plan. On a : $2\\overrightarrow{MA}+\\overrightarrow{MB}=3\\overrightarrow{MG}$ et $2\\overrightarrow{MA}-2\\overrightarrow{MB}=2\\overrightarrow{BA}$.",
+            "Alors : $M\\in(\\Gamma)\\iff3MG=2AB=12\\iff MG=4$.",
+            "Or : $\\overrightarrow{AG}=\\dfrac13\\overrightarrow{AB}$, alors $GA=2$ et $GB=6-2=4$.",
+            "Donc : $(\\Gamma)$ est le cercle de centre $G$ et de rayon $4$, et $\\boxed{B\\in(\\Gamma)}$."
+          ],
+          "misconceptions": {
+            "b": "Le rayon est juste, mais $GA=2$ : c'est $B$ qui est à la distance $4$ du centre.",
+            "c": "Tu as pris $\\|2\\overrightarrow{MA}-2\\overrightarrow{MB}\\|=AB$ : c'est $2AB=12$, donc $3MG=12$.",
+            "d": "$12$ est la valeur de $3MG$ : le rayon est $\\dfrac{12}{3}=4$.",
+            "e": "Dans le second membre la somme des coefficients est nulle : ce vecteur est constant, il n'y a pas de second barycentre.",
+            "f": "Calcule $GB$ : $\\overrightarrow{AG}=\\dfrac13\\overrightarrow{AB}$ donne $GA=2$ et $GB=4$, qui est égal au rayon."
+          },
+          "verify": "Rational(2*6,3) == 4 and 6-Rational(1,3)*6 == 4",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "b2-2-m1",
+          "capacites": [
+            "1bac.barycentre.c5"
+          ],
+          "title": "Méthode : ensemble de points avec des normes",
+          "statement": "Soient $A$ et $B$ deux points distincts. Déterminer : 1) l'ensemble $(E)$ des points $M$ tels que $\\|\\overrightarrow{MA}+4\\overrightarrow{MB}\\|=15$ ; 2) l'ensemble $(F)$ des points $M$ tels que $\\|\\overrightarrow{MA}+4\\overrightarrow{MB}\\|=\\|6\\overrightarrow{MA}-\\overrightarrow{MB}\\|$.",
+          "method": [
+            "On remplace chaque somme par un seul vecteur, avec un barycentre.",
+            "$MG=r$ avec $r>0$ : cercle de centre $G$ et de rayon $r$.",
+            "$MG=MG'$ avec $G\\neq G'$ : médiatrice de $[GG']$. On vérifie que $G\\neq G'$."
+          ],
+          "correction": [
+            "On pose : $G$ le barycentre de $\\{(A;1);(B;4)\\}$ et $G'$ celui de $\\{(A;6);(B;-1)\\}$ $\\{$sommes égales à $5\\}$.",
+            "1) Soit $M$ un point du plan.",
+            "$M\\in(E)\\iff5MG=15\\iff MG=3$",
+            "Donc : $\\boxed{(E)\\text{ est le cercle de centre }G\\text{ et de rayon }3}$",
+            "2) Soit $M$ un point du plan.",
+            "$M\\in(F)\\iff5MG=5MG'\\iff MG=MG'$",
+            "On a : $\\overrightarrow{AG}=\\dfrac45\\overrightarrow{AB}$ et $\\overrightarrow{AG'}=-\\dfrac15\\overrightarrow{AB}$, alors $G\\neq G'$.",
+            "Donc : $\\boxed{(F)\\text{ est la médiatrice de }[GG']}$"
+          ],
+          "verify": "1+4 == 6-1 and Rational(15,5) == 3",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

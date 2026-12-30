@@ -5,6 +5,7 @@ Toutes les modifications notables du projet. Format : date — résumé.
 ## 2026-12-30
 
 - **Nouveau chapitre en ligne : Logique** (1ère Bac SM, chapitre 1) : 4 Parties, 12 sous-parties, 48 QCM et 9 exercices de méthode, nouveaux, d'après le cours Ch01 et les capacités `1bac.logique.c1` à `c3`. Approuvé par l'assistant sur autorisation du professeur, pour cette tâche seulement (`docs/PLAN_1bac-sm.md`). Les autres chapitres avancent d'un numéro ; « Limites » passe au semestre 1, comme dans la note 126.
+- **Nouveau chapitre en ligne : Barycentre dans le plan** (1ère Bac SM) : 5 Parties, 12 sous-parties, 48 QCM et 9 exercices de méthode, nouveaux, d'après le cours Ch05 et les capacités `1bac.barycentre.c1` à `c5`. Même autorisation que Logique (`docs/PLAN_1bac-sm.md`).
 - **Signaler une erreur, plus visible** : la phrase « Tu penses avoir trouvé une erreur ? Écris-moi par e-mail. » et l'adresse du professeur sont écrites en bas de chaque page, sous chaque question d'entraînement et sous chaque série. L'e-mail envoyé depuis une question porte le chapitre et son identifiant. Service worker `mcf-v26`.
 
 ## 2026-12-19
@@ -410,8 +411,8 @@ eq1$ n'est jamais arithmétique ni géométrique : faux si $b=0$ (géométrique)
 
 ## Where we stopped (2026-12-30)
 
-- **Travail en cours : terminer le contenu 1ère Bac SM.** Plan, ordre officiel et état chapitre par chapitre : `docs/PLAN_1bac-sm.md`. 1 chapitre manquant sur 12 est en ligne (Logique). **Prochain : Barycentre** (Ch05).
-- En ligne : Logique, Ensembles et applications, Fonctions numériques, Suites, Dérivation (332 questions). Limites : 80 questions en brouillon, verrouillé.
+- **Travail en cours : terminer le contenu 1ère Bac SM.** Plan, ordre officiel et état chapitre par chapitre : `docs/PLAN_1bac-sm.md`. 2 chapitres manquants sur 12 sont en ligne (Logique, Barycentre). **Prochain : Produit scalaire, étude analytique (Ch06)**.
+- En ligne : Logique, Barycentre, Ensembles et applications, Fonctions numériques, Suites, Dérivation (389 questions). Limites : 80 questions en brouillon, verrouillé.
 - Séries d'exercices : une série corrigée (Applications).
 - En attente du professeur : aperçu du design « cahier du prof » (`tools/design-preview.html`, local, non commité).
 
