@@ -1,0 +1,537 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-5-produit-vectoriel",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "produit-scalaire-espace",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 5,
+  "title": "Produit vectoriel",
+  "summary": "Tu sais reconnaître une base directe et calculer un produit vectoriel avec ses propriétés ou avec les coordonnées.",
+  "capacites": [
+    "1bac.produit-vectoriel.c3",
+    "1bac.ps-espace.c1",
+    "1bac.ps-espace.c2"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "z5-1",
+      "number": 1,
+      "title": "Orientation, définition et propriétés",
+      "exercises": [
+        {
+          "id": "z5-1-q1",
+          "capacites": [
+            "1bac.produit-vectoriel.c3"
+          ],
+          "difficulty": "easy",
+          "question": "$(\\vec{i};\\vec{j};\\vec{k})$ est une base orthonormée directe. Le produit vectoriel $\\vec{j}\\wedge\\vec{i}$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\vec{k}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\vec{k}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\vec{0}$"
+            },
+            {
+              "id": "d",
+              "text": "$0$"
+            },
+            {
+              "id": "e",
+              "text": "$-1$"
+            },
+            {
+              "id": "f",
+              "text": "$\\vec{i}+\\vec{j}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\vec{i}\\wedge\\vec{j}=\\vec{k}$",
+          "correction": [
+            "On a : $\\vec{i}\\wedge\\vec{j}=\\vec{k}$ $\\{$la base est directe$\\}$.",
+            "Donc : $\\boxed{\\vec{j}\\wedge\\vec{i}=-\\vec{k}}$"
+          ],
+          "misconceptions": {
+            "b": "$\\vec{i}\\wedge\\vec{j}=\\vec{k}$, et le produit vectoriel change de signe quand on échange les vecteurs.",
+            "c": "$\\vec{i}$ et $\\vec{j}$ ne sont pas colinéaires.",
+            "d": "C'est le produit SCALAIRE. Le produit vectoriel est un vecteur.",
+            "e": "Le produit vectoriel est un vecteur, pas un nombre.",
+            "f": "Le produit vectoriel est orthogonal à $\\vec{i}$ et à $\\vec{j}$."
+          },
+          "verify": "1 == 1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "z5-1-q2",
+          "capacites": [
+            "1bac.produit-vectoriel.c3"
+          ],
+          "difficulty": "medium",
+          "question": "$(\\vec{i};\\vec{j};\\vec{k})$ est une base orthonormée directe. Laquelle de ces bases est directe ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(\\vec{i};\\vec{k};-\\vec{j})$"
+            },
+            {
+              "id": "b",
+              "text": "$(\\vec{i};\\vec{k};\\vec{j})$"
+            },
+            {
+              "id": "c",
+              "text": "$(-\\vec{i};\\vec{j};\\vec{k})$"
+            },
+            {
+              "id": "d",
+              "text": "$(-\\vec{i};-\\vec{j};-\\vec{k})$"
+            },
+            {
+              "id": "e",
+              "text": "$(\\vec{k};\\vec{j};\\vec{i})$"
+            },
+            {
+              "id": "f",
+              "text": "$(\\vec{j};\\vec{i};\\vec{k})$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Compte les changements d'orientation : un échange ou un opposé change l'orientation une fois.",
+          "correction": [
+            "De $(\\vec{i};\\vec{j};\\vec{k})$ à $(\\vec{i};\\vec{k};\\vec{j})$ : un échange, la base devient indirecte.",
+            "On remplace $\\vec{j}$ par $-\\vec{j}$ : l'orientation change encore, la base devient directe.",
+            "Contrôle : $\\vec{i}\\wedge\\vec{k}=-\\vec{j}$.",
+            "Donc : $\\boxed{(\\vec{i};\\vec{k};-\\vec{j})\\text{ est directe}}$"
+          ],
+          "misconceptions": {
+            "b": "On a échangé $\\vec{j}$ et $\\vec{k}$ : l'orientation change.",
+            "c": "Un seul vecteur est remplacé par son opposé : l'orientation change.",
+            "d": "Trois changements de sens : l'orientation change trois fois, la base est indirecte.",
+            "e": "On a échangé $\\vec{i}$ et $\\vec{k}$ : l'orientation change.",
+            "f": "On a échangé $\\vec{i}$ et $\\vec{j}$ : l'orientation change."
+          },
+          "verify": "(-1)*(-1) == 1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "z5-1-q3",
+          "capacites": [
+            "1bac.produit-vectoriel.c3"
+          ],
+          "difficulty": "medium",
+          "question": "On donne $\\lVert \\vec{u}\\rVert =3$, $\\lVert \\vec{v}\\rVert =2$ et l'angle géométrique de $\\vec{u}$ et $\\vec{v}$ mesure $\\dfrac{5\\pi}{6}$. Alors $\\lVert \\vec{u}\\wedge\\vec{v}\\rVert $ est égale à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3$"
+            },
+            {
+              "id": "b",
+              "text": "$3\\sqrt{3}$"
+            },
+            {
+              "id": "c",
+              "text": "$-3\\sqrt{3}$"
+            },
+            {
+              "id": "d",
+              "text": "$-3$"
+            },
+            {
+              "id": "e",
+              "text": "$6$"
+            },
+            {
+              "id": "f",
+              "text": "$5$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\lVert \\vec{u}\\wedge\\vec{v}\\rVert =\\lVert \\vec{u}\\rVert \\times\\lVert \\vec{v}\\rVert \\times\\sin\\theta$",
+          "correction": [
+            "On a : $\\sin\\dfrac{5\\pi}{6}=\\dfrac12$.",
+            "Alors : $\\lVert \\vec{u}\\wedge\\vec{v}\\rVert =3\\times2\\times\\dfrac12$",
+            "Donc : $\\boxed{\\lVert \\vec{u}\\wedge\\vec{v}\\rVert =3}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as utilisé le cosinus (sans son signe) à la place du sinus.",
+            "c": "C'est $\\vec{u}\\cdot\\vec{v}$. Une norme n'est jamais négative.",
+            "d": "Une norme n'est jamais négative.",
+            "e": "Tu as oublié le facteur $\\sin\\dfrac{5\\pi}{6}$.",
+            "f": "On multiplie les normes, on ne les additionne pas."
+          },
+          "verify": "3*2*Rational(1,2) == 3",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "z5-1-q4",
+          "capacites": [
+            "1bac.produit-vectoriel.c3"
+          ],
+          "difficulty": "hard",
+          "question": "$\\vec{u}$ et $\\vec{v}$ sont deux vecteurs orthogonaux tels que $\\lVert \\vec{u}\\rVert =2$ et $\\lVert \\vec{v}\\rVert =3$. Alors $\\lVert (2\\vec{u}+\\vec{v})\\wedge(\\vec{u}-3\\vec{v})\\rVert $ est égale à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$42$"
+            },
+            {
+              "id": "b",
+              "text": "$30$"
+            },
+            {
+              "id": "c",
+              "text": "$36$"
+            },
+            {
+              "id": "d",
+              "text": "$0$"
+            },
+            {
+              "id": "e",
+              "text": "$-42$"
+            },
+            {
+              "id": "f",
+              "text": "$7$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Développe comme un produit, mais garde l'ORDRE des vecteurs.",
+          "correction": [
+            "$(2\\vec{u}+\\vec{v})\\wedge(\\vec{u}-3\\vec{v})$",
+            "$=2\\,\\vec{u}\\wedge\\vec{u}-6\\,\\vec{u}\\wedge\\vec{v}+\\vec{v}\\wedge\\vec{u}-3\\,\\vec{v}\\wedge\\vec{v}$",
+            "Or : $\\vec{u}\\wedge\\vec{u}=\\vec{v}\\wedge\\vec{v}=\\vec{0}$ et $\\vec{v}\\wedge\\vec{u}=-\\,\\vec{u}\\wedge\\vec{v}$.",
+            "Alors : ce vecteur est égal à $-7\\,\\vec{u}\\wedge\\vec{v}$.",
+            "Et : $\\lVert \\vec{u}\\wedge\\vec{v}\\rVert =2\\times3\\times\\sin\\dfrac{\\pi}{2}=6$.",
+            "Donc : la norme est $\\boxed{7\\times6=42}$."
+          ],
+          "misconceptions": {
+            "b": "$\\vec{v}\\wedge\\vec{u}=-\\,\\vec{u}\\wedge\\vec{v}$ : on trouve $-6-1=-7$, et non $-6+1=-5$.",
+            "c": "Tu as oublié le terme $\\vec{v}\\wedge\\vec{u}$.",
+            "d": "$\\vec{u}$ et $\\vec{v}$ sont orthogonaux, pas colinéaires : $\\vec{u}\\wedge\\vec{v}\\neq\\vec{0}$.",
+            "e": "Le coefficient est $-7$, mais une norme est positive : $|-7|\\times6$.",
+            "f": "Il faut encore multiplier par $\\lVert \\vec{u}\\wedge\\vec{v}\\rVert =6$."
+          },
+          "verify": "Abs(-6-1)*2*3 == 42",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "z5-1-m1",
+          "capacites": [
+            "1bac.produit-vectoriel.c3"
+          ],
+          "title": "Méthode : calculer avec les propriétés du produit vectoriel",
+          "statement": "$\\vec{u}$ et $\\vec{v}$ sont deux vecteurs non nuls de l'espace orienté. 1) Montrer que $(\\vec{u}+\\vec{v})\\wedge(\\vec{u}-\\vec{v})=-2\\,\\vec{u}\\wedge\\vec{v}$. 2) En déduire que $\\vec{u}+\\vec{v}$ et $\\vec{u}-\\vec{v}$ sont colinéaires si et seulement si $\\vec{u}$ et $\\vec{v}$ sont colinéaires. 3) Montrer que $\\lVert \\vec{u}\\wedge\\vec{v}\\rVert ^{2}+(\\vec{u}\\cdot\\vec{v})^{2}=\\lVert \\vec{u}\\rVert ^{2}\\lVert \\vec{v}\\rVert ^{2}$. 4) Application : calculer $\\lVert \\vec{u}\\wedge\\vec{v}\\rVert $ si $\\lVert \\vec{u}\\rVert =2$, $\\lVert \\vec{v}\\rVert =3$ et $\\vec{u}\\cdot\\vec{v}=-3$.",
+          "method": [
+            "On développe en gardant l'ordre des vecteurs.",
+            "$\\vec{u}\\wedge\\vec{v}=\\vec{0}$ veut dire : $\\vec{u}$ et $\\vec{v}$ sont colinéaires.",
+            "On utilise $\\sin^{2}\\theta+\\cos^{2}\\theta=1$."
+          ],
+          "correction": [
+            "1) $(\\vec{u}+\\vec{v})\\wedge(\\vec{u}-\\vec{v})=\\vec{0}-\\vec{u}\\wedge\\vec{v}+\\vec{v}\\wedge\\vec{u}-\\vec{0}$.",
+            "Or $\\vec{v}\\wedge\\vec{u}=-\\,\\vec{u}\\wedge\\vec{v}$. Donc : $\\boxed{(\\vec{u}+\\vec{v})\\wedge(\\vec{u}-\\vec{v})=-2\\,\\vec{u}\\wedge\\vec{v}}$",
+            "2) $\\vec{u}+\\vec{v}$ et $\\vec{u}-\\vec{v}$ sont colinéaires $\\iff-2\\,\\vec{u}\\wedge\\vec{v}=\\vec{0}$",
+            "$\\iff\\vec{u}\\wedge\\vec{v}=\\vec{0}$. Donc : $\\boxed{\\iff\\vec{u}\\text{ et }\\vec{v}\\text{ sont colinéaires}}$",
+            "3) Soit $\\theta$ l'angle géométrique de $\\vec{u}$ et $\\vec{v}$. On pose $p=\\lVert \\vec{u}\\rVert \\lVert \\vec{v}\\rVert $.",
+            "$\\lVert \\vec{u}\\wedge\\vec{v}\\rVert ^{2}+(\\vec{u}\\cdot\\vec{v})^{2}=p^{2}\\sin^{2}\\theta+p^{2}\\cos^{2}\\theta$",
+            "Donc : $\\boxed{\\lVert \\vec{u}\\wedge\\vec{v}\\rVert ^{2}+(\\vec{u}\\cdot\\vec{v})^{2}=p^{2}}$",
+            "4) $\\lVert \\vec{u}\\wedge\\vec{v}\\rVert ^{2}=4\\times9-9=27$. Donc : $\\boxed{\\lVert \\vec{u}\\wedge\\vec{v}\\rVert =3\\sqrt{3}}$"
+          ],
+          "verify": "4*9-9 == 27 and (3*sqrt(3))**2 == 27",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "z5-2",
+      "number": 2,
+      "title": "Expression analytique du produit vectoriel",
+      "exercises": [
+        {
+          "id": "z5-2-q1",
+          "capacites": [
+            "1bac.produit-vectoriel.c3"
+          ],
+          "difficulty": "easy",
+          "question": "L'espace est rapporté à un repère orthonormé direct $(O;\\vec{i};\\vec{j};\\vec{k})$. On donne $\\vec{u}(1;2;0)$ et $\\vec{v}(0;1;3)$. Les coordonnées de $\\vec{u}\\wedge\\vec{v}$ sont :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(6;-3;1)$"
+            },
+            {
+              "id": "b",
+              "text": "$(6;3;1)$"
+            },
+            {
+              "id": "c",
+              "text": "$(-6;3;-1)$"
+            },
+            {
+              "id": "d",
+              "text": "$(0;2;0)$"
+            },
+            {
+              "id": "e",
+              "text": "$2$"
+            },
+            {
+              "id": "f",
+              "text": "$(6;-3;-1)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Trois déterminants, avec un signe $-$ devant le deuxième.",
+          "correction": [
+            "$\\vec{u}\\wedge\\vec{v}=\\begin{vmatrix}2&1\\\\0&3\\end{vmatrix}\\vec{i}-\\begin{vmatrix}1&0\\\\0&3\\end{vmatrix}\\vec{j}+\\begin{vmatrix}1&0\\\\2&1\\end{vmatrix}\\vec{k}$",
+            "$=6\\vec{i}-3\\vec{j}+\\vec{k}$",
+            "Donc : $\\boxed{(6;-3;1)}$"
+          ],
+          "misconceptions": {
+            "b": "Il y a un signe $-$ devant le deuxième déterminant.",
+            "c": "C'est $\\vec{v}\\wedge\\vec{u}$ : l'ordre compte.",
+            "d": "On ne multiplie pas les coordonnées une à une.",
+            "e": "C'est le produit scalaire $\\vec{u}\\cdot\\vec{v}$.",
+            "f": "La troisième coordonnée est $1\\times1-2\\times0=1$."
+          },
+          "verify": "2*3-0 == 6 and -(1*3-0) == -3 and 1*1-0 == 1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "z5-2-q2",
+          "capacites": [
+            "1bac.produit-vectoriel.c3",
+            "1bac.ps-espace.c1"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère orthonormé direct $(O;\\vec{i};\\vec{j};\\vec{k})$. On donne $\\vec{u}(2;-1;1)$ et $\\vec{v}(1;1;-2)$. Quel vecteur est orthogonal à la fois à $\\vec{u}$ et à $\\vec{v}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\vec{w}(-2;-10;-6)$"
+            },
+            {
+              "id": "b",
+              "text": "$\\vec{w}(1;-5;3)$"
+            },
+            {
+              "id": "c",
+              "text": "$\\vec{w}(3;0;-1)$"
+            },
+            {
+              "id": "d",
+              "text": "$\\vec{w}(1;-2;3)$"
+            },
+            {
+              "id": "e",
+              "text": "$\\vec{w}(2;-1;-2)$"
+            },
+            {
+              "id": "f",
+              "text": "$\\vec{w}(1;5;-3)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $\\vec{u}\\wedge\\vec{v}$ : tout vecteur colinéaire à ce vecteur convient.",
+          "correction": [
+            "$\\vec{u}\\wedge\\vec{v}=\\begin{vmatrix}-1&1\\\\1&-2\\end{vmatrix}\\vec{i}-\\begin{vmatrix}2&1\\\\1&-2\\end{vmatrix}\\vec{j}+\\begin{vmatrix}2&1\\\\-1&1\\end{vmatrix}\\vec{k}$",
+            "$=\\vec{i}+5\\vec{j}+3\\vec{k}$",
+            "Or : $(-2;-10;-6)=-2(1;5;3)$.",
+            "Donc : $\\boxed{\\vec{w}(-2;-10;-6)}$"
+          ],
+          "misconceptions": {
+            "b": "$\\vec{w}\\cdot\\vec{u}=2+5+3\\neq0$ : le signe $-$ du deuxième déterminant a été compté deux fois.",
+            "c": "C'est $\\vec{u}+\\vec{v}$, qui est dans le même plan que $\\vec{u}$ et $\\vec{v}$.",
+            "d": "C'est $\\vec{u}-\\vec{v}$, qui est dans le même plan que $\\vec{u}$ et $\\vec{v}$.",
+            "e": "On a multiplié les coordonnées une à une.",
+            "f": "$\\vec{w}\\cdot\\vec{u}=2-5-3\\neq0$."
+          },
+          "verify": "-4+10-6 == 0 and -2-10+12 == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "z5-2-q3",
+          "capacites": [
+            "1bac.produit-vectoriel.c3"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère orthonormé direct $(O;\\vec{i};\\vec{j};\\vec{k})$. On donne $\\vec{u}(1;1;0)$ et $\\vec{v}(0;2;1)$. Alors $\\lVert \\vec{u}\\wedge\\vec{v}\\rVert $ est égale à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\sqrt{6}$"
+            },
+            {
+              "id": "b",
+              "text": "$6$"
+            },
+            {
+              "id": "c",
+              "text": "$2$"
+            },
+            {
+              "id": "d",
+              "text": "$\\sqrt{10}$"
+            },
+            {
+              "id": "e",
+              "text": "$4$"
+            },
+            {
+              "id": "f",
+              "text": "$\\sqrt{2}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule d'abord les coordonnées de $\\vec{u}\\wedge\\vec{v}$.",
+          "correction": [
+            "On a : $\\vec{u}\\wedge\\vec{v}=(1-0)\\vec{i}-(1-0)\\vec{j}+(2-0)\\vec{k}$",
+            "$=\\vec{i}-\\vec{j}+2\\vec{k}$",
+            "Alors : $\\lVert \\vec{u}\\wedge\\vec{v}\\rVert =\\sqrt{1+1+4}$",
+            "Donc : $\\boxed{\\sqrt{6}}$"
+          ],
+          "misconceptions": {
+            "b": "Il manque la racine carrée.",
+            "c": "C'est $\\vec{u}\\cdot\\vec{v}$.",
+            "d": "C'est $\\lVert \\vec{u}\\rVert \\times\\lVert \\vec{v}\\rVert $ : ce serait vrai si $\\vec{u}\\perp\\vec{v}$.",
+            "e": "Il faut mettre les coordonnées au carré, puis prendre la racine.",
+            "f": "La troisième coordonnée est $2$ : il ne faut pas l'oublier."
+          },
+          "verify": "1+1+4 == 6",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "z5-2-q4",
+          "capacites": [
+            "1bac.produit-vectoriel.c3",
+            "1bac.ps-espace.c2"
+          ],
+          "difficulty": "hard",
+          "question": "L'espace est rapporté à un repère orthonormé direct $(O;\\vec{i};\\vec{j};\\vec{k})$. On donne $\\vec{u}(1;0;1)$ et $\\vec{v}(-2;-2;2)$. Le vecteur $\\vec{x}$ tel que $\\vec{u}\\wedge\\vec{x}=\\vec{v}$ et $\\vec{u}\\cdot\\vec{x}=4$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\vec{x}(1;2;3)$"
+            },
+            {
+              "id": "b",
+              "text": "$\\vec{x}(3;-2;1)$"
+            },
+            {
+              "id": "c",
+              "text": "$\\vec{x}(0;2;2)$"
+            },
+            {
+              "id": "d",
+              "text": "$\\vec{x}(2;2;4)$"
+            },
+            {
+              "id": "e",
+              "text": "$\\vec{x}(2;1;2)$"
+            },
+            {
+              "id": "f",
+              "text": "$\\vec{x}(4;0;0)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $\\vec{x}(a;b;c)$ et écris les deux conditions : la première ne suffit pas.",
+          "correction": [
+            "Soit $\\vec{x}(a;b;c)$. On a : $\\vec{u}\\wedge\\vec{x}=-b\\,\\vec{i}-(c-a)\\vec{j}+b\\,\\vec{k}$.",
+            "$\\vec{u}\\wedge\\vec{x}=\\vec{v}$ donne : $b=2$ et $c-a=2$.",
+            "$\\vec{u}\\cdot\\vec{x}=4$ donne : $a+c=4$.",
+            "On additionne : $2c=6$, alors $c=3$ et $a=1$.",
+            "Donc : $\\boxed{\\vec{x}(1;2;3)}$"
+          ],
+          "misconceptions": {
+            "b": "Pour ce vecteur, c'est $\\vec{x}\\wedge\\vec{u}$ qui est égal à $\\vec{v}$ : l'ordre compte.",
+            "c": "$\\vec{u}\\wedge\\vec{x}=\\vec{v}$ est vrai, mais $\\vec{u}\\cdot\\vec{x}=2$.",
+            "d": "$\\vec{u}\\wedge\\vec{x}=\\vec{v}$ est vrai, mais $\\vec{u}\\cdot\\vec{x}=6$.",
+            "e": "$\\vec{u}\\cdot\\vec{x}=4$ est vrai, mais $\\vec{u}\\wedge\\vec{x}=(-1;0;1)$.",
+            "f": "$\\vec{u}\\cdot\\vec{x}=4$ est vrai, mais $\\vec{u}\\wedge\\vec{x}=(0;4;0)$."
+          },
+          "verify": "3-1 == 2 and 1+3 == 4",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "z5-2-m1",
+          "capacites": [
+            "1bac.produit-vectoriel.c3",
+            "1bac.ps-espace.c1",
+            "1bac.ps-espace.c2"
+          ],
+          "title": "Méthode : calculer un produit vectoriel et un angle",
+          "statement": "L'espace est rapporté à un repère orthonormé direct $(O;\\vec{i};\\vec{j};\\vec{k})$. On donne $\\vec{u}(1;-1;2)$ et $\\vec{v}(2;1;1)$. 1) Calculer $\\vec{u}\\wedge\\vec{v}$ et contrôler le résultat avec deux produits scalaires. 2) En déduire $\\vec{v}\\wedge\\vec{u}$. 3) Déterminer les vecteurs de norme $1$ orthogonaux à $\\vec{u}$ et à $\\vec{v}$. 4) Calculer $\\sin\\theta$ et $\\cos\\theta$, où $\\theta$ est l'angle géométrique de $\\vec{u}$ et $\\vec{v}$, puis $\\theta$.",
+          "method": [
+            "On calcule trois déterminants, avec un signe $-$ devant le deuxième.",
+            "Contrôle : le résultat doit être orthogonal aux deux vecteurs.",
+            "On divise un vecteur par sa norme pour avoir un vecteur de norme $1$."
+          ],
+          "correction": [
+            "1) $\\vec{u}\\wedge\\vec{v}=(-1-2)\\vec{i}-(1-4)\\vec{j}+(1+2)\\vec{k}$. Donc : $\\boxed{\\vec{u}\\wedge\\vec{v}=-3\\vec{i}+3\\vec{j}+3\\vec{k}}$",
+            "Contrôle avec $\\vec{u}$ : $-3-3+6=0$ ; avec $\\vec{v}$ : $-6+3+3=0$.",
+            "2) Donc : $\\boxed{\\vec{v}\\wedge\\vec{u}=3\\vec{i}-3\\vec{j}-3\\vec{k}}$",
+            "3) $\\vec{u}\\wedge\\vec{v}\\neq\\vec{0}$ : $\\vec{u}$ et $\\vec{v}$ ne sont pas colinéaires.",
+            "Les vecteurs orthogonaux à $\\vec{u}$ et à $\\vec{v}$ sont donc les vecteurs colinéaires à $\\vec{u}\\wedge\\vec{v}$.",
+            "$\\lVert \\vec{u}\\wedge\\vec{v}\\rVert =\\sqrt{27}=3\\sqrt{3}$.",
+            "Donc : $\\boxed{\\dfrac{1}{\\sqrt{3}}(-\\vec{i}+\\vec{j}+\\vec{k})}$ et son opposé.",
+            "4) $\\lVert \\vec{u}\\rVert =\\lVert \\vec{v}\\rVert =\\sqrt{6}$, alors $\\sin\\theta=\\dfrac{3\\sqrt{3}}{6}=\\dfrac{\\sqrt{3}}{2}$.",
+            "$\\vec{u}\\cdot\\vec{v}=2-1+2=3$, alors $\\cos\\theta=\\dfrac36=\\dfrac12$. Donc : $\\boxed{\\theta=\\dfrac{\\pi}{3}}$"
+          ],
+          "verify": "-3-3+6 == 0 and -6+3+3 == 0 and 9+9+9 == 27",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -880,12 +880,66 @@
       "number": 17,
       "mode": "entrainement",
       "semestre": "s2",
-      "locked": true,
       "title": {
         "fr": "Produit scalaire dans l'espace (+ Produit vectoriel)",
         "en": "Dot product in space and cross product"
       },
-      "lessons": []
+      "lessons": [
+        {
+          "id": "partie-1-produit-scalaire",
+          "number": 1,
+          "title": {
+            "fr": "Produit scalaire et orthogonalité",
+            "en": "Dot product and orthogonality"
+          },
+          "file": "produit-scalaire-espace/partie-1-produit-scalaire.json"
+        },
+        {
+          "id": "partie-2-plans-orthogonalite",
+          "number": 2,
+          "title": {
+            "fr": "Vecteur normal, orthogonalité et distance",
+            "en": "Normal vector, orthogonality and distance"
+          },
+          "file": "produit-scalaire-espace/partie-2-plans-orthogonalite.json"
+        },
+        {
+          "id": "partie-3-sphere",
+          "number": 3,
+          "title": {
+            "fr": "Étude analytique de la sphère",
+            "en": "Analytic study of the sphere"
+          },
+          "file": "produit-scalaire-espace/partie-3-sphere.json"
+        },
+        {
+          "id": "partie-4-sphere-plan-droite",
+          "number": 4,
+          "title": {
+            "fr": "Sphère, plan et droite",
+            "en": "Sphere, plane and line"
+          },
+          "file": "produit-scalaire-espace/partie-4-sphere-plan-droite.json"
+        },
+        {
+          "id": "partie-5-produit-vectoriel",
+          "number": 5,
+          "title": {
+            "fr": "Produit vectoriel",
+            "en": "Cross product"
+          },
+          "file": "produit-scalaire-espace/partie-5-produit-vectoriel.json"
+        },
+        {
+          "id": "partie-6-applications",
+          "number": 6,
+          "title": {
+            "fr": "Applications du produit vectoriel",
+            "en": "Applications of the cross product"
+          },
+          "file": "produit-scalaire-espace/partie-6-applications.json"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,805 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-4-sphere-plan-droite",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "produit-scalaire-espace",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 4,
+  "title": "Sphère, plan et droite",
+  "summary": "Tu sais étudier l'intersection d'une sphère avec un plan ou une droite et déterminer un plan tangent.",
+  "capacites": [
+    "1bac.ps-espace.c1",
+    "1bac.ps-espace.c2",
+    "1bac.ps-espace.c3",
+    "1bac.ps-espace.c4",
+    "1bac.ps-espace.c5"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "z4-1",
+      "number": 1,
+      "title": "Intersection d'une sphère et d'un plan",
+      "exercises": [
+        {
+          "id": "z4-1-q1",
+          "capacites": [
+            "1bac.ps-espace.c2",
+            "1bac.ps-espace.c5"
+          ],
+          "difficulty": "easy",
+          "question": "$(S)$ est une sphère de centre $\\Omega$ et de rayon $13$, et $(P)$ est un plan tel que $d(\\Omega;(P))=5$. Alors $(P)$ coupe $(S)$ suivant un cercle de rayon :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$12$"
+            },
+            {
+              "id": "b",
+              "text": "$8$"
+            },
+            {
+              "id": "c",
+              "text": "$\\sqrt{194}$"
+            },
+            {
+              "id": "d",
+              "text": "$144$"
+            },
+            {
+              "id": "e",
+              "text": "$5$"
+            },
+            {
+              "id": "f",
+              "text": "$13$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Utilise le théorème de Pythagore dans le triangle $\\Omega HM$, rectangle en $H$.",
+          "correction": [
+            "On a : $5<13$, alors $(P)$ coupe $(S)$ suivant un cercle.",
+            "$r=\\sqrt{R^{2}-d^{2}}=\\sqrt{169-25}=\\sqrt{144}$",
+            "Donc : $\\boxed{r=12}$"
+          ],
+          "misconceptions": {
+            "b": "$r^{2}=R^{2}-d^{2}$ : on ne soustrait pas directement $13-5$.",
+            "c": "On soustrait les carrés, on ne les additionne pas.",
+            "d": "$144$ est le carré du rayon.",
+            "e": "$5$ est la distance du centre au plan.",
+            "f": "Ce serait le cas si le plan passait par le centre."
+          },
+          "verify": "169-25 == 12**2",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "z4-1-q2",
+          "capacites": [
+            "1bac.ps-espace.c2",
+            "1bac.ps-espace.c5"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère orthonormé. La sphère $(S)$ de centre $\\Omega(1;0;-2)$ et de rayon $2$, et le plan $(P):2x+2y-z+2=0$ :",
+          "options": [
+            {
+              "id": "a",
+              "text": "sont tangents"
+            },
+            {
+              "id": "b",
+              "text": "se coupent suivant un cercle de rayon $2$"
+            },
+            {
+              "id": "c",
+              "text": "n'ont aucun point commun"
+            },
+            {
+              "id": "d",
+              "text": "se coupent suivant un cercle de rayon $\\sqrt{2}$"
+            },
+            {
+              "id": "e",
+              "text": "se coupent suivant un grand cercle"
+            },
+            {
+              "id": "f",
+              "text": "se coupent en deux points"
+            }
+          ],
+          "answer": "a",
+          "hint": "Compare $d(\\Omega;(P))$ et $R$.",
+          "correction": [
+            "On a : $d(\\Omega;(P))=\\dfrac{|2+0+2+2|}{\\sqrt{4+4+1}}=\\dfrac63=2$.",
+            "Alors : $d(\\Omega;(P))=R$.",
+            "Donc : $\\boxed{(P)\\text{ est tangent à }(S)}$"
+          ],
+          "misconceptions": {
+            "b": "$d(\\Omega;(P))=2=R$ : il n'y a qu'un point commun.",
+            "c": "$d(\\Omega;(P))=\\dfrac{6}{3}=2$, et non $6$ : il faut diviser par la norme.",
+            "d": "$r^{2}=R^{2}-d^{2}=4-4=0$.",
+            "e": "$\\Omega$ n'est pas dans $(P)$ : $2+2+2=6\\neq0$.",
+            "f": "Un plan et une sphère ont en commun un cercle, un point ou rien."
+          },
+          "verify": "Rational(2+0+2+2,3) == 2",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "z4-1-q3",
+          "capacites": [
+            "1bac.ps-espace.c2",
+            "1bac.ps-espace.c4",
+            "1bac.ps-espace.c5"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère orthonormé. $(S)$ est la sphère de centre $\\Omega(1;2;-1)$ et de rayon $5$. Le plan $(P):x-2y+2z-4=0$ coupe $(S)$ suivant un cercle de centre :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(2;0;1)$"
+            },
+            {
+              "id": "b",
+              "text": "$(0;4;-3)$"
+            },
+            {
+              "id": "c",
+              "text": "$(1;-2;2)$"
+            },
+            {
+              "id": "d",
+              "text": "$(1;2;-1)$"
+            },
+            {
+              "id": "e",
+              "text": "$(3;-2;3)$"
+            },
+            {
+              "id": "f",
+              "text": "$(2;4;1)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "C'est le projeté orthogonal de $\\Omega$ sur $(P)$.",
+          "correction": [
+            "La droite passant par $\\Omega$ et orthogonale à $(P)$ : $\\begin{cases}x=1+t\\\\y=2-2t\\\\z=-1+2t\\end{cases}$",
+            "On remplace : $(1+t)-2(2-2t)+2(-1+2t)-4=0$",
+            "$\\iff9t-9=0\\iff t=1$",
+            "Donc : le centre du cercle est $\\boxed{(2;0;1)}$."
+          ],
+          "misconceptions": {
+            "b": "C'est le point pour $t=-1$ : l'équation est $9t-9=0$.",
+            "c": "Ce sont les coordonnées du vecteur normal.",
+            "d": "C'est le centre de la sphère ; il n'est pas dans $(P)$.",
+            "e": "C'est le symétrique de $\\Omega$ par rapport à $(P)$ ($t=2$).",
+            "f": "$y=2-2t=0$ : attention au signe."
+          },
+          "verify": "2-0+2-4 == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "z4-1-q4",
+          "capacites": [
+            "1bac.ps-espace.c2",
+            "1bac.ps-espace.c5"
+          ],
+          "difficulty": "hard",
+          "question": "L'espace est rapporté à un repère orthonormé. Les plans parallèles au plan $x+2y-2z=0$ qui coupent la sphère $(S):x^{2}+y^{2}+z^{2}-2x+2y-2z-22=0$ suivant un cercle de rayon $4$ ont pour équations :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x+2y-2z+12=0$ et $x+2y-2z-6=0$"
+            },
+            {
+              "id": "b",
+              "text": "$x+2y-2z-12=0$ et $x+2y-2z+6=0$"
+            },
+            {
+              "id": "c",
+              "text": "$x+2y-2z+12=0$ seulement"
+            },
+            {
+              "id": "d",
+              "text": "$x+2y-2z+18=0$ et $x+2y-2z-12=0$"
+            },
+            {
+              "id": "e",
+              "text": "$x+2y-2z+15=0$ et $x+2y-2z-9=0$"
+            },
+            {
+              "id": "f",
+              "text": "$x+2y-2z+6=0$ et $x+2y-2z=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche d'abord le centre et le rayon de $(S)$, puis la distance qu'il faut entre le centre et le plan.",
+          "correction": [
+            "$(S):(x-1)^{2}+(y+1)^{2}+(z-1)^{2}=25$ : $\\Omega(1;-1;1)$ et $R=5$.",
+            "Le cercle a pour rayon $4$ : $d^{2}=25-16=9$, alors $d(\\Omega;(Q))=3$.",
+            "Un plan parallèle s'écrit : $x+2y-2z+d=0$.",
+            "$\\dfrac{|1-2-2+d|}{3}=3\\iff|d-3|=9$",
+            "$\\iff d=12$ ou $d=-6$",
+            "Donc : $\\boxed{x+2y-2z+12=0}$ et $\\boxed{x+2y-2z-6=0}$"
+          ],
+          "misconceptions": {
+            "b": "$|d-3|=9$ donne $d=12$ ou $d=-6$ : les signes sont inversés.",
+            "c": "Une valeur absolue donne deux cas : il y a deux plans, de part et d'autre du centre.",
+            "d": "Ce sont les plans TANGENTS à la sphère, à la distance $5$ du centre.",
+            "e": "$4$ est le rayon du cercle, pas la distance du centre au plan.",
+            "f": "Tu as oublié de multiplier par $\\sqrt{1+4+4}=3$."
+          },
+          "verify": "Abs(12-3) == 9 and Abs(-6-3) == 9 and 1+1+1+22 == 25",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "z4-1-m1",
+          "capacites": [
+            "1bac.ps-espace.c2",
+            "1bac.ps-espace.c4",
+            "1bac.ps-espace.c5"
+          ],
+          "title": "Méthode : étudier l'intersection d'une sphère et d'un plan",
+          "statement": "L'espace est rapporté à un repère orthonormé. On donne $(S):x^{2}+y^{2}+z^{2}-4x+2y-4=0$. 1) Montrer que $(S)$ est une sphère et donner son centre $\\Omega$ et son rayon $R$. 2) Montrer que $(P_1):2x+2y+z+7=0$ est tangent à $(S)$ et trouver le point de contact. 3) Montrer que $(P_2):2x+2y+z+1=0$ coupe $(S)$ suivant un cercle ; donner son centre et son rayon. 4) Étudier l'intersection de $(S)$ et de $(P_3):2x+2y+z-2=0$, puis de $(P_4):2x+2y+z+10=0$.",
+          "method": [
+            "On compare $d(\\Omega;(P))$ et $R$.",
+            "Le point de contact ou le centre du cercle est le projeté orthogonal de $\\Omega$ sur le plan.",
+            "Le rayon du cercle est $r=\\sqrt{R^{2}-d^{2}}$."
+          ],
+          "correction": [
+            "1) $(x-2)^{2}+(y+1)^{2}+z^{2}=4+1+4=9$. Donc : $\\boxed{\\Omega(2;-1;0)\\ \\text{ et }\\ R=3}$",
+            "2) $d(\\Omega;(P_1))=\\dfrac{|4-2+0+7|}{3}=3=R$. Donc : $\\boxed{(P_1)\\text{ est tangent à }(S)}$",
+            "$H$ est sur la droite passant par $\\Omega$ et dirigée par $\\vec{n}(2;2;1)$ : $H(2+2t;-1+2t;t)$.\n$H\\in(P_1)$ : $2(2+2t)+2(-1+2t)+t+7=0$, donc $9t+9=0$ et $t=-1$. Donc : $\\boxed{H(0;-3;-1)}$",
+            "3) $d(\\Omega;(P_2))=\\dfrac{|4-2+0+1|}{3}=1<3$ : c'est un cercle, avec $r=\\sqrt{9-1}$.",
+            "Le centre est sur la même droite : $9t+3=0$ donne $t=-\\dfrac13$.",
+            "Donc : $\\boxed{\\text{centre }\\left(\\frac43;-\\frac53;-\\frac13\\right)\\text{ et rayon }2\\sqrt{2}}$",
+            "4) $4-2+0-2=0$, alors $\\Omega\\in(P_3)$.",
+            "Donc : $\\boxed{\\text{c'est le grand cercle de centre }\\Omega\\text{ et de rayon }3}$",
+            "$d(\\Omega;(P_4))=\\dfrac{|4-2+0+10|}{3}=4>3$. Donc : $\\boxed{(S)\\cap(P_4)=\\varnothing}$"
+          ],
+          "verify": "4-2+7 == 9 and 4-2+10 == 12 and 0-6-1+7 == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "z4-2",
+      "number": 2,
+      "title": "Plan tangent à une sphère",
+      "exercises": [
+        {
+          "id": "z4-2-q1",
+          "capacites": [
+            "1bac.ps-espace.c3",
+            "1bac.ps-espace.c5"
+          ],
+          "difficulty": "easy",
+          "question": "L'espace est rapporté à un repère orthonormé. Le plan tangent à la sphère $x^{2}+y^{2}+z^{2}=14$ au point $A(1;2;3)$ a pour équation :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x+2y+3z-14=0$"
+            },
+            {
+              "id": "b",
+              "text": "$x+2y+3z=0$"
+            },
+            {
+              "id": "c",
+              "text": "$x+2y+3z+14=0$"
+            },
+            {
+              "id": "d",
+              "text": "$x+2y+3z-\\sqrt{14}=0$"
+            },
+            {
+              "id": "e",
+              "text": "$3x+2y+z-10=0$"
+            },
+            {
+              "id": "f",
+              "text": "$x+2y+3z-6=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\overrightarrow{OA}$ est un vecteur normal.",
+          "correction": [
+            "Le centre est $O$, alors $\\overrightarrow{OA}(1;2;3)$ est normal au plan tangent en $A$.",
+            "Le plan s'écrit $x+2y+3z+d=0$, et $1+4+9+d=0$ donne $d=-14$.",
+            "Donc : $\\boxed{x+2y+3z-14=0}$"
+          ],
+          "misconceptions": {
+            "b": "Ce plan passe par le centre $O$, pas par $A$.",
+            "c": "Avec $A$ : $1+4+9+14=28$. Le signe de la constante est faux.",
+            "d": "Avec $A$ : $1+4+9=14$.",
+            "e": "$A$ est dans ce plan, mais $\\overrightarrow{OA}(1;2;3)$ doit être un vecteur normal.",
+            "f": "On calcule $1^{2}+2^{2}+3^{2}=14$, et non $1+2+3$."
+          },
+          "verify": "1+4+9 == 14",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "z4-2-q2",
+          "capacites": [
+            "1bac.ps-espace.c3",
+            "1bac.ps-espace.c5"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère orthonormé. La sphère de centre $\\Omega(2;1;-1)$ qui passe par $A(3;3;1)$ a pour plan tangent en $A$ :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x+2y+2z-11=0$"
+            },
+            {
+              "id": "b",
+              "text": "$2x+y-z-8=0$"
+            },
+            {
+              "id": "c",
+              "text": "$3x+3y+z-19=0$"
+            },
+            {
+              "id": "d",
+              "text": "$x+2y+2z-2=0$"
+            },
+            {
+              "id": "e",
+              "text": "$x+2y+2z+11=0$"
+            },
+            {
+              "id": "f",
+              "text": "$x+2y-2z-7=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Un vecteur normal est $\\overrightarrow{\\Omega A}$.",
+          "correction": [
+            "On a : $\\overrightarrow{\\Omega A}(1;2;2)$, normal au plan tangent en $A$.",
+            "Le plan s'écrit $x+2y+2z+d=0$, et $3+6+2+d=0$ donne $d=-11$.",
+            "Donc : $\\boxed{x+2y+2z-11=0}$"
+          ],
+          "misconceptions": {
+            "b": "On a pris les coordonnées de $\\Omega$ comme vecteur normal, au lieu de $\\overrightarrow{\\Omega A}$.",
+            "c": "On a pris les coordonnées de $A$ comme vecteur normal : c'est vrai seulement si le centre est $O$.",
+            "d": "Ce plan passe par le centre $\\Omega$, pas par $A$.",
+            "e": "Avec $A$ : $3+6+2+11=22$. Le signe de la constante est faux.",
+            "f": "$z_A-z_\\Omega=1-(-1)=2$, et non $-2$."
+          },
+          "verify": "3+6+2 == 11",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "z4-2-q3",
+          "capacites": [
+            "1bac.ps-espace.c2",
+            "1bac.ps-espace.c5"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère orthonormé. La sphère de centre $\\Omega(1;-2;2)$ qui est tangente au plan $2x-y-2z+9=0$ a pour équation :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(x-1)^{2}+(y+2)^{2}+(z-2)^{2}=9$"
+            },
+            {
+              "id": "b",
+              "text": "$(x-1)^{2}+(y+2)^{2}+(z-2)^{2}=3$"
+            },
+            {
+              "id": "c",
+              "text": "$(x-1)^{2}+(y+2)^{2}+(z-2)^{2}=81$"
+            },
+            {
+              "id": "d",
+              "text": "$(x+1)^{2}+(y-2)^{2}+(z+2)^{2}=9$"
+            },
+            {
+              "id": "e",
+              "text": "$(x-1)^{2}+(y+2)^{2}+(z-2)^{2}=1$"
+            },
+            {
+              "id": "f",
+              "text": "$(x-1)^{2}+(y+2)^{2}+(z-2)^{2}=6$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le rayon est la distance de $\\Omega$ au plan.",
+          "correction": [
+            "On a : $R=\\dfrac{|2+2-4+9|}{\\sqrt{4+1+4}}=\\dfrac93=3$.",
+            "Donc : $\\boxed{(x-1)^{2}+(y+2)^{2}+(z-2)^{2}=9}$"
+          ],
+          "misconceptions": {
+            "b": "Le rayon est $3$, alors le deuxième membre est $R^{2}=9$.",
+            "c": "Il faut diviser par $\\sqrt{4+1+4}=3$ dans la distance.",
+            "d": "Le centre serait $(-1;2;-2)$.",
+            "e": "On divise par $\\sqrt{9}=3$, et non par $9$.",
+            "f": "$3^{2}=9$, et non $6$."
+          },
+          "verify": "Rational(2+2-4+9,3) == 3",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "z4-2-q4",
+          "capacites": [
+            "1bac.ps-espace.c2",
+            "1bac.ps-espace.c5"
+          ],
+          "difficulty": "hard",
+          "question": "L'espace est rapporté à un repère orthonormé. La sphère $(S)$ est tangente aux deux plans $(P):x+2y-2z+1=0$ et $(Q):x+2y-2z-11=0$, et son centre est sur la droite $(D):\\begin{cases}x=1+t\\\\y=t\\\\z=1\\end{cases}\\ (t\\in\\mathbb{R})$. Une équation de $(S)$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(x-3)^{2}+(y-2)^{2}+(z-1)^{2}=4$"
+            },
+            {
+              "id": "b",
+              "text": "$(x-3)^{2}+(y-2)^{2}+(z-1)^{2}=16$"
+            },
+            {
+              "id": "c",
+              "text": "$(x-3)^{2}+(y-2)^{2}+(z-1)^{2}=2$"
+            },
+            {
+              "id": "d",
+              "text": "$(x-4)^{2}+(y-3)^{2}+(z-1)^{2}=4$"
+            },
+            {
+              "id": "e",
+              "text": "$(x+3)^{2}+(y+2)^{2}+(z+1)^{2}=4$"
+            },
+            {
+              "id": "f",
+              "text": "$(x-1)^{2}+y^{2}+(z-1)^{2}=4$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le centre est à la même distance $R$ des deux plans. Écris ces distances pour un point de $(D)$.",
+          "correction": [
+            "Soit $\\Omega(1+t;t;1)$ le centre et $R$ le rayon.",
+            "$d(\\Omega;(P))=\\dfrac{|1+t+2t-2+1|}{3}=|t|$",
+            "$d(\\Omega;(Q))=\\dfrac{|1+t+2t-2-11|}{3}=|t-4|$",
+            "$(S)$ est tangente aux deux plans, alors : $|t|=|t-4|=R$.",
+            "$t=t-4$ est impossible, et $t=-t+4$ donne $t=2$.",
+            "Alors : $\\Omega(3;2;1)$ et $R=2$.",
+            "Donc : $\\boxed{(x-3)^{2}+(y-2)^{2}+(z-1)^{2}=4}$"
+          ],
+          "misconceptions": {
+            "b": "$4$ est la distance des deux plans, c'est-à-dire le diamètre : $R=2$.",
+            "c": "$2$ est le rayon : le second membre est $R^{2}=4$.",
+            "d": "Le point $(4;3;1)$ est à la distance $3$ de $(P)$ et $1$ de $(Q)$.",
+            "e": "Le centre est $\\Omega(3;2;1)$ : l'équation contient $x-3$, $y-2$ et $z-1$.",
+            "f": "Le point $(1;0;1)$ est dans le plan $(P)$ : sa distance à $(P)$ est nulle."
+          },
+          "verify": "[t for t in range(-20,20) if Abs(1+t+2*t-2+1) == Abs(1+t+2*t-2-11)] == [2] and Abs(1+2+4-2+1) == 3*2",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "z4-2-m1",
+          "capacites": [
+            "1bac.ps-espace.c3",
+            "1bac.ps-espace.c5"
+          ],
+          "title": "Méthode : plans tangents aux extrémités d'un diamètre",
+          "statement": "L'espace est rapporté à un repère orthonormé. On donne $(S):x^{2}+y^{2}+z^{2}-2y-4z-4=0$ et $A(2;3;3)$. 1) Déterminer le centre $\\Omega$ et le rayon $R$ de $(S)$, et vérifier que $A\\in(S)$. 2) Déterminer une équation du plan $(P)$ tangent à $(S)$ en $A$. 3) Déterminer le point $B$ tel que $[AB]$ soit un diamètre de $(S)$, puis le plan $(Q)$ tangent à $(S)$ en $B$. 4) Montrer que $(P)\\parallel(Q)$ et calculer la distance entre ces deux plans.",
+          "method": [
+            "Le plan tangent en $A$ passe par $A$ et admet $\\overrightarrow{\\Omega A}$ comme vecteur normal.",
+            "$\\Omega$ est le milieu de $[AB]$.",
+            "La distance entre deux plans parallèles est la distance d'un point de l'un à l'autre."
+          ],
+          "correction": [
+            "1) $x^{2}+(y-1)^{2}+(z-2)^{2}=1+4+4=9$. Donc : $\\boxed{\\Omega(0;1;2)\\ \\text{ et }\\ R=3}$",
+            "$4+9+9-6-12-4=0$. Donc : $\\boxed{A\\in(S)}$",
+            "2) $\\overrightarrow{\\Omega A}(2;2;1)$ et $4+6+3+d=0$. Donc : $\\boxed{(P):2x+2y+z-13=0}$",
+            "3) $\\Omega$ est le milieu de $[AB]$. Donc : $\\boxed{B(-2;-1;1)}$",
+            "$\\overrightarrow{\\Omega B}(-2;-2;-1)$, et $-4-2+1+d=0$ avec $2x+2y+z+d=0$. Donc : $\\boxed{(Q):2x+2y+z+5=0}$",
+            "4) $\\vec{n}(2;2;1)$ est normal aux deux plans. Donc : $\\boxed{(P)\\parallel(Q)}$",
+            "$d(A;(Q))=\\dfrac{|4+6+3+5|}{3}$. Donc : la distance est $\\boxed{6}$, c'est-à-dire $2R$."
+          ],
+          "verify": "4+9+9-6-12-4 == 0 and Rational(18,3) == 6",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "z4-3",
+      "number": 3,
+      "title": "Intersection d'une sphère et d'une droite",
+      "exercises": [
+        {
+          "id": "z4-3-q1",
+          "capacites": [
+            "1bac.ps-espace.c5"
+          ],
+          "difficulty": "easy",
+          "question": "$(S)$ est une sphère de centre $\\Omega$ et de rayon $\\sqrt{5}$, et $(D)$ est une droite telle que $d(\\Omega;(D))=2$. Alors $(D)$ et $(S)$ ont en commun :",
+          "options": [
+            {
+              "id": "a",
+              "text": "deux points exactement"
+            },
+            {
+              "id": "b",
+              "text": "un seul point"
+            },
+            {
+              "id": "c",
+              "text": "aucun point"
+            },
+            {
+              "id": "d",
+              "text": "un cercle de rayon $1$"
+            },
+            {
+              "id": "e",
+              "text": "une infinité de points"
+            },
+            {
+              "id": "f",
+              "text": "un point, qui est le milieu d'un diamètre"
+            }
+          ],
+          "answer": "a",
+          "hint": "Compare $2$ et $\\sqrt{5}$.",
+          "correction": [
+            "On a : $4<5$, alors $2<\\sqrt{5}$, c'est-à-dire $d(\\Omega;(D))<R$.",
+            "Donc : $\\boxed{(D)\\text{ coupe }(S)\\text{ en deux points}}$"
+          ],
+          "misconceptions": {
+            "b": "Ce serait le cas si $d(\\Omega;(D))=\\sqrt{5}$.",
+            "c": "$2<\\sqrt{5}$, car $4<5$.",
+            "d": "Une droite et une sphère n'ont jamais un cercle en commun.",
+            "e": "Une droite coupe une sphère en deux points au maximum.",
+            "f": "Le milieu d'un diamètre est le centre, qui n'est pas sur la sphère."
+          },
+          "verify": "4 < 5",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "z4-3-q2",
+          "capacites": [
+            "1bac.ps-espace.c5"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère orthonormé. La droite $\\begin{cases}x=1+t\\\\y=t\\\\z=2\\end{cases}\\ (t\\in\\mathbb{R})$ coupe la sphère $x^{2}+y^{2}+z^{2}=9$ aux points :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(2;1;2)$ et $(-1;-2;2)$"
+            },
+            {
+              "id": "b",
+              "text": "$(0;-1;2)$ et $(3;2;2)$"
+            },
+            {
+              "id": "c",
+              "text": "$(2;1;2)$ seulement"
+            },
+            {
+              "id": "d",
+              "text": "$(2;1;0)$ et $(-1;-2;0)$"
+            },
+            {
+              "id": "e",
+              "text": "$(1;0;2)$ et $(-2;-3;2)$"
+            },
+            {
+              "id": "f",
+              "text": "aucun point"
+            }
+          ],
+          "answer": "a",
+          "hint": "Remplace $x$, $y$ et $z$ dans l'équation de la sphère.",
+          "correction": [
+            "On a : $(1+t)^{2}+t^{2}+4=9$",
+            "$\\iff2t^{2}+2t-4=0\\iff t^{2}+t-2=0$",
+            "$\\iff t=1$ ou $t=-2$",
+            "Donc : $\\boxed{(2;1;2)\\ \\text{ et }\\ (-1;-2;2)}$"
+          ],
+          "misconceptions": {
+            "b": "$t^{2}+t-2=(t-1)(t+2)$ : les solutions sont $1$ et $-2$.",
+            "c": "L'équation du second degré a deux solutions : $t=1$ et $t=-2$.",
+            "d": "Sur la droite, $z$ vaut toujours $2$.",
+            "e": "$(1;0;2)$ est sur la droite, mais $1+0+4=5\\neq9$.",
+            "f": "$2t^{2}+2t-4=0$ a deux solutions."
+          },
+          "verify": "4+1+4 == 9 and 1+4+4 == 9",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "z4-3-q3",
+          "capacites": [
+            "1bac.ps-espace.c1",
+            "1bac.ps-espace.c2",
+            "1bac.ps-espace.c5"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère orthonormé. La sphère de centre $\\Omega(2;0;1)$ tangente à la droite $\\begin{cases}x=4+t\\\\y=1\\\\z=1-t\\end{cases}\\ (t\\in\\mathbb{R})$ a pour rayon :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\sqrt{3}$"
+            },
+            {
+              "id": "b",
+              "text": "$3$"
+            },
+            {
+              "id": "c",
+              "text": "$\\sqrt{5}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\sqrt{2}$"
+            },
+            {
+              "id": "e",
+              "text": "$1$"
+            },
+            {
+              "id": "f",
+              "text": "$2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche le point $H$ de la droite tel que $\\overrightarrow{\\Omega H}$ soit orthogonal au vecteur directeur.",
+          "correction": [
+            "Soit $H(4+t;1;1-t)$ : $\\overrightarrow{\\Omega H}(2+t;1;-t)$ et $\\vec{u}(1;0;-1)$.",
+            "$\\overrightarrow{\\Omega H}\\cdot\\vec{u}=2+t+t=0\\iff t=-1$",
+            "Alors : $\\overrightarrow{\\Omega H}(1;1;1)$ et $R=\\Omega H=\\sqrt{1+1+1}$.",
+            "Donc : $\\boxed{R=\\sqrt{3}}$"
+          ],
+          "misconceptions": {
+            "b": "$3$ est le carré du rayon.",
+            "c": "C'est la distance de $\\Omega$ au point $(4;1;1)$ de la droite, qui n'est pas le projeté orthogonal.",
+            "d": "C'est la norme du vecteur directeur $(1;0;-1)$.",
+            "e": "C'est seulement la différence des ordonnées.",
+            "f": "C'est seulement la différence des abscisses avec le point $(4;1;1)$."
+          },
+          "verify": "2-1-1 == 0 and 1+1+1 == 3",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "z4-3-q4",
+          "capacites": [
+            "1bac.ps-espace.c5"
+          ],
+          "difficulty": "hard",
+          "question": "L'espace est rapporté à un repère orthonormé. La sphère de centre $\\Omega(1;1;-1)$ coupe la droite $(D):\\begin{cases}x=2+t\\\\y=-3+2t\\\\z=-2+2t\\end{cases}\\ (t\\in\\mathbb{R})$ en deux points $A$ et $B$ tels que $AB=8$. Une équation de cette sphère est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(x-1)^{2}+(y-1)^{2}+(z+1)^{2}=25$"
+            },
+            {
+              "id": "b",
+              "text": "$(x-1)^{2}+(y-1)^{2}+(z+1)^{2}=9$"
+            },
+            {
+              "id": "c",
+              "text": "$(x-1)^{2}+(y-1)^{2}+(z+1)^{2}=73$"
+            },
+            {
+              "id": "d",
+              "text": "$(x-1)^{2}+(y-1)^{2}+(z+1)^{2}=16$"
+            },
+            {
+              "id": "e",
+              "text": "$(x-1)^{2}+(y-1)^{2}+(z+1)^{2}=7$"
+            },
+            {
+              "id": "f",
+              "text": "$(x+1)^{2}+(y+1)^{2}+(z-1)^{2}=25$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le projeté orthogonal $H$ de $\\Omega$ sur $(D)$ est le milieu de $[AB]$. Utilise le triangle $\\Omega HA$.",
+          "correction": [
+            "Soit $H$ le projeté orthogonal de $\\Omega$ sur $(D)$ : $\\overrightarrow{\\Omega H}(1+t;-4+2t;-1+2t)$.",
+            "$\\overrightarrow{\\Omega H}\\cdot\\vec{u}=0$ avec $\\vec{u}(1;2;2)$ :",
+            "$(1+t)+2(-4+2t)+2(-1+2t)=0$",
+            "$\\iff9t-9=0\\iff t=1$",
+            "Alors : $\\overrightarrow{\\Omega H}(2;-2;1)$ et $\\Omega H^{2}=9$.",
+            "$\\Omega A=\\Omega B$, alors $H$ est le milieu de $[AB]$ et $HA=4$.",
+            "Le triangle $\\Omega HA$ est rectangle en $H$ : $R^{2}=9+16=25$.",
+            "Donc : $\\boxed{(x-1)^{2}+(y-1)^{2}+(z+1)^{2}=25}$"
+          ],
+          "misconceptions": {
+            "b": "$R=\\Omega H=3$ : la droite serait tangente à la sphère.",
+            "c": "$H$ est le milieu de $[AB]$ : on prend $HA=4$, et non $AB=8$.",
+            "d": "$R=\\dfrac{AB}{2}$ seulement si la droite passe par le centre.",
+            "e": "$R$ est l'hypoténuse : $R^{2}=\\Omega H^{2}+HA^{2}$, et non une différence.",
+            "f": "Le centre est $\\Omega(1;1;-1)$ : l'équation contient $x-1$, $y-1$ et $z+1$."
+          },
+          "verify": "(1+1)+2*(-4+2)+2*(-1+2) == 0 and 4+4+1+16 == 25",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "z4-3-m1",
+          "capacites": [
+            "1bac.ps-espace.c1",
+            "1bac.ps-espace.c2",
+            "1bac.ps-espace.c5"
+          ],
+          "title": "Méthode : étudier l'intersection d'une sphère et d'une droite",
+          "statement": "L'espace est rapporté à un repère orthonormé. $(S)$ est la sphère de centre $\\Omega(1;2;0)$ et de rayon $3$, et $(D):\\begin{cases}x=3t\\\\y=4\\\\z=2-t\\end{cases}\\ (t\\in\\mathbb{R})$. 1) Déterminer les points d'intersection $A$ et $B$ de $(D)$ et $(S)$. 2) Déterminer le projeté orthogonal $H$ de $\\Omega$ sur $(D)$. Que représente $H$ pour $[AB]$ ? 3) Calculer $d(\\Omega;(D))$. 4) Vérifier que $R^{2}=\\Omega H^{2}+HA^{2}$.",
+          "method": [
+            "On remplace la représentation de $(D)$ dans l'équation de $(S)$ : on obtient une équation du second degré en $t$.",
+            "$H\\in(D)$ et $\\overrightarrow{\\Omega H}\\cdot\\vec{u}=0$.",
+            "Deux solutions : la droite coupe la sphère en deux points."
+          ],
+          "correction": [
+            "1) $(3t-1)^{2}+(4-2)^{2}+(2-t)^{2}=9$",
+            "$\\iff10t^{2}-10t=0\\iff t=0$ ou $t=1$. Donc : $\\boxed{A(0;4;2)\\ \\text{ et }\\ B(3;4;1)}$",
+            "2) $\\overrightarrow{\\Omega H}(3t-1;2;2-t)$ et $\\vec{u}(3;0;-1)$ : $3(3t-1)-(2-t)=10t-5=0$, alors $t=\\dfrac12$.",
+            "Donc : $\\boxed{H\\left(\\frac32;4;\\frac32\\right)\\text{, le milieu de }[AB]}$",
+            "3) $\\overrightarrow{\\Omega H}\\left(\\frac12;2;\\frac32\\right)$ et $\\Omega H^{2}=\\dfrac14+4+\\dfrac94=\\dfrac{13}{2}$.",
+            "Donc : $\\boxed{d(\\Omega;(D))=\\sqrt{\\dfrac{13}{2}}=\\dfrac{\\sqrt{26}}{2}}$",
+            "4) $AB^{2}=9+0+1=10$, alors $HA^{2}=\\dfrac{10}{4}=\\dfrac52$.",
+            "$\\dfrac{13}{2}+\\dfrac52=9$. Donc : $\\boxed{R^{2}=\\Omega H^{2}+HA^{2}}$"
+          ],
+          "verify": "Rational(1,4)+4+Rational(9,4) == Rational(13,2) and Rational(13,2)+Rational(5,2) == 9",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

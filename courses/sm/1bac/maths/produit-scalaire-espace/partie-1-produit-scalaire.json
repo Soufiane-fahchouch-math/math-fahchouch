@@ -1,0 +1,539 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-1-produit-scalaire",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "produit-scalaire-espace",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 1,
+  "title": "Produit scalaire et orthogonalité",
+  "summary": "Tu sais calculer un produit scalaire dans l'espace, sans repère ou avec les coordonnées, et montrer une orthogonalité.",
+  "capacites": [
+    "1bac.ps-espace.c1",
+    "1bac.ps-espace.c2"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "z1-1",
+      "number": 1,
+      "title": "Définition et propriétés du produit scalaire",
+      "exercises": [
+        {
+          "id": "z1-1-q1",
+          "capacites": [
+            "1bac.ps-espace.c1"
+          ],
+          "difficulty": "easy",
+          "question": "$ABCDEFGH$ est un cube d'arête $2$ (faces opposées $ABCD$ et $EFGH$). Le produit scalaire $\\overrightarrow{AB}\\cdot\\overrightarrow{DC}$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$4$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "$-4$"
+            },
+            {
+              "id": "d",
+              "text": "$2$"
+            },
+            {
+              "id": "e",
+              "text": "$8$"
+            },
+            {
+              "id": "f",
+              "text": "$2\\sqrt{2}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Compare les vecteurs $\\overrightarrow{AB}$ et $\\overrightarrow{DC}$.",
+          "correction": [
+            "$ABCD$ est un carré, alors : $\\overrightarrow{DC}=\\overrightarrow{AB}$.",
+            "Alors : $\\overrightarrow{AB}\\cdot\\overrightarrow{DC}=\\overrightarrow{AB}^{2}=AB^{2}=2^{2}$.",
+            "Donc : $\\boxed{\\overrightarrow{AB}\\cdot\\overrightarrow{DC}=4}$"
+          ],
+          "misconceptions": {
+            "b": "$\\overrightarrow{AB}$ et $\\overrightarrow{DC}$ sont égaux, pas orthogonaux.",
+            "c": "Dans le carré $ABCD$, $\\overrightarrow{DC}=\\overrightarrow{AB}$ : même sens. C'est $\\overrightarrow{CD}$ qui est opposé à $\\overrightarrow{AB}$.",
+            "d": "$2$ est la longueur de l'arête. Il faut son carré : $AB^{2}=2^{2}=4$.",
+            "e": "$8$ est le volume du cube.",
+            "f": "C'est la longueur de la diagonale d'une face."
+          },
+          "verify": "2**2 == 4",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "z1-1-q2",
+          "capacites": [
+            "1bac.ps-espace.c1"
+          ],
+          "difficulty": "medium",
+          "question": "On donne $\\lVert \\vec{u}\\rVert =3$, $\\lVert \\vec{v}\\rVert =4$ et l'angle géométrique des vecteurs $\\vec{u}$ et $\\vec{v}$ mesure $\\dfrac{2\\pi}{3}$. Alors $\\vec{u}\\cdot\\vec{v}$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-6$"
+            },
+            {
+              "id": "b",
+              "text": "$6$"
+            },
+            {
+              "id": "c",
+              "text": "$12$"
+            },
+            {
+              "id": "d",
+              "text": "$-12$"
+            },
+            {
+              "id": "e",
+              "text": "$6\\sqrt{3}$"
+            },
+            {
+              "id": "f",
+              "text": "$-6\\sqrt{3}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\vec{u}\\cdot\\vec{v}=\\lVert \\vec{u}\\rVert \\times\\lVert \\vec{v}\\rVert \\times\\cos\\theta$",
+          "correction": [
+            "On a : $\\vec{u}\\cdot\\vec{v}=3\\times4\\times\\cos\\dfrac{2\\pi}{3}$",
+            "$=12\\times\\left(-\\dfrac12\\right)$",
+            "Donc : $\\boxed{\\vec{u}\\cdot\\vec{v}=-6}$"
+          ],
+          "misconceptions": {
+            "b": "$\\cos\\dfrac{2\\pi}{3}=-\\dfrac12$ : le signe est négatif.",
+            "c": "Tu as oublié le cosinus.",
+            "d": "$\\cos\\dfrac{2\\pi}{3}$ vaut $-\\dfrac12$, et non $-1$.",
+            "e": "Tu as utilisé le sinus à la place du cosinus.",
+            "f": "$\\cos\\dfrac{2\\pi}{3}=-\\dfrac12$, et non $-\\dfrac{\\sqrt{3}}{2}$."
+          },
+          "verify": "12*(-Rational(1,2)) == -6",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "z1-1-q3",
+          "capacites": [
+            "1bac.ps-espace.c1"
+          ],
+          "difficulty": "medium",
+          "question": "On donne $\\lVert \\vec{u}\\rVert =2$, $\\lVert \\vec{v}\\rVert =3$ et $\\vec{u}\\cdot\\vec{v}=-1$. Alors $\\lVert \\vec{u}+2\\vec{v}\\rVert $ est égale à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$6$"
+            },
+            {
+              "id": "b",
+              "text": "$2\\sqrt{11}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\sqrt{38}$"
+            },
+            {
+              "id": "d",
+              "text": "$8$"
+            },
+            {
+              "id": "e",
+              "text": "$2\\sqrt{10}$"
+            },
+            {
+              "id": "f",
+              "text": "$3\\sqrt{2}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule d'abord le carré : $(\\vec{u}+2\\vec{v})^{2}$.",
+          "correction": [
+            "On a : $(\\vec{u}+2\\vec{v})^{2}=\\vec{u}^{\\,2}+4\\,\\vec{u}\\cdot\\vec{v}+4\\vec{v}^{\\,2}$",
+            "$=4+4\\times(-1)+4\\times9=36$",
+            "Donc : $\\boxed{\\lVert \\vec{u}+2\\vec{v}\\rVert =6}$"
+          ],
+          "misconceptions": {
+            "b": "Le double produit est $4\\,\\vec{u}\\cdot\\vec{v}=-4$, et non $+4$.",
+            "c": "Le double produit est $2\\times\\vec{u}\\cdot(2\\vec{v})=4\\,\\vec{u}\\cdot\\vec{v}$, et non $2\\,\\vec{u}\\cdot\\vec{v}$.",
+            "d": "La norme d'une somme n'est pas la somme des normes.",
+            "e": "Tu as oublié le double produit.",
+            "f": "$(2\\vec{v})^{2}=4\\vec{v}^{\\,2}=36$, et non $18$."
+          },
+          "verify": "4-4+36 == 36",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "z1-1-q4",
+          "capacites": [
+            "1bac.ps-espace.c1",
+            "1bac.ps-espace.c2"
+          ],
+          "difficulty": "hard",
+          "question": "$ABCDEFGH$ est un cube d'arête $a$ (faces opposées $ABCD$ et $EFGH$, arêtes $[AE]$, $[BF]$, $[CG]$, $[DH]$). $I$ est le milieu de $[CG]$. Le produit scalaire $\\overrightarrow{AI}\\cdot\\overrightarrow{BH}$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{a^{2}}{2}$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "$a^{2}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{5a^{2}}{2}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{3a^{2}}{2}$"
+            },
+            {
+              "id": "f",
+              "text": "$-\\dfrac{a^{2}}{2}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Décompose les deux vecteurs avec $\\overrightarrow{AB}$, $\\overrightarrow{AD}$ et $\\overrightarrow{AE}$.",
+          "correction": [
+            "On a : $\\overrightarrow{AI}=\\overrightarrow{AB}+\\overrightarrow{AD}+\\dfrac12\\overrightarrow{AE}$ $\\{\\overrightarrow{CI}=\\dfrac12\\overrightarrow{CG}\\}$",
+            "et $\\overrightarrow{BH}=-\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}$.",
+            "Or $\\overrightarrow{AB}$, $\\overrightarrow{AD}$ et $\\overrightarrow{AE}$ sont deux à deux orthogonaux.",
+            "Alors : $\\overrightarrow{AI}\\cdot\\overrightarrow{BH}=-\\overrightarrow{AB}^{2}+\\overrightarrow{AD}^{2}+\\dfrac12\\overrightarrow{AE}^{2}$",
+            "$=-a^{2}+a^{2}+\\dfrac{a^{2}}{2}$",
+            "Donc : $\\boxed{\\overrightarrow{AI}\\cdot\\overrightarrow{BH}=\\dfrac{a^{2}}{2}}$"
+          ],
+          "misconceptions": {
+            "b": "Il reste un terme : $\\dfrac12\\overrightarrow{AE}\\cdot\\overrightarrow{AE}=\\dfrac{a^{2}}{2}$.",
+            "c": "C'est $\\overrightarrow{AG}\\cdot\\overrightarrow{BH}$ : $I$ est le milieu de $[CG]$, pas le point $G$.",
+            "d": "$\\overrightarrow{BH}=\\overrightarrow{BA}+\\overrightarrow{AD}+\\overrightarrow{AE}$ : le terme en $\\overrightarrow{AB}$ a le signe $-$.",
+            "e": "Tu as oublié le terme $-\\overrightarrow{AB}^{2}$.",
+            "f": "Tu as oublié le terme $\\overrightarrow{AD}^{2}$."
+          },
+          "verify": "-1+1+Rational(1,2) == Rational(1,2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "z1-1-m1",
+          "capacites": [
+            "1bac.ps-espace.c1"
+          ],
+          "title": "Méthode : calculer sans repère, dans un tétraèdre régulier",
+          "statement": "$ABCD$ est un tétraèdre régulier d'arête $a$ (toutes ses faces sont des triangles équilatéraux). 1) Calculer $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ et $\\overrightarrow{AB}\\cdot\\overrightarrow{AD}$. 2) Montrer que les droites $(AB)$ et $(CD)$ sont orthogonales. 3) $I$ est le milieu de $[CD]$. Calculer $AI$. 4) Calculer $\\overrightarrow{AB}\\cdot\\overrightarrow{AI}$, puis $\\cos\\widehat{BAI}$.",
+          "method": [
+            "Dans un triangle équilatéral, on connaît les longueurs et les angles.",
+            "Pour montrer une orthogonalité, on décompose avec la relation de Chasles et on calcule un produit scalaire.",
+            "$\\overrightarrow{AI}=\\dfrac12(\\overrightarrow{AC}+\\overrightarrow{AD})$ quand $I$ est le milieu de $[CD]$."
+          ],
+          "correction": [
+            "1) On a : $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=a\\times a\\times\\cos\\dfrac{\\pi}{3}$.",
+            "De même pour $\\overrightarrow{AB}\\cdot\\overrightarrow{AD}$. Donc : $\\boxed{\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=\\overrightarrow{AB}\\cdot\\overrightarrow{AD}=\\dfrac{a^{2}}{2}}$",
+            "2) $\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=\\overrightarrow{AB}\\cdot(\\overrightarrow{AD}-\\overrightarrow{AC})=\\dfrac{a^{2}}{2}-\\dfrac{a^{2}}{2}=0$.",
+            "Donc : $\\boxed{(AB)\\perp(CD)}$",
+            "3) $\\overrightarrow{AI}=\\dfrac12(\\overrightarrow{AC}+\\overrightarrow{AD})$, et $\\overrightarrow{AC}\\cdot\\overrightarrow{AD}=\\dfrac{a^{2}}{2}$ $\\{ACD$ est équilatéral$\\}$.",
+            "Alors : $AI^{2}=\\dfrac14(\\overrightarrow{AC}+\\overrightarrow{AD})^{2}$",
+            "$=\\dfrac14\\left(a^{2}+2\\times\\dfrac{a^{2}}{2}+a^{2}\\right)=\\dfrac{3a^{2}}{4}$. Donc : $\\boxed{AI=\\dfrac{a\\sqrt{3}}{2}}$",
+            "4) $\\overrightarrow{AB}\\cdot\\overrightarrow{AI}=\\dfrac12\\left(\\dfrac{a^{2}}{2}+\\dfrac{a^{2}}{2}\\right)=\\dfrac{a^{2}}{2}$.",
+            "Or : $\\overrightarrow{AB}\\cdot\\overrightarrow{AI}=AB\\times AI\\times\\cos\\widehat{BAI}$.",
+            "Donc : $\\boxed{\\cos\\widehat{BAI}=\\dfrac{1}{\\sqrt{3}}=\\dfrac{\\sqrt{3}}{3}}$"
+          ],
+          "verify": "Rational(1,4)*(1+1+1) == Rational(3,4)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "z1-2",
+      "number": 2,
+      "title": "Expression analytique, normes et angles",
+      "exercises": [
+        {
+          "id": "z1-2-q1",
+          "capacites": [
+            "1bac.ps-espace.c2"
+          ],
+          "difficulty": "easy",
+          "question": "L'espace est rapporté à un repère orthonormé. On donne $\\vec{u}(2;-3;1)$ et $\\vec{v}(4;1;-2)$. Alors $\\vec{u}\\cdot\\vec{v}$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3$"
+            },
+            {
+              "id": "b",
+              "text": "$13$"
+            },
+            {
+              "id": "c",
+              "text": "$(8;-3;-2)$"
+            },
+            {
+              "id": "d",
+              "text": "$7$"
+            },
+            {
+              "id": "e",
+              "text": "$9$"
+            },
+            {
+              "id": "f",
+              "text": "$-3$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$xx'+yy'+zz'$",
+          "correction": [
+            "On a : $\\vec{u}\\cdot\\vec{v}=2\\times4+(-3)\\times1+1\\times(-2)$",
+            "$=8-3-2$",
+            "Donc : $\\boxed{\\vec{u}\\cdot\\vec{v}=3}$"
+          ],
+          "misconceptions": {
+            "b": "Il faut garder les signes : $8-3-2$.",
+            "c": "Un produit scalaire est un NOMBRE : on additionne les trois produits.",
+            "d": "$1\\times(-2)=-2$ : ce signe a été perdu.",
+            "e": "$(-3)\\times1=-3$ : ce signe a été perdu.",
+            "f": "$8-3-2$ est positif."
+          },
+          "verify": "2*4-3-2 == 3",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "z1-2-q2",
+          "capacites": [
+            "1bac.ps-espace.c2"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère orthonormé. On donne $A(1;2;-1)$ et $B(3;0;0)$. La distance $AB$ est égale à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3$"
+            },
+            {
+              "id": "b",
+              "text": "$9$"
+            },
+            {
+              "id": "c",
+              "text": "$5$"
+            },
+            {
+              "id": "d",
+              "text": "$\\sqrt{5}$"
+            },
+            {
+              "id": "e",
+              "text": "$1$"
+            },
+            {
+              "id": "f",
+              "text": "$\\sqrt{21}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $\\overrightarrow{AB}$, puis sa norme.",
+          "correction": [
+            "On a : $\\overrightarrow{AB}(2;-2;1)$.",
+            "Alors : $AB=\\sqrt{4+4+1}=\\sqrt{9}$.",
+            "Donc : $\\boxed{AB=3}$"
+          ],
+          "misconceptions": {
+            "b": "C'est $AB^{2}$ : il faut la racine carrée.",
+            "c": "Tu as oublié la coordonnée $-2$ et la racine : $2^{2}+1^{2}=5$.",
+            "d": "Tu as oublié la coordonnée $-2$ : $\\sqrt{2^{2}+1^{2}}=\\sqrt{5}$.",
+            "e": "$(-2)^{2}=+4$ : un carré est positif.",
+            "f": "On soustrait les coordonnées, on ne les additionne pas."
+          },
+          "verify": "4+4+1 == 9",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "z1-2-q3",
+          "capacites": [
+            "1bac.ps-espace.c2"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère orthonormé. Les vecteurs $\\vec{u}(m;1;2)$ et $\\vec{v}(3;m;-4)$ sont orthogonaux pour :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m=2$"
+            },
+            {
+              "id": "b",
+              "text": "$m=-2$"
+            },
+            {
+              "id": "c",
+              "text": "$m=\\dfrac83$"
+            },
+            {
+              "id": "d",
+              "text": "$m=4$"
+            },
+            {
+              "id": "e",
+              "text": "$m=\\dfrac12$"
+            },
+            {
+              "id": "f",
+              "text": "$m=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\vec{u}\\cdot\\vec{v}=0$",
+          "correction": [
+            "On a : $\\vec{u}\\cdot\\vec{v}=3m+m-8=4m-8$.",
+            "$\\vec{u}\\perp\\vec{v}\\iff4m-8=0$",
+            "Donc : $\\boxed{m=2}$"
+          ],
+          "misconceptions": {
+            "b": "$4m-8=0$ donne une valeur positive.",
+            "c": "Tu as oublié le terme $1\\times m$.",
+            "d": "On additionne : $3m+m=4m$, et non $3m-m$.",
+            "e": "$4m=8$ donne $m=2$ : la fraction est inversée.",
+            "f": "Pour $m=0$ : $\\vec{u}\\cdot\\vec{v}=-8$."
+          },
+          "verify": "3*2+2-8 == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "z1-2-q4",
+          "capacites": [
+            "1bac.ps-espace.c1",
+            "1bac.ps-espace.c2"
+          ],
+          "difficulty": "hard",
+          "question": "L'espace est rapporté à un repère orthonormé. L'angle géométrique des vecteurs $\\vec{u}(1;1;0)$ et $\\vec{v}(m;1;1)$ mesure $\\dfrac{\\pi}{3}$ si et seulement si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m=0$"
+            },
+            {
+              "id": "b",
+              "text": "$m=0$ ou $m=-4$"
+            },
+            {
+              "id": "c",
+              "text": "$m=-4$"
+            },
+            {
+              "id": "d",
+              "text": "$m=0$ ou $m=4$"
+            },
+            {
+              "id": "e",
+              "text": "$m=1$"
+            },
+            {
+              "id": "f",
+              "text": "$m=-1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $\\cos\\theta=\\dfrac12$. Avant d'élever au carré, regarde le signe de $\\vec{u}\\cdot\\vec{v}$.",
+          "correction": [
+            "On a : $\\vec{u}\\cdot\\vec{v}=m+1$, $\\lVert \\vec{u}\\rVert =\\sqrt{2}$ et $\\lVert \\vec{v}\\rVert =\\sqrt{m^{2}+2}$.",
+            "L'angle mesure $\\dfrac{\\pi}{3}$ si et seulement si $m+1=\\dfrac12\\sqrt{2(m^{2}+2)}$.",
+            "Le deuxième membre est strictement positif : il faut $m>-1$.",
+            "On élève au carré : $4(m+1)^{2}=2m^{2}+4$",
+            "$\\iff2m^{2}+8m=0\\iff m=0$ ou $m=-4$.",
+            "Or $-4<-1$, alors $m=-4$ est refusé.",
+            "Donc : $\\boxed{m=0}$"
+          ],
+          "misconceptions": {
+            "b": "Pour $m=-4$ : $\\vec{u}\\cdot\\vec{v}=-3<0$, l'angle mesure $\\dfrac{2\\pi}{3}$. En élevant au carré, on perd le signe.",
+            "c": "Pour $m=-4$ : $\\vec{u}\\cdot\\vec{v}=-3<0$, l'angle est obtus.",
+            "d": "$2m^{2}+8m=0$ donne $m=0$ ou $m=-4$.",
+            "e": "Pour $m=1$ : $\\cos\\theta=\\dfrac{2}{\\sqrt{6}}\\neq\\dfrac12$.",
+            "f": "Pour $m=-1$, les vecteurs sont orthogonaux."
+          },
+          "verify": "[k for k in range(-30,30) if k>=-1 and 4*(k+1)**2==2*k*k+4] == [0]",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "z1-2-m1",
+          "capacites": [
+            "1bac.ps-espace.c1",
+            "1bac.ps-espace.c2"
+          ],
+          "title": "Méthode : étudier un triangle avec les coordonnées",
+          "statement": "L'espace est rapporté à un repère orthonormé. On donne $A(1;0;-1)$, $B(3;3;5)$ et $C(4;-6;1)$. 1) Calculer $AB$, $AC$ et $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$. 2) En déduire la nature du triangle $ABC$. 3) Déterminer le point $D$ tel que $ABDC$ soit un carré. 4) Retrouver $\\cos\\widehat{ABC}$ avec un produit scalaire.",
+          "method": [
+            "On calcule les coordonnées des vecteurs, puis les normes et le produit scalaire.",
+            "Produit scalaire nul : angle droit. Normes égales : triangle isocèle.",
+            "$\\cos\\widehat{ABC}=\\dfrac{\\overrightarrow{BA}\\cdot\\overrightarrow{BC}}{BA\\times BC}$ : les deux vecteurs partent de $B$."
+          ],
+          "correction": [
+            "1) On a : $\\overrightarrow{AB}(2;3;6)$ et $\\overrightarrow{AC}(3;-6;2)$.",
+            "$AB=\\sqrt{4+9+36}$ et $AC=\\sqrt{9+36+4}$. Donc : $\\boxed{AB=AC=7}$",
+            "$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=6-18+12$. Donc : $\\boxed{\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=0}$",
+            "2) Donc : $\\boxed{ABC\\text{ est rectangle et isocèle en }A}$",
+            "3) $ABDC$ est un carré, alors c'est un parallélogramme : $\\overrightarrow{CD}=\\overrightarrow{AB}$.",
+            "Avec $D(x;y;z)$ : $x-4=2$, $y+6=3$ et $z-1=6$.",
+            "Ce point convient : $ABDC$ est un parallélogramme, $AB=AC$ et $(AB)\\perp(AC)$.",
+            "Donc : $\\boxed{D(6;-3;7)}$",
+            "4) On a : $\\overrightarrow{BA}(-2;-3;-6)$ et $\\overrightarrow{BC}(1;-9;-4)$.",
+            "$\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=-2+27+24=49$ et $BC=\\sqrt{1+81+16}=7\\sqrt{2}$.",
+            "Donc : $\\boxed{\\cos\\widehat{ABC}=\\dfrac{49}{7\\times7\\sqrt{2}}=\\dfrac{\\sqrt{2}}{2}}$"
+          ],
+          "verify": "6-18+12 == 0 and -2+27+24 == 49 and 1+81+16 == 98",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

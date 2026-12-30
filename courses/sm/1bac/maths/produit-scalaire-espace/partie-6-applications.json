@@ -1,0 +1,810 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-6-applications",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "produit-scalaire-espace",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 6,
+  "title": "Applications du produit vectoriel",
+  "summary": "Tu sais utiliser le produit vectoriel pour une aire, l'équation d'un plan, la distance d'un point à une droite et des problèmes.",
+  "capacites": [
+    "1bac.produit-vectoriel.c1",
+    "1bac.produit-vectoriel.c2",
+    "1bac.produit-vectoriel.c3",
+    "1bac.ps-espace.c1",
+    "1bac.ps-espace.c2",
+    "1bac.ps-espace.c3",
+    "1bac.ps-espace.c4",
+    "1bac.ps-espace.c5"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "z6-1",
+      "number": 1,
+      "title": "Aire d'un triangle et plan défini par trois points",
+      "exercises": [
+        {
+          "id": "z6-1-q1",
+          "capacites": [
+            "1bac.produit-vectoriel.c1"
+          ],
+          "difficulty": "easy",
+          "question": "L'espace est rapporté à un repère orthonormé direct $(O;\\vec{i};\\vec{j};\\vec{k})$. $ABC$ est un triangle tel que $\\overrightarrow{AB}\\wedge\\overrightarrow{AC}$ a pour coordonnées $(1;-4;8)$. L'aire du triangle $ABC$ est égale à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac92$"
+            },
+            {
+              "id": "b",
+              "text": "$9$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{81}{2}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac52$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{13}{2}$"
+            },
+            {
+              "id": "f",
+              "text": "$18$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\mathcal{A}=\\dfrac12\\lVert \\overrightarrow{AB}\\wedge\\overrightarrow{AC}\\rVert $",
+          "correction": [
+            "On a : $\\sqrt{1+16+64}=\\sqrt{81}=9$.",
+            "Donc : l'aire est $\\boxed{\\dfrac92}$."
+          ],
+          "misconceptions": {
+            "b": "C'est l'aire du parallélogramme construit sur $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ : il faut la moitié.",
+            "c": "Tu as oublié la racine carrée dans la norme.",
+            "d": "On n'additionne pas les coordonnées : on calcule la norme.",
+            "e": "Il faut mettre les coordonnées au carré, puis prendre la racine.",
+            "f": "On divise par $2$, on ne multiplie pas."
+          },
+          "verify": "1+16+64 == 81",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "z6-1-q2",
+          "capacites": [
+            "1bac.produit-vectoriel.c2"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère orthonormé direct $(O;\\vec{i};\\vec{j};\\vec{k})$. Le plan passant par $A(0;1;2)$, $B(1;1;0)$ et $C(2;0;1)$ a pour équation :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2x+3y+z-5=0$"
+            },
+            {
+              "id": "b",
+              "text": "$2x+3y+z+5=0$"
+            },
+            {
+              "id": "c",
+              "text": "$2x-3y+z+1=0$"
+            },
+            {
+              "id": "d",
+              "text": "$2x+3y-z-1=0$"
+            },
+            {
+              "id": "e",
+              "text": "$x-2z+4=0$"
+            },
+            {
+              "id": "f",
+              "text": "$2x+3y+z=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\overrightarrow{AB}\\wedge\\overrightarrow{AC}$ est un vecteur normal.",
+          "correction": [
+            "On a : $\\overrightarrow{AB}(1;0;-2)$ et $\\overrightarrow{AC}(2;-1;-1)$.",
+            "$\\overrightarrow{AB}\\wedge\\overrightarrow{AC}=(0-2)\\vec{i}-(-1+4)\\vec{j}+(-1-0)\\vec{k}$",
+            "$=-2\\vec{i}-3\\vec{j}-\\vec{k}$, alors $\\vec{n}(2;3;1)$ est normal au plan.",
+            "$A$ est dans le plan : $0+3+2+d=0$, alors $d=-5$.",
+            "Donc : $\\boxed{2x+3y+z-5=0}$"
+          ],
+          "misconceptions": {
+            "b": "Avec $A$ : $3+2+5=10$. Le signe de la constante est faux.",
+            "c": "$A$ et $B$ sont dans ce plan, mais pas $C$ : $4-0+1+1=6\\neq0$.",
+            "d": "$A$ est dans ce plan, mais pas $B$ : le signe de la troisième coordonnée est faux.",
+            "e": "On a pris $\\overrightarrow{AB}$ comme vecteur normal, alors que $\\overrightarrow{AB}$ dirige le plan.",
+            "f": "Ce plan passe par $O$, pas par $A$."
+          },
+          "verify": "3+2-5 == 0 and 2+3-5 == 0 and 4+1-5 == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "z6-1-q3",
+          "capacites": [
+            "1bac.produit-vectoriel.c1"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère orthonormé direct $(O;\\vec{i};\\vec{j};\\vec{k})$. On donne $A(1;0;2)$, $B(4;-2;2)$ et $C(1;2;1)$. L'aire du triangle $ABC$ est égale à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac72$"
+            },
+            {
+              "id": "b",
+              "text": "$7$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{49}{2}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{\\sqrt{65}}{2}$"
+            },
+            {
+              "id": "e",
+              "text": "$2$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{11}{2}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $\\overrightarrow{AB}\\wedge\\overrightarrow{AC}$, puis la moitié de sa norme.",
+          "correction": [
+            "On a : $\\overrightarrow{AB}(3;-2;0)$ et $\\overrightarrow{AC}(0;2;-1)$.",
+            "$\\overrightarrow{AB}\\wedge\\overrightarrow{AC}=(2-0)\\vec{i}-(-3-0)\\vec{j}+(6-0)\\vec{k}$",
+            "Alors : $\\lVert \\overrightarrow{AB}\\wedge\\overrightarrow{AC}\\rVert =\\sqrt{4+9+36}=7$.",
+            "Donc : l'aire est $\\boxed{\\dfrac72}$."
+          ],
+          "misconceptions": {
+            "b": "C'est l'aire du parallélogramme : il faut la moitié.",
+            "c": "Tu as oublié la racine carrée dans la norme.",
+            "d": "C'est $\\dfrac12AB\\times AC$ : le triangle n'est pas rectangle en $A$.",
+            "e": "C'est la moitié de $|\\overrightarrow{AB}\\cdot\\overrightarrow{AC}|$ : il faut le produit VECTORIEL.",
+            "f": "On met les coordonnées au carré, puis on prend la racine."
+          },
+          "verify": "4+9+36 == 49",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "z6-1-q4",
+          "capacites": [
+            "1bac.produit-vectoriel.c1"
+          ],
+          "difficulty": "hard",
+          "question": "L'espace est rapporté à un repère orthonormé direct $(O;\\vec{i};\\vec{j};\\vec{k})$. On donne $A(1;0;0)$, $B(0;2;0)$ et $M(0;0;m)$ avec $m\\in\\mathbb{R}$. L'aire du triangle $ABM$ est égale à $\\dfrac72$ si et seulement si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m=3$ ou $m=-3$"
+            },
+            {
+              "id": "b",
+              "text": "$m=3$"
+            },
+            {
+              "id": "c",
+              "text": "$m=9$"
+            },
+            {
+              "id": "d",
+              "text": "$m=9$ ou $m=-9$"
+            },
+            {
+              "id": "e",
+              "text": "$m=0$"
+            },
+            {
+              "id": "f",
+              "text": "aucune valeur de $m$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $\\overrightarrow{AB}\\wedge\\overrightarrow{AM}$ en fonction de $m$.",
+          "correction": [
+            "On a : $\\overrightarrow{AB}(-1;2;0)$ et $\\overrightarrow{AM}(-1;0;m)$.",
+            "$\\overrightarrow{AB}\\wedge\\overrightarrow{AM}=(2m-0)\\vec{i}-(-m-0)\\vec{j}+(0+2)\\vec{k}$",
+            "$=2m\\,\\vec{i}+m\\,\\vec{j}+2\\vec{k}$",
+            "L'aire est : $\\dfrac12\\sqrt{4m^{2}+m^{2}+4}=\\dfrac12\\sqrt{5m^{2}+4}$.",
+            "$\\dfrac12\\sqrt{5m^{2}+4}=\\dfrac72\\iff5m^{2}+4=49$",
+            "$\\iff m^{2}=9$",
+            "Donc : $\\boxed{m=3\\ \\text{ ou }\\ m=-3}$"
+          ],
+          "misconceptions": {
+            "b": "$m^{2}=9$ a deux solutions.",
+            "c": "$5m^{2}+4=49$ donne $m^{2}=9$ : il faut encore la racine carrée.",
+            "d": "$5m^{2}+4=49$ donne $m^{2}=9$, et non $m=9$.",
+            "e": "Pour $m=0$, l'aire est $1$.",
+            "f": "Pour $m=3$ : $\\dfrac12\\sqrt{36+9+4}=\\dfrac72$."
+          },
+          "verify": "5*9+4 == 49",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "z6-1-m1",
+          "capacites": [
+            "1bac.produit-vectoriel.c1",
+            "1bac.produit-vectoriel.c2",
+            "1bac.ps-espace.c2"
+          ],
+          "title": "Méthode : plan, aire et volume d'un tétraèdre",
+          "statement": "L'espace est rapporté à un repère orthonormé direct $(O;\\vec{i};\\vec{j};\\vec{k})$. On donne $A(1;1;1)$, $B(3;0;1)$, $C(1;2;0)$ et $D(4;3;2)$. 1) Calculer $\\overrightarrow{AB}\\wedge\\overrightarrow{AC}$ et en déduire que $A$, $B$, $C$ ne sont pas alignés. 2) Déterminer une équation du plan $(ABC)$. 3) Calculer l'aire du triangle $ABC$. 4) Calculer $d(D;(ABC))$, puis le volume du tétraèdre $ABCD$.",
+          "method": [
+            "$\\overrightarrow{AB}\\wedge\\overrightarrow{AC}\\neq\\vec{0}$ : les points ne sont pas alignés, et ce vecteur est normal à $(ABC)$.",
+            "L'aire est $\\dfrac12\\lVert \\overrightarrow{AB}\\wedge\\overrightarrow{AC}\\rVert $.",
+            "Volume d'un tétraèdre : $\\dfrac13\\times\\text{aire de la base}\\times\\text{hauteur}$."
+          ],
+          "correction": [
+            "1) On a : $\\overrightarrow{AB}(2;-1;0)$ et $\\overrightarrow{AC}(0;1;-1)$.",
+            "$\\overrightarrow{AB}\\wedge\\overrightarrow{AC}=(1-0)\\vec{i}-(-2-0)\\vec{j}+(2-0)\\vec{k}$",
+            "Donc : $\\boxed{\\overrightarrow{AB}\\wedge\\overrightarrow{AC}=\\vec{i}+2\\vec{j}+2\\vec{k}\\neq\\vec{0}}$ : ils ne sont pas alignés.",
+            "2) $x+2y+2z+d=0$ et $1+2+2+d=0$. Donc : $\\boxed{(ABC):x+2y+2z-5=0}$",
+            "3) $\\dfrac12\\sqrt{1+4+4}$. Donc : l'aire est $\\boxed{\\dfrac32}$.",
+            "4) $\\dfrac{|4+6+4-5|}{3}=\\dfrac93$. Donc : $\\boxed{d(D;(ABC))=3}$",
+            "$V=\\dfrac13\\times\\dfrac32\\times3$. Donc : $\\boxed{V=\\dfrac32}$ (unités de volume)"
+          ],
+          "verify": "3+0+2-5 == 0 and 1+4+0-5 == 0 and 4+6+4-5 == 9",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "z6-2",
+      "number": 2,
+      "title": "Distance d'un point à une droite",
+      "exercises": [
+        {
+          "id": "z6-2-q1",
+          "capacites": [
+            "1bac.produit-vectoriel.c3"
+          ],
+          "difficulty": "easy",
+          "question": "L'espace est rapporté à un repère orthonormé direct $(O;\\vec{i};\\vec{j};\\vec{k})$. $(D)$ est la droite passant par $A$ et dirigée par $\\vec{u}$, avec $\\lVert \\vec{u}\\rVert =2$. Si $\\overrightarrow{AM}\\wedge\\vec{u}$ a pour coordonnées $(2;-2;1)$, alors la distance du point $M$ à $(D)$ est égale à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac32$"
+            },
+            {
+              "id": "b",
+              "text": "$3$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac23$"
+            },
+            {
+              "id": "d",
+              "text": "$6$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac92$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac12$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$d(M;(D))=\\dfrac{\\lVert \\overrightarrow{AM}\\wedge\\vec{u}\\rVert }{\\lVert \\vec{u}\\rVert }$",
+          "correction": [
+            "On a : $\\lVert \\overrightarrow{AM}\\wedge\\vec{u}\\rVert =\\sqrt{4+4+1}=3$.",
+            "Donc : $\\boxed{d(M;(D))=\\dfrac32}$"
+          ],
+          "misconceptions": {
+            "b": "Il faut encore diviser par $\\lVert \\vec{u}\\rVert =2$.",
+            "c": "La fraction est inversée.",
+            "d": "On divise par $\\lVert \\vec{u}\\rVert $, on ne multiplie pas.",
+            "e": "$\\lVert \\overrightarrow{AM}\\wedge\\vec{u}\\rVert =\\sqrt{9}=3$, et non $9$.",
+            "f": "On n'additionne pas les coordonnées : on calcule la norme."
+          },
+          "verify": "4+4+1 == 9",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "z6-2-q2",
+          "capacites": [
+            "1bac.produit-vectoriel.c3"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère orthonormé direct $(O;\\vec{i};\\vec{j};\\vec{k})$. La distance du point $M(2;1;3)$ à la droite $\\begin{cases}x=1\\\\y=1+t\\\\z=1+t\\end{cases}\\ (t\\in\\mathbb{R})$ est égale à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\sqrt{3}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\sqrt{6}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\sqrt{5}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{\\sqrt{6}}{2}$"
+            },
+            {
+              "id": "e",
+              "text": "$3$"
+            },
+            {
+              "id": "f",
+              "text": "$1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Prends $A(1;1;1)$ et $\\vec{u}(0;1;1)$.",
+          "correction": [
+            "On a : $\\overrightarrow{AM}(1;0;2)$ et $\\vec{u}(0;1;1)$.",
+            "$\\overrightarrow{AM}\\wedge\\vec{u}=(0-2)\\vec{i}-(1-0)\\vec{j}+(1-0)\\vec{k}$",
+            "Alors la distance est $\\dfrac{\\sqrt{4+1+1}}{\\sqrt{2}}=\\dfrac{\\sqrt{6}}{\\sqrt{2}}$.",
+            "Donc : $\\boxed{\\sqrt{3}}$"
+          ],
+          "misconceptions": {
+            "b": "Il faut encore diviser par $\\lVert \\vec{u}\\rVert =\\sqrt{2}$.",
+            "c": "C'est la distance de $M$ au point $A(1;1;1)$, qui n'est pas le projeté orthogonal.",
+            "d": "On divise par $\\sqrt{2}$, et non par $2$.",
+            "e": "C'est le carré de la distance.",
+            "f": "C'est seulement la différence des abscisses."
+          },
+          "verify": "Rational(4+1+1,2) == 3",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "z6-2-q3",
+          "capacites": [
+            "1bac.ps-espace.c1",
+            "1bac.ps-espace.c2",
+            "1bac.produit-vectoriel.c3"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère orthonormé direct $(O;\\vec{i};\\vec{j};\\vec{k})$. Le projeté orthogonal du point $M(4;1;1)$ sur la droite $\\begin{cases}x=t\\\\y=1-t\\\\z=2t\\end{cases}\\ (t\\in\\mathbb{R})$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$H(1;0;2)$"
+            },
+            {
+              "id": "b",
+              "text": "$H(0;1;0)$"
+            },
+            {
+              "id": "c",
+              "text": "$H(1;-1;2)$"
+            },
+            {
+              "id": "d",
+              "text": "$H(-1;2;-2)$"
+            },
+            {
+              "id": "e",
+              "text": "$H(2;-1;4)$"
+            },
+            {
+              "id": "f",
+              "text": "$H(4;1;1)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$H$ est sur la droite et $\\overrightarrow{MH}\\cdot\\vec{u}=0$.",
+          "correction": [
+            "Soit $H(t;1-t;2t)$ : $\\overrightarrow{MH}(t-4;-t;2t-1)$ et $\\vec{u}(1;-1;2)$.",
+            "$\\overrightarrow{MH}\\cdot\\vec{u}=(t-4)+t+2(2t-1)=6t-6$",
+            "$\\overrightarrow{MH}\\cdot\\vec{u}=0\\iff t=1$",
+            "Donc : $\\boxed{H(1;0;2)}$"
+          ],
+          "misconceptions": {
+            "b": "C'est un point de la droite ($t=0$), mais $\\overrightarrow{MH}$ n'est pas orthogonal à la droite.",
+            "c": "Ce sont les coordonnées du vecteur directeur.",
+            "d": "C'est le point pour $t=-1$ : l'équation est $6t-6=0$.",
+            "e": "C'est le point pour $t=2$ : $\\overrightarrow{MH}\\cdot\\vec{u}=6\\neq0$.",
+            "f": "$M$ n'est pas sur la droite : $t=4$ donne $y=-3$."
+          },
+          "verify": "(1-4)+1+2*(2-1) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "z6-2-q4",
+          "capacites": [
+            "1bac.produit-vectoriel.c3"
+          ],
+          "difficulty": "hard",
+          "question": "L'espace est rapporté à un repère orthonormé direct $(O;\\vec{i};\\vec{j};\\vec{k})$. La distance du point $N(3;2;1)$ à la droite $(\\Delta):\\begin{cases}x+y=2\\\\y-z=1\\end{cases}$ est égale à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\sqrt{6}$"
+            },
+            {
+              "id": "b",
+              "text": "$3\\sqrt{2}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{3\\sqrt{2}}{2}$"
+            },
+            {
+              "id": "d",
+              "text": "$0$"
+            },
+            {
+              "id": "e",
+              "text": "$3$"
+            },
+            {
+              "id": "f",
+              "text": "$\\sqrt{2}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris d'abord une représentation paramétrique de $(\\Delta)$ en posant $y=t$.",
+          "correction": [
+            "On pose $y=t$ : $x=2-t$ et $z=t-1$.",
+            "$(\\Delta)$ passe par $A(2;0;-1)$ et est dirigée par $\\vec{u}(-1;1;1)$.",
+            "On a : $\\overrightarrow{AN}(1;2;2)$.",
+            "$\\overrightarrow{AN}\\wedge\\vec{u}=(2-2)\\vec{i}-(1+2)\\vec{j}+(1+2)\\vec{k}$",
+            "$=-3\\vec{j}+3\\vec{k}$",
+            "La distance est : $\\dfrac{\\sqrt{9+9}}{\\sqrt{3}}=\\sqrt{\\dfrac{18}{3}}$.",
+            "Donc : $\\boxed{\\sqrt{6}}$"
+          ],
+          "misconceptions": {
+            "b": "C'est $\\lVert \\overrightarrow{AN}\\wedge\\vec{u}\\rVert $ : il faut encore diviser par $\\lVert \\vec{u}\\rVert =\\sqrt{3}$.",
+            "c": "C'est la distance de $N$ au PLAN $x+y=2$ : $(\\Delta)$ est une droite.",
+            "d": "$N$ est dans le plan $y-z=1$, mais pas sur la droite $(\\Delta)$ : $3+2\\neq2$.",
+            "e": "C'est la distance de $N$ au point $A(2;0;-1)$, qui n'est pas le projeté orthogonal.",
+            "f": "On divise par $\\sqrt{3}$, et non par $3$."
+          },
+          "verify": "Rational(9+9,3) == 6",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "z6-2-m1",
+          "capacites": [
+            "1bac.produit-vectoriel.c1",
+            "1bac.produit-vectoriel.c3",
+            "1bac.ps-espace.c1",
+            "1bac.ps-espace.c5"
+          ],
+          "title": "Méthode : hauteur d'un triangle et sphère tangente à une droite",
+          "statement": "L'espace est rapporté à un repère orthonormé direct $(O;\\vec{i};\\vec{j};\\vec{k})$. On donne $A(0;1;1)$, $B(2;2;-1)$ et $C(5;5;-1)$. 1) Calculer $\\overrightarrow{AB}\\wedge\\overrightarrow{AC}$, puis l'aire du triangle $ABC$. 2) Calculer la distance du point $C$ à la droite $(AB)$. 3) Déterminer le projeté orthogonal $H$ de $C$ sur $(AB)$ et retrouver cette distance. 4) Donner une équation de la sphère de centre $C$ tangente à la droite $(AB)$.",
+          "method": [
+            "$d(C;(AB))=\\dfrac{\\lVert \\overrightarrow{AB}\\wedge\\overrightarrow{AC}\\rVert }{AB}$ : c'est la hauteur issue de $C$.",
+            "$H\\in(AB)$ et $\\overrightarrow{CH}\\cdot\\overrightarrow{AB}=0$.",
+            "La sphère tangente à une droite a pour rayon la distance du centre à cette droite."
+          ],
+          "correction": [
+            "1) On a : $\\overrightarrow{AB}(2;1;-2)$ et $\\overrightarrow{AC}(5;4;-2)$.",
+            "$\\overrightarrow{AB}\\wedge\\overrightarrow{AC}=(-2+8)\\vec{i}-(-4+10)\\vec{j}+(8-5)\\vec{k}$.",
+            "Donc : $\\boxed{\\overrightarrow{AB}\\wedge\\overrightarrow{AC}=6\\vec{i}-6\\vec{j}+3\\vec{k}}$",
+            "$\\dfrac12\\sqrt{36+36+9}$. Donc : l'aire est $\\boxed{\\dfrac92}$.",
+            "2) $AB=\\sqrt{4+1+4}=3$ et $\\dfrac93=3$. Donc : $\\boxed{d(C;(AB))=3}$",
+            "3) $H(2t;1+t;1-2t)$ : $\\overrightarrow{CH}(2t-5;t-4;2-2t)$.",
+            "$\\overrightarrow{CH}\\cdot\\overrightarrow{AB}=2(2t-5)+(t-4)-2(2-2t)$",
+            "$=9t-18=0$, alors $t=2$.",
+            "Donc : $\\boxed{H(4;3;-3)}$, et $CH=\\sqrt{1+4+4}=3$.",
+            "4) Donc : $\\boxed{(x-5)^{2}+(y-5)^{2}+(z+1)^{2}=9}$"
+          ],
+          "verify": "36+36+9 == 81 and 9*2-18 == 0 and 1+4+4 == 9",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "z6-3",
+      "number": 3,
+      "title": "Intersection de deux plans et problèmes",
+      "exercises": [
+        {
+          "id": "z6-3-q1",
+          "capacites": [
+            "1bac.produit-vectoriel.c3"
+          ],
+          "difficulty": "easy",
+          "question": "L'espace est rapporté à un repère orthonormé direct $(O;\\vec{i};\\vec{j};\\vec{k})$. La droite d'intersection des plans $x+2y-1=0$ et $y-z+3=0$ est dirigée par :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\vec{u}(-2;1;1)$"
+            },
+            {
+              "id": "b",
+              "text": "$\\vec{u}(1;3;-1)$"
+            },
+            {
+              "id": "c",
+              "text": "$\\vec{u}(1;2;0)$"
+            },
+            {
+              "id": "d",
+              "text": "$\\vec{u}(0;1;-1)$"
+            },
+            {
+              "id": "e",
+              "text": "$\\vec{u}(0;2;0)$"
+            },
+            {
+              "id": "f",
+              "text": "$\\vec{u}(-2;-1;1)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\vec{n}\\wedge\\vec{n'}$ dirige la droite.",
+          "correction": [
+            "$\\vec{n}(1;2;0)$ et $\\vec{n'}(0;1;-1)$ sont normaux aux deux plans.",
+            "$\\vec{n}\\wedge\\vec{n'}=(-2-0)\\vec{i}-(-1-0)\\vec{j}+(1-0)\\vec{k}$",
+            "Donc : $\\boxed{\\vec{u}(-2;1;1)}$"
+          ],
+          "misconceptions": {
+            "b": "C'est la somme des vecteurs normaux : il faut leur produit vectoriel.",
+            "c": "C'est un vecteur NORMAL au premier plan.",
+            "d": "C'est un vecteur NORMAL au deuxième plan.",
+            "e": "On ne multiplie pas les coordonnées une à une.",
+            "f": "$-2+2\\times(-1)\\neq0$ : le signe de la deuxième coordonnée est faux."
+          },
+          "verify": "-2+2 == 0 and 1-1 == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "z6-3-q2",
+          "capacites": [
+            "1bac.produit-vectoriel.c3"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère orthonormé direct $(O;\\vec{i};\\vec{j};\\vec{k})$. Une force $\\vec{F}(0;3;-1)$ (en N) est appliquée au point $A(2;1;0)$ (en m). Son moment par rapport à $O$, $\\overrightarrow{OA}\\wedge\\vec{F}$, a pour coordonnées :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(-1;2;6)$"
+            },
+            {
+              "id": "b",
+              "text": "$(1;-2;-6)$"
+            },
+            {
+              "id": "c",
+              "text": "$(0;3;0)$"
+            },
+            {
+              "id": "d",
+              "text": "$3$"
+            },
+            {
+              "id": "e",
+              "text": "$(-1;-2;6)$"
+            },
+            {
+              "id": "f",
+              "text": "$(2;4;-1)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $\\overrightarrow{OA}\\wedge\\vec{F}$ avec les trois déterminants.",
+          "correction": [
+            "On a : $\\overrightarrow{OA}(2;1;0)$ et $\\vec{F}(0;3;-1)$.",
+            "$\\overrightarrow{OA}\\wedge\\vec{F}=(-1-0)\\vec{i}-(-2-0)\\vec{j}+(6-0)\\vec{k}$",
+            "Donc : $\\boxed{(-1;2;6)}$ (en N·m)"
+          ],
+          "misconceptions": {
+            "b": "C'est $\\vec{F}\\wedge\\overrightarrow{OA}$ : l'ordre compte.",
+            "c": "On ne multiplie pas les coordonnées une à une.",
+            "d": "C'est le produit scalaire $\\overrightarrow{OA}\\cdot\\vec{F}$. Un moment est ici un vecteur.",
+            "e": "Il y a un signe $-$ devant le deuxième déterminant.",
+            "f": "On a additionné les coordonnées des deux vecteurs."
+          },
+          "verify": "1*(-1)-0 == -1 and -(2*(-1)-0) == 2 and 2*3-0 == 6",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "z6-3-q3",
+          "capacites": [
+            "1bac.produit-vectoriel.c3",
+            "1bac.ps-espace.c2",
+            "1bac.ps-espace.c3"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère orthonormé direct $(O;\\vec{i};\\vec{j};\\vec{k})$. Le plan passant par $A(1;-1;2)$ et perpendiculaire aux deux plans $x+y+z=0$ et $x-z+3=0$ a pour équation :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x-2y+z-5=0$"
+            },
+            {
+              "id": "b",
+              "text": "$x-2y+z+5=0$"
+            },
+            {
+              "id": "c",
+              "text": "$2x+y-1=0$"
+            },
+            {
+              "id": "d",
+              "text": "$x+2y+z-1=0$"
+            },
+            {
+              "id": "e",
+              "text": "$x+y+z-2=0$"
+            },
+            {
+              "id": "f",
+              "text": "$x-z+1=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Un vecteur normal est orthogonal aux deux vecteurs normaux : prends $\\vec{n}\\wedge\\vec{n'}$.",
+          "correction": [
+            "$\\vec{n}(1;1;1)$ et $\\vec{n'}(1;0;-1)$ sont normaux aux deux plans.",
+            "$\\vec{n}\\wedge\\vec{n'}=(-1-0)\\vec{i}-(-1-1)\\vec{j}+(0-1)\\vec{k}$",
+            "$=-\\vec{i}+2\\vec{j}-\\vec{k}$",
+            "Le plan s'écrit $x-2y+z+d=0$, et $1+2+2+d=0$ donne $d=-5$.",
+            "Donc : $\\boxed{x-2y+z-5=0}$"
+          ],
+          "misconceptions": {
+            "b": "Avec $A$ : $1+2+2+5=10$. Le signe de la constante est faux.",
+            "c": "On a pris la SOMME des vecteurs normaux : il faut leur produit vectoriel.",
+            "d": "Avec $(1;1;1)$ : $1+2+1=4\\neq0$. Le signe de la deuxième coordonnée est faux.",
+            "e": "Ce plan est parallèle au premier plan.",
+            "f": "Ce plan est parallèle au deuxième plan."
+          },
+          "verify": "1-2+1 == 0 and 1-1 == 0 and 1+2+2-5 == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "z6-3-q4",
+          "capacites": [
+            "1bac.produit-vectoriel.c3"
+          ],
+          "difficulty": "hard",
+          "question": "$ABC$ est un triangle et $G$ est le barycentre de $(A;2)$ et $(B;1)$. L'ensemble des points $M$ de l'espace tels que $(2\\overrightarrow{MA}+\\overrightarrow{MB})\\wedge\\overrightarrow{BC}=\\vec{0}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "la droite passant par $G$ et parallèle à $(BC)$"
+            },
+            {
+              "id": "b",
+              "text": "la droite $(BC)$"
+            },
+            {
+              "id": "c",
+              "text": "le plan passant par $G$ et orthogonal à $(BC)$"
+            },
+            {
+              "id": "d",
+              "text": "le point $G$ seulement"
+            },
+            {
+              "id": "e",
+              "text": "la droite $(GC)$"
+            },
+            {
+              "id": "f",
+              "text": "la droite passant par le milieu de $[AB]$ et parallèle à $(BC)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Réduis d'abord la somme $2\\overrightarrow{MA}+\\overrightarrow{MB}$ avec le barycentre $G$.",
+          "correction": [
+            "$G$ est le barycentre de $(A;2)$ et $(B;1)$ : $2\\overrightarrow{MA}+\\overrightarrow{MB}=3\\overrightarrow{MG}$.",
+            "Alors : la condition s'écrit $3\\overrightarrow{MG}\\wedge\\overrightarrow{BC}=\\vec{0}$",
+            "$\\iff\\overrightarrow{MG}$ et $\\overrightarrow{BC}$ sont colinéaires.",
+            "$\\iff M$ est sur la droite passant par $G$ et dirigée par $\\overrightarrow{BC}$.",
+            "Donc : $\\boxed{\\text{la droite passant par }G\\text{ et parallèle à }(BC)}$"
+          ],
+          "misconceptions": {
+            "b": "$B$ n'est pas dans cet ensemble : pour $M=B$, on trouve $2\\overrightarrow{BA}\\wedge\\overrightarrow{BC}\\neq\\vec{0}$.",
+            "c": "Ce serait le cas avec le produit SCALAIRE : $(2\\overrightarrow{MA}+\\overrightarrow{MB})\\cdot\\overrightarrow{BC}=0$.",
+            "d": "$G$ convient, mais $3\\overrightarrow{MG}\\wedge\\overrightarrow{BC}=\\vec{0}$ veut dire « colinéaires », pas « $\\overrightarrow{MG}$ nul ».",
+            "e": "Pour $M=C$, on trouve $3\\overrightarrow{CG}\\wedge\\overrightarrow{BC}\\neq\\vec{0}$.",
+            "f": "Les coefficients sont $2$ et $1$ : $G$ n'est pas le milieu de $[AB]$."
+          },
+          "verify": "2+1 == 3",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "z6-3-m1",
+          "capacites": [
+            "1bac.produit-vectoriel.c1",
+            "1bac.produit-vectoriel.c2",
+            "1bac.produit-vectoriel.c3",
+            "1bac.ps-espace.c4",
+            "1bac.ps-espace.c5"
+          ],
+          "title": "Méthode : un problème complet avec une sphère et trois points",
+          "statement": "L'espace est rapporté à un repère orthonormé direct $(O;\\vec{i};\\vec{j};\\vec{k})$. On donne $A(1;2;0)$, $B(3;3;0)$, $C(1;3;1)$ et $(S):x^{2}+y^{2}+z^{2}-4x-4z-4=0$. 1) Calculer $\\overrightarrow{AB}\\wedge\\overrightarrow{AC}$, l'aire du triangle $ABC$ et une équation du plan $(ABC)$. 2) Déterminer le centre $\\Omega$ et le rayon $R$ de $(S)$. 3) Donner une représentation paramétrique de la droite $(\\Delta)$ passant par $\\Omega$ et orthogonale à $(ABC)$. 4) Montrer que $(\\Delta)$ coupe $(ABC)$ au point $A$. 5) Montrer que $(ABC)$ coupe $(S)$ suivant un cercle, et donner son centre et son rayon.",
+          "method": [
+            "$\\overrightarrow{AB}\\wedge\\overrightarrow{AC}$ donne à la fois l'aire et un vecteur normal.",
+            "On complète les carrés pour lire le centre et le rayon.",
+            "Le centre du cercle est le projeté orthogonal de $\\Omega$ sur le plan."
+          ],
+          "correction": [
+            "1) On a : $\\overrightarrow{AB}(2;1;0)$ et $\\overrightarrow{AC}(0;1;1)$.",
+            "$\\overrightarrow{AB}\\wedge\\overrightarrow{AC}=(1-0)\\vec{i}-(2-0)\\vec{j}+(2-0)\\vec{k}$. Donc : $\\boxed{\\vec{i}-2\\vec{j}+2\\vec{k}}$",
+            "$\\dfrac12\\sqrt{1+4+4}$. Donc : l'aire est $\\boxed{\\dfrac32}$.",
+            "$1-4+0+d=0$. Donc : $\\boxed{(ABC):x-2y+2z+3=0}$",
+            "2) $(x-2)^{2}+y^{2}+(z-2)^{2}=4+4+4=12$. Donc : $\\boxed{\\Omega(2;0;2)\\ \\text{ et }\\ R=2\\sqrt{3}}$",
+            "3) Donc : $\\boxed{(\\Delta):\\begin{cases}x=2+t\\\\y=-2t\\\\z=2+2t\\end{cases}\\ (t\\in\\mathbb{R})}$",
+            "4) $(2+t)+4t+2(2+2t)+3=0\\iff9t+9=0$, alors $t=-1$.",
+            "Donc : $\\boxed{(\\Delta)\\cap(ABC)=\\{(1;2;0)\\}=\\{A\\}}$",
+            "5) $d(\\Omega;(ABC))=\\Omega A=\\sqrt{1+4+4}=3$ et $3<2\\sqrt{3}$ $\\{9<12\\}$.",
+            "$r=\\sqrt{12-9}$. Donc : $\\boxed{\\text{cercle de centre }A\\text{ et de rayon }\\sqrt{3}}$"
+          ],
+          "verify": "1-4+3 == 0 and 3-6+3 == 0 and 1-6+2+3 == 0 and 2+4+3 == 9",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

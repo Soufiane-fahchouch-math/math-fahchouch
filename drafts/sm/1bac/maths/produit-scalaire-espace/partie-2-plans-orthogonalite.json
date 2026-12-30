@@ -1,0 +1,804 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-2-plans-orthogonalite",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "produit-scalaire-espace",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 2,
+  "title": "Vecteur normal, orthogonalité et distance",
+  "summary": "Tu sais utiliser un vecteur normal pour écrire l'équation d'un plan, étudier une orthogonalité et calculer une distance.",
+  "capacites": [
+    "1bac.ps-espace.c1",
+    "1bac.ps-espace.c2",
+    "1bac.ps-espace.c3",
+    "1bac.ps-espace.c4"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "z2-1",
+      "number": 1,
+      "title": "Vecteur normal et équation d'un plan",
+      "exercises": [
+        {
+          "id": "z2-1-q1",
+          "capacites": [
+            "1bac.ps-espace.c3"
+          ],
+          "difficulty": "easy",
+          "question": "L'espace est rapporté à un repère orthonormé. Un vecteur normal au plan d'équation $3x-2z+5=0$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\vec{n}(3;0;-2)$"
+            },
+            {
+              "id": "b",
+              "text": "$\\vec{n}(3;-2;5)$"
+            },
+            {
+              "id": "c",
+              "text": "$\\vec{n}(3;-2;0)$"
+            },
+            {
+              "id": "d",
+              "text": "$\\vec{n}(0;1;0)$"
+            },
+            {
+              "id": "e",
+              "text": "$\\vec{n}(2;0;3)$"
+            },
+            {
+              "id": "f",
+              "text": "$\\vec{n}(3;0;2)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Lis les coefficients de $x$, $y$ et $z$. Attention au coefficient absent.",
+          "correction": [
+            "L'équation s'écrit : $3x+0y-2z+5=0$.",
+            "Donc : $\\boxed{\\vec{n}(3;0;-2)}$"
+          ],
+          "misconceptions": {
+            "b": "Le coefficient de $y$ est $0$, et la constante $5$ ne compte pas.",
+            "c": "$-2$ est le coefficient de $z$, pas de $y$.",
+            "d": "Ce vecteur DIRIGE le plan : $3\\times0-2\\times0=0$.",
+            "e": "Ce vecteur DIRIGE le plan : $3\\times2-2\\times3=0$.",
+            "f": "Le coefficient de $z$ est $-2$."
+          },
+          "verify": "3*2-2*3 == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "z2-1-q2",
+          "capacites": [
+            "1bac.ps-espace.c3"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère orthonormé. Le plan passant par $A(2;-1;4)$ et de vecteur normal $\\vec{n}(3;1;-2)$ a pour équation :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3x+y-2z+3=0$"
+            },
+            {
+              "id": "b",
+              "text": "$3x+y-2z-3=0$"
+            },
+            {
+              "id": "c",
+              "text": "$2x-y+4z+3=0$"
+            },
+            {
+              "id": "d",
+              "text": "$3x+y-2z=0$"
+            },
+            {
+              "id": "e",
+              "text": "$3x+y+2z-13=0$"
+            },
+            {
+              "id": "f",
+              "text": "$3x-y-2z+1=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $3x+y-2z+d=0$ et remplace par les coordonnées de $A$.",
+          "correction": [
+            "Le plan a une équation de la forme $3x+y-2z+d=0$.",
+            "$A$ est dans le plan : $6-1-8+d=0$, alors $d=3$.",
+            "Donc : $\\boxed{3x+y-2z+3=0}$"
+          ],
+          "misconceptions": {
+            "b": "$6-1-8=-3$, alors $d=+3$.",
+            "c": "On a échangé le point et le vecteur normal.",
+            "d": "Ce plan passe par $O$, pas par $A$.",
+            "e": "$A$ est dans ce plan, mais le coefficient de $z$ doit être $-2$.",
+            "f": "$A$ est dans ce plan, mais le coefficient de $y$ doit être $1$."
+          },
+          "verify": "6-1-8+3 == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "z2-1-q3",
+          "capacites": [
+            "1bac.ps-espace.c2",
+            "1bac.ps-espace.c3"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère orthonormé. On donne $A(1;2;-3)$ et $B(5;0;-1)$. Le plan médiateur du segment $[AB]$ a pour équation :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2x-y+z-3=0$"
+            },
+            {
+              "id": "b",
+              "text": "$2x-y+z+3=0$"
+            },
+            {
+              "id": "c",
+              "text": "$2x-y+z-9=0$"
+            },
+            {
+              "id": "d",
+              "text": "$3x+y-2z-14=0$"
+            },
+            {
+              "id": "e",
+              "text": "$2x+y+z-5=0$"
+            },
+            {
+              "id": "f",
+              "text": "$2x-y+z=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Il passe par le milieu de $[AB]$ et $\\overrightarrow{AB}$ est un vecteur normal.",
+          "correction": [
+            "On a : $\\overrightarrow{AB}(4;-2;2)=2(2;-1;1)$ et le milieu est $I(3;1;-2)$.",
+            "Le plan a une équation de la forme $2x-y+z+d=0$.",
+            "$I$ est dans le plan : $6-1-2+d=0$, alors $d=-3$.",
+            "Donc : $\\boxed{2x-y+z-3=0}$"
+          ],
+          "misconceptions": {
+            "b": "Ce plan est orthogonal à $(AB)$, mais il passe par $A$ et non par le milieu.",
+            "c": "Ce plan est orthogonal à $(AB)$, mais il passe par $B$ et non par le milieu.",
+            "d": "On a pris les coordonnées du milieu comme vecteur normal.",
+            "e": "Le milieu est dans ce plan, mais $\\overrightarrow{AB}(4;-2;2)$ : le signe de $y$ est faux.",
+            "f": "Ce plan est orthogonal à $(AB)$, mais il passe par $O$."
+          },
+          "verify": "6-1-2-3 == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "z2-1-q4",
+          "capacites": [
+            "1bac.ps-espace.c2",
+            "1bac.ps-espace.c3"
+          ],
+          "difficulty": "hard",
+          "question": "L'espace est rapporté à un repère orthonormé. Le plan qui contient $A(1;0;1)$ et $B(2;1;3)$, et qui est perpendiculaire au plan $(P):x-y+z-4=0$, a pour équation :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3x+y-2z-1=0$"
+            },
+            {
+              "id": "b",
+              "text": "$x-y+z-2=0$"
+            },
+            {
+              "id": "c",
+              "text": "$x+y+2z-3=0$"
+            },
+            {
+              "id": "d",
+              "text": "$3x+y-2z+1=0$"
+            },
+            {
+              "id": "e",
+              "text": "$x-y-1=0$"
+            },
+            {
+              "id": "f",
+              "text": "$3x-y-2z-1=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Un vecteur normal $\\vec{n}(a;b;c)$ est orthogonal à $\\overrightarrow{AB}$ ET au vecteur normal de $(P)$.",
+          "correction": [
+            "Soit $\\vec{n}(a;b;c)$ un vecteur normal au plan cherché. On a : $\\overrightarrow{AB}(1;1;2)$.",
+            "$\\vec{n}\\cdot\\overrightarrow{AB}=0$ donne : $a+b+2c=0$.",
+            "Le vecteur $(1;-1;1)$ est normal à $(P)$ : $a-b+c=0$.",
+            "On additionne : $2a+3c=0$. On prend $c=-2$ : $a=3$ et $b=a+c=1$.",
+            "Alors le plan s'écrit : $3x+y-2z+d=0$.",
+            "$A$ est dans le plan : $3-2+d=0$, alors $d=-1$.",
+            "Donc : $\\boxed{3x+y-2z-1=0}$"
+          ],
+          "misconceptions": {
+            "b": "Ce plan est PARALLÈLE à $(P)$, pas perpendiculaire.",
+            "c": "On a pris $\\overrightarrow{AB}$ comme vecteur normal, alors que $\\overrightarrow{AB}$ dirige le plan.",
+            "d": "Avec $A$ : $3-2+1=2$. La constante est $-1$.",
+            "e": "$A$ et $B$ sont dans ce plan, mais $1\\times1+(-1)\\times(-1)=2\\neq0$ : il n'est pas perpendiculaire à $(P)$.",
+            "f": "Avec $B$ : $6-1-6-1=-2$. $B$ n'est pas dans ce plan."
+          },
+          "verify": "3+1-4 == 0 and 3-1-2 == 0 and 3-2-1 == 0 and 6+1-6-1 == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "z2-1-m1",
+          "capacites": [
+            "1bac.ps-espace.c2",
+            "1bac.ps-espace.c3"
+          ],
+          "title": "Méthode : plan orthogonal à une droite et projeté sur cette droite",
+          "statement": "L'espace est rapporté à un repère orthonormé. On donne le point $A(3;-1;2)$ et la droite $(D):\\begin{cases}x=2t\\\\y=-t\\\\z=1+2t\\end{cases}\\ (t\\in\\mathbb{R})$. 1) Déterminer une équation du plan $(P)$ passant par $A$ et orthogonal à $(D)$. 2) Déterminer le point $H$, intersection de $(D)$ et de $(P)$. 3) Vérifier que $(AH)\\perp(D)$ et calculer la distance de $A$ à $(D)$. 4) Déterminer le symétrique $A'$ de $A$ par rapport à $(D)$.",
+          "method": [
+            "Un vecteur directeur de $(D)$ est un vecteur normal à $(P)$.",
+            "On remplace la représentation de $(D)$ dans l'équation de $(P)$.",
+            "$H$ est le milieu de $[AA']$."
+          ],
+          "correction": [
+            "1) $\\vec{u}(2;-1;2)$ dirige $(D)$, alors $(P):2x-y+2z+d=0$.",
+            "$A\\in(P)$ : $6+1+4+d=0$. Donc : $\\boxed{(P):2x-y+2z-11=0}$",
+            "2) $2(2t)+t+2(1+2t)-11=0\\iff9t-9=0$",
+            "Alors : $t=1$. Donc : $\\boxed{H(2;-1;3)}$",
+            "3) On a : $\\overrightarrow{AH}(-1;0;1)$ et $\\overrightarrow{AH}\\cdot\\vec{u}=-2+0+2=0$. Donc : $\\boxed{(AH)\\perp(D)}$",
+            "$H$ est le projeté orthogonal de $A$ sur $(D)$. Donc : $\\boxed{d(A;(D))=AH=\\sqrt{2}}$",
+            "4) $x_{A'}=2\\times2-3$, $y_{A'}=2\\times(-1)+1$ et $z_{A'}=2\\times3-2$.",
+            "Donc : $\\boxed{A'(1;-1;4)}$"
+          ],
+          "verify": "6+1+4 == 11 and 4+1+6-11 == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "z2-2",
+      "number": 2,
+      "title": "Orthogonalité de droites et de plans",
+      "exercises": [
+        {
+          "id": "z2-2-q1",
+          "capacites": [
+            "1bac.ps-espace.c4"
+          ],
+          "difficulty": "easy",
+          "question": "L'espace est rapporté à un repère orthonormé. La droite passant par $A(3;0;-2)$ et orthogonale au plan $x-4y+2z+7=0$ a pour représentation paramétrique $(t\\in\\mathbb{R})$ :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\begin{cases}x=3+t\\\\y=-4t\\\\z=-2+2t\\end{cases}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\begin{cases}x=1+3t\\\\y=-4\\\\z=2-2t\\end{cases}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\begin{cases}x=3+t\\\\y=4t\\\\z=-2+2t\\end{cases}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\begin{cases}x=t\\\\y=-4t\\\\z=2t\\end{cases}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\begin{cases}x=3+4t\\\\y=t\\\\z=-2\\end{cases}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\begin{cases}x=3+t\\\\y=-4t\\\\z=7+2t\\end{cases}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Un vecteur normal au plan dirige la droite.",
+          "correction": [
+            "Le vecteur $\\vec{n}(1;-4;2)$ est normal au plan, alors il dirige la droite.",
+            "Donc : $\\boxed{\\begin{cases}x=3+t\\\\y=-4t\\\\z=-2+2t\\end{cases}}$"
+          ],
+          "misconceptions": {
+            "b": "On a échangé le point et le vecteur directeur.",
+            "c": "Le coefficient de $y$ est $-4$.",
+            "d": "Cette droite passe par $O$, pas par $A$.",
+            "e": "Cette droite est parallèle au plan : $4-4\\times1=0$.",
+            "f": "La constante $7$ n'a pas de rôle ici : la droite passe par $A(3;0;-2)$."
+          },
+          "verify": "4-4 == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "z2-2-q2",
+          "capacites": [
+            "1bac.ps-espace.c2",
+            "1bac.ps-espace.c3"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère orthonormé. On donne $A(2;-1;1)$ et $\\vec{u}(1;3;-2)$. L'ensemble des points $M$ tels que $\\vec{u}\\cdot\\overrightarrow{AM}=4$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "le plan $x+3y-2z-1=0$"
+            },
+            {
+              "id": "b",
+              "text": "le plan $x+3y-2z+3=0$"
+            },
+            {
+              "id": "c",
+              "text": "le plan $x+3y-2z+7=0$"
+            },
+            {
+              "id": "d",
+              "text": "le plan $x+3y-2z-4=0$"
+            },
+            {
+              "id": "e",
+              "text": "la droite passant par $A$ et dirigée par $\\vec{u}$"
+            },
+            {
+              "id": "f",
+              "text": "la sphère de centre $A$ et de rayon $2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Traduis avec les coordonnées de $M(x;y;z)$.",
+          "correction": [
+            "On a : $\\overrightarrow{AM}(x-2;y+1;z-1)$.",
+            "$\\vec{u}\\cdot\\overrightarrow{AM}=4$",
+            "$\\iff(x-2)+3(y+1)-2(z-1)=4$",
+            "$\\iff x+3y-2z+3-4=0$",
+            "Donc : c'est le plan $\\boxed{x+3y-2z-1=0}$"
+          ],
+          "misconceptions": {
+            "b": "C'est l'ensemble $\\vec{u}\\cdot\\overrightarrow{AM}=0$ : tu as oublié le $4$.",
+            "c": "Le $4$ passe de l'autre côté avec le signe $-$.",
+            "d": "C'est l'ensemble $\\vec{u}\\cdot\\overrightarrow{OM}=4$ : tu as oublié le point $A$.",
+            "e": "Pour ces points, $\\overrightarrow{AM}$ est colinéaire à $\\vec{u}$ : ce n'est pas la condition.",
+            "f": "Ce serait $AM^{2}=4$, et non $\\vec{u}\\cdot\\overrightarrow{AM}=4$."
+          },
+          "verify": "-2+3+2-4 == -1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "z2-2-q3",
+          "capacites": [
+            "1bac.ps-espace.c2"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère orthonormé. Les plans $mx+2y-z+1=0$ et $x-my+3z=0$ sont perpendiculaires pour :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m=-3$"
+            },
+            {
+              "id": "b",
+              "text": "$m=3$"
+            },
+            {
+              "id": "c",
+              "text": "$m=1$"
+            },
+            {
+              "id": "d",
+              "text": "$m=-1$"
+            },
+            {
+              "id": "e",
+              "text": "$m=0$"
+            },
+            {
+              "id": "f",
+              "text": "$m=-\\dfrac13$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le produit scalaire de leurs vecteurs normaux est nul.",
+          "correction": [
+            "$\\vec{n}(m;2;-1)$ et $\\vec{n'}(1;-m;3)$ sont normaux aux deux plans.",
+            "$\\vec{n}\\cdot\\vec{n'}=m-2m-3=-m-3$",
+            "Les plans sont perpendiculaires si et seulement si $-m-3=0$.",
+            "Donc : $\\boxed{m=-3}$"
+          ],
+          "misconceptions": {
+            "b": "Pour $m=3$ : $\\vec{n}\\cdot\\vec{n'}=-3-3=-6\\neq0$.",
+            "c": "$2\\times(-m)=-2m$ : le signe a été perdu.",
+            "d": "Pour $m=-1$ : $\\vec{n}\\cdot\\vec{n'}=1-3=-2\\neq0$.",
+            "e": "Pour $m=0$, le produit scalaire vaut $-3$.",
+            "f": "Pour $m=-\\dfrac13$ : $\\vec{n}\\cdot\\vec{n'}=\\dfrac13-3=-\\dfrac83\\neq0$."
+          },
+          "verify": "-3+6-3 == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "z2-2-q4",
+          "capacites": [
+            "1bac.ps-espace.c1",
+            "1bac.ps-espace.c2"
+          ],
+          "difficulty": "hard",
+          "question": "L'espace est rapporté à un repère orthonormé. Soit $m\\in\\mathbb{R}^{*}$. On donne $(D_1):\\dfrac{x-1}{2}=\\dfrac{1-y}{m}=\\dfrac{2z-1}{2}$ et $(D_2):\\begin{cases}x=3+mt\\\\y=(m-1)t\\\\z=1-2t\\end{cases}\\ (t\\in\\mathbb{R})$. Les droites $(D_1)$ et $(D_2)$ sont orthogonales si et seulement si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m=1$ ou $m=2$"
+            },
+            {
+              "id": "b",
+              "text": "$m=1$ ou $m=-2$"
+            },
+            {
+              "id": "c",
+              "text": "aucune valeur de $m$"
+            },
+            {
+              "id": "d",
+              "text": "$m=1$"
+            },
+            {
+              "id": "e",
+              "text": "$m=2$"
+            },
+            {
+              "id": "f",
+              "text": "$m=-1$ ou $m=-2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Mets d'abord $(D_1)$ sous la forme $x-x_A$, $y-y_A$, $z-z_A$ : il y a deux pièges.",
+          "correction": [
+            "On a : $\\dfrac{1-y}{m}=\\dfrac{y-1}{-m}$ et $\\dfrac{2z-1}{2}=\\dfrac{z-\\frac12}{1}$.",
+            "Alors $(D_1)$ est dirigée par $\\vec{u}(2;-m;1)$, et $(D_2)$ par $\\vec{v}(m;m-1;-2)$.",
+            "$\\vec{u}\\cdot\\vec{v}=2m-m(m-1)-2=-m^{2}+3m-2$",
+            "$=-(m-1)(m-2)$",
+            "$(D_1)\\perp(D_2)\\iff\\vec{u}\\cdot\\vec{v}=0$",
+            "Donc : $\\boxed{m=1\\ \\text{ ou }\\ m=2}$"
+          ],
+          "misconceptions": {
+            "b": "$\\dfrac{1-y}{m}=\\dfrac{y-1}{-m}$ : la deuxième coordonnée du vecteur directeur est $-m$.",
+            "c": "$\\dfrac{2z-1}{2}=z-\\dfrac12$ : la troisième coordonnée du vecteur directeur est $1$, et non $2$.",
+            "d": "$m=2$ convient aussi : $4-2-2=0$.",
+            "e": "$m=1$ convient aussi : $2-0-2=0$.",
+            "f": "$m^{2}-3m+2=(m-1)(m-2)$ : attention aux signes des racines."
+          },
+          "verify": "[k for k in range(-20,20) if 2*k-k*(k-1)-2==0] == [1,2]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "z2-2-m1",
+          "capacites": [
+            "1bac.ps-espace.c1",
+            "1bac.ps-espace.c2",
+            "1bac.ps-espace.c3"
+          ],
+          "title": "Méthode : montrer qu'une droite est orthogonale à un plan",
+          "statement": "$ABCDEFGH$ est un cube d'arête $1$ (faces opposées $ABCD$ et $EFGH$, arêtes $[AE]$, $[BF]$, $[CG]$, $[DH]$). On utilise le repère orthonormé $(A;\\overrightarrow{AB};\\overrightarrow{AD};\\overrightarrow{AE})$. 1) Donner les coordonnées de $C$, $E$, $F$, $H$, $B$, $D$ et $G$. 2) Montrer que la droite $(EC)$ est orthogonale au plan $(AFH)$. 3) En déduire une équation du plan $(AFH)$. 4) Déterminer le point $K$, intersection de $(EC)$ et de $(AFH)$. 5) Montrer que les plans $(AFH)$ et $(BDG)$ sont parallèles.",
+          "method": [
+            "Une droite est orthogonale à un plan si elle est orthogonale à deux droites sécantes de ce plan.",
+            "On calcule donc deux produits scalaires avec deux vecteurs non colinéaires du plan.",
+            "Deux plans sont parallèles si leurs vecteurs normaux sont colinéaires."
+          ],
+          "correction": [
+            "1) Donc : $\\boxed{C(1;1;0),\\ E(0;0;1),\\ F(1;0;1),\\ H(0;1;1)}$",
+            "et $\\boxed{B(1;0;0),\\ D(0;1;0),\\ G(1;1;1)}$",
+            "2) On a : $\\overrightarrow{EC}(1;1;-1)$, $\\overrightarrow{AF}(1;0;1)$ et $\\overrightarrow{AH}(0;1;1)$.",
+            "$\\overrightarrow{EC}\\cdot\\overrightarrow{AF}=1-1=0$ et $\\overrightarrow{EC}\\cdot\\overrightarrow{AH}=1-1=0$.",
+            "$\\overrightarrow{AF}$ et $\\overrightarrow{AH}$ ne sont pas colinéaires. Donc : $\\boxed{(EC)\\perp(AFH)}$",
+            "3) $\\overrightarrow{EC}$ est normal à $(AFH)$ et $A$ est l'origine. Donc : $\\boxed{(AFH):x+y-z=0}$",
+            "4) $(EC):\\begin{cases}x=t\\\\y=t\\\\z=1-t\\end{cases}$ et $t+t-(1-t)=0$ donne $t=\\dfrac13$.",
+            "Donc : $\\boxed{K\\left(\\frac13;\\frac13;\\frac23\\right)}$",
+            "5) $\\overrightarrow{BD}(-1;1;0)$ et $\\overrightarrow{BG}(0;1;1)$ ne sont pas colinéaires.",
+            "$\\overrightarrow{EC}\\cdot\\overrightarrow{BD}=-1+1=0$ et $\\overrightarrow{EC}\\cdot\\overrightarrow{BG}=1-1=0$.",
+            "Alors $\\overrightarrow{EC}$ est aussi normal à $(BDG)$.",
+            "Et $B\\notin(AFH)$, car $1+0-0\\neq0$ : les plans sont distincts.",
+            "Donc : $\\boxed{(AFH)\\parallel(BDG)}$"
+          ],
+          "verify": "3*Rational(1,3)-1 == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "z2-3",
+      "number": 3,
+      "title": "Distance d'un point à un plan et projeté orthogonal",
+      "exercises": [
+        {
+          "id": "z2-3-q1",
+          "capacites": [
+            "1bac.ps-espace.c2"
+          ],
+          "difficulty": "easy",
+          "question": "L'espace est rapporté à un repère orthonormé. La distance du point $A(1;-1;2)$ au plan $2x-2y+z+3=0$ est égale à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3$"
+            },
+            {
+              "id": "b",
+              "text": "$9$"
+            },
+            {
+              "id": "c",
+              "text": "$1$"
+            },
+            {
+              "id": "d",
+              "text": "$2$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac95$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac53$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\dfrac{|ax_A+by_A+cz_A+d|}{\\sqrt{a^{2}+b^{2}+c^{2}}}$",
+          "correction": [
+            "On a : $\\dfrac{|2+2+2+3|}{\\sqrt{4+4+1}}=\\dfrac{9}{3}$",
+            "Donc : la distance est $\\boxed{3}$."
+          ],
+          "misconceptions": {
+            "b": "Il faut diviser par $\\sqrt{4+4+1}=3$.",
+            "c": "On divise par $\\sqrt{9}=3$, et non par $9$.",
+            "d": "Tu as oublié la constante $3$.",
+            "e": "On divise par $\\sqrt{2^{2}+(-2)^{2}+1^{2}}$, et non par $2+2+1$.",
+            "f": "$-2\\times(-1)=+2$ : le signe est faux."
+          },
+          "verify": "Rational(2+2+2+3,3) == 3",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "z2-3-q2",
+          "capacites": [
+            "1bac.ps-espace.c2",
+            "1bac.ps-espace.c4"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère orthonormé. Le projeté orthogonal du point $A(3;1;-1)$ sur le plan $x+2y-2z+2=0$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$H(2;-1;1)$"
+            },
+            {
+              "id": "b",
+              "text": "$H(4;3;-3)$"
+            },
+            {
+              "id": "c",
+              "text": "$H(1;-3;3)$"
+            },
+            {
+              "id": "d",
+              "text": "$H(1;2;-2)$"
+            },
+            {
+              "id": "e",
+              "text": "$H(2;-1;-3)$"
+            },
+            {
+              "id": "f",
+              "text": "$H(3;1;-1)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Coupe le plan avec la droite passant par $A$ et orthogonale au plan.",
+          "correction": [
+            "La droite passant par $A$ et orthogonale au plan : $\\begin{cases}x=3+t\\\\y=1+2t\\\\z=-1-2t\\end{cases}$",
+            "On remplace : $(3+t)+2(1+2t)-2(-1-2t)+2=0$",
+            "$\\iff9t+9=0\\iff t=-1$",
+            "Donc : $\\boxed{H(2;-1;1)}$"
+          ],
+          "misconceptions": {
+            "b": "C'est le point pour $t=1$ : l'équation est $9t+9=0$.",
+            "c": "C'est le symétrique de $A$ par rapport au plan ($t=-2$).",
+            "d": "Ce sont les coordonnées du vecteur normal.",
+            "e": "$z=-1-2t$ avec $t=-1$ donne $z=1$.",
+            "f": "$A$ n'est pas dans le plan : $3+2+2+2=9$."
+          },
+          "verify": "2-2-2+2 == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "z2-3-q3",
+          "capacites": [
+            "1bac.ps-espace.c2"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère orthonormé. La distance entre les plans parallèles $x-2y+2z-1=0$ et $2x-4y+4z+16=0$ est égale à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{17}{3}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{17}{6}$"
+            },
+            {
+              "id": "d",
+              "text": "$9$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac73$"
+            },
+            {
+              "id": "f",
+              "text": "$0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Prends un point du premier plan et calcule sa distance au deuxième.",
+          "correction": [
+            "Le point $A(1;0;0)$ est dans le premier plan.",
+            "Le deuxième plan s'écrit : $x-2y+2z+8=0$.",
+            "La distance est : $\\dfrac{|1+8|}{\\sqrt{1+4+4}}=\\dfrac93$.",
+            "Donc : $\\boxed{3}$"
+          ],
+          "misconceptions": {
+            "b": "Il faut d'abord diviser la deuxième équation par $2$ pour avoir les mêmes coefficients.",
+            "c": "Les deux équations doivent avoir les mêmes coefficients avant de comparer les constantes.",
+            "d": "Il faut diviser par $\\sqrt{1+4+4}=3$.",
+            "e": "$8-(-1)=9$, et non $7$.",
+            "f": "Les plans sont parallèles, mais ils ne sont pas confondus."
+          },
+          "verify": "Rational(1+8,3) == 3",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "z2-3-q4",
+          "capacites": [
+            "1bac.ps-espace.c2"
+          ],
+          "difficulty": "hard",
+          "question": "L'espace est rapporté à un repère orthonormé. Les points de la droite $\\begin{cases}x=t\\\\y=t\\\\z=1\\end{cases}\\ (t\\in\\mathbb{R})$ qui sont à égale distance des plans $x+2y+2z-1=0$ et $2x-y+2z+1=0$ sont :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(1;1;1)$ et $(-1;-1;1)$"
+            },
+            {
+              "id": "b",
+              "text": "$(1;1;1)$ seulement"
+            },
+            {
+              "id": "c",
+              "text": "$(-1;-1;1)$ seulement"
+            },
+            {
+              "id": "d",
+              "text": "$(1;1;1)$ et $(-1;-1;-1)$"
+            },
+            {
+              "id": "e",
+              "text": "$\\left(-\\frac13;-\\frac13;1\\right)$ et $(-3;-3;1)$"
+            },
+            {
+              "id": "f",
+              "text": "aucun point"
+            }
+          ],
+          "answer": "a",
+          "hint": "Remplace dans les deux formules de distance. Les dénominateurs sont égaux : il reste $|\\dots|=|\\dots|$.",
+          "correction": [
+            "Soit $M(t;t;1)$ un point de la droite.",
+            "Distance au premier plan : $\\dfrac{|t+2t+2-1|}{3}=\\dfrac{|3t+1|}{3}$",
+            "Distance au deuxième plan : $\\dfrac{|2t-t+2+1|}{3}=\\dfrac{|t+3|}{3}$",
+            "Elles sont égales si et seulement si $|3t+1|=|t+3|$",
+            "$\\iff3t+1=t+3$ ou $3t+1=-t-3$",
+            "$\\iff t=1$ ou $t=-1$",
+            "Donc : $\\boxed{(1;1;1)\\ \\text{ et }\\ (-1;-1;1)}$"
+          ],
+          "misconceptions": {
+            "b": "$|a|=|b|$ donne DEUX cas : $a=b$ ou $a=-b$.",
+            "c": "$|a|=|b|$ donne DEUX cas : $a=b$ ou $a=-b$.",
+            "d": "Sur cette droite, $z$ vaut toujours $1$.",
+            "e": "Ces points sont dans l'un des deux plans : une des distances est nulle, l'autre non.",
+            "f": "Pour $t=1$, les deux distances valent $\\dfrac43$ : le point $(1;1;1)$ convient."
+          },
+          "verify": "Abs(3*1+1) == Abs(1+3) and Abs(-3+1) == Abs(-1+3)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "z2-3-m1",
+          "capacites": [
+            "1bac.ps-espace.c2",
+            "1bac.ps-espace.c3",
+            "1bac.ps-espace.c4"
+          ],
+          "title": "Méthode : distance, projeté orthogonal et symétrique",
+          "statement": "L'espace est rapporté à un repère orthonormé. On donne le plan $(P):2x+y-2z+4=0$ et le point $A(4;1;2)$. 1) Calculer $d(A;(P))$. 2) Donner une représentation paramétrique de la droite $(\\Delta)$ passant par $A$ et orthogonale à $(P)$. 3) Déterminer le projeté orthogonal $H$ de $A$ sur $(P)$ et vérifier la distance. 4) Déterminer le symétrique $A'$ de $A$ par rapport à $(P)$. 5) Déterminer les plans parallèles à $(P)$ et situés à la distance $2$ du point $A$.",
+          "method": [
+            "Le vecteur normal lu dans l'équation dirige $(\\Delta)$.",
+            "$H$ est le point commun de $(\\Delta)$ et de $(P)$, et $AH=d(A;(P))$.",
+            "Un plan parallèle à $(P)$ s'écrit $2x+y-2z+d=0$ : on cherche $d$ avec une valeur absolue."
+          ],
+          "correction": [
+            "1) $\\dfrac{|8+1-4+4|}{\\sqrt{4+1+4}}=\\dfrac93$. Donc : $\\boxed{d(A;(P))=3}$",
+            "2) Donc : $\\boxed{(\\Delta):\\begin{cases}x=4+2t\\\\y=1+t\\\\z=2-2t\\end{cases}\\ (t\\in\\mathbb{R})}$",
+            "3) $2(4+2t)+(1+t)-2(2-2t)+4=0$",
+            "$\\iff9t+9=0\\iff t=-1$",
+            "Donc : $\\boxed{H(2;0;4)}$, et $AH=\\sqrt{4+1+4}=3$.",
+            "4) $H$ est le milieu de $[AA']$. Donc : $\\boxed{A'(0;-1;6)}$",
+            "5) $\\dfrac{|8+1-4+d|}{3}=2\\iff|5+d|=6\\iff d=1$ ou $d=-11$.",
+            "Donc : $\\boxed{2x+y-2z+1=0}$ et $\\boxed{2x+y-2z-11=0}$"
+          ],
+          "verify": "8+1-4+4 == 9 and Abs(5+1) == 6 and Abs(5-11) == 6 and 4+0-8+4 == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

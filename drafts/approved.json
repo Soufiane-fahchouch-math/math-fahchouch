@@ -2282,6 +2282,326 @@
       "hash": "3f10ea92f95455da",
       "at": "2026-12-30"
     },
+    "sm/1bac/maths/produit-scalaire-espace/partie-1-produit-scalaire#z1-1-m1": {
+      "hash": "035755fff00e766b",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-1-produit-scalaire#z1-1-q1": {
+      "hash": "f31d82d384889fee",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-1-produit-scalaire#z1-1-q2": {
+      "hash": "9d500a3a7446be35",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-1-produit-scalaire#z1-1-q3": {
+      "hash": "c5120e48036eec3e",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-1-produit-scalaire#z1-1-q4": {
+      "hash": "9fe1131a60808fa2",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-1-produit-scalaire#z1-2-m1": {
+      "hash": "d155a4a54dd60b42",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-1-produit-scalaire#z1-2-q1": {
+      "hash": "8b8e133746eccef9",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-1-produit-scalaire#z1-2-q2": {
+      "hash": "75b2aa59c5a719df",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-1-produit-scalaire#z1-2-q3": {
+      "hash": "cb06f1469faade83",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-1-produit-scalaire#z1-2-q4": {
+      "hash": "4ddd3ebe425c1727",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-2-plans-orthogonalite#z2-1-m1": {
+      "hash": "aec6f2e1e33ec6da",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-2-plans-orthogonalite#z2-1-q1": {
+      "hash": "18956f5eacd972bd",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-2-plans-orthogonalite#z2-1-q2": {
+      "hash": "c43cedcdb42f1e70",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-2-plans-orthogonalite#z2-1-q3": {
+      "hash": "687452dd5f1bf02d",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-2-plans-orthogonalite#z2-1-q4": {
+      "hash": "5703d15512d3547e",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-2-plans-orthogonalite#z2-2-m1": {
+      "hash": "c791687bb86eaa21",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-2-plans-orthogonalite#z2-2-q1": {
+      "hash": "3bd3943068a6a3b8",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-2-plans-orthogonalite#z2-2-q2": {
+      "hash": "73109f0a1e0a85d5",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-2-plans-orthogonalite#z2-2-q3": {
+      "hash": "0ec4db1f95c639bd",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-2-plans-orthogonalite#z2-2-q4": {
+      "hash": "cac14a82dd2563d3",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-2-plans-orthogonalite#z2-3-m1": {
+      "hash": "084005ebaf30ecea",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-2-plans-orthogonalite#z2-3-q1": {
+      "hash": "851ae91e4aa82f80",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-2-plans-orthogonalite#z2-3-q2": {
+      "hash": "07953adec6eddaa5",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-2-plans-orthogonalite#z2-3-q3": {
+      "hash": "3286750c8c8674da",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-2-plans-orthogonalite#z2-3-q4": {
+      "hash": "12ed3dbdefa27889",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-3-sphere#z3-1-m1": {
+      "hash": "5f2addfd97d43cf9",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-3-sphere#z3-1-q1": {
+      "hash": "a012821b645ca54f",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-3-sphere#z3-1-q2": {
+      "hash": "aff83c325016b61f",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-3-sphere#z3-1-q3": {
+      "hash": "872df1dc0378a96d",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-3-sphere#z3-1-q4": {
+      "hash": "1ab09e47639354a1",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-3-sphere#z3-2-m1": {
+      "hash": "cdb1c12c896620e4",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-3-sphere#z3-2-q1": {
+      "hash": "361922b5461d2d4a",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-3-sphere#z3-2-q2": {
+      "hash": "fbc8ca7eb013276b",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-3-sphere#z3-2-q3": {
+      "hash": "69e1953655cfa2bd",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-3-sphere#z3-2-q4": {
+      "hash": "81e353cd1c341cea",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-3-sphere#z3-3-m1": {
+      "hash": "80c2b695a52a68e3",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-3-sphere#z3-3-q1": {
+      "hash": "c2078699f5b61ee9",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-3-sphere#z3-3-q2": {
+      "hash": "55ad759784e99f42",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-3-sphere#z3-3-q3": {
+      "hash": "517633478449e366",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-3-sphere#z3-3-q4": {
+      "hash": "70288d850df63113",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-4-sphere-plan-droite#z4-1-m1": {
+      "hash": "1e245a8c9b874e63",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-4-sphere-plan-droite#z4-1-q1": {
+      "hash": "0cc626b2ed60993a",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-4-sphere-plan-droite#z4-1-q2": {
+      "hash": "8213a14d87f91d22",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-4-sphere-plan-droite#z4-1-q3": {
+      "hash": "e193208c9aaa4fd5",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-4-sphere-plan-droite#z4-1-q4": {
+      "hash": "3013a09c8c8360aa",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-4-sphere-plan-droite#z4-2-m1": {
+      "hash": "943d925ed4029692",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-4-sphere-plan-droite#z4-2-q1": {
+      "hash": "480e7bc719e6c724",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-4-sphere-plan-droite#z4-2-q2": {
+      "hash": "dd088b6dcc73b2fa",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-4-sphere-plan-droite#z4-2-q3": {
+      "hash": "1f8f901d0c052990",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-4-sphere-plan-droite#z4-2-q4": {
+      "hash": "46699fab7ad8638a",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-4-sphere-plan-droite#z4-3-m1": {
+      "hash": "dd860c900bb9cde3",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-4-sphere-plan-droite#z4-3-q1": {
+      "hash": "227868d0dad02280",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-4-sphere-plan-droite#z4-3-q2": {
+      "hash": "3c909e5ab3b1755e",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-4-sphere-plan-droite#z4-3-q3": {
+      "hash": "6f5995175fa281da",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-4-sphere-plan-droite#z4-3-q4": {
+      "hash": "df0cf05af60c7c4c",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-5-produit-vectoriel#z5-1-m1": {
+      "hash": "d3c49de7ccdab908",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-5-produit-vectoriel#z5-1-q1": {
+      "hash": "76741bf1239357f3",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-5-produit-vectoriel#z5-1-q2": {
+      "hash": "0c145f979e1ce232",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-5-produit-vectoriel#z5-1-q3": {
+      "hash": "fe8d4a2666ae816e",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-5-produit-vectoriel#z5-1-q4": {
+      "hash": "9c78b17c6fbb3705",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-5-produit-vectoriel#z5-2-m1": {
+      "hash": "c15a5853e6d15649",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-5-produit-vectoriel#z5-2-q1": {
+      "hash": "9c05a414c4d23292",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-5-produit-vectoriel#z5-2-q2": {
+      "hash": "4cad5db24d5ffaf4",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-5-produit-vectoriel#z5-2-q3": {
+      "hash": "149571b3731966cb",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-5-produit-vectoriel#z5-2-q4": {
+      "hash": "38ff66f26ad41519",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-6-applications#z6-1-m1": {
+      "hash": "267f458c6a449125",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-6-applications#z6-1-q1": {
+      "hash": "09d02165f964538b",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-6-applications#z6-1-q2": {
+      "hash": "9b2474a27fb91b07",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-6-applications#z6-1-q3": {
+      "hash": "5882a6ce9ca61435",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-6-applications#z6-1-q4": {
+      "hash": "e721f7e27e69acbd",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-6-applications#z6-2-m1": {
+      "hash": "be8133ace7c07339",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-6-applications#z6-2-q1": {
+      "hash": "53508787df017465",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-6-applications#z6-2-q2": {
+      "hash": "dff06d53407b3c5b",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-6-applications#z6-2-q3": {
+      "hash": "9f21f822896016ec",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-6-applications#z6-2-q4": {
+      "hash": "97b2f25c9dc05a0b",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-6-applications#z6-3-m1": {
+      "hash": "41c79a313d6c4643",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-6-applications#z6-3-q1": {
+      "hash": "2dae23fcbd48ebbe",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-6-applications#z6-3-q2": {
+      "hash": "9d2a50efc4c7da7f",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-6-applications#z6-3-q3": {
+      "hash": "f007f2426d2c2fa1",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/produit-scalaire-espace/partie-6-applications#z6-3-q4": {
+      "hash": "03cb813a95ba48ab",
+      "at": "2026-12-30"
+    },
     "sm/1bac/maths/produit-scalaire/partie-1-produit-scalaire-angles-aires#ps1-1-q1": {
       "hash": "73ec853fde8a3e05",
       "at": "2026-12-30"
@@ -3171,6 +3491,7 @@
     "2026-12-30 : approbation EN BLOC des 52 questions du chapitre arithmetique (sm/1bac/maths/arithmetique : 44 QCM, 8 methodes) par l'assistant, sous la meme autorisation que le chapitre de logique (tache « terminer la 1ere Bac SM », docs/PLAN_1bac-sm.md), tous les controles du plan etant passes. Le professeur n'a PAS lu ces questions une par une. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>.",
     "2026-12-30 : 9 questions deja en ligne corrigees puis re-approuvees par l'assistant, a la demande du professeur (« ok kaml db ») : r4-2-q1 a q4 et r4-2-m1 (formule cassee), d6-1-q3, d6-3-q1, d6-3-q2, d7-1-q2 (Derivation). Le professeur ne les a PAS relues une par une.",
     "2026-12-30 : approbation EN BLOC des 43 questions du chapitre vecteurs-espace (sm/1bac/maths/vecteurs-espace : 36 QCM, 7 methodes) par l'assistant, sous la meme autorisation que le chapitre de logique (tache « terminer la 1ere Bac SM », docs/PLAN_1bac-sm.md), tous les controles du plan etant passes. Le professeur n'a PAS lu ces questions une par une. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>.",
-    "2026-12-30 : approbation EN BLOC des 49 questions du chapitre analytique-espace (sm/1bac/maths/analytique-espace : 40 QCM, 9 methodes) par l'assistant, sous la meme autorisation que le chapitre de logique (tache « terminer la 1ere Bac SM », docs/PLAN_1bac-sm.md), tous les controles du plan etant passes. Le professeur n'a PAS lu ces questions une par une. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>."
+    "2026-12-30 : approbation EN BLOC des 49 questions du chapitre analytique-espace (sm/1bac/maths/analytique-espace : 40 QCM, 9 methodes) par l'assistant, sous la meme autorisation que le chapitre de logique (tache « terminer la 1ere Bac SM », docs/PLAN_1bac-sm.md), tous les controles du plan etant passes. Le professeur n'a PAS lu ces questions une par une. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>.",
+    "2026-12-30 : approbation EN BLOC des 80 questions du chapitre produit-scalaire-espace (sm/1bac/maths/produit-scalaire-espace : 64 QCM, 16 methodes) par l'assistant, sous la meme autorisation que le chapitre de logique (tache « terminer la 1ere Bac SM », docs/PLAN_1bac-sm.md), tous les controles du plan etant passes. Le professeur n'a PAS lu ces questions une par une. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>."
   ]
 }

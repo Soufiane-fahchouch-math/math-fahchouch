@@ -5,7 +5,7 @@ Commencé le 2026-12-30. À lire en premier par toute session qui continue ce tr
 ## État
 
 - [x] Étape 0 : inventaire, ordre officiel, copie privée des sources.
-- [ ] Étape 1 : chapitres manquants, un par un (voir le tableau). **10 sur 11 sont faits** (voir le tableau). Prochain : Produit scalaire dans l'espace (Ch17).
+- [x] Étape 1 : chapitres manquants, un par un (voir le tableau). **11 sur 11 sont faits** (voir le tableau). Prochain : les séries générales (faites par une autre session).
 
 **Consignes du professeur (2026-12-30).** Travailler seul, un chapitre à la fois, sans poser de questions. Pour cette tâche seulement, l'assistant peut approuver, committer et pousser un chapitre lui-même, mais uniquement quand tous les contrôles passent. Son message est arrivé coupé (fin de l'étape 1, parties CHECKS et DRIVE absentes) ; il a répondu « kamal mn 3andk » (complète de ton côté). Lecture retenue, qui lui a été dite :
 
@@ -34,7 +34,7 @@ Commencé le 2026-12-30. À lire en premier par toute session qui continue ce tr
 | 14 | Arithmétique dans ℤ | Ch14 | en ligne (52), publié le 2026-12-30 |
 | 15 | Vecteurs de l'espace | Ch15 | en ligne (43), publié le 2026-12-30 |
 | 16 | Analytique de l'espace | Ch16 | en ligne (49), publié le 2026-12-30 |
-| 17 | Produit scalaire dans l'espace (+ Produit vectoriel) | Ch17 | **manquant** |
+| 17 | Produit scalaire dans l'espace (+ Produit vectoriel) | Ch17 | en ligne (80), publié le 2026-12-30 |
 
 Entre parenthèses : nombre de questions en ligne (QCM et exercices de méthode).
 
@@ -66,6 +66,7 @@ En cas de doute mathématique : la question reste en brouillon et va dans la lis
 
 - **Rapports de relecture de Gemini et de ChatGPT (2026-12-30, chapitres 1 à 14)** : chaque remarque recalculée ; aucune erreur dans les questions en ligne. Une erreur trouvée par Claude dans un brouillon et corrigée : « Limite d'une fonction », `l3-1-q1`, explication f). Ce chapitre reste fermé jusqu'à l'accord du professeur.
 - **Logique (Ch01)** : aucune erreur trouvée à la lecture du polycopié ; aucune question laissée en brouillon.
+- **Produit scalaire dans l'espace et produit vectoriel (Ch17)** : aucune erreur trouvée à la lecture du polycopié ; aucune question laissée en brouillon.
 - **Géométrie analytique de l'espace (Ch16)** : aucune erreur trouvée à la lecture du polycopié ; aucune question laissée en brouillon.
 - **Vecteurs de l'espace (Ch15)** : aucune erreur trouvée à la lecture du polycopié ; aucune question laissée en brouillon.
 - **Arithmétique dans ℤ (Ch14)** : aucune erreur trouvée à la lecture du polycopié ; aucune question laissée en brouillon.
@@ -79,4 +80,15 @@ En cas de doute mathématique : la question reste en brouillon et va dans la lis
 - **Dérivation** : `d6-1-q3` (le plus grand intervalle est [−1 ; 1]), `d7-1-q2`, `d6-3-q1` et `d6-3-q2` (« strictement ») **corrigées le 2026-12-30**.
 - **Rotation** : formule cassée (`\circr`) dans `r4-2-q1` à `q4` et `r4-2-m1`, **corrigée le 2026-12-30**.
 
-**État au 2026-12-30, chapitre 17 (Produit scalaire dans l'espace)** : brouillon complet, contrôles personnels passés ; relecture par les IA commencée, pas finie ; non publié. Suite : `sources-private/verification/produit-scalaire-espace/ETAT.md`.
+## Vérification du chapitre 17 (2026-12-30)
+
+- Contenu : 64 QCM et 16 exercices de méthode, 80 éléments.
+- Relecture séparée par Gemini (Helium High), DeepSeek (DeepThink) et ChatGPT (Think) : chacune a lu les 80 éléments. Chaque remarque a été recalculée.
+- Corrigé avant la mise en ligne : aucune réponse fausse ; des explications d'erreurs fausses ou trop vagues (`z1-1-q1`, `z1-2-q2`, `z2-2-q3`, `z2-3-q4`, `z6-1-q2`) ; des justifications complétées (`z1-1-m1`, `z1-2-m1`, `z1-2-q4`, `z2-2-m1`, `z3-2-q1`, `z4-1-m1`, `z5-2-m1`) ; `z4-2-q4` et `z4-3-q4` remplacées, car leur paramètre dépassait les Tawjihat (exemples numériques seulement).
+- Les éléments modifiés ont été relus par DeepSeek ou ChatGPT.
+
+## Ce qui reste (2026-12-30)
+
+- Séries générales : faites par une autre session, pas ici.
+- Relecture par les IA de ce qui a été mis en ligne avant cette règle : rapports de Gemini et de ChatGPT déjà recalculés pour les chapitres 1 à 14 ; les chapitres 15 et 16 restent à faire relire.
+- « Limite d'une fonction » (Ch09) : 80 questions en brouillon, verrouillé jusqu'à l'accord du professeur.

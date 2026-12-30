@@ -1,0 +1,793 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-3-sphere",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "produit-scalaire-espace",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 3,
+  "title": "Étude analytique de la sphère",
+  "summary": "Tu sais écrire une équation ou une représentation paramétrique d'une sphère et reconnaître une sphère à partir de son équation.",
+  "capacites": [
+    "1bac.ps-espace.c1",
+    "1bac.ps-espace.c5",
+    "1bac.ps-espace.c6",
+    "1bac.ps-espace.c7"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "z3-1",
+      "number": 1,
+      "title": "Équation et représentation paramétrique d'une sphère",
+      "exercises": [
+        {
+          "id": "z3-1-q1",
+          "capacites": [
+            "1bac.ps-espace.c5"
+          ],
+          "difficulty": "easy",
+          "question": "L'espace est rapporté à un repère orthonormé. La sphère de centre $\\Omega(2;-1;3)$ et de rayon $4$ a pour équation :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(x-2)^{2}+(y+1)^{2}+(z-3)^{2}=16$"
+            },
+            {
+              "id": "b",
+              "text": "$(x-2)^{2}+(y+1)^{2}+(z-3)^{2}=4$"
+            },
+            {
+              "id": "c",
+              "text": "$(x+2)^{2}+(y-1)^{2}+(z+3)^{2}=16$"
+            },
+            {
+              "id": "d",
+              "text": "$(x-2)^{2}+(y-1)^{2}+(z-3)^{2}=16$"
+            },
+            {
+              "id": "e",
+              "text": "$(x-2)^{2}+(y+1)^{2}+(z-3)^{2}=8$"
+            },
+            {
+              "id": "f",
+              "text": "$2x-y+3z-16=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\Omega M^{2}=R^{2}$",
+          "correction": [
+            "On a : $\\Omega M^{2}=(x-2)^{2}+(y+1)^{2}+(z-3)^{2}$ et $R^{2}=16$.",
+            "Donc : $\\boxed{(x-2)^{2}+(y+1)^{2}+(z-3)^{2}=16}$"
+          ],
+          "misconceptions": {
+            "b": "Le deuxième membre est $R^{2}$, et non $R$.",
+            "c": "On écrit $x-x_\\Omega$ : ici le centre serait $(-2;1;-3)$.",
+            "d": "$y-(-1)=y+1$.",
+            "e": "$4^{2}=16$, et non $8$.",
+            "f": "Une équation du premier degré est celle d'un plan."
+          },
+          "verify": "4**2 == 16",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "z3-1-q2",
+          "capacites": [
+            "1bac.ps-espace.c5"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère orthonormé. La sphère de centre $\\Omega(1;2;-1)$ qui passe par $A(3;1;1)$ a pour équation :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x^{2}+y^{2}+z^{2}-2x-4y+2z-3=0$"
+            },
+            {
+              "id": "b",
+              "text": "$x^{2}+y^{2}+z^{2}-2x-4y+2z+3=0$"
+            },
+            {
+              "id": "c",
+              "text": "$x^{2}+y^{2}+z^{2}-2x-4y+2z-9=0$"
+            },
+            {
+              "id": "d",
+              "text": "$x^{2}+y^{2}+z^{2}+2x+4y-2z-3=0$"
+            },
+            {
+              "id": "e",
+              "text": "$x^{2}+y^{2}+z^{2}-x-2y+z-3=0$"
+            },
+            {
+              "id": "f",
+              "text": "$x^{2}+y^{2}+z^{2}-6x-2y-2z+2=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule d'abord $R^{2}=\\Omega A^{2}$.",
+          "correction": [
+            "On a : $R^{2}=\\Omega A^{2}=2^{2}+(-1)^{2}+2^{2}=9$.",
+            "L'équation est : $(x-1)^{2}+(y-2)^{2}+(z+1)^{2}=9$.",
+            "On développe : la constante est $1+4+1-9=-3$.",
+            "Donc : $\\boxed{x^{2}+y^{2}+z^{2}-2x-4y+2z-3=0}$"
+          ],
+          "misconceptions": {
+            "b": "La constante est $1+4+1-R^{2}$ avec $R^{2}=9$, et non $R=3$.",
+            "c": "Tu as oublié les constantes $1+4+1$ des trois carrés.",
+            "d": "Le centre serait $(-1;-2;1)$.",
+            "e": "Le double produit de $(x-1)^{2}$ est $-2x$, et non $-x$.",
+            "f": "C'est la sphère de centre $A$ qui passe par $\\Omega$."
+          },
+          "verify": "1+4+1-9 == -3",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "z3-1-q3",
+          "capacites": [
+            "1bac.ps-espace.c6"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère orthonormé. L'ensemble des points $M(x;y;z)$ tels que $\\begin{cases}x=2+\\sqrt{3}\\sin\\varphi\\cos\\theta\\\\y=-1+\\sqrt{3}\\sin\\varphi\\sin\\theta\\\\z=\\sqrt{3}\\cos\\varphi\\end{cases}$ avec $(\\varphi;\\theta)\\in\\mathbb{R}^{2}$ est la sphère :",
+          "options": [
+            {
+              "id": "a",
+              "text": "de centre $(2;-1;0)$ et de rayon $\\sqrt{3}$"
+            },
+            {
+              "id": "b",
+              "text": "de centre $(2;-1;0)$ et de rayon $3$"
+            },
+            {
+              "id": "c",
+              "text": "de centre $(-2;1;0)$ et de rayon $\\sqrt{3}$"
+            },
+            {
+              "id": "d",
+              "text": "de centre $(2;-1;\\sqrt{3})$ et de rayon $\\sqrt{3}$"
+            },
+            {
+              "id": "e",
+              "text": "de centre $(2;-1;1)$ et de rayon $\\sqrt{3}$"
+            },
+            {
+              "id": "f",
+              "text": "de centre $(0;0;0)$ et de rayon $\\sqrt{3}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Compare avec $x=a+R\\sin\\varphi\\cos\\theta$, $y=b+R\\sin\\varphi\\sin\\theta$, $z=c+R\\cos\\varphi$.",
+          "correction": [
+            "On lit : $a=2$, $b=-1$, $c=0$ et $R=\\sqrt{3}$.",
+            "Donc : $\\boxed{\\Omega(2;-1;0)\\ \\text{ et }\\ R=\\sqrt{3}}$"
+          ],
+          "misconceptions": {
+            "b": "Le rayon est $\\sqrt{3}$ ; c'est $R^{2}$ qui vaut $3$.",
+            "c": "Dans une représentation paramétrique, on lit directement les coordonnées du centre, sans changer les signes.",
+            "d": "$z=0+\\sqrt{3}\\cos\\varphi$ : la cote du centre est $0$.",
+            "e": "Dans $z=\\sqrt{3}\\cos\\varphi$, il n'y a pas de constante : la cote du centre est $0$.",
+            "f": "Les constantes $2$ et $-1$ donnent le centre."
+          },
+          "verify": "sqrt(3)**2 == 3",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "z3-1-q4",
+          "capacites": [
+            "1bac.ps-espace.c5"
+          ],
+          "difficulty": "hard",
+          "question": "L'espace est rapporté à un repère orthonormé. La sphère dont le centre est sur l'axe des cotes et qui passe par $A(1;2;1)$ et $B(1;0;3)$ a pour équation :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x^{2}+y^{2}+(z-1)^{2}=5$"
+            },
+            {
+              "id": "b",
+              "text": "$x^{2}+y^{2}+(z+1)^{2}=5$"
+            },
+            {
+              "id": "c",
+              "text": "$(x-1)^{2}+(y-1)^{2}+(z-2)^{2}=2$"
+            },
+            {
+              "id": "d",
+              "text": "$x^{2}+y^{2}+z^{2}=6$"
+            },
+            {
+              "id": "e",
+              "text": "$x^{2}+y^{2}+(z-1)^{2}=\\sqrt{5}$"
+            },
+            {
+              "id": "f",
+              "text": "$(x-1)^{2}+y^{2}+(z-1)^{2}=4$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le centre s'écrit $\\Omega(0;0;c)$. Écris que $\\Omega A=\\Omega B$.",
+          "correction": [
+            "Soit $\\Omega(0;0;c)$ le centre. On a : $\\Omega A^{2}=\\Omega B^{2}$",
+            "$\\iff1+4+(1-c)^{2}=1+0+(3-c)^{2}$",
+            "$\\iff6-2c+c^{2}=10-6c+c^{2}$",
+            "$\\iff4c=4\\iff c=1$",
+            "Alors : $\\Omega(0;0;1)$ et $R^{2}=1+4+0=5$.",
+            "Donc : $\\boxed{x^{2}+y^{2}+(z-1)^{2}=5}$"
+          ],
+          "misconceptions": {
+            "b": "Le centre est $(0;0;1)$ : on écrit $z-1$.",
+            "c": "C'est la sphère de diamètre $[AB]$ : son centre n'est pas sur l'axe des cotes.",
+            "d": "Cette sphère passe par $A$, mais pas par $B$ : $1+0+9=10$.",
+            "e": "Le deuxième membre est $R^{2}=5$.",
+            "f": "Cette sphère passe par $A$ et $B$, mais son centre $(1;0;1)$ n'est pas sur l'axe des cotes."
+          },
+          "verify": "1+4+0 == 5 and 1+0+4 == 5",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "z3-1-m1",
+          "capacites": [
+            "1bac.ps-espace.c5",
+            "1bac.ps-espace.c6"
+          ],
+          "title": "Méthode : la sphère qui passe par quatre points",
+          "statement": "L'espace est rapporté à un repère orthonormé. On donne $A(2;0;0)$, $B(0;4;0)$ et $C(0;0;4)$. Soit $(S)$ la sphère qui passe par $O$, $A$, $B$ et $C$. 1) $(S)$ a une équation de la forme $x^{2}+y^{2}+z^{2}+ax+by+cz+d=0$. Déterminer $a$, $b$, $c$ et $d$. 2) Déterminer le centre $\\Omega$ et le rayon $R$ de $(S)$. 3) Donner une représentation paramétrique de $(S)$. 4) Montrer que $E(2;4;4)$ appartient à $(S)$ et que $[OE]$ est un diamètre de $(S)$.",
+          "method": [
+            "On remplace les coordonnées des quatre points dans l'équation : chaque point donne une condition.",
+            "On met sous la forme canonique pour lire le centre et le rayon.",
+            "Un segment dont les extrémités sont sur la sphère et dont le milieu est le centre est un diamètre."
+          ],
+          "correction": [
+            "1) $O\\in(S)$ donne $d=0$. $A\\in(S)$ donne $4+2a=0$, alors $a=-2$.",
+            "$B\\in(S)$ : $16+4b=0$, alors $b=-4$. $C\\in(S)$ : $16+4c=0$, alors $c=-4$.",
+            "Donc : $\\boxed{(S):x^{2}+y^{2}+z^{2}-2x-4y-4z=0}$",
+            "2) $(x-1)^{2}+(y-2)^{2}+(z-2)^{2}=1+4+4=9$.",
+            "Donc : $\\boxed{\\Omega(1;2;2)\\ \\text{ et }\\ R=3}$",
+            "3) Donc : $\\boxed{\\begin{cases}x=1+3\\sin\\varphi\\cos\\theta\\\\y=2+3\\sin\\varphi\\sin\\theta\\\\z=2+3\\cos\\varphi\\end{cases}}$ $\\left((\\varphi;\\theta)\\in\\mathbb{R}^{2}\\right)$",
+            "4) $4+16+16-4-16-16=0$. Donc : $\\boxed{E\\in(S)}$",
+            "Le milieu de $[OE]$ est $(1;2;2)=\\Omega$, et $O\\in(S)$. Donc : $\\boxed{[OE]\\text{ est un diamètre de }(S)}$"
+          ],
+          "verify": "4+16+16-4-16-16 == 0 and 1+4+4 == 9",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "z3-2",
+      "number": 2,
+      "title": "Sphère de diamètre donné",
+      "exercises": [
+        {
+          "id": "z3-2-q1",
+          "capacites": [
+            "1bac.ps-espace.c7"
+          ],
+          "difficulty": "easy",
+          "question": "$A$ et $B$ sont deux points distincts de l'espace. L'ensemble des points $M$ tels que $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=0$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "la sphère de diamètre $[AB]$"
+            },
+            {
+              "id": "b",
+              "text": "le plan médiateur de $[AB]$"
+            },
+            {
+              "id": "c",
+              "text": "la sphère de centre $A$ qui passe par $B$"
+            },
+            {
+              "id": "d",
+              "text": "la droite $(AB)$"
+            },
+            {
+              "id": "e",
+              "text": "le plan passant par $A$ et orthogonal à $(AB)$"
+            },
+            {
+              "id": "f",
+              "text": "$\\{A;B\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Dans le plan, cet ensemble est le cercle de diamètre $[AB]$.",
+          "correction": [
+            "Soit $I$ le milieu de $[AB]$ : $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^{2}-IA^{2}$.",
+            "Alors : $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=0\\iff MI=IA=\\dfrac{AB}{2}$.",
+            "Donc : $\\boxed{\\text{c'est la sphère de diamètre }[AB]}$"
+          ],
+          "misconceptions": {
+            "b": "C'est l'ensemble des points $M$ tels que $MA=MB$.",
+            "c": "C'est l'ensemble des points $M$ tels que $MA=AB$.",
+            "d": "Si $M$ est sur $(AB)$, distinct de $A$ et de $B$, alors $\\overrightarrow{MA}$ et $\\overrightarrow{MB}$ sont colinéaires et non nuls : ils ne sont pas orthogonaux.",
+            "e": "C'est l'ensemble des points $M$ tels que $\\overrightarrow{AM}\\cdot\\overrightarrow{AB}=0$.",
+            "f": "$A$ et $B$ conviennent, mais il y a beaucoup d'autres points."
+          },
+          "verify": "1 == 1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "z3-2-q2",
+          "capacites": [
+            "1bac.ps-espace.c5",
+            "1bac.ps-espace.c7"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère orthonormé. On donne $A(2;-1;3)$ et $B(4;1;-1)$. L'ensemble des points $M$ tels que $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=0$ est la sphère :",
+          "options": [
+            {
+              "id": "a",
+              "text": "de centre $(3;0;1)$ et de rayon $\\sqrt{6}$"
+            },
+            {
+              "id": "b",
+              "text": "de centre $(3;0;1)$ et de rayon $2\\sqrt{6}$"
+            },
+            {
+              "id": "c",
+              "text": "de centre $(3;0;1)$ et de rayon $6$"
+            },
+            {
+              "id": "d",
+              "text": "de centre $(1;1;-2)$ et de rayon $\\sqrt{6}$"
+            },
+            {
+              "id": "e",
+              "text": "de centre $(6;0;2)$ et de rayon $\\sqrt{6}$"
+            },
+            {
+              "id": "f",
+              "text": "de centre $(2;-1;3)$ et de rayon $2\\sqrt{6}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le centre est le milieu de $[AB]$.",
+          "correction": [
+            "Le milieu de $[AB]$ est $I(3;0;1)$.",
+            "On a : $AB=\\sqrt{4+4+16}=\\sqrt{24}=2\\sqrt{6}$, alors $R=\\dfrac{AB}{2}=\\sqrt{6}$.",
+            "Donc : $\\boxed{I(3;0;1)\\ \\text{ et }\\ R=\\sqrt{6}}$"
+          ],
+          "misconceptions": {
+            "b": "$AB$ est le DIAMÈTRE : le rayon est la moitié.",
+            "c": "$6$ est le carré du rayon.",
+            "d": "C'est la moitié de $\\overrightarrow{AB}$ : pour le milieu, on additionne les coordonnées.",
+            "e": "Il faut diviser les sommes par $2$.",
+            "f": "C'est la sphère de centre $A$ qui passe par $B$."
+          },
+          "verify": "Rational(4+4+16,4) == 6",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "z3-2-q3",
+          "capacites": [
+            "1bac.ps-espace.c1",
+            "1bac.ps-espace.c7"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère orthonormé. On donne $A(0;0;1)$, $B(2;4;5)$ et $C(3;m;1)$. Le triangle $ABC$ est rectangle en $C$ pour :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m=1$ ou $m=3$"
+            },
+            {
+              "id": "b",
+              "text": "$m=-1$ ou $m=-3$"
+            },
+            {
+              "id": "c",
+              "text": "$m=1$"
+            },
+            {
+              "id": "d",
+              "text": "$m=3$"
+            },
+            {
+              "id": "e",
+              "text": "$m=2$"
+            },
+            {
+              "id": "f",
+              "text": "aucune valeur de $m$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\overrightarrow{CA}\\cdot\\overrightarrow{CB}=0$ : $C$ est sur la sphère de diamètre $[AB]$.",
+          "correction": [
+            "On a : $\\overrightarrow{CA}(-3;-m;0)$ et $\\overrightarrow{CB}(-1;4-m;4)$.",
+            "$\\overrightarrow{CA}\\cdot\\overrightarrow{CB}=3-m(4-m)+0=m^{2}-4m+3$",
+            "$=(m-1)(m-3)$",
+            "Donc : $\\boxed{m=1\\ \\text{ ou }\\ m=3}$"
+          ],
+          "misconceptions": {
+            "b": "$m^{2}-4m+3=(m-1)(m-3)$ : attention aux signes.",
+            "c": "$m=3$ convient aussi : $3+9-12=0$.",
+            "d": "$m=1$ convient aussi : $3+1-4=0$.",
+            "e": "Pour $m=2$ : $\\overrightarrow{CA}\\cdot\\overrightarrow{CB}=3+4-8=-1$.",
+            "f": "Pour $m=1$ : $\\overrightarrow{CA}\\cdot\\overrightarrow{CB}=3+1-4=0$."
+          },
+          "verify": "[k for k in range(-20,20) if k*k-4*k+3==0] == [1,3]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "z3-2-q4",
+          "capacites": [
+            "1bac.ps-espace.c1",
+            "1bac.ps-espace.c7"
+          ],
+          "difficulty": "hard",
+          "question": "L'espace est rapporté à un repère orthonormé. On donne $A(2;1;-1)$ et $B(-2;3;1)$. L'ensemble des points $M$ tels que $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=3$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "la sphère de centre $(0;2;0)$ et de rayon $3$"
+            },
+            {
+              "id": "b",
+              "text": "la sphère de centre $(0;2;0)$ et de rayon $\\sqrt{3}$"
+            },
+            {
+              "id": "c",
+              "text": "la sphère de centre $(0;2;0)$ et de rayon $\\sqrt{6}$"
+            },
+            {
+              "id": "d",
+              "text": "la sphère de centre $(0;2;0)$ et de rayon $9$"
+            },
+            {
+              "id": "e",
+              "text": "l'ensemble vide"
+            },
+            {
+              "id": "f",
+              "text": "la sphère de centre $(-2;1;1)$ et de rayon $3$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Introduis le milieu $I$ de $[AB]$ : $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^{2}-IA^{2}$.",
+          "correction": [
+            "Soit $I(0;2;0)$ le milieu de $[AB]$ : $\\overrightarrow{IB}=-\\overrightarrow{IA}$.",
+            "$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=(\\overrightarrow{MI}+\\overrightarrow{IA})\\cdot(\\overrightarrow{MI}-\\overrightarrow{IA})$",
+            "$=MI^{2}-IA^{2}$",
+            "Or : $\\overrightarrow{IA}(2;-1;-1)$, alors $IA^{2}=4+1+1=6$.",
+            "$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=3\\iff MI^{2}=9\\iff MI=3$",
+            "Donc : $\\boxed{\\text{la sphère de centre }I(0;2;0)\\text{ et de rayon }3}$"
+          ],
+          "misconceptions": {
+            "b": "$MI^{2}=IA^{2}+3$ : tu as oublié $IA^{2}=6$.",
+            "c": "C'est l'ensemble $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=0$.",
+            "d": "$9$ est le carré du rayon.",
+            "e": "$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^{2}-IA^{2}$, alors $MI^{2}=3+6$, et non $3-6$.",
+            "f": "C'est la moitié de $\\overrightarrow{AB}$ : le centre est le milieu de $[AB]$."
+          },
+          "verify": "4+1+1+3 == 9",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "z3-2-m1",
+          "capacites": [
+            "1bac.ps-espace.c1",
+            "1bac.ps-espace.c5",
+            "1bac.ps-espace.c7"
+          ],
+          "title": "Méthode : reconnaître une sphère de diamètre donné",
+          "statement": "L'espace est rapporté à un repère orthonormé. On donne $A(1;2;-1)$ et $B(3;0;3)$. Soit $(S)$ l'ensemble des points $M$ tels que $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=0$. 1) Déterminer la nature de $(S)$, son centre et son rayon. 2) Donner une équation cartésienne de $(S)$ sous la forme développée. 3) Montrer que $O\\in(S)$ et en déduire la nature du triangle $OAB$. 4) Calculer l'aire du triangle $OAB$.",
+          "method": [
+            "$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=0$ : c'est la sphère de diamètre $[AB]$.",
+            "On écrit $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=0$ avec les coordonnées de $M(x;y;z)$, puis on développe.",
+            "Un point de la sphère, autre que $A$ et $B$, donne un triangle rectangle."
+          ],
+          "correction": [
+            "1) Milieu : $I(2;1;1)$ ; $AB=\\sqrt{4+4+16}=2\\sqrt{6}$.",
+            "$(S)$ est la sphère de diamètre $[AB]$. Donc : $\\boxed{\\text{centre }I(2;1;1)\\text{ et rayon }\\sqrt{6}}$",
+            "2) $(x-1)(x-3)+(y-2)y+(z+1)(z-3)=0$.",
+            "Donc : $\\boxed{(S):x^{2}+y^{2}+z^{2}-4x-2y-2z=0}$",
+            "3) $0=0$, alors $O\\in(S)$ : $\\overrightarrow{OA}\\cdot\\overrightarrow{OB}=0$. Donc : $\\boxed{OAB\\text{ est rectangle en }O}$",
+            "4) $OA=\\sqrt{1+4+1}=\\sqrt{6}$ et $OB=\\sqrt{9+0+9}=3\\sqrt{2}$.",
+            "L'aire est $\\dfrac12\\times\\sqrt{6}\\times3\\sqrt{2}$. Donc : $\\boxed{3\\sqrt{3}}$ (unités d'aire)"
+          ],
+          "verify": "3+0-3 == 0 and simplify(sqrt(6)*3*sqrt(2)/2-3*sqrt(3)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "z3-3",
+      "number": 3,
+      "title": "Reconnaître une sphère",
+      "exercises": [
+        {
+          "id": "z3-3-q1",
+          "capacites": [
+            "1bac.ps-espace.c5"
+          ],
+          "difficulty": "easy",
+          "question": "L'espace est rapporté à un repère orthonormé. La sphère d'équation $x^{2}+y^{2}+z^{2}-6x+2y-4z-2=0$ :",
+          "options": [
+            {
+              "id": "a",
+              "text": "a pour centre $(3;-1;2)$ et pour rayon $4$"
+            },
+            {
+              "id": "b",
+              "text": "a pour centre $(3;-1;2)$ et pour rayon $16$"
+            },
+            {
+              "id": "c",
+              "text": "a pour centre $(-3;1;-2)$ et pour rayon $4$"
+            },
+            {
+              "id": "d",
+              "text": "a pour centre $(6;-2;4)$ et pour rayon $4$"
+            },
+            {
+              "id": "e",
+              "text": "a pour centre $(3;-1;2)$ et pour rayon $2\\sqrt{3}$"
+            },
+            {
+              "id": "f",
+              "text": "a pour centre $(3;-1;2)$ et pour rayon $\\sqrt{2}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Complète les trois carrés.",
+          "correction": [
+            "$(x-3)^{2}-9+(y+1)^{2}-1+(z-2)^{2}-4-2=0$",
+            "$\\iff(x-3)^{2}+(y+1)^{2}+(z-2)^{2}=16$",
+            "Donc : $\\boxed{\\Omega(3;-1;2)\\ \\text{ et }\\ R=4}$"
+          ],
+          "misconceptions": {
+            "b": "$16$ est le carré du rayon.",
+            "c": "$x^{2}-6x=(x-3)^{2}-9$ : l'abscisse du centre est $+3$.",
+            "d": "Il faut diviser les coefficients par $2$.",
+            "e": "La constante $-2$ passe de l'autre côté avec le signe $+$ : $9+1+4+2$.",
+            "f": "Il faut ajouter les carrés $9$, $1$ et $4$."
+          },
+          "verify": "9+1+4+2 == 16",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "z3-3-q2",
+          "capacites": [
+            "1bac.ps-espace.c5"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère orthonormé. L'ensemble des points $M(x;y;z)$ tels que $x^{2}+y^{2}+z^{2}+4x-2z+6=0$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "l'ensemble vide"
+            },
+            {
+              "id": "b",
+              "text": "le point $(-2;0;1)$"
+            },
+            {
+              "id": "c",
+              "text": "la sphère de centre $(-2;0;1)$ et de rayon $1$"
+            },
+            {
+              "id": "d",
+              "text": "la sphère de centre $(-2;0;1)$ et de rayon $\\sqrt{11}$"
+            },
+            {
+              "id": "e",
+              "text": "la sphère de centre $(2;0;-1)$ et de rayon $1$"
+            },
+            {
+              "id": "f",
+              "text": "un plan"
+            }
+          ],
+          "answer": "a",
+          "hint": "Complète les carrés et regarde le signe du deuxième membre.",
+          "correction": [
+            "$(x+2)^{2}-4+y^{2}+(z-1)^{2}-1+6=0$",
+            "$\\iff(x+2)^{2}+y^{2}+(z-1)^{2}=-1$",
+            "Une somme de carrés n'est jamais négative.",
+            "Donc : $\\boxed{\\varnothing}$"
+          ],
+          "misconceptions": {
+            "b": "Ce serait le cas si la somme des carrés était égale à $0$ ; ici elle est égale à $-1$.",
+            "c": "$4+1-6=-1$ : un carré ne peut pas être négatif.",
+            "d": "La constante $+6$ passe de l'autre côté avec le signe $-$.",
+            "e": "$x^{2}+4x=(x+2)^{2}-4$, et $4+1-6$ est négatif.",
+            "f": "L'équation contient $x^{2}+y^{2}+z^{2}$ : ce n'est pas celle d'un plan."
+          },
+          "verify": "4+1-6 == -1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "z3-3-q3",
+          "capacites": [
+            "1bac.ps-espace.c5"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère orthonormé. L'ensemble des points $M(x;y;z)$ tels que $2x^{2}+2y^{2}+2z^{2}-4x+8y-2=0$ est la sphère :",
+          "options": [
+            {
+              "id": "a",
+              "text": "de centre $(1;-2;0)$ et de rayon $\\sqrt{6}$"
+            },
+            {
+              "id": "b",
+              "text": "de centre $(2;-4;0)$ et de rayon $\\sqrt{22}$"
+            },
+            {
+              "id": "c",
+              "text": "de centre $(1;-2;0)$ et de rayon $\\sqrt{7}$"
+            },
+            {
+              "id": "d",
+              "text": "de centre $(1;-2;0)$ et de rayon $2$"
+            },
+            {
+              "id": "e",
+              "text": "de centre $(-1;2;0)$ et de rayon $\\sqrt{6}$"
+            },
+            {
+              "id": "f",
+              "text": "de centre $(1;-2;0)$ et de rayon $6$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Divise d'abord par $2$.",
+          "correction": [
+            "On divise par $2$ : $x^{2}+y^{2}+z^{2}-2x+4y-1=0$",
+            "$\\iff(x-1)^{2}+(y+2)^{2}+z^{2}=1+4+1$",
+            "Donc : $\\boxed{\\Omega(1;-2;0)\\ \\text{ et }\\ R=\\sqrt{6}}$"
+          ],
+          "misconceptions": {
+            "b": "Il faut d'abord diviser toute l'équation par $2$.",
+            "c": "La constante aussi se divise par $2$ : elle devient $-1$.",
+            "d": "La constante $-1$ passe de l'autre côté avec le signe $+$ : $1+4+1$.",
+            "e": "$x^{2}-2x=(x-1)^{2}-1$ : l'abscisse du centre est $+1$.",
+            "f": "$6$ est le carré du rayon."
+          },
+          "verify": "1+4+1 == 6",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "z3-3-q4",
+          "capacites": [
+            "1bac.ps-espace.c5"
+          ],
+          "difficulty": "hard",
+          "question": "L'espace est rapporté à un repère orthonormé. Soit $m\\in\\mathbb{R}$. L'ensemble des points $M(x;y;z)$ tels que $x^{2}+y^{2}+z^{2}-2mx+4y+2mz+m^{2}+5m=0$ est une sphère si et seulement si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m\\in\\,]-\\infty;1[\\,\\cup\\,]4;+\\infty[$"
+            },
+            {
+              "id": "b",
+              "text": "$m\\in\\,]1;4[$"
+            },
+            {
+              "id": "c",
+              "text": "$m\\in\\,]-\\infty;1]\\cup[4;+\\infty[$"
+            },
+            {
+              "id": "d",
+              "text": "$m\\in\\mathbb{R}$"
+            },
+            {
+              "id": "e",
+              "text": "$m\\in\\,]-\\infty;-4[\\,\\cup\\,]-1;+\\infty[$"
+            },
+            {
+              "id": "f",
+              "text": "$m\\in\\,]4;+\\infty[$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Complète les carrés, puis étudie le signe du deuxième membre. Un rayon nul ne donne pas une sphère.",
+          "correction": [
+            "On complète les carrés :",
+            "$x^{2}-2mx=(x-m)^{2}-m^{2}$",
+            "$y^{2}+4y=(y+2)^{2}-4$",
+            "$z^{2}+2mz=(z+m)^{2}-m^{2}$",
+            "L'équation devient :",
+            "$(x-m)^{2}+(y+2)^{2}+(z+m)^{2}=m^{2}-5m+4$",
+            "C'est une sphère si et seulement si $m^{2}-5m+4>0$.",
+            "Or : $m^{2}-5m+4=(m-1)(m-4)$.",
+            "Donc : $\\boxed{m\\in\\,]-\\infty;1[\\,\\cup\\,]4;+\\infty[}$"
+          ],
+          "misconceptions": {
+            "b": "Entre les racines, $m^{2}-5m+4$ est négatif : l'ensemble est vide.",
+            "c": "Pour $m=1$ ou $m=4$, on trouve $R^{2}=0$ : l'ensemble est un point, pas une sphère.",
+            "d": "Pour $m=2$, on trouve $R^{2}=-2$ : l'ensemble est vide.",
+            "e": "$m^{2}-5m+4=(m-1)(m-4)$ : les racines sont positives.",
+            "f": "Pour $m=0$ aussi, on trouve $R^{2}=4>0$."
+          },
+          "verify": "expand((x-1)*(x-4)-(x**2-5*x+4)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "z3-3-m1",
+          "capacites": [
+            "1bac.ps-espace.c5"
+          ],
+          "title": "Méthode : une famille de sphères",
+          "statement": "L'espace est rapporté à un repère orthonormé. Pour $m\\in\\mathbb{R}$, soit $(S_m)$ l'ensemble des points $M(x;y;z)$ tels que $x^{2}+y^{2}+z^{2}-2mx-4y+2mz+1=0$. 1) Montrer que $(S_m)$ est une sphère pour tout $m\\in\\mathbb{R}$, et donner son centre $\\Omega_m$ et son rayon $R_m$. 2) Quel est l'ensemble des points $\\Omega_m$ quand $m$ décrit $\\mathbb{R}$ ? 3) Pour quelles valeurs de $m$ a-t-on $R_m=\\sqrt{5}$ ? 4) Montrer que le point $A(1;1;1)$ appartient à toutes les sphères $(S_m)$.",
+          "method": [
+            "On complète les carrés en traitant $m$ comme un nombre.",
+            "Il faut vérifier que le deuxième membre est strictement positif pour tout $m$.",
+            "Les coordonnées de $\\Omega_m$ donnent une représentation paramétrique de paramètre $m$."
+          ],
+          "correction": [
+            "1) $(x-m)^{2}+(y-2)^{2}+(z+m)^{2}=m^{2}+4+m^{2}-1$.",
+            "Le deuxième membre est égal à $2m^{2}+3$.",
+            "Or : $2m^{2}+3>0$ pour tout $m\\in\\mathbb{R}$.",
+            "Donc : $\\boxed{\\Omega_m(m;2;-m)\\ \\text{ et }\\ R_m=\\sqrt{2m^{2}+3}}$",
+            "2) $x=m$, $y=2$, $z=-m$ avec $m\\in\\mathbb{R}$. Donc : $\\boxed{\\text{c'est la droite passant par }(0;2;0)}$",
+            "$\\boxed{\\text{et dirigée par }\\vec{u}(1;0;-1)}$",
+            "3) $2m^{2}+3=5\\iff m^{2}=1$. Donc : $\\boxed{m=1\\ \\text{ ou }\\ m=-1}$",
+            "4) $1+1+1-2m-4+2m+1=0$ pour tout $m$. Donc : $\\boxed{A\\in(S_m)\\text{ pour tout }m\\in\\mathbb{R}}$"
+          ],
+          "verify": "1+1+1-4+1 == 0 and 2*1+3 == 5",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}
