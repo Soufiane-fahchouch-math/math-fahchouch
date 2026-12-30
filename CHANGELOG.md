@@ -4,6 +4,7 @@ Toutes les modifications notables du projet. Format : date — résumé.
 
 ## 2026-12-30
 
+- **Séries générales en ligne pour 12 autres chapitres** (1ère Bac SM : chapitres 5 à 8 et 10 à 17), sur ordre du professeur : énoncés seulement, sans correction (elles attendent une date). « Limite d'une fonction » (chapitre 9) est verrouillé, donc sa série n'est pas en ligne. Rotation, exercice 3 : deux hypothèses ajoutées (carrés distincts, M ≠ A). Service worker `mcf-v33`.
 - **Séries générales en ligne pour les 4 premiers chapitres** (1ère Bac SM : Logique, Les ensembles, Les applications, Les fonctions numériques), sur ordre du professeur : énoncés seulement, sans correction (elles attendent une date). Le nom du professeur reste, celui de l'école n'y est pas. Série des fonctions : 3 exercices avec E(x) mis de côté (doute avec les Tawjihat), les autres renumérotés. Service worker `mcf-v32`.
 - **9 questions en ligne corrigées** : 5 énoncés de Rotation affichaient une formule cassée ; 4 questions de Dérivation étaient imprécises (`d6-1-q3` : l'intervalle est [−1 ; 1] ; `d7-1-q2`, `d6-3-q1`, `d6-3-q2` : corrections reformulées). Service worker `mcf-v31`.
 - **Accueil : la ligne « Professeur de mathématiques, enseignement public » est retirée**, sur demande du professeur ; il reste son nom et son adresse e-mail. Service worker `mcf-v30`.

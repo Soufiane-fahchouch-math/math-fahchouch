@@ -87,8 +87,16 @@ En cas de doute mathématique : la question reste en brouillon et va dans la lis
 - Corrigé avant la mise en ligne : aucune réponse fausse ; des explications d'erreurs fausses ou trop vagues (`z1-1-q1`, `z1-2-q2`, `z2-2-q3`, `z2-3-q4`, `z6-1-q2`) ; des justifications complétées (`z1-1-m1`, `z1-2-m1`, `z1-2-q4`, `z2-2-m1`, `z3-2-q1`, `z4-1-m1`, `z5-2-m1`) ; `z4-2-q4` et `z4-3-q4` remplacées, car leur paramètre dépassait les Tawjihat (exemples numériques seulement).
 - Les éléments modifiés ont été relus par DeepSeek ou ChatGPT.
 
+## Vérification des séries générales (2026-12-30)
+
+- En ligne, énoncés seulement : chapitres 1 à 8 et 10 à 17. Les corrections attendent la date donnée par le professeur.
+- Chaque résultat recalculé par Claude (chapitres 1 à 4 : 34 contrôles ; 5 à 8 : 41 ; 10 à 17 : 55), puis relecture séparée par Gemini, DeepSeek et ChatGPT. Chaque remarque a été recalculée ; aucun résultat faux.
+- Rotation, exercice 3 : si B = E, la droite (BE) n'existe pas ; si A est le milieu de [BE], alors M = A et le triangle AMN n'existe pas. Hypothèses « carrés distincts » et « M ≠ A » ajoutées ; version v1.01 enregistrée dans le Drive, à côté de la v1.00.
+- Les fonctions numériques : exercices 17, 18 et 22 (avec E(x)) mis de côté, doute avec les Tawjihat ; question posée au professeur. Dans la correction de l'exercice 6, il manque la ligne « D_f = ℝ » (à ajouter avant de publier la correction).
+- « Limite d'une fonction » (Ch09) : série pas en ligne, le chapitre est verrouillé.
+
 ## Ce qui reste (2026-12-30)
 
-- Séries générales : faites par une autre session, pas ici.
+- Séries générales : il reste celle du chapitre 9 et la date de publication des corrections.
 - Relecture par les IA de ce qui a été mis en ligne avant cette règle : rapports de Gemini et de ChatGPT déjà recalculés pour les chapitres 1 à 14 ; les chapitres 15 et 16 restent à faire relire.
 - « Limite d'une fonction » (Ch09) : 80 questions en brouillon, verrouillé jusqu'à l'accord du professeur.

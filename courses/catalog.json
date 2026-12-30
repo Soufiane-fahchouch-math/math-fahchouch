@@ -47,6 +47,78 @@
                 "chapter": "fonctions-numeriques",
                 "title": { "fr": "Les fonctions numériques : série générale (20 exercices et une synthèse)", "en": "Numerical functions: general series (20 exercises and a final problem)" },
                 "file": "sm/1bac/maths/series/fonctions-serie-generale.pdf"
+              },
+              {
+                "id": "barycentre-serie-generale",
+                "chapter": "barycentre",
+                "title": { "fr": "Barycentre : série générale (7 exercices)", "en": "Barycentre: general series (7 exercises)" },
+                "file": "sm/1bac/maths/series/barycentre-serie-generale.pdf"
+              },
+              {
+                "id": "produit-scalaire-serie-generale",
+                "chapter": "produit-scalaire",
+                "title": { "fr": "Produit scalaire : série générale (7 exercices)", "en": "Dot product: general series (7 exercises)" },
+                "file": "sm/1bac/maths/series/produit-scalaire-serie-generale.pdf"
+              },
+              {
+                "id": "suites-serie-generale",
+                "chapter": "suites-numeriques",
+                "title": { "fr": "Les suites numériques : série générale (7 exercices)", "en": "Numerical sequences: general series (7 exercises)" },
+                "file": "sm/1bac/maths/series/suites-serie-generale.pdf"
+              },
+              {
+                "id": "trigonometrie-serie-generale",
+                "chapter": "calcul-trigonometrique",
+                "title": { "fr": "Trigonométrie : série générale (7 exercices)", "en": "Trigonometry: general series (7 exercises)" },
+                "file": "sm/1bac/maths/series/trigonometrie-serie-generale.pdf"
+              },
+              {
+                "id": "rotation-serie-generale",
+                "chapter": "rotation",
+                "title": { "fr": "Rotation : série générale (7 exercices)", "en": "Rotation: general series (7 exercises)" },
+                "file": "sm/1bac/maths/series/rotation-serie-generale.pdf"
+              },
+              {
+                "id": "derivation-serie-generale",
+                "chapter": "derivation",
+                "title": { "fr": "Dérivation : série générale (7 exercices)", "en": "Differentiation: general series (7 exercises)" },
+                "file": "sm/1bac/maths/series/derivation-serie-generale.pdf"
+              },
+              {
+                "id": "etude-fonctions-serie-generale",
+                "chapter": "etude-fonctions",
+                "title": { "fr": "Étude de fonctions : série générale (7 exercices)", "en": "Study of functions: general series (7 exercises)" },
+                "file": "sm/1bac/maths/series/etude-fonctions-serie-generale.pdf"
+              },
+              {
+                "id": "denombrement-serie-generale",
+                "chapter": "denombrement",
+                "title": { "fr": "Dénombrement : série générale (7 exercices)", "en": "Counting: general series (7 exercises)" },
+                "file": "sm/1bac/maths/series/denombrement-serie-generale.pdf"
+              },
+              {
+                "id": "arithmetique-serie-generale",
+                "chapter": "arithmetique",
+                "title": { "fr": "Arithmétique dans ℤ : série générale (7 exercices)", "en": "Arithmetic in ℤ: general series (7 exercises)" },
+                "file": "sm/1bac/maths/series/arithmetique-serie-generale.pdf"
+              },
+              {
+                "id": "vecteurs-espace-serie-generale",
+                "chapter": "vecteurs-espace",
+                "title": { "fr": "Vecteurs de l'espace : série générale (7 exercices)", "en": "Vectors in space: general series (7 exercises)" },
+                "file": "sm/1bac/maths/series/vecteurs-espace-serie-generale.pdf"
+              },
+              {
+                "id": "analytique-espace-serie-generale",
+                "chapter": "analytique-espace",
+                "title": { "fr": "Géométrie analytique de l'espace : série générale (7 exercices)", "en": "Analytic geometry in space: general series (7 exercises)" },
+                "file": "sm/1bac/maths/series/analytique-espace-serie-generale.pdf"
+              },
+              {
+                "id": "produit-scalaire-espace-serie-generale",
+                "chapter": "produit-scalaire-espace",
+                "title": { "fr": "Produit scalaire dans l'espace et produit vectoriel : série générale (7 exercices)", "en": "Dot product in space and cross product: general series (7 exercises)" },
+                "file": "sm/1bac/maths/series/produit-scalaire-espace-serie-generale.pdf"
               }
             ]
           },
