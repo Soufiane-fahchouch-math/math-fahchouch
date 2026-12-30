@@ -92,7 +92,7 @@ En cas de doute mathématique : la question reste en brouillon et va dans la lis
 - En ligne, énoncés seulement : chapitres 1 à 8 et 10 à 17. Les corrections attendent la date donnée par le professeur.
 - Chaque résultat recalculé par Claude (chapitres 1 à 4 : 34 contrôles ; 5 à 8 : 41 ; 10 à 17 : 55), puis relecture séparée par Gemini, DeepSeek et ChatGPT. Chaque remarque a été recalculée ; aucun résultat faux.
 - Rotation, exercice 3 : si B = E, la droite (BE) n'existe pas ; si A est le milieu de [BE], alors M = A et le triangle AMN n'existe pas. Hypothèses « carrés distincts » et « M ≠ A » ajoutées ; version v1.01 enregistrée dans le Drive, à côté de la v1.00.
-- Les fonctions numériques : exercices 17, 18 et 22 (avec E(x)) mis de côté, doute avec les Tawjihat ; question posée au professeur. Dans la correction de l'exercice 6, il manque la ligne « D_f = ℝ » (à ajouter avant de publier la correction).
+- Les fonctions numériques : exercices 17, 18 et 22 (avec E(x)) d'abord mis de côté, puis remis sur ordre du professeur (2026-12-30), avec la mention « approfondissement » : les Tawjihat excluent les formes f(E(x)) et E(f(x)). Dans la correction de l'exercice 6, il manque la ligne « D_f = ℝ » (à ajouter avant de publier la correction).
 - « Limite d'une fonction » (Ch09) : série pas en ligne, le chapitre est verrouillé.
 
 ## Ce qui reste (2026-12-30)
