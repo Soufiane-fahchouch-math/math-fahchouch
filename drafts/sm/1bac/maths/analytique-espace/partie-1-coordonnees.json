@@ -1,0 +1,752 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-1-coordonnees",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "analytique-espace",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 1,
+  "title": "Coordonnées, colinéarité et déterminant",
+  "summary": "Tu sais calculer avec les coordonnées dans l'espace, et utiliser les déterminants pour étudier la colinéarité et la coplanarité.",
+  "capacites": [
+    "1bac.analytique-espace.c1"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "x1-1",
+      "number": 1,
+      "title": "Coordonnées d'un point et d'un vecteur",
+      "exercises": [
+        {
+          "id": "x1-1-q1",
+          "capacites": [
+            "1bac.analytique-espace.c1"
+          ],
+          "difficulty": "easy",
+          "question": "L'espace est rapporté à un repère $(O;\\vec{i};\\vec{j};\\vec{k})$. On donne $A(3;-1;2)$ et $B(1;4;-5)$. Les coordonnées de $\\overrightarrow{AB}$ sont :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(-2;5;-7)$"
+            },
+            {
+              "id": "b",
+              "text": "$(2;-5;7)$"
+            },
+            {
+              "id": "c",
+              "text": "$(4;3;-3)$"
+            },
+            {
+              "id": "d",
+              "text": "$\\left(2;\\frac32;-\\frac32\\right)$"
+            },
+            {
+              "id": "e",
+              "text": "$(-2;3;-7)$"
+            },
+            {
+              "id": "f",
+              "text": "$(-2;5;-3)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\overrightarrow{AB}(x_B-x_A;y_B-y_A;z_B-z_A)$",
+          "correction": [
+            "On a : $x_B-x_A=1-3=-2$, $y_B-y_A=4-(-1)=5$ et $z_B-z_A=-5-2=-7$.",
+            "Donc : $\\boxed{\\overrightarrow{AB}(-2;5;-7)}$"
+          ],
+          "misconceptions": {
+            "b": "Ce sont celles de $\\overrightarrow{BA}$ : on calcule $x_B-x_A$.",
+            "c": "On a additionné les coordonnées : il faut les soustraire.",
+            "d": "Ce sont les coordonnées du milieu de $[AB]$.",
+            "e": "$4-(-1)=5$, et non $3$.",
+            "f": "$-5-2=-7$, et non $-3$."
+          },
+          "verify": "1-3 == -2 and 4+1 == 5 and -5-2 == -7",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "x1-1-q2",
+          "capacites": [
+            "1bac.analytique-espace.c1"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère $(O;\\vec{i};\\vec{j};\\vec{k})$. On donne $A(1;0;3)$, $B(2;-1;4)$ et $C(5;2;-1)$. Le point $D$ tel que $ABCD$ soit un parallélogramme est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$D(4;3;-2)$"
+            },
+            {
+              "id": "b",
+              "text": "$D(6;1;0)$"
+            },
+            {
+              "id": "c",
+              "text": "$D(-2;-3;8)$"
+            },
+            {
+              "id": "d",
+              "text": "$D(3;1;1)$"
+            },
+            {
+              "id": "e",
+              "text": "$D(3;3;-5)$"
+            },
+            {
+              "id": "f",
+              "text": "$D(8;1;6)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$ABCD$ est un parallélogramme : $\\overrightarrow{AD}=\\overrightarrow{BC}$.",
+          "correction": [
+            "On a : $\\overrightarrow{BC}(3;3;-5)$ et $\\overrightarrow{AD}(x-1;y;z-3)$.",
+            "$\\overrightarrow{AD}=\\overrightarrow{BC}$ donne : $x-1=3$, $y=3$ et $z-3=-5$.",
+            "Donc : $\\boxed{D(4;3;-2)}$"
+          ],
+          "misconceptions": {
+            "b": "C'est le point tel que $ABDC$ soit un parallélogramme : attention à l'ordre des lettres.",
+            "c": "C'est le point tel que $ACBD$ soit un parallélogramme.",
+            "d": "C'est le centre du parallélogramme, le milieu de $[AC]$.",
+            "e": "Ce sont les coordonnées de $\\overrightarrow{BC}$ : il faut encore ajouter celles de $A$.",
+            "f": "On a additionné les coordonnées de $A$, $B$ et $C$."
+          },
+          "verify": "1+5-2 == 4 and 0+2+1 == 3 and 3-1-4 == -2",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "x1-1-q3",
+          "capacites": [
+            "1bac.analytique-espace.c1"
+          ],
+          "difficulty": "medium",
+          "question": "$ABCDEFGH$ est un cube (faces opposées $ABCD$ et $EFGH$, arêtes $[AE]$, $[BF]$, $[CG]$, $[DH]$), et l'espace est rapporté au repère $(A;\\overrightarrow{AB};\\overrightarrow{AD};\\overrightarrow{AE})$. Le centre de la face $BCGF$ a pour coordonnées :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\left(1;\\frac12;\\frac12\\right)$"
+            },
+            {
+              "id": "b",
+              "text": "$\\left(\\frac12;1;\\frac12\\right)$"
+            },
+            {
+              "id": "c",
+              "text": "$\\left(\\frac12;\\frac12;1\\right)$"
+            },
+            {
+              "id": "d",
+              "text": "$\\left(0;\\frac12;\\frac12\\right)$"
+            },
+            {
+              "id": "e",
+              "text": "$\\left(1;1;\\frac12\\right)$"
+            },
+            {
+              "id": "f",
+              "text": "$\\left(\\frac12;\\frac12;\\frac12\\right)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "C'est le milieu de $[BG]$. Quelles sont les coordonnées de $B$ et de $G$ ?",
+          "correction": [
+            "On a : $B(1;0;0)$ et $G(1;1;1)$ $\\{\\overrightarrow{AG}=\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}\\}$.",
+            "Le centre de la face est le milieu de $[BG]$.",
+            "Donc : $\\boxed{\\left(1;\\frac12;\\frac12\\right)}$"
+          ],
+          "misconceptions": {
+            "b": "C'est le centre de la face $CDHG$.",
+            "c": "C'est le centre de la face $EFGH$.",
+            "d": "C'est le centre de la face $ADHE$.",
+            "e": "C'est le milieu de l'arête $[CG]$.",
+            "f": "C'est le centre du cube."
+          },
+          "verify": "Rational(1+1,2) == 1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "x1-1-q4",
+          "capacites": [
+            "1bac.analytique-espace.c1"
+          ],
+          "difficulty": "hard",
+          "question": "L'espace est rapporté à un repère $(O;\\vec{i};\\vec{j};\\vec{k})$. On donne $A(1;1;0)$, $B(2;0;1)$, $C(0;1;2)$ et $D(1;3;1)$. Dans le repère $(A;\\overrightarrow{AB};\\overrightarrow{AC};\\overrightarrow{AD})$, le point $M$ a pour coordonnées $(1;-1;2)$. Dans le repère $(O;\\vec{i};\\vec{j};\\vec{k})$, on a :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$M(3;4;1)$"
+            },
+            {
+              "id": "b",
+              "text": "$M(2;3;1)$"
+            },
+            {
+              "id": "c",
+              "text": "$M(1;-1;2)$"
+            },
+            {
+              "id": "d",
+              "text": "$M(2;0;2)$"
+            },
+            {
+              "id": "e",
+              "text": "$M(1;4;5)$"
+            },
+            {
+              "id": "f",
+              "text": "$M(3;2;0)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Traduis d'abord : $\\overrightarrow{AM}=\\overrightarrow{AB}-\\overrightarrow{AC}+2\\overrightarrow{AD}$.",
+          "correction": [
+            "Dans le repère $(A;\\overrightarrow{AB};\\overrightarrow{AC};\\overrightarrow{AD})$ : $\\overrightarrow{AM}=\\overrightarrow{AB}-\\overrightarrow{AC}+2\\overrightarrow{AD}$.",
+            "On a : $\\overrightarrow{AB}(1;-1;1)$, $\\overrightarrow{AC}(-1;0;2)$ et $\\overrightarrow{AD}(0;2;1)$.",
+            "Alors : $\\overrightarrow{AM}(1+1+0;-1-0+4;1-2+2)$, c'est-à-dire $\\overrightarrow{AM}(2;3;1)$.",
+            "$x_M=1+2$, $y_M=1+3$ et $z_M=0+1$.",
+            "Donc : $\\boxed{M(3;4;1)}$"
+          ],
+          "misconceptions": {
+            "b": "Ce sont les coordonnées de $\\overrightarrow{AM}$ : il faut encore ajouter celles de $A$.",
+            "c": "Les coordonnées d'un point changent quand on change de repère.",
+            "d": "On ne fait pas $A+(1;-1;2)$ : les vecteurs de base ne sont plus les mêmes.",
+            "e": "La deuxième coordonnée est $-1$ : on enlève $\\overrightarrow{AC}$.",
+            "f": "La troisième coordonnée est $2$ : il faut $2\\overrightarrow{AD}$."
+          },
+          "verify": "1+1+1 == 3 and 1-1+4 == 4 and 1-2+2 == 1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "x1-1-m1",
+          "capacites": [
+            "1bac.analytique-espace.c1"
+          ],
+          "title": "Méthode : calculer avec les coordonnées",
+          "statement": "L'espace est rapporté à un repère $(O;\\vec{i};\\vec{j};\\vec{k})$. On donne $A(2;1;-1)$, $B(4;-1;3)$ et $C(0;3;1)$. 1) Déterminer les coordonnées du milieu $I$ de $[BC]$ et du centre de gravité $G$ du triangle $ABC$. 2) Déterminer les coordonnées du point $D$ tel que $ABDC$ soit un parallélogramme. 3) Montrer que $I$ est le milieu de $[AD]$ et que $\\overrightarrow{AG}=\\dfrac13\\overrightarrow{AD}$.",
+          "method": [
+            "Milieu : la moyenne des coordonnées. Centre de gravité : la moyenne des coordonnées des trois sommets.",
+            "$ABDC$ est un parallélogramme : $\\overrightarrow{AB}=\\overrightarrow{CD}$ (attention à l'ordre des lettres).",
+            "Pour comparer deux vecteurs, on compare leurs trois coordonnées."
+          ],
+          "correction": [
+            "1) $I\\left(\\frac{4+0}{2};\\frac{-1+3}{2};\\frac{3+1}{2}\\right)$. Donc : $\\boxed{I(2;1;2)}$",
+            "$G\\left(\\frac{2+4+0}{3};\\frac{1-1+3}{3};\\frac{-1+3+1}{3}\\right)$. Donc : $\\boxed{G(2;1;1)}$",
+            "2) On a : $\\overrightarrow{AB}(2;-2;4)$ et $\\overrightarrow{CD}(x;y-3;z-1)$.",
+            "$\\overrightarrow{AB}=\\overrightarrow{CD}$ donne $x=2$, $y=1$ et $z=5$. Donc : $\\boxed{D(2;1;5)}$",
+            "3) Le milieu de $[AD]$ est $\\left(\\frac{2+2}{2};\\frac{1+1}{2};\\frac{-1+5}{2}\\right)=(2;1;2)$. Donc : $\\boxed{\\text{c'est }I}$",
+            "On a : $\\overrightarrow{AG}(0;0;2)$ et $\\overrightarrow{AD}(0;0;6)$. Donc : $\\boxed{\\overrightarrow{AG}=\\dfrac13\\overrightarrow{AD}}$"
+          ],
+          "verify": "Rational(-1+3+1,3) == 1 and 1+4 == 5",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "x1-2",
+      "number": 2,
+      "title": "Colinéarité et points alignés",
+      "exercises": [
+        {
+          "id": "x1-2-q1",
+          "capacites": [
+            "1bac.analytique-espace.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Quel vecteur est colinéaire à $\\vec{u}(2;-4;6)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(-1;2;-3)$"
+            },
+            {
+              "id": "b",
+              "text": "$(1;-2;-3)$"
+            },
+            {
+              "id": "c",
+              "text": "$(4;-16;36)$"
+            },
+            {
+              "id": "d",
+              "text": "$(3;-3;7)$"
+            },
+            {
+              "id": "e",
+              "text": "$(6;-4;2)$"
+            },
+            {
+              "id": "f",
+              "text": "$(-2;-4;-6)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche un nombre $k$ qui multiplie les trois coordonnées.",
+          "correction": [
+            "On a : $(-1;2;-3)=-\\dfrac12(2;-4;6)$.",
+            "Donc : $\\boxed{(-1;2;-3)}$"
+          ],
+          "misconceptions": {
+            "b": "$2$ et $-4$ sont divisés par $2$, mais $6$ est divisé par $-2$.",
+            "c": "On ne met pas les coordonnées au carré.",
+            "d": "On n'ajoute pas $1$ : on multiplie par un même nombre.",
+            "e": "L'ordre des coordonnées est changé.",
+            "f": "Les signes ne changent pas tous : $-4$ devrait devenir $4$."
+          },
+          "verify": "-Rational(1,2)*2 == -1 and -Rational(1,2)*(-4) == 2",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "x1-2-q2",
+          "capacites": [
+            "1bac.analytique-espace.c1"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère $(O;\\vec{i};\\vec{j};\\vec{k})$. On donne $A(1;2;0)$ et $B(3;1;-1)$. Quel point est sur la droite $(AB)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$C(-3;4;2)$"
+            },
+            {
+              "id": "b",
+              "text": "$C(5;1;-2)$"
+            },
+            {
+              "id": "c",
+              "text": "$C(3;3;-1)$"
+            },
+            {
+              "id": "d",
+              "text": "$C(2;-1;-1)$"
+            },
+            {
+              "id": "e",
+              "text": "$C(4;3;-1)$"
+            },
+            {
+              "id": "f",
+              "text": "$C(-1;3;-1)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Compare $\\overrightarrow{AC}$ et $\\overrightarrow{AB}(2;-1;-1)$.",
+          "correction": [
+            "On a : $\\overrightarrow{AB}(2;-1;-1)$ et, pour $C(-3;4;2)$ : $\\overrightarrow{AC}(-4;2;2)$.",
+            "Alors : $\\overrightarrow{AC}=-2\\overrightarrow{AB}$, les points $A$, $B$, $C$ sont alignés.",
+            "Donc : $\\boxed{C(-3;4;2)\\in(AB)}$"
+          ],
+          "misconceptions": {
+            "b": "$\\overrightarrow{AC}(4;-1;-2)$ : $4=2\\times2$, mais $-1\\neq2\\times(-1)$.",
+            "c": "$\\overrightarrow{AC}(2;1;-1)$ : le signe de la deuxième coordonnée est faux.",
+            "d": "Ce sont les coordonnées de $\\overrightarrow{AB}$, pas celles d'un point de $(AB)$.",
+            "e": "On a additionné les coordonnées de $A$ et $B$.",
+            "f": "$\\overrightarrow{AC}(-2;1;-1)$ : la troisième coordonnée devrait être $1$."
+          },
+          "verify": "-2*2 == -4 and -2*(-1) == 2",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "x1-2-q3",
+          "capacites": [
+            "1bac.analytique-espace.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Les vecteurs $\\vec{u}(m;2;-1)$ et $\\vec{v}(6;-4;2)$ sont colinéaires pour :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m=-3$"
+            },
+            {
+              "id": "b",
+              "text": "$m=3$"
+            },
+            {
+              "id": "c",
+              "text": "$m=-12$"
+            },
+            {
+              "id": "d",
+              "text": "$m=12$"
+            },
+            {
+              "id": "e",
+              "text": "$m=0$"
+            },
+            {
+              "id": "f",
+              "text": "aucune valeur"
+            }
+          ],
+          "answer": "a",
+          "hint": "Compare d'abord les deux dernières coordonnées.",
+          "correction": [
+            "On a : $2=-\\dfrac12\\times(-4)$ et $-1=-\\dfrac12\\times2$, alors $\\vec{u}=-\\dfrac12\\vec{v}$.",
+            "Alors : $m=-\\dfrac12\\times6$.",
+            "Donc : $\\boxed{m=-3}$"
+          ],
+          "misconceptions": {
+            "b": "$\\vec{u}=-\\dfrac12\\vec{v}$ : attention au signe.",
+            "c": "C'est $-2\\times6$ : le coefficient est $-\\dfrac12$.",
+            "d": "Le coefficient de $\\vec{v}$ vers $\\vec{u}$ est $-\\dfrac12$.",
+            "e": "On ne cherche pas un produit nul : on compare les coordonnées.",
+            "f": "$2=-\\dfrac12\\times(-4)$ et $-1=-\\dfrac12\\times2$ : c'est le même coefficient."
+          },
+          "verify": "-Rational(1,2)*6 == -3",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "x1-2-q4",
+          "capacites": [
+            "1bac.analytique-espace.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Les vecteurs $\\vec{u}(m;4;2)$ et $\\vec{v}(1;m;m-1)$ sont colinéaires si et seulement si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m=2$"
+            },
+            {
+              "id": "b",
+              "text": "$m=2$ ou $m=-2$"
+            },
+            {
+              "id": "c",
+              "text": "$m=-2$"
+            },
+            {
+              "id": "d",
+              "text": "$m=2$ ou $m=-1$"
+            },
+            {
+              "id": "e",
+              "text": "$m=-1$"
+            },
+            {
+              "id": "f",
+              "text": "aucune valeur de $m$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Les TROIS déterminants extraits doivent être nuls en même temps.",
+          "correction": [
+            "$\\vec{u}$ et $\\vec{v}$ sont colinéaires si et seulement si les trois déterminants extraits sont nuls :",
+            "$\\begin{vmatrix}m&1\\\\4&m\\end{vmatrix}=m^{2}-4$",
+            "$\\begin{vmatrix}m&1\\\\2&m-1\\end{vmatrix}=m(m-1)-2=m^{2}-m-2$",
+            "$\\begin{vmatrix}4&m\\\\2&m-1\\end{vmatrix}=4(m-1)-2m=2m-4$",
+            "Le dernier donne $m=2$.",
+            "Pour $m=2$ : $4-4=0$ et $4-2-2=0$.",
+            "Donc : $\\boxed{m=2}$"
+          ],
+          "misconceptions": {
+            "b": "$m=-2$ annule le premier déterminant, mais pas les deux autres.",
+            "c": "Pour $m=-2$ : $\\vec{u}(-2;4;2)$ et $\\vec{v}(1;-2;-3)$ ne sont pas colinéaires.",
+            "d": "$m=-1$ annule le deuxième déterminant, mais pas le premier : $1-4\\neq0$.",
+            "e": "Pour $m=-1$ : $\\vec{u}(-1;4;2)$ et $\\vec{v}(1;-1;-2)$ ne sont pas colinéaires.",
+            "f": "Pour $m=2$ : $\\vec{u}(2;4;2)$ et $\\vec{v}(1;2;1)$."
+          },
+          "verify": "[k for k in range(-20,20) if k*k==4 and k*(k-1)==2 and 4*(k-1)==2*k] == [2]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "x1-3",
+      "number": 3,
+      "title": "Déterminant de trois vecteurs et coplanarité",
+      "exercises": [
+        {
+          "id": "x1-3-q1",
+          "capacites": [
+            "1bac.analytique-espace.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Le déterminant des vecteurs $\\vec{u}(1;0;2)$, $\\vec{v}(0;3;1)$ et $\\vec{w}(2;1;0)$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-13$"
+            },
+            {
+              "id": "b",
+              "text": "$13$"
+            },
+            {
+              "id": "c",
+              "text": "$11$"
+            },
+            {
+              "id": "d",
+              "text": "$-1$"
+            },
+            {
+              "id": "e",
+              "text": "$-7$"
+            },
+            {
+              "id": "f",
+              "text": "$0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Développe suivant la première colonne, avec les signes $+$, $-$, $+$.",
+          "correction": [
+            "$\\det(\\vec{u};\\vec{v};\\vec{w})=\\begin{vmatrix}1&0&2\\\\0&3&1\\\\2&1&0\\end{vmatrix}$",
+            "$=1\\begin{vmatrix}3&1\\\\1&0\\end{vmatrix}-0\\begin{vmatrix}0&2\\\\1&0\\end{vmatrix}+2\\begin{vmatrix}0&2\\\\3&1\\end{vmatrix}$",
+            "$=-1-0+2\\times(-6)$",
+            "Donc : $\\boxed{-13}$"
+          ],
+          "misconceptions": {
+            "b": "L'ordre des vecteurs et le signe comptent : $1\\times(0-1)+2\\times(0-6)$.",
+            "c": "$-1+12$ : le deuxième terme est $2\\times(-6)=-12$.",
+            "d": "Tu as oublié le terme de la troisième ligne.",
+            "e": "Le troisième terme est $2\\times(-6)=-12$, et non $-6$.",
+            "f": "Ces trois vecteurs ne sont pas coplanaires."
+          },
+          "verify": "1*(3*0-1*1)-0+2*(0*1-2*3) == -13",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "x1-3-q2",
+          "capacites": [
+            "1bac.analytique-espace.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Les vecteurs $\\vec{u}(1;2;3)$, $\\vec{v}(2;-1;1)$ et $\\vec{w}(4;3;m)$ sont coplanaires pour :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m=7$"
+            },
+            {
+              "id": "b",
+              "text": "$m=-7$"
+            },
+            {
+              "id": "c",
+              "text": "$m=5$"
+            },
+            {
+              "id": "d",
+              "text": "$m=4$"
+            },
+            {
+              "id": "e",
+              "text": "$m=1$"
+            },
+            {
+              "id": "f",
+              "text": "$m=6$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule le déterminant, ou cherche $\\vec{w}=\\alpha\\vec{u}+\\beta\\vec{v}$.",
+          "correction": [
+            "$\\det(\\vec{u};\\vec{v};\\vec{w})=\\begin{vmatrix}1&2&4\\\\2&-1&3\\\\3&1&m\\end{vmatrix}$",
+            "$=1(-m-3)-2(2m-4)+3(6+4)$",
+            "$=-m-3-4m+8+30=-5m+35$",
+            "$\\vec{u}$, $\\vec{v}$, $\\vec{w}$ sont coplanaires si et seulement si $-5m+35=0$.",
+            "Donc : $\\boxed{m=7}$"
+          ],
+          "misconceptions": {
+            "b": "$\\vec{w}=2\\vec{u}+\\vec{v}$, alors $m=6+1$ : attention au signe.",
+            "c": "C'est $2\\times3-1$ : la troisième coordonnée de $\\vec{v}$ est $+1$.",
+            "d": "C'est la troisième coordonnée de $\\vec{u}+\\vec{v}$, mais $\\vec{w}\\neq\\vec{u}+\\vec{v}$.",
+            "e": "$m$ n'est pas la troisième coordonnée de $\\vec{v}$.",
+            "f": "C'est $2\\times3$ : il faut encore ajouter la coordonnée de $\\vec{v}$."
+          },
+          "verify": "-5*7+35 == 0 and 2*3+1 == 7",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "x1-3-q3",
+          "capacites": [
+            "1bac.analytique-espace.c1"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère $(O;\\vec{i};\\vec{j};\\vec{k})$. Les points $A(1;0;0)$, $B(0;2;0)$, $C(0;0;3)$ et $D(1;1;m)$ sont coplanaires pour :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m=-\\dfrac32$"
+            },
+            {
+              "id": "b",
+              "text": "$m=\\dfrac32$"
+            },
+            {
+              "id": "c",
+              "text": "$m=-3$"
+            },
+            {
+              "id": "d",
+              "text": "$m=0$"
+            },
+            {
+              "id": "e",
+              "text": "$m=3$"
+            },
+            {
+              "id": "f",
+              "text": "$m=-\\dfrac23$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\det(\\overrightarrow{AB};\\overrightarrow{AC};\\overrightarrow{AD})=0$",
+          "correction": [
+            "On a : $\\overrightarrow{AB}(-1;2;0)$, $\\overrightarrow{AC}(-1;0;3)$ et $\\overrightarrow{AD}(0;1;m)$.",
+            "$\\begin{vmatrix}-1&-1&0\\\\2&0&1\\\\0&3&m\\end{vmatrix}=-1(0-3)-2(-m-0)+0$",
+            "$=3+2m$",
+            "Les points sont coplanaires si et seulement si $3+2m=0$.",
+            "Donc : $\\boxed{m=-\\dfrac32}$"
+          ],
+          "misconceptions": {
+            "b": "$2m+3=0$ donne une valeur négative.",
+            "c": "$2m=-3$ : il faut encore diviser par $2$.",
+            "d": "Pour $m=0$ : $D$ est dans le plan $(OAB)$, mais il n'est pas sur $(AB)$.",
+            "e": "$D$ n'a pas besoin d'avoir la même cote que $C$.",
+            "f": "$2m=-3$ donne $m=-\\dfrac32$ : tu as inversé la fraction."
+          },
+          "verify": "3+2*Rational(-3,2) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "x1-3-q4",
+          "capacites": [
+            "1bac.analytique-espace.c1"
+          ],
+          "difficulty": "hard",
+          "question": "On donne $\\vec{u}(m;1;2)$, $\\vec{v}(1;m;2)$ et $\\vec{w}(1;1;m+1)$. Le triplet $(\\vec{u};\\vec{v};\\vec{w})$ est une base de l'espace si et seulement si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m\\neq1$ et $m\\neq-3$"
+            },
+            {
+              "id": "b",
+              "text": "$m\\neq1$"
+            },
+            {
+              "id": "c",
+              "text": "$m=1$ ou $m=-3$"
+            },
+            {
+              "id": "d",
+              "text": "$m\\neq-3$"
+            },
+            {
+              "id": "e",
+              "text": "$m\\neq1$ et $m\\neq3$"
+            },
+            {
+              "id": "f",
+              "text": "$m\\neq0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule le déterminant et factorise-le par $m-1$, sans tout développer.",
+          "correction": [
+            "$\\det(\\vec{u};\\vec{v};\\vec{w})=\\begin{vmatrix}m&1&1\\\\1&m&1\\\\2&2&m+1\\end{vmatrix}$",
+            "$=m\\left(m(m+1)-2\\right)-1(m+1-2)+2(1-m)$",
+            "Or : $m^{2}+m-2=(m-1)(m+2)$.",
+            "Alors : $\\det=m(m-1)(m+2)-(m-1)-2(m-1)$",
+            "$=(m-1)(m^{2}+2m-3)=(m-1)^{2}(m+3)$",
+            "C'est une base si et seulement si ce déterminant est différent de $0$.",
+            "Donc : $\\boxed{m\\neq1\\ \\text{ et }\\ m\\neq-3}$"
+          ],
+          "misconceptions": {
+            "b": "$m=-3$ est refusé aussi : $\\vec{u}(-3;1;2)$, $\\vec{v}(1;-3;2)$ et $\\vec{w}(1;1;-2)$ ont un déterminant nul.",
+            "c": "Pour ces valeurs, le déterminant est nul : les vecteurs sont coplanaires, ce n'est pas une base.",
+            "d": "Pour $m=1$ : $\\vec{u}=\\vec{v}$, ce n'est pas une base.",
+            "e": "$m^{2}+2m-3=(m-1)(m+3)$ : la racine est $-3$.",
+            "f": "Pour $m=0$, le déterminant est $3$ : c'est une base."
+          },
+          "verify": "expand(x*(x*(x+1)-2)-(x+1-2)+2*(1-x)-(x-1)**2*(x+3)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "x1-3-m1",
+          "capacites": [
+            "1bac.analytique-espace.c1"
+          ],
+          "title": "Méthode : quatre points et changement de repère",
+          "statement": "L'espace est rapporté à un repère $(O;\\vec{i};\\vec{j};\\vec{k})$. On donne $A(0;1;1)$, $B(2;0;1)$, $C(1;1;3)$, $D(1;2;0)$ et $E(3;0;3)$. 1) Montrer que $A$, $B$, $C$, $D$ ne sont pas coplanaires. 2) Que peut-on dire de $(A;\\overrightarrow{AB};\\overrightarrow{AC};\\overrightarrow{AD})$ ? 3) Montrer que $\\overrightarrow{AE}=\\overrightarrow{AB}+\\overrightarrow{AC}$. 4) En déduire les coordonnées de $E$ dans ce nouveau repère. Les points $A$, $B$, $C$, $E$ sont-ils coplanaires ?",
+          "method": [
+            "On calcule les coordonnées de $\\overrightarrow{AB}$, $\\overrightarrow{AC}$ et $\\overrightarrow{AD}$, puis leur déterminant.",
+            "Quatre points non coplanaires donnent un repère de l'espace.",
+            "Les coordonnées de $E$ dans ce repère sont les coefficients de $\\overrightarrow{AE}$."
+          ],
+          "correction": [
+            "1) On a : $\\overrightarrow{AB}(2;-1;0)$, $\\overrightarrow{AC}(1;0;2)$ et $\\overrightarrow{AD}(1;1;-1)$.",
+            "$\\begin{vmatrix}2&1&1\\\\-1&0&1\\\\0&2&-1\\end{vmatrix}=2(0-2)+1(-1-2)+0=-7$",
+            "Le déterminant n'est pas nul. Donc : $\\boxed{A,\\ B,\\ C,\\ D\\text{ ne sont pas coplanaires}}$",
+            "2) Donc : $\\boxed{\\text{c'est un repère de l'espace}}$",
+            "3) On a : $\\overrightarrow{AE}(3;-1;2)$, et $\\overrightarrow{AB}+\\overrightarrow{AC}$ a pour coordonnées $(2+1;-1+0;0+2)$. Donc : $\\boxed{\\overrightarrow{AE}=\\overrightarrow{AB}+\\overrightarrow{AC}}$",
+            "4) On a : $\\overrightarrow{AE}=1\\overrightarrow{AB}+1\\overrightarrow{AC}+0\\overrightarrow{AD}$. Donc : $\\boxed{E(1;1;0)}$ dans ce repère.",
+            "$\\overrightarrow{AE}$ est une combinaison linéaire de $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$. Donc : $\\boxed{A,\\ B,\\ C,\\ E\\text{ sont coplanaires}}$"
+          ],
+          "verify": "2*(0-2)+1*(-1-2) == -7",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

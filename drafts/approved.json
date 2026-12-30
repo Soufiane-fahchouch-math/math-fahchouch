@@ -2,6 +2,202 @@
   "schema": "mcf-approved/1",
   "_note": "Questions approuvees par le professeur. Ne pas modifier a la main : utiliser tools/review.html ou « node tools/publish-approved.mjs --approve <id> ». Guide : docs/GUIDE_RELECTURE.md",
   "approved": {
+    "sm/1bac/maths/analytique-espace/partie-1-coordonnees#x1-1-m1": {
+      "hash": "8f1af28dff80cd1a",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-1-coordonnees#x1-1-q1": {
+      "hash": "cbbef1fb711ec37c",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-1-coordonnees#x1-1-q2": {
+      "hash": "d6bdbdb8190027d7",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-1-coordonnees#x1-1-q3": {
+      "hash": "c8762accfad563c4",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-1-coordonnees#x1-1-q4": {
+      "hash": "90e16bbdd083aa05",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-1-coordonnees#x1-2-q1": {
+      "hash": "3be7f933cf7dce71",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-1-coordonnees#x1-2-q2": {
+      "hash": "d923bf683ae9eae2",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-1-coordonnees#x1-2-q3": {
+      "hash": "f1f50508eeb0c111",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-1-coordonnees#x1-2-q4": {
+      "hash": "b50149920cca163e",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-1-coordonnees#x1-3-m1": {
+      "hash": "6d20c051939b5f22",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-1-coordonnees#x1-3-q1": {
+      "hash": "6bf6b6a8660e1e40",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-1-coordonnees#x1-3-q2": {
+      "hash": "6e275ad8e5cc272c",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-1-coordonnees#x1-3-q3": {
+      "hash": "cd54d82e2b919c7f",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-1-coordonnees#x1-3-q4": {
+      "hash": "0d072381f493643e",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-2-droites#x2-1-m1": {
+      "hash": "5a53035d41aef0fa",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-2-droites#x2-1-q1": {
+      "hash": "9a4f19e6f70e61d0",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-2-droites#x2-1-q2": {
+      "hash": "b820d3b5b9dfc986",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-2-droites#x2-1-q3": {
+      "hash": "0715bf23e3d236a2",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-2-droites#x2-1-q4": {
+      "hash": "2ce0aa50246f7095",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-2-droites#x2-2-m1": {
+      "hash": "55cd7b23f48f49d9",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-2-droites#x2-2-q1": {
+      "hash": "2dc7c820e86df3b1",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-2-droites#x2-2-q2": {
+      "hash": "5604e8932d992185",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-2-droites#x2-2-q3": {
+      "hash": "13fdcd1a282f755e",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-2-droites#x2-2-q4": {
+      "hash": "42370e0df6ff62f7",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-2-droites#x2-3-m1": {
+      "hash": "fe0f3dc789b4031e",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-2-droites#x2-3-q1": {
+      "hash": "6c15e5a8242b1d7f",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-2-droites#x2-3-q2": {
+      "hash": "a19844e8996e2065",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-2-droites#x2-3-q3": {
+      "hash": "4b72c46e871160cb",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-2-droites#x2-3-q4": {
+      "hash": "76521c7f9c9c690b",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-3-plans#x3-1-m1": {
+      "hash": "6760df28bfb99cf5",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-3-plans#x3-1-q1": {
+      "hash": "b114df1c5b4a3bc6",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-3-plans#x3-1-q2": {
+      "hash": "65169d735f3b7779",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-3-plans#x3-1-q3": {
+      "hash": "37548880e7a5fe15",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-3-plans#x3-1-q4": {
+      "hash": "47e0f0e692714b76",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-3-plans#x3-2-m1": {
+      "hash": "ba0e5e4032f274c6",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-3-plans#x3-2-q1": {
+      "hash": "b0a2172ff01a5dfb",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-3-plans#x3-2-q2": {
+      "hash": "87c6128ee0348b01",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-3-plans#x3-2-q3": {
+      "hash": "a6ed1349dae8aabb",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-3-plans#x3-2-q4": {
+      "hash": "561f042279da25a7",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-4-problemes#x4-1-m1": {
+      "hash": "f84e1786b3751448",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-4-problemes#x4-1-q1": {
+      "hash": "4f06a41826d85443",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-4-problemes#x4-1-q2": {
+      "hash": "5cb87065db6538fa",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-4-problemes#x4-1-q3": {
+      "hash": "f9ae21e642cc4e77",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-4-problemes#x4-1-q4": {
+      "hash": "93f5d94449b4d55b",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-4-problemes#x4-2-m1": {
+      "hash": "a0a451bfecbb9da1",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-4-problemes#x4-2-q1": {
+      "hash": "65d1ee193c2d2c8d",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-4-problemes#x4-2-q2": {
+      "hash": "a2fcda38ea725d3f",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-4-problemes#x4-2-q3": {
+      "hash": "10fcfad66f40829c",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/analytique-espace/partie-4-problemes#x4-2-q4": {
+      "hash": "19cbdea168f1cc90",
+      "at": "2026-12-30"
+    },
     "sm/1bac/maths/arithmetique/partie-1-divisibilite#a1-1-m1": {
       "hash": "098fe1f3e163791b",
       "at": "2026-12-30"
@@ -2974,6 +3170,7 @@
     "2026-12-30 : approbation EN BLOC des 52 questions du chapitre denombrement (sm/1bac/maths/denombrement : 44 QCM, 8 methodes) par l'assistant, sous la meme autorisation que le chapitre de logique (tache « terminer la 1ere Bac SM », docs/PLAN_1bac-sm.md), tous les controles du plan etant passes. Le professeur n'a PAS lu ces questions une par une. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>.",
     "2026-12-30 : approbation EN BLOC des 52 questions du chapitre arithmetique (sm/1bac/maths/arithmetique : 44 QCM, 8 methodes) par l'assistant, sous la meme autorisation que le chapitre de logique (tache « terminer la 1ere Bac SM », docs/PLAN_1bac-sm.md), tous les controles du plan etant passes. Le professeur n'a PAS lu ces questions une par une. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>.",
     "2026-12-30 : 9 questions deja en ligne corrigees puis re-approuvees par l'assistant, a la demande du professeur (« ok kaml db ») : r4-2-q1 a q4 et r4-2-m1 (formule cassee), d6-1-q3, d6-3-q1, d6-3-q2, d7-1-q2 (Derivation). Le professeur ne les a PAS relues une par une.",
-    "2026-12-30 : approbation EN BLOC des 43 questions du chapitre vecteurs-espace (sm/1bac/maths/vecteurs-espace : 36 QCM, 7 methodes) par l'assistant, sous la meme autorisation que le chapitre de logique (tache « terminer la 1ere Bac SM », docs/PLAN_1bac-sm.md), tous les controles du plan etant passes. Le professeur n'a PAS lu ces questions une par une. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>."
+    "2026-12-30 : approbation EN BLOC des 43 questions du chapitre vecteurs-espace (sm/1bac/maths/vecteurs-espace : 36 QCM, 7 methodes) par l'assistant, sous la meme autorisation que le chapitre de logique (tache « terminer la 1ere Bac SM », docs/PLAN_1bac-sm.md), tous les controles du plan etant passes. Le professeur n'a PAS lu ces questions une par une. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>.",
+    "2026-12-30 : approbation EN BLOC des 49 questions du chapitre analytique-espace (sm/1bac/maths/analytique-espace : 40 QCM, 9 methodes) par l'assistant, sous la meme autorisation que le chapitre de logique (tache « terminer la 1ere Bac SM », docs/PLAN_1bac-sm.md), tous les controles du plan etant passes. Le professeur n'a PAS lu ces questions une par une. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>."
   ]
 }

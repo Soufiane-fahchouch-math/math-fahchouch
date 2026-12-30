@@ -1,0 +1,538 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-4-problemes",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "analytique-espace",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 4,
+  "title": "Positions de deux plans et problèmes",
+  "summary": "Tu sais étudier la position relative de deux plans, trouver leur droite commune et résoudre des problèmes avec un repère bien choisi.",
+  "capacites": [
+    "1bac.analytique-espace.c1",
+    "1bac.analytique-espace.c2"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "x4-1",
+      "number": 1,
+      "title": "Positions relatives de deux plans",
+      "exercises": [
+        {
+          "id": "x4-1-q1",
+          "capacites": [
+            "1bac.analytique-espace.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Les plans $2x-y+3z-1=0$ et $-4x+2y-6z+5=0$ sont :",
+          "options": [
+            {
+              "id": "a",
+              "text": "strictement parallèles"
+            },
+            {
+              "id": "b",
+              "text": "confondus"
+            },
+            {
+              "id": "c",
+              "text": "sécants suivant une droite"
+            },
+            {
+              "id": "d",
+              "text": "sécants en un point"
+            },
+            {
+              "id": "e",
+              "text": "sans point commun, mais non parallèles"
+            },
+            {
+              "id": "f",
+              "text": "confondus, car les coefficients sont proportionnels"
+            }
+          ],
+          "answer": "a",
+          "hint": "Compare $(2;-1;3)$ et $(-4;2;-6)$, puis les constantes.",
+          "correction": [
+            "On a : $(-4;2;-6)=-2(2;-1;3)$, alors les plans sont parallèles.",
+            "On multiplie la première équation par $-2$ : $-4x+2y-6z+2=0$.",
+            "Or : $2\\neq5$.",
+            "Donc : $\\boxed{\\text{ils sont strictement parallèles}}$"
+          ],
+          "misconceptions": {
+            "b": "On multiplie la première équation par $-2$ : la constante devient $2$, et non $5$.",
+            "c": "Les coefficients $(2;-1;3)$ et $(-4;2;-6)$ sont proportionnels.",
+            "d": "Deux plans ne se coupent jamais en un seul point.",
+            "e": "Dans l'espace, deux plans sans point commun sont parallèles.",
+            "f": "Il faut aussi que les constantes soient dans la même proportion."
+          },
+          "verify": "-2*(-1) != 5 and -2*3 == -6",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "x4-1-q2",
+          "capacites": [
+            "1bac.analytique-espace.c1",
+            "1bac.analytique-espace.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Une équation du plan passant par $A(1;-2;1)$ et parallèle au plan $3x+y-2z+4=0$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3x+y-2z+1=0$"
+            },
+            {
+              "id": "b",
+              "text": "$3x+y-2z+4=0$"
+            },
+            {
+              "id": "c",
+              "text": "$3x+y-2z-1=0$"
+            },
+            {
+              "id": "d",
+              "text": "$x-2y+z-6=0$"
+            },
+            {
+              "id": "e",
+              "text": "$3x-y-2z-3=0$"
+            },
+            {
+              "id": "f",
+              "text": "$3x+y-2z=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Garde les mêmes coefficients et cherche la constante $d$.",
+          "correction": [
+            "Le plan a une équation de la forme $3x+y-2z+d=0$.",
+            "$A$ est dans ce plan : $3-2-2+d=0$, alors $d=1$.",
+            "Donc : $\\boxed{3x+y-2z+1=0}$"
+          ],
+          "misconceptions": {
+            "b": "C'est le plan donné : $A$ n'y est pas, car $3-2-2+4=3$.",
+            "c": "$3-2-2=-1$, alors la constante est $+1$.",
+            "d": "On a pris les coordonnées de $A$ comme coefficients.",
+            "e": "Ce plan passe par $A$, mais il n'est pas parallèle : le coefficient de $y$ a changé.",
+            "f": "Ce plan passe par $O$, pas par $A$."
+          },
+          "verify": "3-2-2+1 == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "x4-1-q3",
+          "capacites": [
+            "1bac.analytique-espace.c2"
+          ],
+          "difficulty": "medium",
+          "question": "L'intersection des plans $x+y+z-3=0$ et $x-y+z-1=0$ est la droite $(t\\in\\mathbb{R})$ :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\begin{cases}x=2-t\\\\y=1\\\\z=t\\end{cases}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\begin{cases}x=2+t\\\\y=1\\\\z=t\\end{cases}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\begin{cases}x=1+t\\\\y=1-t\\\\z=1+t\\end{cases}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\begin{cases}x=2-t\\\\y=-1\\\\z=t\\end{cases}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\begin{cases}x=2-t\\\\y=1+t\\\\z=t\\end{cases}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\begin{cases}x=3-t\\\\y=1\\\\z=t\\end{cases}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Soustrais les deux équations pour trouver $y$.",
+          "correction": [
+            "On soustrait : $2y-2=0$, alors $y=1$.",
+            "La première équation donne : $x+z=2$.",
+            "On pose $z=t$ : $x=2-t$.",
+            "Donc : $\\boxed{\\begin{cases}x=2-t\\\\y=1\\\\z=t\\end{cases}\\ (t\\in\\mathbb{R})}$"
+          ],
+          "misconceptions": {
+            "b": "$x+z=2$ donne $x=2-t$ : attention au signe.",
+            "c": "On a mélangé les coefficients des deux équations.",
+            "d": "On soustrait les équations : $2y-2=0$ donne $y=1$.",
+            "e": "$y$ est constant : $2y-2=0$.",
+            "f": "$x+1+z-3=0$ donne $x+z=2$, et non $3$."
+          },
+          "verify": "2+1-3 == 0 and 2-1-1 == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "x4-1-q4",
+          "capacites": [
+            "1bac.analytique-espace.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $m\\in\\mathbb{R}$. On donne $(P):x+my+2z-1=0$ et $(Q):mx+4y+(m+2)z-2=0$. Les plans $(P)$ et $(Q)$ sont parallèles :",
+          "options": [
+            {
+              "id": "a",
+              "text": "seulement pour $m=2$, et ils sont alors confondus"
+            },
+            {
+              "id": "b",
+              "text": "seulement pour $m=2$, et ils sont alors strictement parallèles"
+            },
+            {
+              "id": "c",
+              "text": "pour $m=2$ et pour $m=-2$"
+            },
+            {
+              "id": "d",
+              "text": "seulement pour $m=-2$"
+            },
+            {
+              "id": "e",
+              "text": "pour aucune valeur de $m$"
+            },
+            {
+              "id": "f",
+              "text": "pour tout $m\\in\\mathbb{R}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Les coefficients de $(Q)$ sont $k$ fois ceux de $(P)$. Quel est ce $k$ ? N'oublie pas les constantes.",
+          "correction": [
+            "Les plans sont parallèles si $(m;4;m+2)=k(1;m;2)$.",
+            "Alors : $k=m$ ; $4=m^{2}$ ; $m+2=2m$.",
+            "La dernière équation donne $m=2$, et $2^{2}=4$. $\\{m=-2$ est refusé : $0\\neq-4\\}$",
+            "Pour $m=2$ : $(P):x+2y+2z-1=0$ et $(Q):2x+4y+4z-2=0$.",
+            "L'équation de $(Q)$ est exactement $2$ fois celle de $(P)$.",
+            "Donc : $\\boxed{m=2\\text{, et les plans sont confondus}}$"
+          ],
+          "misconceptions": {
+            "b": "Pour $m=2$ : $(Q):2x+4y+4z-2=0$. Compare avec $2\\times(P)$, constante comprise.",
+            "c": "Pour $m=-2$ : $(1;-2;2)$ et $(-2;4;0)$ ne sont pas proportionnels.",
+            "d": "Pour $m=-2$ : $(1;-2;2)$ et $(-2;4;0)$ ne sont pas proportionnels.",
+            "e": "Pour $m=2$ : $(1;2;2)$ et $(2;4;4)$ sont proportionnels.",
+            "f": "Pour $m=0$ : $(1;0;2)$ et $(0;4;2)$ ne sont pas proportionnels."
+          },
+          "verify": "[k for k in range(-20,20) if k*k==4 and k+2==2*k] == [2]",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "x4-1-m1",
+          "capacites": [
+            "1bac.analytique-espace.c1",
+            "1bac.analytique-espace.c2"
+          ],
+          "title": "Méthode : la droite d'intersection de deux plans",
+          "statement": "On donne $(P):x-y+2z-3=0$ et $(Q):2x+y+z-3=0$. 1) Montrer que $(P)$ et $(Q)$ sont sécants. 2) Donner une représentation paramétrique de leur droite commune $(D)$. 3) Déterminer une équation du plan $(R)$ qui contient $(D)$ et le point $A(1;1;1)$. 4) Montrer que $(D)$ est strictement parallèle au plan $(S):x+3y-2z+5=0$.",
+          "method": [
+            "Les plans sont sécants si leurs coefficients ne sont pas proportionnels.",
+            "On élimine une inconnue, puis on prend une autre inconnue comme paramètre.",
+            "Un plan qui contient $(D)$ et $A$ est dirigé par $\\vec{u}$ et $\\overrightarrow{AB}$, avec $B\\in(D)$."
+          ],
+          "correction": [
+            "1) $\\begin{vmatrix}1&2\\\\-1&1\\end{vmatrix}=3\\neq0$. Donc : $\\boxed{(P)\\text{ et }(Q)\\text{ sont sécants suivant une droite}}$",
+            "2) On additionne : $3x+3z-6=0$, alors $x=2-z$. On pose $z=t$ : $y=x+2z-3=-1+t$.",
+            "Donc : $\\boxed{(D):\\begin{cases}x=2-t\\\\y=-1+t\\\\z=t\\end{cases}\\ (t\\in\\mathbb{R})}$",
+            "3) $(D)$ passe par $B(2;-1;0)$ et est dirigée par $\\vec{u}(-1;1;1)$. On a : $\\overrightarrow{AB}(1;-2;-1)$.",
+            "$\\begin{vmatrix}x-1&-1&1\\\\y-1&1&-2\\\\z-1&1&-1\\end{vmatrix}=0$",
+            "$\\iff1(x-1)-0(y-1)+1(z-1)=0$",
+            "Donc : $\\boxed{(R):x+z-2=0}$",
+            "4) $\\vec{u}$ : $-1+3-2=0$, alors $(D)\\parallel(S)$. $B$ : $2-3-0+5=4\\neq0$. Donc : $\\boxed{\\text{elle est strictement parallèle à }(S)}$"
+          ],
+          "verify": "-1+3-2 == 0 and 2-3+5 == 4 and 1+1-2 == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "x4-2",
+      "number": 2,
+      "title": "Problèmes de géométrie analytique",
+      "exercises": [
+        {
+          "id": "x4-2-q1",
+          "capacites": [
+            "1bac.analytique-espace.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Le plan passant par $A(4;-1;3)$ et parallèle au plan $(Oxy)$ a pour équation :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$z-3=0$"
+            },
+            {
+              "id": "b",
+              "text": "$x-4=0$"
+            },
+            {
+              "id": "c",
+              "text": "$y+1=0$"
+            },
+            {
+              "id": "d",
+              "text": "$x+y-3=0$"
+            },
+            {
+              "id": "e",
+              "text": "$z+3=0$"
+            },
+            {
+              "id": "f",
+              "text": "$4x-y+3z=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Tous les points de ce plan ont la même cote.",
+          "correction": [
+            "$(Oxy)$ a pour équation $z=0$.",
+            "Un plan parallèle a une équation de la forme $z=c$, et la cote de $A$ est $3$.",
+            "Donc : $\\boxed{z-3=0}$"
+          ],
+          "misconceptions": {
+            "b": "C'est le plan passant par $A$ et parallèle à $(Oyz)$.",
+            "c": "C'est le plan passant par $A$ et parallèle à $(Oxz)$.",
+            "d": "Ce plan passe par $A$, mais il est parallèle à l'axe des cotes.",
+            "e": "La cote de $A$ est $3$, et non $-3$.",
+            "f": "On a pris les coordonnées de $A$ comme coefficients."
+          },
+          "verify": "3-3 == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "x4-2-q2",
+          "capacites": [
+            "1bac.analytique-espace.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Le plan passant par $A(2;0;0)$, $B(0;3;0)$ et $C(0;0;-1)$ a pour équation :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3x+2y-6z-6=0$"
+            },
+            {
+              "id": "b",
+              "text": "$2x+3y-z-1=0$"
+            },
+            {
+              "id": "c",
+              "text": "$3x+2y+6z-6=0$"
+            },
+            {
+              "id": "d",
+              "text": "$3x+2y-6z+6=0$"
+            },
+            {
+              "id": "e",
+              "text": "$2x+3y-z=0$"
+            },
+            {
+              "id": "f",
+              "text": "$2x+3y-6z-6=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche $ax+by+cz-6=0$ et remplace les trois points.",
+          "correction": [
+            "On cherche une équation $ax+by+cz-6=0$.",
+            "$A$ : $2a-6=0$, alors $a=3$.",
+            "$B$ : $3b-6=0$, alors $b=2$.",
+            "$C$ : $-c-6=0$, alors $c=-6$.",
+            "Donc : $\\boxed{3x+2y-6z-6=0}$"
+          ],
+          "misconceptions": {
+            "b": "On n'écrit pas les coordonnées comme coefficients : avec $A$, on trouve $4-1=3$.",
+            "c": "Avec $C$ : $-6-6=-12$. Le signe du terme en $z$ est faux.",
+            "d": "Avec $A$ : $6+6=12$. Le signe de la constante est faux.",
+            "e": "Ce plan passe par $O$, pas par $A$.",
+            "f": "Avec $A$ : $4-6=-2$. Les coefficients de $x$ et $y$ sont échangés."
+          },
+          "verify": "3*2-6 == 0 and 2*3-6 == 0 and 6-6 == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "x4-2-q3",
+          "capacites": [
+            "1bac.analytique-espace.c1",
+            "1bac.analytique-espace.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Le projeté du point $A(1;2;3)$ sur le plan $x+y+2z-7=0$, parallèlement à la droite dirigée par $\\vec{u}(1;0;-1)$, est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(3;2;1)$"
+            },
+            {
+              "id": "b",
+              "text": "$(1;2;2)$"
+            },
+            {
+              "id": "c",
+              "text": "$(-1;2;5)$"
+            },
+            {
+              "id": "d",
+              "text": "$(3;2;5)$"
+            },
+            {
+              "id": "e",
+              "text": "$(1;2;3)$"
+            },
+            {
+              "id": "f",
+              "text": "$(2;0;-2)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Coupe le plan avec la droite passant par $A$ et dirigée par $\\vec{u}$.",
+          "correction": [
+            "La droite passant par $A$ et dirigée par $\\vec{u}$ : $\\begin{cases}x=1+t\\\\y=2\\\\z=3-t\\end{cases}$",
+            "On remplace : $(1+t)+2+2(3-t)-7=0$.",
+            "Alors : $2-t=0$, c'est-à-dire $t=2$.",
+            "Donc : $\\boxed{(3;2;1)}$"
+          ],
+          "misconceptions": {
+            "b": "Ce point est dans le plan, mais $(0;0;-1)$ n'est pas colinéaire à $\\vec{u}$.",
+            "c": "C'est le point pour $t=-2$ : l'équation est $2-t=0$.",
+            "d": "$z=3-t=1$ : attention au signe.",
+            "e": "$A$ n'est pas dans le plan : $1+2+6-7=2$.",
+            "f": "Ce sont les coordonnées de $2\\vec{u}$ : il faut encore ajouter celles de $A$."
+          },
+          "verify": "3+2+2-7 == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "x4-2-q4",
+          "capacites": [
+            "1bac.analytique-espace.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Pour $m\\in\\mathbb{R}$, on considère le plan $(P_m):(1+m)x+y+(m-1)z-1-2m=0$. Tous les plans $(P_m)$ contiennent la droite $(t\\in\\mathbb{R})$ :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\begin{cases}x=2-t\\\\y=-1+2t\\\\z=t\\end{cases}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\begin{cases}x=2-t\\\\y=1-2t\\\\z=t\\end{cases}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\begin{cases}x=2+t\\\\y=-1+2t\\\\z=t\\end{cases}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\begin{cases}x=1+t\\\\y=1\\\\z=-1+t\\end{cases}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\begin{cases}x=2-t\\\\y=-1\\\\z=t\\end{cases}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\begin{cases}x=1-t\\\\y=2t\\\\z=t\\end{cases}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Range l'équation sous la forme $(\\dots)+m(\\dots)=0$.",
+          "correction": [
+            "On a : $(1+m)x+y+(m-1)z-1-2m$",
+            "$=(x+y-z-1)+m(x+z-2)$.",
+            "C'est nul pour TOUT $m\\in\\mathbb{R}$ si et seulement si :",
+            "$x+y-z-1=0$ et $x+z-2=0$.",
+            "On pose $z=t$ : $x=2-t$ et $y=1+z-x=-1+2t$.",
+            "Ces deux plans ne sont pas parallèles : leur intersection est une droite.",
+            "Donc : $\\boxed{\\begin{cases}x=2-t\\\\y=-1+2t\\\\z=t\\end{cases}}$"
+          ],
+          "misconceptions": {
+            "b": "Vérifie avec $m=0$ : $x+y-z-1=0$ donne $y=1+z-x=-1+2t$.",
+            "c": "$x+z-2=0$ donne $x=2-t$.",
+            "d": "On a pris les coefficients de $x$, $y$ et $z$ comme coordonnées.",
+            "e": "$y$ dépend de $t$ : $y=1+z-x$.",
+            "f": "Cette droite est dans $(P_0)$, mais pas dans tous les plans : elle ne vérifie pas $x+z=2$."
+          },
+          "verify": "expand((1+x)*(2-y)+(-1+2*y)+(x-1)*y-1-2*x) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "x4-2-m1",
+          "capacites": [
+            "1bac.analytique-espace.c1",
+            "1bac.analytique-espace.c2"
+          ],
+          "title": "Méthode : résoudre un problème de géométrie avec un repère",
+          "statement": "$SABCD$ est une pyramide de sommet $S$ dont la base $ABCD$ est un parallélogramme. $I$ est le milieu de $[SC]$. L'espace est rapporté au repère $(A;\\overrightarrow{AB};\\overrightarrow{AD};\\overrightarrow{AS})$. 1) Donner les coordonnées de $B$, $C$, $D$, $S$ et $I$. 2) Montrer que $y-z=0$ est une équation du plan $(ABI)$. 3) Déterminer le point $J$, intersection de la droite $(SD)$ et du plan $(ABI)$. Que représente $J$ pour $[SD]$ ? 4) Montrer que $\\overrightarrow{JI}=\\dfrac12\\overrightarrow{AB}$ et en déduire la nature du quadrilatère $ABIJ$.",
+          "method": [
+            "On choisit un repère dont les vecteurs sont des arêtes de la figure.",
+            "On traduit chaque question avec des coordonnées.",
+            "On revient à la géométrie pour conclure."
+          ],
+          "correction": [
+            "1) $B(1;0;0)$, $C(1;1;0)$, $D(0;1;0)$, $S(0;0;1)$. Donc : $\\boxed{I\\left(\\frac12;\\frac12;\\frac12\\right)}$",
+            "2) $A$ : $0-0=0$ ; $B$ : $0-0=0$ ; $I$ : $\\dfrac12-\\dfrac12=0$, et $A$, $B$, $I$ ne sont pas alignés. Donc : $\\boxed{(ABI):y-z=0}$",
+            "3) $\\overrightarrow{SD}(0;1;-1)$, alors $(SD):\\begin{cases}x=0\\\\y=t\\\\z=1-t\\end{cases}$",
+            "$t-(1-t)=0$ donne $t=\\dfrac12$. Donc : $\\boxed{J\\left(0;\\frac12;\\frac12\\right)\\text{, le milieu de }[SD]}$",
+            "4) On a : $\\overrightarrow{JI}\\left(\\frac12;0;0\\right)$ et $\\overrightarrow{AB}(1;0;0)$. Donc : $\\boxed{\\overrightarrow{JI}=\\dfrac12\\overrightarrow{AB}}$",
+            "$(JI)\\parallel(AB)$ et $JI\\neq AB$. Donc : $\\boxed{ABIJ\\text{ est un trapèze}}$"
+          ],
+          "verify": "Rational(1,2)-Rational(1,2) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

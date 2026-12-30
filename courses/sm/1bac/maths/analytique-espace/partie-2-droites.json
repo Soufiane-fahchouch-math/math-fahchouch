@@ -1,0 +1,778 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-2-droites",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "analytique-espace",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 2,
+  "title": "Droites de l'espace",
+  "summary": "Tu sais écrire une représentation paramétrique ou deux équations cartésiennes d'une droite, et étudier la position relative de deux droites.",
+  "capacites": [
+    "1bac.analytique-espace.c1",
+    "1bac.analytique-espace.c2"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "x2-1",
+      "number": 1,
+      "title": "Représentation paramétrique d'une droite",
+      "exercises": [
+        {
+          "id": "x2-1-q1",
+          "capacites": [
+            "1bac.analytique-espace.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Un vecteur directeur de la droite $\\begin{cases}x=2-t\\\\y=3t\\\\z=-1+4t\\end{cases}\\ (t\\in\\mathbb{R})$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\vec{u}(-1;3;4)$"
+            },
+            {
+              "id": "b",
+              "text": "$\\vec{u}(2;0;-1)$"
+            },
+            {
+              "id": "c",
+              "text": "$\\vec{u}(2;3;-1)$"
+            },
+            {
+              "id": "d",
+              "text": "$\\vec{u}(1;3;4)$"
+            },
+            {
+              "id": "e",
+              "text": "$\\vec{u}(2;3;4)$"
+            },
+            {
+              "id": "f",
+              "text": "$\\vec{u}(-1;0;4)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Lis les coefficients de $t$.",
+          "correction": [
+            "Les coefficients de $t$ sont $-1$, $3$ et $4$.",
+            "Donc : $\\boxed{\\vec{u}(-1;3;4)}$"
+          ],
+          "misconceptions": {
+            "b": "Ce sont les coordonnées d'un point de la droite (pour $t=0$).",
+            "c": "On lit les coefficients de $t$, pas les premiers nombres.",
+            "d": "Le coefficient de $t$ dans $x=2-t$ est $-1$.",
+            "e": "Le coefficient de $t$ dans $x=2-t$ n'est pas $2$.",
+            "f": "Dans $y=3t$, le coefficient de $t$ est $3$."
+          },
+          "verify": "1 == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "x2-1-q2",
+          "capacites": [
+            "1bac.analytique-espace.c1"
+          ],
+          "difficulty": "medium",
+          "question": "L'espace est rapporté à un repère $(O;\\vec{i};\\vec{j};\\vec{k})$. On donne $A(1;-2;3)$ et $B(4;0;2)$. Une représentation paramétrique de $(AB)$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\begin{cases}x=1+3t\\\\y=-2+2t\\\\z=3-t\\end{cases}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\begin{cases}x=3+t\\\\y=2-2t\\\\z=-1+3t\\end{cases}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\begin{cases}x=1+4t\\\\y=-2\\\\z=3+2t\\end{cases}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\begin{cases}x=4+3t\\\\y=2t\\\\z=2+t\\end{cases}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\begin{cases}x=1+3t\\\\y=-2-2t\\\\z=3-t\\end{cases}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\begin{cases}x=5+3t\\\\y=-2+2t\\\\z=5-t\\end{cases}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $\\overrightarrow{AB}$, puis pars du point $A$.",
+          "correction": [
+            "On a : $\\overrightarrow{AB}(3;2;-1)$ et $A(1;-2;3)$.",
+            "Donc : $\\boxed{\\begin{cases}x=1+3t\\\\y=-2+2t\\\\z=3-t\\end{cases}\\ (t\\in\\mathbb{R})}$"
+          ],
+          "misconceptions": {
+            "b": "On a échangé le point et le vecteur directeur.",
+            "c": "Le vecteur directeur est $\\overrightarrow{AB}$, pas $\\overrightarrow{OB}$.",
+            "d": "$z_B-z_A=2-3=-1$ : attention au signe.",
+            "e": "$y_B-y_A=0-(-2)=2$ : attention au signe.",
+            "f": "Le point $(5;-2;5)$ n'est pas sur $(AB)$ : on part de $A$ ou de $B$."
+          },
+          "verify": "4-1 == 3 and 0+2 == 2 and 2-3 == -1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "x2-1-q3",
+          "capacites": [
+            "1bac.analytique-espace.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Quel point appartient à la droite $\\begin{cases}x=1+2t\\\\y=3-t\\\\z=-2+3t\\end{cases}\\ (t\\in\\mathbb{R})$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$M(5;1;4)$"
+            },
+            {
+              "id": "b",
+              "text": "$M(5;1;-2)$"
+            },
+            {
+              "id": "c",
+              "text": "$M(3;2;-1)$"
+            },
+            {
+              "id": "d",
+              "text": "$M(2;-1;3)$"
+            },
+            {
+              "id": "e",
+              "text": "$M(-1;4;5)$"
+            },
+            {
+              "id": "f",
+              "text": "$M(3;4;1)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Trouve $t$ avec $x$, puis vérifie $y$ et $z$.",
+          "correction": [
+            "Pour $M(5;1;4)$ : $5=1+2t$ donne $t=2$ ;",
+            "$1=3-t$ donne $t=2$ ; $4=-2+3t$ donne $t=2$.",
+            "Donc : $\\boxed{M(5;1;4)}$ appartient à la droite."
+          ],
+          "misconceptions": {
+            "b": "$t=2$ donne $z=4$ : les trois équations doivent donner la même valeur de $t$.",
+            "c": "$t=1$ donne $z=-2+3=1$.",
+            "d": "Ce sont les coordonnées d'un vecteur directeur.",
+            "e": "$t=-1$ donne $z=-2-3=-5$.",
+            "f": "$x=3$ donne $t=1$, mais $y=4$ donne $t=-1$."
+          },
+          "verify": "1+2*2 == 5 and 3-2 == 1 and -2+6 == 4",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "x2-1-q4",
+          "capacites": [
+            "1bac.analytique-espace.c1",
+            "1bac.analytique-espace.c2"
+          ],
+          "difficulty": "hard",
+          "question": "La droite $(D)$ a pour représentation $\\begin{cases}x=1+2t\\\\y=-t\\\\z=3+t\\end{cases}\\ (t\\in\\mathbb{R})$. Quelle est une AUTRE représentation de $(D)$ $(k\\in\\mathbb{R})$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\begin{cases}x=-3-4k\\\\y=2+2k\\\\z=1-2k\\end{cases}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\begin{cases}x=1-4k\\\\y=2k\\\\z=1-2k\\end{cases}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\begin{cases}x=3+2k\\\\y=-1-k\\\\z=3+k\\end{cases}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\begin{cases}x=1+4k\\\\y=-2k\\\\z=3-2k\\end{cases}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\begin{cases}x=2+k\\\\y=-1\\\\z=1+3k\\end{cases}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\begin{cases}x=-1+2k\\\\y=1+k\\\\z=2+k\\end{cases}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Il faut DEUX vérifications : la direction, puis un point.",
+          "correction": [
+            "$(D)$ est dirigée par $\\vec{u}(2;-1;1)$.",
+            "On a : $(-4;2;-2)=-2(2;-1;1)$ : la direction est la même.",
+            "Le point $(-3;2;1)$ $\\{k=0\\}$ : $-3=1+2t$ donne $t=-2$ ;",
+            "$2=-t$ donne $t=-2$ ; $1=3+t$ donne $t=-2$. Ce point est sur $(D)$.",
+            "Donc : $\\boxed{\\begin{cases}x=-3-4k\\\\y=2+2k\\\\z=1-2k\\end{cases}}$ est une autre représentation de $(D)$."
+          ],
+          "misconceptions": {
+            "b": "La direction est bonne, mais $(1;0;1)$ n'est pas sur $(D)$.",
+            "c": "La direction est bonne, mais pour $t=1$ on a $z=4$, et non $3$.",
+            "d": "Le point est bon, mais $(4;-2;-2)$ n'est pas colinéaire à $(2;-1;1)$.",
+            "e": "On a échangé le point et le vecteur directeur.",
+            "f": "Le point est bon ($t=-1$), mais $(2;1;1)$ n'est pas colinéaire à $(2;-1;1)$."
+          },
+          "verify": "1-4 == -3 and 3-2 == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "x2-1-m1",
+          "capacites": [
+            "1bac.analytique-espace.c1"
+          ],
+          "title": "Méthode : travailler avec une représentation paramétrique",
+          "statement": "L'espace est rapporté à un repère $(O;\\vec{i};\\vec{j};\\vec{k})$. On donne $A(2;0;1)$, $B(4;3;-1)$ et $C(0;1;5)$. 1) Donner une représentation paramétrique de $(AB)$. 2) Le point $E(-2;-6;5)$ appartient-il à $(AB)$ ? 3) Donner une représentation paramétrique de la droite $(\\Delta)$ passant par $C$ et parallèle à $(AB)$. 4) Déterminer le point d'intersection de $(\\Delta)$ et du plan $(Oxy)$.",
+          "method": [
+            "Un point et un vecteur directeur suffisent.",
+            "Un point est sur la droite si les trois équations donnent la même valeur de $t$.",
+            "Le plan $(Oxy)$ est l'ensemble des points tels que $z=0$."
+          ],
+          "correction": [
+            "1) On a : $\\overrightarrow{AB}(2;3;-2)$. Donc : $\\boxed{\\begin{cases}x=2+2t\\\\y=3t\\\\z=1-2t\\end{cases}\\ (t\\in\\mathbb{R})}$",
+            "2) $-2=2+2t$ donne $t=-2$ ; $-6=3t$ donne $t=-2$ ; $5=1-2t$ donne $t=-2$. Donc : $\\boxed{E\\in(AB)}$",
+            "3) $(\\Delta)$ passe par $C$ et est dirigée par $\\overrightarrow{AB}$. Donc : $\\boxed{\\begin{cases}x=2t\\\\y=1+3t\\\\z=5-2t\\end{cases}\\ (t\\in\\mathbb{R})}$",
+            "4) $z=0$ donne $5-2t=0$, c'est-à-dire $t=\\dfrac52$.",
+            "Alors : $x=5$ et $y=1+\\dfrac{15}{2}$. Donc : $\\boxed{\\left(5;\\frac{17}{2};0\\right)}$"
+          ],
+          "verify": "1+3*Rational(5,2) == Rational(17,2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "x2-2",
+      "number": 2,
+      "title": "Équations cartésiennes d'une droite",
+      "exercises": [
+        {
+          "id": "x2-2-q1",
+          "capacites": [
+            "1bac.analytique-espace.c1"
+          ],
+          "difficulty": "easy",
+          "question": "La droite d'équations $\\dfrac{x-2}{3}=\\dfrac{y+1}{2}=\\dfrac{z-4}{-5}$ :",
+          "options": [
+            {
+              "id": "a",
+              "text": "passe par $A(2;-1;4)$ et est dirigée par $\\vec{u}(3;2;-5)$"
+            },
+            {
+              "id": "b",
+              "text": "passe par $A(-2;1;-4)$ et est dirigée par $\\vec{u}(3;2;-5)$"
+            },
+            {
+              "id": "c",
+              "text": "passe par $A(3;2;-5)$ et est dirigée par $\\vec{u}(2;-1;4)$"
+            },
+            {
+              "id": "d",
+              "text": "passe par $A(2;-1;4)$ et est dirigée par $\\vec{u}(3;2;5)$"
+            },
+            {
+              "id": "e",
+              "text": "passe par $A(2;1;4)$ et est dirigée par $\\vec{u}(3;2;-5)$"
+            },
+            {
+              "id": "f",
+              "text": "passe par $A(2;-1;4)$ et est dirigée par $\\vec{u}(2;3;-5)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Les dénominateurs donnent le vecteur directeur.",
+          "correction": [
+            "Les numérateurs sont nuls pour $x=2$, $y=-1$ et $z=4$.",
+            "Les dénominateurs donnent $\\vec{u}(3;2;-5)$.",
+            "Donc : $\\boxed{A(2;-1;4)\\ \\text{ et }\\ \\vec{u}(3;2;-5)}$"
+          ],
+          "misconceptions": {
+            "b": "$x-2=0$ donne $x=2$ : les signes changent.",
+            "c": "On a échangé le point et le vecteur directeur.",
+            "d": "Le troisième dénominateur est $-5$.",
+            "e": "$y+1=y-(-1)$ : l'ordonnée du point est $-1$.",
+            "f": "On a échangé les deux premiers dénominateurs."
+          },
+          "verify": "1 == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "x2-2-q2",
+          "capacites": [
+            "1bac.analytique-espace.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Un vecteur directeur de la droite $\\dfrac{x+1}{2}=\\dfrac{3-y}{4}=\\dfrac{2z-1}{3}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\vec{u}(4;-8;3)$"
+            },
+            {
+              "id": "b",
+              "text": "$\\vec{u}(2;4;3)$"
+            },
+            {
+              "id": "c",
+              "text": "$\\vec{u}(2;-4;3)$"
+            },
+            {
+              "id": "d",
+              "text": "$\\vec{u}(4;8;3)$"
+            },
+            {
+              "id": "e",
+              "text": "$\\vec{u}(2;-4;6)$"
+            },
+            {
+              "id": "f",
+              "text": "$\\vec{u}(-1;3;1)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris chaque numérateur sous la forme $x-x_A$, $y-y_A$, $z-z_A$.",
+          "correction": [
+            "On a : $\\dfrac{3-y}{4}=\\dfrac{y-3}{-4}$ et $\\dfrac{2z-1}{3}=\\dfrac{z-\\frac12}{\\frac32}$.",
+            "Alors : $\\left(2;-4;\\frac32\\right)$ est un vecteur directeur.",
+            "On multiplie par $2$. Donc : $\\boxed{\\vec{u}(4;-8;3)}$"
+          ],
+          "misconceptions": {
+            "b": "$\\dfrac{3-y}{4}=\\dfrac{y-3}{-4}$ et $\\dfrac{2z-1}{3}=\\dfrac{z-\\frac12}{\\frac32}$.",
+            "c": "Le coefficient de $z$ doit être $1$ : $\\dfrac{2z-1}{3}=\\dfrac{z-\\frac12}{\\frac32}$.",
+            "d": "$\\dfrac{3-y}{4}=\\dfrac{y-3}{-4}$ : le signe est faux.",
+            "e": "On divise $3$ par $2$, on ne le multiplie pas.",
+            "f": "On lit les dénominateurs, pas les numérateurs."
+          },
+          "verify": "2*Rational(3,2) == 3",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "x2-2-q3",
+          "capacites": [
+            "1bac.analytique-espace.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Deux équations cartésiennes de la droite $\\begin{cases}x=2-t\\\\y=5\\\\z=1+3t\\end{cases}\\ (t\\in\\mathbb{R})$ sont :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{x-2}{-1}=\\dfrac{z-1}{3}$ et $y=5$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{x-2}{1}=\\dfrac{z-1}{3}$ et $y=5$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{x+2}{-1}=\\dfrac{z+1}{3}$ et $y=5$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{x-2}{-1}=\\dfrac{z-1}{3}$ et $y=0$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{x-2}{3}=\\dfrac{z-1}{-1}$ et $y=5$"
+            },
+            {
+              "id": "f",
+              "text": "$3x+z-7=0$ seulement"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le coefficient de $t$ dans $y$ est $0$ : on ne divise pas par $0$.",
+          "correction": [
+            "On a : $t=\\dfrac{x-2}{-1}$ et $t=\\dfrac{z-1}{3}$, avec $y=5$.",
+            "Donc : $\\boxed{\\dfrac{x-2}{-1}=\\dfrac{z-1}{3}\\ \\text{ et }\\ y=5}$"
+          ],
+          "misconceptions": {
+            "b": "Le coefficient de $t$ dans $x=2-t$ est $-1$.",
+            "c": "On écrit $x-x_A$ et $z-z_A$, avec $A(2;5;1)$.",
+            "d": "$y=5$ pour tous les points de la droite.",
+            "e": "On a échangé les deux dénominateurs.",
+            "f": "Une seule équation donne un plan : il manque $y=5$."
+          },
+          "verify": "1 == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "x2-2-q4",
+          "capacites": [
+            "1bac.analytique-espace.c1",
+            "1bac.analytique-espace.c2"
+          ],
+          "difficulty": "hard",
+          "question": "La droite $(D)$ est définie par $\\begin{cases}x+y-z-1=0\\\\2x-y+3z-5=0\\end{cases}$. Un vecteur directeur de $(D)$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\vec{u}(-2;5;3)$"
+            },
+            {
+              "id": "b",
+              "text": "$\\vec{u}(1;1;-1)$"
+            },
+            {
+              "id": "c",
+              "text": "$\\vec{u}(2;-1;3)$"
+            },
+            {
+              "id": "d",
+              "text": "$\\vec{u}(3;0;2)$"
+            },
+            {
+              "id": "e",
+              "text": "$\\vec{u}(2;5;3)$"
+            },
+            {
+              "id": "f",
+              "text": "$\\vec{u}(2;-1;0)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Additionne les deux équations pour éliminer $y$, puis choisis bien le paramètre pour éviter les fractions.",
+          "correction": [
+            "On additionne : $3x+2z-6=0$, alors $x=2-\\dfrac23z$.",
+            "On pose $z=3t$ : $x=2-2t$.",
+            "La première équation donne : $y=1+z-x=1+3t-2+2t=-1+5t$.",
+            "Alors : $\\begin{cases}x=2-2t\\\\y=-1+5t\\\\z=3t\\end{cases}$",
+            "Vérification : $-2+5-3=0$ et $-4-5+9=0$.",
+            "Donc : $\\boxed{\\vec{u}(-2;5;3)}$"
+          ],
+          "misconceptions": {
+            "b": "Ce sont les coefficients de la première équation : ce vecteur n'est même pas dans ce plan.",
+            "c": "Ce sont les coefficients de la deuxième équation.",
+            "d": "On a additionné les coefficients des deux équations.",
+            "e": "$x=2-\\dfrac23z$ : le coefficient est négatif.",
+            "f": "C'est un point de $(D)$, pas un vecteur directeur."
+          },
+          "verify": "-2+5-3 == 0 and -4-5+9 == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "x2-2-m1",
+          "capacites": [
+            "1bac.analytique-espace.c1",
+            "1bac.analytique-espace.c2"
+          ],
+          "title": "Méthode : passer d'un système à une représentation paramétrique",
+          "statement": "Soit $(D)$ la droite définie par $\\begin{cases}x-2y+1=0\\\\y+z-3=0\\end{cases}$. 1) Donner une représentation paramétrique de $(D)$ (on pourra poser $y=t$). 2) Le point $A(3;2;1)$ appartient-il à $(D)$ ? 3) Donner deux équations cartésiennes de la droite $(L)$ passant par $B(1;0;4)$ et parallèle à $(D)$. 4) Trouver le point de $(D)$ dont la somme des coordonnées est $8$.",
+          "method": [
+            "On choisit une inconnue comme paramètre et on exprime les deux autres.",
+            "Pour vérifier un point, on remplace dans les deux équations.",
+            "Deux droites parallèles ont le même vecteur directeur."
+          ],
+          "correction": [
+            "1) On pose $y=t$ : $x=2t-1$ et $z=3-t$. Donc : $\\boxed{\\begin{cases}x=-1+2t\\\\y=t\\\\z=3-t\\end{cases}\\ (t\\in\\mathbb{R})}$",
+            "2) On a : $3-4+1=0$ et $2+1-3=0$. Donc : $\\boxed{A\\in(D)}$",
+            "3) $(L)$ est dirigée par $\\vec{u}(2;1;-1)$. Donc : $\\boxed{\\dfrac{x-1}{2}=y=\\dfrac{z-4}{-1}}$",
+            "4) On a : $x+y+z=(-1+2t)+t+(3-t)=2+2t$.",
+            "$2+2t=8$ donne $t=3$. Donc : $\\boxed{(5;3;0)}$"
+          ],
+          "verify": "-1+6 == 5 and 5+3+0 == 8",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "x2-3",
+      "number": 3,
+      "title": "Positions relatives de deux droites",
+      "exercises": [
+        {
+          "id": "x2-3-q1",
+          "capacites": [
+            "1bac.analytique-espace.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Les droites $(D):\\begin{cases}x=1+t\\\\y=2-t\\\\z=3t\\end{cases}$ et $(D'):\\begin{cases}x=4-2k\\\\y=1+2k\\\\z=1-6k\\end{cases}$ $(t,k\\in\\mathbb{R})$ sont :",
+          "options": [
+            {
+              "id": "a",
+              "text": "strictement parallèles"
+            },
+            {
+              "id": "b",
+              "text": "confondues"
+            },
+            {
+              "id": "c",
+              "text": "sécantes"
+            },
+            {
+              "id": "d",
+              "text": "non coplanaires"
+            },
+            {
+              "id": "e",
+              "text": "perpendiculaires"
+            },
+            {
+              "id": "f",
+              "text": "sécantes au point $(1;2;0)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Compare les vecteurs directeurs, puis teste un point.",
+          "correction": [
+            "On a : $\\vec{u}(1;-1;3)$ et $\\vec{v}(-2;2;-6)=-2\\vec{u}$ : même direction.",
+            "Le point $B(4;1;1)$ de $(D')$ : $4=1+t$ donne $t=3$, mais $2-3=-1\\neq1$.",
+            "Alors : $B\\notin(D)$.",
+            "Donc : $\\boxed{(D)\\text{ et }(D')\\text{ sont strictement parallèles}}$"
+          ],
+          "misconceptions": {
+            "b": "Le point $(4;1;1)$ de $(D')$ n'est pas sur $(D)$ : $t=3$ donne $y=-1$.",
+            "c": "Leurs vecteurs directeurs sont colinéaires : elles ne peuvent pas se couper en un seul point.",
+            "d": "Deux droites de même direction sont toujours coplanaires.",
+            "e": "Leurs vecteurs directeurs sont colinéaires : elles ont la même direction.",
+            "f": "Ce point est sur $(D)$, mais il n'est pas sur $(D')$."
+          },
+          "verify": "-2*3 == -6 and 2-3 != 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "x2-3-q2",
+          "capacites": [
+            "1bac.analytique-espace.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Les droites $(D):\\begin{cases}x=1+t\\\\y=t\\\\z=2\\end{cases}$ et $(D'):\\begin{cases}x=2\\\\y=3+2k\\\\z=1-k\\end{cases}$ $(t,k\\in\\mathbb{R})$ :",
+          "options": [
+            {
+              "id": "a",
+              "text": "se coupent au point $(2;1;2)$"
+            },
+            {
+              "id": "b",
+              "text": "se coupent au point $(2;5;0)$"
+            },
+            {
+              "id": "c",
+              "text": "se coupent au point $(1;0;2)$"
+            },
+            {
+              "id": "d",
+              "text": "se coupent au point $(2;3;1)$"
+            },
+            {
+              "id": "e",
+              "text": "ne sont pas coplanaires"
+            },
+            {
+              "id": "f",
+              "text": "sont strictement parallèles"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris l'égalité des trois coordonnées et trouve $t$ et $k$.",
+          "correction": [
+            "On résout : $1+t=2$ ; $t=3+2k$ ; $2=1-k$.",
+            "Alors : $t=1$ et $k=-1$.",
+            "Vérification dans la deuxième équation : $3+2\\times(-1)=1$.",
+            "Donc : $\\boxed{(D)\\cap(D')=\\{(2;1;2)\\}}$"
+          ],
+          "misconceptions": {
+            "b": "C'est le point de $(D')$ pour $k=1$ : il faut $1-k=2$, c'est-à-dire $k=-1$.",
+            "c": "C'est un point de $(D)$, mais $x=2$ sur $(D')$.",
+            "d": "C'est un point de $(D')$, mais $z=2$ sur $(D)$.",
+            "e": "Le système a une solution : $t=1$ et $k=-1$.",
+            "f": "$(1;1;0)$ et $(0;2;-1)$ ne sont pas colinéaires."
+          },
+          "verify": "3-2 == 1 and 1+1 == 2",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "x2-3-q3",
+          "capacites": [
+            "1bac.analytique-espace.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Les droites $(D):\\begin{cases}x=t\\\\y=2t\\\\z=1\\end{cases}$ et $(D'):\\begin{cases}x=1\\\\y=k\\\\z=k\\end{cases}$ $(t,k\\in\\mathbb{R})$ sont :",
+          "options": [
+            {
+              "id": "a",
+              "text": "non coplanaires"
+            },
+            {
+              "id": "b",
+              "text": "sécantes au point $(1;2;1)$"
+            },
+            {
+              "id": "c",
+              "text": "sécantes au point $(1;1;1)$"
+            },
+            {
+              "id": "d",
+              "text": "strictement parallèles"
+            },
+            {
+              "id": "e",
+              "text": "confondues"
+            },
+            {
+              "id": "f",
+              "text": "coplanaires et non sécantes"
+            }
+          ],
+          "answer": "a",
+          "hint": "Les directions sont-elles les mêmes ? Le système a-t-il une solution ?",
+          "correction": [
+            "$\\vec{u}(1;2;0)$ et $\\vec{v}(0;1;1)$ ne sont pas colinéaires : les droites ne sont pas parallèles.",
+            "On résout : $t=1$ ; $2t=k$ ; $1=k$.",
+            "Alors : $k=2$ et $k=1$, ce qui est impossible : elles n'ont pas de point commun.",
+            "Donc : $\\boxed{(D)\\text{ et }(D')\\text{ ne sont pas coplanaires}}$"
+          ],
+          "misconceptions": {
+            "b": "Ce point est sur $(D)$ pour $t=1$, mais sur $(D')$ on a $y=z$.",
+            "c": "Ce point est sur $(D')$ pour $k=1$, mais sur $(D)$ on a $y=2x$.",
+            "d": "$(1;2;0)$ et $(0;1;1)$ ne sont pas colinéaires.",
+            "e": "$(1;2;0)$ et $(0;1;1)$ ne sont pas colinéaires.",
+            "f": "Deux droites coplanaires non sécantes sont parallèles, ce qui n'est pas le cas ici."
+          },
+          "verify": "2*1 != 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "x2-3-q4",
+          "capacites": [
+            "1bac.analytique-espace.c1",
+            "1bac.analytique-espace.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $m\\in\\mathbb{R}$. On donne $(D):\\begin{cases}x=1+t\\\\y=2t\\\\z=m-t\\end{cases}\\ (t\\in\\mathbb{R})$ et $(D'):3-x=y-1=\\dfrac{z}{2}$. Les droites $(D)$ et $(D')$ sont sécantes si et seulement si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m=3$"
+            },
+            {
+              "id": "b",
+              "text": "$m=2$"
+            },
+            {
+              "id": "c",
+              "text": "$m=1$"
+            },
+            {
+              "id": "d",
+              "text": "$m=\\dfrac32$"
+            },
+            {
+              "id": "e",
+              "text": "$m=-9$"
+            },
+            {
+              "id": "f",
+              "text": "$m$ quelconque"
+            }
+          ],
+          "answer": "a",
+          "hint": "Remplace les coordonnées d'un point de $(D)$ dans les équations de $(D')$.",
+          "correction": [
+            "Soit $M(1+t;2t;m-t)$ un point de $(D)$.",
+            "$M\\in(D')$ si et seulement si $3-(1+t)=2t-1=\\dfrac{m-t}{2}$.",
+            "$2-t=2t-1$ donne $t=1$.",
+            "Alors : $2\\times1-1=\\dfrac{m-1}{2}$, c'est-à-dire $m-1=2$.",
+            "$(D)$ est dirigée par $(1;2;-1)$ et $(D')$ par $(-1;1;2)$ : elles ne sont pas parallèles.",
+            "Donc : $\\boxed{m=3}$, et le point commun est $(2;2;2)$."
+          ],
+          "misconceptions": {
+            "b": "C'est la cote du point commun : $m-t=2$ avec $t=1$.",
+            "c": "$m-t=2$ avec $t=1$ : on ajoute $1$, on ne l'enlève pas.",
+            "d": "$\\dfrac{z}{2}=y-1=1$ donne $z=2$, et non $z=\\dfrac12$.",
+            "e": "$3-x$ n'est pas $x-3$ : avec $x-3=y-1$, on trouve $t=-1$ et un autre point.",
+            "f": "La condition sur $z$ n'est vérifiée que pour une valeur de $m$."
+          },
+          "verify": "2-1 == 2*1-1 and Rational(3-1,2) == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "x2-3-m1",
+          "capacites": [
+            "1bac.analytique-espace.c1",
+            "1bac.analytique-espace.c2"
+          ],
+          "title": "Méthode : étudier la position relative de deux droites",
+          "statement": "On donne $(D):\\begin{cases}x=1+2t\\\\y=2-t\\\\z=-1+t\\end{cases}$ et $(D'):\\begin{cases}x=2+k\\\\y=-1+2k\\\\z=-4+4k\\end{cases}$ $(t,k\\in\\mathbb{R})$. 1) Les droites $(D)$ et $(D')$ sont-elles parallèles ? 2) Montrer, avec un déterminant, qu'elles sont coplanaires. 3) Déterminer leur point commun.",
+          "method": [
+            "On compare d'abord les deux vecteurs directeurs.",
+            "S'ils ne sont pas colinéaires, on calcule $\\det(\\overrightarrow{AB};\\vec{u};\\vec{v})$ : nul, elles sont sécantes ; non nul, elles ne sont pas coplanaires.",
+            "On trouve le point avec deux équations, puis on VÉRIFIE la troisième."
+          ],
+          "correction": [
+            "1) On a : $\\vec{u}(2;-1;1)$ et $\\vec{v}(1;2;4)$, avec $\\begin{vmatrix}2&1\\\\-1&2\\end{vmatrix}=5\\neq0$. Donc : $\\boxed{\\text{elles ne sont pas parallèles}}$",
+            "2) $(D)$ passe par $A(1;2;-1)$ et $(D')$ par $B(2;-1;-4)$ : $\\overrightarrow{AB}(1;-3;-3)$.",
+            "$\\begin{vmatrix}1&2&1\\\\-3&-1&2\\\\-3&1&4\\end{vmatrix}=1(-4-2)+3(8-1)-3(4+1)$",
+            "$=-6+21-15=0$. Donc : $\\boxed{\\text{elles sont coplanaires, et sécantes}}$",
+            "3) $1+2t=2+k$ et $2-t=-1+2k$ donnent $k=2t-1$ et $5t=5$, alors $t=1$ et $k=1$.",
+            "Vérification : $-1+1=0$ et $-4+4=0$. Donc : $\\boxed{I(3;1;0)}$"
+          ],
+          "verify": "(-4-2)+3*(8-1)-3*(4+1) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

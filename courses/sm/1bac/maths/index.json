@@ -832,12 +832,48 @@
       "number": 16,
       "mode": "entrainement",
       "semestre": "s2",
-      "locked": true,
       "title": {
         "fr": "Analytique de l'espace",
         "en": "Analytic geometry in space"
       },
-      "lessons": []
+      "lessons": [
+        {
+          "id": "partie-1-coordonnees",
+          "number": 1,
+          "title": {
+            "fr": "Coordonnées, colinéarité et déterminant",
+            "en": "Coordinates, collinearity and determinant"
+          },
+          "file": "analytique-espace/partie-1-coordonnees.json"
+        },
+        {
+          "id": "partie-2-droites",
+          "number": 2,
+          "title": {
+            "fr": "Droites de l'espace",
+            "en": "Lines in space"
+          },
+          "file": "analytique-espace/partie-2-droites.json"
+        },
+        {
+          "id": "partie-3-plans",
+          "number": 3,
+          "title": {
+            "fr": "Plans de l'espace",
+            "en": "Planes in space"
+          },
+          "file": "analytique-espace/partie-3-plans.json"
+        },
+        {
+          "id": "partie-4-problemes",
+          "number": 4,
+          "title": {
+            "fr": "Positions de deux plans et problèmes",
+            "en": "Two planes and problems"
+          },
+          "file": "analytique-espace/partie-4-problemes.json"
+        }
+      ]
     },
     {
       "id": "produit-scalaire-espace",

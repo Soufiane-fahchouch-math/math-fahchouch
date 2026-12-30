@@ -17,6 +17,7 @@ Toutes les modifications notables du projet. Format : date — résumé.
 - **Nouveau chapitre en ligne : Dénombrement** (1ère Bac SM) : 4 Parties, 11 sous-parties, 44 QCM et 8 exercices de méthode, nouveaux, d'après le cours Ch13 et les capacités `1bac.denombrement.c1` à `c3`. Même autorisation que Logique (`docs/PLAN_1bac-sm.md`).
 - **Nouveau chapitre en ligne : Arithmétique dans ℤ** (1ère Bac SM) : 4 Parties, 11 sous-parties, 44 QCM et 8 exercices de méthode, nouveaux, d'après le cours Ch14 et les capacités `1bac.arithmetique.c1` à `c3`. Même autorisation que Logique (`docs/PLAN_1bac-sm.md`).
 - **Nouveau chapitre en ligne : Vecteurs de l'espace** (1ère Bac SM) : 4 Parties, 9 sous-parties, 36 QCM et 7 exercices de méthode, nouveaux, d'après le cours Ch15 et les capacités `1bac.vect-espace.c1` à `c4`. Même autorisation que Logique (`docs/PLAN_1bac-sm.md`).
+- **Nouveau chapitre en ligne : Géométrie analytique de l'espace** (1ère Bac SM) : 4 Parties, 10 sous-parties, 40 QCM et 9 exercices de méthode, nouveaux, d'après le cours Ch16 et les capacités `1bac.analytique-espace.c1` à `c2`. Même autorisation que Logique (`docs/PLAN_1bac-sm.md`).
 - **Signaler une erreur, plus visible** : la phrase « Tu penses avoir trouvé une erreur ? Écris-moi par e-mail. » et l'adresse du professeur sont écrites en bas de chaque page, sous chaque question d'entraînement et sous chaque série. L'e-mail envoyé depuis une question porte le chapitre et son identifiant. Service worker `mcf-v26`.
 
 ## 2026-12-19
@@ -422,8 +423,8 @@ eq1$ n'est jamais arithmétique ni géométrique : faux si $b=0$ (géométrique)
 
 ## Where we stopped (2026-12-30)
 
-- **Travail en cours : terminer le contenu 1ère Bac SM.** Plan, ordre officiel et état chapitre par chapitre : `docs/PLAN_1bac-sm.md`. 9 chapitres manquants sur 11 sont en ligne (Logique, Barycentre, Produit scalaire, Trigonométrie, Rotation, Étude de fonctions, Dénombrement, Arithmétique dans ℤ, Vecteurs de l'espace). **Prochain : Géométrie analytique de l'espace (Ch16)**. Ordre des 17 chapitres : celui du manuel du professeur.
-- En ligne : Logique, Barycentre, Produit scalaire, Trigonométrie, Rotation, Étude de fonctions, Dénombrement, Arithmétique dans ℤ, Vecteurs de l'espace, Les ensembles, Les applications, Fonctions numériques, Suites, Dérivation (739 questions). Limites : 80 questions en brouillon, verrouillé.
+- **Travail en cours : terminer le contenu 1ère Bac SM.** Plan, ordre officiel et état chapitre par chapitre : `docs/PLAN_1bac-sm.md`. 10 chapitres manquants sur 11 sont en ligne (Logique, Barycentre, Produit scalaire, Trigonométrie, Rotation, Étude de fonctions, Dénombrement, Arithmétique dans ℤ, Vecteurs de l'espace, Géométrie analytique de l'espace). **Prochain : Produit scalaire dans l'espace (Ch17)**. Ordre des 17 chapitres : celui du manuel du professeur.
+- En ligne : Logique, Barycentre, Produit scalaire, Trigonométrie, Rotation, Étude de fonctions, Dénombrement, Arithmétique dans ℤ, Vecteurs de l'espace, Géométrie analytique de l'espace, Les ensembles, Les applications, Fonctions numériques, Suites, Dérivation (788 questions). Limites : 80 questions en brouillon, verrouillé.
 - Séries d'exercices : une série corrigée (Applications).
 - En attente du professeur : aperçu du design « cahier du prof » (`tools/design-preview.html`, local, non commité).
 

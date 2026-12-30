@@ -1,0 +1,532 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-3-plans",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "analytique-espace",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 3,
+  "title": "Plans de l'espace",
+  "summary": "Tu sais écrire une équation cartésienne d'un plan et étudier la position relative d'une droite et d'un plan.",
+  "capacites": [
+    "1bac.analytique-espace.c1",
+    "1bac.analytique-espace.c2"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "x3-1",
+      "number": 1,
+      "title": "Équation cartésienne d'un plan",
+      "exercises": [
+        {
+          "id": "x3-1-q1",
+          "capacites": [
+            "1bac.analytique-espace.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Quel point appartient au plan d'équation $2x-y+3z-4=0$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$A(1;1;1)$"
+            },
+            {
+              "id": "b",
+              "text": "$A(2;-1;3)$"
+            },
+            {
+              "id": "c",
+              "text": "$A(0;0;0)$"
+            },
+            {
+              "id": "d",
+              "text": "$A(2;1;0)$"
+            },
+            {
+              "id": "e",
+              "text": "$A(1;-1;1)$"
+            },
+            {
+              "id": "f",
+              "text": "$A(0;4;0)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Remplace $x$, $y$ et $z$ dans l'équation.",
+          "correction": [
+            "Pour $A(1;1;1)$ : $2-1+3-4=0$.",
+            "Donc : $\\boxed{A(1;1;1)}$ appartient au plan."
+          ],
+          "misconceptions": {
+            "b": "Ce sont les coefficients de l'équation : $4+1+9-4=10$.",
+            "c": "On trouve $-4$, et non $0$.",
+            "d": "$4-1+0-4=-1$.",
+            "e": "$2+1+3-4=2$ : attention à $-y$.",
+            "f": "$-4-4=-8$ : attention à $-y$."
+          },
+          "verify": "2-1+3-4 == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "x3-1-q2",
+          "capacites": [
+            "1bac.analytique-espace.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Une équation du plan passant par $A(1;0;2)$ et dirigé par $\\vec{u}(1;1;0)$ et $\\vec{v}(0;1;1)$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x-y+z-3=0$"
+            },
+            {
+              "id": "b",
+              "text": "$x+y+z-3=0$"
+            },
+            {
+              "id": "c",
+              "text": "$x-y+z=0$"
+            },
+            {
+              "id": "d",
+              "text": "$x-y+z+3=0$"
+            },
+            {
+              "id": "e",
+              "text": "$x+2y+z-3=0$"
+            },
+            {
+              "id": "f",
+              "text": "$x-y-z+1=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\det(\\overrightarrow{AM};\\vec{u};\\vec{v})=0$",
+          "correction": [
+            "$\\begin{vmatrix}x-1&1&0\\\\y&1&1\\\\z-2&0&1\\end{vmatrix}=0$",
+            "$\\iff(x-1)-y+(z-2)=0$",
+            "Donc : $\\boxed{x-y+z-3=0}$"
+          ],
+          "misconceptions": {
+            "b": "$\\vec{u}$ ne dirige pas ce plan : $1+1+0\\neq0$. Le signe du deuxième terme est $-$.",
+            "c": "Ce plan est parallèle au plan cherché, mais il ne passe pas par $A$ : $1+2=3$.",
+            "d": "Avec $A$ : $1-0+2+3=6$. La constante est $-3$.",
+            "e": "Ce sont les coordonnées de $\\vec{u}+\\vec{v}$, pas les coefficients de l'équation.",
+            "f": "$A$ est dans ce plan et $\\vec{u}$ le dirige, mais pas $\\vec{v}$ : $-1-1\\neq0$."
+          },
+          "verify": "1-0+2-3 == 0 and 1-1 == 0 and -1+1 == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "x3-1-q3",
+          "capacites": [
+            "1bac.analytique-espace.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Quel vecteur est un vecteur directeur du plan $x+2y-3z+1=0$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\vec{u}(1;1;1)$"
+            },
+            {
+              "id": "b",
+              "text": "$\\vec{u}(1;2;-3)$"
+            },
+            {
+              "id": "c",
+              "text": "$\\vec{u}(1;2;1)$"
+            },
+            {
+              "id": "d",
+              "text": "$\\vec{u}(3;0;-1)$"
+            },
+            {
+              "id": "e",
+              "text": "$\\vec{u}(2;1;0)$"
+            },
+            {
+              "id": "f",
+              "text": "$\\vec{u}(-1;0;1)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\vec{u}(\\alpha;\\beta;\\gamma)$ dirige le plan si et seulement si $\\alpha+2\\beta-3\\gamma=0$.",
+          "correction": [
+            "On a : $1+2\\times1-3\\times1=0$.",
+            "Donc : $\\boxed{\\vec{u}(1;1;1)}$ est un vecteur directeur du plan."
+          ],
+          "misconceptions": {
+            "b": "Ce sont les coefficients : $1+4+9=14\\neq0$.",
+            "c": "$1+4-3=2\\neq0$.",
+            "d": "$3+0+3=6\\neq0$ : attention au signe de la dernière coordonnée.",
+            "e": "$2+2=4\\neq0$ : il faudrait $(2;-1;0)$.",
+            "f": "$-1-3=-4\\neq0$."
+          },
+          "verify": "1+2-3 == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "x3-1-q4",
+          "capacites": [
+            "1bac.analytique-espace.c1",
+            "1bac.analytique-espace.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Une équation du plan qui contient le point $A(1;2;-1)$ et la droite $\\begin{cases}x=2+t\\\\y=t\\\\z=1-t\\end{cases}\\ (t\\in\\mathbb{R})$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$y+z-1=0$"
+            },
+            {
+              "id": "b",
+              "text": "$x+y-z-4=0$"
+            },
+            {
+              "id": "c",
+              "text": "$x+y+z-2=0$"
+            },
+            {
+              "id": "d",
+              "text": "$y-z-3=0$"
+            },
+            {
+              "id": "e",
+              "text": "$x-2y+2z+5=0$"
+            },
+            {
+              "id": "f",
+              "text": "$y+z+1=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Prends un point $B$ de la droite : le plan est dirigé par $\\vec{u}$ et $\\overrightarrow{AB}$. Un coefficient peut être nul !",
+          "correction": [
+            "La droite passe par $B(2;0;1)$ et est dirigée par $\\vec{u}(1;1;-1)$.",
+            "On a : $\\overrightarrow{AB}(1;-2;2)$, qui n'est pas colinéaire à $\\vec{u}$.",
+            "$\\begin{vmatrix}x-1&1&1\\\\y-2&1&-2\\\\z+1&-1&2\\end{vmatrix}=0$",
+            "$\\iff0(x-1)-3(y-2)-3(z+1)=0$",
+            "$\\iff y+z-1=0$",
+            "Vérification : $A$ : $2-1-1=0$ ; $B$ : $0+1-1=0$ ; $\\vec{u}$ : $1-1=0$.",
+            "Donc : $\\boxed{y+z-1=0}$"
+          ],
+          "misconceptions": {
+            "b": "On a pris le vecteur directeur $\\vec{u}(1;1;-1)$ comme coefficients : $1+1+1\\neq0$.",
+            "c": "$A$ est dans ce plan, mais pas le point $(2;0;1)$ de la droite.",
+            "d": "$A$ est dans ce plan, mais $\\vec{u}(1;1;-1)$ ne le dirige pas.",
+            "e": "On a pris les coordonnées de $\\overrightarrow{AB}$ comme coefficients.",
+            "f": "Avec $A$ : $2-1+1=2$. La constante est $-1$."
+          },
+          "verify": "2-1-1 == 0 and 0+1-1 == 0 and 1-1 == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "x3-1-m1",
+          "capacites": [
+            "1bac.analytique-espace.c1"
+          ],
+          "title": "Méthode : équation d'un plan défini par trois points",
+          "statement": "L'espace est rapporté à un repère $(O;\\vec{i};\\vec{j};\\vec{k})$. On donne $A(2;1;0)$, $B(1;3;1)$ et $C(0;2;1)$. 1) Montrer que $A$, $B$, $C$ ne sont pas alignés. 2) Donner une représentation paramétrique du plan $(ABC)$. 3) Montrer que $x-y+3z-1=0$ est une équation cartésienne de $(ABC)$. 4) Vérifier que $D(3;5;1)$ appartient à $(ABC)$, puis trouver $\\alpha$ et $\\beta$ tels que $\\overrightarrow{AD}=\\alpha\\overrightarrow{AB}+\\beta\\overrightarrow{AC}$.",
+          "method": [
+            "Trois points non alignés définissent un plan.",
+            "L'équation vient de $\\det(\\overrightarrow{AM};\\overrightarrow{AB};\\overrightarrow{AC})=0$, développé suivant la première colonne.",
+            "On contrôle toujours l'équation avec les trois points."
+          ],
+          "correction": [
+            "1) On a : $\\overrightarrow{AB}(-1;2;1)$ et $\\overrightarrow{AC}(-2;1;1)$, avec $\\begin{vmatrix}-1&-2\\\\2&1\\end{vmatrix}=3\\neq0$. Donc : $\\boxed{\\text{ils ne sont pas alignés}}$",
+            "2) Donc : $\\boxed{\\begin{cases}x=2-\\alpha-2\\beta\\\\y=1+2\\alpha+\\beta\\\\z=\\alpha+\\beta\\end{cases}}$ $\\left((\\alpha;\\beta)\\in\\mathbb{R}^{2}\\right)$",
+            "3) $\\begin{vmatrix}x-2&-1&-2\\\\y-1&2&1\\\\z&1&1\\end{vmatrix}=0$",
+            "$\\iff1(x-2)-1(y-1)+3z=0$. Donc : $\\boxed{x-y+3z-1=0}$",
+            "4) On a : $3-5+3-1=0$. Donc : $\\boxed{D\\in(ABC)}$",
+            "$\\overrightarrow{AD}(1;4;1)$ : $-\\alpha-2\\beta=1$, $2\\alpha+\\beta=4$ et $\\alpha+\\beta=1$.",
+            "Alors : $\\alpha=3$ et $\\beta=-2$ $\\{-3+4=1\\}$. Donc : $\\boxed{\\overrightarrow{AD}=3\\overrightarrow{AB}-2\\overrightarrow{AC}}$"
+          ],
+          "verify": "3-5+3-1 == 0 and -3+4 == 1 and 6-2 == 4",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "x3-2",
+      "number": 2,
+      "title": "Positions relatives d'une droite et d'un plan",
+      "exercises": [
+        {
+          "id": "x3-2-q1",
+          "capacites": [
+            "1bac.analytique-espace.c2"
+          ],
+          "difficulty": "easy",
+          "question": "La droite $\\begin{cases}x=1+t\\\\y=2t\\\\z=t\\end{cases}\\ (t\\in\\mathbb{R})$ et le plan $3x-y-z+2=0$ sont :",
+          "options": [
+            {
+              "id": "a",
+              "text": "strictement parallèles"
+            },
+            {
+              "id": "b",
+              "text": "tels que la droite est incluse dans le plan"
+            },
+            {
+              "id": "c",
+              "text": "sécants en un point"
+            },
+            {
+              "id": "d",
+              "text": "sécants au point $(1;0;0)$"
+            },
+            {
+              "id": "e",
+              "text": "sécants suivant une droite"
+            },
+            {
+              "id": "f",
+              "text": "sécants au point $(0;0;2)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $3\\alpha-\\beta-\\gamma$ avec le vecteur directeur, puis teste un point.",
+          "correction": [
+            "$\\vec{u}(1;2;1)$ : $3\\times1-2-1=0$, alors la droite est parallèle au plan.",
+            "Le point $(1;0;0)$ : $3-0-0+2=5\\neq0$, il n'est pas dans le plan.",
+            "Donc : $\\boxed{\\text{ils sont strictement parallèles}}$"
+          ],
+          "misconceptions": {
+            "b": "Le point $(1;0;0)$ de la droite n'est pas dans le plan : $3+2=5\\neq0$.",
+            "c": "$3\\times1-2-1=0$ : le vecteur directeur de la droite dirige aussi le plan.",
+            "d": "Ce point n'est pas dans le plan : $3+2=5\\neq0$.",
+            "e": "C'est possible pour deux plans, ou si la droite est incluse dans le plan : ici $(1;0;0)$ n'est pas dans le plan.",
+            "f": "Ce point n'est pas sur la droite."
+          },
+          "verify": "3-2-1 == 0 and 3+2 != 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "x3-2-q2",
+          "capacites": [
+            "1bac.analytique-espace.c2"
+          ],
+          "difficulty": "medium",
+          "question": "La droite $\\begin{cases}x=1+t\\\\y=2-t\\\\z=2t\\end{cases}\\ (t\\in\\mathbb{R})$ coupe le plan $x+2y+z-8=0$ au point :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(4;-1;6)$"
+            },
+            {
+              "id": "b",
+              "text": "$(-2;5;-6)$"
+            },
+            {
+              "id": "c",
+              "text": "$(1;2;0)$"
+            },
+            {
+              "id": "d",
+              "text": "$(4;5;6)$"
+            },
+            {
+              "id": "e",
+              "text": "$(1;-1;2)$"
+            },
+            {
+              "id": "f",
+              "text": "il n'y a pas de point commun"
+            }
+          ],
+          "answer": "a",
+          "hint": "Remplace $x$, $y$ et $z$ dans l'équation du plan.",
+          "correction": [
+            "On a : $(1+t)+2(2-t)+2t-8=0$",
+            "$\\iff t-3=0\\iff t=3$",
+            "Alors : $x=4$, $y=-1$ et $z=6$.",
+            "Donc : le point commun est $\\boxed{(4;-1;6)}$."
+          ],
+          "misconceptions": {
+            "b": "C'est le point pour $t=-3$ : l'équation est $t-3=0$.",
+            "c": "C'est un point de la droite, mais $1+4+0-8\\neq0$.",
+            "d": "$y=2-t=-1$ : attention au signe.",
+            "e": "C'est le vecteur directeur.",
+            "f": "$1-2+2=1\\neq0$ : la droite n'est pas parallèle au plan."
+          },
+          "verify": "4-2+6-8 == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "x3-2-q3",
+          "capacites": [
+            "1bac.analytique-espace.c2"
+          ],
+          "difficulty": "medium",
+          "question": "La droite dirigée par $\\vec{u}(1;m;2)$ est parallèle au plan $3x-2y+4z-1=0$ pour :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m=\\dfrac{11}{2}$"
+            },
+            {
+              "id": "b",
+              "text": "$m=-\\dfrac{11}{2}$"
+            },
+            {
+              "id": "c",
+              "text": "$m=11$"
+            },
+            {
+              "id": "d",
+              "text": "$m=\\dfrac{2}{11}$"
+            },
+            {
+              "id": "e",
+              "text": "$m=-\\dfrac32$"
+            },
+            {
+              "id": "f",
+              "text": "$m=5$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$3\\times1-2\\times m+4\\times2=0$",
+          "correction": [
+            "La droite est parallèle au plan si et seulement si $3\\times1-2m+4\\times2=0$.",
+            "Alors : $11-2m=0$.",
+            "Donc : $\\boxed{m=\\dfrac{11}{2}}$"
+          ],
+          "misconceptions": {
+            "b": "$3-2m+8=0$ donne $2m=11$ : attention au signe.",
+            "c": "$2m=11$ : il faut diviser par $2$.",
+            "d": "On a inversé la fraction.",
+            "e": "On ne cherche pas la colinéarité de $\\vec{u}$ et $(3;-2;4)$.",
+            "f": "La constante $-1$ de l'équation ne compte pas dans cette condition : $11-2m=0$."
+          },
+          "verify": "3-2*Rational(11,2)+8 == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "x3-2-q4",
+          "capacites": [
+            "1bac.analytique-espace.c1",
+            "1bac.analytique-espace.c2"
+          ],
+          "difficulty": "hard",
+          "question": "La droite $\\begin{cases}x=1+2t\\\\y=-1+t\\\\z=3-t\\end{cases}\\ (t\\in\\mathbb{R})$ est INCLUSE dans le plan $ax+y+bz-9=0$ si et seulement si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(a;b)=(1;3)$"
+            },
+            {
+              "id": "b",
+              "text": "$(a;b)=(3;1)$"
+            },
+            {
+              "id": "c",
+              "text": "$(a;b)=(-1;-1)$"
+            },
+            {
+              "id": "d",
+              "text": "$(a;b)=(10;0)$"
+            },
+            {
+              "id": "e",
+              "text": "$(a;b)=(1;-3)$"
+            },
+            {
+              "id": "f",
+              "text": "aucune valeur de $(a;b)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Deux conditions : le vecteur directeur dirige le plan ET un point de la droite est dans le plan.",
+          "correction": [
+            "Soit $M(1+2t;-1+t;3-t)$ un point de la droite.",
+            "$M$ est dans le plan : $a(1+2t)+(-1+t)+b(3-t)-9=0$",
+            "$\\iff(2a+1-b)t+(a+3b-10)=0$",
+            "C'est vrai pour TOUT $t\\in\\mathbb{R}$ si et seulement si :",
+            "$2a+1-b=0$ et $a+3b-10=0$.",
+            "Alors : $b=2a+1$ et $a+3(2a+1)=10$, c'est-à-dire $7a=7$.",
+            "Donc : $\\boxed{a=1\\ \\text{ et }\\ b=3}$"
+          ],
+          "misconceptions": {
+            "b": "On a échangé $a$ et $b$ : $2\\times3+1-1\\neq0$.",
+            "c": "La droite est parallèle au plan, mais le point $(1;-1;3)$ n'est pas dans ce plan.",
+            "d": "Le point $(1;-1;3)$ est dans le plan, mais la droite n'est pas parallèle au plan.",
+            "e": "La condition est $b=2a+1$ : attention au signe.",
+            "f": "Le système $2a+1-b=0$ et $a+3b=10$ a une solution."
+          },
+          "verify": "2*1+1-3 == 0 and 1+9-10 == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "x3-2-m1",
+          "capacites": [
+            "1bac.analytique-espace.c1",
+            "1bac.analytique-espace.c2"
+          ],
+          "title": "Méthode : utiliser un repère dans un cube",
+          "statement": "$ABCDEFGH$ est un cube (faces opposées $ABCD$ et $EFGH$, arêtes $[AE]$, $[BF]$, $[CG]$, $[DH]$), et l'espace est rapporté au repère $(A;\\overrightarrow{AB};\\overrightarrow{AD};\\overrightarrow{AE})$. $I$ est le milieu de $[EF]$. 1) Donner les coordonnées de $B$, $D$, $E$, $C$, $F$, $H$ et $I$. 2) Montrer que $2x+2y+z-2=0$ est une équation du plan $(BDI)$. 3) Montrer que la droite $(FH)$ est strictement parallèle au plan $(BDI)$. 4) Déterminer le point d'intersection de la droite $(EC)$ et du plan $(BDI)$.",
+          "method": [
+            "On lit les coordonnées avec $\\overrightarrow{AM}=x\\overrightarrow{AB}+y\\overrightarrow{AD}+z\\overrightarrow{AE}$.",
+            "Pour vérifier une équation de plan, on teste trois points non alignés du plan.",
+            "Pour une intersection, on remplace la représentation de la droite dans l'équation du plan."
+          ],
+          "correction": [
+            "1) $B(1;0;0)$, $D(0;1;0)$, $E(0;0;1)$, $C(1;1;0)$, $F(1;0;1)$, $H(0;1;1)$. Donc : $\\boxed{I\\left(\\frac12;0;1\\right)}$",
+            "2) $B$ : $2-2=0$ ; $D$ : $2-2=0$ ; $I$ : $1+1-2=0$.",
+            "$B$, $D$, $I$ ne sont pas alignés $\\{B$ et $D$ ont pour cote $0$, $I$ a pour cote $1\\}$. Donc : $\\boxed{(BDI):2x+2y+z-2=0}$",
+            "3) $\\overrightarrow{FH}(-1;1;0)$ : $-2+2+0=0$, alors $(FH)$ est parallèle au plan.",
+            "$F$ : $2+0+1-2=1\\neq0$. Donc : $\\boxed{(FH)\\text{ est strictement parallèle à }(BDI)}$",
+            "4) $\\overrightarrow{EC}(1;1;-1)$, alors $(EC):\\begin{cases}x=t\\\\y=t\\\\z=1-t\\end{cases}$",
+            "$2t+2t+1-t-2=0$ donne $t=\\dfrac13$. Donc : $\\boxed{\\left(\\frac13;\\frac13;\\frac23\\right)}$"
+          ],
+          "verify": "4*Rational(1,3)+1-Rational(1,3)-2 == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}
