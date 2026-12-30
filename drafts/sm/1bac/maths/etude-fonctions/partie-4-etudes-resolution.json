@@ -1,0 +1,812 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-4-etudes-resolution",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "etude-fonctions",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 4,
+  "title": "Études de fonctions et résolution graphique",
+  "summary": "Tu sais étudier des fonctions polynômes, rationnelles, irrationnelles et trigonométriques, et résoudre graphiquement des équations et des inéquations.",
+  "capacites": [
+    "1bac.representation.c1",
+    "1bac.representation.c2",
+    "1bac.representation.c4",
+    "1bac.representation.c5"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "e4-1",
+      "number": 1,
+      "title": "Fonctions polynômes et rationnelles",
+      "exercises": [
+        {
+          "id": "e4-1-q1",
+          "capacites": [
+            "1bac.representation.c4"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f(x)=x^{3}-12x$. La fonction $f$ est strictement décroissante sur :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$[-2;2]$"
+            },
+            {
+              "id": "b",
+              "text": "$[-4;4]$"
+            },
+            {
+              "id": "c",
+              "text": "$]-\\infty;-2]$"
+            },
+            {
+              "id": "d",
+              "text": "$[2;+\\infty[$"
+            },
+            {
+              "id": "e",
+              "text": "$[-2\\sqrt3;2\\sqrt3]$"
+            },
+            {
+              "id": "f",
+              "text": "$]-\\infty;0]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Étudie le signe de $f'(x)=3x^{2}-12$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On a : $f'(x)=3x^{2}-12=3(x-2)(x+2)$.",
+            "Alors : $f'(x)<0$ sur $]-2;2[$.",
+            "Donc : $\\boxed{f\\text{ est strictement décroissante sur }[-2;2]}$"
+          ],
+          "misconceptions": {
+            "b": "$3x^{2}-12=0$ donne $x^{2}=4$, donc $x=2$ ou $x=-2$.",
+            "c": "Sur cet intervalle $f'(x)\\geq0$ : $f$ est croissante.",
+            "d": "Sur cet intervalle $f'(x)\\geq0$ : $f$ est croissante.",
+            "e": "$\\pm2\\sqrt3$ annulent $f$, pas $f'$.",
+            "f": "$0$ annule $f''$ : c'est l'abscisse du point d'inflexion."
+          },
+          "verify": "solve(diff(x**3-12*x,x),x) == [-2, 2]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "e4-1-q2",
+          "capacites": [
+            "1bac.representation.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=\\dfrac{x^{2}+3}{x-1}$. La fonction $f$ admet :",
+          "options": [
+            {
+              "id": "a",
+              "text": "un maximum relatif $-2$ en $-1$ et un minimum relatif $6$ en $3$"
+            },
+            {
+              "id": "b",
+              "text": "un minimum relatif $-2$ en $-1$ et un maximum relatif $6$ en $3$"
+            },
+            {
+              "id": "c",
+              "text": "un maximum relatif $-1$ en $-2$ et un minimum relatif $3$ en $6$"
+            },
+            {
+              "id": "d",
+              "text": "un maximum relatif $2$ en $1$ et un minimum relatif $-6$ en $-3$"
+            },
+            {
+              "id": "e",
+              "text": "un minimum relatif $6$ en $3$ seulement"
+            },
+            {
+              "id": "f",
+              "text": "aucun extremum relatif"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $f'(x)$ et factorise son numérateur.",
+          "correction": [
+            "Soit $x\\neq1$. On a : $f'(x)=\\dfrac{2x(x-1)-(x^{2}+3)}{(x-1)^{2}}$",
+            "$=\\dfrac{x^{2}-2x-3}{(x-1)^{2}}=\\dfrac{(x+1)(x-3)}{(x-1)^{2}}$.",
+            "$f'$ est positive avant $-1$, négative entre $-1$ et $1$ : maximum relatif $f(-1)=\\dfrac{4}{-2}=-2$.",
+            "$f'$ est négative entre $1$ et $3$, positive après $3$ : minimum relatif $f(3)=\\dfrac{12}{2}=6$.",
+            "Donc : $\\boxed{\\text{maximum }-2\\text{ en }-1}$ et $\\boxed{\\text{minimum }6\\text{ en }3}$."
+          ],
+          "misconceptions": {
+            "b": "$f'$ est positive avant $-1$, puis négative : c'est un maximum relatif en $-1$.",
+            "c": "Tu as échangé les abscisses et les valeurs.",
+            "d": "$x^{2}-2x-3=(x-3)(x+1)$ : les racines sont $3$ et $-1$, et $1\\notin D_f$.",
+            "e": "$f'$ s'annule aussi en $-1$ en changeant de signe.",
+            "f": "$f'(x)=\\dfrac{x^{2}-2x-3}{(x-1)^{2}}$ s'annule deux fois en changeant de signe."
+          },
+          "verify": "solve(numer(together(diff((x**2+3)/(x-1),x))),x) == [-1, 3]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "e4-1-q3",
+          "capacites": [
+            "1bac.representation.c4"
+          ],
+          "difficulty": "medium",
+          "question": "$(C_f)$ admet les asymptotes $x=2$ et $(D):y=x+1$, et $(C_f)$ est au-dessus de $(D)$ sur $]2;+\\infty[$. Une expression possible de $f(x)$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x+1+\\dfrac{3}{x-2}$"
+            },
+            {
+              "id": "b",
+              "text": "$x+1-\\dfrac{3}{x-2}$"
+            },
+            {
+              "id": "c",
+              "text": "$x+1+\\dfrac{3}{x+2}$"
+            },
+            {
+              "id": "d",
+              "text": "$x+1+\\dfrac{x}{x-2}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{x+1}{x-2}$"
+            },
+            {
+              "id": "f",
+              "text": "$x-1+\\dfrac{3}{x-2}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$f(x)-(x+1)$ doit tendre vers $0$ à l'infini et être positif pour $x>2$.",
+          "correction": [
+            "Pour $f(x)=x+1+\\dfrac{3}{x-2}$ : $\\lim\\limits_{x\\to\\pm\\infty}\\dfrac{3}{x-2}=0$, alors $y=x+1$ est asymptote.",
+            "On a : $\\lim\\limits_{x\\to2^{+}}f(x)=+\\infty$, alors $x=2$ est asymptote.",
+            "Pour $x>2$ : $\\dfrac{3}{x-2}>0$, alors $(C_f)$ est au-dessus de $(D)$.",
+            "Donc : $\\boxed{f(x)=x+1+\\dfrac{3}{x-2}}$ convient."
+          ],
+          "misconceptions": {
+            "b": "Pour $x>2$ : $-\\dfrac{3}{x-2}<0$, la courbe est au-dessous de $(D)$.",
+            "c": "L'asymptote verticale serait $x=-2$.",
+            "d": "$\\dfrac{x}{x-2}$ tend vers $1$ : l'asymptote serait $y=x+2$.",
+            "e": "La limite à l'infini est $1$ : l'asymptote est horizontale.",
+            "f": "L'asymptote oblique serait $y=x-1$."
+          },
+          "verify": "limit(3/(x-2),x,oo) == 0 and limit(3/(x-2),x,2,'+') == oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "e4-1-q4",
+          "capacites": [
+            "1bac.representation.c4"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f(x)=\\dfrac{x^{2}+ax+b}{x-1}$. On sait que $f$ admet un extremum relatif en $3$, égal à $5$. Alors :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$a=-1$ et $b=4$"
+            },
+            {
+              "id": "b",
+              "text": "$a=4$ et $b=-1$"
+            },
+            {
+              "id": "c",
+              "text": "$a=0$ et $b=1$"
+            },
+            {
+              "id": "d",
+              "text": "$a=0$ et $b=3$"
+            },
+            {
+              "id": "e",
+              "text": "$a=1$ et $b=-2$"
+            },
+            {
+              "id": "f",
+              "text": "$a=-1$ et $b=-6$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris deux équations : $f(3)=5$ et $f'(3)=0$.",
+          "correction": [
+            "$f(3)=5$ donne $\\dfrac{9+3a+b}{2}=5$, c'est-à-dire $3a+b=1$.",
+            "Soit $x\\neq1$. On a : $f'(x)=\\dfrac{(2x+a)(x-1)-(x^{2}+ax+b)}{(x-1)^{2}}$",
+            "$=\\dfrac{x^{2}-2x-a-b}{(x-1)^{2}}$.",
+            "$f'(3)=0$ donne $3-a-b=0$, c'est-à-dire $a+b=3$.",
+            "Alors : $2a=-2$, $a=-1$ et $b=4$.",
+            "Vérification : $f'(x)=\\dfrac{(x-3)(x+1)}{(x-1)^{2}}$ change bien de signe en $3$.",
+            "Donc : $\\boxed{a=-1\\ \\text{ et }\\ b=4}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as échangé $a$ et $b$.",
+            "c": "$f(3)=5$ est vrai, mais $f'(3)=0$ est faux : le calcul de la dérivée est à revoir.",
+            "d": "Ici $f'(3)=0$, mais $f(3)=6$.",
+            "e": "$f(3)=5$, mais $f(x)=x+2$ : cette fonction n'a pas d'extremum.",
+            "f": "Ici $f(3)=0$ : reprends la condition $f(3)=5$."
+          },
+          "verify": "((x**2-x+4)/(x-1)).subs(x,3) == 5 and diff((x**2-x+4)/(x-1),x).subs(x,3) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "e4-1-m1",
+          "capacites": [
+            "1bac.representation.c2",
+            "1bac.representation.c4"
+          ],
+          "title": "Méthode : étude complète d'une fonction rationnelle",
+          "statement": "Soit $f(x)=\\dfrac{x^{2}-4x+7}{x-3}$. 1) Montrer que $f(x)=x-1+\\dfrac{4}{x-3}$ pour tout $x\\neq3$. 2) Donner les asymptotes de $(C_f)$ et la position de $(C_f)$ par rapport à l'asymptote oblique $(D)$. 3) Étudier les variations de $f$. 4) Montrer que $\\Omega(3;2)$ est un centre de symétrie de $(C_f)$.",
+          "method": [
+            "La forme $ax+b+\\dfrac{c}{x-3}$ donne les asymptotes et la position.",
+            "On factorise le numérateur de $f'(x)$ pour avoir son signe.",
+            "On vérifie $f(2a-x)=2b-f(x)$."
+          ],
+          "correction": [
+            "1) On a : $(x-1)(x-3)+4=x^{2}-4x+7$. Donc : $\\boxed{f(x)=x-1+\\dfrac{4}{x-3}}$",
+            "2) On a : $\\lim\\limits_{x\\to3^{+}}f(x)=+\\infty$ et $\\lim\\limits_{x\\to\\pm\\infty}\\dfrac{4}{x-3}=0$.",
+            "Donc : $\\boxed{x=3\\ \\text{ et }\\ (D):y=x-1\\text{ sont asymptotes}}$",
+            "$\\dfrac{4}{x-3}$ est positif sur $]3;+\\infty[$ et négatif sur $]-\\infty;3[$.",
+            "Donc : $(C_f)$ est $\\boxed{\\text{au-dessus de }(D)\\text{ sur }]3;+\\infty[}$ et au-dessous sur $]-\\infty;3[$.",
+            "3) Soit $x\\neq3$. On a : $f'(x)=1-\\dfrac{4}{(x-3)^{2}}=\\dfrac{(x-1)(x-5)}{(x-3)^{2}}$.",
+            "Donc : $f$ est $\\boxed{\\text{croissante sur }]-\\infty;1]\\text{ et sur }[5;+\\infty[}$.",
+            "Donc : $f$ est $\\boxed{\\text{décroissante sur }[1;3[\\text{ et sur }]3;5]}$.",
+            "On a : $f(1)=-2$ (maximum relatif) et $f(5)=6$ (minimum relatif).",
+            "4) Soit $x\\neq3$. On a : $6-x\\neq3$ et $f(6-x)=5-x+\\dfrac{4}{3-x}$.",
+            "On a : $4-f(x)=5-x-\\dfrac{4}{x-3}=f(6-x)$.",
+            "Donc : $\\boxed{\\Omega(3;2)\\text{ est un centre de symétrie}}$"
+          ],
+          "verify": "simplify((x**2-4*x+7)/(x-3)-x+1-4/(x-3)) == 0 and simplify(diff((x**2-4*x+7)/(x-3),x)-(x-1)*(x-5)/(x-3)**2) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e4-2",
+      "number": 2,
+      "title": "Résolution graphique et paramètre",
+      "exercises": [
+        {
+          "id": "e4-2-q1",
+          "capacites": [
+            "1bac.representation.c1"
+          ],
+          "difficulty": "easy",
+          "question": "$(C_f)$ coupe la droite $y=2$ aux points d'abscisses $-1$, $1$ et $4$, et elle est strictement au-dessus de cette droite exactement sur $]-1;1[\\,\\cup\\,]4;+\\infty[$. $f$ est définie sur $\\mathbb{R}$. L'ensemble des solutions de $f(x)\\leq2$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$]-\\infty;-1]\\cup[1;4]$"
+            },
+            {
+              "id": "b",
+              "text": "$]-\\infty;-1[\\,\\cup\\,]1;4[$"
+            },
+            {
+              "id": "c",
+              "text": "$[-1;1]\\cup[4;+\\infty[$"
+            },
+            {
+              "id": "d",
+              "text": "$]-1;1[\\,\\cup\\,]4;+\\infty[$"
+            },
+            {
+              "id": "e",
+              "text": "$\\{-1;1;4\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$]-\\infty;2]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Prends les abscisses des points de la courbe situés au-dessous de la droite, ou sur elle.",
+          "correction": [
+            "$f(x)>2\\iff x\\in\\;]-1;1[\\,\\cup\\,]4;+\\infty[$ $\\{$énoncé$\\}$",
+            "Alors : $f(x)\\leq2$ pour tous les autres réels.",
+            "Donc : $\\boxed{S=\\;]-\\infty;-1]\\cup[1;4]}$"
+          ],
+          "misconceptions": {
+            "b": "L'inégalité est large : les points d'intersection sont aussi solutions.",
+            "c": "C'est l'ensemble des solutions de $f(x)\\geq2$.",
+            "d": "C'est l'ensemble des solutions de $f(x)>2$.",
+            "e": "Ce sont les solutions de l'équation $f(x)=2$.",
+            "f": "$2$ est une ordonnée ; les solutions sont des abscisses."
+          },
+          "verify": "1 < 4",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "e4-2-q2",
+          "capacites": [
+            "1bac.representation.c1",
+            "1bac.representation.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=2x^{3}-3x^{2}-12x$. D'après le tableau de variations de $f$, l'équation $f(x)=m$ a exactement trois solutions si et seulement si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m\\in\\;]-20;7[$"
+            },
+            {
+              "id": "b",
+              "text": "$m\\in[-20;7]$"
+            },
+            {
+              "id": "c",
+              "text": "$m\\in\\;]-1;2[$"
+            },
+            {
+              "id": "d",
+              "text": "$m\\in\\;]-7;20[$"
+            },
+            {
+              "id": "e",
+              "text": "$m\\in\\{-20;7\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$m\\in\\;]7;+\\infty[$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule les deux extremums relatifs, puis imagine la droite $y=m$ qui monte.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On a : $f'(x)=6x^{2}-6x-12=6(x+1)(x-2)$.",
+            "$f$ croît de $-\\infty$ à $f(-1)=7$, décroît jusqu'à $f(2)=-20$, puis croît jusqu'à $+\\infty$.",
+            "La droite $y=m$ coupe $(C_f)$ en trois points $\\iff-20<m<7$",
+            "Donc : $\\boxed{m\\in\\;]-20;7[}$"
+          ],
+          "misconceptions": {
+            "b": "Pour $m=-20$ ou $m=7$, la droite est tangente à la courbe : il y a deux solutions.",
+            "c": "$-1$ et $2$ sont les abscisses des extremums ; $m$ est une ordonnée.",
+            "d": "Erreur de signe : $f(-1)=7$ et $f(2)=-20$.",
+            "e": "Pour ces valeurs, il y a exactement deux solutions.",
+            "f": "Au-dessus du maximum relatif, il y a une seule solution."
+          },
+          "verify": "(2*x**3-3*x**2-12*x).subs(x,-1) == 7 and (2*x**3-3*x**2-12*x).subs(x,2) == -20",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "e4-2-q3",
+          "capacites": [
+            "1bac.representation.c1",
+            "1bac.representation.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=x+2+\\dfrac{9}{x-1}$. L'équation $f(x)=m$ n'a aucune solution si et seulement si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m\\in\\;]-3;9[$"
+            },
+            {
+              "id": "b",
+              "text": "$m\\in[-3;9]$"
+            },
+            {
+              "id": "c",
+              "text": "$m\\in\\;]-2;4[$"
+            },
+            {
+              "id": "d",
+              "text": "$m=3$ seulement"
+            },
+            {
+              "id": "e",
+              "text": "$m\\in\\;]-\\infty;-3[\\,\\cup\\,]9;+\\infty[$"
+            },
+            {
+              "id": "f",
+              "text": "cela n'arrive jamais"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule les deux extremums relatifs : le maximum est plus petit que le minimum !",
+          "correction": [
+            "Soit $x\\neq1$. On a : $f'(x)=1-\\dfrac{9}{(x-1)^{2}}=\\dfrac{(x+2)(x-4)}{(x-1)^{2}}$.",
+            "Sur $]-\\infty;1[$ : maximum $f(-2)=0-3=-3$, alors $f(x)\\leq-3$.",
+            "Sur $]1;+\\infty[$ : minimum $f(4)=6+3=9$, alors $f(x)\\geq9$.",
+            "$f$ prend toutes les valeurs de $]-\\infty;-3]$ et de $[9;+\\infty[$ $\\{$tableau de variations$\\}$.",
+            "Donc : $\\boxed{m\\in\\;]-3;9[}$"
+          ],
+          "misconceptions": {
+            "b": "Pour $m=-3$ et $m=9$, il y a une solution : $x=-2$ et $x=4$.",
+            "c": "$-2$ et $4$ sont les abscisses des extremums, pas leurs valeurs.",
+            "d": "$3$ est l'ordonnée du centre de symétrie ; tout l'intervalle entre les deux extremums est vide.",
+            "e": "Pour ces valeurs, il y a deux solutions.",
+            "f": "Entre le maximum relatif et le minimum relatif, aucune partie de la courbe ne passe."
+          },
+          "verify": "solve(expand((x+2)*(x-1)+9-3*(x-1)),x) == [] and (x+2+9/(x-1)).subs(x,-2) == -3 and (x+2+9/(x-1)).subs(x,4) == 9",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "e4-2-q4",
+          "capacites": [
+            "1bac.representation.c1",
+            "1bac.representation.c2",
+            "1bac.representation.c4"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f(x)=x^{4}-8x^{2}$. L'équation $x^{4}-8x^{2}+5-m=0$ a exactement DEUX solutions si et seulement si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m\\in\\{-11\\}\\cup\\,]5;+\\infty[$"
+            },
+            {
+              "id": "b",
+              "text": "$m\\in\\;]5;+\\infty[$"
+            },
+            {
+              "id": "c",
+              "text": "$m\\in\\{-16\\}\\cup\\,]0;+\\infty[$"
+            },
+            {
+              "id": "d",
+              "text": "$m\\in\\;]-11;5[$"
+            },
+            {
+              "id": "e",
+              "text": "$m\\in\\{-11;5\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$m\\in\\{-21\\}\\cup\\,]-5;+\\infty[$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris l'équation sous la forme $f(x)=\\ldots$, puis dresse le tableau de variations de $f$ (elle est paire).",
+          "correction": [
+            "L'équation s'écrit $f(x)=m-5$.",
+            "Soit $x\\in\\mathbb{R}$. On a : $f'(x)=4x^{3}-16x=4x(x-2)(x+2)$.",
+            "$f$ décroît de $+\\infty$ à $f(-2)=-16$, croît jusqu'à $f(0)=0$, décroît jusqu'à $f(2)=-16$, puis croît jusqu'à $+\\infty$.",
+            "On compte les points d'intersection avec la droite $y=m-5$ :",
+            "$m-5<-16$ : aucun ; $m-5=-16$ : deux ; $-16<m-5<0$ : quatre ;",
+            "$m-5=0$ : trois ; $m-5>0$ : deux.",
+            "Alors : $m-5=-16$ ou $m-5>0$.",
+            "Donc : $\\boxed{m\\in\\{-11\\}\\cup\\,]5;+\\infty[}$"
+          ],
+          "misconceptions": {
+            "b": "Au minimum $-16$, atteint en $-2$ et en $2$, il y a aussi deux solutions : $m-5=-16$.",
+            "c": "L'équation est $f(x)=m-5$, et non $f(x)=m$.",
+            "d": "Pour ces valeurs, il y a quatre solutions.",
+            "e": "Pour $m=5$ : $f(x)=0$ a trois solutions.",
+            "f": "$f(x)=m-5=-16$ donne $m=-11$ : on ajoute $5$, on ne l'enlève pas."
+          },
+          "verify": "(x**4-8*x**2).subs(x,2) == -16 and -16+5 == -11",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "e4-2-m1",
+          "capacites": [
+            "1bac.representation.c1",
+            "1bac.representation.c4"
+          ],
+          "title": "Méthode : discuter le nombre de solutions avec un paramètre",
+          "statement": "Soit $f(x)=x^{3}-6x^{2}+9x$. 1) Dresser le tableau de variations de $f$. 2) Discuter graphiquement, suivant le réel $m$, le nombre de solutions de l'équation $x^{3}-6x^{2}+9x-m=0$. 3) Montrer que si $m>0$, toutes les solutions sont strictement positives.",
+          "method": [
+            "On écrit l'équation sous la forme $f(x)=m$.",
+            "On compte les points communs à $(C_f)$ et à la droite horizontale $y=m$.",
+            "Les valeurs importantes de $m$ sont les extremums relatifs."
+          ],
+          "correction": [
+            "1) Soit $x\\in\\mathbb{R}$. On a : $f'(x)=3x^{2}-12x+9=3(x-1)(x-3)$.",
+            "Donc : $f$ est $\\boxed{\\text{croissante sur }]-\\infty;1]\\text{ et sur }[3;+\\infty[}$ et $\\boxed{\\text{décroissante sur }[1;3]}$.",
+            "On a : $f(1)=4$, $f(3)=0$, et les limites en $-\\infty$ et $+\\infty$ sont $-\\infty$ et $+\\infty$.",
+            "2) L'équation s'écrit $f(x)=m$.",
+            "Si $m<0$ ou $m>4$ : $\\boxed{\\text{une solution}}$",
+            "Si $m=0$ ou $m=4$ : $\\boxed{\\text{deux solutions}}$",
+            "Si $0<m<4$ : $\\boxed{\\text{trois solutions}}$",
+            "3) On a : $f(x)=x(x-3)^{2}$. Si $x\\leq0$, alors $f(x)\\leq0$.",
+            "Alors : si $f(x)=m>0$, on ne peut pas avoir $x\\leq0$.",
+            "Donc : si $m>0$, les solutions sont toutes $\\boxed{\\text{strictement positives}}$."
+          ],
+          "verify": "expand(x*(x-3)**2) == x**3-6*x**2+9*x and solve(diff(x**3-6*x**2+9*x,x),x) == [1, 3]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e4-3",
+      "number": 3,
+      "title": "Fonctions irrationnelles et trigonométriques",
+      "exercises": [
+        {
+          "id": "e4-3-q1",
+          "capacites": [
+            "1bac.representation.c4"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f(x)=\\sqrt{2x-6}$, définie sur $[3;+\\infty[$. Au point $A(3;0)$, $(C_f)$ admet :",
+          "options": [
+            {
+              "id": "a",
+              "text": "une demi-tangente verticale dirigée vers le haut"
+            },
+            {
+              "id": "b",
+              "text": "une demi-tangente horizontale"
+            },
+            {
+              "id": "c",
+              "text": "une demi-tangente verticale dirigée vers le bas"
+            },
+            {
+              "id": "d",
+              "text": "une demi-tangente de coefficient directeur $2$"
+            },
+            {
+              "id": "e",
+              "text": "une demi-tangente de coefficient directeur $1$"
+            },
+            {
+              "id": "f",
+              "text": "un point anguleux"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $\\lim\\limits_{x\\to3^{+}}\\dfrac{f(x)-f(3)}{x-3}$.",
+          "correction": [
+            "Soit $x>3$. On a : $\\dfrac{f(x)-f(3)}{x-3}=\\dfrac{\\sqrt{2(x-3)}}{x-3}=\\dfrac{\\sqrt2}{\\sqrt{x-3}}$.",
+            "Alors : la limite quand $x\\to3^{+}$ est $+\\infty$.",
+            "Donc : $\\boxed{\\text{demi-tangente verticale dirigée vers le haut}}$"
+          ],
+          "misconceptions": {
+            "b": "$\\dfrac{f(x)-f(3)}{x-3}=\\dfrac{2}{\\sqrt{2x-6}}$ tend vers $+\\infty$, pas vers $0$.",
+            "c": "La limite est $+\\infty$ à droite de $3$ : la courbe monte.",
+            "d": "$2$ est la dérivée de $2x-6$, pas celle de $f$.",
+            "e": "$f'(x)=\\dfrac{1}{\\sqrt{2x-6}}$ n'existe pas en $3$.",
+            "f": "$f$ n'est pas définie à gauche de $3$ : il n'y a qu'une demi-tangente."
+          },
+          "verify": "limit(sqrt(2*x-6)/(x-3),x,3,'+') == oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "e4-3-q2",
+          "capacites": [
+            "1bac.representation.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=x-4\\sqrt x$, définie sur $[0;+\\infty[$. Alors :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f$ a pour minimum $-4$, et $(C_f)$ a une branche parabolique de direction $y=x$"
+            },
+            {
+              "id": "b",
+              "text": "$f$ a pour minimum $-4$, et $(C_f)$ a pour asymptote $y=x$"
+            },
+            {
+              "id": "c",
+              "text": "$f$ a pour minimum $0$, et $(C_f)$ a une branche parabolique de direction $y=x$"
+            },
+            {
+              "id": "d",
+              "text": "$f$ a pour maximum $-4$, et $(C_f)$ a une branche parabolique de direction $y=x$"
+            },
+            {
+              "id": "e",
+              "text": "$f$ a pour minimum $-4$, et $(C_f)$ a une branche parabolique de direction $(Oy)$"
+            },
+            {
+              "id": "f",
+              "text": "$f$ a pour minimum $4$, et $(C_f)$ a une branche parabolique de direction $y=x$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$f'(x)=1-\\dfrac{2}{\\sqrt x}$ pour $x>0$.",
+          "correction": [
+            "Soit $x>0$. On a : $f'(x)=1-\\dfrac{4}{2\\sqrt x}=\\dfrac{\\sqrt x-2}{\\sqrt x}$, du signe de $\\sqrt x-2$.",
+            "Alors : $f$ décroît sur $[0;4]$ et croît sur $[4;+\\infty[$ : le minimum est $f(4)=4-8=-4$.",
+            "On a : $\\dfrac{f(x)}{x}=1-\\dfrac{4}{\\sqrt x}$, de limite $1$, et $f(x)-x=-4\\sqrt x$, de limite $-\\infty$.",
+            "Donc : $\\boxed{\\text{le minimum est }-4}$ et $\\boxed{\\text{la direction est }y=x}$."
+          ],
+          "misconceptions": {
+            "b": "$f(x)-x=-4\\sqrt x$ tend vers $-\\infty$, pas vers $0$.",
+            "c": "$f'(x)=1-\\dfrac{2}{\\sqrt x}$ s'annule en $4$, pas en $16$ : tu as oublié le facteur $\\dfrac12$.",
+            "d": "$f'$ est négative avant $4$, positive après : c'est un minimum.",
+            "e": "$\\dfrac{f(x)}{x}$ tend vers $1$ : la direction est $y=x$.",
+            "f": "$4$ est l'abscisse du minimum ; sa valeur est $f(4)=-4$."
+          },
+          "verify": "solve(1-2/sqrt(x),x) == [4] and limit((x-4*sqrt(x))/x,x,oo) == 1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "e4-3-q3",
+          "capacites": [
+            "1bac.representation.c5"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=x+2\\cos x$ sur $[0;\\pi]$. La fonction $f$ est strictement décroissante sur :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\left[\\dfrac{\\pi}{6};\\dfrac{5\\pi}{6}\\right]$"
+            },
+            {
+              "id": "b",
+              "text": "$\\left[0;\\dfrac{\\pi}{6}\\right]$"
+            },
+            {
+              "id": "c",
+              "text": "$\\left[\\dfrac{\\pi}{3};\\dfrac{2\\pi}{3}\\right]$"
+            },
+            {
+              "id": "d",
+              "text": "$\\left[\\dfrac{\\pi}{6};\\pi\\right]$"
+            },
+            {
+              "id": "e",
+              "text": "$[0;\\pi]$"
+            },
+            {
+              "id": "f",
+              "text": "$\\left[\\dfrac{\\pi}{3};\\pi\\right]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$f'(x)=1-2\\sin x$.",
+          "correction": [
+            "Soit $x\\in[0;\\pi]$. On a : $f'(x)=1-2\\sin x$.",
+            "$f'(x)<0\\iff\\sin x>\\dfrac12\\iff x\\in\\left]\\dfrac{\\pi}{6};\\dfrac{5\\pi}{6}\\right[$ $\\{x\\in[0;\\pi]\\}$",
+            "Donc : $\\boxed{f\\text{ est strictement décroissante sur }\\left[\\dfrac{\\pi}{6};\\dfrac{5\\pi}{6}\\right]}$"
+          ],
+          "misconceptions": {
+            "b": "Sur cet intervalle $\\sin x\\leq\\dfrac12$, donc $f'(x)\\geq0$.",
+            "c": "$\\sin\\dfrac{\\pi}{3}=\\dfrac{\\sqrt3}{2}$ : on veut $\\sin x=\\dfrac12$.",
+            "d": "Après $\\dfrac{5\\pi}{6}$, $\\sin x<\\dfrac12$ : $f$ croît de nouveau.",
+            "e": "$\\cos$ est décroissante sur $[0;\\pi]$, mais $x\\mapsto x$ est croissante : il faut étudier $f'$.",
+            "f": "Tu as résolu $\\cos x\\leq\\dfrac12$ : la dérivée de $2\\cos x$ est $-2\\sin x$."
+          },
+          "verify": "sin(pi/6) == Rational(1,2) and sin(5*pi/6) == Rational(1,2)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "e4-3-q4",
+          "capacites": [
+            "1bac.representation.c1",
+            "1bac.representation.c5"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f(x)=2\\sin x+\\cos(2x)$ sur $I=\\left[-\\dfrac{\\pi}{2};\\dfrac{\\pi}{2}\\right]$. D'après son tableau de variations, l'équation $f(x)=m$ a exactement deux solutions dans $I$ si et seulement si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m\\in\\left[1;\\dfrac32\\right[$"
+            },
+            {
+              "id": "b",
+              "text": "$m\\in\\left]1;\\dfrac32\\right[$"
+            },
+            {
+              "id": "c",
+              "text": "$m\\in\\left[1;\\dfrac32\\right]$"
+            },
+            {
+              "id": "d",
+              "text": "$m\\in\\left[-3;\\dfrac32\\right[$"
+            },
+            {
+              "id": "e",
+              "text": "$m\\in[-3;1[$"
+            },
+            {
+              "id": "f",
+              "text": "$m\\in\\left\\{\\dfrac32\\right\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Factorise $f'(x)$ avec $\\sin(2x)=2\\sin x\\cos x$. Regarde bien les valeurs aux bornes de $I$.",
+          "correction": [
+            "Soit $x\\in I$. On a : $f'(x)=2\\cos x-2\\sin(2x)=2\\cos x\\,(1-2\\sin x)$.",
+            "Sur $I$ : $\\cos x\\geq0$, alors $f'(x)$ a le signe de $1-2\\sin x$, qui s'annule en $\\dfrac{\\pi}{6}$.",
+            "$f$ croît de $f\\left(-\\dfrac{\\pi}{2}\\right)=-3$ à $f\\left(\\dfrac{\\pi}{6}\\right)=1+\\dfrac12=\\dfrac32$, puis décroît jusqu'à $f\\left(\\dfrac{\\pi}{2}\\right)=1$.",
+            "La partie croissante prend une fois chaque valeur de $\\left[-3;\\dfrac32\\right]$.",
+            "La partie décroissante prend une fois chaque valeur de $\\left[1;\\dfrac32\\right]$.",
+            "Le maximum $\\dfrac32$ est le même point pour les deux parties : une seule solution.",
+            "Donc : $\\boxed{m\\in\\left[1;\\dfrac32\\right[}$"
+          ],
+          "misconceptions": {
+            "b": "Pour $m=1$ : $x=0$ et $x=\\dfrac{\\pi}{2}$ sont deux solutions. La borne $1$ convient.",
+            "c": "Pour $m=\\dfrac32$, il y a une seule solution : $x=\\dfrac{\\pi}{6}$.",
+            "d": "Pour $m<1$, la partie décroissante ne descend pas jusqu'à $m$ : elle s'arrête à $1$.",
+            "e": "Pour ces valeurs, il y a une seule solution.",
+            "f": "Au maximum, il y a une seule solution."
+          },
+          "verify": "2*sin(pi/6)+cos(pi/3) == Rational(3,2) and 2*sin(pi/2)+cos(pi) == 1 and 2*sin(0)+cos(0) == 1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "e4-3-m1",
+          "capacites": [
+            "1bac.representation.c1",
+            "1bac.representation.c2",
+            "1bac.representation.c5"
+          ],
+          "title": "Méthode : étudier une fonction trigonométrique",
+          "statement": "Soit $f(x)=\\cos^{2}x-\\cos x$. 1) Montrer qu'on peut étudier $f$ sur $[0;\\pi]$. 2) Montrer que $f'(x)=\\sin x\\,(1-2\\cos x)$. 3) Dresser le tableau de variations de $f$ sur $[0;\\pi]$. 4) Résoudre dans $[0;\\pi]$ l'équation $f(x)=0$.",
+          "method": [
+            "On utilise la période, puis la parité.",
+            "On factorise la dérivée : chaque facteur a un signe connu sur $[0;\\pi]$.",
+            "On calcule les valeurs aux bornes et aux extremums."
+          ],
+          "correction": [
+            "1) Soit $x\\in\\mathbb{R}$. On a : $f(x+2\\pi)=f(x)$ et $f(-x)=f(x)$.",
+            "$f$ est de période $2\\pi$ : on l'étudie sur $[-\\pi;\\pi]$ ; elle est paire.",
+            "Donc : $\\boxed{\\text{on étudie }f\\text{ sur }[0;\\pi]}$",
+            "2) On a : $f'(x)=-2\\sin x\\cos x+\\sin x$. Donc : $\\boxed{f'(x)=\\sin x\\,(1-2\\cos x)}$",
+            "3) Sur $[0;\\pi]$ : $\\sin x\\geq0$ et $1-2\\cos x>0\\iff\\cos x<\\dfrac12\\iff x>\\dfrac{\\pi}{3}$.",
+            "Donc : $f$ est $\\boxed{\\text{décroissante sur }\\left[0;\\dfrac{\\pi}{3}\\right]\\text{, croissante sur }\\left[\\dfrac{\\pi}{3};\\pi\\right]}$.",
+            "On a : $f(0)=0$, $f\\left(\\dfrac{\\pi}{3}\\right)=\\dfrac14-\\dfrac12=-\\dfrac14$ et $f(\\pi)=1+1=2$.",
+            "4) $f(x)=0\\iff\\cos x\\,(\\cos x-1)=0$",
+            "$\\iff\\cos x=0$ ou $\\cos x=1$",
+            "Donc : $\\boxed{S=\\left\\{0;\\dfrac{\\pi}{2}\\right\\}}$"
+          ],
+          "verify": "simplify(diff(cos(x)**2-cos(x),x)-sin(x)*(1-2*cos(x))) == 0 and cos(pi/3)**2-cos(pi/3) == -Rational(1,4)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

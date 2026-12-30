@@ -1,0 +1,722 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-1-asymptotes",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "etude-fonctions",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 1,
+  "title": "Asymptotes",
+  "summary": "Tu sais trouver les asymptotes verticales, horizontales et obliques d'une courbe, et étudier la position de la courbe par rapport à son asymptote.",
+  "capacites": [
+    "1bac.representation.c4"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "e1-1",
+      "number": 1,
+      "title": "Asymptotes verticales et horizontales",
+      "exercises": [
+        {
+          "id": "e1-1-q1",
+          "capacites": [
+            "1bac.representation.c4"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f(x)=\\dfrac{5-3x}{x+4}$. L'asymptote horizontale de $(C_f)$ a pour équation :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$y=-3$"
+            },
+            {
+              "id": "b",
+              "text": "$y=5$"
+            },
+            {
+              "id": "c",
+              "text": "$y=3$"
+            },
+            {
+              "id": "d",
+              "text": "$x=-4$"
+            },
+            {
+              "id": "e",
+              "text": "$y=\\dfrac54$"
+            },
+            {
+              "id": "f",
+              "text": "$y=-4$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $\\lim\\limits_{x\\to+\\infty}f(x)$ avec les termes de plus haut degré.",
+          "correction": [
+            "On a : $\\lim\\limits_{x\\to\\pm\\infty}f(x)=\\lim\\limits_{x\\to\\pm\\infty}\\dfrac{-3x}{x}=-3$.",
+            "Donc : $\\boxed{y=-3}$ est l'asymptote horizontale."
+          ],
+          "misconceptions": {
+            "b": "On prend les coefficients de $x$ : $\\dfrac{-3x}{x}$, et non le premier nombre écrit.",
+            "c": "Attention au signe : le coefficient de $x$ au numérateur est $-3$.",
+            "d": "C'est l'asymptote verticale.",
+            "e": "C'est $f(0)$, pas une limite à l'infini.",
+            "f": "$-4$ est la valeur interdite : elle donne l'asymptote verticale $x=-4$."
+          },
+          "verify": "limit((5-3*x)/(x+4),x,oo) == -3",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "e1-1-q2",
+          "capacites": [
+            "1bac.representation.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=\\dfrac{x+1}{x^{2}-2x-3}$. Les asymptotes verticales de $(C_f)$ sont :",
+          "options": [
+            {
+              "id": "a",
+              "text": "la droite $x=3$ seulement"
+            },
+            {
+              "id": "b",
+              "text": "les droites $x=3$ et $x=-1$"
+            },
+            {
+              "id": "c",
+              "text": "la droite $x=-1$ seulement"
+            },
+            {
+              "id": "d",
+              "text": "les droites $x=-3$ et $x=1$"
+            },
+            {
+              "id": "e",
+              "text": "la droite $x=-3$ seulement"
+            },
+            {
+              "id": "f",
+              "text": "il n'y en a pas"
+            }
+          ],
+          "answer": "a",
+          "hint": "Factorise le dénominateur. Une valeur interdite ne donne pas toujours une asymptote.",
+          "correction": [
+            "On a : $x^{2}-2x-3=(x-3)(x+1)$, alors $D_f=\\mathbb{R}\\setminus\\{-1;3\\}$.",
+            "Pour tout $x\\in D_f$ : $f(x)=\\dfrac{1}{x-3}$.",
+            "Alors : $\\lim\\limits_{x\\to-1}f(x)=-\\dfrac14$ (finie) et $\\lim\\limits_{x\\to3^{+}}f(x)=+\\infty$.",
+            "Donc : $\\boxed{x=3}$ est la seule asymptote verticale."
+          ],
+          "misconceptions": {
+            "b": "En $-1$ la limite est $-\\dfrac14$ : elle est finie, donc il n'y a pas d'asymptote.",
+            "c": "En $-1$ la limite est finie ; en $3$ elle est infinie.",
+            "d": "Erreur de signe : $x^{2}-2x-3=(x-3)(x+1)$.",
+            "e": "Erreur de signe : la racine est $3$.",
+            "f": "En $3$, le numérateur tend vers $4$ et le dénominateur vers $0$ : la limite est infinie."
+          },
+          "verify": "limit((x+1)/(x**2-2*x-3),x,-1) == -Rational(1,4) and limit((x+1)/(x**2-2*x-3),x,3,'+') == oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "e1-1-q3",
+          "capacites": [
+            "1bac.representation.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=\\dfrac{\\sqrt{9x^{2}+1}}{2x-1}$. Au voisinage de $-\\infty$, $(C_f)$ admet l'asymptote :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$y=-\\dfrac32$"
+            },
+            {
+              "id": "b",
+              "text": "$y=\\dfrac32$"
+            },
+            {
+              "id": "c",
+              "text": "$y=\\dfrac92$"
+            },
+            {
+              "id": "d",
+              "text": "$y=-\\dfrac92$"
+            },
+            {
+              "id": "e",
+              "text": "$y=-3$"
+            },
+            {
+              "id": "f",
+              "text": "$y=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pour $x<0$ : $\\sqrt{9x^{2}+1}=-x\\sqrt{9+\\dfrac{1}{x^{2}}}$.",
+          "correction": [
+            "Soit $x<0$. On a : $f(x)=\\dfrac{|x|\\sqrt{9+\\frac{1}{x^{2}}}}{x\\left(2-\\frac1x\\right)}=\\dfrac{-\\sqrt{9+\\frac{1}{x^{2}}}}{2-\\frac1x}$ $\\{|x|=-x\\}$.",
+            "Alors : $\\lim\\limits_{x\\to-\\infty}f(x)=-\\dfrac{3}{2}$.",
+            "Donc : $\\boxed{y=-\\dfrac32}$ est asymptote au voisinage de $-\\infty$."
+          ],
+          "misconceptions": {
+            "b": "C'est l'asymptote en $+\\infty$. Pour $x<0$ : $\\sqrt{x^{2}}=|x|=-x$.",
+            "c": "$\\sqrt{9}=3$, et $\\sqrt{x^{2}}=-x$ au voisinage de $-\\infty$.",
+            "d": "$\\sqrt{9}=3$ : tu as oublié la racine carrée.",
+            "e": "Tu as oublié de diviser par le coefficient $2$.",
+            "f": "Le numérateur et le dénominateur sont du même ordre : la limite n'est pas $0$."
+          },
+          "verify": "limit(sqrt(9*x**2+1)/(2*x-1),x,-oo) == -Rational(3,2)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "e1-1-q4",
+          "capacites": [
+            "1bac.representation.c4"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f(x)=\\dfrac{ax^{2}+bx-6}{x^{2}-4}$. On sait que $(C_f)$ admet l'asymptote horizontale $y=2$ et que sa SEULE asymptote verticale est $x=-2$. Alors :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$a=2$ et $b=-1$"
+            },
+            {
+              "id": "b",
+              "text": "$a=2$ et $b=1$"
+            },
+            {
+              "id": "c",
+              "text": "$a=2$ et $b=-7$"
+            },
+            {
+              "id": "d",
+              "text": "$a=2$ et $b=0$"
+            },
+            {
+              "id": "e",
+              "text": "$a=-2$ et $b=7$"
+            },
+            {
+              "id": "f",
+              "text": "$a=4$ et $b=-5$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pour que $x=2$ ne soit pas une asymptote, que doit valoir le numérateur en $2$ ?",
+          "correction": [
+            "On a : $\\lim\\limits_{x\\to\\pm\\infty}f(x)=a$, alors $a=2$.",
+            "En $2$, le dénominateur s'annule. Si le numérateur ne s'annulait pas en $2$, la droite $x=2$ serait une asymptote.",
+            "Alors : $2\\times4+2b-6=0$, c'est-à-dire $b=-1$.",
+            "Vérification : $2x^{2}-x-6=(x-2)(2x+3)$, alors $f(x)=\\dfrac{2x+3}{x+2}$ pour $x\\in D_f$.",
+            "La limite en $2$ est $\\dfrac74$ et la droite $x=-2$ est bien une asymptote.",
+            "Donc : $\\boxed{a=2\\ \\text{ et }\\ b=-1}$"
+          ],
+          "misconceptions": {
+            "b": "Avec $b=1$, le numérateur s'annule en $-2$ : la seule asymptote verticale est alors $x=2$.",
+            "c": "Erreur de signe : le numérateur en $2$ vaut $8+2b-6$.",
+            "d": "$8-6\\neq0$ : la droite $x=2$ serait encore une asymptote.",
+            "e": "La limite à l'infini est $a$ : il faut $a=2$.",
+            "f": "La limite à l'infini est $\\dfrac{a}{1}$, et non $\\dfrac{a}{2}$."
+          },
+          "verify": "limit((2*x**2-x-6)/(x**2-4),x,2) == Rational(7,4) and limit((2*x**2-x-6)/(x**2-4),x,-2,'+') == -oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e1-2",
+      "number": 2,
+      "title": "Asymptote oblique",
+      "exercises": [
+        {
+          "id": "e1-2-q1",
+          "capacites": [
+            "1bac.representation.c4"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f(x)=-3x+4+\\dfrac{2}{x^{2}+1}$. Au voisinage de $+\\infty$, $(C_f)$ admet l'asymptote :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$y=-3x+4$"
+            },
+            {
+              "id": "b",
+              "text": "$y=-3x$"
+            },
+            {
+              "id": "c",
+              "text": "$y=-3x+6$"
+            },
+            {
+              "id": "d",
+              "text": "$y=4$"
+            },
+            {
+              "id": "e",
+              "text": "$y=3x+4$"
+            },
+            {
+              "id": "f",
+              "text": "$y=-3x+2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Quelle partie de $f(x)$ tend vers $0$ ?",
+          "correction": [
+            "On a : $f(x)-(-3x+4)=\\dfrac{2}{x^{2}+1}$ et $\\lim\\limits_{x\\to+\\infty}\\dfrac{2}{x^{2}+1}=0$.",
+            "Donc : $\\boxed{y=-3x+4}$ est asymptote oblique au voisinage de $+\\infty$."
+          ],
+          "misconceptions": {
+            "b": "$f(x)+3x$ tend vers $4$, pas vers $0$.",
+            "c": "$\\dfrac{2}{x^{2}+1}$ tend vers $0$, pas vers $2$.",
+            "d": "$f(x)$ tend vers $-\\infty$ : l'asymptote n'est pas horizontale.",
+            "e": "Attention au signe du coefficient de $x$.",
+            "f": "L'ordonnée à l'origine est la limite de $f(x)+3x$, c'est-à-dire $4$."
+          },
+          "verify": "limit(2/(x**2+1),x,oo) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "e1-2-q2",
+          "capacites": [
+            "1bac.representation.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=\\dfrac{2x^{2}-5x+1}{x-1}$. L'asymptote oblique de $(C_f)$ a pour équation :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$y=2x-3$"
+            },
+            {
+              "id": "b",
+              "text": "$y=2x-5$"
+            },
+            {
+              "id": "c",
+              "text": "$y=2x$"
+            },
+            {
+              "id": "d",
+              "text": "$y=2x-7$"
+            },
+            {
+              "id": "e",
+              "text": "$y=2x+3$"
+            },
+            {
+              "id": "f",
+              "text": "$y=2x-2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche $a$, $b$, $c$ tels que $f(x)=ax+b+\\dfrac{c}{x-1}$.",
+          "correction": [
+            "On a : $\\lim\\limits_{x\\to+\\infty}\\dfrac{f(x)}{x}=2$.",
+            "On a : $f(x)-2x=\\dfrac{2x^{2}-5x+1-2x^{2}+2x}{x-1}=\\dfrac{-3x+1}{x-1}$.",
+            "Alors : $\\lim\\limits_{x\\to+\\infty}(f(x)-2x)=-3$ (même calcul en $-\\infty$).",
+            "Donc : $\\boxed{y=2x-3}$"
+          ],
+          "misconceptions": {
+            "b": "On ne garde pas les coefficients du numérateur : il faut diviser par $x-1$.",
+            "c": "Il faut encore calculer $\\lim\\limits_{x\\to+\\infty}(f(x)-2x)$ : elle vaut $-3$.",
+            "d": "$f(x)-2x=\\dfrac{-5x+1+2x}{x-1}$ : on ajoute $2x$, on ne l'enlève pas.",
+            "e": "Erreur de signe dans $\\lim\\limits_{x\\to+\\infty}\\dfrac{-3x+1}{x-1}$.",
+            "f": "$-2$ est le reste de la division, pas l'ordonnée à l'origine."
+          },
+          "verify": "limit((2*x**2-5*x+1)/(x-1)-2*x+3,x,oo) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "e1-2-q3",
+          "capacites": [
+            "1bac.representation.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=\\sqrt{4x^{2}+8x+5}$. Au voisinage de $-\\infty$, $(C_f)$ admet l'asymptote :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$y=-2x-2$"
+            },
+            {
+              "id": "b",
+              "text": "$y=2x+2$"
+            },
+            {
+              "id": "c",
+              "text": "$y=-2x$"
+            },
+            {
+              "id": "d",
+              "text": "$y=-2x+2$"
+            },
+            {
+              "id": "e",
+              "text": "$y=-4x-2$"
+            },
+            {
+              "id": "f",
+              "text": "$y=2x-2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $\\lim\\limits_{x\\to-\\infty}\\dfrac{f(x)}{x}$, puis $\\lim\\limits_{x\\to-\\infty}(f(x)+2x)$ avec la quantité conjuguée.",
+          "correction": [
+            "Soit $x<0$. On a : $\\dfrac{f(x)}{x}=-\\sqrt{4+\\dfrac8x+\\dfrac{5}{x^{2}}}$, alors $\\lim\\limits_{x\\to-\\infty}\\dfrac{f(x)}{x}=-2$.",
+            "On a : $f(x)+2x=\\dfrac{8x+5}{f(x)-2x}=\\dfrac{8+\\frac5x}{\\frac{f(x)}{x}-2}$.",
+            "Alors : $\\lim\\limits_{x\\to-\\infty}(f(x)+2x)=\\dfrac{8}{-4}=-2$.",
+            "Donc : $\\boxed{y=-2x-2}$"
+          ],
+          "misconceptions": {
+            "b": "C'est l'asymptote au voisinage de $+\\infty$.",
+            "c": "$f(x)+2x$ tend vers $-2$, pas vers $0$.",
+            "d": "Erreur de signe : pour $x<0$, $f(x)+2x=\\dfrac{8x+5}{f(x)-2x}$ tend vers $-2$.",
+            "e": "$\\sqrt{4x^{2}}=2|x|$, et non $4|x|$.",
+            "f": "Au voisinage de $-\\infty$, $\\dfrac{f(x)}{x}$ tend vers $-2$."
+          },
+          "verify": "limit(sqrt(4*x**2+8*x+5)+2*x+2,x,-oo) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "e1-2-q4",
+          "capacites": [
+            "1bac.representation.c4"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f(x)=ax+\\sqrt{x^{2}+bx+2}$. La droite $y=3x-1$ est asymptote à $(C_f)$ au voisinage de $+\\infty$ pour :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$a=2$ et $b=-2$"
+            },
+            {
+              "id": "b",
+              "text": "$a=3$ et $b=-1$"
+            },
+            {
+              "id": "c",
+              "text": "$a=2$ et $b=-1$"
+            },
+            {
+              "id": "d",
+              "text": "$a=4$ et $b=2$"
+            },
+            {
+              "id": "e",
+              "text": "$a=2$ et $b=2$"
+            },
+            {
+              "id": "f",
+              "text": "$a=3$ et $b=-2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $\\lim\\limits_{x\\to+\\infty}\\dfrac{f(x)}{x}$ et $\\lim\\limits_{x\\to+\\infty}\\left(\\sqrt{x^{2}+bx+2}-x\\right)$ en fonction de $a$ et $b$.",
+          "correction": [
+            "Pour $x>0$ assez grand : $\\dfrac{f(x)}{x}=a+\\sqrt{1+\\dfrac bx+\\dfrac{2}{x^{2}}}$, de limite $a+1$.",
+            "Alors : $a+1=3$, c'est-à-dire $a=2$.",
+            "On a : $f(x)-3x=\\sqrt{x^{2}+bx+2}-x$",
+            "$=\\dfrac{bx+2}{\\sqrt{x^{2}+bx+2}+x}=\\dfrac{b+\\frac2x}{\\sqrt{1+\\frac bx+\\frac{2}{x^{2}}}+1}$",
+            "Alors : la limite est $\\dfrac b2$, et on veut $\\dfrac b2=-1$.",
+            "Donc : $\\boxed{a=2\\ \\text{ et }\\ b=-2}$"
+          ],
+          "misconceptions": {
+            "b": "La racine donne aussi un terme en $x$ : le coefficient directeur est $a+1$.",
+            "c": "$\\sqrt{x^{2}+bx+2}-x$ tend vers $\\dfrac{b}{2}$, et non vers $b$.",
+            "d": "C'est la solution au voisinage de $-\\infty$, où $\\sqrt{x^{2}}=-x$.",
+            "e": "Erreur de signe : il faut $\\dfrac b2=-1$.",
+            "f": "Le coefficient directeur est $a+1$, et non $a$."
+          },
+          "verify": "limit(2*x+sqrt(x**2-2*x+2)-3*x+1,x,oo) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "e1-2-m1",
+          "capacites": [
+            "1bac.representation.c4"
+          ],
+          "title": "Méthode : asymptotes obliques avec une racine carrée",
+          "statement": "Soit $f(x)=\\sqrt{9x^{2}+6x}$. 1) Déterminer $D_f$. 2) Montrer que $(C_f)$ admet une asymptote oblique au voisinage de $+\\infty$. 3) Même question au voisinage de $-\\infty$.",
+          "method": [
+            "On calcule la limite $a$ de $\\dfrac{f(x)}{x}$, en faisant attention à $\\sqrt{x^{2}}=|x|$.",
+            "On calcule la limite $b$ de $f(x)-ax$ avec la quantité conjuguée.",
+            "On conclut : $y=ax+b$."
+          ],
+          "correction": [
+            "1) On a : $9x^{2}+6x\\geq0\\iff3x(3x+2)\\geq0$.",
+            "Donc : $\\boxed{D_f=\\left]-\\infty;-\\dfrac23\\right]\\cup[0;+\\infty[}$",
+            "2) Soit $x>0$. On a : $\\dfrac{f(x)}{x}=\\sqrt{9+\\dfrac6x}$, de limite $3$.",
+            "On a : $f(x)-3x=\\dfrac{6x}{f(x)+3x}=\\dfrac{6}{\\sqrt{9+\\frac6x}+3}$, de limite $1$.",
+            "Donc : $\\boxed{y=3x+1}$ est asymptote au voisinage de $+\\infty$.",
+            "3) Soit $x<-\\dfrac23$. On a : $\\dfrac{f(x)}{x}=-\\sqrt{9+\\dfrac6x}$, de limite $-3$.",
+            "On a : $f(x)+3x=\\dfrac{6x}{f(x)-3x}=\\dfrac{6}{-\\sqrt{9+\\frac6x}-3}$, de limite $-1$.",
+            "Donc : $\\boxed{y=-3x-1}$ est asymptote au voisinage de $-\\infty$."
+          ],
+          "verify": "limit(sqrt(9*x**2+6*x)-3*x,x,oo) == 1 and limit(sqrt(9*x**2+6*x)+3*x,x,-oo) == -1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e1-3",
+      "number": 3,
+      "title": "Position de la courbe et de son asymptote",
+      "exercises": [
+        {
+          "id": "e1-3-q1",
+          "capacites": [
+            "1bac.representation.c4"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f$ une fonction définie sur $\\mathbb{R}$ telle que $f(x)-(x-2)=\\dfrac{-5}{x^{2}+1}$, et $(D):y=x-2$. Alors :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(C_f)$ est au-dessous de $(D)$ sur $\\mathbb{R}$"
+            },
+            {
+              "id": "b",
+              "text": "$(C_f)$ est au-dessus de $(D)$ sur $\\mathbb{R}$"
+            },
+            {
+              "id": "c",
+              "text": "$(C_f)$ est au-dessus de $(D)$ seulement sur $]2;+\\infty[$"
+            },
+            {
+              "id": "d",
+              "text": "$(C_f)$ est au-dessous de $(D)$ seulement sur $[0;+\\infty[$"
+            },
+            {
+              "id": "e",
+              "text": "$(C_f)$ coupe $(D)$ au point d'abscisse $0$"
+            },
+            {
+              "id": "f",
+              "text": "$(C_f)$ coupe $(D)$ au point d'abscisse $2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Étudie le signe de $f(x)-(x-2)$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On a : $x^{2}+1>0$ et $-5<0$, alors $f(x)-(x-2)<0$.",
+            "Donc : $\\boxed{(C_f)\\text{ est au-dessous de }(D)\\text{ sur }\\mathbb{R}}$"
+          ],
+          "misconceptions": {
+            "b": "$\\dfrac{-5}{x^{2}+1}$ est négatif : $f(x)<x-2$.",
+            "c": "On étudie le signe de $f(x)-(x-2)$, pas celui de $x-2$.",
+            "d": "$x^{2}+1>0$ pour tout réel $x$ : le signe est le même partout.",
+            "e": "Pour $x=0$ la différence vaut $-5$, pas $0$.",
+            "f": "$2$ annule $x-2$, pas la différence $f(x)-(x-2)$."
+          },
+          "verify": "-5/(1+0) < 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "e1-3-q2",
+          "capacites": [
+            "1bac.representation.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=x+1+\\dfrac{x-2}{x^{2}+1}$ et $(D):y=x+1$. Alors $(C_f)$ est strictement au-dessus de $(D)$ sur :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$]2;+\\infty[$"
+            },
+            {
+              "id": "b",
+              "text": "$]-\\infty;2[$"
+            },
+            {
+              "id": "c",
+              "text": "$]-1;+\\infty[$"
+            },
+            {
+              "id": "d",
+              "text": "$\\mathbb{R}$"
+            },
+            {
+              "id": "e",
+              "text": "$]0;+\\infty[$"
+            },
+            {
+              "id": "f",
+              "text": "$]-\\infty;-1[\\,\\cup\\,]1;+\\infty[$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$f(x)-(x+1)$ a le signe de son numérateur : pourquoi ?",
+          "correction": [
+            "On a : $f(x)-(x+1)=\\dfrac{x-2}{x^{2}+1}$ et $x^{2}+1>0$.",
+            "Alors : $f(x)-(x+1)$ a le signe de $x-2$.",
+            "Donc : $\\boxed{(C_f)\\text{ est strictement au-dessus de }(D)\\text{ sur }]2;+\\infty[}$"
+          ],
+          "misconceptions": {
+            "b": "Sur cet intervalle $x-2<0$ : $(C_f)$ est au-dessous.",
+            "c": "$-1$ annule $x+1$ ; il faut le signe de $\\dfrac{x-2}{x^{2}+1}$.",
+            "d": "Le dénominateur est positif, mais le numérateur $x-2$ change de signe.",
+            "e": "Pour $x=1$, la différence est $-\\dfrac12$.",
+            "f": "$x^{2}+1$ ne s'annule jamais : tu as étudié $x^{2}-1$."
+          },
+          "verify": "solve(x-2,x) == [2]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "e1-3-q3",
+          "capacites": [
+            "1bac.representation.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=2x-1+\\dfrac{3x+6}{x^{2}+x+1}$ et $(D):y=2x-1$ son asymptote. $(C_f)$ et $(D)$ se coupent au point :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(-2;-5)$"
+            },
+            {
+              "id": "b",
+              "text": "$(2;3)$"
+            },
+            {
+              "id": "c",
+              "text": "$(-2;0)$"
+            },
+            {
+              "id": "d",
+              "text": "$\\left(\\dfrac12;0\\right)$"
+            },
+            {
+              "id": "e",
+              "text": "$(0;5)$"
+            },
+            {
+              "id": "f",
+              "text": "aucun : une courbe ne coupe jamais son asymptote"
+            }
+          ],
+          "answer": "a",
+          "hint": "Résous $f(x)=2x-1$.",
+          "correction": [
+            "$f(x)=2x-1\\iff\\dfrac{3x+6}{x^{2}+x+1}=0$ $\\{x^{2}+x+1>0$ car $\\Delta=-3\\}$",
+            "$\\iff x=-2$",
+            "L'ordonnée est $2\\times(-2)-1=-5$.",
+            "Donc : $\\boxed{(C_f)\\cap(D)=\\{(-2;-5)\\}}$"
+          ],
+          "misconceptions": {
+            "b": "$3x+6=0$ donne $x=-2$, et non $2$.",
+            "c": "Le point est sur $(D)$ : son ordonnée est $2\\times(-2)-1$.",
+            "d": "C'est l'intersection de $(D)$ avec l'axe des abscisses.",
+            "e": "C'est l'intersection de $(C_f)$ avec l'axe des ordonnées.",
+            "f": "C'est faux : une courbe peut couper son asymptote oblique ou horizontale."
+          },
+          "verify": "solve(3*x+6,x) == [-2]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "e1-3-q4",
+          "capacites": [
+            "1bac.representation.c4"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f(x)=\\dfrac{2x^{3}+x^{2}-x-4}{x^{2}-1}$ et $(D)$ son asymptote oblique. $(C_f)$ est strictement au-dessus de $(D)$ sur :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$]-1;1[\\,\\cup\\,]3;+\\infty[$"
+            },
+            {
+              "id": "b",
+              "text": "$]3;+\\infty[$"
+            },
+            {
+              "id": "c",
+              "text": "$]-\\infty;-1[\\,\\cup\\,]1;3[$"
+            },
+            {
+              "id": "d",
+              "text": "$]-\\infty;-1[\\,\\cup\\,]1;+\\infty[$"
+            },
+            {
+              "id": "e",
+              "text": "$]-1;3[$"
+            },
+            {
+              "id": "f",
+              "text": "$]-\\infty;-1[\\,\\cup\\,]3;+\\infty[$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Divise le numérateur par $x^{2}-1$, puis fais un tableau de signes avec trois facteurs.",
+          "correction": [
+            "On a : $(2x+1)(x^{2}-1)=2x^{3}+x^{2}-2x-1$.",
+            "Alors : $f(x)=2x+1+\\dfrac{x-3}{x^{2}-1}$ et $(D):y=2x+1$ $\\left\\{\\lim\\limits_{x\\to\\pm\\infty}\\dfrac{x-3}{x^{2}-1}=0\\right\\}$.",
+            "On étudie le signe de $\\dfrac{x-3}{(x-1)(x+1)}$ :",
+            "négatif sur $]-\\infty;-1[$, positif sur $]-1;1[$,",
+            "négatif sur $]1;3[$, positif sur $]3;+\\infty[$.",
+            "Donc : $\\boxed{]-1;1[\\,\\cup\\,]3;+\\infty[}$"
+          ],
+          "misconceptions": {
+            "b": "Entre $-1$ et $1$, $x-3$ et $x^{2}-1$ sont tous les deux négatifs : le quotient est positif.",
+            "c": "C'est l'ensemble où $(C_f)$ est au-dessous de $(D)$.",
+            "d": "Tu as étudié seulement le signe de $x^{2}-1$ : il faut aussi le numérateur $x-3$.",
+            "e": "Entre $1$ et $3$ le quotient est négatif, et $1\\notin D_f$.",
+            "f": "Pour $x<-1$, $x-3<0$ et $x^{2}-1>0$ : le quotient est négatif."
+          },
+          "verify": "expand((2*x+1)*(x**2-1)+x-3) == 2*x**3+x**2-x-4",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

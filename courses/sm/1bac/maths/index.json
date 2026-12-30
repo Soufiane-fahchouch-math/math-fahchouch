@@ -640,12 +640,48 @@
       "number": 12,
       "mode": "entrainement",
       "semestre": "s2",
-      "locked": true,
       "title": {
         "fr": "Étude de fonctions",
         "en": "Study of functions"
       },
-      "lessons": []
+      "lessons": [
+        {
+          "id": "partie-1-asymptotes",
+          "number": 1,
+          "title": {
+            "fr": "Asymptotes",
+            "en": "Asymptotes"
+          },
+          "file": "etude-fonctions/partie-1-asymptotes.json"
+        },
+        {
+          "id": "partie-2-branches-infinies",
+          "number": 2,
+          "title": {
+            "fr": "Branches paraboliques et bilan des branches infinies",
+            "en": "Parabolic branches and summary of infinite branches"
+          },
+          "file": "etude-fonctions/partie-2-branches-infinies.json"
+        },
+        {
+          "id": "partie-3-concavite-symetries",
+          "number": 3,
+          "title": {
+            "fr": "Concavité, points d'inflexion et symétries",
+            "en": "Concavity, inflection points and symmetries"
+          },
+          "file": "etude-fonctions/partie-3-concavite-symetries.json"
+        },
+        {
+          "id": "partie-4-etudes-resolution",
+          "number": 4,
+          "title": {
+            "fr": "Études de fonctions et résolution graphique",
+            "en": "Studying functions and graphical solving"
+          },
+          "file": "etude-fonctions/partie-4-etudes-resolution.json"
+        }
+      ]
     },
     {
       "id": "denombrement",

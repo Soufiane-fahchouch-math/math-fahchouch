@@ -1,0 +1,495 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-2-branches-infinies",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "etude-fonctions",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 2,
+  "title": "Branches paraboliques et bilan des branches infinies",
+  "summary": "Tu sais reconnaître une branche parabolique, donner sa direction et choisir la bonne branche infinie dans chaque cas.",
+  "capacites": [
+    "1bac.representation.c4"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "e2-1",
+      "number": 1,
+      "title": "Branches paraboliques",
+      "exercises": [
+        {
+          "id": "e2-1-q1",
+          "capacites": [
+            "1bac.representation.c4"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f(x)=-2x^{2}+5$. Au voisinage de $+\\infty$, $(C_f)$ admet :",
+          "options": [
+            {
+              "id": "a",
+              "text": "une branche parabolique de direction l'axe des ordonnées"
+            },
+            {
+              "id": "b",
+              "text": "une branche parabolique de direction l'axe des abscisses"
+            },
+            {
+              "id": "c",
+              "text": "une branche parabolique de direction la droite $y=-2x$"
+            },
+            {
+              "id": "d",
+              "text": "l'asymptote horizontale $y=5$"
+            },
+            {
+              "id": "e",
+              "text": "l'asymptote oblique $y=-2x+5$"
+            },
+            {
+              "id": "f",
+              "text": "aucune branche infinie"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $\\lim\\limits_{x\\to+\\infty}\\dfrac{f(x)}{x}$.",
+          "correction": [
+            "On a : $\\lim\\limits_{x\\to+\\infty}f(x)=-\\infty$ et $\\dfrac{f(x)}{x}=-2x+\\dfrac5x$, de limite $-\\infty$.",
+            "Donc : c'est $\\boxed{\\text{une branche parabolique de direction }(Oy)}$."
+          ],
+          "misconceptions": {
+            "b": "$\\dfrac{f(x)}{x}=-2x+\\dfrac5x$ tend vers $-\\infty$, pas vers $0$.",
+            "c": "$\\dfrac{f(x)}{x}$ n'a pas de limite finie.",
+            "d": "$f(x)$ tend vers $-\\infty$ : pas d'asymptote horizontale.",
+            "e": "Le terme est $-2x^{2}$, et non $-2x$.",
+            "f": "$f(x)$ tend vers $-\\infty$ : il y a une branche infinie."
+          },
+          "verify": "limit((-2*x**2+5)/x,x,oo) == -oo",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "e2-1-q2",
+          "capacites": [
+            "1bac.representation.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=\\dfrac{x^{2}}{x\\sqrt x+1}$. Au voisinage de $+\\infty$, $(C_f)$ admet :",
+          "options": [
+            {
+              "id": "a",
+              "text": "une branche parabolique de direction l'axe des abscisses"
+            },
+            {
+              "id": "b",
+              "text": "une branche parabolique de direction l'axe des ordonnées"
+            },
+            {
+              "id": "c",
+              "text": "l'asymptote horizontale $y=0$"
+            },
+            {
+              "id": "d",
+              "text": "l'asymptote horizontale $y=1$"
+            },
+            {
+              "id": "e",
+              "text": "l'asymptote oblique $y=x$"
+            },
+            {
+              "id": "f",
+              "text": "une branche parabolique de direction la droite $y=x$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Divise le numérateur et le dénominateur par $x\\sqrt x$.",
+          "correction": [
+            "Soit $x>0$. On a : $f(x)=\\dfrac{\\sqrt x}{1+\\frac{1}{x\\sqrt x}}$, alors $\\lim\\limits_{x\\to+\\infty}f(x)=+\\infty$.",
+            "On a : $\\dfrac{f(x)}{x}=\\dfrac{1}{\\sqrt x\\left(1+\\frac{1}{x\\sqrt x}\\right)}$, de limite $0$.",
+            "Donc : c'est $\\boxed{\\text{une branche parabolique de direction }(Ox)}$."
+          ],
+          "misconceptions": {
+            "b": "$\\dfrac{f(x)}{x}=\\dfrac{x}{x\\sqrt x+1}$ tend vers $0$, pas vers $+\\infty$.",
+            "c": "C'est $\\dfrac{f(x)}{x}$ qui tend vers $0$ ; $f(x)$ tend vers $+\\infty$.",
+            "d": "$x\\sqrt x$ n'est pas du même ordre que $x^{2}$.",
+            "e": "$\\dfrac{f(x)}{x}$ tend vers $0$, pas vers $1$.",
+            "f": "$\\dfrac{f(x)}{x}$ tend vers $0$, pas vers $1$."
+          },
+          "verify": "limit(x**2/(x*sqrt(x)+1),x,oo) == oo and limit(x/(x*sqrt(x)+1),x,oo) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "e2-1-q3",
+          "capacites": [
+            "1bac.representation.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=4x-\\sqrt{x+9}$. Au voisinage de $+\\infty$, $(C_f)$ admet :",
+          "options": [
+            {
+              "id": "a",
+              "text": "une branche parabolique de direction la droite $y=4x$"
+            },
+            {
+              "id": "b",
+              "text": "l'asymptote oblique $y=4x$"
+            },
+            {
+              "id": "c",
+              "text": "l'asymptote oblique $y=4x-3$"
+            },
+            {
+              "id": "d",
+              "text": "une branche parabolique de direction l'axe des abscisses"
+            },
+            {
+              "id": "e",
+              "text": "une branche parabolique de direction l'axe des ordonnées"
+            },
+            {
+              "id": "f",
+              "text": "une branche parabolique de direction la droite $y=3x$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Après $\\dfrac{f(x)}{x}$, calcule la limite de $f(x)-4x$.",
+          "correction": [
+            "On a : $\\dfrac{f(x)}{x}=4-\\sqrt{\\dfrac1x+\\dfrac{9}{x^{2}}}$, de limite $4$ ; alors $f(x)$ tend vers $+\\infty$.",
+            "On a : $f(x)-4x=-\\sqrt{x+9}$, de limite $-\\infty$.",
+            "Donc : c'est $\\boxed{\\text{une branche parabolique de direction }y=4x}$."
+          ],
+          "misconceptions": {
+            "b": "$f(x)-4x=-\\sqrt{x+9}$ tend vers $-\\infty$, pas vers $0$.",
+            "c": "$\\sqrt{x+9}$ n'est pas égal à $3$ : il tend vers $+\\infty$.",
+            "d": "$\\dfrac{f(x)}{x}$ tend vers $4$, pas vers $0$.",
+            "e": "$\\dfrac{f(x)}{x}$ tend vers $4$ : c'est une limite finie.",
+            "f": "$\\dfrac{\\sqrt{x+9}}{x}$ tend vers $0$, pas vers $1$."
+          },
+          "verify": "limit((4*x-sqrt(x+9))/x,x,oo) == 4 and limit(-sqrt(x+9),x,oo) == -oo",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "e2-1-q4",
+          "capacites": [
+            "1bac.representation.c4"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $m\\geq0$ et $f_m(x)=\\sqrt{mx^{2}+x}-2x$. $(C_{f_m})$ admet au voisinage de $+\\infty$ une branche parabolique de direction la droite $y=-2x$ si et seulement si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m=0$"
+            },
+            {
+              "id": "b",
+              "text": "$m=4$"
+            },
+            {
+              "id": "c",
+              "text": "$m>0$"
+            },
+            {
+              "id": "d",
+              "text": "$m=0$ ou $m=4$"
+            },
+            {
+              "id": "e",
+              "text": "$m\\neq4$"
+            },
+            {
+              "id": "f",
+              "text": "cela n'arrive jamais"
+            }
+          ],
+          "answer": "a",
+          "hint": "Sépare les cas $m=0$ et $m>0$, puis calcule la limite de $\\dfrac{f_m(x)}{x}$.",
+          "correction": [
+            "Pour $x>0$ : $\\dfrac{f_m(x)}{x}=\\sqrt{m+\\dfrac1x}-2$, de limite $\\sqrt m-2$.",
+            "La direction $y=-2x$ demande $\\sqrt m-2=-2$, c'est-à-dire $m=0$.",
+            "Pour $m=0$ : $f_0(x)=\\sqrt x-2x$ tend vers $-\\infty$ $\\left\\{f_0(x)=x\\left(\\dfrac{1}{\\sqrt x}-2\\right)\\right\\}$.",
+            "On a : $f_0(x)+2x=\\sqrt x$ tend vers $+\\infty$ : c'est bien une branche parabolique.",
+            "Donc : $\\boxed{m=0}$"
+          ],
+          "misconceptions": {
+            "b": "Pour $m=4$, $f_4(x)$ tend vers $\\dfrac14$ : c'est une asymptote horizontale.",
+            "c": "Pour $m>0$, $f_m(x)-(\\sqrt m-2)x$ a une limite finie : c'est une asymptote.",
+            "d": "Pour $m=4$, la courbe a une asymptote horizontale.",
+            "e": "Pour $m=1$ par exemple, la droite $y=-x+\\dfrac12$ est asymptote.",
+            "f": "Regarde le cas $m=0$ : $f_0(x)=\\sqrt x-2x$."
+          },
+          "verify": "limit((sqrt(x)-2*x)/x,x,oo) == -2 and limit(sqrt(4*x**2+x)-2*x,x,oo) == Rational(1,4)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "e2-1-m1",
+          "capacites": [
+            "1bac.representation.c4"
+          ],
+          "title": "Méthode : asymptote oblique ou branche parabolique ?",
+          "statement": "Soient $f(x)=\\dfrac{2x^{2}+x\\sqrt x}{x+1}$ et $g(x)=\\dfrac{2x^{2}+\\sqrt x}{x+1}$, définies sur $[0;+\\infty[$. Étudier la branche infinie de $(C_f)$, puis celle de $(C_g)$, au voisinage de $+\\infty$.",
+          "method": [
+            "On vérifie que la fonction tend vers l'infini.",
+            "On calcule la limite $a$ de $\\dfrac{f(x)}{x}$.",
+            "On calcule la limite de $f(x)-ax$ : finie, c'est une asymptote oblique ; infinie, c'est une branche parabolique."
+          ],
+          "correction": [
+            "Soit $x>0$. On a : $\\dfrac{f(x)}{x}=\\dfrac{2+\\frac{1}{\\sqrt x}}{1+\\frac1x}$, de limite $2$ ; alors $f(x)$ tend vers $+\\infty$.",
+            "On a : $f(x)-2x=\\dfrac{x\\sqrt x-2x}{x+1}=\\dfrac{\\sqrt x-2}{1+\\frac1x}$, de limite $+\\infty$.",
+            "Donc : $(C_f)$ a $\\boxed{\\text{une branche parabolique de direction }y=2x}$.",
+            "On a : $\\dfrac{g(x)}{x}=\\dfrac{2+\\frac{1}{x\\sqrt x}}{1+\\frac1x}$, de limite $2$ ; alors $g(x)$ tend vers $+\\infty$.",
+            "On a : $g(x)-2x=\\dfrac{\\sqrt x-2x}{x+1}=\\dfrac{\\frac{1}{\\sqrt x}-2}{1+\\frac1x}$, de limite $-2$.",
+            "Donc : $(C_g)$ a $\\boxed{\\text{l'asymptote oblique }y=2x-2}$."
+          ],
+          "verify": "limit((sqrt(x)-2*x)/(x+1),x,oo) == -2 and limit((x*sqrt(x)-2*x)/(x+1),x,oo) == oo",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e2-2",
+      "number": 2,
+      "title": "Bilan : quelle branche infinie ?",
+      "exercises": [
+        {
+          "id": "e2-2-q1",
+          "capacites": [
+            "1bac.representation.c4"
+          ],
+          "difficulty": "easy",
+          "question": "On sait que $\\lim\\limits_{x\\to+\\infty}f(x)=7$ et $\\lim\\limits_{x\\to+\\infty}\\dfrac{f(x)}{x}=0$. Au voisinage de $+\\infty$, $(C_f)$ admet :",
+          "options": [
+            {
+              "id": "a",
+              "text": "l'asymptote horizontale $y=7$"
+            },
+            {
+              "id": "b",
+              "text": "une branche parabolique de direction l'axe des abscisses"
+            },
+            {
+              "id": "c",
+              "text": "l'asymptote horizontale $y=0$"
+            },
+            {
+              "id": "d",
+              "text": "l'asymptote verticale $x=7$"
+            },
+            {
+              "id": "e",
+              "text": "l'asymptote oblique $y=7x$"
+            },
+            {
+              "id": "f",
+              "text": "aucune asymptote"
+            }
+          ],
+          "answer": "a",
+          "hint": "Regarde d'abord la limite de $f(x)$ : est-elle finie ?",
+          "correction": [
+            "La limite de $f$ en $+\\infty$ est finie et vaut $7$.",
+            "Donc : $\\boxed{y=7}$ est asymptote horizontale au voisinage de $+\\infty$."
+          ],
+          "misconceptions": {
+            "b": "Il faudrait que $f(x)$ tende vers l'infini ; ici la limite est $7$.",
+            "c": "$0$ est la limite de $\\dfrac{f(x)}{x}$, pas celle de $f(x)$.",
+            "d": "Une limite finie quand $x\\to+\\infty$ donne une asymptote horizontale.",
+            "e": "$\\dfrac{f(x)}{x}$ tend vers $0$, pas vers $7$.",
+            "f": "Une limite finie en $+\\infty$ donne toujours une asymptote horizontale."
+          },
+          "verify": "limit(7+1/x,x,oo) == 7",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "e2-2-q2",
+          "capacites": [
+            "1bac.representation.c4"
+          ],
+          "difficulty": "medium",
+          "question": "$f$ est définie sur $\\mathbb{R}\\setminus\\{1\\}$ avec $\\lim\\limits_{x\\to-\\infty}f(x)=4$, $\\lim\\limits_{x\\to1^{-}}f(x)=-\\infty$, $\\lim\\limits_{x\\to1^{+}}f(x)=2$ et $\\lim\\limits_{x\\to+\\infty}f(x)=+\\infty$. Avec ces seules informations, les asymptotes dont on est sûr sont :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$y=4$ et $x=1$"
+            },
+            {
+              "id": "b",
+              "text": "$y=4$ seulement, car la limite en $1^{+}$ est finie"
+            },
+            {
+              "id": "c",
+              "text": "$x=4$ et $y=1$"
+            },
+            {
+              "id": "d",
+              "text": "$y=4$, $x=1$ et $y=2$"
+            },
+            {
+              "id": "e",
+              "text": "$x=1$ seulement"
+            },
+            {
+              "id": "f",
+              "text": "$y=4$, $x=1$ et une asymptote oblique en $+\\infty$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Une limite infinie d'un seul côté suffit pour l'asymptote verticale.",
+          "correction": [
+            "On a : $\\lim\\limits_{x\\to-\\infty}f(x)=4$, alors $y=4$ est asymptote au voisinage de $-\\infty$.",
+            "On a : $\\lim\\limits_{x\\to1^{-}}f(x)=-\\infty$, alors $x=1$ est asymptote verticale.",
+            "En $+\\infty$, il faudrait étudier $\\dfrac{f(x)}{x}$ : on ne peut rien dire.",
+            "Donc : $\\boxed{y=4\\ \\text{ et }\\ x=1}$"
+          ],
+          "misconceptions": {
+            "b": "Une seule limite infinie, à gauche ou à droite, suffit pour une asymptote verticale.",
+            "c": "Tu as échangé horizontale ($y=\\ldots$) et verticale ($x=\\ldots$).",
+            "d": "La limite $2$ est prise en $1^{+}$, pas à l'infini.",
+            "e": "La limite finie $4$ en $-\\infty$ donne l'asymptote $y=4$.",
+            "f": "$f(x)\\to+\\infty$ ne suffit pas : la branche peut être parabolique."
+          },
+          "verify": "limit(1/(x-1),x,1,'-') == -oo",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "e2-2-q3",
+          "capacites": [
+            "1bac.representation.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=x-\\sqrt{x^{2}-4x}$. Au voisinage de $+\\infty$, $(C_f)$ admet :",
+          "options": [
+            {
+              "id": "a",
+              "text": "l'asymptote horizontale $y=2$"
+            },
+            {
+              "id": "b",
+              "text": "l'asymptote horizontale $y=0$"
+            },
+            {
+              "id": "c",
+              "text": "l'asymptote horizontale $y=-2$"
+            },
+            {
+              "id": "d",
+              "text": "l'asymptote horizontale $y=4$"
+            },
+            {
+              "id": "e",
+              "text": "l'asymptote oblique $y=2x-2$"
+            },
+            {
+              "id": "f",
+              "text": "une branche parabolique de direction l'axe des abscisses"
+            }
+          ],
+          "answer": "a",
+          "hint": "Multiplie et divise par $x+\\sqrt{x^{2}-4x}$.",
+          "correction": [
+            "Soit $x>4$. On a : $f(x)=\\dfrac{x^{2}-(x^{2}-4x)}{x+\\sqrt{x^{2}-4x}}=\\dfrac{4}{1+\\sqrt{1-\\frac4x}}$.",
+            "Alors : $\\lim\\limits_{x\\to+\\infty}f(x)=\\dfrac42=2$.",
+            "Donc : $\\boxed{y=2}$ est asymptote horizontale."
+          ],
+          "misconceptions": {
+            "b": "$\\sqrt{x^{2}-4x}$ et $x$ ne se simplifient pas exactement : utilise la quantité conjuguée.",
+            "c": "Erreur de signe : $x^{2}-(x^{2}-4x)=+4x$.",
+            "d": "Le dénominateur $x+\\sqrt{x^{2}-4x}$ est équivalent à $2x$ : on divise par $2$.",
+            "e": "C'est l'asymptote au voisinage de $-\\infty$.",
+            "f": "La limite de $f(x)$ est finie."
+          },
+          "verify": "limit(x-sqrt(x**2-4*x),x,oo) == 2",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "e2-2-q4",
+          "capacites": [
+            "1bac.representation.c4"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f(x)=\\dfrac{x^{2}}{x+1}+\\sqrt{x^{2}+2x}$. Au voisinage de $-\\infty$, $(C_f)$ admet :",
+          "options": [
+            {
+              "id": "a",
+              "text": "l'asymptote horizontale $y=-2$"
+            },
+            {
+              "id": "b",
+              "text": "l'asymptote oblique $y=2x$"
+            },
+            {
+              "id": "c",
+              "text": "l'asymptote horizontale $y=0$"
+            },
+            {
+              "id": "d",
+              "text": "l'asymptote horizontale $y=-1$"
+            },
+            {
+              "id": "e",
+              "text": "l'asymptote oblique $y=2x-2$"
+            },
+            {
+              "id": "f",
+              "text": "une branche parabolique de direction l'axe des ordonnées"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $\\dfrac{x^{2}}{x+1}=x-1+\\dfrac{1}{x+1}$, puis étudie $\\sqrt{x^{2}+2x}+x$.",
+          "correction": [
+            "On a : $\\dfrac{x^{2}}{x+1}=x-1+\\dfrac{1}{x+1}$.",
+            "Alors : $f(x)=-1+\\dfrac{1}{x+1}+\\left(\\sqrt{x^{2}+2x}+x\\right)$.",
+            "Pour $x<-2$ : $\\sqrt{x^{2}+2x}+x=\\dfrac{2x}{\\sqrt{x^{2}+2x}-x}=\\dfrac{2}{-\\sqrt{1+\\frac2x}-1}$ $\\{|x|=-x\\}$.",
+            "Alors : cette expression tend vers $-1$ quand $x\\to-\\infty$.",
+            "Alors : $\\lim\\limits_{x\\to-\\infty}f(x)=-1+0-1=-2$.",
+            "Donc : $\\boxed{y=-2}$ est asymptote horizontale au voisinage de $-\\infty$."
+          ],
+          "misconceptions": {
+            "b": "C'est l'asymptote au voisinage de $+\\infty$ : pour $x<0$, $\\sqrt{x^{2}}=-x$.",
+            "c": "$\\sqrt{x^{2}+2x}+x$ tend vers $-1$ en $-\\infty$, et non vers $+1$.",
+            "d": "Il y a deux termes constants : $-1$ vient de la fraction et $-1$ de la racine.",
+            "e": "Les termes en $x$ se simplifient en $-\\infty$.",
+            "f": "Les deux termes tendent vers $-\\infty$ et $+\\infty$, mais leur somme a une limite finie."
+          },
+          "verify": "limit(x**2/(x+1)+sqrt(x**2+2*x),x,-oo) == -2",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}
