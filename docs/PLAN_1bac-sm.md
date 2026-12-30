@@ -73,8 +73,5 @@ En cas de doute mathématique : la question reste en brouillon et va dans la lis
 - **Produit scalaire : étude analytique (Ch06)** : aucune erreur trouvée à la lecture du polycopié ; aucune question laissée en brouillon.
 - **Barycentre dans le plan (Ch05)** : aucune erreur trouvée à la lecture du polycopié ; aucune question laissée en brouillon.
 
-- **En ligne, Dérivation, `d6-1-q3`** : on demande le « plus grand intervalle » où x³ − 3x est strictement décroissante et la réponse est ]−1 ; 1[. Le plus grand est [−1 ; 1]. À corriger.
-- **En ligne, Dérivation, `d7-1-q2`** : la réponse est juste, mais la correction affirme « un extremum demande que f′ s'annule en changeant de signe ». C'est une condition suffisante, pas nécessaire. À reformuler.
-- **En ligne, Dérivation, `d6-3-q1` et `d6-3-q2`** : la correction dit « croissante » / « décroissante » là où il faut « strictement ».
-
-Les points sur la Dérivation avaient été signalés le 2026-12-13. Rien n'a été changé ici.
+- **Dérivation** : `d6-1-q3` (le plus grand intervalle est [−1 ; 1]), `d7-1-q2`, `d6-3-q1` et `d6-3-q2` (« strictement ») **corrigées le 2026-12-30**.
+- **Rotation** : formule cassée (`\circr`) dans `r4-2-q1` à `q4` et `r4-2-m1`, **corrigée le 2026-12-30**.

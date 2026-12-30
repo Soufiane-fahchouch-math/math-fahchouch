@@ -287,7 +287,7 @@
             "1bac.rotation.c1"
           ],
           "difficulty": "easy",
-          "question": "L'application $r\\left(O;\\dfrac{\\pi}{3}\\right)\\circr\\left(O;\\dfrac{\\pi}{4}\\right)$ est :",
+          "question": "L'application $r\\left(O;\\dfrac{\\pi}{3}\\right)\\circ r\\left(O;\\dfrac{\\pi}{4}\\right)$ est :",
           "options": [
             {
               "id": "a",
@@ -340,7 +340,7 @@
             "1bac.rotation.c1"
           ],
           "difficulty": "medium",
-          "question": "$A$ et $B$ sont deux points distincts. L'application $r\\left(A;\\dfrac{3\\pi}{4}\\right)\\circr\\left(B;\\dfrac{5\\pi}{4}\\right)$ est :",
+          "question": "$A$ et $B$ sont deux points distincts. L'application $r\\left(A;\\dfrac{3\\pi}{4}\\right)\\circ r\\left(B;\\dfrac{5\\pi}{4}\\right)$ est :",
           "options": [
             {
               "id": "a",
@@ -394,7 +394,7 @@
             "1bac.rotation.c3"
           ],
           "difficulty": "medium",
-          "question": "$ABCD$ est un carré de centre $O$ tel que $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AD}\\big)}\\equiv\\dfrac{\\pi}{2}\\,[2\\pi]$. L'application $f=r\\left(A;\\dfrac{\\pi}{2}\\right)\\circr\\left(B;\\dfrac{\\pi}{2}\\right)$ est :",
+          "question": "$ABCD$ est un carré de centre $O$ tel que $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AD}\\big)}\\equiv\\dfrac{\\pi}{2}\\,[2\\pi]$. L'application $f=r\\left(A;\\dfrac{\\pi}{2}\\right)\\circ r\\left(B;\\dfrac{\\pi}{2}\\right)$ est :",
           "options": [
             {
               "id": "a",
@@ -449,7 +449,7 @@
             "1bac.rotation.c3"
           ],
           "difficulty": "hard",
-          "question": "$ABC$ est un triangle équilatéral tel que $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AC}\\big)}\\equiv\\dfrac{\\pi}{3}\\,[2\\pi]$. $D$ est le symétrique de $C$ par rapport à $(AB)$. L'application $f=r\\left(B;\\dfrac{2\\pi}{3}\\right)\\circr\\left(A;\\dfrac{2\\pi}{3}\\right)$ est :",
+          "question": "$ABC$ est un triangle équilatéral tel que $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AC}\\big)}\\equiv\\dfrac{\\pi}{3}\\,[2\\pi]$. $D$ est le symétrique de $C$ par rapport à $(AB)$. L'application $f=r\\left(B;\\dfrac{2\\pi}{3}\\right)\\circ r\\left(A;\\dfrac{2\\pi}{3}\\right)$ est :",
           "options": [
             {
               "id": "a",
@@ -508,7 +508,7 @@
             "1bac.rotation.c3"
           ],
           "title": "Méthode : nature d'une composée de deux rotations",
-          "statement": "$ABCD$ est un carré de centre $O$ tel que $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AD}\\big)}\\equiv\\dfrac{\\pi}{2}\\,[2\\pi]$. $E$ est le symétrique de $B$ par rapport à $C$. Soient $f=r\\left(D;\\dfrac{\\pi}{2}\\right)\\circr\\left(B;-\\dfrac{\\pi}{2}\\right)$ et $g=r\\left(D;\\dfrac{\\pi}{2}\\right)\\circr\\left(B;\\dfrac{\\pi}{2}\\right)$. 1) Montrer que la rotation $r\\left(D;\\dfrac{\\pi}{2}\\right)$ transforme $B$ en $E$. 2) Déterminer la nature de $f$. 3) Déterminer la nature de $g$.",
+          "statement": "$ABCD$ est un carré de centre $O$ tel que $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AD}\\big)}\\equiv\\dfrac{\\pi}{2}\\,[2\\pi]$. $E$ est le symétrique de $B$ par rapport à $C$. Soient $f=r\\left(D;\\dfrac{\\pi}{2}\\right)\\circ r\\left(B;-\\dfrac{\\pi}{2}\\right)$ et $g=r\\left(D;\\dfrac{\\pi}{2}\\right)\\circ r\\left(B;\\dfrac{\\pi}{2}\\right)$. 1) Montrer que la rotation $r\\left(D;\\dfrac{\\pi}{2}\\right)$ transforme $B$ en $E$. 2) Déterminer la nature de $f$. 3) Déterminer la nature de $g$.",
           "method": [
             "On additionne les angles pour connaître la nature de la composée.",
             "On calcule l'image du centre de la première rotation : c'est le plus simple.",

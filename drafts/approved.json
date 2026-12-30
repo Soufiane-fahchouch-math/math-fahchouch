@@ -1107,8 +1107,8 @@
       "at": "2026-12-13"
     },
     "sm/1bac/maths/derivation/partie-6-variations-et-signe#d6-1-q3": {
-      "hash": "62d31d3c843e5f75",
-      "at": "2026-12-14"
+      "hash": "927e934d6546f822",
+      "at": "2026-12-30"
     },
     "sm/1bac/maths/derivation/partie-6-variations-et-signe#d6-1-q4": {
       "hash": "f5ba7248958f369d",
@@ -1135,12 +1135,12 @@
       "at": "2026-12-13"
     },
     "sm/1bac/maths/derivation/partie-6-variations-et-signe#d6-3-q1": {
-      "hash": "dfdc905a48b713d1",
-      "at": "2026-12-14"
+      "hash": "6a92e3a4b86c78d7",
+      "at": "2026-12-30"
     },
     "sm/1bac/maths/derivation/partie-6-variations-et-signe#d6-3-q2": {
-      "hash": "33602c68b873a972",
-      "at": "2026-12-14"
+      "hash": "555a7dcafc96cba8",
+      "at": "2026-12-30"
     },
     "sm/1bac/maths/derivation/partie-6-variations-et-signe#d6-3-q3": {
       "hash": "6baa2d02cec75a79",
@@ -1155,8 +1155,8 @@
       "at": "2026-12-13"
     },
     "sm/1bac/maths/derivation/partie-7-extremums-optimisation#d7-1-q2": {
-      "hash": "42fff242911e6ef5",
-      "at": "2026-12-14"
+      "hash": "52edcb8d47c2787b",
+      "at": "2026-12-30"
     },
     "sm/1bac/maths/derivation/partie-7-extremums-optimisation#d7-1-q3": {
       "hash": "a864a1c1bbd85afc",
@@ -2483,23 +2483,23 @@
       "at": "2026-12-30"
     },
     "sm/1bac/maths/rotation/partie-4-composees#r4-2-m1": {
-      "hash": "1cc0a7733be6e28c",
+      "hash": "5e15f096de65a91f",
       "at": "2026-12-30"
     },
     "sm/1bac/maths/rotation/partie-4-composees#r4-2-q1": {
-      "hash": "52e4a6dac12fe89f",
+      "hash": "d29cb530303b3895",
       "at": "2026-12-30"
     },
     "sm/1bac/maths/rotation/partie-4-composees#r4-2-q2": {
-      "hash": "dea00972c5420030",
+      "hash": "fff8e0ba6017f070",
       "at": "2026-12-30"
     },
     "sm/1bac/maths/rotation/partie-4-composees#r4-2-q3": {
-      "hash": "b7d922b49cb5c755",
+      "hash": "f6e87a0a916510cb",
       "at": "2026-12-30"
     },
     "sm/1bac/maths/rotation/partie-4-composees#r4-2-q4": {
-      "hash": "de58d33789428c83",
+      "hash": "1509dc7651636647",
       "at": "2026-12-30"
     },
     "sm/1bac/maths/suites-numeriques/partie-1-definition-recurrence-bornes#s1-1-m1": {
@@ -2800,6 +2800,7 @@
     "2026-12-30 : approbation EN BLOC des 48 questions du chapitre rotation (sm/1bac/maths/rotation : 40 QCM, 8 methodes) par l'assistant, sous la meme autorisation que le chapitre de logique (tache « terminer la 1ere Bac SM », docs/PLAN_1bac-sm.md), tous les controles du plan etant passes. Le professeur n'a PAS lu ces questions une par une. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>.",
     "2026-12-30 : approbation EN BLOC des 51 questions du chapitre etude-fonctions (sm/1bac/maths/etude-fonctions : 44 QCM, 7 methodes) par l'assistant, sous la meme autorisation que le chapitre de logique (tache « terminer la 1ere Bac SM », docs/PLAN_1bac-sm.md), tous les controles du plan etant passes. Le professeur n'a PAS lu ces questions une par une. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>.",
     "2026-12-30 : approbation EN BLOC des 52 questions du chapitre denombrement (sm/1bac/maths/denombrement : 44 QCM, 8 methodes) par l'assistant, sous la meme autorisation que le chapitre de logique (tache « terminer la 1ere Bac SM », docs/PLAN_1bac-sm.md), tous les controles du plan etant passes. Le professeur n'a PAS lu ces questions une par une. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>.",
-    "2026-12-30 : approbation EN BLOC des 52 questions du chapitre arithmetique (sm/1bac/maths/arithmetique : 44 QCM, 8 methodes) par l'assistant, sous la meme autorisation que le chapitre de logique (tache « terminer la 1ere Bac SM », docs/PLAN_1bac-sm.md), tous les controles du plan etant passes. Le professeur n'a PAS lu ces questions une par une. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>."
+    "2026-12-30 : approbation EN BLOC des 52 questions du chapitre arithmetique (sm/1bac/maths/arithmetique : 44 QCM, 8 methodes) par l'assistant, sous la meme autorisation que le chapitre de logique (tache « terminer la 1ere Bac SM », docs/PLAN_1bac-sm.md), tous les controles du plan etant passes. Le professeur n'a PAS lu ces questions une par une. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>.",
+    "2026-12-30 : 9 questions deja en ligne corrigees puis re-approuvees par l'assistant, a la demande du professeur (« ok kaml db ») : r4-2-q1 a q4 et r4-2-m1 (formule cassee), d6-1-q3, d6-3-q1, d6-3-q2, d7-1-q2 (Derivation). Le professeur ne les a PAS relues une par une."
   ]
 }

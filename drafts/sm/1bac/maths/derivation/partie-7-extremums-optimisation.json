@@ -116,10 +116,10 @@
           "answer": "b",
           "hint": "$f'(x)=3x^{2}\\geq0$ : la dérivée s'annule en $0$ mais NE CHANGE PAS de signe.",
           "correction": [
-            "On a : $f'(x)=3x^{2}$.",
-            "Or : $3x^{2}\\geq0$ pour tout $x\\in\\mathbb{R}$, donc $f'$ ne change pas de signe en $0$.",
-            "Or : un extremum demande que $f'$ s'annule EN CHANGEANT de signe.",
-            "Alors : $f$ est croissante sur $\\mathbb{R}$ tout entier.",
+            "On a : $f'(x)=3x^{2}$, donc $f'(x)\\geq0$ pour tout $x\\in\\mathbb{R}$, et $f'$ s'annule seulement en $0$.",
+            "Alors : $f$ est strictement croissante sur $\\mathbb{R}$.",
+            "Alors : $f(x)<f(0)$ pour tout $x<0$, donc $f(0)$ n'est pas un minimum.",
+            "Et : $f(x)>f(0)$ pour tout $x>0$, donc $f(0)$ n'est pas un maximum.",
             "Donc : $\\boxed{f\\text{ n'a ni maximum ni minimum en }0}$"
           ],
           "misconceptions": {

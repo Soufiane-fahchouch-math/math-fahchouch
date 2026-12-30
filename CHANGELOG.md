@@ -4,6 +4,7 @@ Toutes les modifications notables du projet. Format : date — résumé.
 
 ## 2026-12-30
 
+- **9 questions en ligne corrigées** : 5 énoncés de Rotation affichaient une formule cassée ; 4 questions de Dérivation étaient imprécises (`d6-1-q3` : l'intervalle est [−1 ; 1] ; `d7-1-q2`, `d6-3-q1`, `d6-3-q2` : corrections reformulées). Service worker `mcf-v31`.
 - **Accueil : la ligne « Professeur de mathématiques, enseignement public » est retirée**, sur demande du professeur ; il reste son nom et son adresse e-mail. Service worker `mcf-v30`.
 - **DS 2 en ligne : deux sujets** (Les ensembles et les applications), sur demande du professeur : PDF des sujets seulement, sans correction, tous deux nommés « DS 2 » (la lettre du sujet et le nom de l'école sont retirés des PDF du site, le nom du professeur reste). La page « Devoir → Devoir surveillé » n'est plus vide ; nouveau type de ressource `devoir-surveille`, que le validateur refuse avec une correction. Service worker `mcf-v29`.
 - **Ordre des chapitres de la 1ère Bac SM : celui du manuel du professeur** (17 chapitres, sa décision ; il remplace l'ordre de la note 126). « Ensembles et applications » devient deux chapitres, « Les ensembles » (n° 2) et « Les applications » (n° 3, même id qu'avant). Aucune question changée, les 445 approbations sont conservées. Les 8 chapitres pas encore écrits sont affichés avec un cadenas, « Bientôt disponible ». Service worker `mcf-v27`.

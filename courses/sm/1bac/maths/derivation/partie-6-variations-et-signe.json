@@ -147,23 +147,23 @@
           "options": [
             {
               "id": "a",
-              "text": "$]0;1[$"
+              "text": "$[0;1]$"
             },
             {
               "id": "b",
-              "text": "$]-1;1[$"
+              "text": "$[-1;1]$"
             },
             {
               "id": "c",
-              "text": "$]-\\infty;-1[$"
+              "text": "$]-\\infty;-1]$"
             },
             {
               "id": "d",
-              "text": "$]1;+\\infty[$"
+              "text": "$[1;+\\infty[$"
             },
             {
               "id": "e",
-              "text": "$]-3;3[$"
+              "text": "$[-3;3]$"
             },
             {
               "id": "f",
@@ -175,17 +175,19 @@
           "correction": [
             "On a : $f$ est un polynôme, donc dérivable sur $\\mathbb{R}$, et $f'(x)=3x^{2}-3=3(x-1)(x+1)$.",
             "Or : un trinôme du second degré de coefficient dominant positif est négatif ENTRE ses racines.",
-            "Alors : $f'(x)<0\\iff-1<x<1$.",
-            "Donc : $\\boxed{f\\text{ est strictement décroissante sur }]-1;1[}$"
+            "Alors : $f'(x)<0$ sur $]-1;1[$, et $f'$ s'annule seulement en $-1$ et en $1$.",
+            "Alors : $f$ est strictement décroissante sur $[-1;1]$ $\\{$les bornes comptent : $f'$ ne s'annule qu'en deux points$\\}$.",
+            "Or : $f$ est strictement croissante sur $]-\\infty;-1]$ et sur $[1;+\\infty[$, donc on ne peut pas agrandir l'intervalle.",
+            "Donc : $\\boxed{\\text{le plus grand intervalle est }[-1;1]}$"
           ],
           "misconceptions": {
-            "c": "Sur $]-\\infty;-1[$ on a $f'(x)>0$ : $f$ y est croissante.",
-            "d": "Sur $]1;+\\infty[$ on a aussi $f'(x)>0$ : $f$ y est croissante.",
+            "c": "Sur $]-\\infty;-1[$ on a $f'(x)>0$ : $f$ y est strictement croissante.",
+            "d": "Sur $]1;+\\infty[$ on a aussi $f'(x)>0$ : $f$ y est strictement croissante.",
             "e": "$-3$ et $3$ ne sont pas les racines de $f'$ : $3x^{2}-3=0$ donne $x^{2}=1$, donc $x=\\pm1$.",
             "f": "$f$ n'est pas décroissante partout : $f'(x)=3x^{2}-3$ change de signe deux fois.",
             "a": "L'intervalle est incomplet : $f'(x)<0$ aussi pour $-1<x<0$, donc la décroissance commence en $-1$."
           },
-          "verify": "solveset(diff(x**3 - 3*x, x) < 0, x, S.Reals) == Interval.open(-1, 1)",
+          "verify": "solveset(diff(x**3 - 3*x, x) <= 0, x, S.Reals) == Interval(-1, 1)",
           "origin": "new",
           "review": {
             "status": "approved"
@@ -515,10 +517,10 @@
             }
           ],
           "answer": "b",
-          "hint": "Si $x>2$ et $f$ est croissante, alors $f(x)>f(2)$.",
+          "hint": "Si $x>2$ et $f$ est strictement croissante, alors $f(x)>f(2)$.",
           "correction": [
             "Soit $x>2$.",
-            "Or : $f$ est croissante sur $\\mathbb{R}$ et $x>2$.",
+            "Or : $f$ est strictement croissante sur $\\mathbb{R}$ et $x>2$.",
             "Alors : $f(x)>f(2)$.",
             "On a : $f(2)=0$.",
             "Donc : $\\boxed{f(x)>0\\text{ pour tout }x\\in\\;]2;+\\infty[}$"
@@ -571,11 +573,11 @@
             }
           ],
           "answer": "c",
-          "hint": "Si $x<-1$ et $f$ décroît, alors $f(x)>f(-1)=0$.",
+          "hint": "Si $x<-1$ et $f$ est strictement décroissante, alors $f(x)>f(-1)=0$.",
           "correction": [
             "Soit $x<-1$.",
-            "Or : $f$ est décroissante sur $\\mathbb{R}$ et $x<-1$.",
-            "Alors : $f(x)>f(-1)$ $\\{$une fonction décroissante renverse l'ordre$\\}$.",
+            "Or : $f$ est strictement décroissante sur $\\mathbb{R}$ et $x<-1$.",
+            "Alors : $f(x)>f(-1)$ $\\{$une fonction strictement décroissante renverse l'ordre$\\}$.",
             "On a : $f(-1)=0$.",
             "Donc : $\\boxed{f(x)>0\\text{ pour tout }x\\in\\;]-\\infty;-1[}$"
           ],
