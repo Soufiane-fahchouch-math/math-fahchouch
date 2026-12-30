@@ -1,0 +1,752 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-2-arrangements-permutations",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "denombrement",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 2,
+  "title": "Arrangements et permutations",
+  "summary": "Tu sais compter quand l'ordre est important : listes, arrangements, permutations et anagrammes.",
+  "capacites": [
+    "1bac.denombrement.c1",
+    "1bac.denombrement.c2",
+    "1bac.denombrement.c3"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "n2-1",
+      "number": 1,
+      "title": "Listes et arrangements",
+      "exercises": [
+        {
+          "id": "n2-1-q1",
+          "capacites": [
+            "1bac.denombrement.c2"
+          ],
+          "difficulty": "easy",
+          "question": "$A_{7}^{3}$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$210$"
+            },
+            {
+              "id": "b",
+              "text": "$343$"
+            },
+            {
+              "id": "c",
+              "text": "$35$"
+            },
+            {
+              "id": "d",
+              "text": "$21$"
+            },
+            {
+              "id": "e",
+              "text": "$840$"
+            },
+            {
+              "id": "f",
+              "text": "$5040$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Trois facteurs, en partant de $7$.",
+          "correction": [
+            "On a : $A_{7}^{3}=7\\times6\\times5$.",
+            "Donc : $\\boxed{A_{7}^{3}=210}$"
+          ],
+          "misconceptions": {
+            "b": "C'est $7^{3}$ : ici il n'y a pas de répétition.",
+            "c": "C'est $C_{7}^{3}$ : on ne divise pas par $3!$.",
+            "d": "C'est $7\\times3$.",
+            "e": "C'est $7\\times6\\times5\\times4$ : il faut $3$ facteurs, pas $4$.",
+            "f": "C'est $7!$ : on s'arrête après $3$ facteurs."
+          },
+          "verify": "factorial(7)/factorial(4) == 210",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "n2-1-q2",
+          "capacites": [
+            "1bac.denombrement.c2"
+          ],
+          "difficulty": "medium",
+          "question": "On a $8$ cadeaux différents et $5$ enfants. Chaque enfant reçoit exactement un cadeau. Combien y a-t-il de distributions possibles ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$6\\,720$"
+            },
+            {
+              "id": "b",
+              "text": "$32\\,768$"
+            },
+            {
+              "id": "c",
+              "text": "$390\\,625$"
+            },
+            {
+              "id": "d",
+              "text": "$56$"
+            },
+            {
+              "id": "e",
+              "text": "$120$"
+            },
+            {
+              "id": "f",
+              "text": "$40$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le premier enfant a $8$ choix, le deuxième $7$, …",
+          "correction": [
+            "On choisit un cadeau pour chaque enfant : l'ordre des enfants compte et il n'y a pas de répétition.",
+            "Alors : $A_{8}^{5}=8\\times7\\times6\\times5\\times4$.",
+            "Donc : $\\boxed{6\\,720}$ distributions."
+          ],
+          "misconceptions": {
+            "b": "C'est $8^{5}$ : un même cadeau ne peut pas être donné à deux enfants.",
+            "c": "C'est $5^{8}$ : tu as distribué tous les cadeaux, avec répétition des enfants.",
+            "d": "C'est $C_{8}^{5}$ : il faut aussi savoir quel enfant reçoit quel cadeau.",
+            "e": "C'est $5!$ : il y a $8$ cadeaux, pas $5$.",
+            "f": "C'est $8\\times5$ : les choix se suivent, enfant après enfant."
+          },
+          "verify": "factorial(8)/factorial(3) == 6720",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "n2-1-q3",
+          "capacites": [
+            "1bac.denombrement.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $n$ un entier naturel, $n\\geq2$. L'équation $A_{n}^{2}=72$ a pour solution :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$n=9$"
+            },
+            {
+              "id": "b",
+              "text": "$n=9$ ou $n=-8$"
+            },
+            {
+              "id": "c",
+              "text": "$n=8$"
+            },
+            {
+              "id": "d",
+              "text": "$n=36$"
+            },
+            {
+              "id": "e",
+              "text": "$n=12$"
+            },
+            {
+              "id": "f",
+              "text": "aucune solution"
+            }
+          ],
+          "answer": "a",
+          "hint": "$A_{n}^{2}=n(n-1)$.",
+          "correction": [
+            "On a : $n(n-1)=72\\iff n^{2}-n-72=0$.",
+            "$\\Delta=1+288=289=17^{2}$, alors $n=9$ ou $n=-8$.",
+            "Or : $n\\in\\mathbb{N}$ et $n\\geq2$.",
+            "Donc : $\\boxed{n=9}$"
+          ],
+          "misconceptions": {
+            "b": "$n$ est un entier naturel : $-8$ est refusé.",
+            "c": "$8\\times7=56$ : on cherche $n(n-1)=72$.",
+            "d": "$A_{n}^{2}=n(n-1)$, et non $2n$.",
+            "e": "$12\\times11=132$.",
+            "f": "$n^{2}-n-72=0$ a pour discriminant $289=17^{2}$."
+          },
+          "verify": "9*8 == 72 and solve(x**2-x-72,x) == [-8, 9]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "n2-1-q4",
+          "capacites": [
+            "1bac.denombrement.c2",
+            "1bac.denombrement.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Un parking a $8$ places en ligne, numérotées de $1$ à $8$. On gare $5$ voitures différentes, dont celle d'Ali et celle de Sara. Dans combien de cas ces deux voitures sont-elles sur des places voisines ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$1\\,680$"
+            },
+            {
+              "id": "b",
+              "text": "$840$"
+            },
+            {
+              "id": "c",
+              "text": "$6\\,720$"
+            },
+            {
+              "id": "d",
+              "text": "$5\\,040$"
+            },
+            {
+              "id": "e",
+              "text": "$1\\,920$"
+            },
+            {
+              "id": "f",
+              "text": "$14$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Compte les paires de places voisines, puis l'ordre des deux voitures, puis les trois autres voitures.",
+          "correction": [
+            "Les paires de places voisines sont $(1;2)$, $(2;3)$, …, $(7;8)$ : il y en a $7$.",
+            "Sur une paire, Ali et Sara se placent de $2$ façons : $7\\times2=14$.",
+            "Il reste $6$ places pour les $3$ autres voitures : $A_{6}^{3}=6\\times5\\times4=120$.",
+            "Alors : $14\\times120=1\\,680$.",
+            "Donc : $\\boxed{1\\,680}$ cas."
+          ],
+          "misconceptions": {
+            "b": "Tu as oublié d'échanger Ali et Sara sur les deux places voisines.",
+            "c": "C'est le nombre total de façons de garer les $5$ voitures.",
+            "d": "C'est le cas contraire : les deux voitures ne sont pas voisines.",
+            "e": "Il y a $7$ paires de places voisines, pas $8$ : la place $8$ n'est pas voisine de la place $1$.",
+            "f": "Tu as placé seulement Ali et Sara : il reste $3$ voitures à garer."
+          },
+          "verify": "7*2*6*5*4 == 1680",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "n2-1-m1",
+          "capacites": [
+            "1bac.denombrement.c2",
+            "1bac.denombrement.c3"
+          ],
+          "title": "Méthode : compter des codes",
+          "statement": "Un code est formé de $2$ lettres prises dans $\\{A;B;C;D;E\\}$, suivies de $3$ chiffres de $0$ à $9$. Déterminer : 1) le nombre de codes ; 2) le nombre de codes formés de $5$ caractères deux à deux distincts ; 3) le nombre de codes où un caractère au moins est répété ; 4) le nombre de codes de $5$ caractères deux à deux distincts qui se terminent par un chiffre pair.",
+          "method": [
+            "Avec répétition permise : $n^{p}$. Sans répétition : $A_{n}^{p}$.",
+            "« Au moins un » : on passe par le contraire.",
+            "S'il y a une condition sur une place, on commence par cette place."
+          ],
+          "correction": [
+            "1) $5^{2}\\times10^{3}$. Donc : $\\boxed{25\\,000\\text{ codes}}$",
+            "2) $A_{5}^{2}\\times A_{10}^{3}=20\\times720$. Donc : $\\boxed{14\\,400\\text{ codes}}$",
+            "3) C'est le contraire du cas 2) : $25\\,000-14\\,400$. Donc : $\\boxed{10\\,600\\text{ codes}}$",
+            "4) Lettres : $A_{5}^{2}=20$. Dernier chiffre : $5$ choix.",
+            "Les deux autres chiffres : $9$ choix, puis $8$.",
+            "Alors : $20\\times5\\times9\\times8$. Donc : $\\boxed{7\\,200\\text{ codes}}$"
+          ],
+          "verify": "25*1000-20*720 == 10600 and 20*5*9*8 == 7200",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "n2-2",
+      "number": 2,
+      "title": "Permutations et factorielles",
+      "exercises": [
+        {
+          "id": "n2-2-q1",
+          "capacites": [
+            "1bac.denombrement.c2"
+          ],
+          "difficulty": "easy",
+          "question": "$\\dfrac{10!}{8!}$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$90$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac54$"
+            },
+            {
+              "id": "c",
+              "text": "$2$"
+            },
+            {
+              "id": "d",
+              "text": "$10$"
+            },
+            {
+              "id": "e",
+              "text": "$80$"
+            },
+            {
+              "id": "f",
+              "text": "$19$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$10!=10\\times9\\times8!$",
+          "correction": [
+            "On a : $\\dfrac{10!}{8!}=\\dfrac{10\\times9\\times8!}{8!}=10\\times9$.",
+            "Donc : $\\boxed{90}$"
+          ],
+          "misconceptions": {
+            "b": "On ne simplifie pas les nombres sous les factorielles.",
+            "c": "$\\dfrac{10!}{8!}$ n'est pas $(10-8)!$.",
+            "d": "$10!=10\\times9\\times8!$ : il reste deux facteurs.",
+            "e": "Les facteurs qui restent sont $10$ et $9$, pas $10$ et $8$.",
+            "f": "Les facteurs $10$ et $9$ se multiplient."
+          },
+          "verify": "factorial(10)/factorial(8) == 90",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "n2-2-q2",
+          "capacites": [
+            "1bac.denombrement.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Pour tout $n\\in\\mathbb{N}^{*}$, $\\dfrac{(n+2)!}{n!}$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(n+1)(n+2)$"
+            },
+            {
+              "id": "b",
+              "text": "$2$"
+            },
+            {
+              "id": "c",
+              "text": "$n+2$"
+            },
+            {
+              "id": "d",
+              "text": "$n(n+1)(n+2)$"
+            },
+            {
+              "id": "e",
+              "text": "$n(n+2)$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{n+2}{n}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $(n+2)!$ à l'aide de $n!$.",
+          "correction": [
+            "On a : $(n+2)!=(n+2)\\times(n+1)\\times n!$.",
+            "Donc : $\\boxed{\\dfrac{(n+2)!}{n!}=(n+1)(n+2)}$"
+          ],
+          "misconceptions": {
+            "b": "On ne peut pas simplifier par $n!$ comme si $(n+2)!=2\\times n!$.",
+            "c": "$(n+2)!=(n+2)(n+1)\\,n!$ : il reste deux facteurs.",
+            "d": "Le facteur $n$ est déjà dans $n!$ : il se simplifie.",
+            "e": "Le facteur qui précède $n+2$ est $n+1$.",
+            "f": "On ne simplifie pas les nombres sous les factorielles."
+          },
+          "verify": "factorial(7)/factorial(5) == 6*7",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "n2-2-q3",
+          "capacites": [
+            "1bac.denombrement.c2",
+            "1bac.denombrement.c3"
+          ],
+          "difficulty": "medium",
+          "question": "On range sur une étagère $3$ livres de maths et $4$ livres de physique, tous différents. Dans combien de rangements les $3$ livres de maths sont-ils côte à côte ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$720$"
+            },
+            {
+              "id": "b",
+              "text": "$5\\,040$"
+            },
+            {
+              "id": "c",
+              "text": "$144$"
+            },
+            {
+              "id": "d",
+              "text": "$120$"
+            },
+            {
+              "id": "e",
+              "text": "$4\\,320$"
+            },
+            {
+              "id": "f",
+              "text": "$288$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Remplace les $3$ livres de maths par un seul bloc.",
+          "correction": [
+            "Le bloc et les $4$ livres de physique forment $5$ objets : $5!=120$ rangements.",
+            "À l'intérieur du bloc, les livres de maths se rangent de $3!=6$ façons.",
+            "Donc : $120\\times6=\\boxed{720}$ rangements."
+          ],
+          "misconceptions": {
+            "b": "C'est $7!$, le nombre de tous les rangements.",
+            "c": "$3!\\times4!$ : le bloc de maths peut aussi se placer entre les livres de physique.",
+            "d": "$5!$ : il faut aussi ordonner les livres à l'intérieur du bloc.",
+            "e": "C'est le cas contraire : les trois livres ne sont pas tous côte à côte.",
+            "f": "Tu as mis les maths au début ou à la fin seulement : le bloc a $5$ positions."
+          },
+          "verify": "factorial(5)*factorial(3) == 720",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "n2-2-q4",
+          "capacites": [
+            "1bac.denombrement.c2",
+            "1bac.denombrement.c3"
+          ],
+          "difficulty": "hard",
+          "question": "$4$ garçons et $3$ filles se mettent en file. Dans combien de files n'y a-t-il JAMAIS deux filles côte à côte ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$1\\,440$"
+            },
+            {
+              "id": "b",
+              "text": "$144$"
+            },
+            {
+              "id": "c",
+              "text": "$4\\,320$"
+            },
+            {
+              "id": "d",
+              "text": "$240$"
+            },
+            {
+              "id": "e",
+              "text": "$720$"
+            },
+            {
+              "id": "f",
+              "text": "$576$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Place d'abord les garçons. Combien y a-t-il de places libres entre eux et aux deux bouts ?",
+          "correction": [
+            "On range les $4$ garçons : $4!=24$ façons.",
+            "Il y a $5$ places possibles pour les filles : $\\_\\,G\\,\\_\\,G\\,\\_\\,G\\,\\_\\,G\\,\\_$",
+            "Deux filles ne doivent pas être dans la même place : on choisit $3$ places différentes, dans l'ordre des filles.",
+            "Alors : $A_{5}^{3}=5\\times4\\times3=60$ façons.",
+            "Donc : $24\\times60=\\boxed{1\\,440}$ files."
+          ],
+          "misconceptions": {
+            "b": "C'est l'alternance $GFGFGFG$ seulement : les filles peuvent aussi être aux extrémités.",
+            "c": "$7!-5!\\times3!$ : c'est « les trois filles ne sont pas toutes ensemble », mais deux filles peuvent encore être côte à côte.",
+            "d": "$4!\\times C_{5}^{3}$ : il faut aussi ordonner les filles.",
+            "e": "C'est le nombre de files où les trois filles sont ensemble.",
+            "f": "$4!\\times A_{4}^{3}$ : autour de $4$ garçons, il y a $5$ places possibles, pas $4$."
+          },
+          "verify": "factorial(4)*5*4*3 == 1440",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "n2-3",
+      "number": 3,
+      "title": "Anagrammes et ordre des couleurs",
+      "exercises": [
+        {
+          "id": "n2-3-q1",
+          "capacites": [
+            "1bac.denombrement.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Combien y a-t-il d'anagrammes du mot « TABLEAU » (avec ou sans sens) ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2\\,520$"
+            },
+            {
+              "id": "b",
+              "text": "$5\\,040$"
+            },
+            {
+              "id": "c",
+              "text": "$1\\,260$"
+            },
+            {
+              "id": "d",
+              "text": "$720$"
+            },
+            {
+              "id": "e",
+              "text": "$5\\,038$"
+            },
+            {
+              "id": "f",
+              "text": "$49$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le mot a $7$ lettres, dont deux A.",
+          "correction": [
+            "On a : $7$ lettres, avec A répété $2$ fois.",
+            "Alors : $\\dfrac{7!}{2!}=\\dfrac{5\\,040}{2}$.",
+            "Donc : $\\boxed{2\\,520}$ anagrammes."
+          ],
+          "misconceptions": {
+            "b": "C'est $7!$ : les deux A sont identiques, on divise par $2!$.",
+            "c": "On divise par $2!$ une seule fois : seul A est répété.",
+            "d": "C'est $6!$ : le mot a $7$ lettres.",
+            "e": "On divise par $2!$, on ne soustrait pas $2$.",
+            "f": "C'est $7^{2}$, qui ne compte pas des mots de $7$ lettres."
+          },
+          "verify": "factorial(7)/2 == 2520",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "n2-3-q2",
+          "capacites": [
+            "1bac.denombrement.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Combien y a-t-il d'anagrammes du mot « MAMMIFERE » ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$30\\,240$"
+            },
+            {
+              "id": "b",
+              "text": "$362\\,880$"
+            },
+            {
+              "id": "c",
+              "text": "$60\\,480$"
+            },
+            {
+              "id": "d",
+              "text": "$181\\,440$"
+            },
+            {
+              "id": "e",
+              "text": "$45\\,360$"
+            },
+            {
+              "id": "f",
+              "text": "$72\\,576$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Compte les lettres : M trois fois, E deux fois.",
+          "correction": [
+            "On a : $9$ lettres, M répété $3$ fois et E répété $2$ fois.",
+            "Alors : $\\dfrac{9!}{3!\\,2!}=\\dfrac{362\\,880}{12}$.",
+            "Donc : $\\boxed{30\\,240}$ anagrammes."
+          ],
+          "misconceptions": {
+            "b": "C'est $9!$ : il faut tenir compte des lettres répétées M et E.",
+            "c": "$\\dfrac{9!}{3!}$ : tu as oublié que E est répété deux fois.",
+            "d": "$\\dfrac{9!}{2!}$ : tu as oublié que M est répété trois fois.",
+            "e": "$\\dfrac{9!}{8}$ : on divise par $3!\\times2!=12$.",
+            "f": "$\\dfrac{9!}{5}$ : on divise par $3!\\times2!$, pas par $3+2$."
+          },
+          "verify": "factorial(9)/(factorial(3)*2) == 30240",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "n2-3-q3",
+          "capacites": [
+            "1bac.denombrement.c1",
+            "1bac.denombrement.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Une urne contient $4$ boules rouges et $3$ noires. On tire successivement et sans remise $3$ boules. Combien de tirages contiennent exactement deux rouges ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$108$"
+            },
+            {
+              "id": "b",
+              "text": "$36$"
+            },
+            {
+              "id": "c",
+              "text": "$18$"
+            },
+            {
+              "id": "d",
+              "text": "$144$"
+            },
+            {
+              "id": "e",
+              "text": "$210$"
+            },
+            {
+              "id": "f",
+              "text": "$216$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Compte « rouge, rouge, noire », puis multiplie par le nombre d'ordres des couleurs.",
+          "correction": [
+            "« Rouge, rouge, noire » : $4\\times3\\times3=36$ tirages.",
+            "Le nombre d'ordres des couleurs est $\\dfrac{3!}{2!\\,1!}=3$ : $RRN$, $RNR$, $NRR$.",
+            "Donc : $36\\times3=\\boxed{108}$ tirages."
+          ],
+          "misconceptions": {
+            "b": "$4\\times3\\times3$ est le cas « rouge, rouge, noire » : la noire peut sortir en premier, en deuxième ou en troisième.",
+            "c": "C'est $C_{4}^{2}\\times3$ : ici le tirage est successif, l'ordre compte.",
+            "d": "$4\\times4\\times3\\times3$ : le tirage est sans remise, la deuxième rouge a $3$ choix.",
+            "e": "C'est le nombre de tous les tirages.",
+            "f": "$36\\times3!$ : les deux rouges sont de la même couleur, il y a $3$ ordres des couleurs, pas $6$."
+          },
+          "verify": "4*3*3*3 == 108",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "n2-3-q4",
+          "capacites": [
+            "1bac.denombrement.c2",
+            "1bac.denombrement.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Dans combien d'anagrammes du mot « ELLIPSE » les deux L ne sont-ils PAS côte à côte ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$900$"
+            },
+            {
+              "id": "b",
+              "text": "$360$"
+            },
+            {
+              "id": "c",
+              "text": "$1\\,260$"
+            },
+            {
+              "id": "d",
+              "text": "$540$"
+            },
+            {
+              "id": "e",
+              "text": "$3\\,600$"
+            },
+            {
+              "id": "f",
+              "text": "$1\\,080$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Passe par le contraire : remplace LL par un seul bloc. Attention, E est aussi répété.",
+          "correction": [
+            "Le mot a $7$ lettres, avec E et L répétés $2$ fois : $\\dfrac{7!}{2!\\,2!}=1\\,260$ anagrammes.",
+            "Avec les deux L côte à côte : le bloc LL et les lettres E, E, I, P, S font $6$ objets.",
+            "Alors : $\\dfrac{6!}{2!}=360$ anagrammes $\\{$E est répété $2$ fois$\\}$.",
+            "Alors : $1\\,260-360=900$.",
+            "Donc : $\\boxed{900}$ anagrammes."
+          ],
+          "misconceptions": {
+            "b": "Ce sont les anagrammes où les deux L SONT côte à côte.",
+            "c": "C'est le nombre de toutes les anagrammes.",
+            "d": "$1\\,260-6!$ : dans le bloc LL, le mot a encore deux E, donc on divise $6!$ par $2!$.",
+            "e": "$7!-2\\times6!$ : tu as traité les lettres répétées comme des lettres différentes.",
+            "f": "$1\\,260-180$ : pour le bloc LL, on divise $6!$ par $2!$ une seule fois, à cause des deux E."
+          },
+          "verify": "factorial(7)/4-factorial(6)/2 == 900",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "n2-3-m1",
+          "capacites": [
+            "1bac.denombrement.c2",
+            "1bac.denombrement.c3"
+          ],
+          "title": "Méthode : anagrammes avec conditions",
+          "statement": "On considère les anagrammes du mot « COCOTIER ». 1) Combien y en a-t-il ? 2) Combien commencent par C ? 3) Combien ne commencent pas par C ? 4) Dans combien d'anagrammes les quatre voyelles sont-elles côte à côte ?",
+          "method": [
+            "On compte les lettres et leurs répétitions.",
+            "Une lettre fixée ne compte plus : on recompte les lettres qui restent.",
+            "Des lettres côte à côte forment un bloc : on range le bloc, puis l'intérieur du bloc."
+          ],
+          "correction": [
+            "1) $8$ lettres : C deux fois, O deux fois, T, I, E, R. $\\dfrac{8!}{2!\\,2!}=\\dfrac{40\\,320}{4}$. Donc : $\\boxed{10\\,080}$",
+            "2) On fixe un C au début. Il reste $7$ lettres : C, O, O, T, I, E, R.",
+            "Alors : $\\dfrac{7!}{2!}$. Donc : $\\boxed{2\\,520}$",
+            "3) C'est le contraire : $10\\,080-2\\,520$. Donc : $\\boxed{7\\,560}$",
+            "4) Les voyelles sont O, O, I, E : à l'intérieur du bloc, $\\dfrac{4!}{2!}=12$ ordres.",
+            "Le bloc et les consonnes C, C, T, R font $5$ objets : $\\dfrac{5!}{2!}=60$ ordres.",
+            "Alors : $12\\times60$. Donc : $\\boxed{720}$"
+          ],
+          "verify": "factorial(8)/4 == 10080 and factorial(7)/2 == 2520 and 12*60 == 720",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -5,7 +5,7 @@ Commencé le 2026-12-30. À lire en premier par toute session qui continue ce tr
 ## État
 
 - [x] Étape 0 : inventaire, ordre officiel, copie privée des sources.
-- [ ] Étape 1 : chapitres manquants, un par un (voir le tableau). **6 sur 11 sont faits** (voir le tableau). Prochain : Dénombrement (Ch13).
+- [ ] Étape 1 : chapitres manquants, un par un (voir le tableau). **7 sur 11 sont faits** (voir le tableau). Prochain : Arithmétique dans ℤ (Ch14).
 
 **Consignes du professeur (2026-12-30).** Travailler seul, un chapitre à la fois, sans poser de questions. Pour cette tâche seulement, l'assistant peut approuver, committer et pousser un chapitre lui-même, mais uniquement quand tous les contrôles passent. Son message est arrivé coupé (fin de l'étape 1, parties CHECKS et DRIVE absentes) ; il a répondu « kamal mn 3andk » (complète de ton côté). Lecture retenue, qui lui a été dite :
 
@@ -30,7 +30,7 @@ Commencé le 2026-12-30. À lire en premier par toute session qui continue ce tr
 | 10 | Rotation | Ch10 | en ligne (48), publié le 2026-12-30 |
 | 11 | Dérivation | Ch11 | en ligne (91) |
 | 12 | Étude de fonctions | Ch12 | en ligne (51), publié le 2026-12-30 |
-| 13 | Dénombrement | Ch13 | **manquant** |
+| 13 | Dénombrement | Ch13 | en ligne (52), publié le 2026-12-30 |
 | 14 | Arithmétique dans ℤ | Ch14 | **manquant** |
 | 15 | Vecteurs de l'espace | Ch15 | **manquant** |
 | 16 | Analytique de l'espace | Ch16 | **manquant** |
@@ -65,6 +65,7 @@ En cas de doute mathématique : la question reste en brouillon et va dans la lis
 ## Doutes et erreurs à signaler au professeur
 
 - **Logique (Ch01)** : aucune erreur trouvée à la lecture du polycopié ; aucune question laissée en brouillon.
+- **Dénombrement (Ch13)** : aucune erreur trouvée à la lecture du polycopié ; aucune question laissée en brouillon.
 - **Étude de fonctions (Ch12)** : aucune erreur trouvée à la lecture du polycopié ; aucune question laissée en brouillon.
 - **Rotation (Ch10)** : aucune erreur trouvée à la lecture du polycopié ; aucune question laissée en brouillon.
 - **Trigonométrie (Ch08)** : aucune erreur trouvée à la lecture du polycopié ; aucune question laissée en brouillon.

@@ -1,0 +1,754 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-1-principes",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "denombrement",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 1,
+  "title": "Cardinal et principes du dénombrement",
+  "summary": "Tu sais calculer le cardinal d'une réunion, utiliser l'arbre des choix, les principes du produit et de la somme, et compter les parties et les applications.",
+  "capacites": [
+    "1bac.denombrement.c1",
+    "1bac.denombrement.c2",
+    "1bac.denombrement.c3"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "n1-1",
+      "number": 1,
+      "title": "Cardinal d'un ensemble fini",
+      "exercises": [
+        {
+          "id": "n1-1-q1",
+          "capacites": [
+            "1bac.denombrement.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Combien y a-t-il de multiples de $4$ parmi les entiers naturels $n$ tels que $10\\leq n\\leq90$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$20$"
+            },
+            {
+              "id": "b",
+              "text": "$19$"
+            },
+            {
+              "id": "c",
+              "text": "$22$"
+            },
+            {
+              "id": "d",
+              "text": "$23$"
+            },
+            {
+              "id": "e",
+              "text": "$81$"
+            },
+            {
+              "id": "f",
+              "text": "$21$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $n=4k$ et encadre $k$.",
+          "correction": [
+            "On a : $n=4k$ et $10\\leq4k\\leq90\\iff2{,}5\\leq k\\leq22{,}5$.",
+            "Alors : $k$ prend les valeurs entières de $3$ à $22$.",
+            "Donc : il y a $22-3+1=\\boxed{20}$ multiples."
+          ],
+          "misconceptions": {
+            "b": "De $k=3$ à $k=22$, il y a $22-3+1$ valeurs : il ne faut pas oublier le $+1$.",
+            "c": "Tu as compté aussi $4$ et $8$, qui sont plus petits que $10$.",
+            "d": "Tu as compté aussi $0$, $4$ et $8$, qui sont plus petits que $10$.",
+            "e": "C'est le nombre de tous les entiers de $10$ à $90$.",
+            "f": "On ne peut pas arrondir $\\dfrac{81}{4}$ : il faut encadrer $k$."
+          },
+          "verify": "len([n for n in range(10,91) if n%4==0]) == 20",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "n1-1-q2",
+          "capacites": [
+            "1bac.denombrement.c3"
+          ],
+          "difficulty": "medium",
+          "question": "$A$ et $B$ sont deux parties de $E$ avec $\\mathrm{card}(E)=40$, $\\mathrm{card}(A)=23$, $\\mathrm{card}(B)=18$ et $\\mathrm{card}(A\\cap B)=7$. Combien d'éléments de $E$ ne sont ni dans $A$ ni dans $B$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$6$"
+            },
+            {
+              "id": "b",
+              "text": "$34$"
+            },
+            {
+              "id": "c",
+              "text": "$33$"
+            },
+            {
+              "id": "d",
+              "text": "$16$"
+            },
+            {
+              "id": "e",
+              "text": "$11$"
+            },
+            {
+              "id": "f",
+              "text": "$7$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule d'abord $\\mathrm{card}(A\\cup B)$.",
+          "correction": [
+            "On a : $\\mathrm{card}(A\\cup B)=23+18-7=34$.",
+            "On cherche le cardinal du complémentaire de $A\\cup B$ : $40-34=6$.",
+            "Donc : $\\boxed{6}$ éléments."
+          ],
+          "misconceptions": {
+            "b": "C'est $\\mathrm{card}(A\\cup B)$ : on demande le complémentaire.",
+            "c": "C'est $40-7$ : le nombre d'éléments qui ne sont pas dans les deux à la fois.",
+            "d": "C'est $23-7$ : les éléments qui sont dans $A$ seulement.",
+            "e": "C'est $18-7$ : les éléments qui sont dans $B$ seulement.",
+            "f": "C'est $\\mathrm{card}(A\\cap B)$ : les éléments qui sont dans les deux."
+          },
+          "verify": "40-(23+18-7) == 6",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "n1-1-q3",
+          "capacites": [
+            "1bac.denombrement.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Parmi les entiers de $1$ à $100$, combien sont multiples de $3$ ou de $5$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$47$"
+            },
+            {
+              "id": "b",
+              "text": "$53$"
+            },
+            {
+              "id": "c",
+              "text": "$41$"
+            },
+            {
+              "id": "d",
+              "text": "$6$"
+            },
+            {
+              "id": "e",
+              "text": "$27$"
+            },
+            {
+              "id": "f",
+              "text": "$14$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Utilise $\\mathrm{card}(A\\cup B)=\\mathrm{card}(A)+\\mathrm{card}(B)-\\mathrm{card}(A\\cap B)$.",
+          "correction": [
+            "On a : $33$ multiples de $3$ $\\{3\\times33=99\\}$ et $20$ multiples de $5$.",
+            "Un multiple de $3$ et de $5$ est un multiple de $15$ : il y en a $6$ $\\{15\\times6=90\\}$.",
+            "Donc : $33+20-6=\\boxed{47}$"
+          ],
+          "misconceptions": {
+            "b": "C'est $33+20$ : les multiples de $15$ sont comptés deux fois.",
+            "c": "Tu as enlevé les multiples de $15$ deux fois : cela donne « l'un ou l'autre, mais pas les deux ».",
+            "d": "C'est le nombre des multiples de $3$ et de $5$ à la fois.",
+            "e": "C'est le nombre des multiples de $3$ qui ne sont pas multiples de $5$.",
+            "f": "C'est le nombre des multiples de $5$ qui ne sont pas multiples de $3$."
+          },
+          "verify": "len([n for n in range(1,101) if n%3==0 or n%5==0]) == 47",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "n1-1-q4",
+          "capacites": [
+            "1bac.denombrement.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Parmi les entiers de $1$ à $300$, combien sont divisibles par $6$ ou par $8$, mais PAS par les deux à la fois ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$63$"
+            },
+            {
+              "id": "b",
+              "text": "$75$"
+            },
+            {
+              "id": "c",
+              "text": "$87$"
+            },
+            {
+              "id": "d",
+              "text": "$69$"
+            },
+            {
+              "id": "e",
+              "text": "$12$"
+            },
+            {
+              "id": "f",
+              "text": "$225$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Quels sont les multiples communs de $6$ et de $8$ ? Attention, ce ne sont pas les multiples de $48$.",
+          "correction": [
+            "Soit $A$ l'ensemble des multiples de $6$ et $B$ celui des multiples de $8$.",
+            "On a : $\\mathrm{card}(A)=50$ et $\\mathrm{card}(B)=37$ $\\{8\\times37=296\\}$.",
+            "Les multiples communs sont les multiples de $24$ : $\\mathrm{card}(A\\cap B)=12$ $\\{24\\times12=288\\}$.",
+            "Un élément commun est compté une fois dans $A$ et une fois dans $B$ : on l'enlève deux fois.",
+            "Alors : le nombre cherché est $50+37-2\\times12=63$.",
+            "Donc : $\\boxed{63}$"
+          ],
+          "misconceptions": {
+            "b": "C'est le cardinal de la réunion : il faut encore enlever les multiples communs.",
+            "c": "C'est $50+37$ : les multiples communs sont comptés deux fois.",
+            "d": "Les multiples communs de $6$ et $8$ sont les multiples de $24$, pas de $48$.",
+            "e": "C'est le nombre des multiples communs : on demande justement de les enlever.",
+            "f": "C'est le nombre des entiers qui ne sont divisibles ni par $6$ ni par $8$."
+          },
+          "verify": "len([n for n in range(1,301) if (n%6==0) != (n%8==0)]) == 63",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "n1-1-m1",
+          "capacites": [
+            "1bac.denombrement.c3"
+          ],
+          "title": "Méthode : réunion, intersection et différence",
+          "statement": "Dans un lycée, on interroge $120$ élèves : $75$ étudient l'anglais, $60$ étudient l'espagnol et $15$ n'étudient aucune de ces deux langues. On note $A$ et $B$ les ensembles des élèves qui étudient l'anglais et l'espagnol. 1) Calculer $\\mathrm{card}(A\\cup B)$. 2) En déduire $\\mathrm{card}(A\\cap B)$. 3) Combien d'élèves étudient une seule des deux langues ? 4) Montrer que, pour deux ensembles finis $A$ et $B$, le nombre d'éléments qui sont dans un seul des deux est $\\mathrm{card}(A)+\\mathrm{card}(B)-2\\mathrm{card}(A\\cap B)$.",
+          "method": [
+            "« Aucun des deux » est le complémentaire de $A\\cup B$.",
+            "On utilise $\\mathrm{card}(A\\cup B)=\\mathrm{card}(A)+\\mathrm{card}(B)-\\mathrm{card}(A\\cap B)$.",
+            "On découpe en parties disjointes pour faire une preuve."
+          ],
+          "correction": [
+            "1) On a : $\\mathrm{card}(A\\cup B)=120-15$. Donc : $\\boxed{\\mathrm{card}(A\\cup B)=105}$",
+            "2) On a : $\\mathrm{card}(A\\cap B)=75+60-105$. Donc : $\\boxed{\\mathrm{card}(A\\cap B)=30}$",
+            "3) Une seule langue : $105-30=\\boxed{75}$ élèves.",
+            "4) $A$ est la réunion de $A\\setminus B$ et $A\\cap B$, qui sont disjoints.",
+            "Alors : $\\mathrm{card}(A\\setminus B)=\\mathrm{card}(A)-\\mathrm{card}(A\\cap B)$. De même : $\\mathrm{card}(B\\setminus A)=\\mathrm{card}(B)-\\mathrm{card}(A\\cap B)$.",
+            "$A\\setminus B$ et $B\\setminus A$ sont disjoints : on additionne.",
+            "Donc : le nombre cherché est $\\boxed{\\mathrm{card}(A)+\\mathrm{card}(B)-2\\mathrm{card}(A\\cap B)}$"
+          ],
+          "verify": "75+60-105 == 30 and 75+60-2*30 == 75",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "n1-2",
+      "number": 2,
+      "title": "Arbre des choix, produit et somme",
+      "exercises": [
+        {
+          "id": "n1-2-q1",
+          "capacites": [
+            "1bac.denombrement.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Pour aller de $A$ à $D$, on passe par $B$ puis par $C$. Il y a $4$ routes de $A$ à $B$, $5$ de $B$ à $C$ et $3$ de $C$ à $D$. Combien y a-t-il de trajets ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$60$"
+            },
+            {
+              "id": "b",
+              "text": "$12$"
+            },
+            {
+              "id": "c",
+              "text": "$20$"
+            },
+            {
+              "id": "d",
+              "text": "$23$"
+            },
+            {
+              "id": "e",
+              "text": "$27$"
+            },
+            {
+              "id": "f",
+              "text": "$15$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Imagine l'arbre des choix : trois étapes successives.",
+          "correction": [
+            "On choisit une route de $A$ à $B$, puis de $B$ à $C$, puis de $C$ à $D$ $\\{$principe du produit$\\}$.",
+            "Donc : $4\\times5\\times3=\\boxed{60}$ trajets."
+          ],
+          "misconceptions": {
+            "b": "Tu as additionné : des choix successifs se multiplient.",
+            "c": "Tu as oublié les $3$ routes de $C$ à $D$.",
+            "d": "$4\\times5+3$ : la dernière étape se multiplie aussi.",
+            "e": "$4\\times3+5\\times3$ : les trois étapes se suivent, donc $4\\times5\\times3$.",
+            "f": "Tu as oublié les $4$ routes de $A$ à $B$."
+          },
+          "verify": "4*5*3 == 60",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "n1-2-q2",
+          "capacites": [
+            "1bac.denombrement.c1",
+            "1bac.denombrement.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Avec les chiffres $0$, $1$, $2$, $3$ et $4$, combien de nombres entiers de trois chiffres DISTINCTS peut-on écrire ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$48$"
+            },
+            {
+              "id": "b",
+              "text": "$60$"
+            },
+            {
+              "id": "c",
+              "text": "$100$"
+            },
+            {
+              "id": "d",
+              "text": "$125$"
+            },
+            {
+              "id": "e",
+              "text": "$24$"
+            },
+            {
+              "id": "f",
+              "text": "$36$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le chiffre des centaines ne peut pas être $0$.",
+          "correction": [
+            "Centaines : $4$ choix ($0$ est exclu).",
+            "Dizaines : $4$ choix ($0$ est permis, le chiffre des centaines est exclu).",
+            "Unités : $3$ choix.",
+            "Donc : $4\\times4\\times3=\\boxed{48}$ nombres."
+          ],
+          "misconceptions": {
+            "b": "$5\\times4\\times3$ compte aussi $012$, $034$, … qui n'ont pas trois chiffres.",
+            "c": "$4\\times5\\times5$ : ici les chiffres doivent être distincts.",
+            "d": "$5\\times5\\times5$ : ni la condition « distincts » ni le chiffre $0$ ne sont respectés.",
+            "e": "$4\\times3\\times2$ : le chiffre $0$ est permis pour les dizaines et les unités.",
+            "f": "$4\\times3\\times3$ : pour les dizaines, il reste $4$ chiffres, car $0$ est permis."
+          },
+          "verify": "4*4*3 == 48",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "n1-2-q3",
+          "capacites": [
+            "1bac.denombrement.c1",
+            "1bac.denombrement.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Pour aller de $A$ à $C$, on passe OU BIEN par $B$ ($3$ routes de $A$ à $B$, puis $4$ de $B$ à $C$), OU BIEN par $D$ ($2$ routes de $A$ à $D$, puis $5$ de $D$ à $C$). Combien y a-t-il de trajets ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$22$"
+            },
+            {
+              "id": "b",
+              "text": "$120$"
+            },
+            {
+              "id": "c",
+              "text": "$14$"
+            },
+            {
+              "id": "d",
+              "text": "$45$"
+            },
+            {
+              "id": "e",
+              "text": "$12$"
+            },
+            {
+              "id": "f",
+              "text": "$10$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Produit à l'intérieur de chaque cas, somme entre les deux cas.",
+          "correction": [
+            "Par $B$ : $3\\times4=12$ trajets. Par $D$ : $2\\times5=10$ trajets.",
+            "Les deux cas sont disjoints $\\{$principe de la somme$\\}$.",
+            "Donc : $12+10=\\boxed{22}$ trajets."
+          ],
+          "misconceptions": {
+            "b": "« Ou bien » se traduit par une somme : on ne multiplie pas les deux cas.",
+            "c": "Dans chaque cas, les deux étapes se multiplient.",
+            "d": "$(3+2)\\times(4+5)$ : une route vers $B$ ne peut pas être suivie d'une route qui part de $D$.",
+            "e": "Tu as oublié les trajets qui passent par $D$.",
+            "f": "Tu as oublié les trajets qui passent par $B$."
+          },
+          "verify": "3*4+2*5 == 22",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "n1-2-q4",
+          "capacites": [
+            "1bac.denombrement.c1",
+            "1bac.denombrement.c2",
+            "1bac.denombrement.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Avec les chiffres $0,1,2,3,4,5,6$, combien de nombres PAIRS de quatre chiffres DISTINCTS peut-on écrire ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$420$"
+            },
+            {
+              "id": "b",
+              "text": "$480$"
+            },
+            {
+              "id": "c",
+              "text": "$360$"
+            },
+            {
+              "id": "d",
+              "text": "$300$"
+            },
+            {
+              "id": "e",
+              "text": "$720$"
+            },
+            {
+              "id": "f",
+              "text": "$400$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Sépare deux cas : le chiffre des unités est $0$, ou il est $2$, $4$ ou $6$.",
+          "correction": [
+            "Cas 1, unités $=0$ : il reste $6$ choix pour les milliers, puis $5$, puis $4$.",
+            "Alors : $6\\times5\\times4=120$ nombres.",
+            "Cas 2, unités $\\in\\{2;4;6\\}$ : $3$ choix.",
+            "Milliers : ni $0$ ni le chiffre des unités, $5$ choix ; puis $5$ choix ($0$ est permis), puis $4$.",
+            "Alors : $3\\times5\\times5\\times4=300$ nombres.",
+            "Les deux cas sont disjoints.",
+            "Donc : $120+300=\\boxed{420}$ nombres."
+          ],
+          "misconceptions": {
+            "b": "$4\\times6\\times5\\times4$ compte aussi les écritures qui commencent par $0$.",
+            "c": "C'est la moitié de tous les nombres ; mais il y a plus de chiffres pairs que de chiffres impairs.",
+            "d": "Ce sont les nombres qui finissent par $2$, $4$ ou $6$ : il manque ceux qui finissent par $0$.",
+            "e": "C'est le nombre de tous les nombres de quatre chiffres distincts, pairs ou impairs.",
+            "f": "$4\\times5\\times5\\times4$ : si le nombre finit par $0$, il reste $6$ choix pour le premier chiffre, pas $5$."
+          },
+          "verify": "6*5*4+3*5*5*4 == 420",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "n1-2-m1",
+          "capacites": [
+            "1bac.denombrement.c1"
+          ],
+          "title": "Méthode : utiliser un arbre des choix",
+          "statement": "Deux joueurs $A$ et $B$ disputent un match : le premier qui gagne $2$ sets gagne le match, et le match s'arrête. Une issue est la liste des gagnants des sets, par exemple $ABA$. 1) Avec un arbre, donner toutes les issues. 2) Combien d'issues ont trois sets ? 3) Dans combien d'issues $A$ gagne-t-il le match ? 4) Pourquoi le calcul $2\\times2\\times2=8$ est-il faux ici ?",
+          "method": [
+            "On dessine l'arbre set par set, et on arrête une branche dès qu'un joueur a $2$ sets.",
+            "Chaque chemin complet est une issue : on compte les chemins.",
+            "Le principe du produit demande que chaque étape ait lieu dans tous les cas."
+          ],
+          "correction": [
+            "1) Si $A$ gagne le premier set : $AA$, $ABA$, $ABB$.",
+            "Si $B$ gagne le premier set : $BB$, $BAA$, $BAB$.",
+            "Donc : il y a $\\boxed{6\\text{ issues}}$.",
+            "2) Trois sets : $ABA$, $ABB$, $BAA$, $BAB$. Donc : $\\boxed{4\\text{ issues}}$",
+            "3) $A$ gagne dans $AA$, $ABA$ et $BAA$. Donc : $\\boxed{3\\text{ issues}}$",
+            "4) Le troisième set n'est pas toujours joué : après $AA$ ou $BB$, le match est fini.",
+            "Le calcul $2\\times2\\times2$ compte $AAA$ et $AAB$ alors que la seule issue est $AA$ (de même pour $BB$).",
+            "Donc : $\\boxed{\\text{le principe du produit ne s'applique pas à }3\\text{ étapes}}$"
+          ],
+          "verify": "8-2 == 6",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "n1-3",
+      "number": 3,
+      "title": "Produit cartésien, applications et parties",
+      "exercises": [
+        {
+          "id": "n1-3-q1",
+          "capacites": [
+            "1bac.denombrement.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Un ensemble $E$ a $5$ éléments. Combien $E$ a-t-il de parties ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$32$"
+            },
+            {
+              "id": "b",
+              "text": "$25$"
+            },
+            {
+              "id": "c",
+              "text": "$10$"
+            },
+            {
+              "id": "d",
+              "text": "$31$"
+            },
+            {
+              "id": "e",
+              "text": "$120$"
+            },
+            {
+              "id": "f",
+              "text": "$5$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pour chaque élément : on le prend, ou on ne le prend pas.",
+          "correction": [
+            "Le nombre de parties d'un ensemble à $n$ éléments est $2^{n}$.",
+            "Donc : $2^{5}=\\boxed{32}$ parties."
+          ],
+          "misconceptions": {
+            "b": "C'est $5^{2}$ : le nombre de parties est $2^{5}$.",
+            "c": "C'est $2\\times5$ : chaque élément est « pris ou non pris », donc $2^{5}$.",
+            "d": "Tu as oublié la partie vide $\\varnothing$.",
+            "e": "C'est $5!$, le nombre de permutations de $E$.",
+            "f": "C'est le nombre de parties à un seul élément."
+          },
+          "verify": "2**5 == 32",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "n1-3-q2",
+          "capacites": [
+            "1bac.denombrement.c2"
+          ],
+          "difficulty": "medium",
+          "question": "$\\mathrm{card}(E)=3$ et $\\mathrm{card}(F)=5$. Combien y a-t-il d'applications de $E$ VERS $F$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$125$"
+            },
+            {
+              "id": "b",
+              "text": "$243$"
+            },
+            {
+              "id": "c",
+              "text": "$15$"
+            },
+            {
+              "id": "d",
+              "text": "$60$"
+            },
+            {
+              "id": "e",
+              "text": "$8$"
+            },
+            {
+              "id": "f",
+              "text": "$32$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Chaque élément de $E$ choisit son image dans $F$.",
+          "correction": [
+            "Chacun des $3$ éléments de $E$ a $5$ images possibles.",
+            "Alors : $5\\times5\\times5=5^{3}$ $\\{$principe du produit$\\}$.",
+            "Donc : $\\boxed{125}$ applications."
+          ],
+          "misconceptions": {
+            "b": "C'est $3^{5}$ : le nombre d'applications de $F$ vers $E$.",
+            "c": "C'est $\\mathrm{card}(E\\times F)$, le nombre de couples.",
+            "d": "C'est le nombre d'applications injectives : deux éléments peuvent avoir la même image.",
+            "e": "On n'additionne pas les cardinaux.",
+            "f": "C'est $2^{5}$, le nombre de parties de $F$."
+          },
+          "verify": "5**3 == 125",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "n1-3-q3",
+          "capacites": [
+            "1bac.denombrement.c2"
+          ],
+          "difficulty": "medium",
+          "question": "$\\mathrm{card}(E\\times F)=28$ et $\\mathrm{card}(E)=4$. Combien $F$ a-t-il de parties ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$128$"
+            },
+            {
+              "id": "b",
+              "text": "$127$"
+            },
+            {
+              "id": "c",
+              "text": "$49$"
+            },
+            {
+              "id": "d",
+              "text": "$16$"
+            },
+            {
+              "id": "e",
+              "text": "$14$"
+            },
+            {
+              "id": "f",
+              "text": "$2^{24}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Trouve d'abord $\\mathrm{card}(F)$.",
+          "correction": [
+            "On a : $\\mathrm{card}(E\\times F)=\\mathrm{card}(E)\\times\\mathrm{card}(F)$, alors $\\mathrm{card}(F)=\\dfrac{28}{4}=7$.",
+            "Donc : $F$ a $2^{7}=\\boxed{128}$ parties."
+          ],
+          "misconceptions": {
+            "b": "Tu as oublié la partie vide $\\varnothing$.",
+            "c": "C'est $7^{2}$ : le nombre de parties est $2^{7}$.",
+            "d": "C'est le nombre de parties de $E$, pas de $F$.",
+            "e": "C'est $2\\times7$ : il faut calculer $2^{7}$.",
+            "f": "$\\mathrm{card}(E\\times F)$ est un produit : $\\mathrm{card}(F)=28:4$, et non $28-4$."
+          },
+          "verify": "2**(28//4) == 128",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "n1-3-q4",
+          "capacites": [
+            "1bac.denombrement.c2",
+            "1bac.denombrement.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $E=\\{1;2;3;4;5;6;7;8\\}$. Combien de parties de $E$ contiennent $1$ ET au moins un nombre pair ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$120$"
+            },
+            {
+              "id": "b",
+              "text": "$128$"
+            },
+            {
+              "id": "c",
+              "text": "$112$"
+            },
+            {
+              "id": "d",
+              "text": "$240$"
+            },
+            {
+              "id": "e",
+              "text": "$127$"
+            },
+            {
+              "id": "f",
+              "text": "$8$"
+            }
+          ],
+          "answer": "a",
+          "hint": "« Au moins un » : compte d'abord les parties qui contiennent $1$, puis enlève celles qui n'ont aucun nombre pair.",
+          "correction": [
+            "Une partie qui contient $1$ s'obtient en choisissant une partie de $\\{2;3;4;5;6;7;8\\}$ : il y en a $2^{7}=128$.",
+            "Celles qui n'ont aucun nombre pair s'obtiennent avec une partie de $\\{3;5;7\\}$ : il y en a $2^{3}=8$.",
+            "Alors : $128-8=120$.",
+            "Donc : $\\boxed{120}$ parties."
+          ],
+          "misconceptions": {
+            "b": "Ce sont toutes les parties qui contiennent $1$ : il faut enlever celles sans nombre pair.",
+            "c": "$2^{7}-2^{4}$ : parmi les parties contenant $1$, celles sans pair s'écrivent avec $3$, $5$, $7$ : il y en a $2^{3}$.",
+            "d": "$2^{8}-2^{4}$ : tu as oublié la condition « contient $1$ ».",
+            "e": "Il ne suffit pas d'enlever la partie $\\{1\\}$ : $\\{1;3\\}$, par exemple, n'a pas de nombre pair.",
+            "f": "Ce sont les parties qui contiennent $1$ et AUCUN nombre pair."
+          },
+          "verify": "(2**4-1)*2**3 == 120",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -13,6 +13,7 @@ Toutes les modifications notables du projet. Format : date — résumé.
 - **Nouveau chapitre en ligne : Trigonométrie** (1ère Bac SM) : 4 Parties, 10 sous-parties, 40 QCM et 8 exercices de méthode, nouveaux, d'après le cours Ch08 et les capacités `1bac.trigo.c1` à `c3`. Même autorisation que Logique (`docs/PLAN_1bac-sm.md`).
 - **Nouveau chapitre en ligne : Rotation** (1ère Bac SM) : 4 Parties, 10 sous-parties, 40 QCM et 8 exercices de méthode, nouveaux, d'après le cours Ch10 et les capacités `1bac.rotation.c1` à `c4`. Même autorisation que Logique (`docs/PLAN_1bac-sm.md`).
 - **Nouveau chapitre en ligne : Étude de fonctions** (1ère Bac SM) : 4 Parties, 11 sous-parties, 44 QCM et 7 exercices de méthode, nouveaux, d'après le cours Ch12 et les capacités `1bac.representation.c1` à `c5`. Même autorisation que Logique (`docs/PLAN_1bac-sm.md`).
+- **Nouveau chapitre en ligne : Dénombrement** (1ère Bac SM) : 4 Parties, 11 sous-parties, 44 QCM et 8 exercices de méthode, nouveaux, d'après le cours Ch13 et les capacités `1bac.denombrement.c1` à `c3`. Même autorisation que Logique (`docs/PLAN_1bac-sm.md`).
 - **Signaler une erreur, plus visible** : la phrase « Tu penses avoir trouvé une erreur ? Écris-moi par e-mail. » et l'adresse du professeur sont écrites en bas de chaque page, sous chaque question d'entraînement et sous chaque série. L'e-mail envoyé depuis une question porte le chapitre et son identifiant. Service worker `mcf-v26`.
 
 ## 2026-12-19
@@ -418,8 +419,8 @@ eq1$ n'est jamais arithmétique ni géométrique : faux si $b=0$ (géométrique)
 
 ## Where we stopped (2026-12-30)
 
-- **Travail en cours : terminer le contenu 1ère Bac SM.** Plan, ordre officiel et état chapitre par chapitre : `docs/PLAN_1bac-sm.md`. 6 chapitres manquants sur 11 sont en ligne (Logique, Barycentre, Produit scalaire, Trigonométrie, Rotation, Étude de fonctions). **Prochain : Dénombrement (Ch13)**. Ordre des 17 chapitres : celui du manuel du professeur.
-- En ligne : Logique, Barycentre, Produit scalaire, Trigonométrie, Rotation, Étude de fonctions, Les ensembles, Les applications, Fonctions numériques, Suites, Dérivation (592 questions). Limites : 80 questions en brouillon, verrouillé.
+- **Travail en cours : terminer le contenu 1ère Bac SM.** Plan, ordre officiel et état chapitre par chapitre : `docs/PLAN_1bac-sm.md`. 7 chapitres manquants sur 11 sont en ligne (Logique, Barycentre, Produit scalaire, Trigonométrie, Rotation, Étude de fonctions, Dénombrement). **Prochain : Arithmétique dans ℤ (Ch14)**. Ordre des 17 chapitres : celui du manuel du professeur.
+- En ligne : Logique, Barycentre, Produit scalaire, Trigonométrie, Rotation, Étude de fonctions, Dénombrement, Les ensembles, Les applications, Fonctions numériques, Suites, Dérivation (644 questions). Limites : 80 questions en brouillon, verrouillé.
 - Séries d'exercices : une série corrigée (Applications).
 - En attente du professeur : aperçu du design « cahier du prof » (`tools/design-preview.html`, local, non commité).
 

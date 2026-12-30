@@ -1,0 +1,536 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-4-modeles-problemes",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "denombrement",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 4,
+  "title": "Choisir le bon modèle",
+  "summary": "Tu sais choisir entre $n^{p}$, $A_{n}^{p}$ et $C_{n}^{p}$, et résoudre des problèmes avec « au moins », « exactement » et des cas à séparer.",
+  "capacites": [
+    "1bac.denombrement.c1",
+    "1bac.denombrement.c2",
+    "1bac.denombrement.c3"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "n4-1",
+      "number": 1,
+      "title": "Les trois sortes de tirages",
+      "exercises": [
+        {
+          "id": "n4-1-q1",
+          "capacites": [
+            "1bac.denombrement.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Un sac contient $10$ jetons numérotés de $1$ à $10$. On tire $3$ jetons l'un après l'autre, en remettant chaque fois le jeton dans le sac. Le nombre de tirages est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$10^{3}$"
+            },
+            {
+              "id": "b",
+              "text": "$A_{10}^{3}$"
+            },
+            {
+              "id": "c",
+              "text": "$C_{10}^{3}$"
+            },
+            {
+              "id": "d",
+              "text": "$3^{10}$"
+            },
+            {
+              "id": "e",
+              "text": "$10\\times3$"
+            },
+            {
+              "id": "f",
+              "text": "$3!$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Combien de choix y a-t-il à chaque tirage ?",
+          "correction": [
+            "À chaque tirage, il y a $10$ choix, car on remet le jeton.",
+            "Donc : $10\\times10\\times10=\\boxed{10^{3}}$ tirages."
+          ],
+          "misconceptions": {
+            "b": "C'est le tirage successif SANS remise.",
+            "c": "C'est le tirage simultané.",
+            "d": "On fait $3$ choix parmi $10$ : c'est $10^{3}$.",
+            "e": "Les choix successifs se multiplient : $10\\times10\\times10$.",
+            "f": "C'est le nombre d'ordres de $3$ jetons déjà choisis."
+          },
+          "verify": "10**3 == 1000",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "n4-1-q2",
+          "capacites": [
+            "1bac.denombrement.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Une urne contient $3$ boules blanches, $4$ noires et $5$ rouges. On tire successivement et AVEC remise $3$ boules. Combien de tirages donnent trois boules de la même couleur ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$216$"
+            },
+            {
+              "id": "b",
+              "text": "$90$"
+            },
+            {
+              "id": "c",
+              "text": "$15$"
+            },
+            {
+              "id": "d",
+              "text": "$1\\,728$"
+            },
+            {
+              "id": "e",
+              "text": "$216\\,000$"
+            },
+            {
+              "id": "f",
+              "text": "$648$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Trois blanches OU trois noires OU trois rouges.",
+          "correction": [
+            "Trois blanches : $3^{3}=27$. Trois noires : $4^{3}=64$. Trois rouges : $5^{3}=125$.",
+            "Les trois cas sont disjoints : on additionne.",
+            "Donc : $27+64+125=\\boxed{216}$ tirages."
+          ],
+          "misconceptions": {
+            "b": "$A_{3}^{3}+A_{4}^{3}+A_{5}^{3}$ : c'est le tirage sans remise.",
+            "c": "$C_{3}^{3}+C_{4}^{3}+C_{5}^{3}$ : c'est le tirage simultané.",
+            "d": "C'est $12^{3}$, le nombre de tous les tirages.",
+            "e": "$27\\times64\\times125$ : les trois cas sont séparés par « ou », on additionne.",
+            "f": "$216\\times3$ : les trois boules ont la même couleur, il n'y a qu'un ordre des couleurs."
+          },
+          "verify": "3**3+4**3+5**3 == 216",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "n4-1-q3",
+          "capacites": [
+            "1bac.denombrement.c2",
+            "1bac.denombrement.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Une urne contient $3$ boules blanches, $4$ noires et $5$ rouges. On tire SIMULTANÉMENT $3$ boules. Combien de tirages ont exactement deux couleurs ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$145$"
+            },
+            {
+              "id": "b",
+              "text": "$205$"
+            },
+            {
+              "id": "c",
+              "text": "$160$"
+            },
+            {
+              "id": "d",
+              "text": "$60$"
+            },
+            {
+              "id": "e",
+              "text": "$15$"
+            },
+            {
+              "id": "f",
+              "text": "$220$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Enlève du total les tirages d'une seule couleur et ceux de trois couleurs.",
+          "correction": [
+            "Total : $C_{12}^{3}=220$.",
+            "Une seule couleur : $C_{3}^{3}+C_{4}^{3}+C_{5}^{3}=1+4+10=15$.",
+            "Trois couleurs : $3\\times4\\times5=60$.",
+            "Donc : $220-15-60=\\boxed{145}$ tirages."
+          ],
+          "misconceptions": {
+            "b": "$220-15$ : tu as enlevé les tirages d'une seule couleur, mais pas ceux de trois couleurs.",
+            "c": "$220-60$ : tu as enlevé les tirages de trois couleurs, mais pas ceux d'une seule couleur.",
+            "d": "C'est le nombre de tirages de trois couleurs.",
+            "e": "C'est le nombre de tirages d'une seule couleur.",
+            "f": "C'est le nombre de tous les tirages."
+          },
+          "verify": "binomial(12,3)-15-60 == 145",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "n4-1-q4",
+          "capacites": [
+            "1bac.denombrement.c1",
+            "1bac.denombrement.c2",
+            "1bac.denombrement.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Un sac contient $9$ jetons numérotés de $1$ à $9$. On tire successivement et sans remise $3$ jetons. Combien de tirages ont une SOMME paire ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$264$"
+            },
+            {
+              "id": "b",
+              "text": "$252$"
+            },
+            {
+              "id": "c",
+              "text": "$104$"
+            },
+            {
+              "id": "d",
+              "text": "$44$"
+            },
+            {
+              "id": "e",
+              "text": "$24$"
+            },
+            {
+              "id": "f",
+              "text": "$240$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Quand la somme de trois entiers est-elle paire ? Attention ensuite à l'ordre.",
+          "correction": [
+            "Les pairs sont $2,4,6,8$ ; les impairs sont $1,3,5,7,9$.",
+            "La somme est paire si le nombre d'impairs est pair : $0$ impair ou $2$ impairs.",
+            "Trois pairs : $A_{4}^{3}=4\\times3\\times2=24$ tirages.",
+            "Deux impairs et un pair : $5\\times4\\times4=80$ pour l'ordre « impair, impair, pair ».",
+            "Il y a $\\dfrac{3!}{2!\\,1!}=3$ ordres : $80\\times3=240$ tirages.",
+            "Donc : $24+240=\\boxed{264}$ tirages."
+          ],
+          "misconceptions": {
+            "b": "C'est la moitié de $504$ ; mais il y a $5$ impairs et $4$ pairs : ce n'est pas symétrique.",
+            "c": "$24+80$ : le nombre pair peut sortir en premier, en deuxième ou en troisième.",
+            "d": "$C_{4}^{3}+4\\times C_{5}^{2}$ : c'est le tirage simultané ; ici l'ordre compte.",
+            "e": "Tu as compté seulement « trois pairs » : deux impairs et un pair donnent aussi une somme paire.",
+            "f": "Tu as compté seulement « deux impairs et un pair » : il manque « trois pairs »."
+          },
+          "verify": "24+80*3 == 264",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "n4-1-m1",
+          "capacites": [
+            "1bac.denombrement.c2",
+            "1bac.denombrement.c3"
+          ],
+          "title": "Méthode : choisir le bon modèle de tirage",
+          "statement": "Une urne contient $6$ boules rouges numérotées de $1$ à $6$ et $4$ boules vertes numérotées de $1$ à $4$. On tire simultanément $2$ boules. Déterminer le nombre de tirages : 1) possibles ; 2) de deux boules de même couleur ; 3) de deux boules de même numéro ; 4) de deux boules de couleurs différentes et de numéros différents. 5) On tire maintenant successivement et avec remise $2$ boules : combien de tirages donnent deux boules de même couleur ?",
+          "method": [
+            "Simultané : $C_{n}^{p}$. Successif sans remise : $A_{n}^{p}$. Successif avec remise : $n^{p}$.",
+            "« Et » : on multiplie. « Ou » (cas disjoints) : on additionne.",
+            "On vérifie en additionnant tous les cas."
+          ],
+          "correction": [
+            "1) Il y a $10$ boules : $C_{10}^{2}$. Donc : $\\boxed{45}$",
+            "2) Deux rouges ou deux vertes : $C_{6}^{2}+C_{4}^{2}=15+6$. Donc : $\\boxed{21}$",
+            "3) Même numéro : une rouge et une verte portant $1$, $2$, $3$ ou $4$. Donc : $\\boxed{4}$",
+            "4) Couleurs différentes : $6\\times4=24$. On enlève les $4$ tirages de même numéro.",
+            "Donc : $\\boxed{20}$",
+            "Vérification : $21+4+20=45$.",
+            "5) Avec remise : $6^{2}$ pour deux rouges, $4^{2}$ pour deux vertes. Donc : $36+16=\\boxed{52}$"
+          ],
+          "verify": "binomial(6,2)+binomial(4,2)+4+20 == binomial(10,2) and 6**2+4**2 == 52",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "n4-2",
+      "number": 2,
+      "title": "Groupes, « au moins » et partages",
+      "exercises": [
+        {
+          "id": "n4-2-q1",
+          "capacites": [
+            "1bac.denombrement.c2"
+          ],
+          "difficulty": "easy",
+          "question": "On choisit $3$ délégués parmi $8$ élèves, dont Sara. Combien de groupes de délégués contiennent Sara ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$21$"
+            },
+            {
+              "id": "b",
+              "text": "$56$"
+            },
+            {
+              "id": "c",
+              "text": "$35$"
+            },
+            {
+              "id": "d",
+              "text": "$28$"
+            },
+            {
+              "id": "e",
+              "text": "$42$"
+            },
+            {
+              "id": "f",
+              "text": "$7$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Sara est déjà choisie : combien reste-t-il de délégués à choisir ?",
+          "correction": [
+            "Sara est choisie : il reste $2$ délégués à choisir parmi $7$ élèves.",
+            "Donc : $C_{7}^{2}=\\boxed{21}$ groupes."
+          ],
+          "misconceptions": {
+            "b": "C'est $C_{8}^{3}$, le nombre de tous les groupes.",
+            "c": "C'est $C_{7}^{3}$ : les groupes qui ne contiennent PAS Sara.",
+            "d": "C'est $C_{8}^{2}$ : Sara est déjà choisie, il reste $7$ élèves.",
+            "e": "C'est $A_{7}^{2}$ : l'ordre des délégués ne compte pas.",
+            "f": "Il reste $2$ délégués à choisir, pas un seul."
+          },
+          "verify": "binomial(7,2) == 21",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "n4-2-q2",
+          "capacites": [
+            "1bac.denombrement.c2"
+          ],
+          "difficulty": "medium",
+          "question": "On forme des mots de $4$ lettres (avec ou sans sens) avec les lettres $A,B,C,D,E$ ; une lettre peut être répétée. Combien de mots contiennent au moins une fois la lettre $A$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$369$"
+            },
+            {
+              "id": "b",
+              "text": "$256$"
+            },
+            {
+              "id": "c",
+              "text": "$625$"
+            },
+            {
+              "id": "d",
+              "text": "$500$"
+            },
+            {
+              "id": "e",
+              "text": "$125$"
+            },
+            {
+              "id": "f",
+              "text": "$257$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Passe par le contraire : les mots sans $A$.",
+          "correction": [
+            "Tous les mots : $5^{4}=625$.",
+            "Les mots sans $A$ : $4^{4}=256$.",
+            "Donc : $625-256=\\boxed{369}$ mots."
+          ],
+          "misconceptions": {
+            "b": "C'est $4^{4}$ : les mots SANS la lettre $A$, ou bien les mots avec un seul $A$.",
+            "c": "C'est $5^{4}$, le nombre de tous les mots.",
+            "d": "$4\\times5^{3}$ : les mots avec plusieurs $A$ sont comptés plusieurs fois.",
+            "e": "C'est $5^{3}$ : tu as fixé $A$ à une seule place.",
+            "f": "Tu as compté les mots avec un seul $A$ et le mot $AAAA$ : il manque ceux avec deux ou trois $A$."
+          },
+          "verify": "5**4-4**4 == 369",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "n4-2-q3",
+          "capacites": [
+            "1bac.denombrement.c2",
+            "1bac.denombrement.c3"
+          ],
+          "difficulty": "medium",
+          "question": "On choisit une équipe de $4$ élèves parmi $7$ filles et $5$ garçons. Combien d'équipes contiennent au moins $2$ filles ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$420$"
+            },
+            {
+              "id": "b",
+              "text": "$945$"
+            },
+            {
+              "id": "c",
+              "text": "$210$"
+            },
+            {
+              "id": "d",
+              "text": "$495$"
+            },
+            {
+              "id": "e",
+              "text": "$75$"
+            },
+            {
+              "id": "f",
+              "text": "$385$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Additionne : exactement $2$, exactement $3$, exactement $4$ filles.",
+          "correction": [
+            "Exactement $2$ filles : $C_{7}^{2}\\times C_{5}^{2}=21\\times10=210$.",
+            "Exactement $3$ filles : $C_{7}^{3}\\times5=35\\times5=175$.",
+            "Exactement $4$ filles : $C_{7}^{4}=35$.",
+            "Donc : $210+175+35=\\boxed{420}$ équipes."
+          ],
+          "misconceptions": {
+            "b": "$C_{7}^{2}\\times C_{10}^{2}$ : les équipes avec $3$ ou $4$ filles sont comptées plusieurs fois.",
+            "c": "Ce sont les équipes avec exactement $2$ filles.",
+            "d": "C'est $C_{12}^{4}$, le nombre de toutes les équipes.",
+            "e": "C'est le contraire : les équipes avec $0$ ou $1$ fille.",
+            "f": "Tu as oublié les équipes de $4$ filles."
+          },
+          "verify": "21*10+35*5+35 == 420 and binomial(12,4)-70-5 == 420",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "n4-2-q4",
+          "capacites": [
+            "1bac.denombrement.c2",
+            "1bac.denombrement.c3"
+          ],
+          "difficulty": "hard",
+          "question": "On partage $9$ élèves en $3$ équipes de $3$ pour un travail en groupe. Les équipes n'ont ni nom ni numéro. Combien y a-t-il de partages possibles ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$280$"
+            },
+            {
+              "id": "b",
+              "text": "$1\\,680$"
+            },
+            {
+              "id": "c",
+              "text": "$560$"
+            },
+            {
+              "id": "d",
+              "text": "$84$"
+            },
+            {
+              "id": "e",
+              "text": "$105$"
+            },
+            {
+              "id": "f",
+              "text": "$60\\,480$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Commence avec des équipes numérotées, puis demande-toi combien de fois le même partage est compté.",
+          "correction": [
+            "Avec des équipes numérotées $1$, $2$ et $3$ : $C_{9}^{3}\\times C_{6}^{3}\\times C_{3}^{3}$.",
+            "$=84\\times20\\times1=1\\,680$",
+            "Or : les équipes n'ont pas de numéro. Le même partage est obtenu $3!=6$ fois.",
+            "Alors : $\\dfrac{1\\,680}{6}=280$.",
+            "Donc : $\\boxed{280}$ partages."
+          ],
+          "misconceptions": {
+            "b": "$C_{9}^{3}\\times C_{6}^{3}\\times C_{3}^{3}$ : chaque partage est compté $3!$ fois, car les équipes n'ont pas de nom.",
+            "c": "Les $3$ équipes se rangent de $3!=6$ façons : on divise par $6$, pas par $3$.",
+            "d": "C'est $C_{9}^{3}$ : tu as formé une seule équipe.",
+            "e": "$84+20+1$ : on choisit les équipes l'une après l'autre, donc on multiplie.",
+            "f": "$\\dfrac{9!}{3!}$ : l'ordre des élèves dans une équipe ne compte pas non plus."
+          },
+          "verify": "binomial(9,3)*binomial(6,3)/6 == 280",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "n4-2-m1",
+          "capacites": [
+            "1bac.denombrement.c2",
+            "1bac.denombrement.c3"
+          ],
+          "title": "Méthode : démontrer une égalité en comptant de deux façons",
+          "statement": "Une classe a $n+2$ élèves ($n\\geq2$), dont Ali et Sara. On choisit un groupe de $p$ élèves, avec $2\\leq p\\leq n$. Déterminer le nombre de groupes : 1) qui ne contiennent ni Ali ni Sara ; 2) qui contiennent un seul des deux ; 3) qui contiennent les deux. 4) En déduire que $C_{n+2}^{p}=C_{n}^{p}+2C_{n}^{p-1}+C_{n}^{p-2}$. 5) Vérifier pour $n=5$ et $p=3$.",
+          "method": [
+            "On sépare tous les groupes en cas disjoints.",
+            "On compte chaque cas, puis on additionne.",
+            "On compte aussi tous les groupes directement : les deux résultats sont égaux."
+          ],
+          "correction": [
+            "Il y a $n$ autres élèves.",
+            "1) On choisit les $p$ élèves parmi les $n$ autres. Donc : $\\boxed{C_{n}^{p}}$",
+            "2) On choisit Ali ou Sara ($2$ choix), puis $p-1$ élèves parmi les $n$ autres.",
+            "Donc : $\\boxed{2C_{n}^{p-1}}$",
+            "3) Il reste $p-2$ élèves à choisir parmi les $n$ autres. Donc : $\\boxed{C_{n}^{p-2}}$",
+            "4) Ces trois cas sont disjoints et donnent tous les groupes. Or : il y a $C_{n+2}^{p}$ groupes en tout.",
+            "Donc : $\\boxed{C_{n+2}^{p}=C_{n}^{p}+2C_{n}^{p-1}+C_{n}^{p-2}}$",
+            "5) On a : $C_{7}^{3}=35$ et $C_{5}^{3}+2C_{5}^{2}+C_{5}^{1}=10+20+5=35$. L'égalité est vérifiée."
+          ],
+          "verify": "[1 for n in range(2,9) for p in range(2,n+1) if binomial(n+2,p) != binomial(n,p)+2*binomial(n,p-1)+binomial(n,p-2)] == []",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

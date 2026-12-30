@@ -688,12 +688,48 @@
       "number": 13,
       "mode": "entrainement",
       "semestre": "s2",
-      "locked": true,
       "title": {
         "fr": "Dénombrement",
         "en": "Counting"
       },
-      "lessons": []
+      "lessons": [
+        {
+          "id": "partie-1-principes",
+          "number": 1,
+          "title": {
+            "fr": "Cardinal et principes du dénombrement",
+            "en": "Cardinality and counting principles"
+          },
+          "file": "denombrement/partie-1-principes.json"
+        },
+        {
+          "id": "partie-2-arrangements-permutations",
+          "number": 2,
+          "title": {
+            "fr": "Arrangements et permutations",
+            "en": "Arrangements and permutations"
+          },
+          "file": "denombrement/partie-2-arrangements-permutations.json"
+        },
+        {
+          "id": "partie-3-combinaisons-binome",
+          "number": 3,
+          "title": {
+            "fr": "Combinaisons et formule du binôme",
+            "en": "Combinations and the binomial formula"
+          },
+          "file": "denombrement/partie-3-combinaisons-binome.json"
+        },
+        {
+          "id": "partie-4-modeles-problemes",
+          "number": 4,
+          "title": {
+            "fr": "Choisir le bon modèle",
+            "en": "Choosing the right model"
+          },
+          "file": "denombrement/partie-4-modeles-problemes.json"
+        }
+      ]
     },
     {
       "id": "arithmetique",

@@ -1,0 +1,750 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-3-combinaisons-binome",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "denombrement",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 3,
+  "title": "Combinaisons et formule du binôme",
+  "summary": "Tu sais compter des choix sans ordre, utiliser les propriétés des nombres $C_{n}^{p}$ et développer avec la formule du binôme.",
+  "capacites": [
+    "1bac.denombrement.c2",
+    "1bac.denombrement.c3"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "n3-1",
+      "number": 1,
+      "title": "Combinaisons",
+      "exercises": [
+        {
+          "id": "n3-1-q1",
+          "capacites": [
+            "1bac.denombrement.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Tu veux emporter $5$ livres en voyage, choisis parmi $9$ livres différents. Combien de choix as-tu ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$126$"
+            },
+            {
+              "id": "b",
+              "text": "$15\\,120$"
+            },
+            {
+              "id": "c",
+              "text": "$59\\,049$"
+            },
+            {
+              "id": "d",
+              "text": "$45$"
+            },
+            {
+              "id": "e",
+              "text": "$84$"
+            },
+            {
+              "id": "f",
+              "text": "$120$"
+            }
+          ],
+          "answer": "a",
+          "hint": "L'ordre compte-t-il ?",
+          "correction": [
+            "On choisit $5$ livres parmi $9$, sans ordre et sans répétition.",
+            "Alors : $C_{9}^{5}=\\dfrac{9\\times8\\times7\\times6\\times5}{5!}=\\dfrac{15\\,120}{120}$.",
+            "Donc : $\\boxed{126}$ choix."
+          ],
+          "misconceptions": {
+            "b": "C'est $A_{9}^{5}$ : l'ordre des livres dans le sac ne compte pas.",
+            "c": "C'est $9^{5}$ : on ne prend pas deux fois le même livre.",
+            "d": "C'est $9\\times5$.",
+            "e": "C'est $C_{9}^{3}$ : on choisit $5$ livres.",
+            "f": "C'est $5!$, le nombre d'ordres des $5$ livres choisis."
+          },
+          "verify": "binomial(9,5) == 126",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "n3-1-q2",
+          "capacites": [
+            "1bac.denombrement.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Une urne contient $5$ boules rouges et $6$ noires. On tire simultanément $4$ boules. Combien de tirages contiennent exactement $3$ rouges ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$60$"
+            },
+            {
+              "id": "b",
+              "text": "$16$"
+            },
+            {
+              "id": "c",
+              "text": "$10$"
+            },
+            {
+              "id": "d",
+              "text": "$330$"
+            },
+            {
+              "id": "e",
+              "text": "$360$"
+            },
+            {
+              "id": "f",
+              "text": "$80$"
+            }
+          ],
+          "answer": "a",
+          "hint": "On choisit $3$ rouges ET $1$ noire.",
+          "correction": [
+            "On choisit $3$ rouges parmi $5$ : $C_{5}^{3}=10$.",
+            "On choisit $1$ noire parmi $6$ : $6$ choix.",
+            "Donc : $10\\times6=\\boxed{60}$ tirages."
+          ],
+          "misconceptions": {
+            "b": "$C_{5}^{3}+C_{6}^{1}$ : « $3$ rouges ET $1$ noire » se traduit par un produit.",
+            "c": "Tu as oublié de choisir la boule noire.",
+            "d": "C'est $C_{11}^{4}$, le nombre de tous les tirages.",
+            "e": "$A_{5}^{3}\\times6$ : le tirage est simultané, l'ordre ne compte pas.",
+            "f": "$C_{5}^{3}\\times8$ : la quatrième boule doit être noire, elle a $6$ choix."
+          },
+          "verify": "binomial(5,3)*6 == 60",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "n3-1-q3",
+          "capacites": [
+            "1bac.denombrement.c2",
+            "1bac.denombrement.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Combien un polygone convexe à $9$ sommets a-t-il de diagonales ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$27$"
+            },
+            {
+              "id": "b",
+              "text": "$36$"
+            },
+            {
+              "id": "c",
+              "text": "$54$"
+            },
+            {
+              "id": "d",
+              "text": "$72$"
+            },
+            {
+              "id": "e",
+              "text": "$63$"
+            },
+            {
+              "id": "f",
+              "text": "$18$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Choisis deux sommets. Quels segments ne sont pas des diagonales ?",
+          "correction": [
+            "Un segment est donné par deux sommets, sans ordre : $C_{9}^{2}=36$.",
+            "Parmi ces segments, $9$ sont des côtés.",
+            "Donc : $36-9=\\boxed{27}$ diagonales."
+          ],
+          "misconceptions": {
+            "b": "C'est le nombre de segments entre deux sommets : il faut enlever les $9$ côtés.",
+            "c": "$9\\times6$ : chaque diagonale est comptée deux fois.",
+            "d": "C'est $A_{9}^{2}$ : le segment $[AB]$ est le même que $[BA]$.",
+            "e": "$72-9$ : il faut d'abord diviser $72$ par $2$.",
+            "f": "$36-18$ : il y a $9$ côtés à enlever, pas $18$."
+          },
+          "verify": "binomial(9,2)-9 == 27",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "n3-1-q4",
+          "capacites": [
+            "1bac.denombrement.c2",
+            "1bac.denombrement.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Dans un jeu de $32$ cartes, il y a $4$ rois et $8$ cœurs (dont le roi de cœur). On tire simultanément $5$ cartes. Combien de tirages contiennent exactement $2$ rois ET exactement $3$ cœurs ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$1\\,428$"
+            },
+            {
+              "id": "b",
+              "text": "$336$"
+            },
+            {
+              "id": "c",
+              "text": "$105$"
+            },
+            {
+              "id": "d",
+              "text": "$1\\,323$"
+            },
+            {
+              "id": "e",
+              "text": "$168$"
+            },
+            {
+              "id": "f",
+              "text": "$1\\,617$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Sépare deux cas : le roi de cœur est tiré, ou il ne l'est pas.",
+          "correction": [
+            "Il y a $4+8-1=11$ cartes qui sont roi ou cœur, alors $21$ cartes ne sont ni l'un ni l'autre.",
+            "Cas 1, avec le roi de cœur : encore $1$ roi parmi $3$, $2$ cœurs parmi $7$ et $1$ carte parmi $21$.",
+            "Alors : $3\\times C_{7}^{2}\\times21=3\\times21\\times21=1\\,323$.",
+            "Cas 2, sans le roi de cœur : $2$ rois parmi $3$ et $3$ cœurs parmi $7$.",
+            "Alors : $C_{3}^{2}\\times C_{7}^{3}=3\\times35=105$.",
+            "Donc : $1\\,323+105=\\boxed{1\\,428}$ tirages."
+          ],
+          "misconceptions": {
+            "b": "$C_{4}^{2}\\times C_{8}^{3}$ : si on prend le roi de cœur, il compte à la fois comme roi et comme cœur.",
+            "c": "Tu as compté seulement les tirages SANS le roi de cœur.",
+            "d": "Tu as compté seulement les tirages AVEC le roi de cœur.",
+            "e": "Avec le roi de cœur, tu as oublié la cinquième carte, qui n'est ni un roi ni un cœur.",
+            "f": "Avec le roi de cœur, la cinquième carte n'est ni roi ni cœur : il y a $32-11=21$ choix, pas $24$."
+          },
+          "verify": "3*binomial(7,2)*21+binomial(3,2)*binomial(7,3) == 1428",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "n3-2",
+      "number": 2,
+      "title": "Propriétés des nombres $C_{n}^{p}$",
+      "exercises": [
+        {
+          "id": "n3-2-q1",
+          "capacites": [
+            "1bac.denombrement.c3"
+          ],
+          "difficulty": "easy",
+          "question": "$C_{20}^{18}$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$190$"
+            },
+            {
+              "id": "b",
+              "text": "$380$"
+            },
+            {
+              "id": "c",
+              "text": "$360$"
+            },
+            {
+              "id": "d",
+              "text": "$153$"
+            },
+            {
+              "id": "e",
+              "text": "$20$"
+            },
+            {
+              "id": "f",
+              "text": "$2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$C_{n}^{p}=C_{n}^{n-p}$",
+          "correction": [
+            "On a : $C_{20}^{18}=C_{20}^{2}=\\dfrac{20\\times19}{2}$.",
+            "Donc : $\\boxed{190}$"
+          ],
+          "misconceptions": {
+            "b": "C'est $20\\times19$ : il faut diviser par $2!$.",
+            "c": "C'est $20\\times18$.",
+            "d": "C'est $C_{18}^{2}$ : la symétrie donne $C_{20}^{2}$.",
+            "e": "C'est $C_{20}^{19}$, égal à $C_{20}^{1}$.",
+            "f": "C'est $20-18$."
+          },
+          "verify": "binomial(20,18) == 190",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "n3-2-q2",
+          "capacites": [
+            "1bac.denombrement.c3"
+          ],
+          "difficulty": "medium",
+          "question": "$C_{12}^{4}+C_{12}^{5}$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$C_{13}^{5}$"
+            },
+            {
+              "id": "b",
+              "text": "$C_{13}^{4}$"
+            },
+            {
+              "id": "c",
+              "text": "$C_{24}^{9}$"
+            },
+            {
+              "id": "d",
+              "text": "$C_{12}^{9}$"
+            },
+            {
+              "id": "e",
+              "text": "$C_{13}^{6}$"
+            },
+            {
+              "id": "f",
+              "text": "$C_{14}^{5}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Formule de Pascal.",
+          "correction": [
+            "On a : $C_{n}^{p}+C_{n}^{p+1}=C_{n+1}^{p+1}$, avec $n=12$ et $p=4$.",
+            "Donc : $\\boxed{C_{12}^{4}+C_{12}^{5}=C_{13}^{5}}$"
+          ],
+          "misconceptions": {
+            "b": "Dans la formule de Pascal, on garde le plus grand des deux nombres du haut : $5$.",
+            "c": "On n'additionne pas les nombres du haut et du bas.",
+            "d": "On n'additionne pas $4$ et $5$.",
+            "e": "$C_{n}^{p}+C_{n}^{p+1}=C_{n+1}^{p+1}$, avec $p=4$.",
+            "f": "Le nombre du bas augmente de $1$ seulement."
+          },
+          "verify": "binomial(12,4)+binomial(12,5) == binomial(13,5)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "n3-2-q3",
+          "capacites": [
+            "1bac.denombrement.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $n$ un entier naturel, $n\\geq2$. L'équation $C_{n}^{2}=3n$ a pour solution :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$n=7$"
+            },
+            {
+              "id": "b",
+              "text": "$n=0$ ou $n=7$"
+            },
+            {
+              "id": "c",
+              "text": "$n=4$"
+            },
+            {
+              "id": "d",
+              "text": "$n=6$"
+            },
+            {
+              "id": "e",
+              "text": "$n=5$"
+            },
+            {
+              "id": "f",
+              "text": "$n=8$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$C_{n}^{2}=\\dfrac{n(n-1)}{2}$",
+          "correction": [
+            "On a : $\\dfrac{n(n-1)}{2}=3n\\iff n(n-1)=6n$",
+            "$\\iff n-1=6$ $\\{n\\neq0\\}$",
+            "Donc : $\\boxed{n=7}$"
+          ],
+          "misconceptions": {
+            "b": "$n\\geq2$ : $0$ est refusé.",
+            "c": "Tu as utilisé $n(n-1)=3n$ : il faut diviser par $2!$.",
+            "d": "$C_{6}^{2}=15$ et $3\\times6=18$.",
+            "e": "$C_{5}^{2}=10$ et $3\\times5=15$.",
+            "f": "$C_{8}^{2}=28$ et $3\\times8=24$."
+          },
+          "verify": "[n for n in range(2,50) if binomial(n,2)==3*n] == [7]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "n3-2-q4",
+          "capacites": [
+            "1bac.denombrement.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $n$ un entier naturel, $n\\geq3$. L'équation $C_{n}^{1}+C_{n}^{2}+C_{n}^{3}=5n$ a pour solution :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$n=5$"
+            },
+            {
+              "id": "b",
+              "text": "$n=5$ ou $n=-5$"
+            },
+            {
+              "id": "c",
+              "text": "$n=3$"
+            },
+            {
+              "id": "d",
+              "text": "$n=4$"
+            },
+            {
+              "id": "e",
+              "text": "$n=25$"
+            },
+            {
+              "id": "f",
+              "text": "$n=6$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris tout avec $n$, puis simplifie par $n$ (pourquoi est-ce permis ?).",
+          "correction": [
+            "On a : $n+\\dfrac{n(n-1)}{2}+\\dfrac{n(n-1)(n-2)}{6}=5n$.",
+            "On divise par $n$ $\\{n\\neq0\\}$ : $1+\\dfrac{n-1}{2}+\\dfrac{(n-1)(n-2)}{6}=5$.",
+            "On multiplie par $6$ : $6+3n-3+n^{2}-3n+2=30$.",
+            "Alors : $n^{2}=25$, c'est-à-dire $n=5$ ou $n=-5$.",
+            "Or : $n\\geq3$.",
+            "Vérification : $C_{5}^{1}+C_{5}^{2}+C_{5}^{3}=5+10+10=25=5\\times5$.",
+            "Donc : $\\boxed{n=5}$"
+          ],
+          "misconceptions": {
+            "b": "$n$ est un entier naturel : $-5$ est refusé.",
+            "c": "Tu as utilisé les arrangements : $C_{n}^{2}$ se divise par $2!$ et $C_{n}^{3}$ par $3!$.",
+            "d": "$C_{4}^{1}+C_{4}^{2}+C_{4}^{3}=14$, et non $20$.",
+            "e": "On trouve $n^{2}=25$ : il faut encore prendre la racine carrée.",
+            "f": "$C_{6}^{1}+C_{6}^{2}+C_{6}^{3}=41$, et non $30$."
+          },
+          "verify": "[n for n in range(3,60) if n+binomial(n,2)+binomial(n,3)==5*n] == [5]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "n3-2-m1",
+          "capacites": [
+            "1bac.denombrement.c3"
+          ],
+          "title": "Méthode : démontrer une égalité avec la formule de Pascal",
+          "statement": "1) Montrer que, pour tout entier $n\\geq2$ : $C_{n}^{2}+C_{n+1}^{2}=n^{2}$. 2) Montrer par récurrence que, pour tout entier $n\\geq2$ : $C_{2}^{2}+C_{3}^{2}+\\dots+C_{n}^{2}=C_{n+1}^{3}$. 3) En déduire $C_{2}^{2}+C_{3}^{2}+\\dots+C_{10}^{2}$.",
+          "method": [
+            "Pour une égalité avec $C_{n}^{2}$, on peut écrire $C_{n}^{2}=\\dfrac{n(n-1)}{2}$.",
+            "Dans l'hérédité, on cherche une somme $C_{m}^{p}+C_{m}^{p+1}$ : c'est la formule de Pascal."
+          ],
+          "correction": [
+            "1) Soit $n\\geq2$. On a : $C_{n}^{2}+C_{n+1}^{2}=\\dfrac{n(n-1)}{2}+\\dfrac{(n+1)n}{2}$",
+            "$=\\dfrac{n(n-1+n+1)}{2}=\\dfrac{2n^{2}}{2}$",
+            "Donc : $\\boxed{C_{n}^{2}+C_{n+1}^{2}=n^{2}}$",
+            "2) Pour $n=2$ : $C_{2}^{2}=1$ et $C_{3}^{3}=1$. La propriété est vraie.",
+            "Soit $n\\geq2$. On suppose que $C_{2}^{2}+\\dots+C_{n}^{2}=C_{n+1}^{3}$.",
+            "Alors : $C_{2}^{2}+\\dots+C_{n}^{2}+C_{n+1}^{2}=C_{n+1}^{3}+C_{n+1}^{2}=C_{n+2}^{3}$ $\\{$formule de Pascal$\\}$.",
+            "Donc : par récurrence, $\\boxed{C_{2}^{2}+C_{3}^{2}+\\dots+C_{n}^{2}=C_{n+1}^{3}}$ pour tout $n\\geq2$.",
+            "3) Pour $n=10$ : $C_{11}^{3}=\\dfrac{11\\times10\\times9}{6}$. Donc : $\\boxed{165}$"
+          ],
+          "verify": "Sum(binomial(k,2),(k,2,10)).doit() == 165 and binomial(11,3) == 165",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "n3-3",
+      "number": 3,
+      "title": "Formule du binôme",
+      "exercises": [
+        {
+          "id": "n3-3-q1",
+          "capacites": [
+            "1bac.denombrement.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Le coefficient de $x^{2}$ dans le développement de $(1+x)^{6}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$15$"
+            },
+            {
+              "id": "b",
+              "text": "$6$"
+            },
+            {
+              "id": "c",
+              "text": "$20$"
+            },
+            {
+              "id": "d",
+              "text": "$30$"
+            },
+            {
+              "id": "e",
+              "text": "$12$"
+            },
+            {
+              "id": "f",
+              "text": "$1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le coefficient de $x^{k}$ est $C_{6}^{k}$.",
+          "correction": [
+            "On a : $(1+x)^{6}=\\displaystyle\\sum_{k=0}^{6}C_{6}^{k}x^{k}$.",
+            "Pour $k=2$ : $C_{6}^{2}=\\dfrac{6\\times5}{2}$.",
+            "Donc : $\\boxed{15}$"
+          ],
+          "misconceptions": {
+            "b": "C'est le coefficient de $x$, c'est-à-dire $C_{6}^{1}$.",
+            "c": "C'est le coefficient de $x^{3}$, c'est-à-dire $C_{6}^{3}$.",
+            "d": "C'est $6\\times5$ : il faut diviser par $2!$.",
+            "e": "C'est $6\\times2$ : le coefficient est $C_{6}^{2}$.",
+            "f": "C'est le coefficient de $x^{6}$ et le terme constant."
+          },
+          "verify": "Poly((1+x)**6,x).coeff_monomial(x**2) == 15",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "n3-3-q2",
+          "capacites": [
+            "1bac.denombrement.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Le coefficient de $x^{3}$ dans le développement de $(2-x)^{5}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-40$"
+            },
+            {
+              "id": "b",
+              "text": "$40$"
+            },
+            {
+              "id": "c",
+              "text": "$-10$"
+            },
+            {
+              "id": "d",
+              "text": "$-20$"
+            },
+            {
+              "id": "e",
+              "text": "$-80$"
+            },
+            {
+              "id": "f",
+              "text": "$80$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le terme en $x^{3}$ est $C_{5}^{3}\\times2^{2}\\times(-x)^{3}$.",
+          "correction": [
+            "Le terme général est $C_{5}^{k}\\,2^{5-k}(-x)^{k}$. On prend $k=3$.",
+            "On a : $C_{5}^{3}\\times2^{2}\\times(-1)^{3}=10\\times4\\times(-1)$.",
+            "Donc : $\\boxed{-40}$"
+          ],
+          "misconceptions": {
+            "b": "$(-x)^{3}=-x^{3}$ : attention au signe.",
+            "c": "Tu as oublié la puissance de $2$, qui est $2^{2}$.",
+            "d": "La puissance de $2$ est $5-3=2$ : $2^{2}=4$.",
+            "e": "Avec $k=3$, la puissance de $2$ est $2^{2}$, pas $2^{3}$.",
+            "f": "C'est le coefficient de $x^{2}$ : $C_{5}^{2}\\times2^{3}$."
+          },
+          "verify": "Poly((2-x)**5,x).coeff_monomial(x**3) == -40",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "n3-3-q3",
+          "capacites": [
+            "1bac.denombrement.c3"
+          ],
+          "difficulty": "medium",
+          "question": "$(1+\\sqrt2)^{4}+(1-\\sqrt2)^{4}$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$34$"
+            },
+            {
+              "id": "b",
+              "text": "$17$"
+            },
+            {
+              "id": "c",
+              "text": "$2$"
+            },
+            {
+              "id": "d",
+              "text": "$14$"
+            },
+            {
+              "id": "e",
+              "text": "$24\\sqrt2$"
+            },
+            {
+              "id": "f",
+              "text": "$34+24\\sqrt2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Développe les deux : quels termes s'annulent ?",
+          "correction": [
+            "On a : $(1\\pm\\sqrt2)^{4}=1\\pm4\\sqrt2+6\\times2\\pm4\\times2\\sqrt2+4$.",
+            "Alors : $(1+\\sqrt2)^{4}=17+12\\sqrt2$ et $(1-\\sqrt2)^{4}=17-12\\sqrt2$.",
+            "Donc : la somme est $\\boxed{34}$"
+          ],
+          "misconceptions": {
+            "b": "Les termes pairs apparaissent dans les deux développements : il faut les compter deux fois.",
+            "c": "$(1+\\sqrt2)^{4}$ n'est pas $1^{4}+(\\sqrt2)^{4}$ : utilise le binôme.",
+            "d": "$C_{4}^{2}(\\sqrt2)^{2}=6\\times2=12$, et non $6$.",
+            "e": "C'est la différence $(1+\\sqrt2)^{4}-(1-\\sqrt2)^{4}$.",
+            "f": "Les termes avec $\\sqrt2$ s'annulent dans la somme."
+          },
+          "verify": "expand((1+sqrt(2))**4+(1-sqrt(2))**4) == 34",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "n3-3-q4",
+          "capacites": [
+            "1bac.denombrement.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Pour $x\\neq0$, le terme constant (sans $x$) du développement de $\\left(x^{2}-\\dfrac2x\\right)^{9}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$5\\,376$"
+            },
+            {
+              "id": "b",
+              "text": "$-5\\,376$"
+            },
+            {
+              "id": "c",
+              "text": "$84$"
+            },
+            {
+              "id": "d",
+              "text": "$64$"
+            },
+            {
+              "id": "e",
+              "text": "$-672$"
+            },
+            {
+              "id": "f",
+              "text": "$0$ : il n'y a pas de terme constant"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris le terme général et cherche $k$ pour que l'exposant de $x$ soit $0$.",
+          "correction": [
+            "Le terme général est $C_{9}^{k}\\,(x^{2})^{9-k}\\left(-\\dfrac2x\\right)^{k}$.",
+            "$=C_{9}^{k}\\,(-2)^{k}\\,x^{18-2k-k}=C_{9}^{k}\\,(-2)^{k}\\,x^{18-3k}$",
+            "$18-3k=0\\iff k=6$, et $6$ est entre $0$ et $9$.",
+            "Alors : le terme constant est $C_{9}^{6}\\times(-2)^{6}=84\\times64$.",
+            "Donc : $\\boxed{5\\,376}$"
+          ],
+          "misconceptions": {
+            "b": "$(-2)^{6}$ est positif, car $6$ est pair.",
+            "c": "Tu as oublié $(-2)^{6}=64$.",
+            "d": "Tu as oublié le coefficient $C_{9}^{6}=84$.",
+            "e": "Le terme constant est obtenu avec $\\dfrac2x$ à la puissance $6$, pas $3$.",
+            "f": "$18-3k=0$ a la solution entière $k=6$."
+          },
+          "verify": "expand((x**2-2/x)**9).coeff(x,0) == 5376",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "n3-3-m1",
+          "capacites": [
+            "1bac.denombrement.c2",
+            "1bac.denombrement.c3"
+          ],
+          "title": "Méthode : calculer des sommes avec le binôme",
+          "statement": "Soit $n\\in\\mathbb{N}^{*}$. 1) Calculer $\\displaystyle\\sum_{k=0}^{n}3^{k}C_{n}^{k}$. 2) Calculer $\\displaystyle\\sum_{k=0}^{n}(-1)^{k}2^{k}C_{n}^{k}$. 3) On note $P$ la somme des $C_{n}^{k}$ pour $k$ pair et $I$ la somme des $C_{n}^{k}$ pour $k$ impair. Montrer que $P=I=2^{n-1}$. 4) Combien un ensemble à $10$ éléments a-t-il de parties de cardinal pair ?",
+          "method": [
+            "On reconnaît $(a+b)^{n}$ et on choisit $a$ et $b$ : souvent $a=1$.",
+            "Pour séparer les termes pairs et impairs, on utilise $(1+1)^{n}$ et $(1-1)^{n}$."
+          ],
+          "correction": [
+            "1) On prend $a=1$ et $b=3$. Donc : $\\boxed{\\displaystyle\\sum_{k=0}^{n}3^{k}C_{n}^{k}=4^{n}}$",
+            "2) On prend $a=1$ et $b=-2$ : la somme est $(1-2)^{n}$. Donc : $\\boxed{(-1)^{n}}$",
+            "3) Avec $a=b=1$ : $P+I=2^{n}$.",
+            "Avec $a=1$ et $b=-1$ : $P-I=(1-1)^{n}=0$ $\\{n\\geq1\\}$.",
+            "Alors : $P=I$ et $2P=2^{n}$. Donc : $\\boxed{P=I=2^{n-1}}$",
+            "4) $C_{10}^{k}$ est le nombre de parties de cardinal $k$ : on cherche $P$ pour $n=10$.",
+            "Donc : $\\boxed{2^{9}=512\\text{ parties}}$ ($\\varnothing$ est comptée, son cardinal est $0$)."
+          ],
+          "verify": "Sum(3**k*binomial(6,k),(k,0,6)).doit() == 4**6 and 1+45+210+210+45+1 == 512",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}
