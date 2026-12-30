@@ -306,7 +306,11 @@ a.toc-item:hover { background: var(--surface-2); }
 .app-footer { border-top: 1px solid var(--border); margin-top: var(--space-6, 48px); padding-block: 16px; font-size: .9rem; color: var(--text-muted, inherit); }
 .app-footer .footer-row { gap: 16px; flex-wrap: wrap; justify-content: center; }
 .app-footer a { color: inherit; }
+.footer-report { flex-basis: 100%; margin: 0; text-align: center; }
 .training-report { font-size: .85rem; }
+.report-note { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 16px; padding-inline-start: 12px; border-inline-start: 3px solid var(--border); font-size: .9rem; color: var(--text-muted, inherit); }
+.report-note p { margin: 0; }
+.report-email { overflow-wrap: anywhere; user-select: all; }
 
 /* Locked link (Ressources "locked": true): padlock, not clickable */
 .is-locked-link { display: inline-flex; align-items: center; gap: 4px; opacity: .75; cursor: not-allowed; }

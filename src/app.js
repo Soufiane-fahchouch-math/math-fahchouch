@@ -28,7 +28,8 @@ async function renderFooter() {
   clear(footer).append(h('div', { class: 'container wide row footer-row' },
     h('span', null, `© ${new Date().getFullYear()} ${name}`),
     resourcesLink(locked, { text: t('footer.resources') }),
-    email ? h('a', { href: `mailto:${email}?subject=${encodeURIComponent(t('footer.reportSubject', { site: SETTINGS.site.name }))}` }, t('footer.report')) : null));
+    email ? h('a', { href: `mailto:${email}?subject=${encodeURIComponent(t('footer.reportSubject', { site: SETTINGS.site.name }))}` }, t('footer.report')) : null,
+    email ? h('p', { class: 'footer-report' }, t('training.reportInvite'), ' ', h('span', { class: 'report-email' }, email)) : null));
 }
 
 function renderHeader(pathname = '/') {

@@ -104,6 +104,7 @@ export default {
     chapterSoon: 'Bientôt disponible : les questions de ce chapitre sont en relecture par le professeur.',
     report: 'Signaler une erreur',
     reportSubject: 'Erreur à vérifier — {ref}',
+    reportInvite: 'Tu penses avoir trouvé une erreur ? Écris-moi par e-mail.',
     wholeTitle: 'Tester tout le chapitre',
     wholeText: 'Toutes les sous-parties, dans l\'ordre. Tu peux t\'arrêter et reprendre plus tard sur cet appareil.',
     chooseTitle: 'Choisir une partie ou une sous-partie',

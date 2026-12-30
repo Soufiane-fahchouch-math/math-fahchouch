@@ -19,6 +19,13 @@ export function reportLink(ref) {
   return h('a', { class: 'btn btn-ghost btn-sm training-report', href: `mailto:${email}?subject=${subject}` }, icon('mail'), t('training.report'));
 }
 
+/** The invitation to write to the teacher; the address is shown so it can be copied without a mail app. */
+export function reportNote(ref) {
+  const link = reportLink(ref);
+  return link && h('div', { class: 'report-note' }, h('p', null, t('training.reportInvite')), link,
+    h('span', { class: 'report-email' }, SETTINGS.site.author.email));
+}
+
 /**
  * @param {object} o
  * @param {object[]} o.steps            from buildSteps / buildMixedSteps
@@ -114,7 +121,7 @@ export function trainingRunner(o) {
       bar,
       context(step),
       step.kind === 'qcm' ? qcmView(step) : step.kind === 'problem' ? problemView(step) : summaryView(step),
-      step.kind !== 'summary' && o.reportRef ? h('p', { class: 'end' }, reportLink(o.reportRef(step))) : null);
+      step.kind !== 'summary' && o.reportRef ? reportNote(o.reportRef(step)) : null);
     root.querySelector('h2, h3, h4')?.scrollIntoView?.({ block: 'nearest' });
   }
 

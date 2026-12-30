@@ -8,6 +8,7 @@ import { isLocked, seriesItems } from '../lib/courses.js';
 import { breadcrumb, label } from './courses.js';
 import { levelInfo, niveauChapters, niveauHref } from './niveau.js';
 import { soonPage } from './soon.js';
+import { reportNote } from '../ui/trainingRunner.js';
 
 let currentTitle = '';
 export function title() { return currentTitle; }
@@ -33,5 +34,6 @@ export async function render({ params }) {
       list.map((it) => h('div', { class: 'card stack-sm' },
         h('h3', null, label(it.title)),
         h('div', { class: 'row' }, pdf(it.file, t('level.seriesOpen')),
-          it.correction ? pdf(it.correction, t('level.seriesCorrection'), 'btn-ghost') : null))))));
+          it.correction ? pdf(it.correction, t('level.seriesCorrection'), 'btn-ghost') : null),
+        reportNote(label(it.title)))))));
 }
