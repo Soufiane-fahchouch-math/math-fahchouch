@@ -1,0 +1,498 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-2-nombres-premiers",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "arithmetique",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 2,
+  "title": "Nombres premiers et décomposition",
+  "summary": "Tu sais tester si un nombre est premier, décomposer un entier en facteurs premiers et compter ses diviseurs.",
+  "capacites": [
+    "1bac.arithmetique.c2",
+    "1bac.arithmetique.c3"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "a2-1",
+      "number": 1,
+      "title": "Nombres premiers",
+      "exercises": [
+        {
+          "id": "a2-1-q1",
+          "capacites": [
+            "1bac.arithmetique.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Lequel de ces nombres est premier ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$97$"
+            },
+            {
+              "id": "b",
+              "text": "$119$"
+            },
+            {
+              "id": "c",
+              "text": "$51$"
+            },
+            {
+              "id": "d",
+              "text": "$1$"
+            },
+            {
+              "id": "e",
+              "text": "$133$"
+            },
+            {
+              "id": "f",
+              "text": "$111$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Essaie de diviser par $2$, $3$, $5$ et $7$.",
+          "correction": [
+            "On a : $11^{2}=121>97$ : il suffit d'essayer $2$, $3$, $5$ et $7$.",
+            "Aucun de ces nombres ne divise $97$.",
+            "Donc : $\\boxed{97\\text{ est premier}}$"
+          ],
+          "misconceptions": {
+            "b": "$119=7\\times17$.",
+            "c": "$51=3\\times17$.",
+            "d": "$1$ a un seul diviseur positif : il n'est pas premier.",
+            "e": "$133=7\\times19$.",
+            "f": "$111=3\\times37$."
+          },
+          "verify": "isprime(97) and not isprime(119) and not isprime(133)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "a2-1-q2",
+          "capacites": [
+            "1bac.arithmetique.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Pour savoir si $211$ est premier avec le test « $p$ premier et $p^{2}\\leq n$ », les nombres premiers à essayer sont :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2,3,5,7,11,13$"
+            },
+            {
+              "id": "b",
+              "text": "$2,3,5,7,11$"
+            },
+            {
+              "id": "c",
+              "text": "$2,3,5,7,11,13,17$"
+            },
+            {
+              "id": "d",
+              "text": "$2,3,5,7$"
+            },
+            {
+              "id": "e",
+              "text": "tous les nombres premiers plus petits que $211$"
+            },
+            {
+              "id": "f",
+              "text": "$3,5,7,9,11,13$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Quel est le plus grand nombre premier $p$ tel que $p^{2}\\leq211$ ?",
+          "correction": [
+            "On a : $13^{2}=169\\leq211$ et $17^{2}=289>211$.",
+            "Donc : on essaie $\\boxed{2,3,5,7,11,13}$."
+          ],
+          "misconceptions": {
+            "b": "$13^{2}=169\\leq211$ : il faut aussi essayer $13$.",
+            "c": "$17^{2}=289>211$ : $17$ est inutile.",
+            "d": "C'est assez pour un nombre plus petit que $121$, pas pour $211$.",
+            "e": "Un nombre non premier a un diviseur premier $p$ avec $p^{2}\\leq n$ : on peut s'arrêter plus tôt.",
+            "f": "$9$ n'est pas premier, et il faut aussi essayer $2$."
+          },
+          "verify": "[p for p in range(2,211) if isprime(p) and p*p<=211] == [2,3,5,7,11,13]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "a2-1-q3",
+          "capacites": [
+            "1bac.arithmetique.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $n\\in\\mathbb{N}^{*}$. Le nombre $(n-1)(n+3)$ est premier pour :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$n=2$ seulement"
+            },
+            {
+              "id": "b",
+              "text": "$n=1$ seulement"
+            },
+            {
+              "id": "c",
+              "text": "$n=1$ et $n=2$"
+            },
+            {
+              "id": "d",
+              "text": "$n=2$ et $n=4$"
+            },
+            {
+              "id": "e",
+              "text": "tout $n\\geq2$"
+            },
+            {
+              "id": "f",
+              "text": "aucune valeur de $n$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Un produit de deux entiers naturels est premier seulement si l'un des deux vaut $1$.",
+          "correction": [
+            "Pour $n=1$ : le produit est $0$, non premier.",
+            "Pour $n\\geq2$ : $n-1\\geq1$ et $n+3\\geq5$. Il faut que $n-1=1$, c'est-à-dire $n=2$.",
+            "Pour $n=2$ : $1\\times5=5$ est premier.",
+            "Donc : $\\boxed{n=2\\text{ seulement}}$"
+          ],
+          "misconceptions": {
+            "b": "Pour $n=1$, le produit est $0$, qui n'est pas premier.",
+            "c": "Pour $n=1$, le produit est $0$.",
+            "d": "Pour $n=4$ : $3\\times7=21$. Un produit de deux nombres premiers n'est pas premier.",
+            "e": "Pour $n=3$ : $2\\times6=12$.",
+            "f": "Pour $n=2$ : $1\\times5=5$ est premier."
+          },
+          "verify": "[n for n in range(1,300) if isprime((n-1)*(n+3))] == [2]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "a2-1-q4",
+          "capacites": [
+            "1bac.arithmetique.c2",
+            "1bac.arithmetique.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Les nombres premiers positifs $p$ tels que $p+2$ et $p+4$ sont AUSSI premiers sont :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$p=3$ seulement"
+            },
+            {
+              "id": "b",
+              "text": "$p=3$ et $p=5$"
+            },
+            {
+              "id": "c",
+              "text": "$p=3$ et $p=11$"
+            },
+            {
+              "id": "d",
+              "text": "il n'y en a pas"
+            },
+            {
+              "id": "e",
+              "text": "il y en a une infinité"
+            },
+            {
+              "id": "f",
+              "text": "$p=3$, $p=5$ et $p=17$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Étudie les restes de $p$, $p+2$ et $p+4$ dans la division par $3$.",
+          "correction": [
+            "Si $p\\equiv0\\ [3]$ : $3\\mid p$ et $p$ est premier, alors $p=3$.",
+            "Si $p\\equiv1\\ [3]$ : $p+2\\equiv0\\ [3]$ et $p+2>3$, alors $p+2$ n'est pas premier.",
+            "Si $p\\equiv2\\ [3]$ : $p+4\\equiv6\\equiv0\\ [3]$ et $p+4>3$, alors $p+4$ n'est pas premier.",
+            "Pour $p=3$ : $3$, $5$ et $7$ sont premiers.",
+            "Donc : $\\boxed{p=3\\text{ seulement}}$"
+          ],
+          "misconceptions": {
+            "b": "Pour $p=5$ : $5$, $7$ et $9$, mais $9=3\\times3$.",
+            "c": "Pour $p=11$ : $11$, $13$ et $15$, mais $15=3\\times5$.",
+            "d": "Pour $p=3$ : $3$, $5$ et $7$ sont premiers.",
+            "e": "Un des trois nombres est toujours divisible par $3$.",
+            "f": "Pour $p=17$ : $17$, $19$ et $21$, mais $21=3\\times7$."
+          },
+          "verify": "[p for p in range(2,600) if isprime(p) and isprime(p+2) and isprime(p+4)] == [3]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a2-1-m1",
+          "capacites": [
+            "1bac.arithmetique.c3"
+          ],
+          "title": "Méthode : montrer qu'un nombre n'est pas premier",
+          "statement": "Soit $n\\in\\mathbb{N}$ et $A=n^{4}+n^{2}+1$. 1) Vérifier que $A=(n^{2}+1)^{2}-n^{2}$. 2) En déduire une factorisation de $A$. 3) Montrer que, pour tout $n\\geq2$, $A$ n'est pas premier. 4) Que se passe-t-il pour $n=0$ et $n=1$ ?",
+          "method": [
+            "On cherche à écrire le nombre comme un produit : souvent avec $a^{2}-b^{2}$.",
+            "On vérifie que les DEUX facteurs sont différents de $1$.",
+            "On étudie à part les petites valeurs."
+          ],
+          "correction": [
+            "1) On a : $(n^{2}+1)^{2}-n^{2}=n^{4}+2n^{2}+1-n^{2}$. Donc : $\\boxed{A=(n^{2}+1)^{2}-n^{2}}$",
+            "2) C'est une différence de deux carrés. Donc : $\\boxed{A=(n^{2}-n+1)(n^{2}+n+1)}$",
+            "3) Soit $n\\geq2$. On a : $n^{2}-n+1=n(n-1)+1\\geq3$ et $n^{2}+n+1\\geq7$.",
+            "$A$ est le produit de deux entiers différents de $1$. Donc : $\\boxed{A\\text{ n'est pas premier}}$",
+            "4) Pour $n=0$ : $A=1$, non premier. Pour $n=1$ : $A=3$. Donc : $\\boxed{A\\text{ est premier seulement pour }n=1}$"
+          ],
+          "verify": "expand((x**2-x+1)*(x**2+x+1)) == x**4+x**2+1 and [n for n in range(0,60) if isprime(n**4+n**2+1)] == [1]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a2-2",
+      "number": 2,
+      "title": "Décomposition et nombre de diviseurs",
+      "exercises": [
+        {
+          "id": "a2-2-q1",
+          "capacites": [
+            "1bac.arithmetique.c3"
+          ],
+          "difficulty": "easy",
+          "question": "La décomposition de $756$ en produit de facteurs premiers est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2^{2}\\times3^{3}\\times7$"
+            },
+            {
+              "id": "b",
+              "text": "$2^{2}\\times3^{2}\\times21$"
+            },
+            {
+              "id": "c",
+              "text": "$2^{2}\\times3^{2}\\times7$"
+            },
+            {
+              "id": "d",
+              "text": "$2^{3}\\times3^{3}\\times7$"
+            },
+            {
+              "id": "e",
+              "text": "$4\\times27\\times7$"
+            },
+            {
+              "id": "f",
+              "text": "$2\\times3^{3}\\times14$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Divise par $2$ tant que c'est possible, puis par $3$, …",
+          "correction": [
+            "On a : $756=2\\times378=2^{2}\\times189$.",
+            "On a : $189=3\\times63=3^{2}\\times21=3^{3}\\times7$.",
+            "Donc : $\\boxed{756=2^{2}\\times3^{3}\\times7}$"
+          ],
+          "misconceptions": {
+            "b": "$21=3\\times7$ n'est pas premier.",
+            "c": "Ce produit vaut $252$ : il manque un facteur $3$.",
+            "d": "Ce produit vaut $1\\,512$ : il y a un facteur $2$ de trop.",
+            "e": "$4$ et $27$ ne sont pas premiers.",
+            "f": "$14=2\\times7$ n'est pas premier."
+          },
+          "verify": "factorint(756) == {2:2,3:3,7:1}",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "a2-2-q2",
+          "capacites": [
+            "1bac.arithmetique.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Combien $360$ a-t-il de diviseurs POSITIFS ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$24$"
+            },
+            {
+              "id": "b",
+              "text": "$48$"
+            },
+            {
+              "id": "c",
+              "text": "$6$"
+            },
+            {
+              "id": "d",
+              "text": "$9$"
+            },
+            {
+              "id": "e",
+              "text": "$12$"
+            },
+            {
+              "id": "f",
+              "text": "$3$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$360=2^{3}\\times3^{2}\\times5$",
+          "correction": [
+            "On a : $360=2^{3}\\times3^{2}\\times5^{1}$.",
+            "Alors : le nombre de diviseurs positifs est $(3+1)(2+1)(1+1)=4\\times3\\times2$.",
+            "Donc : $\\boxed{24}$"
+          ],
+          "misconceptions": {
+            "b": "C'est le nombre de diviseurs dans $\\mathbb{Z}$ : on demande les diviseurs positifs.",
+            "c": "$3\\times2\\times1$ : il faut ajouter $1$ à chaque exposant.",
+            "d": "$4+3+2$ : on multiplie, on n'additionne pas.",
+            "e": "$4\\times3$ : tu as oublié le facteur $5$, qui donne $2$ choix.",
+            "f": "C'est le nombre de facteurs premiers différents."
+          },
+          "verify": "divisor_count(360) == 24",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "a2-2-q3",
+          "capacites": [
+            "1bac.arithmetique.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Combien $720=2^{4}\\times3^{2}\\times5$ a-t-il de diviseurs positifs IMPAIRS ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$6$"
+            },
+            {
+              "id": "b",
+              "text": "$30$"
+            },
+            {
+              "id": "c",
+              "text": "$24$"
+            },
+            {
+              "id": "d",
+              "text": "$15$"
+            },
+            {
+              "id": "e",
+              "text": "$2$"
+            },
+            {
+              "id": "f",
+              "text": "$5$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Quel doit être l'exposant de $2$ dans un diviseur impair ?",
+          "correction": [
+            "Un diviseur positif s'écrit $2^{a}\\times3^{b}\\times5^{c}$. Il est impair si $a=0$.",
+            "Alors : $b\\in\\{0;1;2\\}$ et $c\\in\\{0;1\\}$.",
+            "Donc : $3\\times2=\\boxed{6}$ diviseurs impairs."
+          ],
+          "misconceptions": {
+            "b": "C'est le nombre de tous les diviseurs positifs.",
+            "c": "C'est le nombre de diviseurs positifs pairs.",
+            "d": "Les diviseurs impairs ne sont pas la moitié : l'exposant de $2$ doit être $0$.",
+            "e": "$2\\times1$ : il faut ajouter $1$ à chaque exposant de $3$ et de $5$.",
+            "f": "$3+2$ : on multiplie les nombres de choix."
+          },
+          "verify": "[d for d in divisors(720) if d%2==1] == [1,3,5,9,15,45]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "a2-2-q4",
+          "capacites": [
+            "1bac.arithmetique.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Le plus petit entier naturel non nul $n$ tel que $126\\,n$ est le CUBE d'un entier est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$588$"
+            },
+            {
+              "id": "b",
+              "text": "$14$"
+            },
+            {
+              "id": "c",
+              "text": "$15\\,876$"
+            },
+            {
+              "id": "d",
+              "text": "$84$"
+            },
+            {
+              "id": "e",
+              "text": "$196$"
+            },
+            {
+              "id": "f",
+              "text": "$42$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Dans la décomposition d'un cube, tous les exposants sont des multiples de $3$.",
+          "correction": [
+            "On a : $126=2\\times3^{2}\\times7$.",
+            "Dans $126\\,n$, tous les exposants doivent être des multiples de $3$.",
+            "Pour $2$ : exposant $1$, il manque $2^{2}$.",
+            "Pour $3$ : exposant $2$, il manque $3$.",
+            "Pour $7$ : exposant $1$, il manque $7^{2}$.",
+            "Alors : $n=2^{2}\\times3\\times7^{2}=4\\times3\\times49$, et $126\\,n=42^{3}$.",
+            "Donc : $\\boxed{n=588}$"
+          ],
+          "misconceptions": {
+            "b": "C'est le plus petit $n$ tel que $126\\,n$ est un CARRÉ.",
+            "c": "$126^{2}$ convient, car $126\\times126^{2}=126^{3}$, mais ce n'est pas le plus petit.",
+            "d": "$126\\times84=2^{3}\\times3^{3}\\times7^{2}$ : l'exposant de $7$ n'est pas un multiple de $3$.",
+            "e": "$126\\times196=2^{3}\\times3^{2}\\times7^{3}$ : l'exposant de $3$ n'est pas un multiple de $3$.",
+            "f": "$126\\times42=2^{2}\\times3^{3}\\times7^{2}$ : les exposants de $2$ et $7$ doivent être des multiples de $3$."
+          },
+          "verify": "126*588 == 42**3",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

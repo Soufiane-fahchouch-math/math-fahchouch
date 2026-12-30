@@ -736,12 +736,48 @@
       "number": 14,
       "mode": "entrainement",
       "semestre": "s2",
-      "locked": true,
       "title": {
         "fr": "Arithmétique dans ℤ",
         "en": "Arithmetic in ℤ"
       },
-      "lessons": []
+      "lessons": [
+        {
+          "id": "partie-1-divisibilite",
+          "number": 1,
+          "title": {
+            "fr": "Divisibilité et division euclidienne",
+            "en": "Divisibility and Euclidean division"
+          },
+          "file": "arithmetique/partie-1-divisibilite.json"
+        },
+        {
+          "id": "partie-2-nombres-premiers",
+          "number": 2,
+          "title": {
+            "fr": "Nombres premiers et décomposition",
+            "en": "Prime numbers and factorisation"
+          },
+          "file": "arithmetique/partie-2-nombres-premiers.json"
+        },
+        {
+          "id": "partie-3-pgcd-ppcm",
+          "number": 3,
+          "title": {
+            "fr": "PGCD, PPCM et algorithme d'Euclide",
+            "en": "GCD, LCM and the Euclidean algorithm"
+          },
+          "file": "arithmetique/partie-3-pgcd-ppcm.json"
+        },
+        {
+          "id": "partie-4-congruences",
+          "number": 4,
+          "title": {
+            "fr": "Congruences et ensemble Z/nZ",
+            "en": "Congruences and the set Z/nZ"
+          },
+          "file": "arithmetique/partie-4-congruences.json"
+        }
+      ]
     },
     {
       "id": "vecteurs-espace",

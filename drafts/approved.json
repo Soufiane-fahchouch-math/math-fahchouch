@@ -2,6 +2,214 @@
   "schema": "mcf-approved/1",
   "_note": "Questions approuvees par le professeur. Ne pas modifier a la main : utiliser tools/review.html ou « node tools/publish-approved.mjs --approve <id> ». Guide : docs/GUIDE_RELECTURE.md",
   "approved": {
+    "sm/1bac/maths/arithmetique/partie-1-divisibilite#a1-1-m1": {
+      "hash": "098fe1f3e163791b",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-1-divisibilite#a1-1-q1": {
+      "hash": "73e3b44c71e370c3",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-1-divisibilite#a1-1-q2": {
+      "hash": "d2068407fb629eda",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-1-divisibilite#a1-1-q3": {
+      "hash": "f1c18f60bba41e59",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-1-divisibilite#a1-1-q4": {
+      "hash": "411ae1e0cf295635",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-1-divisibilite#a1-2-m1": {
+      "hash": "2f9e56d497ab40ab",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-1-divisibilite#a1-2-q1": {
+      "hash": "3fe8409cfe2a1c7e",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-1-divisibilite#a1-2-q2": {
+      "hash": "b39b0cb5eff89f48",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-1-divisibilite#a1-2-q3": {
+      "hash": "8904fcee127d890d",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-1-divisibilite#a1-2-q4": {
+      "hash": "2a3d21b73d3248f6",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-2-nombres-premiers#a2-1-m1": {
+      "hash": "0cecc21a1f2652eb",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-2-nombres-premiers#a2-1-q1": {
+      "hash": "b89af733d5f0441c",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-2-nombres-premiers#a2-1-q2": {
+      "hash": "a227673a0becea4e",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-2-nombres-premiers#a2-1-q3": {
+      "hash": "c10f88bae7a25c16",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-2-nombres-premiers#a2-1-q4": {
+      "hash": "b5b4f77e2a09ac79",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-2-nombres-premiers#a2-2-q1": {
+      "hash": "a7f9cd94d3edbf17",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-2-nombres-premiers#a2-2-q2": {
+      "hash": "f4c08ba05fe95ee9",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-2-nombres-premiers#a2-2-q3": {
+      "hash": "5a8590ff3e683d5b",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-2-nombres-premiers#a2-2-q4": {
+      "hash": "3d132cd5a84350c7",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-3-pgcd-ppcm#a3-1-m1": {
+      "hash": "7079bf73be7e233f",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-3-pgcd-ppcm#a3-1-q1": {
+      "hash": "115aa15df424398d",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-3-pgcd-ppcm#a3-1-q2": {
+      "hash": "a77d10b5fd98ece8",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-3-pgcd-ppcm#a3-1-q3": {
+      "hash": "bf7650a563c42b41",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-3-pgcd-ppcm#a3-1-q4": {
+      "hash": "a055c896cc163ca3",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-3-pgcd-ppcm#a3-2-m1": {
+      "hash": "97b22a97c28d8dc1",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-3-pgcd-ppcm#a3-2-q1": {
+      "hash": "4023666894afc478",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-3-pgcd-ppcm#a3-2-q2": {
+      "hash": "a99ac6b10955aa55",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-3-pgcd-ppcm#a3-2-q3": {
+      "hash": "b82f73bff90084b9",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-3-pgcd-ppcm#a3-2-q4": {
+      "hash": "98062eac3bf4b07f",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-3-pgcd-ppcm#a3-3-m1": {
+      "hash": "01c28550a178f68c",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-3-pgcd-ppcm#a3-3-q1": {
+      "hash": "6c50202323211e37",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-3-pgcd-ppcm#a3-3-q2": {
+      "hash": "cf7b2f4c2dbb1ac7",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-3-pgcd-ppcm#a3-3-q3": {
+      "hash": "8438f78584a24612",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-3-pgcd-ppcm#a3-3-q4": {
+      "hash": "5ffedb31c63422d7",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-4-congruences#a4-1-q1": {
+      "hash": "e1aca466038b300b",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-4-congruences#a4-1-q2": {
+      "hash": "ded3f9d683960804",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-4-congruences#a4-1-q3": {
+      "hash": "c25545f64aff156a",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-4-congruences#a4-1-q4": {
+      "hash": "44bedcd64792b426",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-4-congruences#a4-2-m1": {
+      "hash": "015cd590444b3669",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-4-congruences#a4-2-q1": {
+      "hash": "169058b7ecbc6f88",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-4-congruences#a4-2-q2": {
+      "hash": "0b33bb94ff9348ed",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-4-congruences#a4-2-q3": {
+      "hash": "4767a17de7e9d8f9",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-4-congruences#a4-2-q4": {
+      "hash": "0085797698dfe7c5",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-4-congruences#a4-3-q1": {
+      "hash": "1cd9d3227d0d3827",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-4-congruences#a4-3-q2": {
+      "hash": "46d1b852d9f0a97e",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-4-congruences#a4-3-q3": {
+      "hash": "a1643e6061f07094",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-4-congruences#a4-3-q4": {
+      "hash": "15cfde18f1e5c1e4",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-4-congruences#a4-4-m1": {
+      "hash": "0393ceb6ccb6c860",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-4-congruences#a4-4-q1": {
+      "hash": "2bbff82272915fdc",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-4-congruences#a4-4-q2": {
+      "hash": "6b4252e990baa431",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-4-congruences#a4-4-q3": {
+      "hash": "fcc3df65bb895928",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/arithmetique/partie-4-congruences#a4-4-q4": {
+      "hash": "7e12c71bebcd8b34",
+      "at": "2026-12-30"
+    },
     "sm/1bac/maths/barycentre/partie-1-deux-points#b1-1-q1": {
       "hash": "91c35b384a5f6600",
       "at": "2026-12-30"
@@ -2591,6 +2799,7 @@
     "2026-12-30 : approbation EN BLOC des 48 questions du chapitre calcul-trigonometrique (sm/1bac/maths/calcul-trigonometrique : 40 QCM, 8 methodes) par l'assistant, sous la meme autorisation que le chapitre de logique (tache « terminer la 1ere Bac SM », docs/PLAN_1bac-sm.md), tous les controles du plan etant passes. Le professeur n'a PAS lu ces questions une par une. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>.",
     "2026-12-30 : approbation EN BLOC des 48 questions du chapitre rotation (sm/1bac/maths/rotation : 40 QCM, 8 methodes) par l'assistant, sous la meme autorisation que le chapitre de logique (tache « terminer la 1ere Bac SM », docs/PLAN_1bac-sm.md), tous les controles du plan etant passes. Le professeur n'a PAS lu ces questions une par une. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>.",
     "2026-12-30 : approbation EN BLOC des 51 questions du chapitre etude-fonctions (sm/1bac/maths/etude-fonctions : 44 QCM, 7 methodes) par l'assistant, sous la meme autorisation que le chapitre de logique (tache « terminer la 1ere Bac SM », docs/PLAN_1bac-sm.md), tous les controles du plan etant passes. Le professeur n'a PAS lu ces questions une par une. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>.",
-    "2026-12-30 : approbation EN BLOC des 52 questions du chapitre denombrement (sm/1bac/maths/denombrement : 44 QCM, 8 methodes) par l'assistant, sous la meme autorisation que le chapitre de logique (tache « terminer la 1ere Bac SM », docs/PLAN_1bac-sm.md), tous les controles du plan etant passes. Le professeur n'a PAS lu ces questions une par une. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>."
+    "2026-12-30 : approbation EN BLOC des 52 questions du chapitre denombrement (sm/1bac/maths/denombrement : 44 QCM, 8 methodes) par l'assistant, sous la meme autorisation que le chapitre de logique (tache « terminer la 1ere Bac SM », docs/PLAN_1bac-sm.md), tous les controles du plan etant passes. Le professeur n'a PAS lu ces questions une par une. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>.",
+    "2026-12-30 : approbation EN BLOC des 52 questions du chapitre arithmetique (sm/1bac/maths/arithmetique : 44 QCM, 8 methodes) par l'assistant, sous la meme autorisation que le chapitre de logique (tache « terminer la 1ere Bac SM », docs/PLAN_1bac-sm.md), tous les controles du plan etant passes. Le professeur n'a PAS lu ces questions une par une. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>."
   ]
 }

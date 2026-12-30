@@ -1,0 +1,977 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-4-congruences",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "arithmetique",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 4,
+  "title": "Congruences et ensemble $\\mathbb{Z}/n\\mathbb{Z}$",
+  "summary": "Tu sais calculer avec les congruences, trouver le reste d'une puissance, montrer une divisibilité et résoudre des équations dans $\\mathbb{Z}/n\\mathbb{Z}$.",
+  "capacites": [
+    "1bac.arithmetique.c2",
+    "1bac.arithmetique.c3"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "a4-1",
+      "number": 1,
+      "title": "Congruence modulo $n$",
+      "exercises": [
+        {
+          "id": "a4-1-q1",
+          "capacites": [
+            "1bac.arithmetique.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Quelle congruence est vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$45\\equiv-3\\ [8]$"
+            },
+            {
+              "id": "b",
+              "text": "$45\\equiv3\\ [8]$"
+            },
+            {
+              "id": "c",
+              "text": "$-45\\equiv5\\ [8]$"
+            },
+            {
+              "id": "d",
+              "text": "$45\\equiv-5\\ [8]$"
+            },
+            {
+              "id": "e",
+              "text": "$45\\equiv0\\ [8]$"
+            },
+            {
+              "id": "f",
+              "text": "$45\\equiv6\\ [8]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$a\\equiv b\\ [8]$ signifie que $8$ divise $a-b$.",
+          "correction": [
+            "On a : $45-(-3)=48=8\\times6$.",
+            "Donc : $\\boxed{45\\equiv-3\\ [8]}$"
+          ],
+          "misconceptions": {
+            "b": "$45-3=42$ n'est pas un multiple de $8$.",
+            "c": "$-45-5=-50$ n'est pas un multiple de $8$.",
+            "d": "$45+5=50$ n'est pas un multiple de $8$.",
+            "e": "$45$ n'est pas un multiple de $8$.",
+            "f": "$45-6=39$ n'est pas un multiple de $8$."
+          },
+          "verify": "(45+3)%8 == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "a4-1-q2",
+          "capacites": [
+            "1bac.arithmetique.c2"
+          ],
+          "difficulty": "medium",
+          "question": "On a $a\\equiv5\\ [9]$ et $b\\equiv7\\ [9]$. Le reste de la division euclidienne de $a^{2}-2b$ par $9$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2$"
+            },
+            {
+              "id": "b",
+              "text": "$11$"
+            },
+            {
+              "id": "c",
+              "text": "$5$"
+            },
+            {
+              "id": "d",
+              "text": "$7$"
+            },
+            {
+              "id": "e",
+              "text": "$0$"
+            },
+            {
+              "id": "f",
+              "text": "on ne peut pas le savoir"
+            }
+          ],
+          "answer": "a",
+          "hint": "Remplace $a$ par $5$ et $b$ par $7$, puis réduis modulo $9$.",
+          "correction": [
+            "On a : $a^{2}\\equiv5^{2}=25\\ [9]$ et $2b\\equiv14\\ [9]$.",
+            "Alors : $a^{2}-2b\\equiv25-14=11\\equiv2\\ [9]$, et $0\\leq2<9$.",
+            "Donc : le reste est $\\boxed{2}$."
+          ],
+          "misconceptions": {
+            "b": "$25-14=11$, mais un reste est plus petit que $9$ : $11\\equiv2\\ [9]$.",
+            "c": "Tu as calculé $2a-2b$ : $a^{2}\\equiv25$, et non $10$.",
+            "d": "C'est le reste de $a^{2}$ : il faut encore enlever $2b$.",
+            "e": "Tu as calculé $a-2b$ : il faut mettre $a$ au carré.",
+            "f": "Les congruences sont compatibles avec la multiplication et la soustraction."
+          },
+          "verify": "(5**2-2*7)%9 == 2 and (14**2-2*16)%9 == 2",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "a4-1-q3",
+          "capacites": [
+            "1bac.arithmetique.c2",
+            "1bac.arithmetique.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Quelle propriété est vraie pour tous les entiers naturels $a$ et $b$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Si $a\\equiv b\\ [12]$, alors $a\\equiv b\\ [4]$"
+            },
+            {
+              "id": "b",
+              "text": "Si $a\\equiv b\\ [4]$, alors $a\\equiv b\\ [12]$"
+            },
+            {
+              "id": "c",
+              "text": "Si $2a\\equiv2b\\ [6]$, alors $a\\equiv b\\ [6]$"
+            },
+            {
+              "id": "d",
+              "text": "Si $a^{2}\\equiv b^{2}\\ [5]$, alors $a\\equiv b\\ [5]$"
+            },
+            {
+              "id": "e",
+              "text": "Si $ab\\equiv0\\ [6]$, alors $a\\equiv0\\ [6]$ ou $b\\equiv0\\ [6]$"
+            },
+            {
+              "id": "f",
+              "text": "Si $a\\equiv b\\ [5]$, alors $2^{a}\\equiv2^{b}\\ [5]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche un contre-exemple avec de petits nombres.",
+          "correction": [
+            "On suppose que $a\\equiv b\\ [12]$ : $12\\mid a-b$.",
+            "Or : $4\\mid12$, alors $4\\mid a-b$ $\\{$transitivité$\\}$.",
+            "Donc : $\\boxed{a\\equiv b\\ [4]}$"
+          ],
+          "misconceptions": {
+            "b": "$5\\equiv1\\ [4]$, mais $5-1=4$ n'est pas un multiple de $12$.",
+            "c": "$2\\times4\\equiv2\\times1\\ [6]$, mais $4\\not\\equiv1\\ [6]$.",
+            "d": "$2^{2}\\equiv3^{2}\\ [5]$, mais $2\\not\\equiv3\\ [5]$.",
+            "e": "$2\\times3\\equiv0\\ [6]$, mais $2\\not\\equiv0$ et $3\\not\\equiv0\\ [6]$.",
+            "f": "$1\\equiv6\\ [5]$, mais $2^{1}=2$ et $2^{6}=64\\equiv4\\ [5]$ : on ne réduit pas un exposant modulo $5$."
+          },
+          "verify": "[k for k in range(-50,50) if (12*k)%4!=0] == []",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "a4-1-q4",
+          "capacites": [
+            "1bac.arithmetique.c2",
+            "1bac.arithmetique.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $x\\in\\mathbb{Z}$. La congruence $6x\\equiv9\\ [15]$ équivaut à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\equiv4\\ [5]$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\equiv4\\ [15]$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\equiv9\\ [15]$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\equiv3\\ [5]$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\equiv1\\ [5]$"
+            },
+            {
+              "id": "f",
+              "text": "rien : il n'y a pas de solution"
+            }
+          ],
+          "answer": "a",
+          "hint": "$15\\mid6x-9$ : mets $3$ en facteur partout.",
+          "correction": [
+            "$6x\\equiv9\\ [15]\\iff15\\mid3(2x-3)\\iff5\\mid2x-3$",
+            "$\\iff2x\\equiv3\\ [5]$",
+            "On multiplie par $3$ : $6x\\equiv9\\ [5]$, c'est-à-dire $x\\equiv4\\ [5]$ $\\{6\\equiv1\\ \\text{ et }\\ 9\\equiv4\\ [5]\\}$.",
+            "Réciproquement : si $x\\equiv4\\ [5]$, alors $2x\\equiv8\\equiv3\\ [5]$.",
+            "Donc : $\\boxed{x\\equiv4\\ [5]}$"
+          ],
+          "misconceptions": {
+            "b": "$x=9$ convient aussi : $54-9=45=15\\times3$. On simplifie aussi le $15$.",
+            "c": "$x=4$ convient aussi : $24-9=15$.",
+            "d": "Pour $x=3$ : $18-9=9$. De $2x\\equiv3\\ [5]$, on ne tire pas $x\\equiv3$.",
+            "e": "Pour $x=1$ : $6-9=-3$ n'est pas un multiple de $15$.",
+            "f": "$x=4$ est une solution : $24-9=15$."
+          },
+          "verify": "[n for n in range(-100,100) if ((6*n-9)%15==0) != (n%5==4)] == []",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a4-2",
+      "number": 2,
+      "title": "Restes de puissances et divisibilité",
+      "exercises": [
+        {
+          "id": "a4-2-q1",
+          "capacites": [
+            "1bac.arithmetique.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Le reste de la division euclidienne de $10^{20}$ par $9$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$1$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "$2$"
+            },
+            {
+              "id": "d",
+              "text": "$10$"
+            },
+            {
+              "id": "e",
+              "text": "$8$"
+            },
+            {
+              "id": "f",
+              "text": "$5$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$10\\equiv1\\ [9]$",
+          "correction": [
+            "On a : $10\\equiv1\\ [9]$, alors $10^{20}\\equiv1^{20}=1\\ [9]$.",
+            "Donc : le reste est $\\boxed{1}$."
+          ],
+          "misconceptions": {
+            "b": "$9$ ne divise pas $10^{20}$ : la somme de ses chiffres est $1$.",
+            "c": "$10\\equiv1\\ [9]$, alors $10^{20}\\equiv1^{20}$, et non $1\\times20\\equiv2$.",
+            "d": "Un reste est plus petit que $9$.",
+            "e": "$10\\equiv1\\ [9]$, et non $-1$.",
+            "f": "$10^{20}\\equiv1^{20}\\ [9]$."
+          },
+          "verify": "10**20 % 9 == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "a4-2-q2",
+          "capacites": [
+            "1bac.arithmetique.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Le reste de la division euclidienne de $3^{100}$ par $7$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$4$"
+            },
+            {
+              "id": "b",
+              "text": "$1$"
+            },
+            {
+              "id": "c",
+              "text": "$2$"
+            },
+            {
+              "id": "d",
+              "text": "$3$"
+            },
+            {
+              "id": "e",
+              "text": "$6$"
+            },
+            {
+              "id": "f",
+              "text": "$5$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche $k$ tel que $3^{k}\\equiv1\\ [7]$.",
+          "correction": [
+            "On a : $3^{2}\\equiv2$, $3^{3}\\equiv6\\equiv-1$, alors $3^{6}\\equiv1\\ [7]$.",
+            "On a : $100=6\\times16+4$.",
+            "Alors : $3^{100}=(3^{6})^{16}\\times3^{4}\\equiv3^{4}=81\\equiv4\\ [7]$ $\\{81=77+4\\}$.",
+            "Donc : le reste est $\\boxed{4}$."
+          ],
+          "misconceptions": {
+            "b": "$3^{6}\\equiv1\\ [7]$, mais $100$ n'est pas un multiple de $6$.",
+            "c": "C'est $3^{2}$ modulo $7$ : le reste de $100$ par $6$ est $4$.",
+            "d": "C'est $3^{1}$ modulo $7$ : le reste de $100$ par $6$ est $4$.",
+            "e": "C'est $3^{3}$ modulo $7$ : le reste de $100$ par $6$ est $4$.",
+            "f": "C'est $3^{5}$ modulo $7$ : le reste de $100$ par $6$ est $4$."
+          },
+          "verify": "3**100 % 7 == 4",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "a4-2-q3",
+          "capacites": [
+            "1bac.arithmetique.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Le chiffre des unités de $7^{2027}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3$"
+            },
+            {
+              "id": "b",
+              "text": "$7$"
+            },
+            {
+              "id": "c",
+              "text": "$9$"
+            },
+            {
+              "id": "d",
+              "text": "$1$"
+            },
+            {
+              "id": "e",
+              "text": "$0$"
+            },
+            {
+              "id": "f",
+              "text": "$5$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Travaille modulo $10$ : $7^{2}\\equiv-1\\ [10]$.",
+          "correction": [
+            "On a : $7^{2}=49\\equiv-1\\ [10]$, alors $7^{4}\\equiv1\\ [10]$.",
+            "On a : $2027=4\\times506+3$.",
+            "Alors : $7^{2027}\\equiv7^{3}=343\\equiv3\\ [10]$.",
+            "Donc : le chiffre des unités est $\\boxed{3}$."
+          ],
+          "misconceptions": {
+            "b": "C'est le cas où l'exposant a pour reste $1$ dans la division par $4$.",
+            "c": "C'est le cas où l'exposant a pour reste $2$ dans la division par $4$.",
+            "d": "C'est le cas où l'exposant est un multiple de $4$ : $2027=4\\times506+3$.",
+            "e": "$7^{n}$ n'est jamais un multiple de $10$.",
+            "f": "$7^{n}$ n'est jamais un multiple de $5$."
+          },
+          "verify": "7**2027 % 10 == 3",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "a4-2-q4",
+          "capacites": [
+            "1bac.arithmetique.c2",
+            "1bac.arithmetique.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $n\\in\\mathbb{N}$. On a $2^{n}\\equiv n\\ [3]$ si et seulement si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$n\\equiv4\\ [6]$ ou $n\\equiv5\\ [6]$"
+            },
+            {
+              "id": "b",
+              "text": "$n\\equiv1\\ [3]$ ou $n\\equiv2\\ [3]$"
+            },
+            {
+              "id": "c",
+              "text": "$n\\equiv1\\ [6]$ ou $n\\equiv2\\ [6]$"
+            },
+            {
+              "id": "d",
+              "text": "$n\\equiv4\\ [6]$"
+            },
+            {
+              "id": "e",
+              "text": "$n\\equiv5\\ [6]$"
+            },
+            {
+              "id": "f",
+              "text": "cela n'arrive jamais"
+            }
+          ],
+          "answer": "a",
+          "hint": "$2\\equiv-1\\ [3]$ : sépare $n$ pair et $n$ impair.",
+          "correction": [
+            "On a : $2\\equiv-1\\ [3]$, alors $2^{n}\\equiv(-1)^{n}\\ [3]$.",
+            "Si $n$ est pair : $2^{n}\\equiv1$, il faut $n\\equiv1\\ [3]$.",
+            "$n$ pair et $n\\equiv1\\ [3]$ : parmi $0,1,2,3,4,5$, seul $4$ convient. Alors $n\\equiv4\\ [6]$.",
+            "Si $n$ est impair : $2^{n}\\equiv-1\\equiv2$, il faut $n\\equiv2\\ [3]$.",
+            "$n$ impair et $n\\equiv2\\ [3]$ : parmi $0,1,2,3,4,5$, seul $5$ convient. Alors $n\\equiv5\\ [6]$.",
+            "Donc : $\\boxed{n\\equiv4\\ [6]\\ \\text{ ou }\\ n\\equiv5\\ [6]}$"
+          ],
+          "misconceptions": {
+            "b": "Pour $n=1$ : $2^{1}=2\\not\\equiv1\\ [3]$. Il faut tenir compte aussi de la parité de $n$.",
+            "c": "Pour $n=2$ : $2^{2}=4\\equiv1$, et non $2$, modulo $3$.",
+            "d": "$n=5$ convient aussi : $2^{5}=32\\equiv2\\equiv5\\ [3]$.",
+            "e": "$n=4$ convient aussi : $2^{4}=16\\equiv1\\equiv4\\ [3]$.",
+            "f": "$n=4$ convient : $16-4=12$ est un multiple de $3$."
+          },
+          "verify": "[n for n in range(0,300) if ((2**n-n)%3==0) != (n%6 in (4,5))] == []",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a4-2-m1",
+          "capacites": [
+            "1bac.arithmetique.c3"
+          ],
+          "title": "Méthode : montrer une divisibilité pour tout $n$",
+          "statement": "1) Montrer par récurrence que, pour tout $n\\in\\mathbb{N}$, $9$ divise $4^{n}+15n-1$. 2) Avec les congruences, montrer que, pour tout $n\\in\\mathbb{N}$, $17$ divise $3\\times5^{2n+1}+2^{3n+1}$.",
+          "method": [
+            "Par récurrence : on écrit $u_{n+1}$ à l'aide de $u_{n}$ et on regarde ce qui reste.",
+            "Avec les congruences : on écrit tout avec la puissance $n$, puis on cherche deux bases congrues."
+          ],
+          "correction": [
+            "1) On pose $u_{n}=4^{n}+15n-1$. On a : $u_{0}=0$ et $9\\mid0$.",
+            "Soit $n\\in\\mathbb{N}$. On suppose que $9\\mid u_{n}$.",
+            "On a : $u_{n+1}=4\\times4^{n}+15n+14$ et $4u_{n}=4\\times4^{n}+60n-4$.",
+            "Alors : $u_{n+1}=4u_{n}-45n+18=4u_{n}+9(2-5n)$.",
+            "Or : $9\\mid4u_{n}$ et $9\\mid9(2-5n)$, alors $9\\mid u_{n+1}$.",
+            "Donc : par récurrence, $\\boxed{9\\mid4^{n}+15n-1}$ pour tout $n\\in\\mathbb{N}$.",
+            "2) On a : $3\\times5^{2n+1}+2^{3n+1}=15\\times25^{n}+2\\times8^{n}$.",
+            "Or : $25\\equiv8\\ [17]$, alors $25^{n}\\equiv8^{n}\\ [17]$.",
+            "Alors : le nombre est congru à $15\\times8^{n}+2\\times8^{n}=17\\times8^{n}\\equiv0\\ [17]$.",
+            "Donc : $\\boxed{17\\mid3\\times5^{2n+1}+2^{3n+1}}$ pour tout $n\\in\\mathbb{N}$."
+          ],
+          "verify": "[n for n in range(0,60) if (4**n+15*n-1)%9!=0 or (3*5**(2*n+1)+2**(3*n+1))%17!=0] == []",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a4-3",
+      "number": 3,
+      "title": "L'ensemble $\\mathbb{Z}/n\\mathbb{Z}$",
+      "exercises": [
+        {
+          "id": "a4-3-q1",
+          "capacites": [
+            "1bac.arithmetique.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Dans $\\mathbb{Z}/7\\mathbb{Z}$, $\\overline{52}$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\overline{3}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\overline{2}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\overline{5}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\overline{4}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\overline{0}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\overline{1}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche le reste de la division de $52$ par $7$.",
+          "correction": [
+            "On a : $52=7\\times7+3$, alors $52\\equiv3\\ [7]$.",
+            "Donc : $\\boxed{\\overline{52}=\\overline{3}}$"
+          ],
+          "misconceptions": {
+            "b": "$52-2=50$ n'est pas un multiple de $7$.",
+            "c": "$52-5=47$ n'est pas un multiple de $7$.",
+            "d": "$52=56-4$, alors $\\overline{52}=\\overline{-4}=\\overline{3}$.",
+            "e": "$52$ n'est pas un multiple de $7$.",
+            "f": "$52-1=51$ n'est pas un multiple de $7$."
+          },
+          "verify": "52 % 7 == 3",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "a4-3-q2",
+          "capacites": [
+            "1bac.arithmetique.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Dans $\\mathbb{Z}/9\\mathbb{Z}$, $\\overline{7}\\times\\overline{8}+\\overline{5}$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\overline{7}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\overline{2}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\overline{1}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\overline{6}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\overline{5}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\overline{3}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$7\\times8=56$ : quel est le reste par $9$ ?",
+          "correction": [
+            "On a : $\\overline{7}\\times\\overline{8}=\\overline{56}=\\overline{2}$ $\\{56=54+2\\}$.",
+            "Alors : $\\overline{2}+\\overline{5}=\\overline{7}$.",
+            "Donc : $\\boxed{\\overline{7}}$"
+          ],
+          "misconceptions": {
+            "b": "C'est $\\overline{7}\\times\\overline{8}$ : tu as oublié d'ajouter $\\overline{5}$.",
+            "c": "C'est $\\overline{7}\\times(\\overline{8}+\\overline{5})$ : la multiplication se fait d'abord.",
+            "d": "$61=9\\times6+7$ : $6$ est le quotient, pas le reste.",
+            "e": "$\\overline{7}\\times\\overline{8}=\\overline{2}$, et non $\\overline{0}$.",
+            "f": "$\\overline{56}=\\overline{2}$, et $2+5=7$."
+          },
+          "verify": "(7*8+5)%9 == 7",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "a4-3-q3",
+          "capacites": [
+            "1bac.arithmetique.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Dans $\\mathbb{Z}/11\\mathbb{Z}$, quel entier appartient à la classe $\\overline{-4}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$29$"
+            },
+            {
+              "id": "b",
+              "text": "$4$"
+            },
+            {
+              "id": "c",
+              "text": "$15$"
+            },
+            {
+              "id": "d",
+              "text": "$26$"
+            },
+            {
+              "id": "e",
+              "text": "$-7$"
+            },
+            {
+              "id": "f",
+              "text": "$-11$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$x\\in\\overline{-4}$ signifie que $11$ divise $x+4$.",
+          "correction": [
+            "On a : $x\\in\\overline{-4}\\iff11\\mid x+4$.",
+            "On a : $29+4=33=11\\times3$.",
+            "Donc : $\\boxed{29\\in\\overline{-4}}$"
+          ],
+          "misconceptions": {
+            "b": "$4-(-4)=8$ n'est pas un multiple de $11$.",
+            "c": "$15-(-4)=19$ : $15$ est dans la classe de $4$.",
+            "d": "$26-(-4)=30$ : $26$ est dans la classe de $4$.",
+            "e": "$-7-(-4)=-3$. C'est $+7$ qui est dans cette classe.",
+            "f": "$-11$ est dans la classe $\\overline{0}$."
+          },
+          "verify": "(29+4)%11 == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "a4-3-q4",
+          "capacites": [
+            "1bac.arithmetique.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Dans $\\mathbb{Z}/12\\mathbb{Z}$, combien y a-t-il d'éléments $x\\neq\\overline{0}$ pour lesquels il existe $y\\neq\\overline{0}$ avec $x\\times y=\\overline{0}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$7$"
+            },
+            {
+              "id": "b",
+              "text": "$4$"
+            },
+            {
+              "id": "c",
+              "text": "$8$"
+            },
+            {
+              "id": "d",
+              "text": "$11$"
+            },
+            {
+              "id": "e",
+              "text": "$5$"
+            },
+            {
+              "id": "f",
+              "text": "$0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Essaie chaque classe. Pour $\\overline{5}$, $\\overline{7}$ et $\\overline{11}$, calcule leur carré.",
+          "correction": [
+            "On a : $\\overline{2}\\times\\overline{6}=\\overline{0}$, $\\overline{3}\\times\\overline{4}=\\overline{0}$, $\\overline{8}\\times\\overline{3}=\\overline{0}$,",
+            "$\\overline{9}\\times\\overline{4}=\\overline{0}$ et $\\overline{10}\\times\\overline{6}=\\overline{0}$.",
+            "Alors : $\\overline{2},\\overline{3},\\overline{4},\\overline{6},\\overline{8},\\overline{9},\\overline{10}$ conviennent.",
+            "Pour $\\overline{1},\\overline{5},\\overline{7},\\overline{11}$ : le carré est $\\overline{1}$ $\\{25,\\ 49\\text{ et }121\\text{ ont pour reste }1\\}$.",
+            "Alors : si $xy=\\overline{0}$, on multiplie par $x$ et on trouve $y=\\overline{0}$. Ils ne conviennent pas.",
+            "Donc : $\\boxed{7}$ éléments."
+          ],
+          "misconceptions": {
+            "b": "Tu as gardé seulement les diviseurs $2$, $3$, $4$, $6$ : $\\overline{8}\\times\\overline{3}=\\overline{24}=\\overline{0}$, par exemple.",
+            "c": "Tu as compté $\\overline{0}$, qui est refusé dans l'énoncé.",
+            "d": "Pour $x=\\overline{5}$ : si $\\overline{5}y=\\overline{0}$, on multiplie par $\\overline{5}$ et on trouve $y=\\overline{0}$.",
+            "e": "Ce sont les éléments $\\overline{2},\\overline{4},\\overline{6},\\overline{8},\\overline{10}$ : il manque $\\overline{3}$ et $\\overline{9}$.",
+            "f": "Dans $\\mathbb{Z}/12\\mathbb{Z}$, un produit peut être nul sans facteur nul : $\\overline{3}\\times\\overline{4}=\\overline{0}$."
+          },
+          "verify": "[a for a in range(1,12) if [b for b in range(1,12) if a*b%12==0] != []] == [2,3,4,6,8,9,10]",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a4-4",
+      "number": 4,
+      "title": "Équations dans $\\mathbb{Z}/n\\mathbb{Z}$",
+      "exercises": [
+        {
+          "id": "a4-4-q1",
+          "capacites": [
+            "1bac.arithmetique.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Dans $\\mathbb{Z}/5\\mathbb{Z}$, l'équation $x+\\overline{4}=\\overline{1}$ a pour solution :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x=\\overline{2}$"
+            },
+            {
+              "id": "b",
+              "text": "$x=\\overline{3}$"
+            },
+            {
+              "id": "c",
+              "text": "$x=\\overline{0}$"
+            },
+            {
+              "id": "d",
+              "text": "$x=\\overline{4}$"
+            },
+            {
+              "id": "e",
+              "text": "$x=\\overline{1}$"
+            },
+            {
+              "id": "f",
+              "text": "aucune solution"
+            }
+          ],
+          "answer": "a",
+          "hint": "$x=\\overline{1}-\\overline{4}$",
+          "correction": [
+            "On a : $x=\\overline{1}-\\overline{4}=\\overline{-3}$.",
+            "Or : $-3\\equiv2\\ [5]$.",
+            "Donc : $\\boxed{x=\\overline{2}}$"
+          ],
+          "misconceptions": {
+            "b": "$\\overline{3}+\\overline{4}=\\overline{7}=\\overline{2}$ : $\\overline{-3}$ n'est pas $\\overline{3}$.",
+            "c": "$\\overline{0}+\\overline{4}=\\overline{4}$ : c'est $1-4=-3$, et non $1+4$.",
+            "d": "$\\overline{4}+\\overline{4}=\\overline{8}=\\overline{3}$.",
+            "e": "$\\overline{1}+\\overline{4}=\\overline{0}$.",
+            "f": "$x=\\overline{1}-\\overline{4}=\\overline{-3}$ existe dans $\\mathbb{Z}/5\\mathbb{Z}$."
+          },
+          "verify": "[a for a in range(5) if (a+4)%5==1] == [2]",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "a4-4-q2",
+          "capacites": [
+            "1bac.arithmetique.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Dans $\\mathbb{Z}/7\\mathbb{Z}$, l'équation $\\overline{5}x=\\overline{3}$ a pour solution :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x=\\overline{2}$"
+            },
+            {
+              "id": "b",
+              "text": "$x=\\overline{3}$"
+            },
+            {
+              "id": "c",
+              "text": "$x=\\overline{5}$"
+            },
+            {
+              "id": "d",
+              "text": "$x=\\overline{6}$"
+            },
+            {
+              "id": "e",
+              "text": "$x=\\overline{1}$"
+            },
+            {
+              "id": "f",
+              "text": "aucune solution"
+            }
+          ],
+          "answer": "a",
+          "hint": "Trouve une classe qui, multipliée par $\\overline{5}$, donne $\\overline{1}$.",
+          "correction": [
+            "On a : $\\overline{3}\\times\\overline{5}=\\overline{15}=\\overline{1}$.",
+            "On multiplie l'équation par $\\overline{3}$ : $x=\\overline{3}\\times\\overline{3}=\\overline{9}=\\overline{2}$.",
+            "Vérification : $\\overline{5}\\times\\overline{2}=\\overline{10}=\\overline{3}$.",
+            "Donc : $\\boxed{x=\\overline{2}}$"
+          ],
+          "misconceptions": {
+            "b": "$\\overline{5}\\times\\overline{3}=\\overline{15}=\\overline{1}$, et non $\\overline{3}$.",
+            "c": "$\\overline{5}\\times\\overline{5}=\\overline{25}=\\overline{4}$ : on ne soustrait pas $\\overline{5}$.",
+            "d": "$\\overline{5}\\times\\overline{6}=\\overline{30}=\\overline{2}$.",
+            "e": "$\\overline{5}\\times\\overline{1}=\\overline{5}$.",
+            "f": "$\\dfrac35$ n'est pas entier, mais dans $\\mathbb{Z}/7\\mathbb{Z}$ on multiplie par $\\overline{3}$ : $\\overline{3}\\times\\overline{5}=\\overline{1}$."
+          },
+          "verify": "[a for a in range(7) if 5*a%7==3] == [2]",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "a4-4-q3",
+          "capacites": [
+            "1bac.arithmetique.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Dans $\\mathbb{Z}/10\\mathbb{Z}$, l'ensemble des solutions de $\\overline{4}x=\\overline{6}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$S=\\{\\overline{4};\\overline{9}\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$S=\\{\\overline{4}\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$S=\\{\\overline{9}\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$S=\\varnothing$"
+            },
+            {
+              "id": "e",
+              "text": "$S=\\{\\overline{2}\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$S=\\{\\overline{4};\\overline{6}\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Fais la table de $\\overline{4}x$ pour les dix classes.",
+          "correction": [
+            "On calcule $\\overline{4}x$ pour $x=\\overline{0},\\overline{1},\\dots,\\overline{9}$ :",
+            "$\\overline{0},\\overline{4},\\overline{8},\\overline{2},\\overline{6},\\overline{0},\\overline{4},\\overline{8},\\overline{2},\\overline{6}$",
+            "On trouve $\\overline{6}$ pour $x=\\overline{4}$ et $x=\\overline{9}$.",
+            "Donc : $\\boxed{S=\\{\\overline{4};\\overline{9}\\}}$"
+          ],
+          "misconceptions": {
+            "b": "$\\overline{4}\\times\\overline{9}=\\overline{36}=\\overline{6}$ : il y a une deuxième solution.",
+            "c": "$\\overline{4}\\times\\overline{4}=\\overline{16}=\\overline{6}$ : il y a une deuxième solution.",
+            "d": "$4x=6$ n'a pas de solution dans $\\mathbb{Z}$, mais $4\\times4=16\\equiv6\\ [10]$.",
+            "e": "$\\overline{4}\\times\\overline{2}=\\overline{8}$ : on ne soustrait pas $\\overline{4}$.",
+            "f": "$\\overline{4}\\times\\overline{6}=\\overline{24}=\\overline{4}$."
+          },
+          "verify": "[a for a in range(10) if 4*a%10==6] == [4,9]",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "a4-4-q4",
+          "capacites": [
+            "1bac.arithmetique.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Dans $\\mathbb{Z}/6\\mathbb{Z}$, l'ensemble des solutions de $x^{2}-\\overline{5}x+\\overline{6}=\\overline{0}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$S=\\{\\overline{0};\\overline{2};\\overline{3};\\overline{5}\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$S=\\{\\overline{2};\\overline{3}\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$S=\\{\\overline{0};\\overline{5}\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$S=\\{\\overline{0};\\overline{2};\\overline{3}\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$S=\\{\\overline{2};\\overline{3};\\overline{5}\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$S=\\{\\overline{1};\\overline{4}\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Ne factorise pas trop vite : dans $\\mathbb{Z}/6\\mathbb{Z}$, un produit peut être nul sans facteur nul. Teste les six classes.",
+          "correction": [
+            "On calcule $x^{2}-\\overline{5}x+\\overline{6}$ pour les six classes :",
+            "$x=\\overline{0}$ : $\\overline{6}=\\overline{0}$ ; $x=\\overline{1}$ : $\\overline{2}$ ; $x=\\overline{2}$ : $\\overline{0}$ ;",
+            "$x=\\overline{3}$ : $\\overline{0}$ ; $x=\\overline{4}$ : $\\overline{2}$ ; $x=\\overline{5}$ : $\\overline{6}=\\overline{0}$.",
+            "Pour $x=\\overline{0}$, par exemple : $(\\overline{-2})\\times(\\overline{-3})=\\overline{6}=\\overline{0}$ sans facteur nul.",
+            "Donc : $\\boxed{S=\\{\\overline{0};\\overline{2};\\overline{3};\\overline{5}\\}}$"
+          ],
+          "misconceptions": {
+            "b": "$(x-\\overline{2})(x-\\overline{3})=\\overline{0}$ n'oblige pas un facteur à être nul : dans $\\mathbb{Z}/6\\mathbb{Z}$, $\\overline{2}\\times\\overline{3}=\\overline{0}$.",
+            "c": "$\\overline{6}=\\overline{0}$, alors $x(x-\\overline{5})=\\overline{0}$ ; mais un produit peut être nul sans facteur nul : teste $\\overline{2}$ et $\\overline{3}$.",
+            "d": "Teste aussi $\\overline{5}$ : $25-25+6=6\\equiv0\\ [6]$.",
+            "e": "Teste aussi $\\overline{0}$ : $\\overline{6}=\\overline{0}$.",
+            "f": "Pour ces deux classes, on trouve $\\overline{2}$."
+          },
+          "verify": "[a for a in range(6) if (a*a-5*a+6)%6==0] == [0,2,3,5]",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a4-4-m1",
+          "capacites": [
+            "1bac.arithmetique.c2",
+            "1bac.arithmetique.c3"
+          ],
+          "title": "Méthode : utiliser une table pour étudier une divisibilité",
+          "statement": "1) Résoudre dans $\\mathbb{Z}/5\\mathbb{Z}$ l'équation $x^{2}+x+\\overline{3}=\\overline{0}$. 2) En déduire les entiers $n$ tels que $5$ divise $n^{2}+n+3$. 3) Donner les carrés dans $\\mathbb{Z}/5\\mathbb{Z}$. 4) Montrer qu'il n'existe pas d'entiers $a$ et $b$ tels que $a^{2}=5b+3$.",
+          "method": [
+            "Dans $\\mathbb{Z}/n\\mathbb{Z}$, il y a $n$ classes : on peut les tester toutes.",
+            "« $5$ divise $A$ » se traduit par $\\overline{A}=\\overline{0}$ dans $\\mathbb{Z}/5\\mathbb{Z}$.",
+            "Pour montrer une impossibilité, on regarde l'égalité modulo $5$."
+          ],
+          "correction": [
+            "1) Pour $x=\\overline{0},\\overline{1},\\overline{2},\\overline{3},\\overline{4}$, on trouve $\\overline{3},\\overline{0},\\overline{4},\\overline{0},\\overline{3}$.",
+            "Donc : $\\boxed{S=\\{\\overline{1};\\overline{3}\\}}$",
+            "2) $5\\mid n^{2}+n+3\\iff\\overline{n}=\\overline{1}$ ou $\\overline{n}=\\overline{3}$. Donc : $\\boxed{n\\equiv1\\ [5]\\text{ ou }n\\equiv3\\ [5]}$",
+            "3) $\\overline{0}^{2}=\\overline{0}$, $\\overline{1}^{2}=\\overline{1}$, $\\overline{2}^{2}=\\overline{4}$, $\\overline{3}^{2}=\\overline{9}=\\overline{4}$, $\\overline{4}^{2}=\\overline{16}=\\overline{1}$.",
+            "Donc : les carrés sont $\\boxed{\\overline{0},\\ \\overline{1}\\text{ et }\\overline{4}}$.",
+            "4) Si $a^{2}=5b+3$, alors $\\overline{a}^{2}=\\overline{3}$ dans $\\mathbb{Z}/5\\mathbb{Z}$.",
+            "Or : $\\overline{3}$ n'est pas un carré : c'est absurde. Donc : $\\boxed{\\text{il n'existe pas de tels entiers}}$"
+          ],
+          "verify": "[a for a in range(5) if (a*a+a+3)%5==0] == [1,3] and [a for a in range(5) if a*a%5==3] == []",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

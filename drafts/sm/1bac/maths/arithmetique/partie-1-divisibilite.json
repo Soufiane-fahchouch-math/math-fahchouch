@@ -1,0 +1,527 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-1-divisibilite",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "arithmetique",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 1,
+  "title": "Divisibilité et division euclidienne",
+  "summary": "Tu sais utiliser les propriétés de la divisibilité dans $\\mathbb{Z}$ et la division euclidienne, avec un reste toujours positif.",
+  "capacites": [
+    "1bac.arithmetique.c3"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "a1-1",
+      "number": 1,
+      "title": "Divisibilité dans $\\mathbb{Z}$",
+      "exercises": [
+        {
+          "id": "a1-1-q1",
+          "capacites": [
+            "1bac.arithmetique.c3"
+          ],
+          "difficulty": "easy",
+          "question": "L'ensemble des diviseurs de $10$ dans $\\mathbb{Z}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\{-10;-5;-2;-1;1;2;5;10\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\{1;2;5;10\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\{2;5\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\{-10;-1;1;10\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\{\\dots;-20;-10;0;10;20;\\dots\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\{1;2;5\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $10=a\\times b$ de toutes les façons possibles dans $\\mathbb{Z}$.",
+          "correction": [
+            "On a : $10=1\\times10=2\\times5=(-1)\\times(-10)=(-2)\\times(-5)$.",
+            "Donc : $\\boxed{D_{10}=\\{-10;-5;-2;-1;1;2;5;10\\}}$"
+          ],
+          "misconceptions": {
+            "b": "Dans $\\mathbb{Z}$, les diviseurs négatifs comptent aussi : $10=(-2)\\times(-5)$.",
+            "c": "Ce sont les facteurs premiers de $10$, pas tous ses diviseurs.",
+            "d": "Il manque $2$, $5$ et leurs opposés.",
+            "e": "Ce sont les multiples de $10$, pas ses diviseurs.",
+            "f": "$10$ divise $10$, et il manque les diviseurs négatifs."
+          },
+          "verify": "divisors(10) == [1,2,5,10]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "a1-1-q2",
+          "capacites": [
+            "1bac.arithmetique.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $n\\in\\mathbb{Z}$. Un entier $d$ divise $n+2$ et divise $3n+11$. Alors $d$ divise forcément :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$5$"
+            },
+            {
+              "id": "b",
+              "text": "$17$"
+            },
+            {
+              "id": "c",
+              "text": "$9$"
+            },
+            {
+              "id": "d",
+              "text": "$11$"
+            },
+            {
+              "id": "e",
+              "text": "$2$"
+            },
+            {
+              "id": "f",
+              "text": "$13$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche une combinaison qui élimine $n$.",
+          "correction": [
+            "On a : $d\\mid3(n+2)$, c'est-à-dire $d\\mid3n+6$.",
+            "Alors : $d\\mid(3n+11)-(3n+6)$.",
+            "Donc : $\\boxed{d\\mid5}$"
+          ],
+          "misconceptions": {
+            "b": "$3(n+2)+(3n+11)$ contient encore $n$ : il faut soustraire pour éliminer $n$.",
+            "c": "$3n+11-(3n+2)$ : on multiplie toute la parenthèse, $3(n+2)=3n+6$.",
+            "d": "$d$ ne divise pas forcément $3n$.",
+            "e": "$d$ ne divise pas forcément $n$.",
+            "f": "On ne peut pas additionner $2$ et $11$ : $n$ et $3n$ ne disparaissent pas."
+          },
+          "verify": "expand(3*x+11-3*(x+2)) == 5",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "a1-1-q3",
+          "capacites": [
+            "1bac.arithmetique.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Soient $a,b,c$ des entiers relatifs non nuls. Quelle propriété est toujours vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Si $a\\mid b$ et $a\\mid c$, alors $a\\mid2b-3c$"
+            },
+            {
+              "id": "b",
+              "text": "Si $a\\mid b+c$, alors $a\\mid b$ et $a\\mid c$"
+            },
+            {
+              "id": "c",
+              "text": "Si $a\\mid bc$, alors $a\\mid b$ ou $a\\mid c$"
+            },
+            {
+              "id": "d",
+              "text": "Si $a\\mid b$ et $b\\mid a$, alors $a=b$"
+            },
+            {
+              "id": "e",
+              "text": "Si $a\\mid c$ et $b\\mid c$, alors $ab\\mid c$"
+            },
+            {
+              "id": "f",
+              "text": "Si $a\\mid b$, alors $b\\mid a$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pour refuser une propriété, un seul contre-exemple suffit.",
+          "correction": [
+            "On suppose que $a\\mid b$ et $a\\mid c$ : $b=ak$ et $c=ak'$, avec $k,k'\\in\\mathbb{Z}$.",
+            "Alors : $2b-3c=a(2k-3k')$ et $2k-3k'\\in\\mathbb{Z}$.",
+            "Donc : $\\boxed{a\\mid2b-3c}$",
+            "Les autres propriétés ont un contre-exemple."
+          ],
+          "misconceptions": {
+            "b": "$5\\mid2+3$, mais $5$ ne divise ni $2$ ni $3$.",
+            "c": "$6\\mid4\\times3$, mais $6$ ne divise ni $4$ ni $3$.",
+            "d": "$3\\mid-3$ et $-3\\mid3$ : on a seulement $|a|=|b|$.",
+            "e": "$4\\mid12$ et $6\\mid12$, mais $24$ ne divise pas $12$.",
+            "f": "$2\\mid6$, mais $6$ ne divise pas $2$."
+          },
+          "verify": "12 % 24 != 0 and 12 % 6 == 0 and 12 % 4 == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "a1-1-q4",
+          "capacites": [
+            "1bac.arithmetique.c3"
+          ],
+          "difficulty": "hard",
+          "question": "L'ensemble des entiers NATURELS $n$ tels que $n+2$ divise $n^{2}+n+4$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\{0;1;4\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\{1;4\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\{-1;0;1;4\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\{2;3;6\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\{1;2;3;6\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\{0;2\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $n^{2}+n+4=(n+2)(n-1)+\\dots$",
+          "correction": [
+            "On a : $(n+2)(n-1)=n^{2}+n-2$, alors $n^{2}+n+4=(n+2)(n-1)+6$.",
+            "Alors : $n+2\\mid n^{2}+n+4\\iff n+2\\mid6$.",
+            "Or : $n\\in\\mathbb{N}$, alors $n+2\\geq2$ : $n+2\\in\\{2;3;6\\}$.",
+            "Alors : $n\\in\\{0;1;4\\}$.",
+            "Vérification : $2\\mid4$, $3\\mid6$ et $6\\mid24$.",
+            "Donc : $\\boxed{\\{0;1;4\\}}$"
+          ],
+          "misconceptions": {
+            "b": "$n=0$ convient aussi : $2$ divise $4$.",
+            "c": "$n$ est un entier naturel : $-1$ est refusé.",
+            "d": "Ce sont les valeurs de $n+2$, pas celles de $n$.",
+            "e": "Ce sont les diviseurs positifs de $6$ : il faut encore résoudre $n+2=\\dots$",
+            "f": "Le reste est $6$, et non $4$ : écris $n^{2}+n+4=(n+2)(n-1)+6$."
+          },
+          "verify": "[n for n in range(0,200) if (n*n+n+4)%(n+2)==0] == [0,1,4]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1-1-m1",
+          "capacites": [
+            "1bac.arithmetique.c3"
+          ],
+          "title": "Méthode : éliminer $n$ pour résoudre une divisibilité",
+          "statement": "1) Soit $n\\in\\mathbb{Z}$. Montrer que si $2n-1$ divise $4n+8$, alors $2n-1$ divise $10$. 2) En déduire tous les entiers relatifs $n$ tels que $2n-1$ divise $4n+8$.",
+          "method": [
+            "On cherche une combinaison $\\alpha(4n+8)+\\beta(2n-1)$ qui ne contient plus $n$.",
+            "On écrit tous les diviseurs du nombre trouvé, positifs et négatifs.",
+            "On garde seulement ceux qui conviennent (ici $2n-1$ est impair), puis on vérifie."
+          ],
+          "correction": [
+            "1) On a : $2n-1\\mid2(2n-1)$, c'est-à-dire $2n-1\\mid4n-2$.",
+            "Alors : $2n-1\\mid(4n+8)-(4n-2)$. Donc : $\\boxed{2n-1\\mid10}$",
+            "2) Les diviseurs de $10$ sont $\\pm1$, $\\pm2$, $\\pm5$ et $\\pm10$.",
+            "Or : $2n-1$ est impair, alors $2n-1\\in\\{-5;-1;1;5\\}$.",
+            "Alors : $n\\in\\{-2;0;1;3\\}$.",
+            "Vérification : $-5\\mid0$, $-1\\mid8$, $1\\mid12$ et $5\\mid20$.",
+            "Donc : $\\boxed{S=\\{-2;0;1;3\\}}$"
+          ],
+          "verify": "[n for n in range(-60,60) if (4*n+8)%(2*n-1)==0] == [-2,0,1,3]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a1-2",
+      "number": 2,
+      "title": "Division euclidienne",
+      "exercises": [
+        {
+          "id": "a1-2-q1",
+          "capacites": [
+            "1bac.arithmetique.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Dans la division euclidienne de $-38$ par $7$, le quotient $q$ et le reste $r$ sont :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$q=-6$ et $r=4$"
+            },
+            {
+              "id": "b",
+              "text": "$q=-5$ et $r=-3$"
+            },
+            {
+              "id": "c",
+              "text": "$q=-5$ et $r=3$"
+            },
+            {
+              "id": "d",
+              "text": "$q=5$ et $r=3$"
+            },
+            {
+              "id": "e",
+              "text": "$q=-6$ et $r=-4$"
+            },
+            {
+              "id": "f",
+              "text": "$q=6$ et $r=4$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le reste vérifie $0\\leq r<7$.",
+          "correction": [
+            "On a : $7\\times(-6)=-42$ et $-38=-42+4$.",
+            "Or : $0\\leq4<7$.",
+            "Donc : $\\boxed{q=-6\\ \\text{ et }\\ r=4}$"
+          ],
+          "misconceptions": {
+            "b": "$-38=7\\times(-5)-3$ est vrai, mais le reste ne peut pas être négatif.",
+            "c": "$7\\times(-5)+3=-32$.",
+            "d": "$7\\times5+3=38$ : c'est la division de $38$.",
+            "e": "$7\\times(-6)-4=-46$, et le reste ne peut pas être négatif.",
+            "f": "$7\\times6+4=46$."
+          },
+          "verify": "7*(-6)+4 == -38",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "a1-2-q2",
+          "capacites": [
+            "1bac.arithmetique.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Le reste de la division euclidienne d'un entier $a$ par $12$ est $7$. Le reste de la division de $a$ par $4$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3$"
+            },
+            {
+              "id": "b",
+              "text": "$7$"
+            },
+            {
+              "id": "c",
+              "text": "$1$"
+            },
+            {
+              "id": "d",
+              "text": "$0$"
+            },
+            {
+              "id": "e",
+              "text": "$2$"
+            },
+            {
+              "id": "f",
+              "text": "on ne peut pas le savoir"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $a=12q+7$, puis fais apparaître un multiple de $4$.",
+          "correction": [
+            "On a : $a=12q+7=4(3q)+4+3=4(3q+1)+3$.",
+            "Or : $0\\leq3<4$.",
+            "Donc : le reste est $\\boxed{3}$."
+          ],
+          "misconceptions": {
+            "b": "Le reste d'une division par $4$ est plus petit que $4$.",
+            "c": "$7=4\\times1+3$ : $1$ est le quotient.",
+            "d": "$4$ divise $12$, mais $a=12q+7$ n'est pas un multiple de $4$.",
+            "e": "$7-4=3$, et non $2$.",
+            "f": "$a=12q+7$, et $12q$ est un multiple de $4$ : on connaît donc le reste."
+          },
+          "verify": "(12*5+7)%4 == 3 and (12*8+7)%4 == 3",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "a1-2-q3",
+          "capacites": [
+            "1bac.arithmetique.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $N=17\\times23+40$. Le reste de la division euclidienne de $N$ par $17$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$6$"
+            },
+            {
+              "id": "b",
+              "text": "$40$"
+            },
+            {
+              "id": "c",
+              "text": "$23$"
+            },
+            {
+              "id": "d",
+              "text": "$25$"
+            },
+            {
+              "id": "e",
+              "text": "$0$"
+            },
+            {
+              "id": "f",
+              "text": "$11$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le reste doit être plus petit que $17$.",
+          "correction": [
+            "On a : $40=17\\times2+6$.",
+            "Alors : $N=17\\times23+17\\times2+6=17\\times25+6$, avec $0\\leq6<17$.",
+            "Donc : le reste est $\\boxed{6}$."
+          ],
+          "misconceptions": {
+            "b": "$40\\geq17$ : ce n'est pas encore un reste.",
+            "c": "$40-17=23$ est encore plus grand que $17$ : continue.",
+            "d": "$25$ est le quotient : $23+2$.",
+            "e": "$17\\times23$ est un multiple de $17$, mais pas $40$.",
+            "f": "$40=51-11$ : le reste est positif, c'est $17-11$."
+          },
+          "verify": "(17*23+40)%17 == 6",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "a1-2-q4",
+          "capacites": [
+            "1bac.arithmetique.c3"
+          ],
+          "difficulty": "hard",
+          "question": "On cherche les entiers naturels $a$ tels que, dans la division euclidienne de $a$ par $13$, le reste est égal au CARRÉ du quotient. L'ensemble des valeurs de $a$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\{0;14;30;48\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\{14;30;48\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\{0;14;30;48;68\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\{0;1;2;3\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\{0;1;4;9\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\{0;13;26;39\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $a=13q+q^{2}$. Quelle condition le reste doit-il vérifier ?",
+          "correction": [
+            "On a : $a=13q+q^{2}$, avec $q\\in\\mathbb{N}$ et $0\\leq q^{2}<13$.",
+            "Alors : $q\\in\\{0;1;2;3\\}$ $\\{4^{2}=16\\geq13\\}$.",
+            "$q=0$ : $a=0$ ; $q=1$ : $a=14$ ;",
+            "$q=2$ : $a=30$ ; $q=3$ : $a=48$.",
+            "Donc : $\\boxed{\\{0;14;30;48\\}}$"
+          ],
+          "misconceptions": {
+            "b": "$q=0$ convient aussi : $a=0$, reste $0=0^{2}$.",
+            "c": "Pour $q=4$, $r=16$ : c'est plus grand que $13$, donc ce n'est pas un reste.",
+            "d": "Ce sont les valeurs du quotient, pas celles de $a$.",
+            "e": "Ce sont les valeurs du reste, pas celles de $a$.",
+            "f": "$a=13q+r$ : tu as oublié d'ajouter le reste."
+          },
+          "verify": "[a for a in range(0,500) if a%13==(a//13)**2] == [0,14,30,48]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a1-2-m1",
+          "capacites": [
+            "1bac.arithmetique.c3"
+          ],
+          "title": "Méthode : disjonction des cas selon le reste",
+          "statement": "Soit $n\\in\\mathbb{Z}$ et $A=n(n^{2}+5)$. 1) Montrer que $3$ divise $A$. 2) Montrer que $A$ est pair. 3) En déduire que $6$ divise $A$.",
+          "method": [
+            "Tout entier $n$ s'écrit $3k$, $3k+1$ ou $3k+2$ : on étudie les trois cas.",
+            "Pour la parité, on étudie $n$ pair et $n$ impair.",
+            "Dans chaque cas, on cherche un facteur divisible."
+          ],
+          "correction": [
+            "1) Si $n=3k$ : $3\\mid n$, alors $3\\mid A$.",
+            "Si $n=3k+1$ : $n^{2}+5=9k^{2}+6k+6=3(3k^{2}+2k+2)$, alors $3\\mid A$.",
+            "Si $n=3k+2$ : $n^{2}+5=9k^{2}+12k+9=3(3k^{2}+4k+3)$, alors $3\\mid A$.",
+            "Donc : $\\boxed{3\\mid A}$",
+            "2) Si $n$ est pair, $A$ est pair. Si $n$ est impair, $n^{2}$ est impair, alors $n^{2}+5$ est pair.",
+            "Donc : $\\boxed{A\\text{ est pair}}$",
+            "3) On a : $A=3m$ avec $m\\in\\mathbb{Z}$. Si $m$ était impair, $3m$ serait impair : impossible.",
+            "Alors : $m=2m'$ et $A=6m'$. Donc : $\\boxed{6\\mid A}$"
+          ],
+          "verify": "[n for n in range(-60,60) if (n*(n*n+5))%6!=0] == []",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

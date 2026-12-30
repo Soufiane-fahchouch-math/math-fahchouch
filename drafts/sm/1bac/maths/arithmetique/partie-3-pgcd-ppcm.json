@@ -1,0 +1,784 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-3-pgcd-ppcm",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "arithmetique",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 3,
+  "title": "PGCD, PPCM et algorithme d'Euclide",
+  "summary": "Tu sais calculer un PGCD avec l'algorithme d'Euclide, un PPCM, et étudier un PGCD qui dépend de $n$.",
+  "capacites": [
+    "1bac.arithmetique.c1",
+    "1bac.arithmetique.c3"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "a3-1",
+      "number": 1,
+      "title": "L'algorithme d'Euclide",
+      "exercises": [
+        {
+          "id": "a3-1-q1",
+          "capacites": [
+            "1bac.arithmetique.c1"
+          ],
+          "difficulty": "easy",
+          "question": "On a $90=28\\times3+6$. Le nombre $90\\wedge28$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$28\\wedge6$"
+            },
+            {
+              "id": "b",
+              "text": "$90\\wedge6$"
+            },
+            {
+              "id": "c",
+              "text": "$28\\wedge3$"
+            },
+            {
+              "id": "d",
+              "text": "$90\\wedge3$"
+            },
+            {
+              "id": "e",
+              "text": "$6\\wedge3$"
+            },
+            {
+              "id": "f",
+              "text": "$6$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Si $a=bq+r$, alors $a\\wedge b=b\\wedge r$.",
+          "correction": [
+            "On a : $90=28\\times3+6$, avec $a=90$, $b=28$ et $r=6$.",
+            "Donc : $\\boxed{90\\wedge28=28\\wedge6}$"
+          ],
+          "misconceptions": {
+            "b": "On remplace $90$ par le reste, et on garde le diviseur $28$.",
+            "c": "$3$ est le quotient : on utilise le reste.",
+            "d": "$3$ est le quotient : on utilise le diviseur et le reste.",
+            "e": "On garde le diviseur $28$ et le reste $6$.",
+            "f": "Le PGCD est le DERNIER reste non nul : il faut continuer les divisions."
+          },
+          "verify": "gcd(90,28) == gcd(28,6) and gcd(90,28) != gcd(90,6)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "a3-1-q2",
+          "capacites": [
+            "1bac.arithmetique.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Avec l'algorithme d'Euclide, $1\\,026\\wedge378$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$54$"
+            },
+            {
+              "id": "b",
+              "text": "$108$"
+            },
+            {
+              "id": "c",
+              "text": "$270$"
+            },
+            {
+              "id": "d",
+              "text": "$0$"
+            },
+            {
+              "id": "e",
+              "text": "$27$"
+            },
+            {
+              "id": "f",
+              "text": "$2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Divise $1\\,026$ par $378$, puis $378$ par le reste, et ainsi de suite.",
+          "correction": [
+            "$1\\,026=378\\times2+270$",
+            "$378=270\\times1+108$",
+            "$270=108\\times2+54$",
+            "$108=54\\times2+0$",
+            "Donc : $\\boxed{1\\,026\\wedge378=54}$"
+          ],
+          "misconceptions": {
+            "b": "$108$ est un reste, mais ce n'est pas le dernier reste non nul.",
+            "c": "C'est le premier reste : il faut continuer.",
+            "d": "Le PGCD est le dernier reste NON NUL.",
+            "e": "$27$ divise les deux nombres, mais $54$ aussi.",
+            "f": "$2$ est un quotient, pas le dernier reste non nul."
+          },
+          "verify": "gcd(1026,378) == 54",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "a3-1-q3",
+          "capacites": [
+            "1bac.arithmetique.c1"
+          ],
+          "difficulty": "medium",
+          "question": "$1\\,287\\wedge(-495)$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$99$"
+            },
+            {
+              "id": "b",
+              "text": "$-99$"
+            },
+            {
+              "id": "c",
+              "text": "$198$"
+            },
+            {
+              "id": "d",
+              "text": "$33$"
+            },
+            {
+              "id": "e",
+              "text": "$297$"
+            },
+            {
+              "id": "f",
+              "text": "$9$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$a\\wedge b=|a|\\wedge|b|$",
+          "correction": [
+            "On a : $1\\,287\\wedge(-495)=1\\,287\\wedge495$.",
+            "$1\\,287=495\\times2+297$ et $495=297\\times1+198$",
+            "$297=198\\times1+99$ et $198=99\\times2+0$",
+            "Donc : $\\boxed{99}$"
+          ],
+          "misconceptions": {
+            "b": "Un PGCD est toujours positif : $a\\wedge b=|a|\\wedge|b|$.",
+            "c": "$198$ est un reste, mais ce n'est pas le dernier reste non nul.",
+            "d": "$33$ divise les deux nombres, mais $99$ aussi.",
+            "e": "C'est le premier reste : il faut continuer.",
+            "f": "$9$ divise les deux nombres, mais $99$ aussi."
+          },
+          "verify": "gcd(1287,-495) == 99",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "a3-1-q4",
+          "capacites": [
+            "1bac.arithmetique.c1",
+            "1bac.arithmetique.c3"
+          ],
+          "difficulty": "hard",
+          "question": "On divise $545$ par un entier naturel $d$ : le reste est $5$. On divise $760$ par le même $d$ : le reste est $4$. Combien y a-t-il de valeurs possibles de $d$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$8$"
+            },
+            {
+              "id": "b",
+              "text": "$12$"
+            },
+            {
+              "id": "c",
+              "text": "$1$"
+            },
+            {
+              "id": "d",
+              "text": "$9$"
+            },
+            {
+              "id": "e",
+              "text": "$24$"
+            },
+            {
+              "id": "f",
+              "text": "$4$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$d$ divise $545-5$ et $760-4$. N'oublie pas la condition sur le reste.",
+          "correction": [
+            "On a : $d\\mid540$ et $d\\mid756$, alors $d\\mid540\\wedge756$.",
+            "$756=540+216$ ; $540=216\\times2+108$ ; $216=108\\times2$. Alors : $540\\wedge756=108$.",
+            "Les diviseurs positifs de $108=2^{2}\\times3^{3}$ sont :",
+            "$1,2,3,4,6,9,12,18,27,36,54,108$",
+            "Or : le reste $5$ est plus petit que $d$, alors $d>5$.",
+            "Alors : $d\\in\\{6;9;12;18;27;36;54;108\\}$.",
+            "Donc : $\\boxed{8}$ valeurs."
+          ],
+          "misconceptions": {
+            "b": "Ce sont tous les diviseurs positifs de $108$ : il faut encore $d>5$, car le reste est plus petit que le diviseur.",
+            "c": "$d=108$ convient, mais d'autres diviseurs de $108$ conviennent aussi.",
+            "d": "$d=4$ est refusé : le reste $4$ doit être strictement plus petit que $d$.",
+            "e": "$d$ est un entier naturel, et il faut $d>5$.",
+            "f": "C'est le nombre de diviseurs refusés : $1$, $2$, $3$ et $4$."
+          },
+          "verify": "[d for d in range(1,800) if 545%d==5 and 760%d==4] == [6,9,12,18,27,36,54,108]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a3-1-m1",
+          "capacites": [
+            "1bac.arithmetique.c1"
+          ],
+          "title": "Méthode : l'algorithme d'Euclide et ses applications",
+          "statement": "1) Déterminer $2\\,142\\wedge1\\,190$ avec l'algorithme d'Euclide. 2) En déduire $2\\,142\\vee1\\,190$. 3) Simplifier la fraction $\\dfrac{1\\,190}{2\\,142}$ le plus possible. 4) On veut couvrir un sol rectangulaire de $2\\,142$ cm sur $1\\,190$ cm avec des carreaux carrés identiques, les plus grands possibles, sans couper de carreau. Combien de carreaux faut-il ?",
+          "method": [
+            "On divise jusqu'au reste $0$ : le PGCD est le dernier reste non nul.",
+            "$(a\\wedge b)\\times(a\\vee b)=ab$ pour $a,b\\in\\mathbb{N}^{*}$.",
+            "On simplifie une fraction par le PGCD de ses deux termes."
+          ],
+          "correction": [
+            "1) $2\\,142=1\\,190\\times1+952$",
+            "$1\\,190=952\\times1+238$",
+            "$952=238\\times4+0$. Donc : $\\boxed{2\\,142\\wedge1\\,190=238}$",
+            "2) On a : $2\\,142\\vee1\\,190=\\dfrac{2\\,142\\times1\\,190}{238}=9\\times1\\,190$. Donc : $\\boxed{10\\,710}$",
+            "3) On divise les deux termes par $238$ : $1\\,190=238\\times5$ et $2\\,142=238\\times9$. Donc : $\\boxed{\\dfrac59}$",
+            "4) Le côté d'un carreau divise $2\\,142$ et $1\\,190$ : le plus grand est $238$ cm.",
+            "On met $9$ carreaux sur $5$. Donc : $\\boxed{45\\text{ carreaux}}$"
+          ],
+          "verify": "gcd(2142,1190) == 238 and lcm(2142,1190) == 10710 and 9*5 == 45",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a3-2",
+      "number": 2,
+      "title": "PGCD et PPCM avec les facteurs premiers",
+      "exercises": [
+        {
+          "id": "a3-2-q1",
+          "capacites": [
+            "1bac.arithmetique.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Soient $a=2^{3}\\times3\\times5^{2}$ et $b=2^{2}\\times3^{4}\\times7$. Alors $a\\wedge b$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2^{2}\\times3$"
+            },
+            {
+              "id": "b",
+              "text": "$2^{3}\\times3^{4}\\times5^{2}\\times7$"
+            },
+            {
+              "id": "c",
+              "text": "$2^{3}\\times3^{4}$"
+            },
+            {
+              "id": "d",
+              "text": "$2\\times3$"
+            },
+            {
+              "id": "e",
+              "text": "$2^{5}\\times3^{5}$"
+            },
+            {
+              "id": "f",
+              "text": "$2^{2}\\times3\\times5^{2}\\times7$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Facteurs communs, avec le plus petit exposant.",
+          "correction": [
+            "Les facteurs communs sont $2$ et $3$.",
+            "Les plus petits exposants sont $2$ pour $2$, et $1$ pour $3$.",
+            "Donc : $\\boxed{a\\wedge b=2^{2}\\times3}$"
+          ],
+          "misconceptions": {
+            "b": "C'est le PPCM : on a pris les plus grands exposants.",
+            "c": "Pour le PGCD, on prend le plus PETIT exposant.",
+            "d": "On garde l'exposant $2$ pour le facteur $2$.",
+            "e": "On n'additionne pas les exposants : c'est ce qu'on fait pour le produit.",
+            "f": "$5$ et $7$ ne sont pas des facteurs communs."
+          },
+          "verify": "gcd(2**3*3*5**2,2**2*3**4*7) == 12",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "a3-2-q2",
+          "capacites": [
+            "1bac.arithmetique.c1"
+          ],
+          "difficulty": "medium",
+          "question": "$84\\vee90$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$1\\,260$"
+            },
+            {
+              "id": "b",
+              "text": "$7\\,560$"
+            },
+            {
+              "id": "c",
+              "text": "$6$"
+            },
+            {
+              "id": "d",
+              "text": "$630$"
+            },
+            {
+              "id": "e",
+              "text": "$420$"
+            },
+            {
+              "id": "f",
+              "text": "$2\\,520$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$84=2^{2}\\times3\\times7$ et $90=2\\times3^{2}\\times5$",
+          "correction": [
+            "On prend tous les facteurs, avec le plus grand exposant :",
+            "$2^{2}\\times3^{2}\\times5\\times7=36\\times35$",
+            "Donc : $\\boxed{84\\vee90=1\\,260}$"
+          ],
+          "misconceptions": {
+            "b": "C'est le produit $84\\times90$ : il faut diviser par le PGCD.",
+            "c": "C'est le PGCD de $84$ et $90$.",
+            "d": "$630$ n'est pas un multiple de $84$ : l'exposant de $2$ doit être $2$.",
+            "e": "$420$ n'est pas un multiple de $90$ : l'exposant de $3$ doit être $2$.",
+            "f": "C'est un multiple commun, mais pas le plus petit."
+          },
+          "verify": "lcm(84,90) == 1260",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "a3-2-q3",
+          "capacites": [
+            "1bac.arithmetique.c1"
+          ],
+          "difficulty": "medium",
+          "question": "$a$ et $b$ sont deux entiers naturels tels que $a\\wedge b=6$ et $ab=1\\,080$. Alors $a\\vee b$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$180$"
+            },
+            {
+              "id": "b",
+              "text": "$6\\,480$"
+            },
+            {
+              "id": "c",
+              "text": "$1\\,080$"
+            },
+            {
+              "id": "d",
+              "text": "$30$"
+            },
+            {
+              "id": "e",
+              "text": "$1\\,074$"
+            },
+            {
+              "id": "f",
+              "text": "$90$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$(a\\wedge b)\\times(a\\vee b)=ab$",
+          "correction": [
+            "On a : $6\\times(a\\vee b)=1\\,080$.",
+            "Donc : $\\boxed{a\\vee b=180}$"
+          ],
+          "misconceptions": {
+            "b": "$(a\\wedge b)\\times(a\\vee b)=ab$ : on divise par $6$, on ne multiplie pas.",
+            "c": "$a\\vee b=ab$ seulement si $a\\wedge b=1$.",
+            "d": "C'est $\\dfrac{1\\,080}{36}$ : on divise une seule fois par $6$.",
+            "e": "La relation est un produit, pas une somme.",
+            "f": "$6\\times90=540$, et non $1\\,080$."
+          },
+          "verify": "1080/6 == 180",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "a3-2-q4",
+          "capacites": [
+            "1bac.arithmetique.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Combien de couples $(a;b)$ d'entiers naturels vérifient $a\\wedge b=6$ et $a\\vee b=360$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$8$"
+            },
+            {
+              "id": "b",
+              "text": "$12$"
+            },
+            {
+              "id": "c",
+              "text": "$4$"
+            },
+            {
+              "id": "d",
+              "text": "$1$"
+            },
+            {
+              "id": "e",
+              "text": "$6$"
+            },
+            {
+              "id": "f",
+              "text": "$2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $a=6\\alpha$ et $b=6\\beta$ avec $\\alpha\\wedge\\beta=1$. Que vaut $\\alpha\\beta$ ?",
+          "correction": [
+            "On a : $a=6\\alpha$, $b=6\\beta$ et $\\alpha\\wedge\\beta=1$.",
+            "On a : $ab=6\\times360$, alors $36\\alpha\\beta=2\\,160$, c'est-à-dire $\\alpha\\beta=60$.",
+            "$60=2^{2}\\times3\\times5$ et $\\alpha$, $\\beta$ n'ont aucun facteur premier commun.",
+            "Alors : chacun des blocs $2^{2}$, $3$ et $5$ va en entier dans $\\alpha$ ou dans $\\beta$.",
+            "$\\alpha\\in\\{1;3;4;5;12;15;20;60\\}$ et $\\beta=\\dfrac{60}{\\alpha}$.",
+            "Donc : $2\\times2\\times2=\\boxed{8}$ couples."
+          ],
+          "misconceptions": {
+            "b": "Tu as compté tous les couples avec $\\alpha\\beta=60$ : il faut aussi $\\alpha\\wedge\\beta=1$. Par exemple $\\alpha=2$ et $\\beta=30$ ne convient pas.",
+            "c": "$(a;b)$ et $(b;a)$ sont deux couples différents.",
+            "d": "$(6;360)$ convient, mais il y en a d'autres, par exemple $(18;120)$.",
+            "e": "C'est le nombre de décompositions de $60$ en deux facteurs, sans la condition $\\alpha\\wedge\\beta=1$.",
+            "f": "$(6;360)$ et $(360;6)$ conviennent, mais il y en a d'autres, par exemple $(24;90)$."
+          },
+          "verify": "len([a for a in divisors(360) if gcd(a,2160//a)==6]) == 8",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a3-2-m1",
+          "capacites": [
+            "1bac.arithmetique.c1"
+          ],
+          "title": "Méthode : retrouver deux nombres avec leur PGCD et leur PPCM",
+          "statement": "On cherche les couples $(a;b)$ d'entiers naturels tels que $a<b$, $a\\wedge b=14$ et $a\\vee b=420$. 1) On pose $a=14\\alpha$ et $b=14\\beta$. Que vaut $\\alpha\\wedge\\beta$ ? Calculer $\\alpha\\beta$. 2) En déduire tous les couples $(a;b)$. 3) Lequel vérifie aussi $a+b=154$ ?",
+          "method": [
+            "Si $d=a\\wedge b$, on écrit $a=d\\alpha$ et $b=d\\beta$ avec $\\alpha\\wedge\\beta=1$.",
+            "On utilise $(a\\wedge b)\\times(a\\vee b)=ab$.",
+            "On cherche les couples $(\\alpha;\\beta)$ et on n'oublie pas la condition $\\alpha\\wedge\\beta=1$."
+          ],
+          "correction": [
+            "1) $14$ est le PGCD de $a$ et $b$. Donc : $\\boxed{\\alpha\\wedge\\beta=1}$",
+            "On a : $ab=14\\times420$ et $ab=14^{2}\\alpha\\beta$. Donc : $\\boxed{\\alpha\\beta=30}$",
+            "2) On a : $\\alpha<\\beta$, $\\alpha\\beta=30$ et $\\alpha\\wedge\\beta=1$.",
+            "Alors : $(\\alpha;\\beta)\\in\\{(1;30);(2;15);(3;10);(5;6)\\}$.",
+            "Donc : $\\boxed{(a;b)\\in\\{(14;420);(28;210);(42;140);(70;84)\\}}$",
+            "3) Les sommes sont $434$, $238$, $182$ et $154$. Donc : $\\boxed{(a;b)=(70;84)}$"
+          ],
+          "verify": "[(a,b) for a in range(1,421) for b in [5880//a] if 5880%a==0 and a<b and gcd(a,b)==14] == [(14,420),(28,210),(42,140),(70,84)]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a3-3",
+      "number": 3,
+      "title": "PGCD qui dépend de $n$",
+      "exercises": [
+        {
+          "id": "a3-3-q1",
+          "capacites": [
+            "1bac.arithmetique.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Pour tout $n\\in\\mathbb{N}^{*}$, $(n+1)\\wedge n$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$1$"
+            },
+            {
+              "id": "b",
+              "text": "$n$"
+            },
+            {
+              "id": "c",
+              "text": "$n(n+1)$"
+            },
+            {
+              "id": "d",
+              "text": "$n+1$"
+            },
+            {
+              "id": "e",
+              "text": "$1$ ou $2$, selon la parité de $n$"
+            },
+            {
+              "id": "f",
+              "text": "$2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$n+1=n\\times1+1$",
+          "correction": [
+            "Soit $d$ un diviseur commun de $n$ et $n+1$.",
+            "Alors : $d\\mid(n+1)-n$, c'est-à-dire $d\\mid1$.",
+            "Donc : $\\boxed{(n+1)\\wedge n=1}$"
+          ],
+          "misconceptions": {
+            "b": "$n$ ne divise pas $n+1$, sauf si $n=1$.",
+            "c": "C'est le PPCM de $n$ et $n+1$.",
+            "d": "$n+1$ ne divise pas $n$.",
+            "e": "Un des deux nombres est impair : $2$ n'est jamais un diviseur commun.",
+            "f": "Pour $n=2$ : $3\\wedge2=1$."
+          },
+          "verify": "[n for n in range(1,300) if gcd(n,n+1)!=1] == []",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "a3-3-q2",
+          "capacites": [
+            "1bac.arithmetique.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Pour tout $n\\in\\mathbb{N}$, $(3n+8)\\wedge(n+1)$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(n+1)\\wedge5$"
+            },
+            {
+              "id": "b",
+              "text": "$(n+1)\\wedge8$"
+            },
+            {
+              "id": "c",
+              "text": "$(n+1)\\wedge11$"
+            },
+            {
+              "id": "d",
+              "text": "$(n+1)\\wedge3$"
+            },
+            {
+              "id": "e",
+              "text": "$n\\wedge5$"
+            },
+            {
+              "id": "f",
+              "text": "$(n+1)\\wedge7$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $3n+8=3(n+1)+\\dots$",
+          "correction": [
+            "On a : $3n+8=3(n+1)+5$.",
+            "Si $a=bq+r$, alors $a\\wedge b=b\\wedge r$.",
+            "Donc : $\\boxed{(3n+8)\\wedge(n+1)=(n+1)\\wedge5}$"
+          ],
+          "misconceptions": {
+            "b": "$3n+8=3(n+1)+5$ : le reste est $5$.",
+            "c": "$3(n+1)=3n+3$ : on enlève $3$ à $8$, on ne l'ajoute pas.",
+            "d": "$3$ est le coefficient de $n+1$, pas le reste.",
+            "e": "On garde le diviseur $n+1$, pas $n$.",
+            "f": "$8-1=7$ : il faut enlever $3\\times1$, et non $1$."
+          },
+          "verify": "[n for n in range(0,300) if gcd(3*n+8,n+1)!=gcd(n+1,5)] == []",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "a3-3-q3",
+          "capacites": [
+            "1bac.arithmetique.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Quand $n$ décrit $\\mathbb{N}$, l'ensemble des valeurs prises par $(n^{2}+3n+8)\\wedge(n+3)$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\{1;2;4;8\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\{1;8\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\{8\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\{1;2;4\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\{2;4;8\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\{1;2;8\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$n^{2}+3n+8=n(n+3)+8$",
+          "correction": [
+            "On a : $n^{2}+3n+8=(n+3)\\times n+8$, alors le PGCD est $(n+3)\\wedge8$.",
+            "C'est un diviseur positif de $8$ : $1$, $2$, $4$ ou $8$.",
+            "$n=0$ donne $1$ ; $n=3$ donne $6\\wedge8=2$ ; $n=1$ donne $4$ ; $n=5$ donne $8$.",
+            "Donc : $\\boxed{\\{1;2;4;8\\}}$"
+          ],
+          "misconceptions": {
+            "b": "$8$ n'est pas premier : il a aussi les diviseurs $2$ et $4$.",
+            "c": "Le PGCD est $(n+3)\\wedge8$ : il dépend de $n$.",
+            "d": "Pour $n=5$ : $48\\wedge8=8$.",
+            "e": "Pour $n=0$ : $8\\wedge3=1$.",
+            "f": "Pour $n=1$ : $12\\wedge4=4$."
+          },
+          "verify": "FiniteSet(*[gcd(n*n+3*n+8,n+3) for n in range(0,100)]) == FiniteSet(1,2,4,8)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "a3-3-q4",
+          "capacites": [
+            "1bac.arithmetique.c1",
+            "1bac.arithmetique.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $n\\in\\mathbb{N}$, $a=5n+7$ et $b=2n+1$. On a $a\\wedge b=3$ si et seulement si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$n\\equiv1\\ [3]$ et $n\\not\\equiv4\\ [9]$"
+            },
+            {
+              "id": "b",
+              "text": "$n\\equiv1\\ [3]$"
+            },
+            {
+              "id": "c",
+              "text": "$n\\equiv4\\ [9]$"
+            },
+            {
+              "id": "d",
+              "text": "$n\\equiv1\\ [9]$"
+            },
+            {
+              "id": "e",
+              "text": "$n\\not\\equiv1\\ [3]$"
+            },
+            {
+              "id": "f",
+              "text": "$n\\equiv0\\ [3]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Élimine $n$ avec $2a-5b$ : quels sont les PGCD possibles ? Attention au cas $9$.",
+          "correction": [
+            "Soit $d=a\\wedge b$. On a : $d\\mid2a-5b=10n+14-10n-5=9$, alors $d\\in\\{1;3;9\\}$.",
+            "$3\\mid b\\iff2n\\equiv-1\\equiv2\\ [3]\\iff n\\equiv1\\ [3]$. Alors $a\\equiv12\\equiv0\\ [3]$ : $3$ divise aussi $a$.",
+            "$9\\mid b\\iff2n\\equiv8\\ [9]\\iff9\\mid2(n-4)$",
+            "$\\iff n\\equiv4\\ [9]$. Alors $a\\equiv27\\equiv0\\ [9]$.",
+            "Alors : $d=9\\iff n\\equiv4\\ [9]$.",
+            "$d=3$ si $3$ divise $a$ et $b$, mais $d\\neq9$.",
+            "Donc : $\\boxed{n\\equiv1\\ [3]\\ \\text{ et }\\ n\\not\\equiv4\\ [9]}$"
+          ],
+          "misconceptions": {
+            "b": "Pour $n=4$ : $a=27$ et $b=9$, le PGCD est $9$, pas $3$.",
+            "c": "Dans ce cas, le PGCD est $9$.",
+            "d": "$n=7$ convient aussi : $42\\wedge15=3$.",
+            "e": "Dans ce cas, le PGCD est $1$.",
+            "f": "Pour $n=0$ : $7\\wedge1=1$."
+          },
+          "verify": "[n for n in range(0,400) if (gcd(5*n+7,2*n+1)==3) != (n%3==1 and n%9!=4)] == []",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "a3-3-m1",
+          "capacites": [
+            "1bac.arithmetique.c1",
+            "1bac.arithmetique.c3"
+          ],
+          "title": "Méthode : étudier un PGCD qui dépend de $n$",
+          "statement": "Soit $n\\in\\mathbb{N}$, $a=n^{2}+4n+7$ et $b=n+1$. 1) Montrer que $a\\wedge b=b\\wedge4$. 2) Quelles sont les valeurs possibles de $a\\wedge b$ ? 3) Montrer que $a\\wedge b=4\\iff n\\equiv3\\ [4]$. 4) Déterminer les $n$ tels que $a\\wedge b=1$.",
+          "method": [
+            "On écrit $a=bq+r$ avec $r$ constant.",
+            "Le PGCD est alors un diviseur positif de $r$.",
+            "On traduit chaque cas par une congruence."
+          ],
+          "correction": [
+            "1) On a : $(n+1)(n+3)=n^{2}+4n+3$, alors $a=b(n+3)+4$. Donc : $\\boxed{a\\wedge b=b\\wedge4}$",
+            "2) C'est un diviseur positif de $4$. Donc : $\\boxed{1,\\ 2\\text{ ou }4}$",
+            "3) $a\\wedge b=4\\iff b\\wedge4=4\\iff4\\mid n+1$",
+            "$\\iff n\\equiv-1\\equiv3\\ [4]$. Donc : $\\boxed{a\\wedge b=4\\iff n\\equiv3\\ [4]}$",
+            "4) $b\\wedge4=1$ si et seulement si $2$ ne divise pas $b$, c'est-à-dire $n+1$ impair.",
+            "Donc : $\\boxed{a\\wedge b=1\\iff n\\text{ est pair}}$"
+          ],
+          "verify": "[n for n in range(0,300) if gcd(n*n+4*n+7,n+1) != {0:1,1:2,2:1,3:4}[n%4]] == []",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}
