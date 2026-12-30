@@ -206,8 +206,56 @@
       ]
     },
     {
-      "id": "suites-numeriques",
+      "id": "produit-scalaire",
       "number": 5,
+      "mode": "entrainement",
+      "semestre": "s1",
+      "title": {
+        "fr": "Produit scalaire : étude analytique",
+        "en": "Dot product: analytic study"
+      },
+      "lessons": [
+        {
+          "id": "partie-1-produit-scalaire-angles-aires",
+          "number": 1,
+          "title": {
+            "fr": "Produit scalaire, angles et aires",
+            "en": "Dot product, angles and areas"
+          },
+          "file": "produit-scalaire/partie-1-produit-scalaire-angles-aires.json"
+        },
+        {
+          "id": "partie-2-droites",
+          "number": 2,
+          "title": {
+            "fr": "La droite avec le produit scalaire",
+            "en": "Lines with the dot product"
+          },
+          "file": "produit-scalaire/partie-2-droites.json"
+        },
+        {
+          "id": "partie-3-cercle",
+          "number": 3,
+          "title": {
+            "fr": "Le cercle : équations et représentation paramétrique",
+            "en": "The circle: equations and parametric form"
+          },
+          "file": "produit-scalaire/partie-3-cercle.json"
+        },
+        {
+          "id": "partie-4-droite-et-cercle",
+          "number": 4,
+          "title": {
+            "fr": "Droite et cercle, tangentes, problèmes",
+            "en": "Line and circle, tangents, problems"
+          },
+          "file": "produit-scalaire/partie-4-droite-et-cercle.json"
+        }
+      ]
+    },
+    {
+      "id": "suites-numeriques",
+      "number": 6,
       "mode": "entrainement",
       "semestre": "s1",
       "title": {
@@ -264,7 +312,7 @@
     },
     {
       "id": "limites-fonction",
-      "number": 6,
+      "number": 7,
       "mode": "entrainement",
       "semestre": "s1",
       "locked": true,
@@ -331,7 +379,7 @@
     },
     {
       "id": "derivation-cours",
-      "number": 7,
+      "number": 8,
       "mode": "cours",
       "locked": true,
       "title": {
@@ -406,7 +454,7 @@
     },
     {
       "id": "derivation",
-      "number": 7,
+      "number": 8,
       "mode": "entrainement",
       "semestre": "s2",
       "title": {

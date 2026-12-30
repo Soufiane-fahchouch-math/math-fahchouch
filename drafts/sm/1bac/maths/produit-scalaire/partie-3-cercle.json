@@ -1,0 +1,768 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-3-cercle",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "produit-scalaire",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 3,
+  "title": "Le cercle : équations et représentation paramétrique",
+  "summary": "Tu sais écrire l'équation d'un cercle, trouver son centre et son rayon, reconnaître un cercle, un point ou l'ensemble vide, et passer à une représentation paramétrique.",
+  "capacites": [
+    "1bac.ps-plan.c2",
+    "1bac.ps-plan.c3",
+    "1bac.ps-plan.c4",
+    "1bac.ps-plan.c5",
+    "1bac.ps-plan.c6"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "ps3-1",
+      "number": 1,
+      "title": "Équation d'un cercle",
+      "exercises": [
+        {
+          "id": "ps3-1-q1",
+          "capacites": [
+            "1bac.ps-plan.c4"
+          ],
+          "difficulty": "easy",
+          "question": "Le plan est muni d'un repère orthonormé. Le cercle de centre $\\Omega(-3;2)$ et de rayon $5$ a pour équation :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(x+3)^{2}+(y-2)^{2}=25$"
+            },
+            {
+              "id": "b",
+              "text": "$(x-3)^{2}+(y+2)^{2}=25$"
+            },
+            {
+              "id": "c",
+              "text": "$(x+3)^{2}+(y-2)^{2}=5$"
+            },
+            {
+              "id": "d",
+              "text": "$(x+3)^{2}+(y-2)^{2}=10$"
+            },
+            {
+              "id": "e",
+              "text": "$(x+3)^{2}-(y-2)^{2}=25$"
+            },
+            {
+              "id": "f",
+              "text": "$(x+2)^{2}+(y-3)^{2}=25$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$M$ est sur le cercle $\\iff\\Omega M^{2}=R^{2}$.",
+          "correction": [
+            "Soit $M(x;y)$ un point du plan.",
+            "$M\\in(\\mathcal{C})\\iff\\Omega M^{2}=25$",
+            "$\\iff(x-(-3))^{2}+(y-2)^{2}=25$",
+            "Donc : $\\boxed{(x+3)^{2}+(y-2)^{2}=25}$"
+          ],
+          "misconceptions": {
+            "b": "Erreur de signe : l'équation est $(x-a)^{2}+(y-b)^{2}=R^{2}$ avec $a=-3$ et $b=2$.",
+            "c": "Tu as oublié d'élever le rayon au carré.",
+            "d": "$R^{2}=5\\times5=25$, et non $2\\times5$.",
+            "e": "$\\Omega M^{2}$ est une SOMME de deux carrés.",
+            "f": "Tu as mélangé l'abscisse et l'ordonnée du centre."
+          },
+          "verify": "5**2 == 25",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "ps3-1-q2",
+          "capacites": [
+            "1bac.ps-plan.c3",
+            "1bac.ps-plan.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Le plan est muni d'un repère orthonormé. On donne $A(1;-2)$ et $B(5;4)$. L'ensemble des points $M$ tels que $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=0$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "le cercle de centre $(3;1)$ et de rayon $\\sqrt{13}$"
+            },
+            {
+              "id": "b",
+              "text": "le cercle de centre $(3;1)$ et de rayon $2\\sqrt{13}$"
+            },
+            {
+              "id": "c",
+              "text": "le cercle de centre $(3;1)$ et de rayon $13$"
+            },
+            {
+              "id": "d",
+              "text": "la médiatrice de $[AB]$"
+            },
+            {
+              "id": "e",
+              "text": "la droite $(AB)$"
+            },
+            {
+              "id": "f",
+              "text": "le cercle de centre $(2;3)$ et de rayon $\\sqrt{13}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "L'ensemble des points $M$ tels que $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=0$ est un cercle dont $[AB]$ est un diamètre.",
+          "correction": [
+            "L'ensemble est le cercle de diamètre $[AB]$.",
+            "Le centre est le milieu de $[AB]$ : $\\left(\\dfrac{1+5}{2};\\dfrac{-2+4}{2}\\right)=(3;1)$.",
+            "On a : $AB=\\sqrt{4^{2}+6^{2}}=\\sqrt{52}=2\\sqrt{13}$, alors le rayon est $\\sqrt{13}$.",
+            "Donc : $\\boxed{\\text{cercle de centre }(3;1)\\text{ et de rayon }\\sqrt{13}}$"
+          ],
+          "misconceptions": {
+            "b": "$AB=2\\sqrt{13}$ est le diamètre : le rayon est la moitié.",
+            "c": "$13$ est le carré du rayon.",
+            "d": "La médiatrice est l'ensemble des points tels que $MA=MB$.",
+            "e": "Sur $(AB)$, les vecteurs $\\overrightarrow{MA}$ et $\\overrightarrow{MB}$ sont colinéaires, pas orthogonaux (sauf en $A$ et en $B$).",
+            "f": "$(2;3)$ sont les coordonnées de $\\dfrac12\\overrightarrow{AB}$, pas celles du milieu de $[AB]$."
+          },
+          "verify": "expand((1-x)*(5-x)+(-2-y)*(4-y)-((x-3)**2+(y-1)**2-13)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "ps3-1-q3",
+          "capacites": [
+            "1bac.ps-plan.c2",
+            "1bac.ps-plan.c6"
+          ],
+          "difficulty": "medium",
+          "question": "Le plan est muni d'un repère orthonormé. Le cercle de centre $\\Omega(1;-3)$ et tangent à la droite $(D) : 4x-3y+2=0$ a pour équation :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(x-1)^{2}+(y+3)^{2}=9$"
+            },
+            {
+              "id": "b",
+              "text": "$(x-1)^{2}+(y+3)^{2}=3$"
+            },
+            {
+              "id": "c",
+              "text": "$(x-1)^{2}+(y+3)^{2}=225$"
+            },
+            {
+              "id": "d",
+              "text": "$(x-1)^{2}+(y+3)^{2}=\\dfrac{9}{25}$"
+            },
+            {
+              "id": "e",
+              "text": "$(x+1)^{2}+(y-3)^{2}=9$"
+            },
+            {
+              "id": "f",
+              "text": "$(x-1)^{2}+(y+3)^{2}=15$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le rayon est la distance de $\\Omega$ à la tangente.",
+          "correction": [
+            "On a : $R=d(\\Omega;(D))=\\dfrac{|4\\times1-3\\times(-3)+2|}{\\sqrt{16+9}}=\\dfrac{15}{5}=3$.",
+            "Donc : $\\boxed{(x-1)^{2}+(y+3)^{2}=9}$"
+          ],
+          "misconceptions": {
+            "b": "Le rayon est $3$ : il faut l'élever au carré.",
+            "c": "Tu as oublié de diviser par $\\sqrt{4^{2}+3^{2}}=5$ : le rayon est $\\dfrac{15}{5}=3$.",
+            "d": "Erreur de signe : $-3\\times(-3)=+9$, donc le numérateur est $15$.",
+            "e": "Le rayon est juste, mais le centre serait $(-1;3)$.",
+            "f": "$15$ est le numérateur de la distance, pas le carré du rayon."
+          },
+          "verify": "Rational(4+9+2,5) == 3",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "ps3-1-q4",
+          "capacites": [
+            "1bac.ps-plan.c2",
+            "1bac.ps-plan.c6"
+          ],
+          "difficulty": "hard",
+          "question": "Le plan est muni d'un repère orthonormé. On donne $A(-1;3)$, $B(3;5)$ et $(\\Delta) : 3x-y-4=0$. Quel est le cercle qui passe par $A$ et $B$ et dont le centre est sur $(\\Delta)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Le cercle de centre $\\Omega(2;2)$ et de rayon $\\sqrt{10}$"
+            },
+            {
+              "id": "b",
+              "text": "Le cercle de centre $\\Omega(1;4)$ et de rayon $\\sqrt5$"
+            },
+            {
+              "id": "c",
+              "text": "Le cercle de centre $\\Omega(2;2)$ et de rayon $10$"
+            },
+            {
+              "id": "d",
+              "text": "Le cercle de centre $\\Omega(3;0)$ et de rayon $5$"
+            },
+            {
+              "id": "e",
+              "text": "Le cercle de centre $\\Omega(1;-1)$ et de rayon $2\\sqrt5$"
+            },
+            {
+              "id": "f",
+              "text": "Le cercle de centre $\\Omega(0;6)$ et de rayon $\\sqrt{10}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le centre est à égale distance de $A$ et de $B$ : sur quelle droite est-il ?",
+          "correction": [
+            "On a : $\\Omega A=\\Omega B$, alors $\\Omega$ est sur la médiatrice de $[AB]$.",
+            "Le milieu de $[AB]$ est $I(1;4)$ et $\\overrightarrow{AB}(4;2)$, alors la médiatrice a pour équation $2(x-1)+(y-4)=0$, c'est-à-dire $2x+y-6=0$.",
+            "$\\Omega(x;y)$ est sur la médiatrice et sur $(\\Delta)$ : $y=6-2x$ et $3x-(6-2x)-4=0$",
+            "$\\iff5x=10\\iff x=2$, alors $y=2$.",
+            "On a : $\\Omega A=\\sqrt{(-1-2)^{2}+(3-2)^{2}}=\\sqrt{10}$.",
+            "Donc : $\\boxed{\\Omega(2;2)\\ \\text{ et }\\ R=\\sqrt{10}}$"
+          ],
+          "misconceptions": {
+            "b": "C'est le cercle de diamètre $[AB]$ : son centre n'est pas sur $(\\Delta)$, car $3-4-4\\neq0$.",
+            "c": "$10$ est $\\Omega A^{2}$ : le rayon est $\\sqrt{10}$.",
+            "d": "Ce cercle passe par $A$ et $B$, mais son centre n'est pas sur $(\\Delta)$ : $9-0-4\\neq0$.",
+            "e": "Le centre est sur $(\\Delta)$ et $\\Omega A=2\\sqrt5$, mais $\\Omega B=2\\sqrt{10}$ : ce cercle ne passe pas par $B$.",
+            "f": "Ce cercle passe par $A$ et $B$, mais son centre n'est pas sur $(\\Delta)$ : $0-6-4\\neq0$."
+          },
+          "verify": "3*2-2-4 == 0 and (2+1)**2+(2-3)**2 == 10 and (2-3)**2+(2-5)**2 == 10",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ps3-2",
+      "number": 2,
+      "title": "L'équation $x^{2}+y^{2}+ax+by+c=0$",
+      "exercises": [
+        {
+          "id": "ps3-2-q1",
+          "capacites": [
+            "1bac.ps-plan.c4"
+          ],
+          "difficulty": "easy",
+          "question": "Le plan est muni d'un repère orthonormé. L'ensemble des points $M(x;y)$ tels que $x^{2}+y^{2}-8x+2y+8=0$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "le cercle de centre $\\Omega(4;-1)$ et de rayon $3$"
+            },
+            {
+              "id": "b",
+              "text": "le cercle de centre $\\Omega(-4;1)$ et de rayon $3$"
+            },
+            {
+              "id": "c",
+              "text": "le cercle de centre $\\Omega(4;-1)$ et de rayon $9$"
+            },
+            {
+              "id": "d",
+              "text": "le cercle de centre $\\Omega(8;-2)$ et de rayon $3$"
+            },
+            {
+              "id": "e",
+              "text": "le cercle de centre $\\Omega(4;-1)$ et de rayon $5$"
+            },
+            {
+              "id": "f",
+              "text": "le cercle de centre $\\Omega(4;-1)$ et de rayon $\\sqrt{17}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $x^{2}-8x=(x-4)^{2}-16$ et $y^{2}+2y=(y+1)^{2}-1$.",
+          "correction": [
+            "On a : $x^{2}+y^{2}-8x+2y+8=0$",
+            "$\\iff(x-4)^{2}-16+(y+1)^{2}-1+8=0$",
+            "$\\iff(x-4)^{2}+(y+1)^{2}=9$",
+            "Donc : $\\boxed{\\text{cercle de centre }\\Omega(4;-1)\\text{ et de rayon }3}$"
+          ],
+          "misconceptions": {
+            "b": "Erreur de signe : $x^{2}-8x=(x-4)^{2}-16$, donc l'abscisse du centre est $4$.",
+            "c": "$9$ est $R^{2}$ : le rayon est $3$.",
+            "d": "Il faut diviser par $2$ : le centre est $\\left(-\\dfrac{a}{2};-\\dfrac{b}{2}\\right)$.",
+            "e": "Erreur de signe sur la constante : $R^{2}=16+1-8=9$, et non $16+1+8$.",
+            "f": "Tu as oublié la constante $8$ : $R^{2}=16+1-8$."
+          },
+          "verify": "expand((x-4)**2+(y+1)**2-9) == expand(x**2+y**2-8*x+2*y+8)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "ps3-2-q2",
+          "capacites": [
+            "1bac.ps-plan.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Le plan est muni d'un repère orthonormé. L'ensemble des points $M(x;y)$ tels que $x^{2}+y^{2}-6x+10y+34=0$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "le point $\\Omega(3;-5)$ seulement"
+            },
+            {
+              "id": "b",
+              "text": "l'ensemble vide"
+            },
+            {
+              "id": "c",
+              "text": "le cercle de centre $\\Omega(3;-5)$ et de rayon $\\sqrt{34}$"
+            },
+            {
+              "id": "d",
+              "text": "le point $\\Omega(-3;5)$ seulement"
+            },
+            {
+              "id": "e",
+              "text": "le cercle de centre $\\Omega(3;-5)$ et de rayon $2\\sqrt{17}$"
+            },
+            {
+              "id": "f",
+              "text": "une droite passant par $\\Omega(3;-5)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Mets sous la forme canonique, puis regarde le second membre.",
+          "correction": [
+            "On a : $x^{2}+y^{2}-6x+10y+34=0$",
+            "$\\iff(x-3)^{2}-9+(y+5)^{2}-25+34=0$",
+            "$\\iff(x-3)^{2}+(y+5)^{2}=0$",
+            "$\\iff x=3\\text{ et }y=-5$",
+            "Donc : $\\boxed{\\text{l'ensemble est }\\{\\Omega(3;-5)\\}}$"
+          ],
+          "misconceptions": {
+            "b": "On trouve $(x-3)^{2}+(y+5)^{2}=0$ : cette égalité est vraie pour un point.",
+            "c": "Tu as oublié la constante $+34$ : $9+25-34=0$.",
+            "d": "Erreur de signe : $x^{2}-6x=(x-3)^{2}-9$ et $y^{2}+10y=(y+5)^{2}-25$.",
+            "e": "Erreur de signe : $9+25-34=0$, et non $9+25+34=68$.",
+            "f": "Une somme de deux carrés est nulle seulement si les deux carrés sont nuls : on obtient un seul point."
+          },
+          "verify": "expand((x-3)**2+(y+5)**2) == expand(x**2+y**2-6*x+10*y+34)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "ps3-2-q3",
+          "capacites": [
+            "1bac.ps-plan.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Le plan est muni d'un repère orthonormé. L'ensemble des points $M(x;y)$ tels que $2x^{2}+2y^{2}+4x-12y+2=0$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "le cercle de centre $\\Omega(-1;3)$ et de rayon $3$"
+            },
+            {
+              "id": "b",
+              "text": "le cercle de centre $\\Omega(-2;6)$ et de rayon $\\sqrt{38}$"
+            },
+            {
+              "id": "c",
+              "text": "le cercle de centre $\\Omega(-1;3)$ et de rayon $2\\sqrt2$"
+            },
+            {
+              "id": "d",
+              "text": "le cercle de centre $\\Omega(1;-3)$ et de rayon $3$"
+            },
+            {
+              "id": "e",
+              "text": "le cercle de centre $\\Omega(-1;3)$ et de rayon $9$"
+            },
+            {
+              "id": "f",
+              "text": "le cercle de centre $\\Omega(-1;3)$ et de rayon $\\sqrt{11}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Commence par diviser toute l'équation par $2$.",
+          "correction": [
+            "On divise par $2$ : $x^{2}+y^{2}+2x-6y+1=0$",
+            "$\\iff(x+1)^{2}-1+(y-3)^{2}-9+1=0$",
+            "$\\iff(x+1)^{2}+(y-3)^{2}=9$",
+            "Donc : $\\boxed{\\text{cercle de centre }\\Omega(-1;3)\\text{ et de rayon }3}$"
+          ],
+          "misconceptions": {
+            "b": "Il faut d'abord diviser toute l'équation par $2$ : les coefficients de $x^{2}$ et $y^{2}$ doivent être égaux à $1$.",
+            "c": "Tu as oublié de diviser la constante $2$ par $2$ : $R^{2}=1+9-1$.",
+            "d": "Erreur de signe sur les coordonnées du centre.",
+            "e": "$9$ est $R^{2}$ : le rayon est $3$.",
+            "f": "Erreur de signe sur la constante : $R^{2}=1+9-1$, et non $1+9+1$."
+          },
+          "verify": "expand(2*((x+1)**2+(y-3)**2-9)) == expand(2*x**2+2*y**2+4*x-12*y+2)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "ps3-2-q4",
+          "capacites": [
+            "1bac.ps-plan.c4",
+            "1bac.ps-plan.c6"
+          ],
+          "difficulty": "hard",
+          "question": "Le plan est muni d'un repère orthonormé. Soient $m\\in\\mathbb{R}$ et $(\\Gamma_m)$ l'ensemble des points $M(x;y)$ tels que $x^{2}+y^{2}-2mx+4y+5m=0$. Pour quelles valeurs de $m$ l'ensemble $(\\Gamma_m)$ est-il un cercle tangent à l'axe des abscisses ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m\\in\\{0;5\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$m\\in\\{1;4\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$m=\\dfrac45$"
+            },
+            {
+              "id": "d",
+              "text": "$m\\in\\;]-\\infty;1[\\;\\cup\\;]4;+\\infty[$"
+            },
+            {
+              "id": "e",
+              "text": "$m=5$"
+            },
+            {
+              "id": "f",
+              "text": "$m\\in\\{-5;0\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Trouve le centre et $R^{2}$ en fonction de $m$. La distance du centre à l'axe des abscisses est $|y_\\Omega|$.",
+          "correction": [
+            "$M\\in(\\Gamma_m)\\iff(x-m)^{2}+(y+2)^{2}=m^{2}-5m+4$.",
+            "$(\\Gamma_m)$ est un cercle $\\iff m^{2}-5m+4>0\\iff m<1\\text{ ou }m>4$.",
+            "Son centre est $\\Omega(m;-2)$ : sa distance à l'axe des abscisses est $2$.",
+            "$(\\Gamma_m)$ est tangent à cet axe $\\iff R=2\\iff m^{2}-5m+4=4$",
+            "$\\iff m(m-5)=0\\iff m=0\\text{ ou }m=5$",
+            "Or : $0<1$ et $5>4$, alors les deux valeurs conviennent.",
+            "Donc : $\\boxed{m\\in\\{0;5\\}}$"
+          ],
+          "misconceptions": {
+            "b": "Pour ces valeurs $R^{2}=0$ : l'ensemble est un point, pas un cercle.",
+            "c": "C'est la condition pour être tangent à l'axe des ordonnées : $R=|m|$.",
+            "d": "C'est la condition pour que $(\\Gamma_m)$ soit un cercle ; il faut encore qu'il soit tangent à l'axe des abscisses.",
+            "e": "$m^{2}-5m=0$ a deux solutions : pour $m=0$, on a $x^{2}+(y+2)^{2}=4$, qui convient.",
+            "f": "Erreur de signe : $m^{2}-5m=m(m-5)$."
+          },
+          "verify": "solve(x**2-5*x+4-4, x) == [0, 5]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "ps3-2-m1",
+          "capacites": [
+            "1bac.ps-plan.c4",
+            "1bac.ps-plan.c6"
+          ],
+          "title": "Méthode : cercle passant par trois points",
+          "statement": "Le plan est muni d'un repère orthonormé. On donne $A(5;5)$, $B(-3;5)$ et $E(1;-3)$. 1) Montrer que $A$, $B$ et $E$ ne sont pas alignés. 2) Déterminer une équation du cercle passant par ces trois points, puis son centre et son rayon.",
+          "method": [
+            "On vérifie d'abord que le déterminant n'est pas nul : le cercle existe.",
+            "On cherche $a$, $b$, $c$ dans $x^{2}+y^{2}+ax+by+c=0$ : chaque point donne une équation.",
+            "On met l'équation sous la forme canonique pour lire le centre et le rayon."
+          ],
+          "correction": [
+            "1) On a : $\\overrightarrow{AB}(-8;0)$ et $\\overrightarrow{AE}(-4;-8)$, alors $\\det\\left(\\overrightarrow{AB};\\overrightarrow{AE}\\right)=64\\neq0$.",
+            "Donc : $A$, $B$ et $E$ ne sont pas alignés.",
+            "2) On cherche $a$, $b$, $c$ tels que $x^{2}+y^{2}+ax+by+c=0$ :",
+            "$A$ : $50+5a+5b+c=0$",
+            "$B$ : $34-3a+5b+c=0$",
+            "$E$ : $10+a-3b+c=0$",
+            "On soustrait les deux premières : $16+8a=0$, alors $a=-2$.",
+            "Alors : $40+5b+c=0$ et $8-3b+c=0$. On soustrait : $32+8b=0$, alors $b=-4$ et $c=-20$.",
+            "Alors : $x^{2}+y^{2}-2x-4y-20=0$, c'est-à-dire $(x-1)^{2}+(y-2)^{2}=25$.",
+            "Donc : $\\boxed{\\text{cercle de centre }(1;2)\\text{ et de rayon }5}$"
+          ],
+          "verify": "25+25-10-20-20 == 0 and 9+25+6-20-20 == 0 and 1+9-2+12-20 == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ps3-3",
+      "number": 3,
+      "title": "Représentation paramétrique",
+      "exercises": [
+        {
+          "id": "ps3-3-q1",
+          "capacites": [
+            "1bac.ps-plan.c5"
+          ],
+          "difficulty": "easy",
+          "question": "Le plan est muni d'un repère orthonormé. Une représentation paramétrique du cercle de centre $\\Omega(2;-4)$ et de rayon $3$, avec $\\theta\\in\\mathbb{R}$, est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x=2+3\\cos\\theta$ et $y=-4+3\\sin\\theta$"
+            },
+            {
+              "id": "b",
+              "text": "$x=-2+3\\cos\\theta$ et $y=4+3\\sin\\theta$"
+            },
+            {
+              "id": "c",
+              "text": "$x=2+9\\cos\\theta$ et $y=-4+9\\sin\\theta$"
+            },
+            {
+              "id": "d",
+              "text": "$x=3+2\\cos\\theta$ et $y=3-4\\sin\\theta$"
+            },
+            {
+              "id": "e",
+              "text": "$x=2+3\\cos\\theta$ et $y=-4+3\\cos\\theta$"
+            },
+            {
+              "id": "f",
+              "text": "$x=2+\\cos\\theta$ et $y=-4+\\sin\\theta$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$x=a+R\\cos\\theta$ et $y=b+R\\sin\\theta$.",
+          "correction": [
+            "On a : $a=2$, $b=-4$ et $R=3$.",
+            "Donc : $\\boxed{x=2+3\\cos\\theta\\ \\text{ et }\\ y=-4+3\\sin\\theta}$ avec $\\theta\\in\\mathbb{R}$."
+          ],
+          "misconceptions": {
+            "b": "Erreur de signe : ici on écrit $x=a+R\\cos\\theta$, avec les coordonnées du centre.",
+            "c": "On utilise le rayon $R=3$, et non $R^{2}$.",
+            "d": "Tu as échangé le rayon et les coordonnées du centre.",
+            "e": "Il faut $\\cos\\theta$ pour $x$ et $\\sin\\theta$ pour $y$ : sinon tous les points sont sur une droite.",
+            "f": "Tu as oublié le rayon : c'est un cercle de rayon $1$."
+          },
+          "verify": "simplify((3*cos(x))**2+(3*sin(x))**2) == 9",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "ps3-3-q2",
+          "capacites": [
+            "1bac.ps-plan.c5"
+          ],
+          "difficulty": "medium",
+          "question": "Le plan est muni d'un repère orthonormé. Le cercle de représentation paramétrique $x=-1+\\sqrt5\\cos t$ et $y=2+\\sqrt5\\sin t$ ($t\\in\\mathbb{R}$) a pour équation :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x^{2}+y^{2}+2x-4y=0$"
+            },
+            {
+              "id": "b",
+              "text": "$x^{2}+y^{2}-2x+4y=0$"
+            },
+            {
+              "id": "c",
+              "text": "$x^{2}+y^{2}+2x-4y+5=0$"
+            },
+            {
+              "id": "d",
+              "text": "$x^{2}+y^{2}+2x-4y-20=0$"
+            },
+            {
+              "id": "e",
+              "text": "$x^{2}+y^{2}-5=0$"
+            },
+            {
+              "id": "f",
+              "text": "$x^{2}+y^{2}+2x-4y+5-\\sqrt5=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $x+1=\\sqrt5\\cos t$ et $y-2=\\sqrt5\\sin t$, puis additionne les carrés.",
+          "correction": [
+            "On a : $x+1=\\sqrt5\\cos t$ et $y-2=\\sqrt5\\sin t$.",
+            "Alors : $(x+1)^{2}+(y-2)^{2}=5(\\cos^{2}t+\\sin^{2}t)=5$.",
+            "Alors : $x^{2}+2x+1+y^{2}-4y+4=5$.",
+            "Donc : $\\boxed{x^{2}+y^{2}+2x-4y=0}$"
+          ],
+          "misconceptions": {
+            "b": "Erreur de signe : le centre est $(-1;2)$, donc $(x+1)^{2}+(y-2)^{2}=5$.",
+            "c": "Tu as oublié de soustraire $R^{2}=5$ : $1+4-5=0$.",
+            "d": "$R=\\sqrt5$, donc $R^{2}=5$ et non $25$.",
+            "e": "Ce cercle a le bon rayon, mais son centre est l'origine.",
+            "f": "Le second membre est $R^{2}=5$, et non $R=\\sqrt5$."
+          },
+          "verify": "expand((x+1)**2+(y-2)**2-5) == expand(x**2+y**2+2*x-4*y)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "ps3-3-q3",
+          "capacites": [
+            "1bac.ps-plan.c5"
+          ],
+          "difficulty": "medium",
+          "question": "Le plan est muni d'un repère orthonormé. Soit $(\\mathcal{C})$ le cercle de représentation paramétrique $x=1+2\\cos\\theta$ et $y=3+2\\sin\\theta$. Le point obtenu pour $\\theta=\\dfrac{2\\pi}{3}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\left(0;3+\\sqrt3\\right)$"
+            },
+            {
+              "id": "b",
+              "text": "$\\left(2;3+\\sqrt3\\right)$"
+            },
+            {
+              "id": "c",
+              "text": "$\\left(0;3-\\sqrt3\\right)$"
+            },
+            {
+              "id": "d",
+              "text": "$\\left(1-\\sqrt3;4\\right)$"
+            },
+            {
+              "id": "e",
+              "text": "$\\left(-1;\\sqrt3\\right)$"
+            },
+            {
+              "id": "f",
+              "text": "$\\left(\\dfrac12;3+\\dfrac{\\sqrt3}{2}\\right)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\dfrac{2\\pi}{3}=\\pi-\\dfrac{\\pi}{3}$ : attention au signe du cosinus.",
+          "correction": [
+            "On a : $\\cos\\dfrac{2\\pi}{3}=-\\dfrac12$ et $\\sin\\dfrac{2\\pi}{3}=\\dfrac{\\sqrt3}{2}$.",
+            "Alors : $x=1+2\\times\\left(-\\dfrac12\\right)=0$ et $y=3+2\\times\\dfrac{\\sqrt3}{2}=3+\\sqrt3$.",
+            "Donc : $\\boxed{\\left(0;3+\\sqrt3\\right)}$"
+          ],
+          "misconceptions": {
+            "b": "$\\cos\\dfrac{2\\pi}{3}=-\\dfrac12$ : tu as oublié le signe moins.",
+            "c": "$\\sin\\dfrac{2\\pi}{3}=+\\dfrac{\\sqrt3}{2}$ : le sinus est positif.",
+            "d": "Tu as échangé : $\\cos\\dfrac{2\\pi}{3}=-\\dfrac12$ et $\\sin\\dfrac{2\\pi}{3}=\\dfrac{\\sqrt3}{2}$.",
+            "e": "Tu as oublié d'ajouter les coordonnées du centre $(1;3)$.",
+            "f": "Tu as oublié de multiplier par le rayon $2$."
+          },
+          "verify": "1+2*cos(2*pi/3) == 0 and 3+2*sin(2*pi/3) == 3+sqrt(3)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "ps3-3-q4",
+          "capacites": [
+            "1bac.ps-plan.c5",
+            "1bac.ps-plan.c6"
+          ],
+          "difficulty": "hard",
+          "question": "Le plan est muni d'un repère orthonormé. L'ensemble des points $M(x;y)$ tels que $x=2-3\\sin t$ et $y=1+3\\cos t$, avec $t\\in[0;\\pi]$, est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "le demi-cercle de centre $(2;1)$ et de rayon $3$ formé des points d'abscisse $x\\leq2$"
+            },
+            {
+              "id": "b",
+              "text": "le cercle entier de centre $(2;1)$ et de rayon $3$"
+            },
+            {
+              "id": "c",
+              "text": "le demi-cercle de centre $(2;1)$ et de rayon $3$ formé des points d'abscisse $x\\geq2$"
+            },
+            {
+              "id": "d",
+              "text": "le demi-cercle de centre $(2;1)$ et de rayon $3$ formé des points d'ordonnée $y\\geq1$"
+            },
+            {
+              "id": "e",
+              "text": "le demi-cercle de centre $(2;1)$ et de rayon $3$ formé des points d'ordonnée $y\\leq1$"
+            },
+            {
+              "id": "f",
+              "text": "le cercle entier de centre $(2;1)$ et de rayon $9$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Élimine $t$ pour trouver le cercle, puis étudie le signe de $\\sin t$ sur $[0;\\pi]$.",
+          "correction": [
+            "On a : $(x-2)^{2}+(y-1)^{2}=9\\sin^{2}t+9\\cos^{2}t=9$, alors $M$ est sur le cercle de centre $(2;1)$ et de rayon $3$.",
+            "Pour $t\\in[0;\\pi]$ : $\\sin t\\geq0$, alors $x=2-3\\sin t\\leq2$.",
+            "Réciproquement : soit $M(x;y)$ un point de ce cercle avec $x\\leq2$. On a : $-1\\leq\\dfrac{y-1}{3}\\leq1$, alors il existe $t\\in[0;\\pi]$ tel que $\\cos t=\\dfrac{y-1}{3}$.",
+            "Alors : $(x-2)^{2}=9-9\\cos^{2}t=9\\sin^{2}t$. Or : $x-2\\leq0$ et $\\sin t\\geq0$, alors $x-2=-3\\sin t$.",
+            "Donc : c'est le demi-cercle de centre $(2;1)$ et de rayon $3$ avec $\\boxed{x\\leq2}$."
+          ],
+          "misconceptions": {
+            "b": "$t$ décrit seulement $[0;\\pi]$ : on n'obtient pas tout le cercle.",
+            "c": "Sur $[0;\\pi]$, $\\sin t\\geq0$, donc $x=2-3\\sin t\\leq2$.",
+            "d": "C'est ce qu'on obtient avec $x=2+3\\cos t$ et $y=1+3\\sin t$ ; ici $\\cos t$ change de signe sur $[0;\\pi]$.",
+            "e": "$y=1+3\\cos t$ prend toutes les valeurs de $[-2;4]$ : c'est l'abscisse qui est limitée.",
+            "f": "Le rayon est $3$, et $t$ décrit seulement $[0;\\pi]$."
+          },
+          "verify": "simplify((-3*sin(x))**2+(3*cos(x))**2) == 9 and 2-3*sin(pi/2) == -1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "ps3-3-m1",
+          "capacites": [
+            "1bac.ps-plan.c4",
+            "1bac.ps-plan.c5"
+          ],
+          "title": "Méthode : passer d'une forme à l'autre",
+          "statement": "Le plan est muni d'un repère orthonormé. 1) Donner une représentation paramétrique du cercle $(\\mathcal{C}) : x^{2}+y^{2}+6x-2y+1=0$. 2) Déterminer une équation cartésienne du cercle $(\\mathcal{C}')$ : $x=4+\\sqrt2\\cos t$ et $y=\\sqrt2\\sin t$ ($t\\in\\mathbb{R}$).",
+          "method": [
+            "De l'équation vers le paramètre : on met sous la forme canonique, on lit le centre et le rayon, puis on écrit $x=a+R\\cos\\theta$ et $y=b+R\\sin\\theta$.",
+            "Du paramètre vers l'équation : on isole $R\\cos t$ et $R\\sin t$, puis on utilise $\\cos^{2}t+\\sin^{2}t=1$."
+          ],
+          "correction": [
+            "1) On a : $x^{2}+y^{2}+6x-2y+1=0$",
+            "$\\iff(x+3)^{2}-9+(y-1)^{2}-1+1=0$",
+            "$\\iff(x+3)^{2}+(y-1)^{2}=9$",
+            "Alors : le centre est $(-3;1)$ et le rayon est $3$.",
+            "Donc : $\\boxed{x=-3+3\\cos\\theta\\ \\text{ et }\\ y=1+3\\sin\\theta}$ avec $\\theta\\in\\mathbb{R}$.",
+            "2) On a : $x-4=\\sqrt2\\cos t$ et $y=\\sqrt2\\sin t$.",
+            "Alors : $(x-4)^{2}+y^{2}=2(\\cos^{2}t+\\sin^{2}t)=2$.",
+            "Donc : $\\boxed{(\\mathcal{C}') : (x-4)^{2}+y^{2}=2}$"
+          ],
+          "verify": "expand((x+3)**2+(y-1)**2-9) == expand(x**2+y**2+6*x-2*y+1)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

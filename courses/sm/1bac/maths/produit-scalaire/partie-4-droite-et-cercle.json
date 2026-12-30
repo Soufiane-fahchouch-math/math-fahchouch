@@ -1,0 +1,790 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-4-droite-et-cercle",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "produit-scalaire",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 4,
+  "title": "Droite et cercle, tangentes, problèmes",
+  "summary": "Tu sais étudier la position d'une droite et d'un cercle, trouver les tangentes, résoudre des inéquations avec un cercle et traiter des problèmes de distance.",
+  "capacites": [
+    "1bac.ps-plan.c1",
+    "1bac.ps-plan.c2",
+    "1bac.ps-plan.c4",
+    "1bac.ps-plan.c6"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "ps4-1",
+      "number": 1,
+      "title": "Position d'une droite et d'un cercle",
+      "exercises": [
+        {
+          "id": "ps4-1-q1",
+          "capacites": [
+            "1bac.ps-plan.c2",
+            "1bac.ps-plan.c6"
+          ],
+          "difficulty": "easy",
+          "question": "Le plan est muni d'un repère orthonormé. On donne $(\\mathcal{C}) : (x-1)^{2}+(y+2)^{2}=4$ et $(D) : 3x+4y-10=0$. Alors $(D)$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "extérieure à $(\\mathcal{C})$, car $d=3$ et $R=2$"
+            },
+            {
+              "id": "b",
+              "text": "sécante à $(\\mathcal{C})$, car $d=3$ et $R=4$"
+            },
+            {
+              "id": "c",
+              "text": "sécante à $(\\mathcal{C})$, car $d=\\dfrac15$ et $R=2$"
+            },
+            {
+              "id": "d",
+              "text": "tangente à $(\\mathcal{C})$, car $d=2$ et $R=2$"
+            },
+            {
+              "id": "e",
+              "text": "extérieure à $(\\mathcal{C})$, car $d=15$ et $R=2$"
+            },
+            {
+              "id": "f",
+              "text": "sécante à $(\\mathcal{C})$, car $d=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule la distance $d$ du centre à la droite et compare-la au rayon.",
+          "correction": [
+            "On a : $\\Omega(1;-2)$ et $R=2$.",
+            "On a : $d=\\dfrac{|3\\times1+4\\times(-2)-10|}{\\sqrt{9+16}}=\\dfrac{15}{5}=3$.",
+            "Or : $3>2$.",
+            "Donc : $\\boxed{(D)\\text{ est extérieure à }(\\mathcal{C})}$"
+          ],
+          "misconceptions": {
+            "b": "$4$ est $R^{2}$ : le rayon est $2$.",
+            "c": "Erreur de signe : le centre est $(1;-2)$, donc $4y_\\Omega=-8$.",
+            "d": "$d=\\dfrac{|3-8-10|}{5}=3$, et non $2$.",
+            "e": "La distance est fausse : tu as oublié de diviser par $\\sqrt{3^{2}+4^{2}}=5$.",
+            "f": "Le centre $(1;-2)$ n'est pas sur $(D)$ : $3-8-10\\neq0$."
+          },
+          "verify": "Rational(Abs(3-8-10),5) == 3",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "ps4-1-q2",
+          "capacites": [
+            "1bac.ps-plan.c2",
+            "1bac.ps-plan.c6"
+          ],
+          "difficulty": "medium",
+          "question": "Le plan est muni d'un repère orthonormé. Le cercle de centre $\\Omega(2;1)$ et de rayon $5$ coupe la droite $(D) : 3x-4y+13=0$ en deux points $E$ et $F$. La longueur $EF$ est égale à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$8$"
+            },
+            {
+              "id": "b",
+              "text": "$4$"
+            },
+            {
+              "id": "c",
+              "text": "$3$"
+            },
+            {
+              "id": "d",
+              "text": "$2\\sqrt{34}$"
+            },
+            {
+              "id": "e",
+              "text": "$16$"
+            },
+            {
+              "id": "f",
+              "text": "$10$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Soit $H$ le projeté orthogonal de $\\Omega$ sur $(D)$ : le triangle $\\Omega HE$ est rectangle en $H$.",
+          "correction": [
+            "On a : $\\Omega H=d(\\Omega;(D))=\\dfrac{|6-4+13|}{5}=3$.",
+            "Alors : $HE=\\sqrt{R^{2}-\\Omega H^{2}}=\\sqrt{25-9}=4$ $\\{$Pythagore$\\}$.",
+            "Or : $H$ est le milieu de $[EF]$.",
+            "Donc : $\\boxed{EF=8}$"
+          ],
+          "misconceptions": {
+            "b": "$4$ est la moitié : le projeté orthogonal de $\\Omega$ est le milieu de $[EF]$.",
+            "c": "C'est la distance de $\\Omega$ à $(D)$.",
+            "d": "Erreur de signe : dans le triangle rectangle, $HE^{2}=R^{2}-d^{2}$, et non $R^{2}+d^{2}$.",
+            "e": "Tu as oublié la racine carrée : $HE=\\sqrt{25-9}=4$.",
+            "f": "C'est le diamètre : $EF=10$ seulement si $(D)$ passe par $\\Omega$."
+          },
+          "verify": "Rational(6-4+13,5) == 3 and 2*sqrt(25-9) == 8",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "ps4-1-q3",
+          "capacites": [
+            "1bac.ps-plan.c6"
+          ],
+          "difficulty": "medium",
+          "question": "Le plan est muni d'un repère orthonormé. Les points d'intersection du cercle $(\\mathcal{C}) : x^{2}+y^{2}=25$ et de la droite $(D) : y=x+1$ sont :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(3;4)$ et $(-4;-3)$"
+            },
+            {
+              "id": "b",
+              "text": "$(3;4)$ seulement"
+            },
+            {
+              "id": "c",
+              "text": "$(-3;4)$ et $(4;-3)$"
+            },
+            {
+              "id": "d",
+              "text": "$(-3;-2)$ et $(4;5)$"
+            },
+            {
+              "id": "e",
+              "text": "$(3;4)$ et $(-4;3)$"
+            },
+            {
+              "id": "f",
+              "text": "Il n'y a aucun point d'intersection"
+            }
+          ],
+          "answer": "a",
+          "hint": "Remplace $y$ par $x+1$ dans l'équation du cercle.",
+          "correction": [
+            "On remplace $y$ par $x+1$ : $x^{2}+(x+1)^{2}=25$",
+            "$\\iff2x^{2}+2x-24=0$",
+            "$\\iff x^{2}+x-12=0$",
+            "$\\iff x=3\\text{ ou }x=-4$",
+            "Pour $x=3$ : $y=4$. Pour $x=-4$ : $y=-3$.",
+            "Donc : $\\boxed{(\\mathcal{C})\\cap(D)=\\{(3;4);(-4;-3)\\}}$"
+          ],
+          "misconceptions": {
+            "b": "L'équation $x^{2}+x-12=0$ a deux solutions : $3$ et $-4$.",
+            "c": "Ces points sont sur le cercle, mais pas sur $(D)$ : $-3+1\\neq4$.",
+            "d": "Erreur de signe sur les racines : ces points sont sur $(D)$, mais pas sur le cercle.",
+            "e": "Pour $x=-4$, on a $y=-4+1=-3$.",
+            "f": "La distance du centre à $(D)$ est $\\dfrac{1}{\\sqrt2}$, plus petite que $5$ : il y a deux points."
+          },
+          "verify": "solve(x**2+(x+1)**2-25, x) == [-4, 3]",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "ps4-1-q4",
+          "capacites": [
+            "1bac.ps-plan.c2",
+            "1bac.ps-plan.c6"
+          ],
+          "difficulty": "hard",
+          "question": "Le plan est muni d'un repère orthonormé. Soient $(\\mathcal{C}) : (x-2)^{2}+(y-1)^{2}=4$ et, pour $m\\in\\mathbb{R}$, la droite $(D_m) : y=mx+1$. Pour quelles valeurs de $m$ la droite $(D_m)$ coupe-t-elle $(\\mathcal{C})$ en deux points $E$ et $F$ tels que $EF=2$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m\\in\\left\\{-\\sqrt3;\\sqrt3\\right\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$m=\\sqrt3$"
+            },
+            {
+              "id": "c",
+              "text": "$m\\in\\left\\{-\\dfrac{\\sqrt3}{3};\\dfrac{\\sqrt3}{3}\\right\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$m=0$"
+            },
+            {
+              "id": "e",
+              "text": "$m\\in\\{-1;1\\}$"
+            },
+            {
+              "id": "f",
+              "text": "Aucune valeur de $m$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Traduis $EF=2$ par une condition sur la distance du centre à $(D_m)$.",
+          "correction": [
+            "On a : $\\Omega(2;1)$, $R=2$ et $(D_m) : mx-y+1=0$.",
+            "Alors : $d=\\dfrac{|2m-1+1|}{\\sqrt{m^{2}+1}}=\\dfrac{|2m|}{\\sqrt{m^{2}+1}}$.",
+            "$EF=2\\iff2\\sqrt{R^{2}-d^{2}}=2$",
+            "$\\iff4-d^{2}=1\\iff d^{2}=3$",
+            "$\\iff\\dfrac{4m^{2}}{m^{2}+1}=3$",
+            "$\\iff4m^{2}=3m^{2}+3\\iff m^{2}=3$",
+            "Donc : $\\boxed{m\\in\\left\\{-\\sqrt3;\\sqrt3\\right\\}}$"
+          ],
+          "misconceptions": {
+            "b": "$m^{2}=3$ a deux solutions : $m=-\\sqrt3$ convient aussi, par symétrie.",
+            "c": "Pour ces valeurs $d=1$ et $EF=2\\sqrt3$ : tu as confondu la distance et la demi-corde.",
+            "d": "Pour $m=0$ la droite passe par le centre : $EF=4$, le diamètre.",
+            "e": "Pour ces valeurs $d=\\sqrt2$ et $EF=2\\sqrt{4-2}=2\\sqrt2$.",
+            "f": "Il faut $d=\\sqrt3$, qui est plus petit que $R=2$ : c'est possible."
+          },
+          "verify": "solve(4*x**2-3*(x**2+1), x) == [-sqrt(3), sqrt(3)]",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ps4-2",
+      "number": 2,
+      "title": "Tangentes à un cercle",
+      "exercises": [
+        {
+          "id": "ps4-2-q1",
+          "capacites": [
+            "1bac.ps-plan.c1",
+            "1bac.ps-plan.c6"
+          ],
+          "difficulty": "easy",
+          "question": "Le plan est muni d'un repère orthonormé. Une équation de la tangente au cercle $x^{2}+y^{2}=25$ au point $A(4;3)$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$4x+3y-25=0$"
+            },
+            {
+              "id": "b",
+              "text": "$3x-4y=0$"
+            },
+            {
+              "id": "c",
+              "text": "$4x+3y=0$"
+            },
+            {
+              "id": "d",
+              "text": "$4x+3y+25=0$"
+            },
+            {
+              "id": "e",
+              "text": "$4x-3y-7=0$"
+            },
+            {
+              "id": "f",
+              "text": "$3x+4y-24=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "La tangente en $A$ passe par $A$ et $\\overrightarrow{OA}$ lui est normal.",
+          "correction": [
+            "On a : $16+9=25$, alors $A$ est sur le cercle. Son centre est $O$.",
+            "$M\\in(T)\\iff\\overrightarrow{OA}\\cdot\\overrightarrow{AM}=0$",
+            "$\\iff4(x-4)+3(y-3)=0$",
+            "Donc : $\\boxed{4x+3y-25=0}$"
+          ],
+          "misconceptions": {
+            "b": "C'est la droite $(OA)$, qui passe par le centre : la tangente lui est perpendiculaire.",
+            "c": "Cette droite est perpendiculaire à $(OA)$, mais elle passe par $O$ et non par $A$.",
+            "d": "Erreur de signe : en $A$, $4\\times4+3\\times3=25$, donc $c=-25$.",
+            "e": "Cette droite passe par $A$, mais $(4;-3)$ n'est pas colinéaire à $\\overrightarrow{OA}(4;3)$.",
+            "f": "Cette droite passe par $A$, mais son vecteur normal est $(3;4)$ au lieu de $(4;3)$."
+          },
+          "verify": "expand(4*(x-4)+3*(y-3)) == 4*x+3*y-25",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "ps4-2-q2",
+          "capacites": [
+            "1bac.ps-plan.c4",
+            "1bac.ps-plan.c6"
+          ],
+          "difficulty": "medium",
+          "question": "Le plan est muni d'un repère orthonormé. Une équation de la tangente au cercle $(\\mathcal{C}) : x^{2}+y^{2}-2x+4y-8=0$ au point $A(3;1)$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2x+3y-9=0$"
+            },
+            {
+              "id": "b",
+              "text": "$3x-2y-7=0$"
+            },
+            {
+              "id": "c",
+              "text": "$2x+3y+4=0$"
+            },
+            {
+              "id": "d",
+              "text": "$3x+y-10=0$"
+            },
+            {
+              "id": "e",
+              "text": "$4x-y-11=0$"
+            },
+            {
+              "id": "f",
+              "text": "$2x-3y-3=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Trouve d'abord le centre $\\Omega$, puis utilise $\\overrightarrow{\\Omega A}$ comme vecteur normal.",
+          "correction": [
+            "On a : $9+1-6+4-8=0$, alors $A\\in(\\mathcal{C})$.",
+            "$(\\mathcal{C}) : (x-1)^{2}+(y+2)^{2}=13$, alors $\\Omega(1;-2)$ et $\\overrightarrow{\\Omega A}(2;3)$.",
+            "$M\\in(T)\\iff2(x-3)+3(y-1)=0$",
+            "Donc : $\\boxed{2x+3y-9=0}$"
+          ],
+          "misconceptions": {
+            "b": "C'est la droite $(\\Omega A)$ : la tangente lui est perpendiculaire.",
+            "c": "Cette droite a le bon vecteur normal, mais elle passe par le centre $\\Omega(1;-2)$.",
+            "d": "Tu as pris $\\overrightarrow{OA}$ comme vecteur normal, mais le centre du cercle n'est pas l'origine.",
+            "e": "Erreur de signe sur le centre : c'est $\\Omega(1;-2)$, et non $(-1;2)$.",
+            "f": "Cette droite passe par $A$, mais le vecteur normal doit être $\\overrightarrow{\\Omega A}(2;3)$."
+          },
+          "verify": "9+1-6+4-8 == 0 and expand(2*(x-3)+3*(y-1)) == 2*x+3*y-9",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "ps4-2-q3",
+          "capacites": [
+            "1bac.ps-plan.c1",
+            "1bac.ps-plan.c2",
+            "1bac.ps-plan.c6"
+          ],
+          "difficulty": "medium",
+          "question": "Le plan est muni d'un repère orthonormé. Soit $(\\mathcal{C})$ le cercle de centre $\\Omega(-1;1)$ et de rayon $\\sqrt5$. Les tangentes à $(\\mathcal{C})$ parallèles à la droite $(D) : 2x-y=0$ ont pour équations :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2x-y+8=0$ et $2x-y-2=0$"
+            },
+            {
+              "id": "b",
+              "text": "$2x-y-8=0$ et $2x-y+2=0$"
+            },
+            {
+              "id": "c",
+              "text": "$2x-y+8=0$ seulement"
+            },
+            {
+              "id": "d",
+              "text": "$2x-y+5=0$ et $2x-y-5=0$"
+            },
+            {
+              "id": "e",
+              "text": "$x+2y+4=0$ et $x+2y-6=0$"
+            },
+            {
+              "id": "f",
+              "text": "$2x-y+3+\\sqrt5=0$ et $2x-y+3-\\sqrt5=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Une droite parallèle à $(D)$ s'écrit $2x-y+c=0$. Écris que sa distance à $\\Omega$ est $\\sqrt5$.",
+          "correction": [
+            "Une droite parallèle à $(D)$ a pour équation $(T_c) : 2x-y+c=0$.",
+            "$(T_c)$ est tangente à $(\\mathcal{C})\\iff\\dfrac{|-2-1+c|}{\\sqrt5}=\\sqrt5$",
+            "$\\iff|c-3|=5$",
+            "$\\iff c=8\\text{ ou }c=-2$",
+            "Donc : $\\boxed{2x-y+8=0\\ \\text{ et }\\ 2x-y-2=0}$"
+          ],
+          "misconceptions": {
+            "b": "Erreur de signe : la condition est $|c-3|=5$, et non $|c+3|=5$.",
+            "c": "$|c-3|=5$ donne deux valeurs : $c=8$ et $c=-2$.",
+            "d": "Ce sont les tangentes quand le centre est l'origine : ici le centre est $(-1;1)$.",
+            "e": "Ces droites sont tangentes à $(\\mathcal{C})$, mais elles sont perpendiculaires à $(D)$.",
+            "f": "Tu as oublié de diviser par $\\sqrt5$ dans la distance : $|c-3|=\\sqrt5\\times\\sqrt5=5$."
+          },
+          "verify": "solve((x-3)**2-25, x) == [-2, 8]",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "ps4-2-q4",
+          "capacites": [
+            "1bac.ps-plan.c2",
+            "1bac.ps-plan.c6"
+          ],
+          "difficulty": "hard",
+          "question": "Le plan est muni d'un repère orthonormé. Soit $(\\mathcal{C})$ le cercle de centre $\\Omega(1;2)$ et de rayon $2$. Les tangentes à $(\\mathcal{C})$ passant par $A(3;-4)$ ont pour équations :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x=3$ et $4x+3y=0$"
+            },
+            {
+              "id": "b",
+              "text": "$4x+3y=0$ seulement"
+            },
+            {
+              "id": "c",
+              "text": "$x=3$ seulement"
+            },
+            {
+              "id": "d",
+              "text": "$x=3$ et $4x-3y-24=0$"
+            },
+            {
+              "id": "e",
+              "text": "$y=-4$ et $4x+3y=0$"
+            },
+            {
+              "id": "f",
+              "text": "$x=3$ et $3x-4y-25=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Étudie séparément la droite verticale passant par $A$ et les droites de pente $m$.",
+          "correction": [
+            "On a : $\\Omega A=\\sqrt{4+36}>2$, alors $A$ est à l'extérieur de $(\\mathcal{C})$ : il y a deux tangentes.",
+            "Droite verticale $x=3$ : sa distance à $\\Omega$ est $|3-1|=2=R$, alors elle est tangente.",
+            "Droites de pente $m$ : $y+4=m(x-3)$, c'est-à-dire $mx-y-3m-4=0$.",
+            "Elle est tangente $\\iff\\dfrac{|m-2-3m-4|}{\\sqrt{m^{2}+1}}=2$",
+            "$\\iff(m+3)^{2}=m^{2}+1$",
+            "$\\iff6m=-8\\iff m=-\\dfrac43$",
+            "Alors : $y+4=-\\dfrac43(x-3)$, c'est-à-dire $4x+3y=0$.",
+            "Donc : $\\boxed{x=3\\ \\text{ et }\\ 4x+3y=0}$"
+          ],
+          "misconceptions": {
+            "b": "Avec $y=mx+p$ on oublie la droite verticale $x=3$ : sa distance à $\\Omega$ est aussi $2$. Un point extérieur donne deux tangentes.",
+            "c": "Un point extérieur donne toujours deux tangentes : il faut aussi étudier les droites non verticales.",
+            "d": "La seconde passe par $A$, mais sa distance à $\\Omega$ est $\\dfrac{26}{5}\\neq2$ : erreur de signe sur la pente.",
+            "e": "La distance de $\\Omega$ à la droite $y=-4$ est $6$, et non $2$.",
+            "f": "La seconde est perpendiculaire à la bonne tangente : sa distance à $\\Omega$ est $6$."
+          },
+          "verify": "Rational(4*1+3*2,5) == 2 and 4*3+3*(-4) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "ps4-2-m1",
+          "capacites": [
+            "1bac.ps-plan.c1",
+            "1bac.ps-plan.c2",
+            "1bac.ps-plan.c6"
+          ],
+          "title": "Méthode : tangentes de direction donnée et points de contact",
+          "statement": "Le plan est muni d'un repère orthonormé. Soit $(\\mathcal{C}) : x^{2}+y^{2}-6x+4=0$. 1) Déterminer le centre $\\Omega$ et le rayon de $(\\mathcal{C})$. 2) Déterminer les tangentes à $(\\mathcal{C})$ perpendiculaires à la droite $(\\Delta) : x-2y=0$. 3) Déterminer les points de contact.",
+          "method": [
+            "On écrit la forme générale des droites cherchées, avec une constante $c$ inconnue.",
+            "Tangente $\\iff d(\\Omega;(T))=R$.",
+            "Le point de contact $H$ est le projeté orthogonal de $\\Omega$ : $\\overrightarrow{\\Omega H}=t\\vec{n}$."
+          ],
+          "correction": [
+            "1) On a : $(\\mathcal{C}) : (x-3)^{2}+y^{2}=5$.",
+            "Donc : $\\boxed{\\Omega(3;0)\\ \\text{ et }\\ R=\\sqrt5}$",
+            "2) Une droite perpendiculaire à $(\\Delta)$ a pour équation $(T_c) : 2x+y+c=0$ $\\{2\\times1+1\\times(-2)=0\\}$.",
+            "$(T_c)$ est tangente $\\iff\\dfrac{|6+c|}{\\sqrt5}=\\sqrt5\\iff|6+c|=5$",
+            "$\\iff c=-1\\text{ ou }c=-11$",
+            "Donc : $\\boxed{2x+y-1=0\\ \\text{ et }\\ 2x+y-11=0}$",
+            "3) On a : $\\overrightarrow{\\Omega H}=t\\vec{n}$ avec $\\vec{n}(2;1)$, alors $H(3+2t;t)$.",
+            "Pour $c=-1$ : $2(3+2t)+t-1=0\\iff t=-1$, alors $H_1(1;-1)$.",
+            "Pour $c=-11$ : $2(3+2t)+t-11=0\\iff t=1$, alors $H_2(5;1)$.",
+            "Donc : $\\boxed{H_1(1;-1)\\ \\text{ et }\\ H_2(5;1)}$"
+          ],
+          "verify": "(1-3)**2+1 == 5 and (5-3)**2+1 == 5 and 2*1-1-1 == 0 and 2*5+1-11 == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ps4-3",
+      "number": 3,
+      "title": "Inéquations et problèmes",
+      "exercises": [
+        {
+          "id": "ps4-3-q1",
+          "capacites": [
+            "1bac.ps-plan.c6"
+          ],
+          "difficulty": "easy",
+          "question": "Le plan est muni d'un repère orthonormé. Soit $(\\mathcal{C})$ le cercle d'équation $f(x;y)=0$ avec $f(x;y)=x^{2}+y^{2}-4x+6y-3$. Le point $A(1;1)$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "à l'extérieur de $(\\mathcal{C})$, car $f(1;1)=1$"
+            },
+            {
+              "id": "b",
+              "text": "à l'intérieur de $(\\mathcal{C})$, car $f(1;1)=1$ est plus petit que le rayon $4$"
+            },
+            {
+              "id": "c",
+              "text": "à l'intérieur de $(\\mathcal{C})$, car $f(1;1)=-11$"
+            },
+            {
+              "id": "d",
+              "text": "sur $(\\mathcal{C})$, car $f(1;1)=0$"
+            },
+            {
+              "id": "e",
+              "text": "à l'extérieur de $(\\mathcal{C})$, car $f(1;1)=4$"
+            },
+            {
+              "id": "f",
+              "text": "à l'intérieur de $(\\mathcal{C})$, car $f(1;1)$ est positif"
+            }
+          ],
+          "answer": "a",
+          "hint": "$f(x;y)=\\Omega M^{2}-R^{2}$ : que veut dire son signe ?",
+          "correction": [
+            "On a : $f(1;1)=1+1-4+6-3=1$.",
+            "Or : $f(x;y)=\\Omega M^{2}-R^{2}$, alors $\\Omega A^{2}>R^{2}$.",
+            "Donc : $\\boxed{A\\text{ est à l'extérieur de }(\\mathcal{C})}$"
+          ],
+          "misconceptions": {
+            "b": "On compare $f(1;1)$ à $0$, pas au rayon : $f(x;y)=\\Omega M^{2}-R^{2}$.",
+            "c": "Erreur de signe : le terme est $+6y$, donc $+6$.",
+            "d": "$f(1;1)=1+1-4+6-3=1$, qui n'est pas nul.",
+            "e": "Tu as oublié la constante $-3$ : $f(1;1)=1$.",
+            "f": "C'est l'inverse : à l'intérieur, $\\Omega M<R$ et $f(x;y)$ est négatif."
+          },
+          "verify": "1+1-4+6-3 == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "ps4-3-q2",
+          "capacites": [
+            "1bac.ps-plan.c4",
+            "1bac.ps-plan.c6"
+          ],
+          "difficulty": "medium",
+          "question": "Le plan est muni d'un repère orthonormé. Quel couple $(x;y)$ est solution du système formé des deux inéquations $x^{2}+y^{2}-2x-4y-4<0$ et $2x-y+1<0$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(-1;2)$"
+            },
+            {
+              "id": "b",
+              "text": "$(2;1)$"
+            },
+            {
+              "id": "c",
+              "text": "$(1;5)$"
+            },
+            {
+              "id": "d",
+              "text": "$(0;1)$"
+            },
+            {
+              "id": "e",
+              "text": "$(-3;2)$"
+            },
+            {
+              "id": "f",
+              "text": "$(4;4)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "La première inéquation donne l'intérieur d'un cercle : trouve son centre et son rayon.",
+          "correction": [
+            "On a : $x^{2}+y^{2}-2x-4y-4<0$",
+            "$\\iff(x-1)^{2}+(y-2)^{2}<9$",
+            "Alors : la première inéquation donne l'intérieur du cercle de centre $\\Omega(1;2)$ et de rayon $3$.",
+            "Pour $(-1;2)$ : $(-2)^{2}+0^{2}=4<9$.",
+            "Pour $(-1;2)$ : $2\\times(-1)-2+1=-3<0$.",
+            "Donc : $\\boxed{(-1;2)\\text{ est solution}}$"
+          ],
+          "misconceptions": {
+            "b": "Ce point est dans le disque, mais $2\\times2-1+1=4>0$.",
+            "c": "Ce point est SUR le cercle : l'inégalité est stricte, donc le bord est exclu.",
+            "d": "Ce point est dans le disque, mais $0-1+1=0$ : il est sur la droite, et le bord est exclu.",
+            "e": "$2\\times(-3)-2+1<0$, mais $\\Omega M=4>3$ : ce point est à l'extérieur du cercle.",
+            "f": "Ce point est à l'extérieur du cercle, et $2\\times4-4+1=5>0$."
+          },
+          "verify": "1+4+2-8-4 == -5 and -2-2+1 == -3",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "ps4-3-q3",
+          "capacites": [
+            "1bac.ps-plan.c4",
+            "1bac.ps-plan.c6"
+          ],
+          "difficulty": "medium",
+          "question": "Le plan est muni d'un repère orthonormé. On donne $A(0;5)$. L'ensemble des points $M(x;y)$ tels que $MO=\\sqrt2\\,MA$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "le cercle de centre $(0;10)$ et de rayon $5\\sqrt2$"
+            },
+            {
+              "id": "b",
+              "text": "le cercle de centre $(0;10)$ et de rayon $50$"
+            },
+            {
+              "id": "c",
+              "text": "le cercle de centre $(0;-10)$ et de rayon $5\\sqrt2$"
+            },
+            {
+              "id": "d",
+              "text": "la médiatrice de $[OA]$"
+            },
+            {
+              "id": "e",
+              "text": "le cercle de centre $(0;10)$ et de rayon $5\\sqrt6$"
+            },
+            {
+              "id": "f",
+              "text": "le cercle de centre $A$ et de rayon $5\\sqrt2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Élève au carré, puis écris l'égalité avec $x$ et $y$.",
+          "correction": [
+            "Soit $M(x;y)$ un point du plan.",
+            "$MO=\\sqrt2\\,MA\\iff MO^{2}=2MA^{2}$ $\\{$distances positives$\\}$",
+            "$\\iff x^{2}+y^{2}=2x^{2}+2(y-5)^{2}$",
+            "$\\iff x^{2}+y^{2}-20y+50=0$",
+            "$\\iff x^{2}+(y-10)^{2}=50$",
+            "Donc : $\\boxed{\\text{cercle de centre }(0;10)\\text{ et de rayon }5\\sqrt2}$"
+          ],
+          "misconceptions": {
+            "b": "$50$ est $R^{2}$ : le rayon est $5\\sqrt2$.",
+            "c": "Erreur de signe : $y^{2}-20y=(y-10)^{2}-100$.",
+            "d": "C'est l'ensemble des points tels que $MO=MA$.",
+            "e": "Erreur de signe : $R^{2}=100-50$, et non $100+50$.",
+            "f": "La distance $MA$ n'est pas constante : elle dépend de $MO$."
+          },
+          "verify": "expand(2*x**2+2*(y-5)**2-x**2-y**2) == expand(x**2+(y-10)**2-50)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "ps4-3-q4",
+          "capacites": [
+            "1bac.ps-plan.c2",
+            "1bac.ps-plan.c4",
+            "1bac.ps-plan.c6"
+          ],
+          "difficulty": "hard",
+          "question": "Le plan est muni d'un repère orthonormé. Soit $(\\mathcal{C}) : x^{2}+y^{2}-6x-8y+21=0$. Lorsque $M(x;y)$ décrit $(\\mathcal{C})$, la plus grande valeur de $x^{2}+y^{2}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$49$"
+            },
+            {
+              "id": "b",
+              "text": "$7$"
+            },
+            {
+              "id": "c",
+              "text": "$9$"
+            },
+            {
+              "id": "d",
+              "text": "$25$"
+            },
+            {
+              "id": "e",
+              "text": "$29$"
+            },
+            {
+              "id": "f",
+              "text": "$81$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$x^{2}+y^{2}=OM^{2}$. Quelle est la plus grande distance de $O$ à un point du cercle ?",
+          "correction": [
+            "On a : $(\\mathcal{C}) : (x-3)^{2}+(y-4)^{2}=4$, alors $\\Omega(3;4)$ et $R=2$.",
+            "On a : $x^{2}+y^{2}=OM^{2}$ et $O\\Omega=\\sqrt{9+16}=5$.",
+            "Pour tout $M\\in(\\mathcal{C})$ : $OM\\leq O\\Omega+\\Omega M=5+2=7$ $\\{$inégalité triangulaire$\\}$.",
+            "L'égalité a lieu pour le point $M$ tel que $\\overrightarrow{\\Omega M}=\\dfrac25\\overrightarrow{O\\Omega}$ $\\{\\Omega M=2\\}$.",
+            "Donc : $\\boxed{\\text{la plus grande valeur est }7^{2}=49}$"
+          ],
+          "misconceptions": {
+            "b": "C'est la plus grande valeur de $OM$ : $x^{2}+y^{2}=OM^{2}$.",
+            "c": "C'est la plus petite valeur : $(5-2)^{2}$.",
+            "d": "C'est $O\\Omega^{2}$, et $\\Omega$ n'est pas sur $(\\mathcal{C})$.",
+            "e": "On n'additionne pas les carrés $O\\Omega^{2}+R^{2}$ : on élève au carré la somme $O\\Omega+R$.",
+            "f": "Tu as pris $R=4$ : $R^{2}=9+16-21=4$, donc $R=2$."
+          },
+          "verify": "(sqrt(9+16)+sqrt(9+16-21))**2 == 49",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "ps4-3-m1",
+          "capacites": [
+            "1bac.ps-plan.c2",
+            "1bac.ps-plan.c6"
+          ],
+          "title": "Méthode : plus courte distance d'un cercle à une droite",
+          "statement": "Le plan est muni d'un repère orthonormé. Soient $(\\mathcal{C})$ le cercle de centre $\\Omega(2;-1)$ et de rayon $2$ et $(D) : 3x-4y+15=0$. 1) Montrer que $(D)$ ne coupe pas $(\\mathcal{C})$. 2) Calculer la plus petite distance entre un point de $(\\mathcal{C})$ et la droite $(D)$. 3) Déterminer le point $K$ de $(\\mathcal{C})$ où elle est atteinte.",
+          "method": [
+            "On calcule $d=d(\\Omega;(D))$ et on compare à $R$.",
+            "Si $d>R$, la plus petite distance est $d-R$.",
+            "Elle est atteinte au point du cercle situé sur le segment $[\\Omega H]$, où $H$ est le projeté orthogonal de $\\Omega$ sur $(D)$."
+          ],
+          "correction": [
+            "1) On a : $d(\\Omega;(D))=\\dfrac{|6+4+15|}{5}=5$. Or : $5>2$.",
+            "Donc : $(D)$ ne coupe pas $(\\mathcal{C})$.",
+            "2) Soient $M\\in(\\mathcal{C})$ et $N\\in(D)$. On a : $\\Omega N\\leq\\Omega M+MN$ et $\\Omega N\\geq5$.",
+            "Alors : $MN\\geq5-2=3$.",
+            "L'égalité a lieu pour $N=H$ et $M=K$, le point de $[\\Omega H]$ tel que $\\Omega K=2$.",
+            "Donc : $\\boxed{\\text{la plus petite distance est }3}$",
+            "3) On a : $\\overrightarrow{\\Omega H}=t\\vec{n}$ avec $\\vec{n}(3;-4)$, alors $H(2+3t;-1-4t)$.",
+            "$H\\in(D)\\iff25+25t=0\\iff t=-1$, alors $\\overrightarrow{\\Omega H}(-3;4)$.",
+            "Alors : $\\overrightarrow{\\Omega K}=\\dfrac25\\overrightarrow{\\Omega H}$ $\\{\\Omega H=5\\text{ et }\\Omega K=2\\}$, c'est-à-dire $\\overrightarrow{\\Omega K}\\left(-\\dfrac65;\\dfrac85\\right)$.",
+            "Donc : $\\boxed{K\\left(\\dfrac45;\\dfrac35\\right)}$"
+          ],
+          "verify": "(Rational(4,5)-2)**2+(Rational(3,5)+1)**2 == 4 and (3*Rational(4,5)-4*Rational(3,5)+15)/5 == 3",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

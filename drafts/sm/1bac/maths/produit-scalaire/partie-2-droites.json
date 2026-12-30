@@ -1,0 +1,774 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-2-droites",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "produit-scalaire",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 2,
+  "title": "La droite avec le produit scalaire",
+  "summary": "Tu sais utiliser un vecteur normal, écrire l'équation d'une droite, reconnaître des droites parallèles ou perpendiculaires et calculer la distance d'un point à une droite.",
+  "capacites": [
+    "1bac.ps-plan.c1",
+    "1bac.ps-plan.c2",
+    "1bac.ps-plan.c6"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "ps2-1",
+      "number": 1,
+      "title": "Vecteur normal et équation d'une droite",
+      "exercises": [
+        {
+          "id": "ps2-1-q1",
+          "capacites": [
+            "1bac.ps-plan.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Le plan est muni d'un repère orthonormé. Un vecteur normal à la droite $(D) : 3x-5y+2=0$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\vec{n}(3;-5)$"
+            },
+            {
+              "id": "b",
+              "text": "$\\vec{n}(5;3)$"
+            },
+            {
+              "id": "c",
+              "text": "$\\vec{n}(3;5)$"
+            },
+            {
+              "id": "d",
+              "text": "$\\vec{n}(-5;2)$"
+            },
+            {
+              "id": "e",
+              "text": "$\\vec{n}(3;2)$"
+            },
+            {
+              "id": "f",
+              "text": "$\\vec{n}(-5;3)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Si $(D) : ax+by+c=0$, alors $\\vec{n}(a;b)$ est normal à $(D)$.",
+          "correction": [
+            "On a : $(D) : ax+by+c=0$ avec $a=3$ et $b=-5$.",
+            "Donc : $\\boxed{\\vec{n}(3;-5)\\text{ est normal à }(D)}$"
+          ],
+          "misconceptions": {
+            "b": "C'est un vecteur directeur de $(D)$, pas un vecteur normal.",
+            "c": "Tu as perdu le signe : le coefficient de $y$ est $-5$.",
+            "d": "Les coordonnées sont les coefficients de $x$ et de $y$ ; $2$ est la constante.",
+            "e": "La constante $2$ n'intervient pas dans le vecteur normal.",
+            "f": "Tu as échangé les deux coefficients."
+          },
+          "verify": "3*5+(-5)*3 == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "ps2-1-q2",
+          "capacites": [
+            "1bac.ps-plan.c1",
+            "1bac.ps-plan.c6"
+          ],
+          "difficulty": "medium",
+          "question": "Le plan est muni d'un repère orthonormé. La droite passant par $A(2;-5)$ et de vecteur normal $\\vec{n}(4;3)$ a pour équation :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$4x+3y+7=0$"
+            },
+            {
+              "id": "b",
+              "text": "$4x+3y-7=0$"
+            },
+            {
+              "id": "c",
+              "text": "$3x-4y-26=0$"
+            },
+            {
+              "id": "d",
+              "text": "$4x+3y=0$"
+            },
+            {
+              "id": "e",
+              "text": "$4x-3y-23=0$"
+            },
+            {
+              "id": "f",
+              "text": "$2x-5y+7=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $\\vec{n}\\cdot\\overrightarrow{AM}=0$ avec $M(x;y)$.",
+          "correction": [
+            "Soit $M(x;y)$ un point du plan.",
+            "$M\\in(D)\\iff\\vec{n}\\cdot\\overrightarrow{AM}=0$",
+            "$\\iff4(x-2)+3(y+5)=0$",
+            "$\\iff4x+3y+7=0$",
+            "Donc : $\\boxed{(D) : 4x+3y+7=0}$"
+          ],
+          "misconceptions": {
+            "b": "Erreur de signe : $4\\times2+3\\times(-5)=-7$, donc $c=+7$.",
+            "c": "Cette droite passe par $A$, mais $\\vec{n}$ est son vecteur directeur, pas son vecteur normal.",
+            "d": "Cette droite a le bon vecteur normal, mais elle passe par l'origine et non par $A$.",
+            "e": "Cette droite passe par $A$, mais son vecteur normal est $(4;-3)$.",
+            "f": "Tu as échangé le point et le vecteur : $(2;-5)$ sont les coordonnées de $A$."
+          },
+          "verify": "expand(4*(x-2)+3*(y+5)) == 4*x+3*y+7",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "ps2-1-q3",
+          "capacites": [
+            "1bac.ps-plan.c1",
+            "1bac.ps-plan.c6"
+          ],
+          "difficulty": "medium",
+          "question": "Le plan est muni d'un repère orthonormé. On donne $A(-3;2)$ et $B(1;4)$. Une équation de la médiatrice de $[AB]$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2x+y-1=0$"
+            },
+            {
+              "id": "b",
+              "text": "$x-2y+7=0$"
+            },
+            {
+              "id": "c",
+              "text": "$2x+y+4=0$"
+            },
+            {
+              "id": "d",
+              "text": "$2x+y-6=0$"
+            },
+            {
+              "id": "e",
+              "text": "$2x-y+5=0$"
+            },
+            {
+              "id": "f",
+              "text": "$2x+y+1=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "La médiatrice passe par le milieu de $[AB]$ et $\\overrightarrow{AB}$ lui est normal.",
+          "correction": [
+            "On a : $I(-1;3)$ est le milieu de $[AB]$ et $\\overrightarrow{AB}(4;2)$, alors $\\vec{n}(2;1)$ est normal à la médiatrice.",
+            "Soit $M(x;y)$ un point de la médiatrice.",
+            "$\\vec{n}\\cdot\\overrightarrow{IM}=0\\iff2(x+1)+(y-3)=0$",
+            "$\\iff2x+y-1=0$",
+            "Donc : $\\boxed{2x+y-1=0}$"
+          ],
+          "misconceptions": {
+            "b": "C'est la droite $(AB)$ : ici $\\overrightarrow{AB}$ doit être un vecteur normal, pas un vecteur directeur.",
+            "c": "Cette droite est perpendiculaire à $(AB)$, mais elle passe par $A$ et non par le milieu.",
+            "d": "Cette droite est perpendiculaire à $(AB)$, mais elle passe par $B$ et non par le milieu.",
+            "e": "Cette droite passe par le milieu, mais son vecteur normal $(2;-1)$ n'est pas colinéaire à $\\overrightarrow{AB}$.",
+            "f": "Erreur de signe : au milieu $I(-1;3)$, $2x+y=1$, donc $c=-1$."
+          },
+          "verify": "expand(2*(x+1)+(y-3)) == 2*x+y-1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "ps2-1-q4",
+          "capacites": [
+            "1bac.ps-plan.c2",
+            "1bac.ps-plan.c6"
+          ],
+          "difficulty": "hard",
+          "question": "Le plan est muni d'un repère orthonormé. On donne $A(4;3)$, $B(6;2)$ et la droite $(D) : x+2y-5=0$. Lorsque $M$ décrit la droite $(D)$, la plus petite valeur de $AM+MB$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$5$"
+            },
+            {
+              "id": "b",
+              "text": "$\\sqrt5$"
+            },
+            {
+              "id": "c",
+              "text": "$2\\sqrt5$"
+            },
+            {
+              "id": "d",
+              "text": "$\\sqrt5+\\sqrt{10}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\sqrt{10}$"
+            },
+            {
+              "id": "f",
+              "text": "$25$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Remplace $A$ par son symétrique $A'$ par rapport à $(D)$ : que devient $AM$ ?",
+          "correction": [
+            "On pose : $f(x;y)=x+2y-5$. On a : $f(4;3)=5$ et $f(6;2)=5$, alors $A$ et $B$ sont du même côté de $(D)$.",
+            "Soit $H$ le projeté orthogonal de $A$ sur $(D)$. On a : $\\overrightarrow{AH}=t\\vec{n}$ avec $\\vec{n}(1;2)$, alors $H(4+t;3+2t)$.",
+            "$H\\in(D)\\iff5+5t=0\\iff t=-1$, alors $H(3;1)$.",
+            "Alors : le symétrique de $A$ par rapport à $(D)$ est $A'(2;-1)$ $\\{H$ milieu de $[AA']\\}$.",
+            "Pour tout $M\\in(D)$ : $AM=A'M$, alors $AM+MB=A'M+MB\\geq A'B$.",
+            "L'égalité a lieu quand $M$ est le point commun à $[A'B]$ et $(D)$.",
+            "On a : $A'B=\\sqrt{4^{2}+3^{2}}=5$.",
+            "Donc : $\\boxed{\\text{la plus petite valeur est }5}$"
+          ],
+          "misconceptions": {
+            "b": "$AB=\\sqrt5$, mais $A$ et $B$ sont du même côté de $(D)$ : le segment $[AB]$ ne coupe pas $(D)$, donc cette valeur n'est pas atteinte.",
+            "c": "C'est la somme des distances de $A$ et de $B$ à $(D)$ : les deux projetés sont différents, un seul point $M$ ne peut pas donner les deux.",
+            "d": "C'est la valeur quand $M$ est le projeté orthogonal de $A$ : environ $5{,}4$, ce n'est pas la plus petite.",
+            "e": "Tu as construit le symétrique de $A$ du mauvais côté : le symétrique est $A'(2;-1)$.",
+            "f": "C'est $A'B^{2}$ : il faut prendre la racine carrée."
+          },
+          "verify": "sqrt((6-2)**2+(2+1)**2) == 5 and Rational(4+2,2)+2*Rational(3-1,2)-5 == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ps2-2",
+      "number": 2,
+      "title": "Parallélisme et perpendicularité",
+      "exercises": [
+        {
+          "id": "ps2-2-q1",
+          "capacites": [
+            "1bac.ps-plan.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Le plan est muni d'un repère orthonormé. Laquelle de ces droites est perpendiculaire à $(D) : 2x-3y+1=0$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3x+2y-7=0$"
+            },
+            {
+              "id": "b",
+              "text": "$4x-6y+5=0$"
+            },
+            {
+              "id": "c",
+              "text": "$2x+3y=0$"
+            },
+            {
+              "id": "d",
+              "text": "$3x-2y+1=0$"
+            },
+            {
+              "id": "e",
+              "text": "$-2x+3y+4=0$"
+            },
+            {
+              "id": "f",
+              "text": "$x+y-1=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$(D)\\perp(D')\\iff aa'+bb'=0$.",
+          "correction": [
+            "On a : $2\\times3+(-3)\\times2=0$.",
+            "Alors : les vecteurs normaux $(2;-3)$ et $(3;2)$ sont orthogonaux.",
+            "Donc : $\\boxed{3x+2y-7=0\\text{ est perpendiculaire à }(D)}$"
+          ],
+          "misconceptions": {
+            "b": "$2\\times(-6)-4\\times(-3)=0$ : cette droite est parallèle à $(D)$.",
+            "c": "$2\\times2+(-3)\\times3=-5\\neq0$ : changer un seul signe ne suffit pas.",
+            "d": "$2\\times3+(-3)\\times(-2)=12\\neq0$ : après l'échange des coefficients, il faut changer un signe.",
+            "e": "Ses coefficients sont les opposés de ceux de $(D)$ : elle est parallèle à $(D)$.",
+            "f": "$2\\times1+(-3)\\times1=-1\\neq0$."
+          },
+          "verify": "2*3+(-3)*2 == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "ps2-2-q2",
+          "capacites": [
+            "1bac.ps-plan.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Le plan est muni d'un repère orthonormé. Soit $m\\in\\mathbb{R}$. Les droites $(D_m) : mx+(m-1)y+2=0$ et $(\\Delta) : 3x-2y+1=0$ sont perpendiculaires si et seulement si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m=-2$"
+            },
+            {
+              "id": "b",
+              "text": "$m=\\dfrac35$"
+            },
+            {
+              "id": "c",
+              "text": "$m=2$"
+            },
+            {
+              "id": "d",
+              "text": "$m=1$"
+            },
+            {
+              "id": "e",
+              "text": "$m=\\dfrac25$"
+            },
+            {
+              "id": "f",
+              "text": "Aucune valeur de $m$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $aa'+bb'=0$ et développe avec soin.",
+          "correction": [
+            "$(D_m)\\perp(\\Delta)\\iff m\\times3+(m-1)\\times(-2)=0$",
+            "$\\iff3m-2m+2=0$",
+            "$\\iff m=-2$",
+            "Donc : $\\boxed{m=-2}$"
+          ],
+          "misconceptions": {
+            "b": "C'est la condition de parallélisme : $m\\times(-2)-3(m-1)=0$.",
+            "c": "Erreur de signe : $3m-2(m-1)=m+2$.",
+            "d": "Tu as mal développé : $-2(m-1)=-2m+2$, et non $-2m-1$.",
+            "e": "Tu as oublié le signe du coefficient $-2$ de $(\\Delta)$.",
+            "f": "L'équation $3m-2(m-1)=0$ est du premier degré et a une solution."
+          },
+          "verify": "solve(3*x-2*(x-1), x) == [-2]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "ps2-2-q3",
+          "capacites": [
+            "1bac.ps-plan.c1",
+            "1bac.ps-plan.c6"
+          ],
+          "difficulty": "medium",
+          "question": "Le plan est muni d'un repère orthonormé. On donne $A(1;4)$, $B(-2;1)$ et $C(4;-1)$. Une équation de la hauteur issue de $A$ dans le triangle $ABC$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3x-y+1=0$"
+            },
+            {
+              "id": "b",
+              "text": "$x+3y-13=0$"
+            },
+            {
+              "id": "c",
+              "text": "$3x-y-3=0$"
+            },
+            {
+              "id": "d",
+              "text": "$x-1=0$"
+            },
+            {
+              "id": "e",
+              "text": "$3x-y+7=0$"
+            },
+            {
+              "id": "f",
+              "text": "$3x-y-13=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "La hauteur issue de $A$ passe par $A$ et $\\overrightarrow{BC}$ lui est normal.",
+          "correction": [
+            "On a : $\\overrightarrow{BC}(6;-2)$, alors $\\vec{n}(3;-1)$ est normal à la hauteur issue de $A$.",
+            "Soit $M(x;y)$ un point de cette hauteur.",
+            "$\\vec{n}\\cdot\\overrightarrow{AM}=0\\iff3(x-1)-(y-4)=0$",
+            "$\\iff3x-y+1=0$",
+            "Donc : $\\boxed{3x-y+1=0}$"
+          ],
+          "misconceptions": {
+            "b": "Cette droite passe par $A$, mais elle est parallèle à $(BC)$ : tu as pris $\\overrightarrow{BC}$ comme vecteur directeur.",
+            "c": "C'est la médiatrice de $[BC]$ : elle passe par le milieu de $[BC]$, pas par $A$.",
+            "d": "C'est la médiane issue de $A$ : elle passe par le milieu $(1;0)$ de $[BC]$.",
+            "e": "Cette droite est perpendiculaire à $(BC)$, mais elle passe par $B$.",
+            "f": "Cette droite est perpendiculaire à $(BC)$, mais elle passe par $C$."
+          },
+          "verify": "expand(3*(x-1)-(y-4)) == 3*x-y+1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "ps2-2-q4",
+          "capacites": [
+            "1bac.ps-plan.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Le plan est muni d'un repère orthonormé. Soit $m\\in\\mathbb{R}$. On considère $(D_m) : mx+4y-m-2=0$ et $(D'_m) : x+my-m=0$. Ces deux droites sont strictement parallèles (sans point commun) si et seulement si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m=-2$"
+            },
+            {
+              "id": "b",
+              "text": "$m\\in\\{-2;2\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$m=2$"
+            },
+            {
+              "id": "d",
+              "text": "$m=0$"
+            },
+            {
+              "id": "e",
+              "text": "$m=4$"
+            },
+            {
+              "id": "f",
+              "text": "Aucune valeur de $m$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Trouve d'abord les valeurs où les droites sont parallèles, puis étudie chaque valeur séparément.",
+          "correction": [
+            "$(D_m)\\parallel(D'_m)\\iff m\\times m-1\\times4=0$",
+            "$\\iff m=2\\text{ ou }m=-2$",
+            "Pour $m=2$ : $(D_2) : 2x+4y-4=0$, c'est-à-dire $x+2y-2=0$. Or : $(D'_2) : x+2y-2=0$, alors les droites sont confondues.",
+            "Pour $m=-2$ : $(D_{-2}) : -2x+4y=0$, c'est-à-dire $x-2y=0$, et $(D'_{-2}) : x-2y+2=0$. Elles sont distinctes.",
+            "Donc : $\\boxed{m=-2}$"
+          ],
+          "misconceptions": {
+            "b": "Pour $m=2$ les équations sont $2x+4y-4=0$ et $x+2y-2=0$ : les droites sont confondues.",
+            "c": "Pour $m=2$ les deux droites sont confondues : elles ont une infinité de points communs.",
+            "d": "Pour $m=0$ on a $m+4m=0$ : les droites sont perpendiculaires.",
+            "e": "La condition est $m\\times m-1\\times4=0$, c'est-à-dire $m^{2}=4$ et non $m=4$.",
+            "f": "Pour $m=-2$ les droites sont $-2x+4y=0$ et $x-2y+2=0$ : elles sont parallèles et distinctes."
+          },
+          "verify": "solve(x**2-4, x) == [-2, 2]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "ps2-2-m1",
+          "capacites": [
+            "1bac.ps-plan.c1",
+            "1bac.ps-plan.c6"
+          ],
+          "title": "Méthode : trouver un projeté orthogonal",
+          "statement": "Le plan est muni d'un repère orthonormé. On donne $A(5;-1)$ et $(D) : x-3y+2=0$. 1) Déterminer une équation de la droite $(\\Delta)$ passant par $A$ et perpendiculaire à $(D)$. 2) Déterminer les coordonnées du projeté orthogonal $H$ de $A$ sur $(D)$.",
+          "method": [
+            "$\\vec{n}$ normal à $(D)$ est un vecteur directeur de $(\\Delta)$.",
+            "$H$ est le point commun à $(D)$ et $(\\Delta)$. On peut aussi écrire $\\overrightarrow{AH}=t\\vec{n}$ et chercher $t$.",
+            "On vérifie à la fin que $H\\in(D)$."
+          ],
+          "correction": [
+            "1) On a : $\\vec{n}(1;-3)$ est normal à $(D)$, alors $\\vec{n}$ dirige $(\\Delta)$.",
+            "Alors : $\\vec{n}'(3;1)$ est normal à $(\\Delta)$ $\\{3\\times1+1\\times(-3)=0\\}$.",
+            "$M\\in(\\Delta)\\iff3(x-5)+(y+1)=0$",
+            "$\\iff3x+y-14=0$",
+            "Donc : $\\boxed{(\\Delta) : 3x+y-14=0}$",
+            "2) On a : $\\overrightarrow{AH}=t\\vec{n}$, alors $H(5+t;-1-3t)$.",
+            "$H\\in(D)\\iff(5+t)-3(-1-3t)+2=0$",
+            "$\\iff10+10t=0\\iff t=-1$",
+            "Donc : $\\boxed{H(4;2)}$"
+          ],
+          "verify": "4-3*2+2 == 0 and 3*4+2-14 == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ps2-3",
+      "number": 3,
+      "title": "Distance d'un point à une droite",
+      "exercises": [
+        {
+          "id": "ps2-3-q1",
+          "capacites": [
+            "1bac.ps-plan.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Le plan est muni d'un repère orthonormé. La distance du point $A(2;-1)$ à la droite $(D) : 5x-12y+4=0$ est égale à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2$"
+            },
+            {
+              "id": "b",
+              "text": "$26$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{2}{13}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{26}{17}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{22}{13}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{26}{169}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$d(A;(D))=\\dfrac{|ax_A+by_A+c|}{\\sqrt{a^{2}+b^{2}}}$.",
+          "correction": [
+            "On a : $d(A;(D))=\\dfrac{|5\\times2-12\\times(-1)+4|}{\\sqrt{25+144}}$",
+            "$=\\dfrac{26}{13}$",
+            "Donc : $\\boxed{d(A;(D))=2}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as oublié de diviser par $\\sqrt{5^{2}+(-12)^{2}}=13$.",
+            "c": "Erreur de signe : $-12\\times(-1)=+12$.",
+            "d": "On divise par $\\sqrt{5^{2}+12^{2}}=13$, et non par $5+12=17$.",
+            "e": "Tu as oublié la constante $4$ au numérateur.",
+            "f": "Tu as oublié la racine carrée au dénominateur : $\\sqrt{169}=13$."
+          },
+          "verify": "Rational(10+12+4,13) == 2",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "ps2-3-q2",
+          "capacites": [
+            "1bac.ps-plan.c2",
+            "1bac.ps-plan.c6"
+          ],
+          "difficulty": "medium",
+          "question": "Le plan est muni d'un repère orthonormé. Quels sont les points de l'axe des ordonnées situés à la distance $\\sqrt5$ de la droite $(D) : 2x+y-3=0$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(0;8)$ et $(0;-2)$"
+            },
+            {
+              "id": "b",
+              "text": "$(0;8)$ seulement"
+            },
+            {
+              "id": "c",
+              "text": "$(0;-8)$ et $(0;2)$"
+            },
+            {
+              "id": "d",
+              "text": "$\\left(0;3+\\sqrt5\\right)$ et $\\left(0;3-\\sqrt5\\right)$"
+            },
+            {
+              "id": "e",
+              "text": "$(4;0)$ et $(-1;0)$"
+            },
+            {
+              "id": "f",
+              "text": "$(0;3)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Un point de l'axe des ordonnées s'écrit $M(0;y)$.",
+          "correction": [
+            "Soit $M(0;y)$. On a : $d(M;(D))=\\dfrac{|y-3|}{\\sqrt{2^{2}+1^{2}}}=\\dfrac{|y-3|}{\\sqrt5}$.",
+            "$d(M;(D))=\\sqrt5\\iff|y-3|=5$",
+            "$\\iff y=8\\text{ ou }y=-2$",
+            "Donc : $\\boxed{\\text{ce sont }(0;8)\\text{ et }(0;-2)}$"
+          ],
+          "misconceptions": {
+            "b": "$|y-3|=5$ donne deux cas : $y-3=5$ et $y-3=-5$.",
+            "c": "Erreur de signe : la distance dépend de $|y-3|$, et non de $|y+3|$.",
+            "d": "Tu as oublié de diviser par $\\sqrt5$ dans la distance : $\\dfrac{|y-3|}{\\sqrt5}=\\sqrt5$ donne $|y-3|=5$.",
+            "e": "Ces points sont sur l'axe des abscisses : sur l'axe des ordonnées, $x=0$.",
+            "f": "Ce point est sur $(D)$ : sa distance à $(D)$ est nulle."
+          },
+          "verify": "solve((x-3)**2-25, x) == [-2, 8]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "ps2-3-q3",
+          "capacites": [
+            "1bac.ps-plan.c1",
+            "1bac.ps-plan.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Le plan est muni d'un repère orthonormé. La distance entre les droites parallèles $(D) : 3x+4y-2=0$ et $(D') : 6x+8y+11=0$ est égale à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac32$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{13}{5}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{13}{10}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{7}{10}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{15}{2}$"
+            },
+            {
+              "id": "f",
+              "text": "$0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Prends un point de $(D)$, par exemple d'ordonnée $\\dfrac12$, et calcule sa distance à $(D')$.",
+          "correction": [
+            "On a : $A\\left(0;\\dfrac12\\right)\\in(D)$ $\\{4\\times\\dfrac12-2=0\\}$.",
+            "Alors : la distance entre les droites est $d(A;(D'))=\\dfrac{\\left|8\\times\\dfrac12+11\\right|}{\\sqrt{36+64}}$",
+            "$=\\dfrac{15}{10}$",
+            "Donc : $\\boxed{\\text{la distance est }\\dfrac32}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as soustrait $-2$ et $11$ sans donner les mêmes coefficients de $x$ et $y$ aux deux droites.",
+            "c": "Les constantes $-2$ et $11$ ne se comparent pas : il faut d'abord écrire $(D') : 3x+4y+\\dfrac{11}{2}=0$.",
+            "d": "Erreur de signe : $\\left|-2-\\dfrac{11}{2}\\right|=\\dfrac{15}{2}$, et non $\\dfrac72$.",
+            "e": "Tu as oublié de diviser par $\\sqrt{3^{2}+4^{2}}=5$.",
+            "f": "Les droites sont parallèles mais distinctes : la distance n'est pas nulle."
+          },
+          "verify": "Rational(4+11,10) == Rational(3,2)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "ps2-3-q4",
+          "capacites": [
+            "1bac.ps-plan.c1",
+            "1bac.ps-plan.c2",
+            "1bac.ps-plan.c6"
+          ],
+          "difficulty": "hard",
+          "question": "Le plan est muni d'un repère orthonormé. On donne $A(3;-1)$, $B(5;3)$ et $C(1;2)$. Quelles sont les droites passant par $C$ et situées à la même distance de $A$ et de $B$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2x-y=0$ et $x+3y-7=0$"
+            },
+            {
+              "id": "b",
+              "text": "$2x-y=0$ seulement"
+            },
+            {
+              "id": "c",
+              "text": "$x+3y-7=0$ seulement"
+            },
+            {
+              "id": "d",
+              "text": "$x+2y-5=0$ seulement"
+            },
+            {
+              "id": "e",
+              "text": "$2x-y=0$ et $x+2y-5=0$"
+            },
+            {
+              "id": "f",
+              "text": "$x+2y-6=0$ seulement"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $|\\ldots|=|\\ldots|$ pour une droite $a(x-1)+b(y-2)=0$ : il y a deux cas.",
+          "correction": [
+            "Une droite passant par $C$ a une équation $a(x-1)+b(y-2)=0$ avec $(a;b)\\neq(0;0)$.",
+            "Les distances sont égales $\\iff|2a-3b|=|4a+b|$ $\\{$même dénominateur$\\}$",
+            "$\\iff2a-3b=4a+b\\ \\text{ ou }\\ 2a-3b=-4a-b$",
+            "$\\iff a=-2b\\ \\text{ ou }\\ 3a=b$",
+            "Pour $a=2$ et $b=-1$ : $2x-y=0$ (parallèle à $(AB)$).",
+            "Pour $a=1$ et $b=3$ : $x+3y-7=0$ (elle passe par le milieu de $[AB]$).",
+            "Donc : $\\boxed{2x-y=0\\ \\text{ et }\\ x+3y-7=0}$"
+          ],
+          "misconceptions": {
+            "b": "C'est la parallèle à $(AB)$. Il y a aussi la droite qui passe par $C$ et par le milieu de $[AB]$ : $A$ et $B$ sont alors de part et d'autre.",
+            "c": "C'est la droite passant par le milieu de $[AB]$. Il y a aussi la parallèle à $(AB)$.",
+            "d": "C'est la perpendiculaire à $(AB)$ passant par $C$ : $A$ est à la distance $\\dfrac{4}{\\sqrt5}$ et $B$ à la distance $\\dfrac{6}{\\sqrt5}$.",
+            "e": "La seconde est perpendiculaire à $(AB)$, mais elle ne passe pas par le milieu de $[AB]$.",
+            "f": "C'est la médiatrice de $[AB]$ : elle ne passe pas par $C$, car $1+4-6\\neq0$."
+          },
+          "verify": "Abs(2*3+1) == Abs(2*5-3) and Abs(3-3-7) == Abs(5+9-7) and 1+6-7 == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "ps2-3-m1",
+          "capacites": [
+            "1bac.ps-plan.c1",
+            "1bac.ps-plan.c2",
+            "1bac.ps-plan.c6"
+          ],
+          "title": "Méthode : points à égale distance de deux droites",
+          "statement": "Le plan est muni d'un repère orthonormé. On donne $(D) : 3x+4y-2=0$ et $(D') : 4x-3y+5=0$. 1) Déterminer l'ensemble $(E)$ des points $M$ tels que $d(M;(D))=d(M;(D'))$. 2) Vérifier que les deux droites obtenues sont perpendiculaires.",
+          "method": [
+            "On écrit l'égalité des deux distances.",
+            "On utilise : $|X|=|Y|\\iff X=Y\\text{ ou }X=-Y$.",
+            "On obtient deux droites : les bissectrices des angles formés par $(D)$ et $(D')$."
+          ],
+          "correction": [
+            "1) Soit $M(x;y)$ un point du plan.",
+            "$M\\in(E)\\iff\\dfrac{|3x+4y-2|}{5}=\\dfrac{|4x-3y+5|}{5}$",
+            "$\\iff3x+4y-2=4x-3y+5$ ou $3x+4y-2=-(4x-3y+5)$",
+            "$\\iff x-7y+7=0$ ou $7x+y+3=0$",
+            "Donc : $(E)$ est la réunion des droites $\\boxed{x-7y+7=0}$ et $\\boxed{7x+y+3=0}$.",
+            "2) On a : $1\\times7+(-7)\\times1=0$.",
+            "Donc : $\\boxed{\\text{les deux droites sont perpendiculaires}}$"
+          ],
+          "verify": "expand((3*x+4*y-2)**2-(4*x-3*y+5)**2+(x-7*y+7)*(7*x+y+3)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

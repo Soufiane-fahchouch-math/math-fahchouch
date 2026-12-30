@@ -1,0 +1,772 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-1-produit-scalaire-angles-aires",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "produit-scalaire",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 1,
+  "title": "Produit scalaire, angles et aires",
+  "summary": "Tu sais calculer un produit scalaire et une norme avec les coordonnées, trouver un angle orienté et une aire, et utiliser les inégalités de Cauchy-Schwarz et triangulaire.",
+  "capacites": [
+    "1bac.ps-plan.c1",
+    "1bac.ps-plan.c2",
+    "1bac.ps-plan.c6"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "ps1-1",
+      "number": 1,
+      "title": "Produit scalaire et norme",
+      "exercises": [
+        {
+          "id": "ps1-1-q1",
+          "capacites": [
+            "1bac.ps-plan.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Le plan est muni d'un repère orthonormé. On donne $\\vec{u}(3;-2)$ et $\\vec{v}(4;5)$. Alors $\\vec{u}\\cdot\\vec{v}$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2$"
+            },
+            {
+              "id": "b",
+              "text": "$22$"
+            },
+            {
+              "id": "c",
+              "text": "$23$"
+            },
+            {
+              "id": "d",
+              "text": "$7$"
+            },
+            {
+              "id": "e",
+              "text": "$(12;-10)$"
+            },
+            {
+              "id": "f",
+              "text": "$-120$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\vec{u}\\cdot\\vec{v}=xx'+yy'$.",
+          "correction": [
+            "On a : $\\vec{u}\\cdot\\vec{v}=3\\times4+(-2)\\times5$",
+            "$=12-10$",
+            "Donc : $\\boxed{\\vec{u}\\cdot\\vec{v}=2}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as oublié le signe de $-2$ : $3\\times4+(-2)\\times5=12-10$.",
+            "c": "Tu as calculé le déterminant $3\\times5-4\\times(-2)$, pas le produit scalaire.",
+            "d": "Tu as croisé les coordonnées : $3\\times5+4\\times(-2)$. On multiplie abscisse par abscisse, ordonnée par ordonnée.",
+            "e": "Le produit scalaire est un nombre, pas un couple : il faut additionner $12$ et $-10$.",
+            "f": "Tu as multiplié $12$ et $-10$ au lieu de les additionner."
+          },
+          "verify": "3*4+(-2)*5 == 2",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "ps1-1-q2",
+          "capacites": [
+            "1bac.ps-plan.c1",
+            "1bac.ps-plan.c6"
+          ],
+          "difficulty": "medium",
+          "question": "Le plan est muni d'un repère orthonormé. Soit $m\\in\\mathbb{R}$. On donne $\\vec{u}(m;3)$ et $\\vec{v}(m-4;1)$. Les vecteurs $\\vec{u}$ et $\\vec{v}$ sont orthogonaux si et seulement si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m\\in\\{1;3\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$m\\in\\{-3;-1\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$m=6$"
+            },
+            {
+              "id": "d",
+              "text": "$m\\in\\{0;4\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$m=1$"
+            },
+            {
+              "id": "f",
+              "text": "$m\\in\\{-1;3\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $\\vec{u}\\cdot\\vec{v}=0$ et résous l'équation du second degré.",
+          "correction": [
+            "$\\vec{u}\\perp\\vec{v}\\iff\\vec{u}\\cdot\\vec{v}=0$",
+            "$\\iff m(m-4)+3\\times1=0$",
+            "$\\iff m^{2}-4m+3=0$",
+            "$\\iff(m-1)(m-3)=0$",
+            "Donc : $\\boxed{m\\in\\{1;3\\}}$"
+          ],
+          "misconceptions": {
+            "b": "Erreur de signe : $m^{2}-4m+3=(m-1)(m-3)$.",
+            "c": "Tu as écrit que le déterminant est nul : c'est la condition pour que les vecteurs soient colinéaires.",
+            "d": "Tu as oublié le produit des ordonnées $3\\times1=3$.",
+            "e": "L'équation du second degré a deux solutions : tu as oublié $m=3$.",
+            "f": "Le produit des racines de $m^{2}-4m+3$ est $3$ : les deux racines ont le même signe."
+          },
+          "verify": "solve(x*(x-4)+3, x) == [1, 3]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "ps1-1-q3",
+          "capacites": [
+            "1bac.ps-plan.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soient $\\vec{u}$ et $\\vec{v}$ deux vecteurs tels que $\\|\\vec{u}\\|=3$, $\\|\\vec{v}\\|=2$ et $\\vec{u}\\cdot\\vec{v}=-1$. Alors $\\|\\vec{u}-2\\vec{v}\\|$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\sqrt{29}$"
+            },
+            {
+              "id": "b",
+              "text": "$29$"
+            },
+            {
+              "id": "c",
+              "text": "$\\sqrt{21}$"
+            },
+            {
+              "id": "d",
+              "text": "$5$"
+            },
+            {
+              "id": "e",
+              "text": "$\\sqrt{17}$"
+            },
+            {
+              "id": "f",
+              "text": "$7$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule d'abord $\\|\\vec{u}-2\\vec{v}\\|^{2}$ en développant.",
+          "correction": [
+            "On a : $\\|\\vec{u}-2\\vec{v}\\|^{2}=\\|\\vec{u}\\|^{2}-4\\,\\vec{u}\\cdot\\vec{v}+4\\|\\vec{v}\\|^{2}$",
+            "$=9-4\\times(-1)+4\\times4$",
+            "$=29$",
+            "Or : une norme est positive.",
+            "Donc : $\\boxed{\\|\\vec{u}-2\\vec{v}\\|=\\sqrt{29}}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as trouvé $\\|\\vec{u}-2\\vec{v}\\|^{2}$ : il faut prendre la racine carrée.",
+            "c": "Erreur de signe : $-4\\,\\vec{u}\\cdot\\vec{v}=-4\\times(-1)=+4$.",
+            "d": "Tu as oublié le double produit $-4\\,\\vec{u}\\cdot\\vec{v}$ : les vecteurs ne sont pas orthogonaux.",
+            "e": "$\\|2\\vec{v}\\|^{2}=4\\|\\vec{v}\\|^{2}=16$ : tu as oublié de prendre le carré du coefficient $2$.",
+            "f": "$\\|\\vec{u}\\|+2\\|\\vec{v}\\|=7$ est seulement un maximum (inégalité triangulaire), pas la valeur exacte."
+          },
+          "verify": "9+4+16 == 29",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "ps1-1-q4",
+          "capacites": [
+            "1bac.ps-plan.c1",
+            "1bac.ps-plan.c6"
+          ],
+          "difficulty": "hard",
+          "question": "Le plan est muni d'un repère orthonormé. On donne $A(-1;2)$ et $B(5;4)$. Quelles sont les abscisses des points $M$ de l'axe des abscisses tels que le triangle $ABM$ soit rectangle ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\dfrac13$ ; $1$ ; $3$ ; $\\dfrac{19}{3}$"
+            },
+            {
+              "id": "b",
+              "text": "$1$ ; $3$"
+            },
+            {
+              "id": "c",
+              "text": "$-\\dfrac13$ ; $\\dfrac{19}{3}$"
+            },
+            {
+              "id": "d",
+              "text": "$-\\dfrac13$ ; $1$ ; $3$"
+            },
+            {
+              "id": "e",
+              "text": "$-3$ ; $-1$"
+            },
+            {
+              "id": "f",
+              "text": "$2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "L'énoncé ne dit pas où est l'angle droit : il y a trois cas à étudier.",
+          "correction": [
+            "Soit $M(x;0)$. On a : $\\overrightarrow{AB}(6;2)$, $\\overrightarrow{AM}(x+1;-2)$ et $\\overrightarrow{BM}(x-5;-4)$.",
+            "Angle droit en $M$ : $\\overrightarrow{AM}\\cdot\\overrightarrow{BM}=0\\iff(x+1)(x-5)+8=0$",
+            "$\\iff x^{2}-4x+3=0\\iff x=1\\text{ ou }x=3$",
+            "Angle droit en $A$ : $\\overrightarrow{AB}\\cdot\\overrightarrow{AM}=0\\iff6(x+1)-4=0\\iff x=-\\dfrac13$.",
+            "Angle droit en $B$ : $\\overrightarrow{AB}\\cdot\\overrightarrow{BM}=0\\iff6(x-5)-8=0\\iff x=\\dfrac{19}{3}$.",
+            "Or : la droite $(AB)$ coupe l'axe des abscisses au point d'abscisse $-7$, alors $A$, $B$, $M$ ne sont pas alignés dans ces cas.",
+            "Donc : $\\boxed{x\\in\\left\\{-\\dfrac13;1;3;\\dfrac{19}{3}\\right\\}}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as traité seulement le cas où l'angle droit est en $M$ : il peut aussi être en $A$ ou en $B$.",
+            "c": "Ce sont les cas de l'angle droit en $A$ et en $B$ : il manque l'angle droit en $M$.",
+            "d": "Il manque le cas de l'angle droit en $B$ : $\\overrightarrow{BA}\\cdot\\overrightarrow{BM}=0$ donne $x=\\dfrac{19}{3}$.",
+            "e": "Erreur de signe : en $M$ on obtient $x^{2}-4x+3=0$, et il faut aussi étudier $A$ et $B$.",
+            "f": "C'est l'abscisse du milieu de $[AB]$, pas une condition d'angle droit."
+          },
+          "verify": "solve((x+1)*(x-5)+8, x) == [1, 3] and solve(6*(x+1)-4, x) == [-Rational(1,3)] and solve(6*(x-5)-8, x) == [Rational(19,3)]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ps1-2",
+      "number": 2,
+      "title": "Angles et aires",
+      "exercises": [
+        {
+          "id": "ps1-2-q1",
+          "capacites": [
+            "1bac.ps-plan.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Le plan est muni d'un repère orthonormé. On donne $A(1;1)$, $B(4;2)$ et $C(2;5)$. L'aire du triangle $ABC$ est égale à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{11}{2}$"
+            },
+            {
+              "id": "b",
+              "text": "$11$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{13}{2}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac72$"
+            },
+            {
+              "id": "e",
+              "text": "$7$"
+            },
+            {
+              "id": "f",
+              "text": "$13$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$S=\\dfrac12\\left|\\det\\left(\\overrightarrow{AB};\\overrightarrow{AC}\\right)\\right|$.",
+          "correction": [
+            "On a : $\\overrightarrow{AB}(3;1)$ et $\\overrightarrow{AC}(1;4)$.",
+            "Alors : $\\det\\left(\\overrightarrow{AB};\\overrightarrow{AC}\\right)=3\\times4-1\\times1=11$.",
+            "Donc : $\\boxed{S=\\dfrac{11}{2}}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as oublié le facteur $\\dfrac12$ : $11$ est l'aire du parallélogramme.",
+            "c": "Erreur dans le déterminant : c'est $3\\times4-1\\times1$, avec un signe moins.",
+            "d": "Tu as utilisé le produit scalaire $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=7$ au lieu du déterminant.",
+            "e": "C'est le produit scalaire $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$, pas une aire.",
+            "f": "Il faut une soustraction dans le déterminant, puis multiplier par $\\dfrac12$."
+          },
+          "verify": "Rational(3*4-1*1,2) == Rational(11,2)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "ps1-2-q2",
+          "capacites": [
+            "1bac.ps-plan.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Le plan est muni d'un repère orthonormé direct. On donne $\\vec{u}(2;1)$ et $\\vec{v}(-1;-3)$. La mesure principale de l'angle orienté $\\widehat{(\\vec{u};\\vec{v})}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\dfrac{3\\pi}{4}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{3\\pi}{4}$"
+            },
+            {
+              "id": "c",
+              "text": "$-\\dfrac{\\pi}{4}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{\\pi}{4}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{5\\pi}{4}$"
+            },
+            {
+              "id": "f",
+              "text": "$-\\dfrac{2\\pi}{3}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule le cosinus avec le produit scalaire et le sinus avec le déterminant : il faut les deux signes.",
+          "correction": [
+            "On a : $\\vec{u}\\cdot\\vec{v}=-2-3=-5$ et $\\det(\\vec{u};\\vec{v})=2\\times(-3)-(-1)\\times1=-5$.",
+            "On a : $\\|\\vec{u}\\|\\times\\|\\vec{v}\\|=\\sqrt5\\times\\sqrt{10}=5\\sqrt2$.",
+            "Alors : $\\cos\\widehat{(\\vec{u};\\vec{v})}=-\\dfrac{\\sqrt2}{2}$ et $\\sin\\widehat{(\\vec{u};\\vec{v})}=-\\dfrac{\\sqrt2}{2}$.",
+            "Donc : $\\boxed{\\text{la mesure principale est }-\\dfrac{3\\pi}{4}}$"
+          ],
+          "misconceptions": {
+            "b": "Le cosinus est juste, mais le déterminant est $-5<0$ : le sinus est négatif.",
+            "c": "Le sinus est juste, mais le produit scalaire est $-5<0$ : le cosinus est négatif.",
+            "d": "Le cosinus et le sinus sont tous les deux négatifs.",
+            "e": "C'est bien une mesure de l'angle, mais elle n'est pas dans $]-\\pi;\\pi]$ : ce n'est pas la mesure principale.",
+            "f": "$\\cos\\left(-\\dfrac{2\\pi}{3}\\right)=-\\dfrac12$, alors qu'ici le cosinus est $-\\dfrac{\\sqrt2}{2}$."
+          },
+          "verify": "-5/(sqrt(5)*sqrt(10)) == cos(-3*pi/4) and -5/(sqrt(5)*sqrt(10)) == sin(-3*pi/4)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "ps1-2-q3",
+          "capacites": [
+            "1bac.ps-plan.c2",
+            "1bac.ps-plan.c6"
+          ],
+          "difficulty": "medium",
+          "question": "Le plan est muni d'un repère orthonormé. On donne $A(1;0)$, $B(3;4)$ et $C(m;2)$ avec $m\\in\\mathbb{R}$. L'aire du triangle $ABC$ est égale à $5$ si et seulement si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m\\in\\left\\{-\\dfrac12;\\dfrac92\\right\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$m=-\\dfrac12$"
+            },
+            {
+              "id": "c",
+              "text": "$m=\\dfrac92$"
+            },
+            {
+              "id": "d",
+              "text": "$m\\in\\left\\{\\dfrac34;\\dfrac{13}{4}\\right\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$m\\in\\left\\{-\\dfrac92;\\dfrac12\\right\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$m=2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Exprime le déterminant en fonction de $m$, puis n'oublie pas la valeur absolue.",
+          "correction": [
+            "On a : $\\overrightarrow{AB}(2;4)$ et $\\overrightarrow{AC}(m-1;2)$.",
+            "Alors : $\\det\\left(\\overrightarrow{AB};\\overrightarrow{AC}\\right)=2\\times2-4(m-1)=8-4m$.",
+            "L'aire est $5$ $\\iff\\dfrac12|8-4m|=5\\iff|8-4m|=10$",
+            "$\\iff8-4m=10\\text{ ou }8-4m=-10$",
+            "$\\iff m=-\\dfrac12\\text{ ou }m=\\dfrac92$",
+            "Donc : $\\boxed{m\\in\\left\\{-\\dfrac12;\\dfrac92\\right\\}}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as oublié la valeur absolue : $8-4m=-10$ donne aussi $m=\\dfrac92$.",
+            "c": "Tu as oublié la valeur absolue : $8-4m=10$ donne aussi $m=-\\dfrac12$.",
+            "d": "Tu as oublié le facteur $\\dfrac12$ : il faut $|8-4m|=10$ et non $5$.",
+            "e": "Erreur de signe dans la résolution : $8-4m=10$ donne $m=-\\dfrac12$.",
+            "f": "Pour $m=2$ le déterminant est nul : les trois points sont alignés et l'aire est $0$."
+          },
+          "verify": "solve((8-4*x)**2-100, x) == [-Rational(1,2), Rational(9,2)]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "ps1-2-q4",
+          "capacites": [
+            "1bac.ps-plan.c2",
+            "1bac.ps-plan.c6"
+          ],
+          "difficulty": "hard",
+          "question": "Le plan est muni d'un repère orthonormé. On donne $A(1;1)$, $B(3;2)$ et $C(m;0)$ avec $m\\in\\mathbb{R}$. Pour quelles valeurs de $m$ les points $A$, $B$, $C$ forment-ils un triangle dont l'angle $\\widehat{BAC}$ est obtus ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m\\in\\;]-\\infty;-1[\\;\\cup\\left]-1;\\dfrac32\\right[$"
+            },
+            {
+              "id": "b",
+              "text": "$m\\in\\left]-\\infty;\\dfrac32\\right[$"
+            },
+            {
+              "id": "c",
+              "text": "$m\\in\\left]\\dfrac32;+\\infty\\right[$"
+            },
+            {
+              "id": "d",
+              "text": "$m\\in\\left]-\\infty;\\dfrac32\\right]$"
+            },
+            {
+              "id": "e",
+              "text": "$m\\in\\;]-\\infty;-1[$"
+            },
+            {
+              "id": "f",
+              "text": "$m\\in\\left]-1;\\dfrac32\\right[$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le signe du cosinus est celui du produit scalaire. Il faut aussi que les trois points ne soient pas alignés.",
+          "correction": [
+            "On a : $\\overrightarrow{AB}(2;1)$ et $\\overrightarrow{AC}(m-1;-1)$.",
+            "$\\cos\\widehat{BAC}<0\\iff\\overrightarrow{AB}\\cdot\\overrightarrow{AC}<0$",
+            "$\\iff2(m-1)-1<0\\iff m<\\dfrac32$",
+            "$A$, $B$, $C$ sont alignés $\\iff\\det\\left(\\overrightarrow{AB};\\overrightarrow{AC}\\right)=0$",
+            "$\\iff-2-(m-1)=0\\iff m=-1$",
+            "Or : $-1<\\dfrac32$, alors il faut enlever la valeur $-1$ (angle plat).",
+            "Donc : $\\boxed{m\\in\\;]-\\infty;-1[\\;\\cup\\left]-1;\\dfrac32\\right[}$"
+          ],
+          "misconceptions": {
+            "b": "Pour $m=-1$ les points sont alignés : l'angle est plat et il n'y a pas de triangle.",
+            "c": "Tu as inversé : un angle obtus a un cosinus négatif, donc un produit scalaire négatif.",
+            "d": "Pour $m=\\dfrac32$ l'angle est droit, et pour $m=-1$ les points sont alignés.",
+            "e": "Tu as gardé une seule partie : pour $m=0$ par exemple, $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=-3<0$ et les points ne sont pas alignés.",
+            "f": "Tu as gardé une seule partie : pour $m=-2$, $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=-7<0$ et les points ne sont pas alignés."
+          },
+          "verify": "solve(2*(x-1)-1, x) == [Rational(3,2)] and solve(-2-(x-1), x) == [-1]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "ps1-2-m1",
+          "capacites": [
+            "1bac.ps-plan.c2"
+          ],
+          "title": "Méthode : trouver une mesure d'un angle orienté",
+          "statement": "Le plan est muni d'un repère orthonormé direct. On donne $A(1;0)$, $B(1+\\sqrt3;1)$ et $C(1-\\sqrt3;1)$. 1) Calculer $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ et $\\det\\left(\\overrightarrow{AB};\\overrightarrow{AC}\\right)$. 2) En déduire la mesure principale de $\\widehat{\\left(\\overrightarrow{AB};\\overrightarrow{AC}\\right)}$. 3) Calculer l'aire du triangle $ABC$.",
+          "method": [
+            "On calcule les coordonnées des deux vecteurs, puis leurs normes.",
+            "Cosinus : $\\dfrac{\\vec{u}\\cdot\\vec{v}}{\\|\\vec{u}\\|\\,\\|\\vec{v}\\|}$ ; sinus : $\\dfrac{\\det(\\vec{u};\\vec{v})}{\\|\\vec{u}\\|\\,\\|\\vec{v}\\|}$.",
+            "Le cosinus seul ne suffit pas : le signe du sinus donne le sens de l'angle."
+          ],
+          "correction": [
+            "1) On a : $\\overrightarrow{AB}(\\sqrt3;1)$ et $\\overrightarrow{AC}(-\\sqrt3;1)$.",
+            "Alors : $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=-3+1=-2$.",
+            "Alors : $\\det\\left(\\overrightarrow{AB};\\overrightarrow{AC}\\right)=\\sqrt3-(-\\sqrt3)=2\\sqrt3$.",
+            "2) On a : $AB=\\sqrt{3+1}=2$ et $AC=\\sqrt{3+1}=2$.",
+            "Alors : le cosinus est $\\dfrac{-2}{4}=-\\dfrac12$ et le sinus est $\\dfrac{2\\sqrt3}{4}=\\dfrac{\\sqrt3}{2}$.",
+            "Donc : $\\boxed{\\text{la mesure principale est }\\dfrac{2\\pi}{3}}$",
+            "3) On a : $S=\\dfrac12\\times2\\sqrt3$.",
+            "Donc : $\\boxed{S=\\sqrt3}$"
+          ],
+          "verify": "cos(2*pi/3) == -Rational(1,2) and sin(2*pi/3) == sqrt(3)/2",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ps1-3",
+      "number": 3,
+      "title": "Deux inégalités importantes",
+      "exercises": [
+        {
+          "id": "ps1-3-q1",
+          "capacites": [
+            "1bac.ps-plan.c6"
+          ],
+          "difficulty": "easy",
+          "question": "L'inégalité de Cauchy-Schwarz avec $\\vec{u}(2;1)$ et $\\vec{v}(x;y)$ donne, pour tous réels $x$ et $y$ :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(2x+y)^{2}\\leq5(x^{2}+y^{2})$"
+            },
+            {
+              "id": "b",
+              "text": "$(2x+y)^{2}\\leq3(x^{2}+y^{2})$"
+            },
+            {
+              "id": "c",
+              "text": "$(2x+y)^{2}\\leq\\sqrt5(x^{2}+y^{2})$"
+            },
+            {
+              "id": "d",
+              "text": "$(2x+y)^{2}\\geq5(x^{2}+y^{2})$"
+            },
+            {
+              "id": "e",
+              "text": "$(2x+y)^{2}\\leq5(x+y)^{2}$"
+            },
+            {
+              "id": "f",
+              "text": "$(2x+y)^{2}\\leq4(x^{2}+y^{2})$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$(\\vec{u}\\cdot\\vec{v})^{2}\\leq\\|\\vec{u}\\|^{2}\\times\\|\\vec{v}\\|^{2}$.",
+          "correction": [
+            "On a : $\\vec{u}\\cdot\\vec{v}=2x+y$, $\\|\\vec{u}\\|^{2}=4+1=5$ et $\\|\\vec{v}\\|^{2}=x^{2}+y^{2}$.",
+            "Or : $(\\vec{u}\\cdot\\vec{v})^{2}\\leq\\|\\vec{u}\\|^{2}\\times\\|\\vec{v}\\|^{2}$ $\\{$Cauchy-Schwarz$\\}$.",
+            "Donc : $\\boxed{(2x+y)^{2}\\leq5(x^{2}+y^{2})}$"
+          ],
+          "misconceptions": {
+            "b": "$\\|\\vec{u}\\|^{2}=2^{2}+1^{2}=5$ : il faut additionner les carrés, pas les coordonnées.",
+            "c": "Au carré, c'est $\\|\\vec{u}\\|^{2}=5$ qui apparaît, et non $\\|\\vec{u}\\|=\\sqrt5$.",
+            "d": "Le sens est inversé : pour $x=0$ et $y=1$, on aurait $1\\geq5$.",
+            "e": "$\\|\\vec{v}\\|^{2}=x^{2}+y^{2}$, et non $(x+y)^{2}$.",
+            "f": "Tu as oublié le carré de la deuxième coordonnée de $\\vec{u}$."
+          },
+          "verify": "expand(5*(x**2+y**2)-(2*x+y)**2-(x-2*y)**2) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "ps1-3-q2",
+          "capacites": [
+            "1bac.ps-plan.c6"
+          ],
+          "difficulty": "medium",
+          "question": "Soient $x$ et $y$ deux réels tels que $2x-3y=13$. La plus petite valeur possible de $x^{2}+y^{2}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$13$"
+            },
+            {
+              "id": "b",
+              "text": "$\\sqrt{13}$"
+            },
+            {
+              "id": "c",
+              "text": "$169$"
+            },
+            {
+              "id": "d",
+              "text": "$1$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{169}{25}$"
+            },
+            {
+              "id": "f",
+              "text": "$0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Utilise l'inégalité de Cauchy-Schwarz avec $\\vec{u}(2;-3)$ et $\\vec{v}(x;y)$, puis cherche un cas d'égalité.",
+          "correction": [
+            "On pose : $\\vec{u}(2;-3)$ et $\\vec{v}(x;y)$.",
+            "Alors : $(2x-3y)^{2}\\leq13(x^{2}+y^{2})$ $\\{$Cauchy-Schwarz$\\}$.",
+            "Alors : $169\\leq13(x^{2}+y^{2})$, c'est-à-dire $x^{2}+y^{2}\\geq13$.",
+            "Or : pour $x=2$ et $y=-3$, on a $2x-3y=13$ et $x^{2}+y^{2}=13$.",
+            "Donc : $\\boxed{\\text{la plus petite valeur est }13}$"
+          ],
+          "misconceptions": {
+            "b": "C'est la plus petite valeur de $\\sqrt{x^{2}+y^{2}}$ : il faut élever au carré.",
+            "c": "Tu as oublié de diviser par $\\|\\vec{u}\\|^{2}=13$.",
+            "d": "Il faut diviser $13^{2}$ par $13$, et non $13$ par $13$.",
+            "e": "$\\|\\vec{u}\\|^{2}=2^{2}+(-3)^{2}=13$, et non $(2+3)^{2}=25$.",
+            "f": "$x^{2}+y^{2}=0$ donne $x=y=0$, et alors $2x-3y=0\\neq13$."
+          },
+          "verify": "Rational(169,13) == 13 and 2*2-3*(-3) == 13",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "ps1-3-q3",
+          "capacites": [
+            "1bac.ps-plan.c6"
+          ],
+          "difficulty": "medium",
+          "question": "Soient $x$ et $y$ deux réels tels que $x^{2}+y^{2}=20$. Pour quel couple $(x;y)$ le nombre $x+2y$ prend-il sa plus grande valeur ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(2;4)$"
+            },
+            {
+              "id": "b",
+              "text": "$(-2;-4)$"
+            },
+            {
+              "id": "c",
+              "text": "$(4;2)$"
+            },
+            {
+              "id": "d",
+              "text": "$(1;2)$"
+            },
+            {
+              "id": "e",
+              "text": "$\\left(\\sqrt{10};\\sqrt{10}\\right)$"
+            },
+            {
+              "id": "f",
+              "text": "$\\left(0;2\\sqrt5\\right)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Dans Cauchy-Schwarz, l'égalité a lieu quand les deux vecteurs sont colinéaires. Attention au signe.",
+          "correction": [
+            "On pose : $\\vec{u}(1;2)$ et $\\vec{v}(x;y)$.",
+            "Alors : $|x+2y|\\leq\\sqrt5\\times\\sqrt{20}=10$ $\\{$Cauchy-Schwarz$\\}$.",
+            "L'égalité $x+2y=10$ demande $\\vec{v}=k\\vec{u}$ avec $k>0$, c'est-à-dire $x=k$ et $y=2k$.",
+            "Or : $x^{2}+y^{2}=5k^{2}=20$, alors $k=2$ $\\{k>0\\}$.",
+            "Donc : $\\boxed{(x;y)=(2;4)}$"
+          ],
+          "misconceptions": {
+            "b": "Les vecteurs sont bien colinéaires, mais $x+2y=-10$ : c'est la plus petite valeur.",
+            "c": "$x+2y=8$ : il faut $\\vec{v}(x;y)$ colinéaire à $\\vec{u}(1;2)$, donc $y=2x$.",
+            "d": "Ce couple ne vérifie pas la condition : $1+4=5\\neq20$.",
+            "e": "$x+2y=3\\sqrt{10}\\approx9{,}5$ : c'est plus petit que $10$.",
+            "f": "$x+2y=4\\sqrt5\\approx8{,}9$ : c'est plus petit que $10$."
+          },
+          "verify": "2+2*4 == 10 and 2**2+4**2 == 20",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "ps1-3-q4",
+          "capacites": [
+            "1bac.ps-plan.c2",
+            "1bac.ps-plan.c6"
+          ],
+          "difficulty": "hard",
+          "question": "Pour tout réel $x$, on pose $f(x)=\\sqrt{x^{2}+4}+\\sqrt{(6-x)^{2}+36}$. La plus petite valeur de $f$ sur $\\mathbb{R}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$10$"
+            },
+            {
+              "id": "b",
+              "text": "$8$"
+            },
+            {
+              "id": "c",
+              "text": "$2+6\\sqrt2$"
+            },
+            {
+              "id": "d",
+              "text": "$6+2\\sqrt{10}$"
+            },
+            {
+              "id": "e",
+              "text": "$2\\sqrt{13}$"
+            },
+            {
+              "id": "f",
+              "text": "$14$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Reconnais deux normes : $\\vec{u}(x;2)$ et $\\vec{v}(6-x;6)$. Que vaut $\\vec{u}+\\vec{v}$ ?",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On pose : $\\vec{u}(x;2)$ et $\\vec{v}(6-x;6)$.",
+            "Alors : $f(x)=\\|\\vec{u}\\|+\\|\\vec{v}\\|$ et $\\vec{u}+\\vec{v}$ a pour coordonnées $(6;8)$.",
+            "Alors : $f(x)\\geq\\|\\vec{u}+\\vec{v}\\|=\\sqrt{36+64}=10$ $\\{$inégalité triangulaire$\\}$.",
+            "On vérifie que $10$ est atteint : $\\vec{u}$ et $\\vec{v}$ colinéaires $\\iff6x-2(6-x)=0\\iff x=\\dfrac32$.",
+            "On a : $f\\left(\\dfrac32\\right)=\\dfrac52+\\dfrac{15}{2}=10$.",
+            "Donc : $\\boxed{\\text{la plus petite valeur de }f\\text{ est }10}$"
+          ],
+          "misconceptions": {
+            "b": "On a bien $f(x)\\geq2+6$, mais l'égalité demande $x=0$ et $x=6$ en même temps : $8$ n'est jamais atteint.",
+            "c": "C'est $f(0)\\approx10{,}5$ : ce n'est pas la plus petite valeur.",
+            "d": "C'est $f(6)\\approx12{,}3$ : ce n'est pas la plus petite valeur.",
+            "e": "Tu as pris $6-2=4$ pour la deuxième coordonnée de la somme : c'est $2+6=8$.",
+            "f": "$\\|(6;8)\\|=\\sqrt{36+64}=10$, et non $6+8$."
+          },
+          "verify": "sqrt(Rational(9,4)+4)+sqrt(Rational(81,4)+36) == 10",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "ps1-3-m1",
+          "capacites": [
+            "1bac.ps-plan.c6"
+          ],
+          "title": "Méthode : utiliser l'inégalité de Cauchy-Schwarz",
+          "statement": "Soient $a$ et $b$ deux réels tels que $a^{2}+b^{2}=1$. 1) Montrer que $|5a+12b|\\leq13$. 2) Déterminer les couples $(a;b)$ pour lesquels $5a+12b=13$.",
+          "method": [
+            "On choisit deux vecteurs dont le produit scalaire est l'expression donnée.",
+            "On écrit $|\\vec{u}\\cdot\\vec{v}|\\leq\\|\\vec{u}\\|\\times\\|\\vec{v}\\|$.",
+            "Cas d'égalité : les vecteurs sont colinéaires."
+          ],
+          "correction": [
+            "1) On pose : $\\vec{u}(5;12)$ et $\\vec{v}(a;b)$.",
+            "On a : $\\vec{u}\\cdot\\vec{v}=5a+12b$, $\\|\\vec{u}\\|=\\sqrt{25+144}=13$ et $\\|\\vec{v}\\|=1$.",
+            "Or : $|\\vec{u}\\cdot\\vec{v}|\\leq\\|\\vec{u}\\|\\times\\|\\vec{v}\\|$ $\\{$Cauchy-Schwarz$\\}$.",
+            "Donc : $\\boxed{|5a+12b|\\leq13}$",
+            "2) Si $5a+12b=13$, il y a égalité, alors $\\vec{v}=k\\vec{u}$ avec $k\\in\\mathbb{R}$ : $a=5k$ et $b=12k$.",
+            "Alors : $5a+12b=169k=13$, c'est-à-dire $k=\\dfrac{1}{13}$.",
+            "Réciproquement : pour $a=\\dfrac{5}{13}$ et $b=\\dfrac{12}{13}$, on a $a^{2}+b^{2}=1$ et $5a+12b=13$.",
+            "Donc : $\\boxed{(a;b)=\\left(\\dfrac{5}{13};\\dfrac{12}{13}\\right)}$"
+          ],
+          "verify": "Rational(5,13)**2+Rational(12,13)**2 == 1 and 5*Rational(5,13)+12*Rational(12,13) == 13",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}
