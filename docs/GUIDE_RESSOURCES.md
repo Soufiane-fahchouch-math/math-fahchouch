@@ -45,8 +45,8 @@ Avantage : le document marche aussi **hors ligne** une fois ouvert.
 
 Dès qu'un niveau a un devoir maison (`"type": "devoir"`, sans `"demo"`), la page du niveau
 (ex. 1ère Bac SM) montre une carte « Devoir » à la place de « Contrôle ». Elle propose deux choix :
-**Devoir maison** (les sujets en PDF, sans date affichée) et **Devoir surveillé** (vide pour
-l'instant : « Bientôt »). Cela marche même si la page Ressources est verrouillée.
+**Devoir maison** (les sujets en PDF, sans date affichée) et **Devoir surveillé**
+(les sujets en PDF, sans correction : `"type": "devoir-surveille"`, sans `dueDate`). Cela marche même si la page Ressources est verrouillée.
 
 ## Un devoir maison
 
@@ -80,7 +80,7 @@ Même chose, avec `"type": "devoir"`, une **date de remise** et, si vous voulez,
 | Champ | Obligatoire | Contenu |
 |---|---|---|
 | `id` | oui | code unique : minuscules, chiffres, tirets (`devoir-2-limites`) |
-| `type` | oui | `pdf` (document), `devoir` (devoir maison), `lien` (vidéo, dossier Drive…) |
+| `type` | oui | `pdf` (document), `devoir` (devoir maison), `devoir-surveille` (sujet seul, jamais de correction), `lien` (vidéo, dossier Drive…) |
 | `niveau` | oui | `tc`, `1bac`, `2bac`… |
 | `title` | oui | titre affiché |
 | `description` | non | une phrase |

@@ -1,7 +1,7 @@
 {
   "schema": "mcf-ressources/1",
   "locked": true,
-  "_note": "PDF documents and devoirs maison. One entry per resource. File in the repo (resources/files/...) OR a Google Drive link (url). PUBLIC: never put exam questions or exam answers here. Guide: docs/GUIDE_RESSOURCES.md. \"locked\": true = Ressources page closed (padlock + Bientôt disponible); remove it to open. Items with \"demo\": true are never shown to students. A non-demo devoir of a level opens the « Devoir » choice of the level page (otherwise « Bientôt disponible ») → Devoir maison (its subject PDF, no date shown) / Devoir surveillé (empty for now), even while this page is locked.",
+  "_note": "PDF documents and devoirs maison. One entry per resource. File in the repo (resources/files/...) OR a Google Drive link (url). PUBLIC: never put exam questions or exam answers here. Guide: docs/GUIDE_RESSOURCES.md. \"locked\": true = Ressources page closed (padlock + Bientôt disponible); remove it to open. Items with \"demo\": true are never shown to students. A non-demo devoir of a level opens the « Devoir » choice of the level page (otherwise « Bientôt disponible ») → Devoir maison (its subject PDF, no date shown) / Devoir surveillé (\"type\": \"devoir-surveille\": subject only, never a correction), even while this page is locked.",
   "items": [
     {
       "id": "dm2-ensembles-applications",
@@ -14,6 +14,28 @@
       "date": "2026-12-12",
       "dueDate": "2026-12-19",
       "file": "files/1bac/dm2-ensembles-applications.pdf"
+    },
+    {
+      "id": "ds2-1",
+      "type": "devoir-surveille",
+      "filiere": "sm",
+      "niveau": "1bac",
+      "matiere": "maths",
+      "title": "DS 2",
+      "description": "Premier sujet. Les ensembles et les applications : 4 exercices, 2 heures.",
+      "date": "2026-12-30",
+      "file": "files/1bac/ds2-1.pdf"
+    },
+    {
+      "id": "ds2-2",
+      "type": "devoir-surveille",
+      "filiere": "sm",
+      "niveau": "1bac",
+      "matiere": "maths",
+      "title": "DS 2",
+      "description": "Deuxième sujet. Les ensembles et les applications : 4 exercices, 2 heures.",
+      "date": "2026-12-30",
+      "file": "files/1bac/ds2-2.pdf"
     },
     {
       "id": "devoir-1-suites-demo",

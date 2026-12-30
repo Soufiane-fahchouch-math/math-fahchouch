@@ -44,6 +44,18 @@ describe('level « Devoir » card: Devoir maison / Devoir surveillé', () => {
     assert.ok(screen.includes("'maison'") && screen.includes("'surveille'"));
     assert.ok(screen.includes("t('level.dsSoon')"), 'Devoir surveillé shows « Bientôt »');
   });
+  test('DS 2: the two subjects are listed under Devoir surveillé, without correction, and not under Devoir maison', async () => {
+    const { levelDevoirs, validateResources } = await import('../src/lib/resources.js');
+    const cat = JSON.parse(src('resources/catalog.json'));
+    assert.deepEqual(validateResources(cat), []);
+    const ds = levelDevoirs(cat, 'sm', '1bac', 'devoir-surveille');
+    assert.deepEqual(ds.map((d) => d.id), ['ds2-1', 'ds2-2']);
+    assert.ok(ds.every((d) => d.title === 'DS 2'), 'no A / E in the name (teacher, 2026-12-30)');
+    assert.ok(ds.every((d) => d.file && d.correction === undefined));
+    assert.ok(levelDevoirs(cat, 'sm', '1bac').every((d) => d.type === 'devoir'));
+    const withCorrection = { ...cat, items: [{ ...ds[0], correction: { availableFrom: '2027-01-01', file: 'files/1bac/x.pdf' } }] };
+    assert.equal(validateResources(withCorrection).length, 1, 'a devoir surveillé never carries a correction');
+  });
   test('no due date on the devoir cards', () => {
     for (const f of ['src/screens/niveau.js', 'src/screens/niveauDevoir.js']) {
       const s = src(f);

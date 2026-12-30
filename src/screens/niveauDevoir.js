@@ -1,8 +1,8 @@
 // DEVOIR of a level:
 //   #/niveau/:f/:n/devoir           → two choices: Devoir maison / Devoir surveillé
 //   #/niveau/:f/:n/devoir/maison    → the devoirs maison of the level (subject PDF only)
-//   #/niveau/:f/:n/devoir/surveille → empty for now (« Bientôt »)
-// Data: resources/catalog.json, items "type": "devoir" (never "demo": true).
+//   #/niveau/:f/:n/devoir/surveille → the devoirs surveillés of the level (subject PDF only)
+// Data: resources/catalog.json, items "type": "devoir" / "devoir-surveille" (never "demo": true).
 // No date is shown on the cards; corrections are not listed here.
 import { h } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
@@ -26,7 +26,7 @@ function choiceCard(href, num, titleText, text) {
   return levelLine({ locked: false, href, num, titleText, text });
 }
 
-function dmCard(d) {
+function devoirCard(d) {
   const href = d.file ? `resources/${d.file}` : d.url;
   return h('a', { class: 'card card-link entry', href, target: '_blank', rel: 'noopener' },
     h('span', { class: 'icon-tile' }, icon('eye')),
@@ -44,7 +44,7 @@ export async function render({ params }) {
 
   if (!kind) {
     // Nothing to give yet: the same « Bientôt disponible » as the level page.
-    const none = await loadResourcesCatalog().then((cat) => !levelDevoirs(cat, f, n).length).catch(() => true);
+    const none = await loadResourcesCatalog().then((cat) => !levelDevoirs(cat, f, n).length && !levelDevoirs(cat, f, n, 'devoir-surveille').length).catch(() => true);
     if (none) { currentTitle = t('level.devoirTitle'); return soonPage({ titleText: currentTitle }); }
     currentTitle = t('level.devoirTitle');
     return h('div', { class: 'container stack-lg' },
@@ -57,11 +57,9 @@ export async function render({ params }) {
 
   const isDm = kind === 'maison';
   currentTitle = isDm ? t('level.dmTitle') : t('level.dsTitle');
-  const items = isDm ? await loadResourcesCatalog().then((cat) => levelDevoirs(cat, f, n)).catch(() => []) : [];
+  const items = await loadResourcesCatalog().then((cat) => levelDevoirs(cat, f, n, isDm ? 'devoir' : 'devoir-surveille')).catch(() => []);
   return h('div', { class: 'container stack-lg' },
     breadcrumb([...crumbs, { label: t('level.devoirTitle'), href: devoirHref(f, n) }, { label: currentTitle }]),
     h('h1', null, currentTitle),
-    isDm
-      ? (items.length ? h('div', { class: 'stack' }, items.map(dmCard)) : emptyState(t('level.dmEmpty'), 'calendar'))
-      : emptyState(t('level.dsSoon'), 'calendar'));
+    items.length ? h('div', { class: 'stack' }, items.map(devoirCard)) : emptyState(isDm ? t('level.dmEmpty') : t('level.dsSoon'), 'calendar'));
 }

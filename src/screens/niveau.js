@@ -56,7 +56,7 @@ export async function render({ params }) {
   currentTitle = label(niv.label);
   if (isLocked(niv)) return soonPage({ titleText: label(niv.label) });
   const chapters = await niveauChapters(f, niv);
-  const devoirs = await loadResourcesCatalog().then((cat) => levelDevoirs(cat, f, n).length).catch(() => 0);
+  const devoirs = await loadResourcesCatalog().then((cat) => levelDevoirs(cat, f, n).length + levelDevoirs(cat, f, n, 'devoir-surveille').length).catch(() => 0);
   // A chapter with "locked": true is not offered: if every chapter is locked, the choice stays closed.
   const openChapters = chapters.filter(({ chapter }) => !isLocked(chapter)).length;
   return h('div', { class: 'container stack-lg' },

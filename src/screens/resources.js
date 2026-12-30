@@ -93,7 +93,7 @@ export async function render() {
   function draw() {
     clear(bar).append(
       chips('niveau', niveaux, (v) => v.toUpperCase()),
-      chips('type', ['devoir', 'pdf', 'lien'].filter((ty) => items.some((i) => i.type === ty)), (v) => t(`resources.typePlural.${v}`)));
+      chips('type', ['devoir', 'devoir-surveille', 'pdf', 'lien'].filter((ty) => items.some((i) => i.type === ty)), (v) => t(`resources.typePlural.${v}`)));
     const shown = sortResources(filterResources(items, state));
     clear(list).append(...(shown.length ? shown.map((it) => resourceCard(it)) : [emptyState(t('resources.empty'), 'file')]));
   }

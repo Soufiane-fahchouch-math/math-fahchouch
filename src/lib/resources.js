@@ -4,11 +4,12 @@
 //   type 'pdf'    : a document (fiche, cours, série d'exercices…)
 //   type 'devoir' : a devoir maison with a due date, and a correction
 //                   shown only from its "availableFrom" date
+//   type 'devoir-surveille' : a past devoir surveillé, subject only (never a correction)
 //   type 'lien'   : an external link (e.g. a video or a Google Drive folder)
 // A file is either in the repo (resources/files/…) or a Google Drive / https link.
 // ─────────────────────────────────────────────────────────────
 
-export const RESOURCE_TYPES = ['pdf', 'devoir', 'lien'];
+export const RESOURCE_TYPES = ['pdf', 'devoir', 'devoir-surveille', 'lien'];
 const ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const NEW_DAYS = 7;
@@ -40,10 +41,10 @@ export const isResourcesLocked = (cat) => cat?.locked === true;
 /** What students may see: never an item marked "demo": true. */
 export const visibleResources = (cat) => (cat?.items || []).filter((it) => it.demo !== true);
 
-/** Devoirs maison of a level shown under « Devoir → Devoir maison »: non-demo, newest first. */
-export function levelDevoirs(cat, filiere, niveau) {
+/** Devoirs of a level for « Devoir → Devoir maison » (or 'devoir-surveille'): non-demo, newest first. */
+export function levelDevoirs(cat, filiere, niveau, type = 'devoir') {
   return visibleResources(cat)
-    .filter((it) => it.type === 'devoir' && it.niveau === niveau && (!it.filiere || it.filiere === filiere))
+    .filter((it) => it.type === type && it.niveau === niveau && (!it.filiere || it.filiere === filiere))
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
@@ -64,6 +65,7 @@ export function validateResources(cat) {
     if (!DATE_RE.test(it?.date || '')) errors.push(`${w}: date doit être AAAA-MM-JJ`);
     checkTarget(it, w, errors);
     if (it?.demo !== undefined && typeof it.demo !== 'boolean') errors.push(`${w}: demo doit être true ou false`);
+    if (it?.type === 'devoir-surveille' && it.correction !== undefined) errors.push(`${w}: un devoir surveillé n'a pas de correction ici (sujet seul)`);
     if (it?.type === 'devoir') {
       if (!DATE_RE.test(it?.dueDate || '')) errors.push(`${w}: dueDate (date de remise) doit être AAAA-MM-JJ`);
       if (it?.correction !== undefined) {
