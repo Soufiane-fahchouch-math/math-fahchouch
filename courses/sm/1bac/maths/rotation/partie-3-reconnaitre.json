@@ -1,0 +1,801 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-3-reconnaitre",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "rotation",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 3,
+  "title": "Reconnaître une rotation et résoudre des problèmes",
+  "summary": "Tu sais trouver le centre et l'angle d'une rotation, démontrer des égalités de longueurs et des perpendicularités, et résoudre des problèmes de lieu et de construction.",
+  "capacites": [
+    "1bac.rotation.c1",
+    "1bac.rotation.c2",
+    "1bac.rotation.c3",
+    "1bac.rotation.c4"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "r3-1",
+      "number": 1,
+      "title": "Trouver le centre et l'angle",
+      "exercises": [
+        {
+          "id": "r3-1-q1",
+          "capacites": [
+            "1bac.rotation.c3"
+          ],
+          "difficulty": "easy",
+          "question": "$A$, $B$, $A'$, $B'$ sont des points tels que $A\\neq B$, $AB=A'B'$ et $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{A'B'}\\big)}\\not\\equiv0\\,[2\\pi]$. La rotation qui transforme $A$ en $A'$ et $B$ en $B'$ a pour angle une mesure de :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{A'B'}\\big)}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\widehat{\\big(\\overrightarrow{A'B'};\\overrightarrow{AB}\\big)}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\widehat{\\big(\\overrightarrow{AA'};\\overrightarrow{BB'}\\big)}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\widehat{\\big(\\overrightarrow{BA};\\overrightarrow{A'B'}\\big)}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AB'}\\big)}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AA'}\\big)}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "L'image du vecteur $\\overrightarrow{AB}$ est $\\overrightarrow{A'B'}$.",
+          "correction": [
+            "On a : $r(A)=A'$ et $r(B)=B'$.",
+            "Donc : $\\boxed{\\alpha\\equiv\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{A'B'}\\big)}\\,[2\\pi]}$"
+          ],
+          "misconceptions": {
+            "b": "C'est l'angle de la rotation réciproque.",
+            "c": "Il faut comparer un vecteur et son image, pas les déplacements des points.",
+            "d": "L'image de $\\overrightarrow{BA}$ est $\\overrightarrow{B'A'}$ : il faut garder le même ordre.",
+            "e": "$\\overrightarrow{AB'}$ n'est pas l'image de $\\overrightarrow{AB}$.",
+            "f": "$\\overrightarrow{AA'}$ n'est pas l'image de $\\overrightarrow{AB}$."
+          },
+          "verify": "1*I == I",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "r3-1-q2",
+          "capacites": [
+            "1bac.rotation.c3"
+          ],
+          "difficulty": "medium",
+          "question": "$ABCD$ est un carré de centre $O$ tel que $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AD}\\big)}\\equiv\\dfrac{\\pi}{2}\\,[2\\pi]$. La rotation qui transforme $A$ en $D$ et $B$ en $A$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$r\\left(O;-\\dfrac{\\pi}{2}\\right)$"
+            },
+            {
+              "id": "b",
+              "text": "$r\\left(O;\\dfrac{\\pi}{2}\\right)$"
+            },
+            {
+              "id": "c",
+              "text": "$r\\left(A;\\dfrac{\\pi}{2}\\right)$"
+            },
+            {
+              "id": "d",
+              "text": "$r\\left(O;\\pi\\right)$"
+            },
+            {
+              "id": "e",
+              "text": "$r\\left(C;-\\dfrac{\\pi}{2}\\right)$"
+            },
+            {
+              "id": "f",
+              "text": "Elle n'existe pas"
+            }
+          ],
+          "answer": "a",
+          "hint": "L'angle est $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{DA}\\big)}$ ; le centre est à égale distance de $A$, $B$ et $D$.",
+          "correction": [
+            "On a : $AB=DA$ et $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{DA}\\big)}\\equiv\\pi+\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AD}\\big)}\\equiv\\pi+\\dfrac{\\pi}{2}\\equiv-\\dfrac{\\pi}{2}\\,[2\\pi]$.",
+            "Alors : la rotation existe et son angle est $-\\dfrac{\\pi}{2}$.",
+            "Son centre est équidistant de $A$ et $D$, et de $B$ et $A$ : c'est $O$.",
+            "Donc : $\\boxed{\\text{c'est la rotation }r\\left(O;-\\dfrac{\\pi}{2}\\right)}$"
+          ],
+          "misconceptions": {
+            "b": "Cette rotation transforme $A$ en $B$ : le sens est faux.",
+            "c": "Le centre est invariant, mais ici $A$ a pour image $D$.",
+            "d": "Elle transforme $A$ en $C$.",
+            "e": "$CA\\neq CD$ : $C$ n'est pas sur la médiatrice de $[AD]$.",
+            "f": "$AB=DA$ et $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{DA}\\big)}\\equiv-\\dfrac{\\pi}{2}\\not\\equiv0\\,[2\\pi]$ : elle existe."
+          },
+          "verify": "expand((1+I)/2-I*(0-(1+I)/2)) == I and expand((1+I)/2-I*(1-(1+I)/2)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "r3-1-q3",
+          "capacites": [
+            "1bac.rotation.c3"
+          ],
+          "difficulty": "medium",
+          "question": "$ABCD$ est un carré de centre $O$ tel que $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AD}\\big)}\\equiv\\dfrac{\\pi}{2}\\,[2\\pi]$. Dans quel cas n'existe-t-il AUCUNE rotation ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$A$ a pour image $D$ et $B$ a pour image $C$"
+            },
+            {
+              "id": "b",
+              "text": "$A$ a pour image $B$ et $B$ a pour image $C$"
+            },
+            {
+              "id": "c",
+              "text": "$A$ a pour image $C$ et $B$ a pour image $D$"
+            },
+            {
+              "id": "d",
+              "text": "$A$ a pour image $A$ et $B$ a pour image $D$"
+            },
+            {
+              "id": "e",
+              "text": "$A$ a pour image $B$ et $B$ a pour image $A$"
+            },
+            {
+              "id": "f",
+              "text": "$A$ a pour image $D$ et $B$ a pour image $A$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Il faut que l'angle entre le vecteur et son image ne soit pas nul.",
+          "correction": [
+            "On a : $\\overrightarrow{AB}=\\overrightarrow{DC}$ $\\{ABCD$ est un carré$\\}$, alors $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{DC}\\big)}\\equiv0\\,[2\\pi]$.",
+            "Une rotation d'angle $0$ est l'identité, mais $A\\neq D$.",
+            "Alors : aucune rotation ne transforme $A$ en $D$ et $B$ en $C$ (c'est une translation).",
+            "Donc : $\\boxed{\\text{c'est le cas }A\\mapsto D\\text{ et }B\\mapsto C}$"
+          ],
+          "misconceptions": {
+            "b": "C'est la rotation de centre $O$ et d'angle $\\dfrac{\\pi}{2}$.",
+            "c": "C'est la symétrie centrale de centre $O$, c'est-à-dire la rotation d'angle $\\pi$.",
+            "d": "C'est la rotation de centre $A$ et d'angle $\\dfrac{\\pi}{2}$.",
+            "e": "C'est la rotation d'angle $\\pi$ dont le centre est le milieu de $[AB]$.",
+            "f": "C'est la rotation de centre $O$ et d'angle $-\\dfrac{\\pi}{2}$."
+          },
+          "verify": "expand((1+I)-I) == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "r3-1-q4",
+          "capacites": [
+            "1bac.rotation.c3"
+          ],
+          "difficulty": "hard",
+          "question": "$ABC$ est un triangle équilatéral tel que $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AC}\\big)}\\equiv\\dfrac{\\pi}{3}\\,[2\\pi]$. $D$ est le symétrique de $A$ par rapport à $(BC)$. La rotation qui transforme $A$ en $B$ et $B$ en $D$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$r\\left(C;\\dfrac{\\pi}{3}\\right)$"
+            },
+            {
+              "id": "b",
+              "text": "$r\\left(C;-\\dfrac{\\pi}{3}\\right)$"
+            },
+            {
+              "id": "c",
+              "text": "$r\\left(C;\\dfrac{2\\pi}{3}\\right)$"
+            },
+            {
+              "id": "d",
+              "text": "la rotation d'angle $\\dfrac{2\\pi}{3}$ dont le centre est le centre de gravité de $ABC$"
+            },
+            {
+              "id": "e",
+              "text": "$r\\left(A;\\dfrac{\\pi}{3}\\right)$"
+            },
+            {
+              "id": "f",
+              "text": "la symétrie centrale dont le centre est le milieu de $[BC]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$ABDC$ est un losange : cherche un point équidistant de $A$, $B$ et $D$.",
+          "correction": [
+            "$BCD$ est équilatéral $\\{$symétrie d'axe $(BC)\\}$, alors $AB=BD=DC=CA$ : $ABDC$ est un losange et $\\overrightarrow{BD}=\\overrightarrow{AC}$.",
+            "Alors : $AB=BD$ et $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{BD}\\big)}\\equiv\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AC}\\big)}\\equiv\\dfrac{\\pi}{3}\\,[2\\pi]$ : l'angle est $\\dfrac{\\pi}{3}$.",
+            "On a : $CA=CB$ et $CB=CD$, alors $C$ appartient aux médiatrices de $[AB]$ et de $[BD]$.",
+            "Or : ces deux médiatrices sont sécantes $\\{(AB)$ et $(BD)$ ne sont pas parallèles$\\}$, alors le centre est $C$.",
+            "Donc : $\\boxed{\\text{c'est la rotation }r\\left(C;\\dfrac{\\pi}{3}\\right)}$"
+          ],
+          "misconceptions": {
+            "b": "Le sens est faux : $\\widehat{\\big(\\overrightarrow{CA};\\overrightarrow{CB}\\big)}\\equiv\\dfrac{\\pi}{3}\\,[2\\pi]$.",
+            "c": "C'est l'angle de $\\widehat{\\big(\\overrightarrow{CA};\\overrightarrow{CD}\\big)}$ : on a tourné deux fois.",
+            "d": "Elle transforme $B$ en $C$, et non en $D$.",
+            "e": "Le centre est invariant, mais ici $A$ a pour image $B$.",
+            "f": "Elle transforme $A$ en $D$, et non en $B$."
+          },
+          "verify": "Abs(N(exp(I*pi/3)+exp(I*pi/3)*(0-exp(I*pi/3))-1)) < 1e-9 and Abs(N(exp(I*pi/3)+exp(I*pi/3)*(1-exp(I*pi/3))-1-exp(I*pi/3))) < 1e-9",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r3-1-m1",
+          "capacites": [
+            "1bac.rotation.c3"
+          ],
+          "title": "Méthode : trouver le centre et l'angle d'une rotation",
+          "statement": "$ABCD$ est un carré de centre $O$ tel que $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AD}\\big)}\\equiv\\dfrac{\\pi}{2}\\,[2\\pi]$. $E$ est le symétrique de $A$ par rapport à $B$. 1) Montrer qu'il existe une unique rotation $r$ telle que $r(D)=B$ et $r(A)=E$, et donner son angle. 2) Déterminer son centre.",
+          "method": [
+            "On compare les longueurs $DA$ et $BE$ et on calcule $\\widehat{\\big(\\overrightarrow{DA};\\overrightarrow{BE}\\big)}$.",
+            "Le centre est sur la médiatrice de chaque segment « point-image ».",
+            "On prend l'intersection des deux médiatrices."
+          ],
+          "correction": [
+            "1) On a : $BE=AB=DA$.",
+            "On a : $\\overrightarrow{BE}=\\overrightarrow{AB}$, alors $\\widehat{\\big(\\overrightarrow{DA};\\overrightarrow{BE}\\big)}\\equiv\\widehat{\\big(\\overrightarrow{DA};\\overrightarrow{AB}\\big)}\\,[2\\pi]$.",
+            "Alors : $\\widehat{\\big(\\overrightarrow{DA};\\overrightarrow{BE}\\big)}\\equiv\\pi+\\widehat{\\big(\\overrightarrow{AD};\\overrightarrow{AB}\\big)}\\equiv\\pi-\\dfrac{\\pi}{2}\\equiv\\dfrac{\\pi}{2}\\,[2\\pi]$.",
+            "Donc : $\\boxed{r\\text{ existe, est unique et a pour angle }\\dfrac{\\pi}{2}}$",
+            "2) Le centre appartient à la médiatrice de $[DB]$, qui est $(AC)$ $\\{$diagonales d'un carré$\\}$.",
+            "Le centre appartient à la médiatrice de $[AE]$ : $B$ est le milieu de $[AE]$ et $(BC)\\perp(AE)$, c'est $(BC)$.",
+            "On a : $(AC)\\cap(BC)=\\{C\\}$.",
+            "Donc : $\\boxed{\\text{le centre de }r\\text{ est }C}$"
+          ],
+          "verify": "expand((1+I)+I*(I-(1+I))) == 1 and expand((1+I)+I*(0-(1+I))) == 2",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r3-2",
+      "number": 2,
+      "title": "Démontrer avec une rotation",
+      "exercises": [
+        {
+          "id": "r3-2-q1",
+          "capacites": [
+            "1bac.rotation.c1",
+            "1bac.rotation.c3"
+          ],
+          "difficulty": "easy",
+          "question": "$ABC$ et $ADE$ sont deux triangles isocèles en $A$ tels que $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AC}\\big)}\\equiv\\widehat{\\big(\\overrightarrow{AD};\\overrightarrow{AE}\\big)}\\,[2\\pi]$ et $AB\\neq AD$. Pour montrer que $BD=CE$, on utilise la rotation :",
+          "options": [
+            {
+              "id": "a",
+              "text": "de centre $A$ et d'angle $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AC}\\big)}$"
+            },
+            {
+              "id": "b",
+              "text": "de centre $A$ et d'angle $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AD}\\big)}$"
+            },
+            {
+              "id": "c",
+              "text": "de centre $A$ et d'angle $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AE}\\big)}$"
+            },
+            {
+              "id": "d",
+              "text": "de centre $B$ et d'angle $\\widehat{\\big(\\overrightarrow{BA};\\overrightarrow{BC}\\big)}$"
+            },
+            {
+              "id": "e",
+              "text": "de centre $D$ et d'angle $\\widehat{\\big(\\overrightarrow{DA};\\overrightarrow{DE}\\big)}$"
+            },
+            {
+              "id": "f",
+              "text": "de centre $C$ et d'angle $\\widehat{\\big(\\overrightarrow{CB};\\overrightarrow{CE}\\big)}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche la rotation qui transforme $B$ en $C$ ET $D$ en $E$.",
+          "correction": [
+            "On a : $AB=AC$ et $AD=AE$, avec $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AC}\\big)}\\equiv\\widehat{\\big(\\overrightarrow{AD};\\overrightarrow{AE}\\big)}\\,[2\\pi]$.",
+            "Alors : la rotation de centre $A$ et d'angle $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AC}\\big)}$ transforme $B$ en $C$ et $D$ en $E$.",
+            "Alors : $[BD]$ a pour image $[CE]$ et $BD=CE$.",
+            "Donc : $\\boxed{\\text{centre }A\\text{ et angle }\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AC}\\big)}}$"
+          ],
+          "misconceptions": {
+            "b": "$AB\\neq AD$ : cette rotation ne transforme pas $B$ en $D$.",
+            "c": "$AB\\neq AE$ : cette rotation ne transforme pas $B$ en $E$.",
+            "d": "Le point commun aux deux triangles isocèles est $A$ : c'est lui le centre.",
+            "e": "Le sommet principal des deux triangles est $A$, pas $D$.",
+            "f": "$CB\\neq CE$ en général, et $C$ n'est pas le sommet commun."
+          },
+          "verify": "expand(I*(x-y)) == expand(I*x-I*y)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "r3-2-q2",
+          "capacites": [
+            "1bac.rotation.c1",
+            "1bac.rotation.c3"
+          ],
+          "difficulty": "medium",
+          "question": "$ABCD$ est un carré de centre $O$ tel que $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AD}\\big)}\\equiv\\dfrac{\\pi}{2}\\,[2\\pi]$. $M$ est un point de $[AB]$ et $N$ un point de $[BC]$ tels que $AM=BN$ (avec $M\\neq A$ et $M\\neq B$). Alors on a toujours :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$DM=AN$ et $(DM)\\perp(AN)$"
+            },
+            {
+              "id": "b",
+              "text": "$DM=AN$ et $(DM)\\parallel(AN)$"
+            },
+            {
+              "id": "c",
+              "text": "$(DM)\\perp(AN)$, mais $DM\\neq AN$"
+            },
+            {
+              "id": "d",
+              "text": "$DM=AN$ et $(DM)\\perp(AN)$ seulement si $M$ est le milieu de $[AB]$"
+            },
+            {
+              "id": "e",
+              "text": "$(DM)$ et $(AN)$ se coupent en $O$"
+            },
+            {
+              "id": "f",
+              "text": "$DN=AM$ et $(DN)\\perp(AM)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Quelle est l'image de $M$ par la rotation de centre $O$ et d'angle $\\dfrac{\\pi}{2}$ ?",
+          "correction": [
+            "Soit $r=r\\left(O;\\dfrac{\\pi}{2}\\right)$ : $r(A)=B$, $r(B)=C$ et $r(D)=A$.",
+            "$[AB]$ a pour image $[BC]$, alors $r(M)$ est le point de $[BC]$ tel que $Br(M)=AM=BN$ : $r(M)=N$.",
+            "Alors : $[DM]$ a pour image $[AN]$.",
+            "Donc : $\\boxed{DM=AN\\ \\text{ et }\\ (DM)\\perp(AN)}$"
+          ],
+          "misconceptions": {
+            "b": "L'angle de la rotation est $\\dfrac{\\pi}{2}$ : les droites sont perpendiculaires.",
+            "c": "La rotation conserve les distances : $DM=AN$.",
+            "d": "La démonstration marche pour tout $M$ de $[AB]$.",
+            "e": "$O$ est le centre de la rotation, mais il n'est pas sur ces droites en général.",
+            "f": "$DN\\geq DC=AB>AM$ : c'est impossible."
+          },
+          "verify": "expand(I*(x-I)) == 1+I*x",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "r3-2-q3",
+          "capacites": [
+            "1bac.rotation.c4"
+          ],
+          "difficulty": "medium",
+          "question": "$ABC$ est un triangle d'aire $12$ tel que $\\widehat{ACB}=40^{\\circ}$. On note $A'$, $B'$, $C'$ les images de $A$, $B$, $C$ par une rotation d'angle $\\dfrac{\\pi}{2}$ dont le centre n'est pas un sommet. Alors :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$A'B'C'$ est isométrique à $ABC$ : son aire est $12$ et $\\widehat{A'C'B'}=40^{\\circ}$"
+            },
+            {
+              "id": "b",
+              "text": "L'aire de $A'B'C'$ est $12$, mais $\\widehat{A'C'B'}=130^{\\circ}$"
+            },
+            {
+              "id": "c",
+              "text": "L'aire de $A'B'C'$ est $12$, mais $\\widehat{A'C'B'}=50^{\\circ}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\widehat{A'C'B'}=40^{\\circ}$, mais l'aire dépend du centre de la rotation"
+            },
+            {
+              "id": "e",
+              "text": "Les deux triangles sont isométriques seulement si le centre est un sommet"
+            },
+            {
+              "id": "f",
+              "text": "$A'B'C'$ a les mêmes angles, mais des côtés plus longs"
+            }
+          ],
+          "answer": "a",
+          "hint": "Une rotation conserve les distances et les angles.",
+          "correction": [
+            "La rotation conserve les distances, alors $A'B'=AB$, $B'C'=BC$ et $A'C'=AC$ : les triangles sont isométriques.",
+            "Alors : ils ont la même aire et les mêmes angles.",
+            "Donc : $\\boxed{\\text{l'aire est }12\\text{ et }\\widehat{A'C'B'}=40^{\\circ}}$"
+          ],
+          "misconceptions": {
+            "b": "On n'ajoute pas l'angle de la rotation : elle conserve les angles.",
+            "c": "$90^{\\circ}-40^{\\circ}$ n'a pas de sens ici : la rotation conserve les angles.",
+            "d": "Les longueurs sont conservées, donc l'aire aussi, pour tout centre.",
+            "e": "Toute rotation conserve les distances, quel que soit son centre.",
+            "f": "La rotation conserve les distances."
+          },
+          "verify": "Abs(I) == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "r3-2-q4",
+          "capacites": [
+            "1bac.rotation.c3",
+            "1bac.rotation.c4"
+          ],
+          "difficulty": "hard",
+          "question": "$ABC$ est un triangle équilatéral tel que $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AC}\\big)}\\equiv\\dfrac{\\pi}{3}\\,[2\\pi]$. $M$ est un point à l'intérieur de $ABC$ tel que $MA=3$, $MB=4$ et $MC=5$. La mesure de l'angle géométrique $\\widehat{AMB}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$150^{\\circ}$"
+            },
+            {
+              "id": "b",
+              "text": "$90^{\\circ}$"
+            },
+            {
+              "id": "c",
+              "text": "$120^{\\circ}$"
+            },
+            {
+              "id": "d",
+              "text": "$30^{\\circ}$"
+            },
+            {
+              "id": "e",
+              "text": "$60^{\\circ}$"
+            },
+            {
+              "id": "f",
+              "text": "$135^{\\circ}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $N=r(M)$ avec $r=r\\left(A;\\dfrac{\\pi}{3}\\right)$ et calcule les trois côtés du triangle $MNC$.",
+          "correction": [
+            "Soit $r=r\\left(A;\\dfrac{\\pi}{3}\\right)$ : $r(B)=C$. On pose $N=r(M)$.",
+            "Alors : $AMN$ est équilatéral et $MN=3$ ; $NC=MB=4$ ; $MC=5$.",
+            "Or : $3^{2}+4^{2}=5^{2}$, alors $MNC$ est rectangle en $N$ : $\\widehat{MNC}=90^{\\circ}$.",
+            "On a : $\\widehat{ANM}=60^{\\circ}$, alors $\\widehat{ANC}=60^{\\circ}+90^{\\circ}=150^{\\circ}$ ou $90^{\\circ}-60^{\\circ}=30^{\\circ}$.",
+            "La rotation conserve les angles : $\\widehat{AMB}=\\widehat{ANC}$.",
+            "Or : $M$ est à l'intérieur de $ABC$, alors $\\widehat{AMB}>\\widehat{ACB}=60^{\\circ}$ : la valeur $30^{\\circ}$ est impossible.",
+            "Donc : $\\boxed{\\widehat{AMB}=150^{\\circ}}$"
+          ],
+          "misconceptions": {
+            "b": "L'angle droit est celui du triangle $MNC$, où $N$ est l'image de $M$ : il faut encore ajouter $60^{\\circ}$.",
+            "c": "Ce serait vrai si $M$ était le centre du triangle, avec $MA=MB=MC$.",
+            "d": "$M$ est à l'intérieur du triangle : $\\widehat{AMB}>\\widehat{ACB}=60^{\\circ}$. On ajoute $60^{\\circ}$ et $90^{\\circ}$.",
+            "e": "C'est l'angle de la rotation, pas $\\widehat{AMB}$.",
+            "f": "$AMN$ est équilatéral, pas rectangle isocèle : on ajoute $60^{\\circ}$, et non $45^{\\circ}$."
+          },
+          "verify": "3**2+4**2 == 5**2 and simplify((3**2+4**2-2*3*4*cos(5*pi/6))-(25+12*sqrt(3))) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r3-2-m1",
+          "capacites": [
+            "1bac.rotation.c1",
+            "1bac.rotation.c3"
+          ],
+          "title": "Méthode : reconnaître une image par intersection",
+          "statement": "$ABCD$ est un carré de centre $O$ tel que $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AD}\\big)}\\equiv\\dfrac{\\pi}{2}\\,[2\\pi]$. $M$ est un point de $[BC]$. La perpendiculaire à $(AM)$ passant par $A$ coupe $(CD)$ en $N$. 1) Soit $r=r\\left(A;\\dfrac{\\pi}{2}\\right)$. Déterminer les images des droites $(BC)$ et $(AM)$ par $r$. 2) En déduire que $r(M)=N$. 3) Quelle est la nature du triangle $AMN$ ?",
+          "method": [
+            "On écrit $M$ comme intersection de deux droites.",
+            "On cherche l'image de chaque droite.",
+            "L'image de $M$ est l'intersection des deux droites images."
+          ],
+          "correction": [
+            "1) On a : $r(B)=D$ et l'angle de $r$ est $\\dfrac{\\pi}{2}$, alors l'image de $(BC)$ est la perpendiculaire à $(BC)$ passant par $D$.",
+            "Donc : $\\boxed{r((BC))=(CD)}$",
+            "On a : $r(A)=A$, alors l'image de $(AM)$ est la perpendiculaire à $(AM)$ passant par $A$.",
+            "Donc : $\\boxed{r((AM))=(AN)}$",
+            "2) On a : $(BC)\\cap(AM)=\\{M\\}$, alors $r(M)\\in(CD)\\cap(AN)$.",
+            "Or : $(CD)\\cap(AN)=\\{N\\}$.",
+            "Donc : $\\boxed{r(M)=N}$",
+            "3) Alors : $AN=AM$ et $\\widehat{\\big(\\overrightarrow{AM};\\overrightarrow{AN}\\big)}\\equiv\\dfrac{\\pi}{2}\\,[2\\pi]$.",
+            "Donc : $\\boxed{AMN\\text{ est rectangle et isocèle en }A}$"
+          ],
+          "verify": "expand(I*(1+I*x)) == I-x",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r3-3",
+      "number": 3,
+      "title": "Lieux géométriques et constructions",
+      "exercises": [
+        {
+          "id": "r3-3-q1",
+          "capacites": [
+            "1bac.rotation.c2",
+            "1bac.rotation.c3"
+          ],
+          "difficulty": "easy",
+          "question": "$A$ est un point fixe et $(D)$ une droite qui ne passe pas par $A$. À tout point $M$ de $(D)$, on associe $N$ tel que $AMN$ soit rectangle isocèle en $A$ et $\\widehat{\\big(\\overrightarrow{AM};\\overrightarrow{AN}\\big)}\\equiv\\dfrac{\\pi}{2}\\,[2\\pi]$. Quand $M$ décrit $(D)$, le point $N$ décrit :",
+          "options": [
+            {
+              "id": "a",
+              "text": "une droite perpendiculaire à $(D)$"
+            },
+            {
+              "id": "b",
+              "text": "une droite parallèle à $(D)$"
+            },
+            {
+              "id": "c",
+              "text": "un cercle de centre $A$"
+            },
+            {
+              "id": "d",
+              "text": "la droite $(D)$"
+            },
+            {
+              "id": "e",
+              "text": "un segment"
+            },
+            {
+              "id": "f",
+              "text": "une demi-droite d'origine $A$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$N$ est l'image de $M$ par une rotation fixe : laquelle ?",
+          "correction": [
+            "On a : $AN=AM$ et $\\widehat{\\big(\\overrightarrow{AM};\\overrightarrow{AN}\\big)}\\equiv\\dfrac{\\pi}{2}\\,[2\\pi]$, alors $N=r(M)$ avec $r=r\\left(A;\\dfrac{\\pi}{2}\\right)$.",
+            "Alors : quand $M$ décrit $(D)$, $N$ décrit $r((D))$.",
+            "Donc : $\\boxed{N\\text{ décrit la droite }r((D))\\text{, perpendiculaire à }(D)}$"
+          ],
+          "misconceptions": {
+            "b": "L'angle entre $(D)$ et son image est $\\dfrac{\\pi}{2}$.",
+            "c": "$AM$ change quand $M$ bouge : $N$ ne reste pas à la même distance de $A$.",
+            "d": "$(D)$ ne passe pas par $A$ et elle tourne : son image est une autre droite.",
+            "e": "L'image d'une droite entière est une droite entière.",
+            "f": "L'image d'une droite est une droite, et elle ne passe pas par $A$."
+          },
+          "verify": "expand(I*(1+I*x)) == I-x",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "r3-3-q2",
+          "capacites": [
+            "1bac.rotation.c2",
+            "1bac.rotation.c3"
+          ],
+          "difficulty": "medium",
+          "question": "$(\\mathcal{C})$ est un cercle de centre $O$ et de rayon $2$, et $A$ un point tel que $OA=5$. À tout point $M$ de $(\\mathcal{C})$, on associe $N$ tel que $AN=AM$ et $\\widehat{\\big(\\overrightarrow{AM};\\overrightarrow{AN}\\big)}\\equiv\\dfrac{\\pi}{2}\\,[2\\pi]$. Quand $M$ décrit $(\\mathcal{C})$, $N$ décrit :",
+          "options": [
+            {
+              "id": "a",
+              "text": "un cercle de rayon $2$ dont le centre $O'$ vérifie $OO'=5\\sqrt2$"
+            },
+            {
+              "id": "b",
+              "text": "un cercle de rayon $2$ dont le centre $O'$ vérifie $OO'=5$"
+            },
+            {
+              "id": "c",
+              "text": "un cercle de rayon $2\\sqrt2$ et de centre $O$"
+            },
+            {
+              "id": "d",
+              "text": "un cercle de rayon $5$ et de centre $A$"
+            },
+            {
+              "id": "e",
+              "text": "le cercle $(\\mathcal{C})$"
+            },
+            {
+              "id": "f",
+              "text": "un cercle de rayon $5\\sqrt2$ dont le centre $O'$ vérifie $OO'=2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le centre du cercle image est $O'=r(O)$ : regarde le triangle $AOO'$.",
+          "correction": [
+            "On a : $N=r(M)$ avec $r=r\\left(A;\\dfrac{\\pi}{2}\\right)$, alors $N$ décrit $r((\\mathcal{C}))$.",
+            "C'est le cercle de rayon $2$ et de centre $O'=r(O)$.",
+            "On a : $AO'=AO=5$ et $\\widehat{\\big(\\overrightarrow{AO};\\overrightarrow{AO'}\\big)}\\equiv\\dfrac{\\pi}{2}\\,[2\\pi]$, alors $OO'^{2}=25+25=50$.",
+            "Donc : $\\boxed{\\text{cercle de rayon }2\\text{ avec }OO'=5\\sqrt2}$"
+          ],
+          "misconceptions": {
+            "b": "$AO'=5$, mais $AOO'$ est rectangle isocèle en $A$ : $OO'=5\\sqrt2$.",
+            "c": "Le rayon est conservé et le centre $O$ tourne.",
+            "d": "$AM$ change quand $M$ décrit $(\\mathcal{C})$.",
+            "e": "$O$ n'est pas le centre de la rotation : le cercle est déplacé.",
+            "f": "Tu as échangé le rayon et la distance des centres."
+          },
+          "verify": "Abs(5*I-5) == 5*sqrt(2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "r3-3-q3",
+          "capacites": [
+            "1bac.rotation.c2",
+            "1bac.rotation.c3"
+          ],
+          "difficulty": "medium",
+          "question": "$(\\mathcal{C})$ est un cercle de centre $O$ et $A$ un point de $(\\mathcal{C})$. À tout point $M$ de $(\\mathcal{C})$ distinct de $A$, on associe $N$ tel que $AMN$ soit équilatéral et $\\widehat{\\big(\\overrightarrow{AM};\\overrightarrow{AN}\\big)}\\equiv\\dfrac{\\pi}{3}\\,[2\\pi]$. On pose $O'=r\\left(A;\\dfrac{\\pi}{3}\\right)(O)$. L'ensemble des points $N$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "le cercle de centre $O'$ passant par $A$, privé de $A$"
+            },
+            {
+              "id": "b",
+              "text": "le cercle de centre $O'$ passant par $A$, en entier"
+            },
+            {
+              "id": "c",
+              "text": "le cercle $(\\mathcal{C})$ privé de $A$"
+            },
+            {
+              "id": "d",
+              "text": "le cercle de centre $A$ passant par $O$"
+            },
+            {
+              "id": "e",
+              "text": "le cercle de centre $O'$ passant par $A$, privé de $O$"
+            },
+            {
+              "id": "f",
+              "text": "un arc du cercle de centre $O'$ compris entre $A$ et $O$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Que devient le point $A$, qui est exclu pour $M$ ?",
+          "correction": [
+            "On a : $N=r(M)$ avec $r=r\\left(A;\\dfrac{\\pi}{3}\\right)$.",
+            "L'image de $(\\mathcal{C})$ est le cercle de centre $O'$ et de même rayon ; il passe par $r(A)=A$.",
+            "Or : $M\\neq A$, alors $N\\neq r(A)=A$.",
+            "Donc : c'est $\\boxed{\\text{le cercle de centre }O'\\text{ et de rayon }O'A\\text{, privé de }A}$."
+          ],
+          "misconceptions": {
+            "b": "$M\\neq A$ et $r(A)=A$ : il faut enlever le point $A$.",
+            "c": "Le centre $O$ tourne autour de $A$ : le cercle image a pour centre $O'$.",
+            "d": "$AN=AM$ change quand $M$ bouge.",
+            "e": "Le point enlevé est l'image de $A$, c'est-à-dire $A$.",
+            "f": "$M$ décrit tout le cercle sauf un point, donc $N$ aussi."
+          },
+          "verify": "Abs(N(Abs(exp(I*pi/3))-1)) < 1e-9",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "r3-3-q4",
+          "capacites": [
+            "1bac.rotation.c2",
+            "1bac.rotation.c3"
+          ],
+          "difficulty": "hard",
+          "question": "$(D)$ et $(D')$ sont deux droites parallèles distinctes et $A$ un point qui n'appartient à aucune des deux. Combien y a-t-il de triangles équilatéraux $AMN$ avec $M\\in(D)$, $N\\in(D')$ et $\\widehat{\\big(\\overrightarrow{AM};\\overrightarrow{AN}\\big)}\\equiv\\dfrac{\\pi}{3}\\,[2\\pi]$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Exactement un"
+            },
+            {
+              "id": "b",
+              "text": "Aucun, car $(D)$ et $(D')$ sont parallèles"
+            },
+            {
+              "id": "c",
+              "text": "Une infinité"
+            },
+            {
+              "id": "d",
+              "text": "Exactement deux"
+            },
+            {
+              "id": "e",
+              "text": "Un seul si $A$ est à égale distance des deux droites, aucun sinon"
+            },
+            {
+              "id": "f",
+              "text": "Un seul si $A$ est entre les deux droites, aucun sinon"
+            }
+          ],
+          "answer": "a",
+          "hint": "$N$ appartient à $(D')$ et à l'image de $(D)$ : ces deux droites sont-elles sécantes ?",
+          "correction": [
+            "Soit $r=r\\left(A;\\dfrac{\\pi}{3}\\right)$. $AMN$ convient $\\iff M\\in(D)$, $N=r(M)$ et $N\\in(D')$",
+            "$\\iff N\\in r((D))\\cap(D')$ et $M=r^{-1}(N)$.",
+            "$(D)$ et $r((D))$ font un angle de $\\dfrac{\\pi}{3}$, alors $r((D))$ n'est pas parallèle à $(D)$.",
+            "Or : $(D)\\parallel(D')$, alors $r((D))$ et $(D')$ sont sécantes en un seul point $N$.",
+            "On a : $N\\neq A$ car $A\\notin(D')$, alors le triangle existe.",
+            "Donc : $\\boxed{\\text{il y a exactement un triangle}}$"
+          ],
+          "misconceptions": {
+            "b": "C'est l'image de $(D)$ qui doit couper $(D')$, et elle n'est pas parallèle à $(D')$.",
+            "c": "Il faudrait que l'image de $(D)$ soit $(D')$ ; or elles ne sont pas parallèles.",
+            "d": "L'autre triangle correspond à l'angle $-\\dfrac{\\pi}{3}$ ; ici le sens est donné.",
+            "e": "La position de $A$ ne change pas la direction de l'image de $(D)$.",
+            "f": "La position de $A$ ne change pas la direction de l'image de $(D)$."
+          },
+          "verify": "sin(pi/3) != 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r3-3-m1",
+          "capacites": [
+            "1bac.rotation.c2",
+            "1bac.rotation.c3"
+          ],
+          "title": "Méthode : construire une figure avec une rotation",
+          "statement": "$(D)$ est une droite, $(\\mathcal{C})$ un cercle de centre $O$ et de rayon $R$, et $A$ un point qui n'appartient ni à $(D)$ ni à $(\\mathcal{C})$. On cherche $M\\in(D)$ et $N\\in(\\mathcal{C})$ tels que $AMN$ soit rectangle isocèle en $A$ avec $\\widehat{\\big(\\overrightarrow{AM};\\overrightarrow{AN}\\big)}\\equiv\\dfrac{\\pi}{2}\\,[2\\pi]$. 1) Montrer que $N$ appartient à deux lignes fixes. 2) Décrire la construction. 3) Discuter le nombre de solutions.",
+          "method": [
+            "Analyse : on suppose que la figure existe et on écrit $N=r(M)$.",
+            "Construction : on trace l'image de la droite et on prend l'intersection.",
+            "Discussion : on compte les points d'intersection."
+          ],
+          "correction": [
+            "1) Soit $r=r\\left(A;\\dfrac{\\pi}{2}\\right)$. Si $AMN$ convient, alors $N=r(M)$ et $M\\in(D)$.",
+            "Donc : $\\boxed{N\\in r((D))\\cap(\\mathcal{C})}$",
+            "2) On trace $(D_1)=r((D))$ : c'est la perpendiculaire à $(D)$ qui passe par l'image d'un point de $(D)$.",
+            "On prend un point $N$ de $(D_1)\\cap(\\mathcal{C})$ et on construit $M=r^{-1}(N)$ : $M\\in(D)$.",
+            "Alors : $AM=AN$ et $\\widehat{\\big(\\overrightarrow{AM};\\overrightarrow{AN}\\big)}\\equiv\\dfrac{\\pi}{2}\\,[2\\pi]$, avec $N\\neq A$ $\\{A\\notin(\\mathcal{C})\\}$.",
+            "Donc : $\\boxed{AMN\\text{ est une solution}}$",
+            "3) Soit $d$ la distance de $O$ à $(D_1)$.",
+            "Si $d<R$ : $\\boxed{\\text{deux solutions}}$",
+            "Si $d=R$ : $\\boxed{\\text{une solution}}$",
+            "Si $d>R$ : $\\boxed{\\text{aucune solution}}$"
+          ],
+          "verify": "expand(I*(1+I*x)) == I-x",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

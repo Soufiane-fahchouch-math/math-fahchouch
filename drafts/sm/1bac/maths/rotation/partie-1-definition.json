@@ -1,0 +1,504 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-1-definition",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "rotation",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 1,
+  "title": "Définition et rotation réciproque",
+  "summary": "Tu sais trouver l'image d'un point par une rotation, reconnaître son centre et son angle, et utiliser la rotation réciproque.",
+  "capacites": [
+    "1bac.rotation.c1",
+    "1bac.rotation.c3"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "r1-1",
+      "number": 1,
+      "title": "Image d'un point",
+      "exercises": [
+        {
+          "id": "r1-1-q1",
+          "capacites": [
+            "1bac.rotation.c1"
+          ],
+          "difficulty": "easy",
+          "question": "$ABCDEF$ est un hexagone régulier de centre $O$ tel que $\\widehat{\\big(\\overrightarrow{OA};\\overrightarrow{OB}\\big)}\\equiv\\dfrac{\\pi}{3}\\,[2\\pi]$. L'image de $B$ par la rotation de centre $O$ et d'angle $\\dfrac{2\\pi}{3}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$D$"
+            },
+            {
+              "id": "b",
+              "text": "$F$"
+            },
+            {
+              "id": "c",
+              "text": "$C$"
+            },
+            {
+              "id": "d",
+              "text": "$E$"
+            },
+            {
+              "id": "e",
+              "text": "$B$"
+            },
+            {
+              "id": "f",
+              "text": "$A$"
+            }
+          ],
+          "answer": "a",
+          "hint": "D'un sommet au suivant, on tourne de $\\dfrac{\\pi}{3}$ autour de $O$.",
+          "correction": [
+            "On a : $OD=OB$ $\\{$hexagone régulier de centre $O\\}$.",
+            "On a : $\\widehat{\\big(\\overrightarrow{OB};\\overrightarrow{OD}\\big)}\\equiv\\widehat{\\big(\\overrightarrow{OB};\\overrightarrow{OC}\\big)}+\\widehat{\\big(\\overrightarrow{OC};\\overrightarrow{OD}\\big)}\\,[2\\pi]$.",
+            "Alors : $\\widehat{\\big(\\overrightarrow{OB};\\overrightarrow{OD}\\big)}\\equiv\\dfrac{\\pi}{3}+\\dfrac{\\pi}{3}\\equiv\\dfrac{2\\pi}{3}\\,[2\\pi]$.",
+            "Donc : $\\boxed{\\text{l'image de }B\\text{ est }D}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as tourné dans le sens indirect : l'angle $\\dfrac{2\\pi}{3}$ est positif.",
+            "c": "C'est l'image par la rotation d'angle $\\dfrac{\\pi}{3}$ : il faut avancer de deux sommets.",
+            "d": "C'est le symétrique de $B$ par rapport à $O$ : l'angle serait $\\pi$.",
+            "e": "Seul le centre $O$ est invariant, car $\\dfrac{2\\pi}{3}\\not\\equiv0\\,[2\\pi]$.",
+            "f": "C'est l'image par la rotation d'angle $-\\dfrac{\\pi}{3}$."
+          },
+          "verify": "Abs(N(exp(I*pi/3)*exp(2*I*pi/3)-exp(I*pi))) < 1e-9",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "r1-1-q2",
+          "capacites": [
+            "1bac.rotation.c1"
+          ],
+          "difficulty": "medium",
+          "question": "$ABCDEF$ est un hexagone régulier de centre $O$ tel que $\\widehat{\\big(\\overrightarrow{OA};\\overrightarrow{OB}\\big)}\\equiv\\dfrac{\\pi}{3}\\,[2\\pi]$. L'image de $B$ par la rotation de centre $A$ et d'angle $\\dfrac{\\pi}{3}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$O$"
+            },
+            {
+              "id": "b",
+              "text": "$F$"
+            },
+            {
+              "id": "c",
+              "text": "$C$"
+            },
+            {
+              "id": "d",
+              "text": "$D$"
+            },
+            {
+              "id": "e",
+              "text": "Le symétrique de $O$ par rapport à $(AB)$"
+            },
+            {
+              "id": "f",
+              "text": "$B$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Quelle est la nature du triangle $OAB$ ? Fais attention au sens.",
+          "correction": [
+            "On a : $OA=OB$ et $\\widehat{\\big(\\overrightarrow{OA};\\overrightarrow{OB}\\big)}\\equiv\\dfrac{\\pi}{3}\\,[2\\pi]$, alors $OAB$ est équilatéral direct.",
+            "Alors : $AO=AB$ et $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AO}\\big)}\\equiv\\dfrac{\\pi}{3}\\,[2\\pi]$.",
+            "Donc : $\\boxed{\\text{l'image de }B\\text{ est }O}$"
+          ],
+          "misconceptions": {
+            "b": "$AF=AB$, mais $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AF}\\big)}\\equiv\\dfrac{2\\pi}{3}\\,[2\\pi]$.",
+            "c": "$C$ est l'image de $B$ par la rotation de centre $O$ ; ici le centre est $A$, et $AC\\neq AB$.",
+            "d": "$AD=2AB$ : une rotation de centre $A$ garde la distance à $A$.",
+            "e": "C'est l'image par la rotation de centre $A$ et d'angle $-\\dfrac{\\pi}{3}$.",
+            "f": "Seul le centre $A$ est invariant."
+          },
+          "verify": "Abs(N(1+exp(I*pi/3)*(exp(I*pi/3)-1))) < 1e-9",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "r1-1-q3",
+          "capacites": [
+            "1bac.rotation.c1",
+            "1bac.rotation.c3"
+          ],
+          "difficulty": "medium",
+          "question": "$ABC$ est un triangle rectangle et isocèle en $A$ tel que $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AC}\\big)}\\equiv\\dfrac{\\pi}{2}\\,[2\\pi]$, et $I$ est le milieu de $[BC]$. Parmi ces rotations, laquelle transforme $B$ en $C$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$r\\left(A;\\dfrac{\\pi}{2}\\right)$"
+            },
+            {
+              "id": "b",
+              "text": "$r\\left(A;-\\dfrac{\\pi}{2}\\right)$"
+            },
+            {
+              "id": "c",
+              "text": "$r\\left(A;\\pi\\right)$"
+            },
+            {
+              "id": "d",
+              "text": "$r\\left(I;\\dfrac{\\pi}{2}\\right)$"
+            },
+            {
+              "id": "e",
+              "text": "$r\\left(I;-\\dfrac{\\pi}{2}\\right)$"
+            },
+            {
+              "id": "f",
+              "text": "$r\\left(A;\\dfrac{\\pi}{4}\\right)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$r(B)=C$ demande deux conditions : égalité des distances au centre, et bon angle orienté.",
+          "correction": [
+            "On a : $AB=AC$ $\\{ABC$ isocèle en $A\\}$.",
+            "On a : $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AC}\\big)}\\equiv\\dfrac{\\pi}{2}\\,[2\\pi]$.",
+            "Donc : $\\boxed{\\text{la rotation }r\\left(A;\\dfrac{\\pi}{2}\\right)\\text{ transforme }B\\text{ en }C}$"
+          ],
+          "misconceptions": {
+            "b": "Cette rotation transforme $C$ en $B$.",
+            "c": "L'image de $B$ serait son symétrique par rapport à $A$.",
+            "d": "$IB=IC$, mais $I$ est le milieu de $[BC]$ : l'angle est $\\pi$.",
+            "e": "$\\widehat{\\big(\\overrightarrow{IB};\\overrightarrow{IC}\\big)}\\equiv\\pi\\,[2\\pi]$, et non $-\\dfrac{\\pi}{2}$.",
+            "f": "$\\dfrac{\\pi}{4}$ est l'angle de $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AI}\\big)}$, pas celui de $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AC}\\big)}$."
+          },
+          "verify": "1*I == I",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "r1-1-q4",
+          "capacites": [
+            "1bac.rotation.c1",
+            "1bac.rotation.c3"
+          ],
+          "difficulty": "hard",
+          "question": "$ABCD$ est un carré de centre $O$ tel que $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AD}\\big)}\\equiv\\dfrac{\\pi}{2}\\,[2\\pi]$. $E$ est le point tel que $ABE$ soit équilatéral et $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AE}\\big)}\\equiv\\dfrac{\\pi}{3}\\,[2\\pi]$. L'angle de la rotation de centre $B$ qui transforme $E$ en $C$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\dfrac{\\pi}{6}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{\\pi}{6}$"
+            },
+            {
+              "id": "c",
+              "text": "$-\\dfrac{\\pi}{3}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{\\pi}{3}$"
+            },
+            {
+              "id": "e",
+              "text": "$-\\dfrac{\\pi}{2}$"
+            },
+            {
+              "id": "f",
+              "text": "$-\\dfrac{5\\pi}{6}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Relation de Chasles : $\\widehat{\\big(\\overrightarrow{BE};\\overrightarrow{BC}\\big)}\\equiv\\widehat{\\big(\\overrightarrow{BE};\\overrightarrow{BA}\\big)}+\\widehat{\\big(\\overrightarrow{BA};\\overrightarrow{BC}\\big)}\\,[2\\pi]$.",
+          "correction": [
+            "On a : $BE=BA=BC$, alors cette rotation existe et son angle est $\\widehat{\\big(\\overrightarrow{BE};\\overrightarrow{BC}\\big)}$.",
+            "$ABE$ est équilatéral direct, alors $\\widehat{\\big(\\overrightarrow{BE};\\overrightarrow{BA}\\big)}\\equiv\\dfrac{\\pi}{3}\\,[2\\pi]$.",
+            "$ABCD$ est un carré direct, alors $\\widehat{\\big(\\overrightarrow{BC};\\overrightarrow{BA}\\big)}\\equiv\\dfrac{\\pi}{2}\\,[2\\pi]$, c'est-à-dire $\\widehat{\\big(\\overrightarrow{BA};\\overrightarrow{BC}\\big)}\\equiv-\\dfrac{\\pi}{2}\\,[2\\pi]$.",
+            "Alors : $\\widehat{\\big(\\overrightarrow{BE};\\overrightarrow{BC}\\big)}\\equiv\\dfrac{\\pi}{3}-\\dfrac{\\pi}{2}\\,[2\\pi]$.",
+            "Donc : $\\boxed{\\text{l'angle est }-\\dfrac{\\pi}{6}}$"
+          ],
+          "misconceptions": {
+            "b": "Le sens est faux : $\\dfrac{\\pi}{6}$ est la mesure de $\\widehat{\\big(\\overrightarrow{BC};\\overrightarrow{BE}\\big)}$.",
+            "c": "C'est la mesure de $\\widehat{\\big(\\overrightarrow{BA};\\overrightarrow{BE}\\big)}$ : il faut l'angle entre $\\overrightarrow{BE}$ et $\\overrightarrow{BC}$.",
+            "d": "C'est la mesure de $\\widehat{\\big(\\overrightarrow{BE};\\overrightarrow{BA}\\big)}$.",
+            "e": "C'est la mesure de $\\widehat{\\big(\\overrightarrow{BA};\\overrightarrow{BC}\\big)}$ : ce serait la rotation qui transforme $A$ en $C$.",
+            "f": "Avec Chasles, $\\widehat{\\big(\\overrightarrow{BE};\\overrightarrow{BA}\\big)}\\equiv+\\dfrac{\\pi}{3}$ : tu as ajouté $-\\dfrac{\\pi}{3}$."
+          },
+          "verify": "Abs(N((exp(I*pi/3)-1)*exp(-I*pi/6)-I)) < 1e-9",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r1-2",
+      "number": 2,
+      "title": "Rotation réciproque et point invariant",
+      "exercises": [
+        {
+          "id": "r1-2-q1",
+          "capacites": [
+            "1bac.rotation.c1"
+          ],
+          "difficulty": "easy",
+          "question": "La rotation réciproque de $r\\left(O;\\dfrac{2\\pi}{5}\\right)$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$r\\left(O;-\\dfrac{2\\pi}{5}\\right)$"
+            },
+            {
+              "id": "b",
+              "text": "$r\\left(O;\\dfrac{2\\pi}{5}\\right)$"
+            },
+            {
+              "id": "c",
+              "text": "$r\\left(O;\\dfrac{3\\pi}{5}\\right)$"
+            },
+            {
+              "id": "d",
+              "text": "$r\\left(O;\\dfrac{7\\pi}{5}\\right)$"
+            },
+            {
+              "id": "e",
+              "text": "$r\\left(O;\\dfrac{5}{2\\pi}\\right)$"
+            },
+            {
+              "id": "f",
+              "text": "$r\\left(O;\\dfrac{4\\pi}{5}\\right)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pour revenir de $r(M)$ à $M$, on tourne du même angle dans l'autre sens.",
+          "correction": [
+            "La réciproque de $r\\left(O;\\alpha\\right)$ a le même centre $O$ et l'angle $-\\alpha$.",
+            "Donc : $\\boxed{r^{-1}=r\\left(O;-\\dfrac{2\\pi}{5}\\right)}$"
+          ],
+          "misconceptions": {
+            "b": "C'est la même rotation : pour revenir en arrière, on tourne dans l'autre sens.",
+            "c": "Tu as pris $\\pi-\\alpha$ : l'angle de la réciproque est $-\\alpha$.",
+            "d": "Tu as pris $\\pi+\\alpha$ : l'angle de la réciproque est $-\\alpha$.",
+            "e": "La réciproque n'est pas l'inverse du nombre $\\alpha$.",
+            "f": "C'est l'angle de $r\\circ r$."
+          },
+          "verify": "2*pi/5-2*pi/5 == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "r1-2-q2",
+          "capacites": [
+            "1bac.rotation.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $r$ la rotation de centre $A$ et d'angle $-\\dfrac{3\\pi}{4}$. $M$ et $N$ sont deux points distincts de $A$ tels que $r(M)=N$. Alors :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$AM=AN$ et $\\widehat{\\big(\\overrightarrow{AN};\\overrightarrow{AM}\\big)}\\equiv\\dfrac{3\\pi}{4}\\,[2\\pi]$"
+            },
+            {
+              "id": "b",
+              "text": "$AM=AN$ et $\\widehat{\\big(\\overrightarrow{AM};\\overrightarrow{AN}\\big)}\\equiv\\dfrac{3\\pi}{4}\\,[2\\pi]$"
+            },
+            {
+              "id": "c",
+              "text": "$MA=MN$ et $\\widehat{\\big(\\overrightarrow{MA};\\overrightarrow{MN}\\big)}\\equiv-\\dfrac{3\\pi}{4}\\,[2\\pi]$"
+            },
+            {
+              "id": "d",
+              "text": "$r^{-1}(M)=N$"
+            },
+            {
+              "id": "e",
+              "text": "$A$ est le milieu de $[MN]$"
+            },
+            {
+              "id": "f",
+              "text": "$AM=AN$ et $\\widehat{\\big(\\overrightarrow{AN};\\overrightarrow{AM}\\big)}\\equiv-\\dfrac{3\\pi}{4}\\,[2\\pi]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\widehat{\\big(\\overrightarrow{AN};\\overrightarrow{AM}\\big)}\\equiv-\\widehat{\\big(\\overrightarrow{AM};\\overrightarrow{AN}\\big)}\\,[2\\pi]$.",
+          "correction": [
+            "On a : $r(M)=N$, alors $AN=AM$ et $\\widehat{\\big(\\overrightarrow{AM};\\overrightarrow{AN}\\big)}\\equiv-\\dfrac{3\\pi}{4}\\,[2\\pi]$.",
+            "Or : $\\widehat{\\big(\\overrightarrow{AN};\\overrightarrow{AM}\\big)}\\equiv-\\widehat{\\big(\\overrightarrow{AM};\\overrightarrow{AN}\\big)}\\,[2\\pi]$.",
+            "Donc : $\\boxed{AM=AN\\ \\text{ et }\\ \\widehat{\\big(\\overrightarrow{AN};\\overrightarrow{AM}\\big)}\\equiv\\dfrac{3\\pi}{4}\\,[2\\pi]}$"
+          ],
+          "misconceptions": {
+            "b": "$\\widehat{\\big(\\overrightarrow{AM};\\overrightarrow{AN}\\big)}$ est l'angle de $r$, c'est-à-dire $-\\dfrac{3\\pi}{4}$.",
+            "c": "Le centre est $A$ : c'est lui qui est l'origine des deux vecteurs.",
+            "d": "$r(M)=N$ équivaut à $r^{-1}(N)=M$.",
+            "e": "Cela arrive seulement si l'angle est $\\pi$.",
+            "f": "$\\widehat{\\big(\\overrightarrow{AN};\\overrightarrow{AM}\\big)}\\equiv-\\widehat{\\big(\\overrightarrow{AM};\\overrightarrow{AN}\\big)}$ : le signe change."
+          },
+          "verify": "-(-3*pi/4) == 3*pi/4",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "r1-2-q3",
+          "capacites": [
+            "1bac.rotation.c1",
+            "1bac.rotation.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $r$ une rotation de centre $O$ et d'angle $\\alpha\\not\\equiv0\\,[2\\pi]$, $M$ un point distinct de $O$ et $N=r(M)$. Le point $O$ appartient toujours :",
+          "options": [
+            {
+              "id": "a",
+              "text": "à la médiatrice de $[MN]$"
+            },
+            {
+              "id": "b",
+              "text": "à la droite $(MN)$"
+            },
+            {
+              "id": "c",
+              "text": "au cercle de diamètre $[MN]$"
+            },
+            {
+              "id": "d",
+              "text": "au cercle de centre $M$ passant par $N$"
+            },
+            {
+              "id": "e",
+              "text": "à la perpendiculaire à $(MN)$ passant par $M$"
+            },
+            {
+              "id": "f",
+              "text": "au segment $[MN]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Compare les distances $OM$ et $ON$.",
+          "correction": [
+            "On a : $r(M)=N$, alors $OM=ON$.",
+            "Alors : $O$ est équidistant de $M$ et $N$.",
+            "Donc : $\\boxed{O\\text{ appartient à la médiatrice de }[MN]}$"
+          ],
+          "misconceptions": {
+            "b": "C'est vrai seulement si $\\alpha\\equiv\\pi\\,[2\\pi]$.",
+            "c": "C'est vrai seulement si $\\alpha\\equiv\\dfrac{\\pi}{2}$ ou $-\\dfrac{\\pi}{2}\\,[2\\pi]$.",
+            "d": "C'est vrai seulement si $OMN$ est équilatéral.",
+            "e": "$OMN$ est isocèle en $O$ : il ne peut pas être rectangle en $M$.",
+            "f": "C'est vrai seulement si $O$ est le milieu de $[MN]$."
+          },
+          "verify": "Abs(exp(I*pi/7)) == 1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "r1-2-q4",
+          "capacites": [
+            "1bac.rotation.c1",
+            "1bac.rotation.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $r$ une rotation d'angle $\\alpha$, et $A$, $B$, $C$ trois points deux à deux distincts tels que $r(A)=B$, $r(B)=C$ et $r(C)=A$. Alors :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$ABC$ est équilatéral et $\\alpha\\equiv\\dfrac{2\\pi}{3}$ ou $\\alpha\\equiv-\\dfrac{2\\pi}{3}\\,[2\\pi]$"
+            },
+            {
+              "id": "b",
+              "text": "$ABC$ est équilatéral et $\\alpha\\equiv\\dfrac{2\\pi}{3}\\,[2\\pi]$ obligatoirement"
+            },
+            {
+              "id": "c",
+              "text": "$ABC$ est équilatéral et $\\alpha\\equiv\\dfrac{\\pi}{3}$ ou $\\alpha\\equiv-\\dfrac{\\pi}{3}\\,[2\\pi]$"
+            },
+            {
+              "id": "d",
+              "text": "$ABC$ est rectangle isocèle et $\\alpha\\equiv\\dfrac{\\pi}{2}$ ou $\\alpha\\equiv-\\dfrac{\\pi}{2}\\,[2\\pi]$"
+            },
+            {
+              "id": "e",
+              "text": "$\\alpha\\equiv0\\,[2\\pi]$"
+            },
+            {
+              "id": "f",
+              "text": "$\\alpha\\equiv\\pi\\,[2\\pi]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Applique $r$ trois fois à $A$ : de quel angle as-tu tourné ?",
+          "correction": [
+            "Soit $O$ le centre de $r$. Si $A=O$, alors $B=r(O)=O=A$ : impossible. Alors $A\\neq O$.",
+            "On a : $\\widehat{\\big(\\overrightarrow{OA};\\overrightarrow{OB}\\big)}\\equiv\\widehat{\\big(\\overrightarrow{OB};\\overrightarrow{OC}\\big)}\\equiv\\widehat{\\big(\\overrightarrow{OC};\\overrightarrow{OA}\\big)}\\equiv\\alpha\\,[2\\pi]$.",
+            "Alors : $3\\alpha\\equiv0\\,[2\\pi]$, c'est-à-dire $\\alpha\\equiv0$ ou $\\dfrac{2\\pi}{3}$ ou $-\\dfrac{2\\pi}{3}\\,[2\\pi]$.",
+            "Or : $A\\neq B$, alors $\\alpha\\not\\equiv0\\,[2\\pi]$.",
+            "La rotation conserve les distances, alors $AB=BC=CA$.",
+            "Donc : $\\boxed{ABC\\text{ est équilatéral}}$ et $\\boxed{\\alpha\\equiv\\pm\\dfrac{2\\pi}{3}\\,[2\\pi]}$."
+          ],
+          "misconceptions": {
+            "b": "Le sens de $ABC$ n'est pas donné : l'angle peut aussi être $-\\dfrac{2\\pi}{3}$.",
+            "c": "Trois fois $\\dfrac{\\pi}{3}$ donne $\\pi$ : on ne revient pas en $A$.",
+            "d": "Après trois quarts de tour, on ne revient pas au point de départ.",
+            "e": "Alors $r$ serait l'identité et $A=B$ : c'est impossible.",
+            "f": "Alors $r(B)=A$, donc $C=A$ : c'est impossible."
+          },
+          "verify": "3*2*pi/3 == 2*pi",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r1-2-m1",
+          "capacites": [
+            "1bac.rotation.c1",
+            "1bac.rotation.c3"
+          ],
+          "title": "Méthode : montrer qu'un point est l'image d'un autre",
+          "statement": "$ABC$ est un triangle équilatéral tel que $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AC}\\big)}\\equiv\\dfrac{\\pi}{3}\\,[2\\pi]$. $D$ est le symétrique de $A$ par rapport à $(BC)$ et $r=r\\left(B;\\dfrac{\\pi}{3}\\right)$. 1) Montrer que $r(C)=A$. 2) Montrer que $r(D)=C$. 3) En déduire $r^{-1}(A)$ et l'image de $D$ par $r\\circ r$.",
+          "method": [
+            "On montre l'égalité des distances au centre.",
+            "On calcule l'angle orienté : origine au centre, point de départ d'abord.",
+            "On conclut avec la définition de la rotation."
+          ],
+          "correction": [
+            "1) On a : $BA=BC$ et $\\widehat{\\big(\\overrightarrow{BC};\\overrightarrow{BA}\\big)}\\equiv\\dfrac{\\pi}{3}\\,[2\\pi]$ $\\{ABC$ équilatéral direct$\\}$.",
+            "Donc : $\\boxed{r(C)=A}$",
+            "2) On a : $BD=BA=BC$ $\\{$la symétrie axiale conserve les distances$\\}$.",
+            "La symétrie d'axe $(BC)$ change le signe des angles, alors $\\widehat{\\big(\\overrightarrow{BC};\\overrightarrow{BD}\\big)}\\equiv-\\widehat{\\big(\\overrightarrow{BC};\\overrightarrow{BA}\\big)}\\equiv-\\dfrac{\\pi}{3}\\,[2\\pi]$.",
+            "Alors : $\\widehat{\\big(\\overrightarrow{BD};\\overrightarrow{BC}\\big)}\\equiv\\dfrac{\\pi}{3}\\,[2\\pi]$.",
+            "Donc : $\\boxed{r(D)=C}$",
+            "3) On a : $r(C)=A$. Donc : $\\boxed{r^{-1}(A)=C}$",
+            "On a : $r(r(D))=r(C)=A$. Donc : $\\boxed{r\\circ r(D)=A}$"
+          ],
+          "verify": "Abs(N(1+exp(I*pi/3)*(exp(I*pi/3)-1))) < 1e-9 and Abs(N(1+exp(I*pi/3)*exp(I*pi/3)-exp(I*pi/3))) < 1e-9",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

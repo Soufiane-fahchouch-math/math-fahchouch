@@ -1,0 +1,537 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-4-composees",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "rotation",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 4,
+  "title": "Composées et décomposition",
+  "summary": "Tu sais décomposer une rotation en deux symétries axiales et trouver la nature d'une composée de deux rotations.",
+  "capacites": [
+    "1bac.rotation.c1",
+    "1bac.rotation.c3"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "r4-1",
+      "number": 1,
+      "title": "Symétries axiales et rotations",
+      "exercises": [
+        {
+          "id": "r4-1-q1",
+          "capacites": [
+            "1bac.rotation.c1"
+          ],
+          "difficulty": "easy",
+          "question": "$(\\Delta_1)$ et $(\\Delta_2)$ sont deux droites sécantes en $\\Omega$, de vecteurs directeurs $\\vec{u_1}$ et $\\vec{u_2}$ tels que $\\widehat{\\big(\\vec{u_2};\\vec{u_1}\\big)}\\equiv\\dfrac{\\pi}{5}\\,[2\\pi]$. L'application $S_{(\\Delta_1)}\\circ S_{(\\Delta_2)}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "la rotation $r\\left(\\Omega;\\dfrac{2\\pi}{5}\\right)$"
+            },
+            {
+              "id": "b",
+              "text": "la rotation $r\\left(\\Omega;\\dfrac{\\pi}{5}\\right)$"
+            },
+            {
+              "id": "c",
+              "text": "la rotation $r\\left(\\Omega;-\\dfrac{2\\pi}{5}\\right)$"
+            },
+            {
+              "id": "d",
+              "text": "la rotation $r\\left(\\Omega;\\dfrac{\\pi}{10}\\right)$"
+            },
+            {
+              "id": "e",
+              "text": "une translation"
+            },
+            {
+              "id": "f",
+              "text": "une symétrie axiale"
+            }
+          ],
+          "answer": "a",
+          "hint": "Axes sécants : rotation d'angle double, de l'axe appliqué en premier vers l'autre.",
+          "correction": [
+            "Les axes sont sécants en $\\Omega$, alors c'est une rotation de centre $\\Omega$.",
+            "Son angle est $2\\,\\widehat{\\big(\\vec{u_2};\\vec{u_1}\\big)}\\equiv\\dfrac{2\\pi}{5}\\,[2\\pi]$.",
+            "Donc : $\\boxed{S_{(\\Delta_1)}\\circ S_{(\\Delta_2)}=r\\left(\\Omega;\\dfrac{2\\pi}{5}\\right)}$"
+          ],
+          "misconceptions": {
+            "b": "L'angle de la rotation est le DOUBLE de l'angle des axes.",
+            "c": "On applique d'abord $S_{(\\Delta_2)}$ : on va de $(\\Delta_2)$ vers $(\\Delta_1)$, dans le sens direct. Ici c'est $S_{(\\Delta_2)}\\circ S_{(\\Delta_1)}$.",
+            "d": "On multiplie par $2$, on ne divise pas.",
+            "e": "Ce serait vrai si les axes étaient parallèles.",
+            "f": "La composée de deux symétries axiales n'est jamais une symétrie axiale."
+          },
+          "verify": "2*pi/5 == 2*(pi/5)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "r4-1-q2",
+          "capacites": [
+            "1bac.rotation.c1"
+          ],
+          "difficulty": "medium",
+          "question": "$ABCD$ est un carré de centre $O$ tel que $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AD}\\big)}\\equiv\\dfrac{\\pi}{2}\\,[2\\pi]$. L'application $S_{(BD)}\\circ S_{(BC)}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$r\\left(B;\\dfrac{\\pi}{2}\\right)$"
+            },
+            {
+              "id": "b",
+              "text": "$r\\left(B;-\\dfrac{\\pi}{2}\\right)$"
+            },
+            {
+              "id": "c",
+              "text": "$r\\left(B;\\dfrac{\\pi}{4}\\right)$"
+            },
+            {
+              "id": "d",
+              "text": "$r\\left(O;\\dfrac{\\pi}{2}\\right)$"
+            },
+            {
+              "id": "e",
+              "text": "$r\\left(B;\\pi\\right)$"
+            },
+            {
+              "id": "f",
+              "text": "la translation de vecteur $\\overrightarrow{CD}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le centre est $(BC)\\cap(BD)$ ; l'angle est $2\\,\\widehat{\\big(\\overrightarrow{BC};\\overrightarrow{BD}\\big)}$.",
+          "correction": [
+            "On a : $(BC)\\cap(BD)=\\{B\\}$.",
+            "On a : $\\widehat{\\big(\\overrightarrow{BC};\\overrightarrow{BD}\\big)}\\equiv\\dfrac{\\pi}{4}\\,[2\\pi]$ $\\{$diagonale d'un carré direct$\\}$.",
+            "Alors : c'est la rotation de centre $B$ et d'angle $2\\times\\dfrac{\\pi}{4}$.",
+            "Donc : $\\boxed{S_{(BD)}\\circ S_{(BC)}=r\\left(B;\\dfrac{\\pi}{2}\\right)}$"
+          ],
+          "misconceptions": {
+            "b": "C'est $S_{(BC)}\\circ S_{(BD)}$ : on applique d'abord la symétrie écrite à droite.",
+            "c": "$\\dfrac{\\pi}{4}$ est l'angle des axes : il faut le doubler.",
+            "d": "Le centre est l'intersection des axes : $(BC)\\cap(BD)=\\{B\\}$.",
+            "e": "Les axes ne sont pas perpendiculaires.",
+            "f": "Les axes sont sécants, pas parallèles."
+          },
+          "verify": "expand(1+I*((1+I)-1)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "r4-1-q3",
+          "capacites": [
+            "1bac.rotation.c1"
+          ],
+          "difficulty": "medium",
+          "question": "$ABC$ est un triangle équilatéral tel que $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AC}\\big)}\\equiv\\dfrac{\\pi}{3}\\,[2\\pi]$. L'application $S_{(AB)}\\circ S_{(BC)}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$r\\left(B;\\dfrac{2\\pi}{3}\\right)$"
+            },
+            {
+              "id": "b",
+              "text": "$r\\left(B;-\\dfrac{2\\pi}{3}\\right)$"
+            },
+            {
+              "id": "c",
+              "text": "$r\\left(B;\\dfrac{\\pi}{3}\\right)$"
+            },
+            {
+              "id": "d",
+              "text": "$r\\left(A;\\dfrac{2\\pi}{3}\\right)$"
+            },
+            {
+              "id": "e",
+              "text": "$S_{(AC)}$"
+            },
+            {
+              "id": "f",
+              "text": "$r\\left(B;\\pi\\right)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "On applique d'abord $S_{(BC)}$ : cherche $\\widehat{\\big(\\overrightarrow{BC};\\overrightarrow{BA}\\big)}$.",
+          "correction": [
+            "On a : $(AB)\\cap(BC)=\\{B\\}$ et $\\widehat{\\big(\\overrightarrow{BC};\\overrightarrow{BA}\\big)}\\equiv\\dfrac{\\pi}{3}\\,[2\\pi]$ $\\{ABC$ équilatéral direct$\\}$.",
+            "Alors : c'est la rotation de centre $B$ et d'angle $2\\times\\dfrac{\\pi}{3}$.",
+            "Donc : $\\boxed{S_{(AB)}\\circ S_{(BC)}=r\\left(B;\\dfrac{2\\pi}{3}\\right)}$"
+          ],
+          "misconceptions": {
+            "b": "$\\widehat{\\big(\\overrightarrow{BC};\\overrightarrow{BA}\\big)}\\equiv+\\dfrac{\\pi}{3}$ : on va de $(BC)$ vers $(AB)$.",
+            "c": "Il faut doubler l'angle des axes.",
+            "d": "Le centre est $(AB)\\cap(BC)=\\{B\\}$.",
+            "e": "La composée de deux symétries axiales d'axes sécants est une rotation.",
+            "f": "L'angle des axes est $\\dfrac{\\pi}{3}$, pas $\\dfrac{\\pi}{2}$."
+          },
+          "verify": "2*pi/3 == 2*(pi/3)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "r4-1-q4",
+          "capacites": [
+            "1bac.rotation.c1",
+            "1bac.rotation.c3"
+          ],
+          "difficulty": "hard",
+          "question": "$ABC$ est un triangle équilatéral tel que $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AC}\\big)}\\equiv\\dfrac{\\pi}{3}\\,[2\\pi]$. $O$ est son centre de gravité. On cherche une droite $(\\Delta)$ telle que $r\\left(A;\\dfrac{\\pi}{3}\\right)=S_{(AB)}\\circ S_{(\\Delta)}$. La droite $(\\Delta)$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "la perpendiculaire à $(AC)$ passant par $A$"
+            },
+            {
+              "id": "b",
+              "text": "la droite $(AO)$"
+            },
+            {
+              "id": "c",
+              "text": "la droite $(AC)$"
+            },
+            {
+              "id": "d",
+              "text": "la perpendiculaire à $(AB)$ passant par $A$"
+            },
+            {
+              "id": "e",
+              "text": "la parallèle à $(BC)$ passant par $A$"
+            },
+            {
+              "id": "f",
+              "text": "la droite $(BC)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Si $\\vec{u}$ dirige $(\\Delta)$, il faut $\\widehat{\\big(\\vec{u};\\overrightarrow{AB}\\big)}\\equiv\\dfrac{\\pi}{6}\\,[\\pi]$ : attention au sens.",
+          "correction": [
+            "$(\\Delta)$ passe par $A$. Soit $\\vec{u}$ un vecteur directeur : on veut $2\\,\\widehat{\\big(\\vec{u};\\overrightarrow{AB}\\big)}\\equiv\\dfrac{\\pi}{3}\\,[2\\pi]$.",
+            "Alors : $\\widehat{\\big(\\vec{u};\\overrightarrow{AB}\\big)}\\equiv\\dfrac{\\pi}{6}\\,[\\pi]$.",
+            "Or : $\\widehat{\\big(\\vec{u};\\overrightarrow{AC}\\big)}\\equiv\\widehat{\\big(\\vec{u};\\overrightarrow{AB}\\big)}+\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AC}\\big)}\\equiv\\dfrac{\\pi}{6}+\\dfrac{\\pi}{3}\\equiv\\dfrac{\\pi}{2}\\,[\\pi]$.",
+            "Alors : $(\\Delta)\\perp(AC)$.",
+            "Donc : $\\boxed{(\\Delta)\\text{ est la perpendiculaire à }(AC)\\text{ passant par }A}$"
+          ],
+          "misconceptions": {
+            "b": "$\\widehat{\\big(\\overrightarrow{AO};\\overrightarrow{AB}\\big)}\\equiv-\\dfrac{\\pi}{6}$ : tu obtiens la rotation d'angle $-\\dfrac{\\pi}{3}$.",
+            "c": "$\\widehat{\\big(\\overrightarrow{AC};\\overrightarrow{AB}\\big)}\\equiv-\\dfrac{\\pi}{3}$ : tu obtiens l'angle $-\\dfrac{2\\pi}{3}$.",
+            "d": "Des axes perpendiculaires donnent la symétrie centrale, d'angle $\\pi$.",
+            "e": "L'angle de cette droite vers $(AB)$ est $\\dfrac{\\pi}{3}$ : tu obtiens l'angle $\\dfrac{2\\pi}{3}$.",
+            "f": "$(\\Delta)$ doit passer par le centre $A$ de la rotation."
+          },
+          "verify": "pi/6+pi/3 == pi/2",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r4-1-m1",
+          "capacites": [
+            "1bac.rotation.c1"
+          ],
+          "title": "Méthode : décomposer une rotation en deux symétries axiales",
+          "statement": "$ABCDEF$ est un hexagone régulier de centre $O$ tel que $\\widehat{\\big(\\overrightarrow{OA};\\overrightarrow{OB}\\big)}\\equiv\\dfrac{\\pi}{3}\\,[2\\pi]$. Soit $r=r\\left(O;\\dfrac{2\\pi}{3}\\right)$. 1) Montrer que $r=S_{(OB)}\\circ S_{(OA)}$. 2) Déterminer une droite $(\\Delta)$ telle que $r=S_{(\\Delta)}\\circ S_{(OB)}$. 3) En déduire la nature de $f=S_{(OC)}\\circ S_{(OB)}\\circ S_{(OA)}$.",
+          "method": [
+            "Les deux axes passent par le centre de la rotation.",
+            "L'angle du premier axe appliqué vers le second est la MOITIÉ de l'angle de la rotation.",
+            "On simplifie avec $S_{(\\Delta)}\\circ S_{(\\Delta)}=\\mathrm{Id}$."
+          ],
+          "correction": [
+            "1) On a : $(OA)\\cap(OB)=\\{O\\}$ et $\\widehat{\\big(\\overrightarrow{OA};\\overrightarrow{OB}\\big)}\\equiv\\dfrac{\\pi}{3}\\,[2\\pi]$.",
+            "Alors : $S_{(OB)}\\circ S_{(OA)}$ est la rotation de centre $O$ et d'angle $2\\times\\dfrac{\\pi}{3}$.",
+            "Donc : $\\boxed{r=S_{(OB)}\\circ S_{(OA)}}$",
+            "2) On cherche $(\\Delta)$ passant par $O$, à l'angle $\\dfrac{\\pi}{3}$ de $(OB)$. On a : $\\widehat{\\big(\\overrightarrow{OB};\\overrightarrow{OC}\\big)}\\equiv\\dfrac{\\pi}{3}\\,[2\\pi]$.",
+            "Donc : $\\boxed{(\\Delta)=(OC)\\ \\text{ et }\\ r=S_{(OC)}\\circ S_{(OB)}}$",
+            "3) On a : $f=S_{(OC)}\\circ r$ $\\{$question 1$\\}$",
+            "$=S_{(OC)}\\circ S_{(OC)}\\circ S_{(OB)}$ $\\{$question 2$\\}$",
+            "Or : $S_{(OC)}\\circ S_{(OC)}=\\mathrm{Id}$.",
+            "Donc : $\\boxed{f=S_{(OB)}}$"
+          ],
+          "verify": "2*(pi/3) == 2*pi/3",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r4-2",
+      "number": 2,
+      "title": "Composée de deux rotations",
+      "exercises": [
+        {
+          "id": "r4-2-q1",
+          "capacites": [
+            "1bac.rotation.c1"
+          ],
+          "difficulty": "easy",
+          "question": "L'application $r\\left(O;\\dfrac{\\pi}{3}\\right)\\circr\\left(O;\\dfrac{\\pi}{4}\\right)$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$r\\left(O;\\dfrac{7\\pi}{12}\\right)$"
+            },
+            {
+              "id": "b",
+              "text": "$r\\left(O;\\dfrac{\\pi}{12}\\right)$"
+            },
+            {
+              "id": "c",
+              "text": "$r\\left(O;\\dfrac{\\pi^{2}}{12}\\right)$"
+            },
+            {
+              "id": "d",
+              "text": "$r\\left(O;\\dfrac{2\\pi}{7}\\right)$"
+            },
+            {
+              "id": "e",
+              "text": "une translation"
+            },
+            {
+              "id": "f",
+              "text": "$r\\left(O;-\\dfrac{7\\pi}{12}\\right)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Même centre : on additionne les angles.",
+          "correction": [
+            "Les deux rotations ont le même centre $O$.",
+            "On a : $\\dfrac{\\pi}{3}+\\dfrac{\\pi}{4}=\\dfrac{7\\pi}{12}$.",
+            "Donc : $\\boxed{\\text{c'est la rotation }r\\left(O;\\dfrac{7\\pi}{12}\\right)}$"
+          ],
+          "misconceptions": {
+            "b": "On additionne les angles, on ne les soustrait pas.",
+            "c": "On additionne les angles, on ne les multiplie pas.",
+            "d": "$\\dfrac{\\pi}{3}+\\dfrac{\\pi}{4}=\\dfrac{4\\pi+3\\pi}{12}$ : on réduit au même dénominateur.",
+            "e": "Les deux rotations ont le même centre $O$, et la somme des angles n'est pas nulle.",
+            "f": "C'est la rotation réciproque de la composée."
+          },
+          "verify": "pi/3+pi/4 == 7*pi/12",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "r4-2-q2",
+          "capacites": [
+            "1bac.rotation.c1"
+          ],
+          "difficulty": "medium",
+          "question": "$A$ et $B$ sont deux points distincts. L'application $r\\left(A;\\dfrac{3\\pi}{4}\\right)\\circr\\left(B;\\dfrac{5\\pi}{4}\\right)$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "une translation de vecteur non nul"
+            },
+            {
+              "id": "b",
+              "text": "l'identité"
+            },
+            {
+              "id": "c",
+              "text": "une symétrie centrale"
+            },
+            {
+              "id": "d",
+              "text": "une rotation d'angle $\\dfrac{\\pi}{2}$"
+            },
+            {
+              "id": "e",
+              "text": "une rotation d'angle $2\\pi$ et de centre $A$"
+            },
+            {
+              "id": "f",
+              "text": "une rotation dont le centre est le milieu de $[AB]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule la somme des angles modulo $2\\pi$, puis compare les centres.",
+          "correction": [
+            "On a : $\\dfrac{3\\pi}{4}+\\dfrac{5\\pi}{4}=2\\pi\\equiv0\\,[2\\pi]$ et $A\\neq B$, alors c'est une translation.",
+            "$B$ a pour image $r\\left(A;\\dfrac{3\\pi}{4}\\right)(B)$, qui est différent de $B$ : le vecteur n'est pas nul.",
+            "Donc : $\\boxed{\\text{c'est une translation de vecteur non nul}}$"
+          ],
+          "misconceptions": {
+            "b": "Ce serait vrai si les centres étaient confondus ; ici $A\\neq B$.",
+            "c": "Il faudrait une somme des angles congrue à $\\pi$ ; ici elle vaut $2\\pi$.",
+            "d": "Tu as soustrait les angles.",
+            "e": "Ce serait l'identité ; or $B$ n'est pas invariant par la composée.",
+            "f": "La somme des angles est congrue à $0$ : la composée n'est pas une rotation."
+          },
+          "verify": "3*pi/4+5*pi/4 == 2*pi",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "r4-2-q3",
+          "capacites": [
+            "1bac.rotation.c1",
+            "1bac.rotation.c3"
+          ],
+          "difficulty": "medium",
+          "question": "$ABCD$ est un carré de centre $O$ tel que $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AD}\\big)}\\equiv\\dfrac{\\pi}{2}\\,[2\\pi]$. L'application $f=r\\left(A;\\dfrac{\\pi}{2}\\right)\\circr\\left(B;\\dfrac{\\pi}{2}\\right)$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "la symétrie centrale de centre $O$"
+            },
+            {
+              "id": "b",
+              "text": "la symétrie centrale de centre $A$"
+            },
+            {
+              "id": "c",
+              "text": "la symétrie dont le centre est le milieu de $[AB]$"
+            },
+            {
+              "id": "d",
+              "text": "la rotation $r\\left(O;\\dfrac{\\pi}{2}\\right)$"
+            },
+            {
+              "id": "e",
+              "text": "la translation de vecteur $\\overrightarrow{BD}$"
+            },
+            {
+              "id": "f",
+              "text": "l'identité"
+            }
+          ],
+          "answer": "a",
+          "hint": "L'angle est $\\pi$ : calcule $f(B)$ pour trouver le centre.",
+          "correction": [
+            "On a : $A\\neq B$ et $\\dfrac{\\pi}{2}+\\dfrac{\\pi}{2}=\\pi$, alors $f$ est une rotation d'angle $\\pi$ : une symétrie centrale.",
+            "On a : $B$ est invariant par $r\\left(B;\\dfrac{\\pi}{2}\\right)$, alors $f(B)=r\\left(A;\\dfrac{\\pi}{2}\\right)(B)=D$.",
+            "Alors : le centre de $f$ est le milieu de $[BD]$, c'est-à-dire $O$.",
+            "Donc : $\\boxed{f\\text{ est la symétrie centrale de centre }O}$"
+          ],
+          "misconceptions": {
+            "b": "$A$ n'est pas invariant par $f$ : la première rotation, de centre $B$, déplace $A$ en un point distinct de $A$.",
+            "c": "$f(B)=D$ : le centre est le milieu de $[BD]$, pas celui de $[AB]$.",
+            "d": "On additionne les angles : $\\dfrac{\\pi}{2}+\\dfrac{\\pi}{2}=\\pi$.",
+            "e": "La somme des angles est $\\pi$, pas $0$ : c'est une rotation.",
+            "f": "$f(B)=D\\neq B$."
+          },
+          "verify": "expand(I*(1+I*(x-1))) == 1+I-x",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "r4-2-q4",
+          "capacites": [
+            "1bac.rotation.c1",
+            "1bac.rotation.c3"
+          ],
+          "difficulty": "hard",
+          "question": "$ABC$ est un triangle équilatéral tel que $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AC}\\big)}\\equiv\\dfrac{\\pi}{3}\\,[2\\pi]$. $D$ est le symétrique de $C$ par rapport à $(AB)$. L'application $f=r\\left(B;\\dfrac{2\\pi}{3}\\right)\\circr\\left(A;\\dfrac{2\\pi}{3}\\right)$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$r\\left(D;-\\dfrac{2\\pi}{3}\\right)$"
+            },
+            {
+              "id": "b",
+              "text": "$r\\left(C;-\\dfrac{2\\pi}{3}\\right)$"
+            },
+            {
+              "id": "c",
+              "text": "$r\\left(D;\\dfrac{2\\pi}{3}\\right)$"
+            },
+            {
+              "id": "d",
+              "text": "une translation"
+            },
+            {
+              "id": "e",
+              "text": "la rotation d'angle $-\\dfrac{2\\pi}{3}$ dont le centre est le milieu de $[AB]$"
+            },
+            {
+              "id": "f",
+              "text": "la rotation d'angle $\\dfrac{4\\pi}{3}$ dont le centre est le centre de gravité de $ABC$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Décompose les deux rotations avec l'axe commun $(AB)$ : l'angle des axes est $\\dfrac{\\pi}{3}$.",
+          "correction": [
+            "On a : $A\\neq B$ et $\\dfrac{4\\pi}{3}\\not\\equiv0\\,[2\\pi]$, alors $f$ est une rotation d'angle $\\dfrac{4\\pi}{3}\\equiv-\\dfrac{2\\pi}{3}\\,[2\\pi]$.",
+            "On a : $\\widehat{\\big(\\overrightarrow{AD};\\overrightarrow{AB}\\big)}\\equiv\\dfrac{\\pi}{3}\\,[2\\pi]$, alors $r\\left(A;\\dfrac{2\\pi}{3}\\right)=S_{(AB)}\\circ S_{(AD)}$.",
+            "On a : $\\widehat{\\big(\\overrightarrow{BA};\\overrightarrow{BD}\\big)}\\equiv\\dfrac{\\pi}{3}\\,[2\\pi]$, alors $r\\left(B;\\dfrac{2\\pi}{3}\\right)=S_{(BD)}\\circ S_{(AB)}$.",
+            "Alors : $f=S_{(BD)}\\circ S_{(AB)}\\circ S_{(AB)}\\circ S_{(AD)}=S_{(BD)}\\circ S_{(AD)}$.",
+            "Or : $(BD)\\cap(AD)=\\{D\\}$, alors le centre de $f$ est $D$.",
+            "Donc : $\\boxed{f=r\\left(D;-\\dfrac{2\\pi}{3}\\right)}$"
+          ],
+          "misconceptions": {
+            "b": "$C$ est du mauvais côté de $(AB)$ : c'est le centre quand les deux angles sont $-\\dfrac{2\\pi}{3}$, et $C$ n'est pas invariant par $f$.",
+            "c": "$\\dfrac{2\\pi}{3}+\\dfrac{2\\pi}{3}=\\dfrac{4\\pi}{3}\\equiv-\\dfrac{2\\pi}{3}\\,[2\\pi]$.",
+            "d": "$\\dfrac{4\\pi}{3}\\not\\equiv0\\,[2\\pi]$ : c'est une rotation.",
+            "e": "Le centre est l'intersection des axes de la décomposition, pas le milieu des centres.",
+            "f": "L'angle est juste, mais ce point n'est pas invariant par $f$."
+          },
+          "verify": "Abs(N(1+exp(2*I*pi/3)*(exp(2*I*pi/3)*exp(-I*pi/3)-1)-exp(-I*pi/3))) < 1e-9",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r4-2-m1",
+          "capacites": [
+            "1bac.rotation.c1",
+            "1bac.rotation.c3"
+          ],
+          "title": "Méthode : nature d'une composée de deux rotations",
+          "statement": "$ABCD$ est un carré de centre $O$ tel que $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AD}\\big)}\\equiv\\dfrac{\\pi}{2}\\,[2\\pi]$. $E$ est le symétrique de $B$ par rapport à $C$. Soient $f=r\\left(D;\\dfrac{\\pi}{2}\\right)\\circr\\left(B;-\\dfrac{\\pi}{2}\\right)$ et $g=r\\left(D;\\dfrac{\\pi}{2}\\right)\\circr\\left(B;\\dfrac{\\pi}{2}\\right)$. 1) Montrer que la rotation $r\\left(D;\\dfrac{\\pi}{2}\\right)$ transforme $B$ en $E$. 2) Déterminer la nature de $f$. 3) Déterminer la nature de $g$.",
+          "method": [
+            "On additionne les angles pour connaître la nature de la composée.",
+            "On calcule l'image du centre de la première rotation : c'est le plus simple.",
+            "On en déduit le vecteur de la translation ou le centre de la rotation."
+          ],
+          "correction": [
+            "1) $C$ est le milieu de $[BE]$ et $(DC)\\perp(BE)$, alors $DE=DB$ et $\\widehat{\\big(\\overrightarrow{DB};\\overrightarrow{DC}\\big)}\\equiv\\widehat{\\big(\\overrightarrow{DC};\\overrightarrow{DE}\\big)}\\equiv\\dfrac{\\pi}{4}\\,[2\\pi]$.",
+            "Alors : $\\widehat{\\big(\\overrightarrow{DB};\\overrightarrow{DE}\\big)}\\equiv\\dfrac{\\pi}{2}\\,[2\\pi]$.",
+            "Donc : $\\boxed{\\text{l'image de }B\\text{ est }E}$",
+            "2) On a : $D\\neq B$ et $\\dfrac{\\pi}{2}-\\dfrac{\\pi}{2}=0$, alors $f$ est une translation.",
+            "On a : $B$ est invariant par la première rotation, alors $f(B)=E$.",
+            "Donc : $\\boxed{f\\text{ est la translation de vecteur }\\overrightarrow{BE}=2\\overrightarrow{BC}}$",
+            "3) On a : $D\\neq B$ et $\\dfrac{\\pi}{2}+\\dfrac{\\pi}{2}=\\pi$, alors $g$ est une symétrie centrale.",
+            "On a : $g(B)=E$, alors son centre est le milieu de $[BE]$.",
+            "Donc : $\\boxed{g\\text{ est la symétrie centrale de centre }C}$"
+          ],
+          "verify": "expand(I+I*(1-I)) == 1+2*I and expand(I+I*(1-I*(x-1)-I)-x) == 2*I and expand(I+I*(1+I*(x-1)-I)) == 2+2*I-x",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

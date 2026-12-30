@@ -442,12 +442,48 @@
       "number": 10,
       "mode": "entrainement",
       "semestre": "s1",
-      "locked": true,
       "title": {
         "fr": "Rotation",
         "en": "Rotation"
       },
-      "lessons": []
+      "lessons": [
+        {
+          "id": "partie-1-definition",
+          "number": 1,
+          "title": {
+            "fr": "Définition et rotation réciproque",
+            "en": "Definition and inverse rotation"
+          },
+          "file": "rotation/partie-1-definition.json"
+        },
+        {
+          "id": "partie-2-images-proprietes",
+          "number": 2,
+          "title": {
+            "fr": "Images de figures et propriétés",
+            "en": "Images of figures and properties"
+          },
+          "file": "rotation/partie-2-images-proprietes.json"
+        },
+        {
+          "id": "partie-3-reconnaitre",
+          "number": 3,
+          "title": {
+            "fr": "Reconnaître une rotation et résoudre des problèmes",
+            "en": "Recognising a rotation and solving problems"
+          },
+          "file": "rotation/partie-3-reconnaitre.json"
+        },
+        {
+          "id": "partie-4-composees",
+          "number": 4,
+          "title": {
+            "fr": "Composées et décomposition",
+            "en": "Compositions and decomposition"
+          },
+          "file": "rotation/partie-4-composees.json"
+        }
+      ]
     },
     {
       "id": "derivation-cours",

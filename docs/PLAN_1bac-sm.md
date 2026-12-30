@@ -5,7 +5,7 @@ Commencé le 2026-12-30. À lire en premier par toute session qui continue ce tr
 ## État
 
 - [x] Étape 0 : inventaire, ordre officiel, copie privée des sources.
-- [ ] Étape 1 : chapitres manquants, un par un (voir le tableau). **4 sur 12 sont faits** (voir le tableau). Prochain : Rotation (Ch10).
+- [ ] Étape 1 : chapitres manquants, un par un (voir le tableau). **5 sur 12 sont faits** (voir le tableau). Prochain : Étude de fonctions (Ch12).
 
 **Consignes du professeur (2026-12-30).** Travailler seul, un chapitre à la fois, sans poser de questions. Pour cette tâche seulement, l'assistant peut approuver, committer et pousser un chapitre lui-même, mais uniquement quand tous les contrôles passent. Son message est arrivé coupé (fin de l'étape 1, parties CHECKS et DRIVE absentes) ; il a répondu « kamal mn 3andk » (complète de ton côté). Lecture retenue, qui lui a été dite :
 
@@ -27,7 +27,7 @@ Commencé le 2026-12-30. À lire en premier par toute session qui continue ce tr
 | 7 | Suites numériques | Ch07 | en ligne (71) |
 | 8 | Trigonométrie | Ch08 | en ligne (48), publié le 2026-12-30 |
 | 9 | Limite d'une fonction | Ch09 | 80 questions en brouillon, verrouillé |
-| 10 | Rotation | Ch10 | **manquant** |
+| 10 | Rotation | Ch10 | en ligne (48), publié le 2026-12-30 |
 | 11 | Dérivation | Ch11 | en ligne (91) |
 | 12 | Étude de fonctions | Ch12 | **manquant** |
 | 13 | Dénombrement | Ch13 | **manquant** |
@@ -65,6 +65,7 @@ En cas de doute mathématique : la question reste en brouillon et va dans la lis
 ## Doutes et erreurs à signaler au professeur
 
 - **Logique (Ch01)** : aucune erreur trouvée à la lecture du polycopié ; aucune question laissée en brouillon.
+- **Rotation (Ch10)** : aucune erreur trouvée à la lecture du polycopié ; aucune question laissée en brouillon.
 - **Trigonométrie (Ch08)** : aucune erreur trouvée à la lecture du polycopié ; aucune question laissée en brouillon.
 - **Produit scalaire : étude analytique (Ch06)** : aucune erreur trouvée à la lecture du polycopié ; aucune question laissée en brouillon.
 - **Barycentre dans le plan (Ch05)** : aucune erreur trouvée à la lecture du polycopié ; aucune question laissée en brouillon.

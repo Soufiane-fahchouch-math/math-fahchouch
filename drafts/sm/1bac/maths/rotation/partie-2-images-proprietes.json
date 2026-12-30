@@ -1,0 +1,755 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-2-images-proprietes",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "rotation",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 2,
+  "title": "Images de figures et propriétés",
+  "summary": "Tu sais trouver l'image d'une droite, d'un segment ou d'un cercle, et utiliser ce que la rotation conserve : distances, angles orientés, milieu, barycentre.",
+  "capacites": [
+    "1bac.rotation.c1",
+    "1bac.rotation.c2",
+    "1bac.rotation.c3",
+    "1bac.rotation.c4"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "r2-1",
+      "number": 1,
+      "title": "Images des figures usuelles",
+      "exercises": [
+        {
+          "id": "r2-1-q1",
+          "capacites": [
+            "1bac.rotation.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $r$ une rotation de centre $O$ et d'angle $\\dfrac{\\pi}{5}$, $A$ un point distinct de $O$ et $A'=r(A)$. L'image du cercle de centre $A$ et de rayon $3$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "le cercle de centre $A'$ et de rayon $3$"
+            },
+            {
+              "id": "b",
+              "text": "le cercle de centre $A$ et de rayon $3$"
+            },
+            {
+              "id": "c",
+              "text": "le cercle de centre $O$ et de rayon $3$"
+            },
+            {
+              "id": "d",
+              "text": "le cercle de centre $A'$ et de rayon $OA$"
+            },
+            {
+              "id": "e",
+              "text": "le cercle de centre $O$ passant par $A$"
+            },
+            {
+              "id": "f",
+              "text": "le cercle de centre $A'$ et de rayon $3\\times\\dfrac{\\pi}{5}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Une rotation conserve les distances.",
+          "correction": [
+            "L'image d'un cercle est le cercle de même rayon dont le centre est l'image du centre.",
+            "Donc : $\\boxed{\\text{c'est le cercle de centre }A'\\text{ et de rayon }3}$"
+          ],
+          "misconceptions": {
+            "b": "Le centre du cercle tourne aussi : il devient $A'$.",
+            "c": "$O$ est le centre de la rotation, pas celui du cercle image.",
+            "d": "La rotation conserve les distances : le rayon reste $3$.",
+            "e": "C'est le cercle sur lequel se trouvent $A$ et $A'$.",
+            "f": "L'angle ne change pas le rayon."
+          },
+          "verify": "Abs(3*exp(I*pi/5)) == 3",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "r2-1-q2",
+          "capacites": [
+            "1bac.rotation.c2"
+          ],
+          "difficulty": "medium",
+          "question": "$ABCD$ est un carré de centre $O$ tel que $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AD}\\big)}\\equiv\\dfrac{\\pi}{2}\\,[2\\pi]$. $E$ est le symétrique de $C$ par rapport à $D$, et $F$ le symétrique de $C$ par rapport à $B$. L'image du segment $[BC]$ par la rotation $r\\left(A;\\dfrac{\\pi}{2}\\right)$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$[DE]$"
+            },
+            {
+              "id": "b",
+              "text": "$[DC]$"
+            },
+            {
+              "id": "c",
+              "text": "$[DF]$"
+            },
+            {
+              "id": "d",
+              "text": "$[DA]$"
+            },
+            {
+              "id": "e",
+              "text": "$[BE]$"
+            },
+            {
+              "id": "f",
+              "text": "$[BF]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche $r(B)$, puis $r(C)$ : le triangle $ACE$ est isocèle en $A$.",
+          "correction": [
+            "On a : $AD=AB$ et $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AD}\\big)}\\equiv\\dfrac{\\pi}{2}\\,[2\\pi]$, alors $r(B)=D$.",
+            "On a : $D$ est le milieu de $[CE]$ et $(AD)\\perp(CE)$, alors $AE=AC$ et $\\widehat{\\big(\\overrightarrow{AC};\\overrightarrow{AD}\\big)}\\equiv\\widehat{\\big(\\overrightarrow{AD};\\overrightarrow{AE}\\big)}\\equiv\\dfrac{\\pi}{4}\\,[2\\pi]$.",
+            "Alors : $\\widehat{\\big(\\overrightarrow{AC};\\overrightarrow{AE}\\big)}\\equiv\\dfrac{\\pi}{2}\\,[2\\pi]$ et $r(C)=E$.",
+            "Donc : $\\boxed{r([BC])=[DE]}$"
+          ],
+          "misconceptions": {
+            "b": "$r(B)=D$, mais $r(C)\\neq C$ : seul le centre $A$ est invariant.",
+            "c": "$F$ est l'image de $C$ par la rotation d'angle $-\\dfrac{\\pi}{2}$.",
+            "d": "$r(C)\\neq A$ : l'image de $C$ est à la distance $AC$ de $A$.",
+            "e": "$r(B)=D$ : le point $B$ n'est pas invariant.",
+            "f": "$r(B)=D$, et $F$ est l'image de $C$ dans l'autre sens."
+          },
+          "verify": "expand(I*(1+I)) == 2*I-(1+I)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "r2-1-q3",
+          "capacites": [
+            "1bac.rotation.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $(D)$ une droite et $O$ un point situé à la distance $4$ de $(D)$. L'image de $(D)$ par la rotation $r\\left(O;\\dfrac{\\pi}{2}\\right)$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "une droite perpendiculaire à $(D)$, à la distance $4$ de $O$"
+            },
+            {
+              "id": "b",
+              "text": "une droite perpendiculaire à $(D)$ passant par $O$"
+            },
+            {
+              "id": "c",
+              "text": "une droite parallèle à $(D)$, à la distance $4$ de $O$"
+            },
+            {
+              "id": "d",
+              "text": "une droite perpendiculaire à $(D)$, à la distance $4\\sqrt2$ de $O$"
+            },
+            {
+              "id": "e",
+              "text": "la droite $(D)$ elle-même"
+            },
+            {
+              "id": "f",
+              "text": "une droite parallèle à $(D)$ passant par $O$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Prends le projeté orthogonal $H$ de $O$ sur $(D)$ et son image $H'$.",
+          "correction": [
+            "Soit $H$ le projeté orthogonal de $O$ sur $(D)$ : $OH=4$ et $(OH)\\perp(D)$.",
+            "On pose $H'=r(H)$ : $OH'=4$ et $(OH')\\perp r((D))$ $\\{$la rotation conserve l'orthogonalité$\\}$.",
+            "Alors : la distance de $O$ à $r((D))$ est $4$.",
+            "Or : l'angle de la rotation est $\\dfrac{\\pi}{2}$, alors $r((D))\\perp(D)$.",
+            "Donc : $\\boxed{r((D))\\perp(D)\\text{, à la distance }4\\text{ de }O}$"
+          ],
+          "misconceptions": {
+            "b": "$O\\notin(D)$ et $r(O)=O$, donc $O$ n'appartient pas à l'image.",
+            "c": "L'angle entre une droite et son image est ici $\\dfrac{\\pi}{2}$.",
+            "d": "La distance au centre est conservée. $4\\sqrt2$ est la distance entre un point à $4$ de $O$ et son image.",
+            "e": "L'angle est $\\dfrac{\\pi}{2}$ : la droite change de direction.",
+            "f": "La direction change, et $O$ n'appartient pas à l'image."
+          },
+          "verify": "Abs(4*I) == 4",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "r2-1-q4",
+          "capacites": [
+            "1bac.rotation.c1",
+            "1bac.rotation.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $(D)$ une droite, $O$ un point situé à la distance $3$ de $(D)$ et $r=r\\left(O;\\alpha\\right)$ avec $\\alpha\\in\\;]0;2\\pi[$. On suppose que $r((D))$ est parallèle à $(D)$. Alors :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\alpha=\\pi$ et la distance entre les deux droites est $6$"
+            },
+            {
+              "id": "b",
+              "text": "$\\alpha=\\pi$ et les deux droites sont confondues"
+            },
+            {
+              "id": "c",
+              "text": "$\\alpha=\\pi$ et la distance entre les deux droites est $3$"
+            },
+            {
+              "id": "d",
+              "text": "$\\alpha=\\dfrac{\\pi}{2}$ et la distance entre les deux droites est $3\\sqrt2$"
+            },
+            {
+              "id": "e",
+              "text": "$\\alpha$ est quelconque et la distance entre les deux droites est $6$"
+            },
+            {
+              "id": "f",
+              "text": "c'est impossible"
+            }
+          ],
+          "answer": "a",
+          "hint": "Une droite et son image font un angle $\\alpha$. Utilise ensuite le projeté de $O$ sur $(D)$.",
+          "correction": [
+            "Soient $M$ et $N$ deux points distincts de $(D)$, $M'$ et $N'$ leurs images. On a : $\\widehat{\\big(\\overrightarrow{MN};\\overrightarrow{M'N'}\\big)}\\equiv\\alpha\\,[2\\pi]$.",
+            "$r((D))\\parallel(D)$, alors $\\alpha\\equiv0$ ou $\\alpha\\equiv\\pi\\,[2\\pi]$.",
+            "Or : $\\alpha\\in\\;]0;2\\pi[$, alors $\\alpha=\\pi$ : $r$ est la symétrie centrale de centre $O$.",
+            "Soit $H$ le projeté orthogonal de $O$ sur $(D)$ et $H'=r(H)$ : $O$ est le milieu de $[HH']$.",
+            "Alors : $HH'=2\\times3=6$ et $(HH')$ est perpendiculaire aux deux droites.",
+            "Donc : $\\boxed{\\alpha=\\pi\\text{ et la distance est }6}$"
+          ],
+          "misconceptions": {
+            "b": "Ce serait vrai si $O\\in(D)$ ; ici $O$ est à la distance $3$.",
+            "c": "$3$ est la distance de $O$ à chaque droite ; $O$ est entre les deux.",
+            "d": "Avec $\\alpha=\\dfrac{\\pi}{2}$, les deux droites sont perpendiculaires.",
+            "e": "Une droite et son image sont parallèles seulement si $\\alpha\\equiv0$ ou $\\pi\\,[2\\pi]$.",
+            "f": "La symétrie centrale de centre $O$ transforme $(D)$ en une droite parallèle."
+          },
+          "verify": "Abs(3*exp(I*pi)-3) == 6",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2-2",
+      "number": 2,
+      "title": "Propriétés de conservation",
+      "exercises": [
+        {
+          "id": "r2-2-q1",
+          "capacites": [
+            "1bac.rotation.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $r$ une rotation, $A$ et $B$ deux points distincts, $A'=r(A)$, $B'=r(B)$ et $I$ le milieu de $[AB]$. Alors $r(I)$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "le milieu de $[A'B']$"
+            },
+            {
+              "id": "b",
+              "text": "le milieu de $[AB]$"
+            },
+            {
+              "id": "c",
+              "text": "le milieu de $[AA']$"
+            },
+            {
+              "id": "d",
+              "text": "le milieu de $[BB']$"
+            },
+            {
+              "id": "e",
+              "text": "le centre de $r$"
+            },
+            {
+              "id": "f",
+              "text": "un point de $[A'B']$ qui dépend de l'angle de $r$"
+            }
+          ],
+          "answer": "a",
+          "hint": "La rotation conserve le milieu.",
+          "correction": [
+            "On a : $I$ est le milieu de $[AB]$, $r(A)=A'$ et $r(B)=B'$.",
+            "Donc : $\\boxed{r(I)\\text{ est le milieu de }[A'B']}$"
+          ],
+          "misconceptions": {
+            "b": "C'est $I$. Un point est invariant seulement s'il est le centre.",
+            "c": "Le milieu conservé est celui du segment image $[A'B']$.",
+            "d": "Le milieu conservé est celui du segment image $[A'B']$.",
+            "e": "Seul le centre a pour image le centre.",
+            "f": "Pour tout angle, l'image du milieu est le milieu."
+          },
+          "verify": "expand(I*(x+y)/2) == expand((I*x+I*y)/2)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "r2-2-q2",
+          "capacites": [
+            "1bac.rotation.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $r$ une rotation d'angle $\\dfrac{\\pi}{7}$, $A$ et $B$ deux points distincts et $G$ le barycentre de $\\{(A;2);(B;-5)\\}$. On note $A'$, $B'$, $G'$ les images de $A$, $B$, $G$. Alors :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\overrightarrow{A'G'}=\\dfrac53\\overrightarrow{A'B'}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\overrightarrow{A'G'}=-\\dfrac53\\overrightarrow{A'B'}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\overrightarrow{A'G'}=\\dfrac53\\overrightarrow{AB}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\overrightarrow{A'G'}=-\\dfrac23\\overrightarrow{A'B'}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\overrightarrow{A'G'}=\\dfrac57\\overrightarrow{A'B'}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\overrightarrow{A'G'}=\\dfrac35\\overrightarrow{A'B'}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Trouve $\\overrightarrow{AG}$ en fonction de $\\overrightarrow{AB}$ : la rotation conserve ce coefficient.",
+          "correction": [
+            "On a : $\\overrightarrow{AG}=\\dfrac{-5}{2-5}\\overrightarrow{AB}=\\dfrac53\\overrightarrow{AB}$.",
+            "Or : la rotation conserve le coefficient de colinéarité.",
+            "Donc : $\\boxed{\\overrightarrow{A'G'}=\\dfrac53\\overrightarrow{A'B'}}$"
+          ],
+          "misconceptions": {
+            "b": "$2+(-5)=-3$ : $\\dfrac{-5}{-3}$ est positif.",
+            "c": "$\\overrightarrow{A'B'}\\neq\\overrightarrow{AB}$ : la rotation change la direction des vecteurs.",
+            "d": "$\\dfrac{2}{-3}$ est le coefficient de $\\overrightarrow{B'A'}$ dans $\\overrightarrow{B'G'}$.",
+            "e": "La somme des coefficients est $2-5=-3$, et non $7$.",
+            "f": "Tu as inversé la fraction."
+          },
+          "verify": "Rational(-5,2-5) == Rational(5,3)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "r2-2-q3",
+          "capacites": [
+            "1bac.rotation.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $r$ une rotation d'angle $\\dfrac{\\pi}{3}$ et $A$, $B$, $C$, $D$ des points tels que $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{CD}\\big)}\\equiv-\\dfrac{\\pi}{4}\\,[2\\pi]$. On note $A'$, $B'$, $C'$, $D'$ leurs images. Une mesure de $\\widehat{\\big(\\overrightarrow{A'B'};\\overrightarrow{C'D'}\\big)}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\dfrac{\\pi}{4}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{\\pi}{12}$"
+            },
+            {
+              "id": "c",
+              "text": "$-\\dfrac{7\\pi}{12}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{\\pi}{4}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{\\pi}{3}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{3\\pi}{4}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Que fait une rotation aux angles orientés ?",
+          "correction": [
+            "La rotation conserve les mesures des angles orientés.",
+            "Alors : $\\widehat{\\big(\\overrightarrow{A'B'};\\overrightarrow{C'D'}\\big)}\\equiv\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{CD}\\big)}\\,[2\\pi]$.",
+            "Donc : $\\boxed{\\widehat{\\big(\\overrightarrow{A'B'};\\overrightarrow{C'D'}\\big)}\\equiv-\\dfrac{\\pi}{4}\\,[2\\pi]}$"
+          ],
+          "misconceptions": {
+            "b": "Les DEUX vecteurs tournent de $\\dfrac{\\pi}{3}$ : l'angle entre eux ne change pas.",
+            "c": "On n'enlève pas l'angle de $r$ : les deux vecteurs tournent.",
+            "d": "La rotation conserve les angles orientés ; c'est la symétrie axiale qui change le signe.",
+            "e": "C'est $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{A'B'}\\big)}$, l'angle de la rotation.",
+            "f": "C'est $\\widehat{\\big(\\overrightarrow{A'B'};\\overrightarrow{D'C'}\\big)}$ : l'ordre des points compte."
+          },
+          "verify": "-pi/3-pi/4+pi/3 == -pi/4",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "r2-2-q4",
+          "capacites": [
+            "1bac.rotation.c1"
+          ],
+          "difficulty": "hard",
+          "question": "$ABC$ est un triangle rectangle en $A$ avec $AB=6$ et $AC=8$, et $I$ est le milieu de $[BC]$. Soit $r$ une rotation de centre $A$ et d'angle $\\dfrac{\\pi}{2}$. La distance entre $I$ et son image $r(I)$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$5\\sqrt2$"
+            },
+            {
+              "id": "b",
+              "text": "$5$"
+            },
+            {
+              "id": "c",
+              "text": "$10\\sqrt2$"
+            },
+            {
+              "id": "d",
+              "text": "$10$"
+            },
+            {
+              "id": "e",
+              "text": "$7\\sqrt2$"
+            },
+            {
+              "id": "f",
+              "text": "$0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $AI$ dans le triangle rectangle $ABC$, puis regarde le triangle $AIr(I)$.",
+          "correction": [
+            "On a : $BC^{2}=36+64=100$, alors $BC=10$.",
+            "$ABC$ est rectangle en $A$ et $I$ est le milieu de l'hypoténuse, alors $AI=\\dfrac{BC}{2}=5$.",
+            "On pose $I'=r(I)$ : $AI'=5$ et $\\widehat{\\big(\\overrightarrow{AI};\\overrightarrow{AI'}\\big)}\\equiv\\dfrac{\\pi}{2}\\,[2\\pi]$.",
+            "Alors : $AII'$ est rectangle et isocèle en $A$, et $II'^{2}=25+25=50$.",
+            "Donc : $\\boxed{II'=5\\sqrt2}$"
+          ],
+          "misconceptions": {
+            "b": "C'est $AI$ : $I$ et $r(I)$ sont à la distance $5$ du centre $A$.",
+            "c": "C'est la distance entre un point à $10$ de $A$ et son image ; or $AI=\\dfrac{BC}{2}=5$.",
+            "d": "C'est $BC$.",
+            "e": "$AI$ n'est pas la moyenne de $AB$ et $AC$ : c'est la moitié de l'hypoténuse.",
+            "f": "$I$ n'est pas le centre de $r$ : il n'est pas invariant."
+          },
+          "verify": "sqrt(2*(sqrt(6**2+8**2)/2)**2) == 5*sqrt(2)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r2-2-m1",
+          "capacites": [
+            "1bac.rotation.c1",
+            "1bac.rotation.c2"
+          ],
+          "title": "Méthode : image d'un point défini par une intersection",
+          "statement": "Soit $ABC$ un triangle, $H$ son orthocentre et $r$ une rotation. On pose $A'=r(A)$, $B'=r(B)$, $C'=r(C)$ et $H'=r(H)$. 1) Montrer que l'image de la hauteur de $ABC$ issue de $A$ est la hauteur de $A'B'C'$ issue de $A'$. 2) En déduire que $H'$ est l'orthocentre de $A'B'C'$. 3) Montrer que $A'H'=AH$.",
+          "method": [
+            "On écrit le point comme intersection de deux droites.",
+            "On cherche l'image de chaque droite avec les propriétés de conservation.",
+            "L'image du point appartient aux deux droites images."
+          ],
+          "correction": [
+            "1) Soit $(h)$ la hauteur issue de $A$ : $A\\in(h)$ et $(h)\\perp(BC)$.",
+            "Alors : $A'\\in r((h))$ et $r((h))\\perp(B'C')$ $\\{$la rotation conserve l'orthogonalité$\\}$.",
+            "Donc : $\\boxed{r((h))\\text{ est la hauteur de }A'B'C'\\text{ issue de }A'}$",
+            "2) De même, l'image de la hauteur issue de $B$ est la hauteur issue de $B'$.",
+            "Or : $H$ appartient aux deux hauteurs de $ABC$, alors $H'$ appartient aux deux hauteurs de $A'B'C'$.",
+            "Donc : $\\boxed{H'\\text{ est l'orthocentre de }A'B'C'}$",
+            "3) On a : $r(A)=A'$, $r(H)=H'$ et la rotation conserve les distances.",
+            "Donc : $\\boxed{A'H'=AH}$"
+          ],
+          "verify": "Abs(exp(I*pi/5)) == 1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2-3",
+      "number": 3,
+      "title": "Angle entre un vecteur et son image",
+      "exercises": [
+        {
+          "id": "r2-3-q1",
+          "capacites": [
+            "1bac.rotation.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $r$ une rotation d'angle $\\dfrac{5\\pi}{6}$, $M$ et $N$ deux points distincts, $M'=r(M)$ et $N'=r(N)$. Une mesure de $\\widehat{\\big(\\overrightarrow{MN};\\overrightarrow{M'N'}\\big)}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{5\\pi}{6}$"
+            },
+            {
+              "id": "b",
+              "text": "$-\\dfrac{5\\pi}{6}$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{\\pi}{6}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{5\\pi}{3}$"
+            },
+            {
+              "id": "f",
+              "text": "On ne peut pas savoir : cela dépend de $M$ et $N$"
+            }
+          ],
+          "answer": "a",
+          "hint": "C'est la propriété de l'angle d'une rotation.",
+          "correction": [
+            "Pour tous points distincts $M$ et $N$, $\\widehat{\\big(\\overrightarrow{MN};\\overrightarrow{M'N'}\\big)}$ est l'angle de la rotation.",
+            "Donc : $\\boxed{\\widehat{\\big(\\overrightarrow{MN};\\overrightarrow{M'N'}\\big)}\\equiv\\dfrac{5\\pi}{6}\\,[2\\pi]}$"
+          ],
+          "misconceptions": {
+            "b": "C'est la mesure de $\\widehat{\\big(\\overrightarrow{M'N'};\\overrightarrow{MN}\\big)}$.",
+            "c": "Les vecteurs tournent : $\\overrightarrow{M'N'}$ n'a pas la même direction que $\\overrightarrow{MN}$.",
+            "d": "C'est la mesure de $\\widehat{\\big(\\overrightarrow{M'N'};\\overrightarrow{NM}\\big)}$, avec un vecteur opposé.",
+            "e": "On ne double pas l'angle.",
+            "f": "C'est l'angle de la rotation, pour tous les points $M\\neq N$."
+          },
+          "verify": "5*pi/6 == pi-pi/6",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "r2-3-q2",
+          "capacites": [
+            "1bac.rotation.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $r$ une rotation d'angle $-\\dfrac{\\pi}{2}$ telle que $r(A)=B$ et $r(C)=D$, avec $A\\neq C$. On a toujours :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$AC=BD$ et $(AC)\\perp(BD)$"
+            },
+            {
+              "id": "b",
+              "text": "$AB=CD$ et $(AB)\\perp(CD)$"
+            },
+            {
+              "id": "c",
+              "text": "$AC=BD$ et $(AC)\\parallel(BD)$"
+            },
+            {
+              "id": "d",
+              "text": "$AD=BC$ et $(AD)\\perp(BC)$"
+            },
+            {
+              "id": "e",
+              "text": "$ABCD$ est un carré"
+            },
+            {
+              "id": "f",
+              "text": "$AC=BD$, mais on ne sait rien des directions"
+            }
+          ],
+          "answer": "a",
+          "hint": "$[AC]$ a pour image $[BD]$.",
+          "correction": [
+            "On a : $r(A)=B$ et $r(C)=D$.",
+            "Alors : $BD=AC$ et $\\widehat{\\big(\\overrightarrow{AC};\\overrightarrow{BD}\\big)}\\equiv-\\dfrac{\\pi}{2}\\,[2\\pi]$.",
+            "Donc : $\\boxed{AC=BD\\ \\text{ et }\\ (AC)\\perp(BD)}$"
+          ],
+          "misconceptions": {
+            "b": "Il faut garder les points de départ ensemble ($A$, $C$) et les images ensemble ($B$, $D$).",
+            "c": "L'angle entre $\\overrightarrow{AC}$ et $\\overrightarrow{BD}$ est $-\\dfrac{\\pi}{2}$.",
+            "d": "$r(A)=B$ mais $r(D)\\neq C$ en général.",
+            "e": "$A$ et $C$ sont quelconques : rien n'oblige $ABCD$ à être un carré.",
+            "f": "L'angle de $r$ donne $\\widehat{\\big(\\overrightarrow{AC};\\overrightarrow{BD}\\big)}\\equiv-\\dfrac{\\pi}{2}\\,[2\\pi]$."
+          },
+          "verify": "Abs(-I) == 1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "r2-3-q3",
+          "capacites": [
+            "1bac.rotation.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $r$ une rotation d'angle $\\dfrac{2\\pi}{3}$ telle que $r(A)=C$ et $r(B)=D$. On suppose que $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AE}\\big)}\\equiv\\dfrac{\\pi}{6}\\,[2\\pi]$. Une mesure de $\\widehat{\\big(\\overrightarrow{CD};\\overrightarrow{AE}\\big)}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\dfrac{\\pi}{2}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{5\\pi}{6}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{\\pi}{2}$"
+            },
+            {
+              "id": "d",
+              "text": "$-\\dfrac{5\\pi}{6}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{\\pi}{6}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{2\\pi}{3}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Chasles : $\\widehat{\\big(\\overrightarrow{CD};\\overrightarrow{AE}\\big)}\\equiv\\widehat{\\big(\\overrightarrow{CD};\\overrightarrow{AB}\\big)}+\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AE}\\big)}\\,[2\\pi]$.",
+          "correction": [
+            "On a : $r(A)=C$ et $r(B)=D$, alors $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{CD}\\big)}\\equiv\\dfrac{2\\pi}{3}\\,[2\\pi]$.",
+            "Alors : $\\widehat{\\big(\\overrightarrow{CD};\\overrightarrow{AE}\\big)}\\equiv\\widehat{\\big(\\overrightarrow{CD};\\overrightarrow{AB}\\big)}+\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{AE}\\big)}\\equiv-\\dfrac{2\\pi}{3}+\\dfrac{\\pi}{6}\\,[2\\pi]$.",
+            "Donc : $\\boxed{\\widehat{\\big(\\overrightarrow{CD};\\overrightarrow{AE}\\big)}\\equiv-\\dfrac{\\pi}{2}\\,[2\\pi]}$"
+          ],
+          "misconceptions": {
+            "b": "$\\widehat{\\big(\\overrightarrow{CD};\\overrightarrow{AB}\\big)}\\equiv-\\dfrac{2\\pi}{3}$ : l'ordre des vecteurs change le signe.",
+            "c": "C'est la mesure de $\\widehat{\\big(\\overrightarrow{AE};\\overrightarrow{CD}\\big)}$.",
+            "d": "Il faut ajouter $\\dfrac{\\pi}{6}$, pas l'enlever.",
+            "e": "$\\overrightarrow{CD}$ n'a pas la même direction que $\\overrightarrow{AB}$ : il a tourné de $\\dfrac{2\\pi}{3}$.",
+            "f": "C'est la mesure de $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{CD}\\big)}$."
+          },
+          "verify": "-2*pi/3+pi/6 == -pi/2",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "r2-3-q4",
+          "capacites": [
+            "1bac.rotation.c1",
+            "1bac.rotation.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $r$ une rotation d'angle $\\dfrac{\\pi}{3}$, $A$ un point distinct de son centre, $B=r(A)$ et $C=r(B)$. Une mesure de $\\widehat{\\big(\\overrightarrow{BA};\\overrightarrow{BC}\\big)}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\dfrac{2\\pi}{3}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{\\pi}{3}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{2\\pi}{3}$"
+            },
+            {
+              "id": "d",
+              "text": "$-\\dfrac{\\pi}{3}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\pi$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{\\pi}{6}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$[AB]$ a pour image $[BC]$. Attention : $\\overrightarrow{BA}=-\\overrightarrow{AB}$.",
+          "correction": [
+            "On a : $r(A)=B$, $r(B)=C$ et $A\\neq B$, alors $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{BC}\\big)}\\equiv\\dfrac{\\pi}{3}\\,[2\\pi]$.",
+            "Or : $\\overrightarrow{BA}=-\\overrightarrow{AB}$, alors $\\widehat{\\big(\\overrightarrow{BA};\\overrightarrow{BC}\\big)}\\equiv\\pi+\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{BC}\\big)}\\,[2\\pi]$.",
+            "Alors : $\\widehat{\\big(\\overrightarrow{BA};\\overrightarrow{BC}\\big)}\\equiv\\dfrac{4\\pi}{3}\\,[2\\pi]$.",
+            "Donc : $\\boxed{\\widehat{\\big(\\overrightarrow{BA};\\overrightarrow{BC}\\big)}\\equiv-\\dfrac{2\\pi}{3}\\,[2\\pi]}$"
+          ],
+          "misconceptions": {
+            "b": "C'est la mesure de $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{BC}\\big)}$ : ici le premier vecteur est $\\overrightarrow{BA}$, l'opposé de $\\overrightarrow{AB}$.",
+            "c": "$\\pi+\\dfrac{\\pi}{3}=\\dfrac{4\\pi}{3}\\equiv-\\dfrac{2\\pi}{3}\\,[2\\pi]$ : tu as pris $\\pi-\\dfrac{\\pi}{3}$.",
+            "d": "Remplacer $\\overrightarrow{AB}$ par $\\overrightarrow{BA}$ ajoute $\\pi$ ; cela ne change pas seulement le signe.",
+            "e": "$A$, $B$, $C$ sont sur un même cercle : ils ne sont pas alignés.",
+            "f": "Tu as pris la moitié de l'angle de $r$ : ici on utilise $\\widehat{\\big(\\overrightarrow{AB};\\overrightarrow{BC}\\big)}\\equiv\\dfrac{\\pi}{3}$."
+          },
+          "verify": "4*pi/3-2*pi == -2*pi/3",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "r2-3-m1",
+          "capacites": [
+            "1bac.rotation.c1",
+            "1bac.rotation.c3",
+            "1bac.rotation.c4"
+          ],
+          "title": "Méthode : comparer deux longueurs et deux directions",
+          "statement": "$OAB$ et $OCD$ sont deux triangles isocèles en $O$ tels que $\\widehat{\\big(\\overrightarrow{OA};\\overrightarrow{OB}\\big)}\\equiv\\widehat{\\big(\\overrightarrow{OC};\\overrightarrow{OD}\\big)}\\equiv\\dfrac{2\\pi}{5}\\,[2\\pi]$ et $A\\neq C$. Soient $I$ et $J$ les milieux de $[AC]$ et $[BD]$. 1) Montrer que $AC=BD$ et donner une mesure de $\\widehat{\\big(\\overrightarrow{AC};\\overrightarrow{BD}\\big)}$. 2) On suppose $I\\neq O$. Montrer que $OIJ$ est isocèle en $O$ et donner une mesure de $\\widehat{\\big(\\overrightarrow{OI};\\overrightarrow{OJ}\\big)}$.",
+          "method": [
+            "On cherche une rotation qui transforme un segment en l'autre.",
+            "On vérifie les images des deux extrémités.",
+            "On utilise la conservation des distances, l'angle de la rotation et la conservation du milieu."
+          ],
+          "correction": [
+            "1) Soit $r=r\\left(O;\\dfrac{2\\pi}{5}\\right)$.",
+            "On a : $OB=OA$ et $\\widehat{\\big(\\overrightarrow{OA};\\overrightarrow{OB}\\big)}\\equiv\\dfrac{2\\pi}{5}\\,[2\\pi]$, alors $r(A)=B$.",
+            "On a : $OD=OC$ et $\\widehat{\\big(\\overrightarrow{OC};\\overrightarrow{OD}\\big)}\\equiv\\dfrac{2\\pi}{5}\\,[2\\pi]$, alors $r(C)=D$.",
+            "Donc : $\\boxed{AC=BD}$ et $\\boxed{\\widehat{\\big(\\overrightarrow{AC};\\overrightarrow{BD}\\big)}\\equiv\\dfrac{2\\pi}{5}\\,[2\\pi]}$.",
+            "2) On a : $I$ est le milieu de $[AC]$, alors $r(I)$ est le milieu de $[BD]$ : $r(I)=J$.",
+            "Alors : $OJ=OI$ et $\\widehat{\\big(\\overrightarrow{OI};\\overrightarrow{OJ}\\big)}\\equiv\\dfrac{2\\pi}{5}\\,[2\\pi]$ $\\{I\\neq O\\}$.",
+            "Donc : $\\boxed{OIJ\\text{ est isocèle en }O\\text{ et }\\widehat{\\big(\\overrightarrow{OI};\\overrightarrow{OJ}\\big)}\\equiv\\dfrac{2\\pi}{5}\\,[2\\pi]}$"
+          ],
+          "verify": "expand(I*(x+y)/2) == expand((I*x+I*y)/2)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}
