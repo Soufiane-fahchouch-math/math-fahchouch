@@ -1,0 +1,755 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-2-connecteurs-lois",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "logique",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 2,
+  "title": "Connecteurs et lois logiques",
+  "summary": "Tu sais utiliser « et », « ou », $\\Rightarrow$ et $\\iff$, nier une proposition composée (lois de Morgan, négation d'une implication), et distinguer la réciproque, la contraposée et la négation.",
+  "capacites": [
+    "1bac.logique.c1",
+    "1bac.logique.c3"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "g2-1",
+      "number": 1,
+      "title": "« et », « ou », implication, équivalence",
+      "exercises": [
+        {
+          "id": "g2-1-q1",
+          "capacites": [
+            "1bac.logique.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Laquelle de ces propositions est vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3>5$ ou $4$ divise $12$"
+            },
+            {
+              "id": "b",
+              "text": "$3>5$ et $4$ divise $12$"
+            },
+            {
+              "id": "c",
+              "text": "$7$ est pair ou $\\sqrt{9}=-3$"
+            },
+            {
+              "id": "d",
+              "text": "$2$ est premier $\\Rightarrow$ $2$ est impair"
+            },
+            {
+              "id": "e",
+              "text": "$5\\geq5$ et $5>5$"
+            },
+            {
+              "id": "f",
+              "text": "$1=2\\iff3^{2}=9$"
+            }
+          ],
+          "answer": "a",
+          "hint": "« ou » est vrai dès qu'une des deux propositions est vraie ; « et » demande que les deux soient vraies.",
+          "correction": [
+            "On a : « $3>5$ » est fausse et « $4$ divise $12$ » est vraie, car $12=4\\times3$.",
+            "Or : $P\\vee Q$ est vraie si l'une au moins des deux propositions est vraie.",
+            "Donc : $\\boxed{\\text{« }3>5\\text{ ou }4\\text{ divise }12\\text{ » est vraie}}$"
+          ],
+          "misconceptions": {
+            "b": "Avec « et », les deux propositions doivent être vraies : ici $3>5$ est fausse.",
+            "c": "Les deux propositions sont fausses ($\\sqrt{9}=3$, une racine carrée est positive), donc « ou » donne faux.",
+            "d": "La première proposition est vraie et la seconde est fausse : c'est le seul cas où une implication est fausse.",
+            "e": "$5\\geq5$ est vraie, mais $5>5$ est fausse : avec « et », le résultat est faux.",
+            "f": "Une proposition est fausse et l'autre est vraie : une équivalence demande la même valeur de vérité."
+          },
+          "verify": "12 % 4 == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "g2-1-q2",
+          "capacites": [
+            "1bac.logique.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Laquelle de ces propositions est FAUSSE ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(-3)^{2}=9\\ \\Rightarrow\\ -3=\\sqrt{9}$"
+            },
+            {
+              "id": "b",
+              "text": "$2+2=5\\ \\Rightarrow\\ 3$ est pair"
+            },
+            {
+              "id": "c",
+              "text": "$8$ est premier $\\Rightarrow$ $8$ est divisible par $2$"
+            },
+            {
+              "id": "d",
+              "text": "$10$ est un multiple de $5\\ \\Rightarrow\\ 10$ est un multiple de $2$"
+            },
+            {
+              "id": "e",
+              "text": "$1>2\\iff0=1$"
+            },
+            {
+              "id": "f",
+              "text": "$\\pi\\in\\mathbb{Q}\\ \\Rightarrow\\ \\pi\\in\\mathbb{R}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Une implication $P\\Rightarrow Q$ est fausse dans un seul cas. Lequel ?",
+          "correction": [
+            "On a : $P\\Rightarrow Q$ est fausse seulement si $P$ est vraie et $Q$ est fausse.",
+            "On a : $(-3)^{2}=9$ est vraie.",
+            "On a : $\\sqrt{9}=3\\neq-3$, donc « $-3=\\sqrt{9}$ » est fausse.",
+            "Donc : $\\boxed{(-3)^{2}=9\\ \\Rightarrow\\ -3=\\sqrt{9}\\text{ est fausse}}$"
+          ],
+          "misconceptions": {
+            "b": "« $2+2=5$ » est fausse : quand la première proposition est fausse, l'implication est vraie, même si la seconde est fausse.",
+            "c": "« $8$ est premier » est fausse, donc l'implication est vraie.",
+            "d": "Les deux propositions sont vraies, donc l'implication est vraie. On ne demande pas que l'une soit la cause de l'autre.",
+            "e": "Les deux propositions sont fausses : elles ont la même valeur de vérité, donc l'équivalence est vraie.",
+            "f": "« $\\pi\\in\\mathbb{Q}$ » est fausse, donc l'implication est vraie."
+          },
+          "verify": "(-3)**2 == 9 and sqrt(9) != -3",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "g2-1-q3",
+          "capacites": [
+            "1bac.logique.c1",
+            "1bac.logique.c3"
+          ],
+          "difficulty": "medium",
+          "question": "On considère, pour $x\\in\\mathbb{R}$, les énoncés « $x>3$ » et « $x^{2}>9$ ». Que peut-on affirmer ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(\\forall x\\in\\mathbb{R})\\ x>3\\Rightarrow x^{2}>9$ est vraie, mais sa réciproque est fausse"
+            },
+            {
+              "id": "b",
+              "text": "$(\\forall x\\in\\mathbb{R})\\ x>3\\iff x^{2}>9$ est vraie"
+            },
+            {
+              "id": "c",
+              "text": "$(\\forall x\\in\\mathbb{R})\\ x^{2}>9\\Rightarrow x>3$ est vraie, mais sa réciproque est fausse"
+            },
+            {
+              "id": "d",
+              "text": "Les deux implications sont fausses"
+            },
+            {
+              "id": "e",
+              "text": "$(\\forall x\\in\\mathbb{R})\\ x>3\\Rightarrow x^{2}>9$ est fausse, car $x=-4$ est un contre-exemple"
+            },
+            {
+              "id": "f",
+              "text": "$x^{2}>9\\Rightarrow x>3$ est vraie, car $\\sqrt{x^{2}}=x$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Teste chaque sens séparément, sans oublier les nombres négatifs.",
+          "correction": [
+            "Sens direct : soit $x\\in\\mathbb{R}$. On suppose que $x>3$.",
+            "Alors : $x\\times x>3\\times3$ $\\{x>0\\}$, c'est-à-dire $x^{2}>9$. L'implication est vraie.",
+            "Réciproque : on pose $x=-4$. On a : $(-4)^{2}=16>9$, mais $-4\\leq3$. La réciproque est fausse.",
+            "Donc : $\\boxed{x>3\\Rightarrow x^{2}>9\\text{ est vraie et sa réciproque est fausse}}$"
+          ],
+          "misconceptions": {
+            "b": "La réciproque est fausse : pour $x=-4$ on a $x^{2}=16>9$ mais $x\\leq3$.",
+            "c": "Tu as inversé le sens : c'est $x>3\\Rightarrow x^{2}>9$ qui est vraie.",
+            "d": "Si $x>3$, alors $x\\times x>3\\times3=9$ : la première implication est bien vraie.",
+            "e": "$x=-4$ ne vérifie pas $x>3$ : il ne peut pas être un contre-exemple de cette implication.",
+            "f": "On a $\\sqrt{x^{2}}=|x|$ : de $x^{2}>9$ on tire $|x|>3$, donc $x>3$ ou $x<-3$."
+          },
+          "verify": "(-4)**2 > 9 and not (-4 > 3)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "g2-1-q4",
+          "capacites": [
+            "1bac.logique.c1",
+            "1bac.logique.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Laquelle de ces propositions est vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(\\forall n\\in\\mathbb{N})\\ (n\\text{ est pair ou }n+1\\text{ est pair})$"
+            },
+            {
+              "id": "b",
+              "text": "$(\\forall n\\in\\mathbb{N})\\ n\\text{ est pair, ou }(\\forall n\\in\\mathbb{N})\\ n+1\\text{ est pair}$"
+            },
+            {
+              "id": "c",
+              "text": "$(\\exists n\\in\\mathbb{N})\\ (n\\text{ est pair et }n+1\\text{ est pair})$"
+            },
+            {
+              "id": "d",
+              "text": "$(\\forall n\\in\\mathbb{N})\\ (n\\text{ est pair}\\Rightarrow n+1\\text{ est pair})$"
+            },
+            {
+              "id": "e",
+              "text": "$(\\forall n\\in\\mathbb{N})\\ (n\\text{ est premier}\\Rightarrow n+1\\text{ est pair})$"
+            },
+            {
+              "id": "f",
+              "text": "$(\\forall n\\in\\mathbb{N})\\ (4\\text{ divise }n^{2}\\Rightarrow4\\text{ divise }n)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pour chaque proposition, essaie les petites valeurs $n=0,1,2,3$. Fais attention à la place du quantificateur par rapport à « ou » et à « et ».",
+          "correction": [
+            "Soit $n\\in\\mathbb{N}$.",
+            "Cas 1 : $n$ est pair. Alors « $n$ est pair ou $n+1$ est pair » est vraie.",
+            "Cas 2 : $n$ est impair. On a : $n=2p+1$ avec $p\\in\\mathbb{N}$, alors $n+1=2(p+1)$ est pair.",
+            "Donc : $\\boxed{(\\forall n\\in\\mathbb{N})\\ (n\\text{ est pair ou }n+1\\text{ est pair})\\text{ est vraie}}$"
+          ],
+          "misconceptions": {
+            "b": "Ici on affirme que tous les entiers sont pairs, ou que tous les $n+1$ sont pairs : les deux affirmations sont fausses. On ne peut pas distribuer $\\forall$ sur « ou ».",
+            "c": "Il existe un $n$ pair et il existe un $n$ avec $n+1$ pair, mais ce n'est jamais le même $n$.",
+            "d": "Pour $n=2$ : $2$ est pair mais $3$ est impair.",
+            "e": "Cela marche pour les nombres premiers impairs, mais $2$ est premier et $2+1=3$ est impair.",
+            "f": "Pour $n=2$ : $4$ divise $n^{2}=4$, mais $4$ ne divise pas $2$."
+          },
+          "verify": "And(*[(m%2==0) or ((m+1)%2==0) for m in range(50)]) and isprime(2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g2-2",
+      "number": 2,
+      "title": "Négation d'une proposition composée",
+      "exercises": [
+        {
+          "id": "g2-2-q1",
+          "capacites": [
+            "1bac.logique.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $x\\in\\mathbb{R}$. Quelle est la négation de « $x<-1$ ou $x\\geq4$ » ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\geq-1$ et $x<4$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\geq-1$ ou $x<4$"
+            },
+            {
+              "id": "c",
+              "text": "$x>-1$ et $x<4$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\geq-1$ et $x\\leq4$"
+            },
+            {
+              "id": "e",
+              "text": "$x<-1$ et $x\\geq4$"
+            },
+            {
+              "id": "f",
+              "text": "$x>-1$ ou $x\\leq4$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Loi de Morgan : on nie chaque morceau et on change le connecteur.",
+          "correction": [
+            "On a : $\\overline{P\\vee Q}\\iff\\overline{P}\\wedge\\overline{Q}$.",
+            "Or : la négation de $x<-1$ est $x\\geq-1$, et la négation de $x\\geq4$ est $x<4$.",
+            "Donc : $\\boxed{x\\geq-1\\ \\text{ et }\\ x<4}$, c'est-à-dire $x\\in[-1;4[$."
+          ],
+          "misconceptions": {
+            "b": "La négation de « ou » est « et » (loi de Morgan).",
+            "c": "La négation de $x<-1$ est $x\\geq-1$ : tu as oublié $x=-1$.",
+            "d": "La négation de $x\\geq4$ est $x<4$ : la valeur $4$ ne doit pas rester.",
+            "e": "Tu as changé le connecteur, mais tu as oublié de nier les deux inégalités.",
+            "f": "Il faut remplacer « ou » par « et », et la négation de $<$ est $\\geq$, celle de $\\geq$ est $<$."
+          },
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "g2-2-q2",
+          "capacites": [
+            "1bac.logique.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Quelle est la négation de $(\\forall x\\in\\mathbb{R})\\ (x>2\\Rightarrow x^{2}>5)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(\\exists x\\in\\mathbb{R})\\ (x>2\\text{ et }x^{2}\\leq5)$"
+            },
+            {
+              "id": "b",
+              "text": "$(\\exists x\\in\\mathbb{R})\\ (x>2\\Rightarrow x^{2}\\leq5)$"
+            },
+            {
+              "id": "c",
+              "text": "$(\\forall x\\in\\mathbb{R})\\ (x>2\\text{ et }x^{2}\\leq5)$"
+            },
+            {
+              "id": "d",
+              "text": "$(\\exists x\\in\\mathbb{R})\\ (x\\leq2\\Rightarrow x^{2}\\leq5)$"
+            },
+            {
+              "id": "e",
+              "text": "$(\\forall x\\in\\mathbb{R})\\ (x^{2}\\leq5\\Rightarrow x\\leq2)$"
+            },
+            {
+              "id": "f",
+              "text": "$(\\exists x\\in\\mathbb{R})\\ (x\\leq2\\text{ ou }x^{2}>5)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$P\\Rightarrow Q$ est fausse quand $P$ est vraie et $Q$ est fausse.",
+          "correction": [
+            "On a : la négation de $(\\forall x)$ est $(\\exists x)$.",
+            "On a : $\\overline{P\\Rightarrow Q}\\iff P\\wedge\\overline{Q}$.",
+            "Or : la négation de $x^{2}>5$ est $x^{2}\\leq5$.",
+            "Donc : $\\boxed{(\\exists x\\in\\mathbb{R})\\ (x>2\\text{ et }x^{2}\\leq5)}$",
+            "Remarque : cette négation est vraie, car $x=2{,}1$ donne $2{,}1>2$ et $2{,}1^{2}=4{,}41\\leq5$."
+          ],
+          "misconceptions": {
+            "b": "La négation d'une implication n'est pas une implication : $\\overline{P\\Rightarrow Q}\\iff P\\wedge\\overline{Q}$.",
+            "c": "L'implication est bien niée, mais $\\forall$ doit devenir $\\exists$.",
+            "d": "Tu as nié les deux morceaux et gardé $\\Rightarrow$ ; il faut garder $x>2$, nier $x^{2}>5$ et écrire « et ».",
+            "e": "C'est la contraposée : elle est équivalente à la proposition de départ, ce n'est pas sa négation.",
+            "f": "« $x\\leq2$ ou $x^{2}>5$ » est une autre écriture de l'implication, pas de sa négation."
+          },
+          "verify": "Rational(21,10)**2 <= 5",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "g2-2-q3",
+          "capacites": [
+            "1bac.logique.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soient $P$ et $Q$ deux propositions. Laquelle est équivalente à la négation de $P\\iff Q$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$P\\iff\\overline{Q}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\overline{P}\\iff\\overline{Q}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\overline{P}\\Rightarrow\\overline{Q}$"
+            },
+            {
+              "id": "d",
+              "text": "$P\\wedge\\overline{Q}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\overline{P}\\wedge\\overline{Q}$"
+            },
+            {
+              "id": "f",
+              "text": "$P\\Rightarrow\\overline{Q}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$P\\iff Q$ est fausse quand $P$ et $Q$ n'ont pas la même valeur de vérité. Teste chaque choix dans les quatre cas.",
+          "correction": [
+            "On a : $P\\iff Q$ est vraie quand $P$ et $Q$ ont la même valeur de vérité.",
+            "Alors : sa négation est vraie quand $P$ et $Q$ ont des valeurs différentes.",
+            "Or : $P$ et $Q$ ont des valeurs différentes quand $P$ et $\\overline{Q}$ ont la même valeur.",
+            "Donc : $\\boxed{\\overline{P\\iff Q}\\iff(P\\iff\\overline{Q})}$"
+          ],
+          "misconceptions": {
+            "b": "Nier les deux côtés redonne la même équivalence : $\\overline{P}\\iff\\overline{Q}$ équivaut à $P\\iff Q$.",
+            "c": "C'est la contraposée de $Q\\Rightarrow P$ : elle peut être vraie en même temps que $P\\iff Q$.",
+            "d": "C'est la négation de $P\\Rightarrow Q$. Pour l'équivalence, il manque le cas « $P$ fausse et $Q$ vraie ».",
+            "e": "Si $P$ et $Q$ sont fausses toutes les deux, l'équivalence $P\\iff Q$ est vraie.",
+            "f": "Si $P$ et $Q$ sont fausses, cette implication est vraie et $P\\iff Q$ aussi : ce n'est pas la négation."
+          },
+          "verify": "And(*[Equivalent(Not(Equivalent(P,Q)), Equivalent(P,Not(Q))) for P in (true, false) for Q in (true, false) for R in (true, false)]) == True",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "g2-2-q4",
+          "capacites": [
+            "1bac.logique.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Quelle est la négation de $(\\exists a\\in\\mathbb{R})(\\forall x\\in\\mathbb{R})\\ \\big(x\\geq a\\Rightarrow(x^{2}\\geq9\\text{ et }x>0)\\big)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(\\forall a\\in\\mathbb{R})(\\exists x\\in\\mathbb{R})\\ \\big(x\\geq a\\text{ et }(x^{2}<9\\text{ ou }x\\leq0)\\big)$"
+            },
+            {
+              "id": "b",
+              "text": "$(\\forall a\\in\\mathbb{R})(\\exists x\\in\\mathbb{R})\\ \\big(x\\geq a\\text{ et }(x^{2}<9\\text{ et }x\\leq0)\\big)$"
+            },
+            {
+              "id": "c",
+              "text": "$(\\forall a\\in\\mathbb{R})(\\exists x\\in\\mathbb{R})\\ \\big(x\\geq a\\Rightarrow(x^{2}<9\\text{ ou }x\\leq0)\\big)$"
+            },
+            {
+              "id": "d",
+              "text": "$(\\forall a\\in\\mathbb{R})(\\exists x\\in\\mathbb{R})\\ \\big(x<a\\text{ et }(x^{2}<9\\text{ ou }x\\leq0)\\big)$"
+            },
+            {
+              "id": "e",
+              "text": "$(\\exists a\\in\\mathbb{R})(\\forall x\\in\\mathbb{R})\\ \\big(x\\geq a\\text{ et }(x^{2}<9\\text{ ou }x\\leq0)\\big)$"
+            },
+            {
+              "id": "f",
+              "text": "$(\\forall a\\in\\mathbb{R})(\\forall x\\in\\mathbb{R})\\ \\big(x\\geq a\\text{ et }(x^{2}<9\\text{ ou }x\\leq0)\\big)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Procède de l'extérieur vers l'intérieur : les quantificateurs, puis l'implication, puis le « et ».",
+          "correction": [
+            "Quantificateurs : $(\\exists a)(\\forall x)$ devient $(\\forall a)(\\exists x)$.",
+            "Implication : $\\overline{P\\Rightarrow Q}\\iff P\\wedge\\overline{Q}$, donc on garde $x\\geq a$.",
+            "Conjonction : la négation de « $x^{2}\\geq9$ et $x>0$ » est « $x^{2}<9$ ou $x\\leq0$ ».",
+            "Donc : $\\boxed{(\\forall a\\in\\mathbb{R})(\\exists x\\in\\mathbb{R})\\ \\big(x\\geq a\\text{ et }(x^{2}<9\\text{ ou }x\\leq0)\\big)}$"
+          ],
+          "misconceptions": {
+            "b": "La négation de « $x^{2}\\geq9$ et $x>0$ » contient « ou » (loi de Morgan).",
+            "c": "La négation d'une implication est une conjonction : il faut remplacer $\\Rightarrow$ par « et ».",
+            "d": "Dans $\\overline{P\\Rightarrow Q}\\iff P\\wedge\\overline{Q}$, on garde $P$ : la condition $x\\geq a$ ne change pas.",
+            "e": "L'intérieur est bien nié, mais les deux quantificateurs doivent aussi changer.",
+            "f": "Le quantificateur $\\forall x$ doit devenir $\\exists x$."
+          },
+          "verify": "And(*[Equivalent(Not(Implies(P,And(Q,R))), And(P,Or(Not(Q),Not(R)))) for P in (true, false) for Q in (true, false) for R in (true, false)]) == True",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "g2-2-m1",
+          "capacites": [
+            "1bac.logique.c1",
+            "1bac.logique.c3"
+          ],
+          "title": "Méthode : montrer qu'une implication quantifiée est fausse",
+          "statement": "On considère $P$ : $(\\forall x\\in\\mathbb{R})\\ (x^{2}=3x\\Rightarrow x=3)$. 1) Écrire la négation de $P$. 2) En déduire la valeur de vérité de $P$. 3) Corriger la conclusion pour obtenir une proposition vraie.",
+          "method": [
+            "On nie d'abord le quantificateur, puis l'implication : $\\overline{P\\Rightarrow Q}\\iff P\\wedge\\overline{Q}$.",
+            "Pour montrer que la négation est vraie, on cherche UN réel $x$ qui vérifie $x^{2}=3x$ et $x\\neq3$.",
+            "Pour corriger, on résout complètement $x^{2}=3x$ en factorisant, sans diviser par $x$."
+          ],
+          "correction": [
+            "1) On a : $\\overline{P}$ : $(\\exists x\\in\\mathbb{R})\\ (x^{2}=3x\\text{ et }x\\neq3)$.",
+            "2) On pose : $x=0$. On a : $0^{2}=3\\times0$ et $0\\neq3$.",
+            "Alors : $\\overline{P}$ est vraie.",
+            "Donc : $\\boxed{P\\text{ est fausse}}$",
+            "3) Soit $x\\in\\mathbb{R}$. On a : $x^{2}=3x\\iff x(x-3)=0\\iff x=0\\text{ ou }x=3$.",
+            "Donc : $\\boxed{(\\forall x\\in\\mathbb{R})\\ (x^{2}=3x\\Rightarrow(x=0\\text{ ou }x=3))\\text{ est vraie}}$"
+          ],
+          "verify": "solve(x**2-3*x, x) == [0, 3]",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g2-3",
+      "number": 3,
+      "title": "Réciproque, contraposée, lois logiques",
+      "exercises": [
+        {
+          "id": "g2-3-q1",
+          "capacites": [
+            "1bac.logique.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $n\\in\\mathbb{N}$. Quelle est la contraposée de « si $n$ est un multiple de $6$, alors $n$ est un multiple de $3$ » ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Si $n$ n'est pas un multiple de $3$, alors $n$ n'est pas un multiple de $6$"
+            },
+            {
+              "id": "b",
+              "text": "Si $n$ est un multiple de $3$, alors $n$ est un multiple de $6$"
+            },
+            {
+              "id": "c",
+              "text": "Si $n$ n'est pas un multiple de $6$, alors $n$ n'est pas un multiple de $3$"
+            },
+            {
+              "id": "d",
+              "text": "$n$ est un multiple de $6$ et $n$ n'est pas un multiple de $3$"
+            },
+            {
+              "id": "e",
+              "text": "Si $n$ n'est pas un multiple de $3$, alors $n$ est un multiple de $6$"
+            },
+            {
+              "id": "f",
+              "text": "Si $n$ est un multiple de $6$, alors $n$ n'est pas un multiple de $3$"
+            }
+          ],
+          "answer": "a",
+          "hint": "La contraposée de $P\\Rightarrow Q$ est $\\overline{Q}\\Rightarrow\\overline{P}$ : on échange ET on nie.",
+          "correction": [
+            "On a : $P$ : « $n$ est un multiple de $6$ » et $Q$ : « $n$ est un multiple de $3$ ».",
+            "Or : la contraposée de $P\\Rightarrow Q$ est $\\overline{Q}\\Rightarrow\\overline{P}$.",
+            "Donc, la contraposée est : si $n$ n'est pas un multiple de $3$, alors $n$ n'est pas un multiple de $6$."
+          ],
+          "misconceptions": {
+            "b": "C'est la réciproque : tu as échangé les deux propositions sans les nier.",
+            "c": "Tu as nié les deux propositions sans les échanger.",
+            "d": "C'est la négation de l'implication, et non sa contraposée.",
+            "e": "Il faut nier les deux propositions : tu en as nié une seule.",
+            "f": "Tu as nié la conclusion, mais tu n'as pas échangé les deux propositions."
+          },
+          "verify": "And(*[Equivalent(Implies(P,Q), Implies(Not(Q),Not(P))) for P in (true, false) for Q in (true, false) for R in (true, false)]) == True",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "g2-3-q2",
+          "capacites": [
+            "1bac.logique.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soient $P$ et $Q$ deux propositions. À quelle proposition $P\\Rightarrow Q$ est-elle équivalente ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\overline{P}\\vee Q$"
+            },
+            {
+              "id": "b",
+              "text": "$P\\vee\\overline{Q}$"
+            },
+            {
+              "id": "c",
+              "text": "$P\\wedge\\overline{Q}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\overline{P}\\Rightarrow\\overline{Q}$"
+            },
+            {
+              "id": "e",
+              "text": "$P\\wedge Q$"
+            },
+            {
+              "id": "f",
+              "text": "$\\overline{P}\\wedge Q$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Dans quel unique cas $P\\Rightarrow Q$ est-elle fausse ? Cherche la proposition qui est fausse dans ce seul cas.",
+          "correction": [
+            "On a : $P\\Rightarrow Q$ est fausse seulement si $P$ est vraie et $Q$ est fausse.",
+            "Or : $\\overline{P}\\vee Q$ est fausse seulement si $\\overline{P}$ et $Q$ sont fausses, c'est-à-dire $P$ vraie et $Q$ fausse.",
+            "Alors : elles ont la même valeur de vérité dans tous les cas.",
+            "Donc : $\\boxed{(P\\Rightarrow Q)\\iff(\\overline{P}\\vee Q)}$"
+          ],
+          "misconceptions": {
+            "b": "C'est l'écriture de la réciproque $Q\\Rightarrow P$.",
+            "c": "C'est la négation de $P\\Rightarrow Q$.",
+            "d": "C'est la contraposée de la réciproque : elle équivaut à $Q\\Rightarrow P$ et non à $P\\Rightarrow Q$.",
+            "e": "Si $P$ est fausse, $P\\Rightarrow Q$ est vraie alors que $P\\wedge Q$ est fausse.",
+            "f": "Si $P$ et $Q$ sont vraies, $P\\Rightarrow Q$ est vraie alors que $\\overline{P}\\wedge Q$ est fausse : il faut « ou »."
+          },
+          "verify": "And(*[Equivalent(Implies(P,Q), Or(Not(P),Q)) for P in (true, false) for Q in (true, false) for R in (true, false)]) == True",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "g2-3-q3",
+          "capacites": [
+            "1bac.logique.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soient $x,y\\in\\mathbb{R}$. Quelle est la contraposée de « $(x\\neq y\\text{ et }x+y\\neq-3)\\Rightarrow x^{2}+3x\\neq y^{2}+3y$ » ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x^{2}+3x=y^{2}+3y\\Rightarrow(x=y\\text{ ou }x+y=-3)$"
+            },
+            {
+              "id": "b",
+              "text": "$x^{2}+3x=y^{2}+3y\\Rightarrow(x=y\\text{ et }x+y=-3)$"
+            },
+            {
+              "id": "c",
+              "text": "$x^{2}+3x\\neq y^{2}+3y\\Rightarrow(x\\neq y\\text{ et }x+y\\neq-3)$"
+            },
+            {
+              "id": "d",
+              "text": "$(x=y\\text{ ou }x+y=-3)\\Rightarrow x^{2}+3x=y^{2}+3y$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\neq y\\text{ et }x+y\\neq-3\\text{ et }x^{2}+3x=y^{2}+3y$"
+            },
+            {
+              "id": "f",
+              "text": "$x^{2}+3x=y^{2}+3y\\Rightarrow(x\\neq y\\text{ ou }x+y\\neq-3)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Nie la conclusion : elle devient la nouvelle hypothèse. Puis nie « $x\\neq y$ et $x+y\\neq-3$ ».",
+          "correction": [
+            "On a : la négation de $x^{2}+3x\\neq y^{2}+3y$ est $x^{2}+3x=y^{2}+3y$.",
+            "On a : la négation de « $x\\neq y$ et $x+y\\neq-3$ » est « $x=y$ ou $x+y=-3$ ».",
+            "Or : la contraposée de $P\\Rightarrow Q$ est $\\overline{Q}\\Rightarrow\\overline{P}$.",
+            "Donc : $\\boxed{x^{2}+3x=y^{2}+3y\\Rightarrow(x=y\\text{ ou }x+y=-3)}$"
+          ],
+          "misconceptions": {
+            "b": "La négation de « et » est « ou » (loi de Morgan).",
+            "c": "C'est la réciproque : tu as échangé sans nier.",
+            "d": "Les négations sont bonnes, mais tu n'as pas échangé l'hypothèse et la conclusion.",
+            "e": "C'est la négation de l'implication, pas sa contraposée.",
+            "f": "Tu as changé « et » en « ou », mais tu as oublié de nier $x\\neq y$ et $x+y\\neq-3$."
+          },
+          "verify": "expand((x**2+3*x)-(y**2+3*y)-(x-y)*(x+y+3)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "g2-3-q4",
+          "capacites": [
+            "1bac.logique.c1",
+            "1bac.logique.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Laquelle de ces propositions est une loi logique (vraie quelles que soient $P$, $Q$ et $R$) ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\big[(P\\vee Q)\\wedge\\overline{P}\\big]\\Rightarrow Q$"
+            },
+            {
+              "id": "b",
+              "text": "$\\big[(P\\Rightarrow Q)\\wedge Q\\big]\\Rightarrow P$"
+            },
+            {
+              "id": "c",
+              "text": "$\\big[(P\\Rightarrow Q)\\wedge\\overline{P}\\big]\\Rightarrow\\overline{Q}$"
+            },
+            {
+              "id": "d",
+              "text": "$(P\\vee Q)\\Rightarrow(P\\wedge Q)$"
+            },
+            {
+              "id": "e",
+              "text": "$\\big[(P\\Rightarrow Q)\\wedge(P\\Rightarrow R)\\big]\\Rightarrow(Q\\Rightarrow R)$"
+            },
+            {
+              "id": "f",
+              "text": "$\\overline{P\\Rightarrow Q}\\iff(\\overline{P}\\Rightarrow\\overline{Q})$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pour rejeter une proposition, cherche UN cas où l'hypothèse est vraie et la conclusion fausse. Essaie d'abord avec $P$ fausse.",
+          "correction": [
+            "On suppose que $(P\\vee Q)\\wedge\\overline{P}$ est vraie.",
+            "Alors : $P\\vee Q$ est vraie et $P$ est fausse.",
+            "Or : pour que « $P$ ou $Q$ » soit vraie avec $P$ fausse, il faut que $Q$ soit vraie.",
+            "Alors : l'implication n'est jamais fausse.",
+            "Donc : $\\boxed{\\big[(P\\vee Q)\\wedge\\overline{P}\\big]\\Rightarrow Q\\text{ est une loi logique}}$"
+          ],
+          "misconceptions": {
+            "b": "Prends $P$ fausse et $Q$ vraie : l'hypothèse est vraie et la conclusion est fausse. C'est l'erreur « réciproque ».",
+            "c": "Prends $P$ fausse et $Q$ vraie : l'hypothèse est vraie, mais $\\overline{Q}$ est fausse.",
+            "d": "Prends $P$ vraie et $Q$ fausse : « ou » donne vrai, mais « et » donne faux.",
+            "e": "Prends $P$ fausse, $Q$ vraie et $R$ fausse : l'hypothèse est vraie, mais $Q\\Rightarrow R$ est fausse.",
+            "f": "Prends $P$ et $Q$ vraies : le côté gauche est faux et le côté droit est vrai."
+          },
+          "verify": "And(*[Implies(And(Or(P,Q),Not(P)),Q) for P in (true, false) for Q in (true, false) for R in (true, false)]) == True",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "g2-3-m1",
+          "capacites": [
+            "1bac.logique.c1",
+            "1bac.logique.c3"
+          ],
+          "title": "Méthode : démontrer une loi logique",
+          "statement": "Soient $P$ et $Q$ deux propositions. Montrer que $\\big[(P\\Rightarrow Q)\\wedge\\overline{Q}\\big]\\Rightarrow\\overline{P}$ est une loi logique.",
+          "method": [
+            "Une loi logique est vraie dans tous les cas : avec deux propositions, il y a quatre cas à étudier.",
+            "Une implication est fausse seulement si l'hypothèse est vraie et la conclusion fausse : on vérifie que cela n'arrive jamais.",
+            "On peut aussi faire la table de vérité complète."
+          ],
+          "correction": [
+            "On note $H$ l'hypothèse : $(P\\Rightarrow Q)\\wedge\\overline{Q}$.",
+            "Cas 1 : $P$ vraie et $Q$ vraie. $\\overline{Q}$ est fausse, alors $H$ est fausse et l'implication est vraie.",
+            "Cas 2 : $P$ vraie et $Q$ fausse. $P\\Rightarrow Q$ est fausse, alors $H$ est fausse et l'implication est vraie.",
+            "Cas 3 : $P$ fausse et $Q$ vraie. $\\overline{Q}$ est fausse, alors $H$ est fausse et l'implication est vraie.",
+            "Cas 4 : $P$ fausse et $Q$ fausse. $H$ est vraie et $\\overline{P}$ est vraie, alors l'implication est vraie.",
+            "L'implication est vraie dans les quatre cas.",
+            "Donc : $\\boxed{\\big[(P\\Rightarrow Q)\\wedge\\overline{Q}\\big]\\Rightarrow\\overline{P}\\text{ est une loi logique}}$"
+          ],
+          "verify": "And(*[Implies(And(Implies(P,Q),Not(Q)),Not(P)) for P in (true, false) for Q in (true, false) for R in (true, false)]) == True",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

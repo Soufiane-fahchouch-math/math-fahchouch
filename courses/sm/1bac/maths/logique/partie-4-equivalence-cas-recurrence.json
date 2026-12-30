@@ -1,0 +1,804 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-4-equivalence-cas-recurrence",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "logique",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 4,
+  "title": "Démontrer : équivalences, cas, récurrence",
+  "summary": "Tu sais résoudre une équation ou une inéquation avec une racine carrée ou une valeur absolue par équivalences et par disjonction des cas, et rédiger un raisonnement par récurrence complet.",
+  "capacites": [
+    "1bac.logique.c2",
+    "1bac.logique.c3"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "g4-1",
+      "number": 1,
+      "title": "Équivalences et équations avec racine carrée",
+      "exercises": [
+        {
+          "id": "g4-1-q1",
+          "capacites": [
+            "1bac.logique.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Résoudre dans $\\mathbb{R}$ l'équation $\\sqrt{2x+3}=5$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$S=\\{11\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$S=\\{1\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$S=\\{14\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$S=\\{22\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$S=\\{-11;11\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$S=\\varnothing$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Les deux membres sont positifs : on peut élever au carré en gardant l'équivalence.",
+          "correction": [
+            "On a : $D_E=\\left[-\\dfrac32;+\\infty\\right[$. Soit $x\\in D_E$.",
+            "$\\sqrt{2x+3}=5\\iff2x+3=25$ $\\{$les deux membres sont positifs$\\}$",
+            "$\\iff2x=22$",
+            "$\\iff x=11$",
+            "Or : $11\\in D_E$.",
+            "Donc : $\\boxed{S=\\{11\\}}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as résolu $2x+3=5$ : il faut élever $5$ au carré, $2x+3=25$.",
+            "c": "Tu as ajouté $3$ au lieu de le retrancher : $2x=25-3=22$.",
+            "d": "Tu as trouvé $2x=22$ et oublié de diviser par $2$.",
+            "e": "L'équation $2x+3=25$ est du premier degré : elle a une seule solution.",
+            "f": "$5$ est positif, donc l'équation est possible : on vérifie $\\sqrt{2\\times11+3}=\\sqrt{25}=5$."
+          },
+          "verify": "solve(sqrt(2*x+3)-5, x) == [11]",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "g4-1-q2",
+          "capacites": [
+            "1bac.logique.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Résoudre dans $\\mathbb{R}$ l'équation $\\sqrt{x+7}=x+1$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$S=\\{2\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$S=\\{-3;2\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$S=\\{-3\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$S=\\{3\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$S=\\{-2;3\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$S=\\varnothing$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\sqrt{A}=B$ équivaut à « $B\\geq0$ et $A=B^{2}$ » : n'oublie pas la condition sur $B$.",
+          "correction": [
+            "On a : $D_E=[-7;+\\infty[$. Soit $x\\in D_E$.",
+            "$\\sqrt{x+7}=x+1\\iff x+1\\geq0\\ \\text{ et }\\ x+7=(x+1)^{2}$",
+            "$\\iff x\\geq-1\\ \\text{ et }\\ x^{2}+x-6=0$",
+            "$\\iff x\\geq-1\\ \\text{ et }\\ (x=2\\text{ ou }x=-3)$",
+            "$\\iff x=2$",
+            "Donc : $\\boxed{S=\\{2\\}}$"
+          ],
+          "misconceptions": {
+            "b": "$-3$ est une fausse solution : $\\sqrt{-3+7}=2$ alors que $-3+1=-2$. Il faut la condition $x+1\\geq0$.",
+            "c": "Pour $x=-3$, le membre de droite vaut $-2$ : une racine carrée n'est jamais négative.",
+            "d": "Erreur de signe dans la factorisation : $x^{2}+x-6=(x-2)(x+3)$.",
+            "e": "Tu as factorisé $x^{2}-x-6$ au lieu de $x^{2}+x-6$.",
+            "f": "$x=2$ convient : $\\sqrt{9}=3$ et $2+1=3$."
+          },
+          "verify": "solve(x**2+x-6, x) == [-3, 2] and sqrt(2+7) == 3 and sqrt(-3+7) != -2",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "g4-1-q3",
+          "capacites": [
+            "1bac.logique.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Laquelle de ces équivalences est vraie pour tout $x\\in\\mathbb{R}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$|x|\\leq3\\iff x^{2}\\leq9$"
+            },
+            {
+              "id": "b",
+              "text": "$x^{2}=16\\iff x=4$"
+            },
+            {
+              "id": "c",
+              "text": "$x^{2}>4\\iff x>2$"
+            },
+            {
+              "id": "d",
+              "text": "$x^{2}=5x\\iff x=5$"
+            },
+            {
+              "id": "e",
+              "text": "$|x|=x\\iff x>0$"
+            },
+            {
+              "id": "f",
+              "text": "$x^{3}>x\\iff x^{2}>1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pour chaque équivalence, teste un nombre négatif et $x=0$ dans les deux sens.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "On a : $|x|\\geq0$ et $3\\geq0$.",
+            "Or : deux nombres positifs sont rangés dans le même ordre que leurs carrés.",
+            "Alors : $|x|\\leq3\\iff|x|^{2}\\leq3^{2}\\iff x^{2}\\leq9$ $\\{|x|^{2}=x^{2}\\}$.",
+            "Donc : $\\boxed{|x|\\leq3\\iff x^{2}\\leq9}$"
+          ],
+          "misconceptions": {
+            "b": "Le sens $\\Rightarrow$ est faux : $x=-4$ vérifie aussi $x^{2}=16$.",
+            "c": "Le sens $\\Rightarrow$ est faux : pour $x=-3$, $x^{2}=9>4$ mais $x\\leq2$.",
+            "d": "En divisant par $x$, tu perds la solution $x=0$.",
+            "e": "Pour $x=0$ on a aussi $|0|=0$ : il faut $x\\geq0$.",
+            "f": "On a divisé par $x$ sans tenir compte de son signe : pour $x=-2$, $x^{2}=4>1$ mais $-8<-2$."
+          },
+          "verify": "solve(x**2-5*x, x) == [0, 5] and (-2)**3 < -2 and And(*[(Abs(m)<=3) == (m*m<=9) for m in range(-9,10)])",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "g4-1-q4",
+          "capacites": [
+            "1bac.logique.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Résoudre dans $\\mathbb{R}$ l'équation $\\sqrt{2x+3}-\\sqrt{x+1}=1$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$S=\\{-1;3\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$S=\\{3\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$S=\\{-1\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$S=\\{1;3\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$S=\\{0;3\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$S=\\varnothing$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $\\sqrt{2x+3}=1+\\sqrt{x+1}$ pour avoir deux membres positifs, élève au carré, puis factorise au lieu de diviser.",
+          "correction": [
+            "On a : $2x+3\\geq0$ et $x+1\\geq0\\iff x\\geq-1$, alors $D_E=[-1;+\\infty[$. Soit $x\\in D_E$.",
+            "$\\sqrt{2x+3}-\\sqrt{x+1}=1\\iff\\sqrt{2x+3}=1+\\sqrt{x+1}$",
+            "$\\iff2x+3=1+2\\sqrt{x+1}+x+1$ $\\{$les deux membres sont positifs$\\}$",
+            "$\\iff x+1=2\\sqrt{x+1}$",
+            "$\\iff\\sqrt{x+1}\\left(\\sqrt{x+1}-2\\right)=0$ $\\{x+1=(\\sqrt{x+1})^{2}\\}$",
+            "$\\iff\\sqrt{x+1}=0\\ \\text{ ou }\\ \\sqrt{x+1}=2$",
+            "$\\iff x=-1\\ \\text{ ou }\\ x=3$",
+            "Donc : $\\boxed{S=\\{-1;3\\}}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as divisé par $\\sqrt{x+1}$ dans $x+1=2\\sqrt{x+1}$ : tu as perdu le cas $\\sqrt{x+1}=0$, c'est-à-dire $x=-1$.",
+            "c": "$x=3$ convient aussi : $\\sqrt{9}-\\sqrt{4}=3-2=1$.",
+            "d": "$\\sqrt{x+1}=0$ donne $x=-1$ et non $x=1$ : c'est une erreur de signe.",
+            "e": "$\\sqrt{x+1}=0$ donne $x=-1$ ; pour $x=0$ on obtient $\\sqrt{3}-1\\neq1$.",
+            "f": "Vérifie avec $x=3$ : $\\sqrt{9}-\\sqrt{4}=1$. Il y a donc au moins une solution."
+          },
+          "verify": "sqrt(2*(-1)+3)-sqrt(-1+1) == 1 and sqrt(2*3+3)-sqrt(3+1) == 1 and solve((x+1)**2-4*(x+1), x) == [-1, 3]",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "g4-1-m1",
+          "capacites": [
+            "1bac.logique.c3"
+          ],
+          "title": "Méthode : résoudre une équation avec une racine carrée",
+          "statement": "Résoudre dans $\\mathbb{R}$ l'équation $(E)$ : $\\sqrt{3x+1}=x-1$.",
+          "method": [
+            "On détermine d'abord $D_E$.",
+            "On utilise l'équivalence : $\\sqrt{A}=B\\iff(B\\geq0\\text{ et }A=B^{2})$.",
+            "On résout l'équation du second degré, puis on garde seulement les solutions qui vérifient $B\\geq0$."
+          ],
+          "correction": [
+            "On a : $D_E=\\left[-\\dfrac13;+\\infty\\right[$. Soit $x\\in D_E$.",
+            "$\\sqrt{3x+1}=x-1\\iff x-1\\geq0\\ \\text{ et }\\ 3x+1=(x-1)^{2}$",
+            "$\\iff x\\geq1\\ \\text{ et }\\ x^{2}-5x=0$",
+            "$\\iff x\\geq1\\ \\text{ et }\\ (x=0\\text{ ou }x=5)$",
+            "$\\iff x=5$",
+            "Donc : $\\boxed{S=\\{5\\}}$",
+            "Remarque : $x=0$ n'est pas solution, car $\\sqrt{1}=1$ et $0-1=-1$."
+          ],
+          "verify": "expand((x-1)**2-(3*x+1)) == x**2-5*x and sqrt(16) == 4",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g4-2",
+      "number": 2,
+      "title": "Disjonction des cas",
+      "exercises": [
+        {
+          "id": "g4-2-q1",
+          "capacites": [
+            "1bac.logique.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $x\\in\\mathbb{R}$ tel que $x<3$. Alors $|2x-6|$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$6-2x$"
+            },
+            {
+              "id": "b",
+              "text": "$2x-6$"
+            },
+            {
+              "id": "c",
+              "text": "$2x+6$"
+            },
+            {
+              "id": "d",
+              "text": "$-2x-6$"
+            },
+            {
+              "id": "e",
+              "text": "$6$"
+            },
+            {
+              "id": "f",
+              "text": "$3-2x$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche d'abord le signe de $2x-6$ quand $x<3$.",
+          "correction": [
+            "On suppose que : $x<3$.",
+            "Alors : $2x<6$, donc $2x-6<0$.",
+            "Or : si $A<0$, alors $|A|=-A$.",
+            "Donc : $\\boxed{|2x-6|=-(2x-6)=6-2x}$"
+          ],
+          "misconceptions": {
+            "b": "Pour $x<3$, $2x-6$ est négatif : la valeur absolue est son opposé.",
+            "c": "La valeur absolue ne change pas seulement un signe : si $2x-6<0$, alors $|2x-6|=-(2x-6)$.",
+            "d": "$-(2x-6)=-2x+6$ : tu as oublié de changer le signe de $-6$.",
+            "e": "L'expression dépend encore de $x$ : pour $x=0$ on trouve $6$, mais pour $x=1$ on trouve $4$.",
+            "f": "$-(2x-6)=6-2x$ : la constante est $6$, pas $3$."
+          },
+          "verify": "Abs(2*1-6) == 6-2*1 and Abs(2*(-4)-6) == 6-2*(-4)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "g4-2-q2",
+          "capacites": [
+            "1bac.logique.c2",
+            "1bac.logique.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Résoudre dans $\\mathbb{R}$, par disjonction des cas, l'équation $x^{2}-2|x|-3=0$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$S=\\{-3;3\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$S=\\{-3;-1;1;3\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$S=\\{3\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$S=\\{-1;3\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$S=\\{-1;1\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$S=\\varnothing$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Dans chaque cas, après avoir résolu, vérifie que les valeurs trouvées appartiennent bien à l'intervalle du cas.",
+          "correction": [
+            "Cas 1 : $x\\geq0$. On a : $|x|=x$.",
+            "$x^{2}-2x-3=0\\iff(x-3)(x+1)=0$, c'est-à-dire $x=3$ ou $x=-1$. Or : $x\\geq0$, alors on garde $x=3$.",
+            "Cas 2 : $x<0$. On a : $|x|=-x$.",
+            "$x^{2}+2x-3=0\\iff(x+3)(x-1)=0$, c'est-à-dire $x=-3$ ou $x=1$. Or : $x<0$, alors on garde $x=-3$.",
+            "Donc : $\\boxed{S=\\{-3;3\\}}$"
+          ],
+          "misconceptions": {
+            "b": "$-1$ vient du cas $x\\geq0$ et $1$ vient du cas $x<0$ : ces valeurs ne vérifient pas la condition de leur cas, il faut les rejeter.",
+            "c": "Tu as étudié seulement le cas $x\\geq0$.",
+            "d": "Tu as résolu $x^{2}-2x-3=0$ sans tenir compte de la valeur absolue.",
+            "e": "Pour $x=1$ : $1-2-3=-4\\neq0$. Tu as gardé les valeurs à rejeter.",
+            "f": "Pour $x=3$ : $9-6-3=0$, donc $3$ est une solution."
+          },
+          "verify": "solve(x**2-2*x-3, x) == [-1, 3] and solve(x**2+2*x-3, x) == [-3, 1]",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "g4-2-q3",
+          "capacites": [
+            "1bac.logique.c2",
+            "1bac.logique.c3"
+          ],
+          "difficulty": "medium",
+          "question": "On montre que $3$ divise $n(n^{2}+5)$ pour tout $n\\in\\mathbb{N}$, en étudiant les cas $n=3p$, $n=3p+1$ et $n=3p+2$ $(p\\in\\mathbb{N})$. Dans le cas $n=3p+2$, comment conclut-on ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$n^{2}+5=3(3p^{2}+4p+3)$, donc $3$ divise $n^{2}+5$"
+            },
+            {
+              "id": "b",
+              "text": "$n=3p+2$ est divisible par $3$"
+            },
+            {
+              "id": "c",
+              "text": "$n^{2}+5=3(3p^{2}+3)$, donc $3$ divise $n^{2}+5$"
+            },
+            {
+              "id": "d",
+              "text": "$n^{2}+5=3(3p^{2}+2p+2)$, donc $3$ divise $n^{2}+5$"
+            },
+            {
+              "id": "e",
+              "text": "$n^{2}+5=9p^{2}+12p+7$, donc ce cas est impossible"
+            },
+            {
+              "id": "f",
+              "text": "Ce cas est inutile : les cas $n=3p$ et $n=3p+1$ suffisent"
+            }
+          ],
+          "answer": "a",
+          "hint": "Remplace $n$ par $3p+2$ dans $n^{2}+5$, développe, puis mets $3$ en facteur.",
+          "correction": [
+            "On suppose que : $n=3p+2$ avec $p\\in\\mathbb{N}$.",
+            "On a : $n^{2}+5=(3p+2)^{2}+5$, alors $n^{2}+5=9p^{2}+12p+9$.",
+            "Alors : $n^{2}+5=3(3p^{2}+4p+3)$, donc $3$ divise $n^{2}+5$.",
+            "Alors : $3$ divise $n(n^{2}+5)$.",
+            "Donc : $\\boxed{n^{2}+5=3(3p^{2}+4p+3)\\text{ est divisible par }3}$"
+          ],
+          "misconceptions": {
+            "b": "$3p+2$ a pour reste $2$ dans la division par $3$ : il n'est pas divisible par $3$.",
+            "c": "Tu as oublié le double produit : $(3p+2)^{2}=9p^{2}+12p+4$.",
+            "d": "C'est le calcul du cas $n=3p+1$ : $(3p+1)^{2}+5=9p^{2}+6p+6$.",
+            "e": "Erreur de calcul : $4+5=9$. Et un cas ne peut pas être « impossible » : $n=2$ vérifie $n=3p+2$ avec $p=0$.",
+            "f": "Une disjonction doit couvrir tous les entiers : $n=2,\\ 5,\\ 8,\\dots$ ne sont dans aucun des deux premiers cas."
+          },
+          "verify": "expand((3*k+2)**2+5-3*(3*k**2+4*k+3)) == 0 and expand((3*k+1)**2+5-3*(3*k**2+2*k+2)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "g4-2-q4",
+          "capacites": [
+            "1bac.logique.c2",
+            "1bac.logique.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Résoudre dans $\\mathbb{R}$ l'inéquation $\\sqrt{x+5}>x-1$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$S=[-5;4[$"
+            },
+            {
+              "id": "b",
+              "text": "$S=\\;]-1;4[$"
+            },
+            {
+              "id": "c",
+              "text": "$S=[1;4[$"
+            },
+            {
+              "id": "d",
+              "text": "$S=[-5;1[$"
+            },
+            {
+              "id": "e",
+              "text": "$S=\\;]-\\infty;4[$"
+            },
+            {
+              "id": "f",
+              "text": "$S=[-5;4]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "On ne peut élever au carré que si les deux membres sont positifs. Que se passe-t-il quand $x-1$ est négatif ?",
+          "correction": [
+            "On a : $D=[-5;+\\infty[$.",
+            "Cas 1 : $x\\in[-5;1[$. On a : $x-1<0\\leq\\sqrt{x+5}$. Alors tout $x\\in[-5;1[$ est solution.",
+            "Cas 2 : $x\\in[1;+\\infty[$. Les deux membres sont positifs :",
+            "$\\sqrt{x+5}>x-1\\iff x+5>(x-1)^{2}$",
+            "$\\iff x^{2}-3x-4<0$",
+            "$\\iff(x+1)(x-4)<0$",
+            "$\\iff x<4$ $\\{x+1>0\\}$. Alors les solutions sont les $x\\in[1;4[$.",
+            "Donc : $\\boxed{S=[-5;1[\\,\\cup\\,[1;4[\\;=[-5;4[}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as élevé au carré sans condition : pour $-5\\leq x\\leq-1$, le membre de droite est négatif et l'inégalité est vraie.",
+            "c": "Tu as oublié le cas $x-1<0$, où tous les $x$ de $[-5;1[$ sont solutions.",
+            "d": "Tu as oublié le cas $x\\geq1$, qui donne encore les solutions $[1;4[$.",
+            "e": "L'inéquation n'a de sens que si $x+5\\geq0$, donc $x\\geq-5$.",
+            "f": "Pour $x=4$ : $\\sqrt{9}=3$ et $4-1=3$. L'inégalité est stricte, donc $4$ n'est pas solution."
+          },
+          "verify": "expand((x-1)**2-(x+5)-(x+1)*(x-4)) == 0 and sqrt(-5+5) > -5-1 and sqrt(9) == 4-1 and sqrt(-2+5) > -3",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "g4-2-m1",
+          "capacites": [
+            "1bac.logique.c2",
+            "1bac.logique.c3"
+          ],
+          "title": "Méthode : la disjonction des cas",
+          "statement": "Montrer que : $(\\forall x\\in\\mathbb{R})\\ x^{2}+|x-2|\\geq\\dfrac74$.",
+          "method": [
+            "La valeur absolue $|x-2|$ change d'écriture en $x=2$ : on étudie les cas $x\\geq2$ et $x<2$.",
+            "Dans chaque cas, on écrit l'expression sans valeur absolue.",
+            "On minore l'expression : directement si $x\\geq2$, avec la forme canonique si $x<2$."
+          ],
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "Cas 1 : $x\\geq2$. On a : $|x-2|=x-2\\geq0$ et $x^{2}\\geq4$.",
+            "Alors : $x^{2}+|x-2|\\geq4\\geq\\dfrac74$.",
+            "Cas 2 : $x<2$. On a : $|x-2|=2-x$.",
+            "Alors : $x^{2}+|x-2|=x^{2}-x+2=\\left(x-\\dfrac12\\right)^{2}+\\dfrac74$.",
+            "Or : $\\left(x-\\dfrac12\\right)^{2}\\geq0$, alors $x^{2}+|x-2|\\geq\\dfrac74$.",
+            "Donc : $\\boxed{(\\forall x\\in\\mathbb{R})\\ x^{2}+|x-2|\\geq\\dfrac74}$"
+          ],
+          "verify": "expand((x-Rational(1,2))**2+Rational(7,4)-(x**2-x+2)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g4-3",
+      "number": 3,
+      "title": "Raisonnement par récurrence",
+      "exercises": [
+        {
+          "id": "g4-3-q1",
+          "capacites": [
+            "1bac.logique.c3"
+          ],
+          "difficulty": "easy",
+          "question": "On veut montrer par récurrence que $(\\forall n\\in\\mathbb{N})\\ 4^{n}\\geq3n+1$. Que vérifie-t-on à l'initialisation ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$4^{0}\\geq3\\times0+1$, c'est-à-dire $1\\geq1$ : vrai"
+            },
+            {
+              "id": "b",
+              "text": "$4^{1}\\geq3\\times1+1$, c'est-à-dire $4\\geq4$ : vrai"
+            },
+            {
+              "id": "c",
+              "text": "$4^{0}\\geq3\\times0+1$, c'est-à-dire $0\\geq1$ : faux"
+            },
+            {
+              "id": "d",
+              "text": "$4^{n+1}\\geq3(n+1)+1$"
+            },
+            {
+              "id": "e",
+              "text": "$4^{n}\\geq3n+1$ pour un certain $n\\in\\mathbb{N}$"
+            },
+            {
+              "id": "f",
+              "text": "$4^{0}\\geq3\\times0+1$, $4^{1}\\geq3\\times1+1$ et $4^{2}\\geq3\\times2+1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "L'initialisation se fait au premier rang, c'est-à-dire la plus petite valeur de $n$ dans l'énoncé.",
+          "correction": [
+            "La proposition est annoncée pour tout $n\\in\\mathbb{N}$ : le premier rang est $n=0$.",
+            "On a : $4^{0}=1$ et $3\\times0+1=1$.",
+            "Donc : $\\boxed{4^{0}\\geq3\\times0+1\\text{ : la proposition est vraie au rang }0}$"
+          ],
+          "misconceptions": {
+            "b": "Ce calcul est juste, mais on commence à la première valeur de $n$ : dans $\\mathbb{N}$, c'est $n=0$.",
+            "c": "$4^{0}=1$ et non $0$.",
+            "d": "C'est la proposition au rang $n+1$ : on la démontre dans l'hérédité.",
+            "e": "C'est l'hypothèse de récurrence, pas l'initialisation.",
+            "f": "Une seule vérification suffit, au premier rang ; vérifier plusieurs valeurs ne remplace pas l'hérédité."
+          },
+          "verify": "4**0 >= 3*0+1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "g4-3-q2",
+          "capacites": [
+            "1bac.logique.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Pour $n\\in\\mathbb{N}^{*}$, on note $P(n)$ : « $2+6+10+\\dots+(4n-2)=2n^{2}$ ». Quelle est la proposition $P(n+1)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2+6+10+\\dots+(4n+2)=2(n+1)^{2}$"
+            },
+            {
+              "id": "b",
+              "text": "$2+6+10+\\dots+(4n-2)=2(n+1)^{2}$"
+            },
+            {
+              "id": "c",
+              "text": "$2+6+10+\\dots+(4n-1)=2(n+1)^{2}$"
+            },
+            {
+              "id": "d",
+              "text": "$2+6+10+\\dots+(4n+2)=2n^{2}+1$"
+            },
+            {
+              "id": "e",
+              "text": "$2+6+10+\\dots+(4n+2)=(2n+1)^{2}$"
+            },
+            {
+              "id": "f",
+              "text": "$2+6+10+\\dots+(4n+4)=2(n+1)^{2}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Remplace $n$ par $n+1$ partout, avec des parenthèses.",
+          "correction": [
+            "Le dernier terme $4n-2$ devient : $4(n+1)-2=4n+2$.",
+            "Le membre de droite $2n^{2}$ devient : $2(n+1)^{2}$.",
+            "Donc : $\\boxed{P(n+1):\\ 2+6+10+\\dots+(4n+2)=2(n+1)^{2}}$",
+            "Remarque : avec $P(n)$, on a $2n^{2}+(4n+2)=2(n+1)^{2}$ : l'hérédité est démontrée."
+          ],
+          "misconceptions": {
+            "b": "Tu as changé le membre de droite sans ajouter le nouveau terme $4n+2$ à gauche.",
+            "c": "Tu as ajouté $1$ au dernier terme : il faut remplacer $n$ par $n+1$, donc $4(n+1)-2=4n+2$.",
+            "d": "$2(n+1)^{2}=2n^{2}+4n+2$ : ce n'est pas $2n^{2}+1$.",
+            "e": "Dans $2n^{2}$, seul $n$ est au carré : on obtient $2(n+1)^{2}$, et non $(2n+1)^{2}$.",
+            "f": "$4(n+1)-2=4n+2$ : tu as oublié de retrancher $2$."
+          },
+          "verify": "expand(4*(n+1)-2) == 4*n+2 and expand(2*(n+1)**2-2*n**2-(4*n+2)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "g4-3-q3",
+          "capacites": [
+            "1bac.logique.c3"
+          ],
+          "difficulty": "medium",
+          "question": "On montre par récurrence que $5$ divise $7^{n}-2^{n}$ pour tout $n\\in\\mathbb{N}$. Dans l'hérédité, quelle écriture de $7^{n+1}-2^{n+1}$ permet de conclure ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$7(7^{n}-2^{n})+5\\times2^{n}$"
+            },
+            {
+              "id": "b",
+              "text": "$7(7^{n}-2^{n})$"
+            },
+            {
+              "id": "c",
+              "text": "$(7^{n}-2^{n})+5$"
+            },
+            {
+              "id": "d",
+              "text": "$7(7^{n}-2^{n})+2^{n}$"
+            },
+            {
+              "id": "e",
+              "text": "$7(7^{n}-2^{n})-5\\times2^{n}$"
+            },
+            {
+              "id": "f",
+              "text": "$5(7^{n}-2^{n})$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $7^{n+1}=7\\times7^{n}$ et fais apparaître $7^{n}-2^{n}$, pour utiliser l'hypothèse de récurrence.",
+          "correction": [
+            "On a : $7^{n+1}-2^{n+1}=7\\times7^{n}-2\\times2^{n}$",
+            "$=7(7^{n}-2^{n})+7\\times2^{n}-2\\times2^{n}$",
+            "$=7(7^{n}-2^{n})+5\\times2^{n}$",
+            "Or : $5$ divise $7^{n}-2^{n}$ $\\{$hypothèse de récurrence$\\}$ et $5$ divise $5\\times2^{n}$.",
+            "Donc : $\\boxed{5\\text{ divise }7^{n+1}-2^{n+1}}$"
+          ],
+          "misconceptions": {
+            "b": "$7(7^{n}-2^{n})=7^{n+1}-7\\times2^{n}$ : il faut corriger le second terme.",
+            "c": "Pour $n=1$ : $49-4=45$, alors que $(7-2)+5=10$.",
+            "d": "$-7\\times2^{n}+2^{n}=-6\\times2^{n}$, alors qu'on veut $-2\\times2^{n}$.",
+            "e": "Erreur de signe : $-7\\times2^{n}-5\\times2^{n}=-12\\times2^{n}$ au lieu de $-2\\times2^{n}$.",
+            "f": "$7^{n+1}-2^{n+1}$ n'est pas $(7-2)(7^{n}-2^{n})$ : pour $n=1$ on aurait $25$ au lieu de $45$."
+          },
+          "verify": "And(*[7**(m+1)-2**(m+1) == 7*(7**m-2**m)+5*2**m for m in range(12)])",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "g4-3-q4",
+          "capacites": [
+            "1bac.logique.c2",
+            "1bac.logique.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Pour $n\\in\\mathbb{N}$, on note $P(n)$ : « $3$ divise $4^{n}+1$ ». Que peut-on affirmer ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$P(n)\\Rightarrow P(n+1)$ est vraie pour tout $n$, mais $P(n)$ n'est vraie pour aucun $n$"
+            },
+            {
+              "id": "b",
+              "text": "$P(n)$ est vraie pour tout $n$, car $P(n)\\Rightarrow P(n+1)$ est vraie"
+            },
+            {
+              "id": "c",
+              "text": "$P(n)\\Rightarrow P(n+1)$ est fausse"
+            },
+            {
+              "id": "d",
+              "text": "$P(n)$ est vraie à partir d'un certain rang"
+            },
+            {
+              "id": "e",
+              "text": "$P(0)$ est vraie, mais $P(n)\\Rightarrow P(n+1)$ est fausse"
+            },
+            {
+              "id": "f",
+              "text": "$P(n)$ est vraie seulement si $n$ est impair"
+            }
+          ],
+          "answer": "a",
+          "hint": "Étudie séparément l'initialisation et l'hérédité. Écris ensuite $4^{n}+1=(4^{n}-1)+2$.",
+          "correction": [
+            "Hérédité : on suppose que $3$ divise $4^{n}+1$. On a : $4^{n+1}+1=4(4^{n}+1)-3$, donc $3$ divise $4^{n+1}+1$. L'implication est vraie.",
+            "Initialisation : $4^{0}+1=2$, donc $P(0)$ est fausse. La récurrence ne démarre pas.",
+            "On a : $3$ divise $4^{n}-1$ pour tout $n\\in\\mathbb{N}$ $\\{$par récurrence : $4^{0}-1=0$ et $4^{n+1}-1=4(4^{n}-1)+3\\}$.",
+            "Alors : $4^{n}+1=(4^{n}-1)+2$ a pour reste $2$ dans la division par $3$, donc $P(n)$ est toujours fausse.",
+            "Donc : $P(n)\\Rightarrow P(n+1)$ est vraie pour tout $n$, mais $P(n)$ n'est vraie pour aucun $n$. L'hérédité seule ne prouve rien."
+          ],
+          "misconceptions": {
+            "b": "L'hérédité seule ne suffit pas : l'initialisation manque, et $P(0)$ dit que $3$ divise $2$, ce qui est faux.",
+            "c": "On a $4^{n+1}+1=4(4^{n}+1)-3$ : si $3$ divise $4^{n}+1$, alors $3$ divise $4^{n+1}+1$. L'implication est vraie.",
+            "d": "$4^{n}+1$ a toujours pour reste $2$ dans la division par $3$ : $2,\\ 5,\\ 17,\\ 65,\\dots$",
+            "e": "$4^{0}+1=2$ n'est pas divisible par $3$ : $P(0)$ est fausse, et c'est l'implication qui est vraie.",
+            "f": "Pour $n=1$ : $4+1=5$ n'est pas divisible par $3$."
+          },
+          "verify": "And(*[(4**m+1) % 3 == 2 for m in range(20)]) and And(*[4**(m+1)+1 == 4*(4**m+1)-3 for m in range(12)])",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "g4-3-m1",
+          "capacites": [
+            "1bac.logique.c3"
+          ],
+          "title": "Méthode : le raisonnement par récurrence",
+          "statement": "Montrer par récurrence que, pour tout $n\\in\\mathbb{N}^{*}$ : $$1\\times3+2\\times4+\\dots+n(n+2)=\\dfrac{n(n+1)(2n+7)}{6}.$$",
+          "method": [
+            "On note $P(n)$ la proposition à démontrer.",
+            "Initialisation : on vérifie $P(1)$, car la proposition commence à $n=1$.",
+            "Hérédité : on suppose $P(n)$ vraie, on ajoute le terme suivant $(n+1)(n+3)$ et on factorise par $\\dfrac{n+1}{6}$."
+          ],
+          "correction": [
+            "On note $P(n)$ : « $1\\times3+2\\times4+\\dots+n(n+2)=\\dfrac{n(n+1)(2n+7)}{6}$ ».",
+            "Initialisation : pour $n=1$, $1\\times3=3$ et $\\dfrac{1\\times2\\times9}{6}=3$. Donc $P(1)$ est vraie.",
+            "Hérédité : soit $n\\in\\mathbb{N}^{*}$. On suppose que $P(n)$ est vraie.",
+            "On note $S$ la somme jusqu'au rang $n+1$. On a : $S=\\dfrac{n(n+1)(2n+7)}{6}+(n+1)(n+3)$ $\\{$hypothèse de récurrence$\\}$",
+            "$S=\\dfrac{(n+1)\\big(n(2n+7)+6(n+3)\\big)}{6}$, c'est-à-dire $S=\\dfrac{(n+1)(2n^{2}+13n+18)}{6}$.",
+            "Or : $(n+2)(2n+9)=2n^{2}+13n+18$.",
+            "Alors : $S=\\dfrac{(n+1)(n+2)(2n+9)}{6}$ avec $2n+9=2(n+1)+7$, donc $P(n+1)$ est vraie.",
+            "Donc, pour tout $n\\in\\mathbb{N}^{*}$ : $\\boxed{1\\times3+\\dots+n(n+2)=\\dfrac{n(n+1)(2n+7)}{6}}$"
+          ],
+          "verify": "expand(n*(n+1)*(2*n+7)/6+(n+1)*(n+3)-(n+1)*(n+2)*(2*n+9)/6) == 0 and Add(*[j*(j+2) for j in range(1,8)]) == Rational(7*8*21,6)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

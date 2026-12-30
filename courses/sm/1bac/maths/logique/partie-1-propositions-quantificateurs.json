@@ -1,0 +1,726 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-1-propositions-quantificateurs",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "logique",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 1,
+  "title": "Propositions et quantificateurs",
+  "summary": "Tu sais reconnaître une proposition et une fonction propositionnelle, traduire une phrase avec les quantificateurs $\\forall$ et $\\exists$, dire si une proposition quantifiée est vraie ou fausse, et écrire sa négation.",
+  "capacites": [
+    "1bac.logique.c1",
+    "1bac.logique.c3"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "g1-1",
+      "number": 1,
+      "title": "Proposition, fonction propositionnelle, valeur de vérité",
+      "exercises": [
+        {
+          "id": "g1-1-q1",
+          "capacites": [
+            "1bac.logique.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Parmi ces énoncés, lequel est une proposition (et non une fonction propositionnelle) ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "« $\\sqrt{50}=5\\sqrt{2}$ »"
+            },
+            {
+              "id": "b",
+              "text": "« $x+3>7$ »"
+            },
+            {
+              "id": "c",
+              "text": "« $n$ est un multiple de $4$ »"
+            },
+            {
+              "id": "d",
+              "text": "« Calculer $17\\times3$ »"
+            },
+            {
+              "id": "e",
+              "text": "« $x^{2}=y$ »"
+            },
+            {
+              "id": "f",
+              "text": "« $2^{10}-1000$ »"
+            }
+          ],
+          "answer": "a",
+          "hint": "Une proposition est un énoncé dont on peut dire tout de suite s'il est vrai ou faux, sans connaître la valeur d'une variable.",
+          "correction": [
+            "On a : « $\\sqrt{50}=5\\sqrt{2}$ » ne contient aucune variable.",
+            "On a : $\\sqrt{50}=\\sqrt{25\\times2}=5\\sqrt{2}$, donc cet énoncé est vrai.",
+            "Or : un énoncé qui est soit vrai, soit faux est une proposition.",
+            "Donc : $\\boxed{\\text{« }\\sqrt{50}=5\\sqrt{2}\\text{ » est une proposition}}$"
+          ],
+          "misconceptions": {
+            "b": "Cet énoncé contient la variable $x$ : il est vrai pour $x=5$ et faux pour $x=0$, c'est donc une fonction propositionnelle.",
+            "c": "Cet énoncé dépend de $n$ : il est vrai pour $n=8$ et faux pour $n=5$, c'est donc une fonction propositionnelle.",
+            "d": "Une consigne n'est ni vraie ni fausse : ce n'est pas une proposition.",
+            "e": "Cet énoncé contient deux variables $x$ et $y$ : c'est une fonction propositionnelle.",
+            "f": "C'est un nombre et non un énoncé : on ne peut pas dire s'il est vrai ou faux."
+          },
+          "verify": "sqrt(50) == 5*sqrt(2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "g1-1-q2",
+          "capacites": [
+            "1bac.logique.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Laquelle de ces propositions est vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{7}{20}$ est un nombre décimal"
+            },
+            {
+              "id": "b",
+              "text": "$\\sqrt{64+36}=\\sqrt{64}+\\sqrt{36}$"
+            },
+            {
+              "id": "c",
+              "text": "$91$ est un nombre premier"
+            },
+            {
+              "id": "d",
+              "text": "$-5\\in\\mathbb{N}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{22}{7}=\\pi$"
+            },
+            {
+              "id": "f",
+              "text": "Tout rectangle est un carré"
+            }
+          ],
+          "answer": "a",
+          "hint": "Un nombre décimal est un nombre qui s'écrit avec un nombre fini de chiffres après la virgule. Teste chaque énoncé par un calcul.",
+          "correction": [
+            "On a : $\\dfrac{7}{20}=\\dfrac{35}{100}=0{,}35$.",
+            "Alors : $\\dfrac{7}{20}$ a un nombre fini de chiffres après la virgule.",
+            "Donc : $\\boxed{\\dfrac{7}{20}\\text{ est un nombre décimal : la proposition est vraie}}$"
+          ],
+          "misconceptions": {
+            "b": "La racine d'une somme n'est pas la somme des racines : $\\sqrt{100}=10$ alors que $8+6=14$.",
+            "c": "$91$ semble premier, mais $91=7\\times13$ : il n'est pas premier.",
+            "d": "$-5$ est un entier relatif : il appartient à $\\mathbb{Z}$, mais pas à $\\mathbb{N}$.",
+            "e": "$\\dfrac{22}{7}\\approx3{,}1429$ est seulement une valeur approchée de $\\pi\\approx3{,}1416$.",
+            "f": "C'est l'inverse qui est vrai : tout carré est un rectangle, mais un rectangle de côtés $2$ et $3$ n'est pas un carré."
+          },
+          "verify": "Rational(7,20) == Rational(35,100) and not isprime(91)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "g1-1-q3",
+          "capacites": [
+            "1bac.logique.c1"
+          ],
+          "difficulty": "medium",
+          "question": "On considère la fonction propositionnelle $P(n)$ : « $n^{2}-n+11$ est un nombre premier », où $n\\in\\mathbb{N}$. Pour laquelle de ces valeurs de $n$ la proposition $P(n)$ est-elle fausse ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$n=11$"
+            },
+            {
+              "id": "b",
+              "text": "$n=0$"
+            },
+            {
+              "id": "c",
+              "text": "$n=1$"
+            },
+            {
+              "id": "d",
+              "text": "$n=5$"
+            },
+            {
+              "id": "e",
+              "text": "$n=7$"
+            },
+            {
+              "id": "f",
+              "text": "$n=10$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche une valeur de $n$ pour laquelle on peut mettre un même nombre en facteur dans $n^{2}-n+11$.",
+          "correction": [
+            "On a : pour $n=11$, $n^{2}-n+11=11^{2}-11+11=11^{2}$.",
+            "Alors : $11^{2}=121=11\\times11$ n'est pas premier.",
+            "Or : pour $n=0,1,5,7,10$, on obtient $11,\\ 11,\\ 31,\\ 53,\\ 101$, qui sont premiers.",
+            "Donc : $\\boxed{P(11)\\text{ est fausse}}$"
+          ],
+          "misconceptions": {
+            "b": "Pour $n=0$ on obtient $11$, qui est premier : $P(0)$ est vraie.",
+            "c": "Pour $n=1$ on obtient $1-1+11=11$, qui est premier : $P(1)$ est vraie.",
+            "d": "Pour $n=5$ on obtient $25-5+11=31$, qui est premier : $P(5)$ est vraie.",
+            "e": "Pour $n=7$ on obtient $49-7+11=53$, qui est premier : $P(7)$ est vraie.",
+            "f": "Pour $n=10$ on obtient $100-10+11=101$, qui est premier : $P(10)$ est vraie."
+          },
+          "verify": "not isprime(11**2-11+11) and And(*[isprime(m**2-m+11) for m in [0,1,5,7,10]])",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "g1-1-q4",
+          "capacites": [
+            "1bac.logique.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Pour $m\\in\\mathbb{R}$, on considère $P(m)$ : « l'équation $(m-1)x^{2}-2mx+m+2=0$ admet exactement deux solutions dans $\\mathbb{R}$ ». Pour quelles valeurs de $m$ la proposition $P(m)$ est-elle vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m\\in\\;]-\\infty;1[\\,\\cup\\,]1;2[$"
+            },
+            {
+              "id": "b",
+              "text": "$m\\in\\;]-\\infty;2[$"
+            },
+            {
+              "id": "c",
+              "text": "$m\\in\\;]-\\infty;2]$"
+            },
+            {
+              "id": "d",
+              "text": "$m\\in\\;]2;+\\infty[$"
+            },
+            {
+              "id": "e",
+              "text": "$m\\in\\mathbb{R}\\setminus\\{1\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$m\\in\\;]1;2[$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Avant de calculer le discriminant, demande-toi si l'équation est bien du second degré pour toutes les valeurs de $m$.",
+          "correction": [
+            "Cas 1 : $m=1$. L'équation devient $-2x+3=0$ : une seule solution $x=\\dfrac32$. Donc $P(1)$ est fausse.",
+            "Cas 2 : $m\\neq1$. L'équation est du second degré.",
+            "On a : $\\Delta=4m^{2}-4(m-1)(m+2)$, c'est-à-dire $\\Delta=4(m^{2}-m^{2}-m+2)=4(2-m)$.",
+            "Alors : l'équation a deux solutions $\\iff\\Delta>0\\iff m<2$.",
+            "Donc : $\\boxed{P(m)\\text{ est vraie}\\iff m\\in\\;]-\\infty;1[\\,\\cup\\,]1;2[}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as oublié le cas $m=1$ : l'équation devient $-2x+3=0$, qui est du premier degré et n'a qu'une solution.",
+            "c": "Pour $m=2$ le discriminant est nul, donc il y a une seule solution ; et $m=1$ doit aussi être écarté.",
+            "d": "Tu as inversé le sens de l'inégalité : $\\Delta>0$ équivaut à $2-m>0$, c'est-à-dire $m<2$.",
+            "e": "La condition $m\\neq1$ assure seulement que l'équation est du second degré : il faut encore $\\Delta>0$.",
+            "f": "Tu as gardé seulement $m>1$ : le coefficient $m-1$ peut être négatif, il suffit qu'il soit non nul."
+          },
+          "verify": "expand(4*k**2-4*(k-1)*(k+2)-4*(2-k)) == 0 and solve(-2*x+3,x) == [Rational(3,2)]",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g1-2",
+      "number": 2,
+      "title": "Traduire avec $\\forall$ et $\\exists$, ordre des quantificateurs",
+      "exercises": [
+        {
+          "id": "g1-2-q1",
+          "capacites": [
+            "1bac.logique.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Traduire avec un quantificateur : « Il existe un nombre réel dont le cube est égal à $-8$ ».",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(\\exists x\\in\\mathbb{R})\\ x^{3}=-8$"
+            },
+            {
+              "id": "b",
+              "text": "$(\\forall x\\in\\mathbb{R})\\ x^{3}=-8$"
+            },
+            {
+              "id": "c",
+              "text": "$(\\exists x\\in\\mathbb{N})\\ x^{3}=-8$"
+            },
+            {
+              "id": "d",
+              "text": "$(\\exists x\\in\\mathbb{R})\\ x^{3}\\neq-8$"
+            },
+            {
+              "id": "e",
+              "text": "$(\\exists x\\in\\mathbb{R})\\ 3x=-8$"
+            },
+            {
+              "id": "f",
+              "text": "$x^{3}=-8$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Repère trois choses dans la phrase : le quantificateur, l'ensemble où se trouve $x$, puis la relation.",
+          "correction": [
+            "« Il existe un nombre réel » se traduit par $(\\exists x\\in\\mathbb{R})$.",
+            "« Son cube est égal à $-8$ » se traduit par $x^{3}=-8$.",
+            "Donc : $\\boxed{(\\exists x\\in\\mathbb{R})\\ x^{3}=-8}$",
+            "Remarque : cette proposition est vraie, car $(-2)^{3}=-8$."
+          ],
+          "misconceptions": {
+            "b": "« Il existe » se traduit par $\\exists$ ; avec $\\forall$, tu dis que TOUS les réels ont pour cube $-8$.",
+            "c": "L'énoncé parle d'un nombre réel : il faut écrire $x\\in\\mathbb{R}$ et non $x\\in\\mathbb{N}$.",
+            "d": "« Est égal à » se traduit par $=$ ; tu as écrit le contraire de l'égalité.",
+            "e": "Le cube de $x$ est $x^{3}$ ; $3x$ est le triple de $x$.",
+            "f": "Sans quantificateur, c'est une fonction propositionnelle : elle ne dit pas « il existe »."
+          },
+          "verify": "(-2)**3 == -8",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "g1-2-q2",
+          "capacites": [
+            "1bac.logique.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Traduire avec des quantificateurs : « Tout nombre réel est le cube d'un nombre réel ».",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(\\forall x\\in\\mathbb{R})(\\exists y\\in\\mathbb{R})\\ x=y^{3}$"
+            },
+            {
+              "id": "b",
+              "text": "$(\\exists y\\in\\mathbb{R})(\\forall x\\in\\mathbb{R})\\ x=y^{3}$"
+            },
+            {
+              "id": "c",
+              "text": "$(\\forall x\\in\\mathbb{R})(\\exists y\\in\\mathbb{R})\\ y=x^{3}$"
+            },
+            {
+              "id": "d",
+              "text": "$(\\forall x\\in\\mathbb{R})(\\forall y\\in\\mathbb{R})\\ x=y^{3}$"
+            },
+            {
+              "id": "e",
+              "text": "$(\\exists x\\in\\mathbb{R})(\\exists y\\in\\mathbb{R})\\ x=y^{3}$"
+            },
+            {
+              "id": "f",
+              "text": "$(\\forall x\\in\\mathbb{R})(\\exists y\\in\\mathbb{R})\\ x=3y$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Donne un nom à chaque nombre : $x$ pour « tout nombre réel », $y$ pour le nombre dont on prend le cube. Lequel dépend de l'autre ?",
+          "correction": [
+            "« Tout nombre réel $x$ » se traduit par $(\\forall x\\in\\mathbb{R})$.",
+            "« Est le cube d'un nombre réel » se traduit par $(\\exists y\\in\\mathbb{R})\\ x=y^{3}$.",
+            "Or : $y$ dépend de $x$, donc $\\exists y$ s'écrit après $\\forall x$.",
+            "Donc : $\\boxed{(\\forall x\\in\\mathbb{R})(\\exists y\\in\\mathbb{R})\\ x=y^{3}}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as permuté les quantificateurs : ici, tous les réels $x$ seraient le cube d'un même nombre $y$.",
+            "c": "Tu as traduit « tout nombre réel possède un cube » : ici c'est $x$ qui doit être le cube de $y$.",
+            "d": "« D'un nombre réel » veut dire qu'il en existe un ; tu as écrit que $x$ est le cube de tous les réels $y$.",
+            "e": "« Tout nombre réel » se traduit par $\\forall$ ; tu as seulement dit qu'un réel est un cube.",
+            "f": "Le cube de $y$ est $y^{3}$ ; $3y$ est le triple de $y$."
+          },
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "g1-2-q3",
+          "capacites": [
+            "1bac.logique.c1",
+            "1bac.logique.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Laquelle de ces propositions est vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(\\forall x\\in\\mathbb{R})(\\exists y\\in\\mathbb{R})\\ x+2y=1$"
+            },
+            {
+              "id": "b",
+              "text": "$(\\exists y\\in\\mathbb{R})(\\forall x\\in\\mathbb{R})\\ x+2y=1$"
+            },
+            {
+              "id": "c",
+              "text": "$(\\forall x\\in\\mathbb{N})(\\exists y\\in\\mathbb{N})\\ x+2y=1$"
+            },
+            {
+              "id": "d",
+              "text": "$(\\forall x\\in\\mathbb{R})(\\forall y\\in\\mathbb{R})\\ x+2y=1$"
+            },
+            {
+              "id": "e",
+              "text": "$(\\exists x\\in\\mathbb{N})(\\forall y\\in\\mathbb{N})\\ x+2y=1$"
+            },
+            {
+              "id": "f",
+              "text": "$(\\exists!x\\in\\mathbb{R})(\\exists y\\in\\mathbb{R})\\ x+2y=1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Quand $\\exists y$ est écrit après $\\forall x$, tu as le droit de choisir $y$ en fonction de $x$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$.",
+            "On pose : $y=\\dfrac{1-x}{2}$.",
+            "On a : $y\\in\\mathbb{R}$ et $x+2y=x+(1-x)=1$.",
+            "Donc : $\\boxed{(\\forall x\\in\\mathbb{R})(\\exists y\\in\\mathbb{R})\\ x+2y=1\\text{ est vraie}}$"
+          ],
+          "misconceptions": {
+            "b": "Ici $y$ est choisi avant $x$ : pour $y$ fixé, $x=1-2y$ est la seule valeur qui convient, donc l'égalité est fausse pour les autres $x$.",
+            "c": "Dans $\\mathbb{N}$, pour $x=0$ il faudrait $y=\\dfrac12$, qui n'est pas un entier naturel.",
+            "d": "Pour $x=0$ et $y=0$ on obtient $0\\neq1$ : l'égalité n'est pas vraie pour tous les couples.",
+            "e": "Pour $x$ fixé, $y=0$ et $y=1$ donnent deux valeurs différentes de $x+2y$ : elles ne peuvent pas être toutes les deux égales à $1$.",
+            "f": "Tous les réels $x$ conviennent (on prend $y=\\dfrac{1-x}{2}$) : il n'y a donc pas unicité de $x$."
+          },
+          "verify": "simplify(x+2*((1-x)/2)-1) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "g1-2-q4",
+          "capacites": [
+            "1bac.logique.c1",
+            "1bac.logique.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Laquelle de ces propositions est vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(\\exists m\\in\\mathbb{R})(\\forall x\\in\\mathbb{R})\\ x^{2}-4x\\geq m$"
+            },
+            {
+              "id": "b",
+              "text": "$(\\exists M\\in\\mathbb{R})(\\forall x\\in\\mathbb{R})\\ x^{2}-4x\\leq M$"
+            },
+            {
+              "id": "c",
+              "text": "$(\\forall m\\in\\mathbb{R})(\\exists x\\in\\mathbb{R})\\ x^{2}-4x=m$"
+            },
+            {
+              "id": "d",
+              "text": "$(\\exists x\\in\\mathbb{R})(\\forall m\\in\\mathbb{R})\\ x^{2}-4x\\geq m$"
+            },
+            {
+              "id": "e",
+              "text": "$(\\forall m\\in[-4;+\\infty[)(\\exists!x\\in\\mathbb{R})\\ x^{2}-4x=m$"
+            },
+            {
+              "id": "f",
+              "text": "$(\\exists!m\\in\\mathbb{R})(\\exists x\\in\\mathbb{R})\\ x^{2}-4x=m$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $x^{2}-4x$ sous la forme $(x-2)^{2}+c$ : quelles valeurs cette expression peut-elle prendre ?",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On a : $x^{2}-4x=(x-2)^{2}-4$.",
+            "Or : $(x-2)^{2}\\geq0$, alors $x^{2}-4x\\geq-4$.",
+            "On pose : $m=-4$. Cette valeur ne dépend pas de $x$.",
+            "Donc : $\\boxed{(\\exists m\\in\\mathbb{R})(\\forall x\\in\\mathbb{R})\\ x^{2}-4x\\geq m\\text{ est vraie}}$",
+            "Attention : l'ordre compte. $m$ est choisi avant $x$ et doit convenir à tous les $x$ en même temps."
+          ],
+          "misconceptions": {
+            "b": "$x^{2}-4x$ devient aussi grand qu'on veut quand $x$ est grand : aucun $M$ ne convient pour tous les $x$.",
+            "c": "Comme $x^{2}-4x\\geq-4$, l'équation n'a pas de solution pour $m=-5$ par exemple.",
+            "d": "Tu as permuté les quantificateurs : pour $x$ fixé, $m=x^{2}-4x+1$ ne vérifie pas l'inégalité.",
+            "e": "L'existence est vraie, mais pas l'unicité : pour $m=0$ on trouve $x=0$ et $x=4$.",
+            "f": "Plusieurs valeurs de $m$ conviennent : $m=0$ (avec $x=0$) et $m=-3$ (avec $x=1$)."
+          },
+          "verify": "minimum(x**2-4*x, x, S.Reals) == -4 and solve(x**2-4*x, x) == [0, 4]",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "g1-2-m1",
+          "capacites": [
+            "1bac.logique.c1",
+            "1bac.logique.c3"
+          ],
+          "title": "Méthode : l'ordre des quantificateurs",
+          "statement": "On considère $P$ : $(\\forall x\\in\\mathbb{R})(\\exists y\\in\\mathbb{R})\\ 2x-3y=6$ et $Q$ : $(\\exists y\\in\\mathbb{R})(\\forall x\\in\\mathbb{R})\\ 2x-3y=6$. 1) Montrer que $P$ est vraie. 2) Montrer que $Q$ est fausse.",
+          "method": [
+            "Pour montrer $(\\forall x)(\\exists y)$ : on écrit « Soit $x\\in\\mathbb{R}$ », puis on donne un $y$ qui dépend de $x$ et on vérifie.",
+            "Pour trouver ce $y$, on résout au brouillon l'équation d'inconnue $y$.",
+            "Pour montrer que $(\\exists y)(\\forall x)$ est fausse, on montre que sa négation $(\\forall y)(\\exists x)\\ 2x-3y\\neq6$ est vraie."
+          ],
+          "correction": [
+            "1) Soit $x\\in\\mathbb{R}$.",
+            "On pose : $y=\\dfrac{2x-6}{3}$.",
+            "On a : $y\\in\\mathbb{R}$ et $2x-3y=2x-(2x-6)=6$.",
+            "Donc : $\\boxed{P\\text{ est vraie}}$",
+            "2) La négation de $Q$ est $\\overline{Q}$ : $(\\forall y\\in\\mathbb{R})(\\exists x\\in\\mathbb{R})\\ 2x-3y\\neq6$.",
+            "Soit $y\\in\\mathbb{R}$. On pose : $x=\\dfrac{3y}{2}$.",
+            "On a : $2x-3y=3y-3y=0\\neq6$.",
+            "Alors : $\\overline{Q}$ est vraie.",
+            "Donc : $\\boxed{Q\\text{ est fausse}}$"
+          ],
+          "verify": "simplify(2*x-3*((2*x-6)/3)) == 6",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g1-3",
+      "number": 3,
+      "title": "Négation d'une proposition quantifiée",
+      "exercises": [
+        {
+          "id": "g1-3-q1",
+          "capacites": [
+            "1bac.logique.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Quelle est la négation de $(\\forall x\\in\\mathbb{R})\\ x^{2}+3>2x$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(\\exists x\\in\\mathbb{R})\\ x^{2}+3\\leq2x$"
+            },
+            {
+              "id": "b",
+              "text": "$(\\exists x\\in\\mathbb{R})\\ x^{2}+3<2x$"
+            },
+            {
+              "id": "c",
+              "text": "$(\\forall x\\in\\mathbb{R})\\ x^{2}+3\\leq2x$"
+            },
+            {
+              "id": "d",
+              "text": "$(\\exists x\\in\\mathbb{R})\\ x^{2}+3>2x$"
+            },
+            {
+              "id": "e",
+              "text": "$(\\forall x\\in\\mathbb{R})\\ x^{2}+3<2x$"
+            },
+            {
+              "id": "f",
+              "text": "$(\\exists x\\notin\\mathbb{R})\\ x^{2}+3\\leq2x$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Dans la négation, deux choses changent (le quantificateur et la relation) et une chose ne change pas (l'ensemble).",
+          "correction": [
+            "La négation de $(\\forall x\\in\\mathbb{R})\\ P(x)$ est $(\\exists x\\in\\mathbb{R})\\ \\overline{P(x)}$.",
+            "Or : la négation de « $x^{2}+3>2x$ » est « $x^{2}+3\\leq2x$ ».",
+            "Donc : $\\boxed{(\\exists x\\in\\mathbb{R})\\ x^{2}+3\\leq2x}$"
+          ],
+          "misconceptions": {
+            "b": "La négation de $>$ est $\\leq$ : tu as oublié le cas d'égalité.",
+            "c": "La négation de $\\forall$ est $\\exists$ : tu as changé l'inégalité mais pas le quantificateur.",
+            "d": "Tu as changé le quantificateur, mais il faut aussi nier l'inégalité.",
+            "e": "Il faut remplacer $\\forall$ par $\\exists$, et la négation de $>$ est $\\leq$.",
+            "f": "L'ensemble ne change pas dans la négation : on garde $x\\in\\mathbb{R}$."
+          },
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "g1-3-q2",
+          "capacites": [
+            "1bac.logique.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Quelle est la négation de $(\\exists x\\in\\mathbb{N})(\\forall y\\in\\mathbb{N})\\ x\\leq y$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(\\forall x\\in\\mathbb{N})(\\exists y\\in\\mathbb{N})\\ x>y$"
+            },
+            {
+              "id": "b",
+              "text": "$(\\forall x\\in\\mathbb{N})(\\exists y\\in\\mathbb{N})\\ x\\geq y$"
+            },
+            {
+              "id": "c",
+              "text": "$(\\forall y\\in\\mathbb{N})(\\exists x\\in\\mathbb{N})\\ x>y$"
+            },
+            {
+              "id": "d",
+              "text": "$(\\exists x\\in\\mathbb{N})(\\forall y\\in\\mathbb{N})\\ x>y$"
+            },
+            {
+              "id": "e",
+              "text": "$(\\forall x\\in\\mathbb{N})(\\forall y\\in\\mathbb{N})\\ x>y$"
+            },
+            {
+              "id": "f",
+              "text": "$(\\forall x\\in\\mathbb{N})(\\exists y\\in\\mathbb{N})\\ x\\leq y$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Nie les symboles un par un, de gauche à droite, sans changer l'ordre des variables.",
+          "correction": [
+            "On a : $\\exists x$ devient $\\forall x$, et $\\forall y$ devient $\\exists y$.",
+            "On a : la négation de $x\\leq y$ est $x>y$.",
+            "Donc : $\\boxed{(\\forall x\\in\\mathbb{N})(\\exists y\\in\\mathbb{N})\\ x>y}$",
+            "Remarque : la proposition de départ est vraie (on prend $x=0$), donc sa négation est fausse."
+          ],
+          "misconceptions": {
+            "b": "La négation de $\\leq$ est $>$ (inégalité stricte), et non $\\geq$.",
+            "c": "Tu as échangé l'ordre des variables : dans la négation, $x$ reste avant $y$, seuls les symboles $\\forall$ et $\\exists$ changent.",
+            "d": "Tu as nié seulement l'inégalité : chaque quantificateur doit aussi être changé.",
+            "e": "Tu as changé seulement le premier quantificateur : $\\forall y$ doit devenir $\\exists y$.",
+            "f": "Les quantificateurs sont bien changés, mais tu as oublié de nier l'inégalité."
+          },
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "g1-3-q3",
+          "capacites": [
+            "1bac.logique.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Quelle est la négation de : « Dans chaque classe, il existe un élève qui parle trois langues » ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Il existe une classe dans laquelle aucun élève ne parle trois langues"
+            },
+            {
+              "id": "b",
+              "text": "Dans chaque classe, aucun élève ne parle trois langues"
+            },
+            {
+              "id": "c",
+              "text": "Il existe une classe dans laquelle un élève ne parle pas trois langues"
+            },
+            {
+              "id": "d",
+              "text": "Il existe une classe dans laquelle tous les élèves parlent trois langues"
+            },
+            {
+              "id": "e",
+              "text": "Dans chaque classe, il existe un élève qui ne parle pas trois langues"
+            },
+            {
+              "id": "f",
+              "text": "Dans chaque classe, tous les élèves parlent trois langues"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris d'abord la phrase avec $\\forall$ et $\\exists$ : pour toute classe $C$, il existe un élève $e$ de $C$ tel que…",
+          "correction": [
+            "La phrase s'écrit : $(\\forall\\text{ classe }C)(\\exists\\text{ élève }e\\in C)$ « $e$ parle trois langues ».",
+            "Sa négation : $(\\exists\\text{ classe }C)(\\forall\\text{ élève }e\\in C)$ « $e$ ne parle pas trois langues ».",
+            "Donc : il existe une classe dans laquelle aucun élève ne parle trois langues."
+          ],
+          "misconceptions": {
+            "b": "« Dans chaque classe » est un $\\forall$ : dans la négation il devient « il existe une classe ».",
+            "c": "« Il existe un élève » devient « pour tout élève » : il faut dire qu'AUCUN élève de cette classe ne parle trois langues.",
+            "d": "Tu as changé les deux quantificateurs, mais tu as oublié de nier « parle trois langues ».",
+            "e": "Tu as nié seulement la fin de la phrase : les deux quantificateurs doivent aussi changer.",
+            "f": "Cette phrase est plus forte que l'énoncé, ce n'est pas son contraire."
+          },
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "g1-3-q4",
+          "capacites": [
+            "1bac.logique.c1",
+            "1bac.logique.c3"
+          ],
+          "difficulty": "hard",
+          "question": "On considère $P$ : $(\\forall a\\in\\mathbb{R})(\\exists x\\in\\mathbb{R})\\ x^{2}-2ax+a+2\\leq0$. Quelle réponse donne la bonne négation $\\overline{P}$ ET la bonne valeur de vérité de $P$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\overline{P}$ : $(\\exists a\\in\\mathbb{R})(\\forall x\\in\\mathbb{R})\\ x^{2}-2ax+a+2>0$, et $P$ est fausse"
+            },
+            {
+              "id": "b",
+              "text": "$\\overline{P}$ : $(\\exists a\\in\\mathbb{R})(\\forall x\\in\\mathbb{R})\\ x^{2}-2ax+a+2>0$, et $P$ est vraie"
+            },
+            {
+              "id": "c",
+              "text": "$\\overline{P}$ : $(\\exists a\\in\\mathbb{R})(\\forall x\\in\\mathbb{R})\\ x^{2}-2ax+a+2\\geq0$, et $P$ est fausse"
+            },
+            {
+              "id": "d",
+              "text": "$\\overline{P}$ : $(\\forall a\\in\\mathbb{R})(\\exists x\\in\\mathbb{R})\\ x^{2}-2ax+a+2>0$, et $P$ est fausse"
+            },
+            {
+              "id": "e",
+              "text": "$\\overline{P}$ : $(\\exists a\\in\\mathbb{R})(\\exists x\\in\\mathbb{R})\\ x^{2}-2ax+a+2>0$, et $P$ est fausse"
+            },
+            {
+              "id": "f",
+              "text": "$\\overline{P}$ : $(\\forall x\\in\\mathbb{R})(\\exists a\\in\\mathbb{R})\\ x^{2}-2ax+a+2>0$, et $P$ est vraie"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris la négation, puis essaie une valeur très simple de $a$ dans $\\overline{P}$.",
+          "correction": [
+            "On a : $\\overline{P}$ : $(\\exists a\\in\\mathbb{R})(\\forall x\\in\\mathbb{R})\\ x^{2}-2ax+a+2>0$.",
+            "On pose : $a=0$.",
+            "Soit $x\\in\\mathbb{R}$. On a : $x^{2}-2ax+a+2=x^{2}+2\\geq2>0$.",
+            "Alors : $\\overline{P}$ est vraie.",
+            "Donc : $\\boxed{P\\text{ est fausse}}$"
+          ],
+          "misconceptions": {
+            "b": "La négation est bonne, mais pour $a=0$ on a $x^{2}+2>0$ pour tout $x$ : $\\overline{P}$ est vraie, donc $P$ est fausse.",
+            "c": "La négation de $\\leq0$ est $>0$ : tu as gardé le cas d'égalité.",
+            "d": "Tu as nié l'inégalité sans changer les deux quantificateurs.",
+            "e": "Le quantificateur $\\exists x$ doit devenir $\\forall x$ dans la négation.",
+            "f": "L'ordre des variables ne change pas dans une négation : $a$ reste avant $x$ ; et $P$ est fausse (essaie $a=0$)."
+          },
+          "verify": "minimum((x**2-2*k*x+k+2).subs(k,0), x, S.Reals) == 2",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,797 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-3-direct-contraposee-absurde",
+  "filiere": "sm",
+  "niveau": "1bac",
+  "matiere": "maths",
+  "chapter": "logique",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 3,
+  "title": "Démontrer : direct, contraposée, absurde",
+  "summary": "Tu sais montrer qu'une proposition est fausse avec un contre-exemple, et rédiger un raisonnement direct, un raisonnement par contraposée et un raisonnement par l'absurde.",
+  "capacites": [
+    "1bac.logique.c2",
+    "1bac.logique.c3"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-30"
+  },
+  "paragraphs": [
+    {
+      "id": "g3-1",
+      "number": 1,
+      "title": "Contre-exemple et raisonnement direct",
+      "exercises": [
+        {
+          "id": "g3-1-q1",
+          "capacites": [
+            "1bac.logique.c2"
+          ],
+          "difficulty": "easy",
+          "question": "La proposition $(\\forall n\\in\\mathbb{N})\\ 2^{n}\\geq n^{2}$ est fausse. Quelle valeur de $n$ est un contre-exemple ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$n=3$"
+            },
+            {
+              "id": "b",
+              "text": "$n=0$"
+            },
+            {
+              "id": "c",
+              "text": "$n=1$"
+            },
+            {
+              "id": "d",
+              "text": "$n=2$"
+            },
+            {
+              "id": "e",
+              "text": "$n=4$"
+            },
+            {
+              "id": "f",
+              "text": "$n=5$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Un contre-exemple est une valeur de $n$ pour laquelle l'inégalité est fausse : calcule $2^{n}$ et $n^{2}$.",
+          "correction": [
+            "On pose : $n=3$.",
+            "On a : $2^{3}=8$ et $3^{2}=9$.",
+            "Alors : $2^{3}<3^{2}$, donc l'inégalité est fausse pour $n=3$.",
+            "Donc : $\\boxed{n=3\\text{ est un contre-exemple}}$"
+          ],
+          "misconceptions": {
+            "b": "Pour $n=0$ : $2^{0}=1\\geq0$, l'inégalité est vraie.",
+            "c": "Pour $n=1$ : $2\\geq1$, l'inégalité est vraie.",
+            "d": "Pour $n=2$ : $4\\geq4$, l'inégalité est vraie, car $\\geq$ accepte l'égalité.",
+            "e": "Pour $n=4$ : $16\\geq16$, l'inégalité est vraie, car $\\geq$ accepte l'égalité.",
+            "f": "Pour $n=5$ : $32\\geq25$, l'inégalité est vraie."
+          },
+          "verify": "2**3 < 3**2 and And(*[2**m >= m**2 for m in [0,1,2,4,5]])",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "g3-1-q2",
+          "capacites": [
+            "1bac.logique.c2",
+            "1bac.logique.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $x\\in\\mathbb{R}$ tel que $|x+2|<1$. Par un raisonnement direct, quel encadrement de $3x+1$ obtient-on ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-8<3x+1<-2$"
+            },
+            {
+              "id": "b",
+              "text": "$-2<3x+1<4$"
+            },
+            {
+              "id": "c",
+              "text": "$-9<3x+1<-3$"
+            },
+            {
+              "id": "d",
+              "text": "$4<3x+1<10$"
+            },
+            {
+              "id": "e",
+              "text": "$-5<3x+1<1$"
+            },
+            {
+              "id": "f",
+              "text": "$2<3x+1<8$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Commence par écrire $|x+2|<1$ sans valeur absolue, puis construis $3x+1$ étape par étape.",
+          "correction": [
+            "On suppose que : $|x+2|<1$.",
+            "Alors : $-1<x+2<1$.",
+            "Alors : $-3<x<-1$ $\\{$on retranche $2\\}$.",
+            "Alors : $-9<3x<-3$ $\\{$on multiplie par $3>0\\}$.",
+            "Donc : $\\boxed{-8<3x+1<-2}$"
+          ],
+          "misconceptions": {
+            "b": "Tu as utilisé $|x|<1$ : de $|x+2|<1$ on tire $-1<x+2<1$, donc $-3<x<-1$.",
+            "c": "Tu as encadré $3x$ et oublié d'ajouter $1$.",
+            "d": "Tu as ajouté $2$ au lieu de le soustraire : $1<x<3$ est faux, on a $-3<x<-1$.",
+            "e": "Tu as écrit $3x+1=3(x+2)-2$, mais $3(x+2)=3x+6$ : il faut retrancher $5$.",
+            "f": "Tu as perdu les signes : $x$ est négatif, donc $3x+1$ est ici négatif."
+          },
+          "verify": "3*(-3)+1 == -8 and 3*(-1)+1 == -2",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "g3-1-q3",
+          "capacites": [
+            "1bac.logique.c2",
+            "1bac.logique.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Pour montrer directement que $(\\forall a,b\\in\\mathbb{R}_{+}^{*})\\ \\dfrac{a+b}{2}\\geq\\sqrt{ab}$, on étudie le signe de la différence. Quelle égalité permet de conclure ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{a+b}{2}-\\sqrt{ab}=\\dfrac{(\\sqrt{a}-\\sqrt{b})^{2}}{2}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{a+b}{2}-\\sqrt{ab}=\\dfrac{(a-b)^{2}}{2}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{a+b}{2}-\\sqrt{ab}=\\dfrac{(\\sqrt{a}+\\sqrt{b})^{2}}{2}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{a+b}{2}-\\sqrt{ab}=\\dfrac{(\\sqrt{a}-\\sqrt{b})^{2}}{4}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{a+b}{2}-\\sqrt{ab}=\\dfrac{(\\sqrt{a}-\\sqrt{b})^{2}}{\\sqrt{ab}}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{a+b}{2}-\\sqrt{ab}=\\sqrt{\\dfrac{(a-b)^{2}}{2}}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Mets la différence au dénominateur $2$, puis reconnais une identité remarquable avec $a=(\\sqrt{a})^{2}$ et $b=(\\sqrt{b})^{2}$.",
+          "correction": [
+            "Soient $a,b\\in\\mathbb{R}_{+}^{*}$.",
+            "On a : $\\dfrac{a+b}{2}-\\sqrt{ab}=\\dfrac{a-2\\sqrt{ab}+b}{2}$.",
+            "Or : $a-2\\sqrt{ab}+b=(\\sqrt{a}-\\sqrt{b})^{2}$ $\\{$car $\\sqrt{ab}=\\sqrt{a}\\sqrt{b}\\}$.",
+            "Donc : $\\boxed{\\dfrac{a+b}{2}-\\sqrt{ab}=\\dfrac{(\\sqrt{a}-\\sqrt{b})^{2}}{2}\\geq0}$"
+          ],
+          "misconceptions": {
+            "b": "Pour $a=4$ et $b=1$ : la différence vaut $\\dfrac12$, alors que $\\dfrac{(4-1)^{2}}{2}=\\dfrac92$.",
+            "c": "$(\\sqrt{a}+\\sqrt{b})^{2}=a+2\\sqrt{ab}+b$ : le signe devant $\\sqrt{ab}$ ne convient pas.",
+            "d": "En développant on obtient $\\dfrac{a-2\\sqrt{ab}+b}{4}$ : c'est la moitié de la différence cherchée.",
+            "e": "Tu as confondu le dénominateur : en mettant au même dénominateur, on obtient $2$ et non $\\sqrt{ab}$.",
+            "f": "Pour $a=4$ et $b=1$ : la différence vaut $\\dfrac12$, alors que $\\sqrt{\\dfrac92}>2$."
+          },
+          "verify": "expand((sqrt(4)-sqrt(9))**2/2) == Rational(4+9,2)-sqrt(36) and Rational(5,2)-2 == Rational(1,2)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "g3-1-q4",
+          "capacites": [
+            "1bac.logique.c2",
+            "1bac.logique.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Laquelle de ces propositions est vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(\\forall(x;y)\\in\\mathbb{R}^{2})\\ (x+y=2\\Rightarrow xy\\leq1)$"
+            },
+            {
+              "id": "b",
+              "text": "$(\\forall(x;y)\\in\\mathbb{R}^{2})\\ (xy\\leq1\\Rightarrow x+y\\leq2)$"
+            },
+            {
+              "id": "c",
+              "text": "$(\\forall(x;y)\\in\\mathbb{R}^{2})\\ (x<y\\Rightarrow x^{2}<y^{2})$"
+            },
+            {
+              "id": "d",
+              "text": "$(\\forall x\\in\\mathbb{R}^{*})\\ \\left(x<1\\Rightarrow\\dfrac{1}{x}>1\\right)$"
+            },
+            {
+              "id": "e",
+              "text": "$(\\forall(a;b)\\in\\mathbb{R}^{2})\\ (a+b\\in\\mathbb{Q}\\Rightarrow(a\\in\\mathbb{Q}\\text{ et }b\\in\\mathbb{Q}))$"
+            },
+            {
+              "id": "f",
+              "text": "$(\\forall n\\in\\mathbb{N})\\ n^{2}+n+17$ est premier"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche un contre-exemple avec des nombres négatifs, des grands nombres ou $\\sqrt{2}$. Pour celle qui résiste, remplace $y$ par $2-x$.",
+          "correction": [
+            "Soit $(x;y)\\in\\mathbb{R}^{2}$. On suppose que : $x+y=2$.",
+            "Alors : $y=2-x$.",
+            "On a : $1-xy=1-x(2-x)=x^{2}-2x+1=(x-1)^{2}$.",
+            "Or : $(x-1)^{2}\\geq0$, alors $xy\\leq1$.",
+            "Donc : $\\boxed{(\\forall(x;y)\\in\\mathbb{R}^{2})\\ (x+y=2\\Rightarrow xy\\leq1)\\text{ est vraie}}$",
+            "Attention : quelques exemples qui marchent ne prouvent pas une proposition $(\\forall\\dots)$ ; un seul contre-exemple suffit à la rejeter."
+          ],
+          "misconceptions": {
+            "b": "Contre-exemple : $x=5$ et $y=0$ donnent $xy=0\\leq1$ mais $x+y=5>2$.",
+            "c": "Contre-exemple : $-2<1$ mais $4>1$. Élever au carré ne garde l'ordre que pour des nombres positifs.",
+            "d": "Contre-exemple : $x=-1$ donne $-1<1$ mais $\\dfrac{1}{x}=-1<1$. Il faut $0<x<1$.",
+            "e": "Contre-exemple : $a=\\sqrt{2}$ et $b=-\\sqrt{2}$ ont pour somme $0\\in\\mathbb{Q}$.",
+            "f": "Les premières valeurs sont premières, mais pour $n=16$ on a $16^{2}+16+17=16\\times17+17=17^{2}$."
+          },
+          "verify": "expand(1-x*(2-x)-(x-1)**2) == 0 and 16**2+16+17 == 17**2",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "g3-1-m1",
+          "capacites": [
+            "1bac.logique.c2",
+            "1bac.logique.c3"
+          ],
+          "title": "Méthode : le raisonnement direct",
+          "statement": "Montrer que : $(\\forall x\\in\\mathbb{R})(\\forall y\\in\\mathbb{R})\\ \\big((x>1\\text{ et }y>1)\\Rightarrow xy+1>x+y\\big)$.",
+          "method": [
+            "On écrit « Soient $x,y\\in\\mathbb{R}$. On suppose que $x>1$ et $y>1$ ».",
+            "Pour comparer deux nombres, on étudie le signe de leur différence.",
+            "On factorise la différence pour utiliser l'hypothèse."
+          ],
+          "correction": [
+            "Soient $x,y\\in\\mathbb{R}$. On suppose que : $x>1$ et $y>1$.",
+            "On a : $xy+1-(x+y)=xy-x-y+1=(x-1)(y-1)$.",
+            "Or : $x-1>0$ et $y-1>0$.",
+            "Alors : $(x-1)(y-1)>0$, c'est-à-dire $xy+1>x+y$.",
+            "Donc : $\\boxed{(\\forall x,y\\in\\mathbb{R})\\ \\big((x>1\\text{ et }y>1)\\Rightarrow xy+1>x+y\\big)}$"
+          ],
+          "verify": "expand(x*y+1-(x+y)-(x-1)*(y-1)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g3-2",
+      "number": 2,
+      "title": "Raisonnement par contraposée",
+      "exercises": [
+        {
+          "id": "g3-2-q1",
+          "capacites": [
+            "1bac.logique.c2"
+          ],
+          "difficulty": "easy",
+          "question": "On veut montrer par contraposée que $(\\forall n\\in\\mathbb{N})\\ (5n+2\\text{ est impair}\\Rightarrow n\\text{ est impair})$. Que fait-on ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "On suppose que $n$ est pair et on montre que $5n+2$ est pair"
+            },
+            {
+              "id": "b",
+              "text": "On suppose que $5n+2$ est impair et on montre que $n$ est impair"
+            },
+            {
+              "id": "c",
+              "text": "On suppose que $n$ est impair et on montre que $5n+2$ est impair"
+            },
+            {
+              "id": "d",
+              "text": "On suppose que $5n+2$ est pair et on montre que $n$ est pair"
+            },
+            {
+              "id": "e",
+              "text": "On suppose que $5n+2$ est impair et que $n$ est pair, puis on cherche une contradiction"
+            },
+            {
+              "id": "f",
+              "text": "On suppose que $n$ est pair et on montre que $5n+2$ est impair"
+            }
+          ],
+          "answer": "a",
+          "hint": "La contraposée de $P\\Rightarrow Q$ est $\\overline{Q}\\Rightarrow\\overline{P}$, et la négation de « impair » est « pair ».",
+          "correction": [
+            "On a : $P$ : « $5n+2$ est impair » et $Q$ : « $n$ est impair ».",
+            "Or : la contraposée est $\\overline{Q}\\Rightarrow\\overline{P}$ : « $n$ est pair $\\Rightarrow5n+2$ est pair ».",
+            "Donc : $\\boxed{\\text{on suppose }n\\text{ pair et on montre }5n+2\\text{ pair}}$",
+            "Remarque : si $n=2p$, alors $5n+2=10p+2=2(5p+1)$ est pair."
+          ],
+          "misconceptions": {
+            "b": "C'est le raisonnement direct, pas la contraposée.",
+            "c": "C'est la réciproque : elle ne prouve pas l'implication demandée.",
+            "d": "Tu as nié les deux propositions sans les échanger.",
+            "e": "C'est le raisonnement par l'absurde.",
+            "f": "Il faut arriver à la négation de l'hypothèse : $5n+2$ est pair."
+          },
+          "verify": "expand(5*(2*k)+2-2*(5*k+1)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "g3-2-q2",
+          "capacites": [
+            "1bac.logique.c2",
+            "1bac.logique.c3"
+          ],
+          "difficulty": "medium",
+          "question": "On montre par contraposée que $(\\forall x,y\\in\\mathbb{R})\\ x\\neq y\\Rightarrow(x+2)(y-3)\\neq(x-3)(y+2)$. On suppose donc que $(x+2)(y-3)=(x-3)(y+2)$. En développant et en passant tout à gauche, on obtient :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$5(y-x)=0$"
+            },
+            {
+              "id": "b",
+              "text": "$-x-y=0$"
+            },
+            {
+              "id": "c",
+              "text": "$5(y-x)-12=0$"
+            },
+            {
+              "id": "d",
+              "text": "$5y-x=0$"
+            },
+            {
+              "id": "e",
+              "text": "$-5x-y=0$"
+            },
+            {
+              "id": "f",
+              "text": "$2xy-x-y-12=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Développe chaque produit séparément, puis fais la différence en changeant TOUS les signes du second.",
+          "correction": [
+            "On a : $(x+2)(y-3)=xy-3x+2y-6$ et $(x-3)(y+2)=xy+2x-3y-6$.",
+            "Alors, la différence des deux produits est : $-5x+5y=5(y-x)$.",
+            "Alors : $5(y-x)=0$, c'est-à-dire $x=y$ : c'est la négation de $x\\neq y$.",
+            "Donc : $\\boxed{5(y-x)=0}$"
+          ],
+          "misconceptions": {
+            "b": "Tu n'as pas changé le signe de $2x$ et de $-3y$ en les passant à gauche.",
+            "c": "Les constantes se simplifient : $-6-(-6)=0$.",
+            "d": "$-3x-2x=-5x$ : tu as écrit $-3x+2x=-x$.",
+            "e": "$2y-(-3y)=5y$ : tu as écrit $2y-3y=-y$.",
+            "f": "Tu as ajouté les deux produits au lieu de les soustraire."
+          },
+          "verify": "expand((x+2)*(y-3)-(x-3)*(y+2)-5*(y-x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "g3-2-q3",
+          "capacites": [
+            "1bac.logique.c2",
+            "1bac.logique.c3"
+          ],
+          "difficulty": "medium",
+          "question": "On veut montrer que $(\\forall x,y\\in\\mathbb{R})\\ x+y>10\\Rightarrow(x>4\\text{ ou }y>6)$. Quelle est la bonne rédaction par contraposée ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "On suppose que $x\\leq4$ et $y\\leq6$ ; alors $x+y\\leq10$"
+            },
+            {
+              "id": "b",
+              "text": "On suppose que $x\\leq4$ ou $y\\leq6$ ; alors $x+y\\leq10$"
+            },
+            {
+              "id": "c",
+              "text": "On suppose que $x<4$ et $y<6$ ; alors $x+y<10$"
+            },
+            {
+              "id": "d",
+              "text": "On suppose que $x>4$ ou $y>6$ ; alors $x+y>10$"
+            },
+            {
+              "id": "e",
+              "text": "On suppose que $x+y\\leq10$ ; alors $x\\leq4$ et $y\\leq6$"
+            },
+            {
+              "id": "f",
+              "text": "On suppose que $x>4$ et $y>6$ ; alors $x+y>10$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Nie d'abord la conclusion « $x>4$ ou $y>6$ » avec la loi de Morgan.",
+          "correction": [
+            "On a : la négation de « $x>4$ ou $y>6$ » est « $x\\leq4$ et $y\\leq6$ ».",
+            "On a : la négation de « $x+y>10$ » est « $x+y\\leq10$ ».",
+            "Soient $x,y\\in\\mathbb{R}$. On suppose que : $x\\leq4$ et $y\\leq6$. Alors : $x+y\\leq4+6=10$.",
+            "Donc : $\\boxed{\\text{on suppose }x\\leq4\\text{ et }y\\leq6\\text{ ; alors }x+y\\leq10}$"
+          ],
+          "misconceptions": {
+            "b": "La négation de « ou » est « et » ; avec « ou », $x=0$ et $y=100$ montre que la conclusion est fausse.",
+            "c": "La négation de $x>4$ est $x\\leq4$ : tu as oublié les cas $x=4$ et $y=6$.",
+            "d": "C'est la réciproque, et elle est fausse : $x=5$ et $y=0$.",
+            "e": "Tu as nié sans échanger ; et c'est faux : $x=5$ et $y=0$.",
+            "f": "C'est vrai, mais cela ne prouve pas l'implication demandée : on part de sa conclusion."
+          },
+          "verify": "4+6 == 10",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "g3-2-q4",
+          "capacites": [
+            "1bac.logique.c2",
+            "1bac.logique.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $a\\in\\mathbb{R}$. On veut montrer que : $\\big[(\\forall\\varepsilon>0)\\ |a|\\leq\\varepsilon\\big]\\Rightarrow a=0$. Par contraposée, on suppose $a\\neq0$ et on cherche un $\\varepsilon>0$ tel que $|a|>\\varepsilon$. Quel choix convient pour tout $a\\neq0$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\varepsilon=\\dfrac{|a|}{2}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\varepsilon=|a|$"
+            },
+            {
+              "id": "c",
+              "text": "$\\varepsilon=2|a|$"
+            },
+            {
+              "id": "d",
+              "text": "$\\varepsilon=\\dfrac{a}{2}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\varepsilon=1$"
+            },
+            {
+              "id": "f",
+              "text": "$\\varepsilon=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Il faut un nombre strictement positif ET strictement plus petit que $|a|$, quel que soit le signe de $a$.",
+          "correction": [
+            "La contraposée est : $a\\neq0\\Rightarrow(\\exists\\varepsilon>0)\\ |a|>\\varepsilon$.",
+            "On suppose que : $a\\neq0$. Alors : $|a|>0$.",
+            "On pose : $\\varepsilon=\\dfrac{|a|}{2}$.",
+            "On a : $\\varepsilon>0$ et $|a|-\\varepsilon=\\dfrac{|a|}{2}>0$, alors $|a|>\\varepsilon$.",
+            "Donc : $\\boxed{\\varepsilon=\\dfrac{|a|}{2}}$ convient et la contraposée est vraie."
+          ],
+          "misconceptions": {
+            "b": "On aurait $|a|>|a|$, ce qui est faux : il faut un nombre strictement plus petit que $|a|$.",
+            "c": "$2|a|$ est plus grand que $|a|$ : on n'a pas $|a|>\\varepsilon$.",
+            "d": "Si $a$ est négatif, $\\dfrac{a}{2}$ est négatif : la condition $\\varepsilon>0$ n'est pas vérifiée.",
+            "e": "Cela ne marche pas si $|a|\\leq1$, par exemple $a=0{,}5$ : $\\varepsilon$ doit dépendre de $a$.",
+            "f": "On a bien $|a|>0$, mais $\\varepsilon$ doit être strictement positif."
+          },
+          "verify": "Abs(Rational(-1,2))/2 > 0 and Abs(Rational(-1,2)) > Abs(Rational(-1,2))/2",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "g3-2-m1",
+          "capacites": [
+            "1bac.logique.c2",
+            "1bac.logique.c3"
+          ],
+          "title": "Méthode : le raisonnement par contraposée",
+          "statement": "Montrer que : $(\\forall n\\in\\mathbb{N})\\ \\big(8\\text{ ne divise pas }n^{2}-1\\Rightarrow n\\text{ est pair}\\big)$.",
+          "method": [
+            "L'hypothèse contient « ne divise pas » : elle est difficile à utiliser directement. On passe à la contraposée.",
+            "Contraposée : « si $n$ est impair, alors $8$ divise $n^{2}-1$ ».",
+            "On écrit $n=2p+1$ et on utilise que $p(p+1)$ est pair (produit de deux entiers consécutifs)."
+          ],
+          "correction": [
+            "Montrons la contraposée : $n$ est impair $\\Rightarrow8$ divise $n^{2}-1$.",
+            "Soit $n\\in\\mathbb{N}$. On suppose que : $n$ est impair.",
+            "Alors : $n=2p+1$ avec $p\\in\\mathbb{N}$.",
+            "On a : $n^{2}-1=(2p+1)^{2}-1=4p^{2}+4p=4p(p+1)$.",
+            "Or : $p(p+1)$ est pair, alors $p(p+1)=2q$ avec $q\\in\\mathbb{N}$.",
+            "Alors : $n^{2}-1=8q$, donc $8$ divise $n^{2}-1$.",
+            "La contraposée est vraie.",
+            "Donc : $\\boxed{(\\forall n\\in\\mathbb{N})\\ \\big(8\\text{ ne divise pas }n^{2}-1\\Rightarrow n\\text{ est pair}\\big)}$"
+          ],
+          "verify": "expand((2*k+1)**2-1-4*k*(k+1)) == 0 and And(*[(m**2-1) % 8 == 0 for m in range(1,60,2)])",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g3-3",
+      "number": 3,
+      "title": "Raisonnement par l'absurde",
+      "exercises": [
+        {
+          "id": "g3-3-q1",
+          "capacites": [
+            "1bac.logique.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Pour démontrer une implication $P\\Rightarrow Q$ par l'absurde, que suppose-t-on ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$P$ est vraie et $Q$ est fausse"
+            },
+            {
+              "id": "b",
+              "text": "$Q$ est fausse, puis on montre que $P$ est fausse sans autre hypothèse"
+            },
+            {
+              "id": "c",
+              "text": "$P$ est fausse"
+            },
+            {
+              "id": "d",
+              "text": "$P$ et $Q$ sont fausses"
+            },
+            {
+              "id": "e",
+              "text": "$P$ est fausse et $Q$ est vraie"
+            },
+            {
+              "id": "f",
+              "text": "$Q$ est vraie, puis on montre que $P$ est vraie"
+            }
+          ],
+          "answer": "a",
+          "hint": "Raisonner par l'absurde, c'est supposer que la NÉGATION de ce qu'on veut démontrer est vraie.",
+          "correction": [
+            "On veut démontrer $P\\Rightarrow Q$ : on suppose que sa négation est vraie.",
+            "Or : $\\overline{P\\Rightarrow Q}\\iff P\\wedge\\overline{Q}$.",
+            "Donc : on suppose que $P$ est vraie et que $Q$ est fausse, et on cherche une contradiction."
+          ],
+          "misconceptions": {
+            "b": "C'est le raisonnement par contraposée.",
+            "c": "Si $P$ est fausse, l'implication est vraie automatiquement : il n'y a rien à démontrer.",
+            "d": "Dans ce cas $P\\Rightarrow Q$ est vraie : on ne peut pas trouver de contradiction.",
+            "e": "Dans ce cas $P\\Rightarrow Q$ est vraie : ce n'est pas sa négation.",
+            "f": "C'est la démonstration directe de la réciproque $Q\\Rightarrow P$."
+          },
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "g3-3-q2",
+          "capacites": [
+            "1bac.logique.c2",
+            "1bac.logique.c3"
+          ],
+          "difficulty": "medium",
+          "question": "On sait que $\\sqrt{2}\\notin\\mathbb{Q}$. Pour montrer que $1+2\\sqrt{2}\\notin\\mathbb{Q}$, on suppose que $r=1+2\\sqrt{2}$ est rationnel. Quelle égalité donne la contradiction ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\sqrt{2}=\\dfrac{r-1}{2}$, qui serait rationnel"
+            },
+            {
+              "id": "b",
+              "text": "$\\sqrt{2}=\\dfrac{r+1}{2}$, qui serait rationnel"
+            },
+            {
+              "id": "c",
+              "text": "$\\sqrt{2}=2(r-1)$, qui serait rationnel"
+            },
+            {
+              "id": "d",
+              "text": "$\\sqrt{2}=\\dfrac{r}{3}$, qui serait rationnel"
+            },
+            {
+              "id": "e",
+              "text": "$\\sqrt{2}=r-\\dfrac12$, qui serait rationnel"
+            },
+            {
+              "id": "f",
+              "text": "$\\sqrt{2}=\\dfrac{1-r}{2}$, qui serait rationnel"
+            }
+          ],
+          "answer": "a",
+          "hint": "Isole $\\sqrt{2}$ dans l'égalité $r=1+2\\sqrt{2}$, puis regarde si le résultat est rationnel.",
+          "correction": [
+            "On suppose que : $r=1+2\\sqrt{2}\\in\\mathbb{Q}$.",
+            "Alors : $2\\sqrt{2}=r-1$, c'est-à-dire $\\sqrt{2}=\\dfrac{r-1}{2}$.",
+            "Or : $r\\in\\mathbb{Q}$, alors $\\dfrac{r-1}{2}\\in\\mathbb{Q}$, donc $\\sqrt{2}\\in\\mathbb{Q}$ : contradiction avec $\\sqrt{2}\\notin\\mathbb{Q}$.",
+            "Donc : $\\boxed{\\sqrt{2}=\\dfrac{r-1}{2}\\text{ donne la contradiction, et }1+2\\sqrt{2}\\notin\\mathbb{Q}}$"
+          ],
+          "misconceptions": {
+            "b": "De $r=1+2\\sqrt{2}$ on tire $2\\sqrt{2}=r-1$, et non $r+1$.",
+            "c": "De $2\\sqrt{2}=r-1$, on divise par $2$ : tu as multiplié.",
+            "d": "$1+2\\sqrt{2}\\neq3\\sqrt{2}$ : on ne peut pas additionner $1$ et $2\\sqrt{2}$.",
+            "e": "Il faut diviser $r$ et $1$ par $2$ : $\\dfrac{r-1}{2}=\\dfrac{r}{2}-\\dfrac12$.",
+            "f": "Erreur de signe : $\\dfrac{1-r}{2}=-\\sqrt{2}$."
+          },
+          "verify": "simplify((1+2*sqrt(2)-1)/2-sqrt(2)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "g3-3-q3",
+          "capacites": [
+            "1bac.logique.c2",
+            "1bac.logique.c3"
+          ],
+          "difficulty": "medium",
+          "question": "On veut montrer par l'absurde qu'il n'existe pas d'entiers relatifs $a$ et $b$ tels que $15a+10b=7$. On suppose que $a$ et $b$ existent. D'où vient la contradiction ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$15a+10b=5(3a+2b)$, donc $5$ diviserait $7$"
+            },
+            {
+              "id": "b",
+              "text": "$15a+10b=25ab$, donc $25$ diviserait $7$"
+            },
+            {
+              "id": "c",
+              "text": "$15a+10b$ est toujours pair, alors que $7$ est impair"
+            },
+            {
+              "id": "d",
+              "text": "$15a+10b\\geq25$, donc ne peut pas valoir $7$"
+            },
+            {
+              "id": "e",
+              "text": "$7$ est un nombre premier, donc il n'est pas une somme"
+            },
+            {
+              "id": "f",
+              "text": "$a=\\dfrac{7-10b}{15}$ n'est jamais un nombre réel"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche un diviseur commun de $15$ et de $10$.",
+          "correction": [
+            "On suppose qu'il existe $a,b\\in\\mathbb{Z}$ tels que $15a+10b=7$.",
+            "On a : $15a+10b=5(3a+2b)$ avec $3a+2b\\in\\mathbb{Z}$.",
+            "Alors : $5$ divise $7$, ce qui est faux : contradiction.",
+            "Donc : il n'existe pas $a,b\\in\\mathbb{Z}$ tels que $15a+10b=7$."
+          ],
+          "misconceptions": {
+            "b": "On ne peut pas additionner ainsi : $15a+10b\\neq25ab$.",
+            "c": "Pour $a=1$ et $b=0$ on obtient $15$, qui est impair.",
+            "d": "$a$ et $b$ sont des entiers relatifs : ils peuvent être négatifs ou nuls.",
+            "e": "Un nombre premier peut être une somme : $7=3+4$.",
+            "f": "C'est toujours un nombre réel ; le problème est qu'il n'est jamais entier, et il faut le démontrer."
+          },
+          "verify": "gcd(15,10) == 5 and 7 % 5 != 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "g3-3-q4",
+          "capacites": [
+            "1bac.logique.c2",
+            "1bac.logique.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $n\\in\\mathbb{N}^{*}$. On veut montrer par l'absurde que $\\sqrt{n^{2}+n}\\notin\\mathbb{N}$. On suppose que $\\sqrt{n^{2}+n}=p$ avec $p\\in\\mathbb{N}$. Quel argument donne une contradiction correcte ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$n^{2}<p^{2}<(n+1)^{2}$, donc $n<p<n+1$ : impossible pour un entier $p$"
+            },
+            {
+              "id": "b",
+              "text": "$p^{2}=n(n+1)$ est impair, alors qu'un produit de deux entiers consécutifs est pair"
+            },
+            {
+              "id": "c",
+              "text": "$\\sqrt{n^{2}+n}=n+\\sqrt{n}$, qui n'est pas un entier"
+            },
+            {
+              "id": "d",
+              "text": "$p^{2}>n^{2}$, donc $p>n$ : contradiction"
+            },
+            {
+              "id": "e",
+              "text": "$p^{2}>(n+1)^{2}$, donc $p>n+1$ : contradiction"
+            },
+            {
+              "id": "f",
+              "text": "$p$ divise $n$ et $p$ divise $n+1$, donc $p$ divise $1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Compare $n^{2}+n$ avec deux carrés parfaits consécutifs.",
+          "correction": [
+            "On suppose que : $\\sqrt{n^{2}+n}=p$ avec $p\\in\\mathbb{N}$. Alors : $p^{2}=n^{2}+n$.",
+            "On a : $n\\geq1$, alors $n^{2}<n^{2}+n$.",
+            "On a : $(n+1)^{2}=n^{2}+2n+1>n^{2}+n$.",
+            "Alors : $n^{2}<p^{2}<(n+1)^{2}$, donc $n<p<n+1$ $\\{$nombres positifs$\\}$.",
+            "Or : il n'y a aucun entier strictement compris entre $n$ et $n+1$ : contradiction.",
+            "Donc : $\\boxed{(\\forall n\\in\\mathbb{N}^{*})\\ \\sqrt{n^{2}+n}\\notin\\mathbb{N}}$"
+          ],
+          "misconceptions": {
+            "b": "Rien ne dit que $p^{2}$ est impair : $n(n+1)$ est pair, donc $p^{2}$ aussi, sans contradiction.",
+            "c": "La racine d'une somme n'est pas la somme des racines ; et $\\sqrt{n}$ peut être un entier, par exemple pour $n=4$.",
+            "d": "$p>n$ est vrai, mais ne contredit rien : il faut aussi montrer que $p<n+1$.",
+            "e": "$(n+1)^{2}=n^{2}+2n+1$ est plus grand que $n^{2}+n$ : l'inégalité est dans l'autre sens.",
+            "f": "De $p^{2}=n(n+1)$ on ne peut pas déduire que $p$ divise $n$ et $n+1$ séparément."
+          },
+          "verify": "expand((k+1)**2-(k**2+k)) == k+1 and And(*[floor(sqrt(m*m+m))==m for m in range(1,40)])",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "g3-3-m1",
+          "capacites": [
+            "1bac.logique.c2",
+            "1bac.logique.c3"
+          ],
+          "title": "Méthode : le raisonnement par l'absurde",
+          "statement": "On rappelle que, pour tout $n\\in\\mathbb{N}$ : $n^{2}$ est pair $\\Rightarrow n$ est pair. Montrer que $\\sqrt{6}\\notin\\mathbb{Q}$.",
+          "method": [
+            "On suppose le contraire : $\\sqrt{6}=\\dfrac{a}{b}$, où la fraction est irréductible.",
+            "On élève au carré et on étudie la parité de $a$, puis celle de $b$.",
+            "La contradiction : $a$ et $b$ seraient tous les deux pairs, alors que la fraction est irréductible."
+          ],
+          "correction": [
+            "On suppose que : $\\sqrt{6}\\in\\mathbb{Q}$.",
+            "Alors : $\\sqrt{6}=\\dfrac{a}{b}$ avec $a,b\\in\\mathbb{N}^{*}$ et $\\dfrac{a}{b}$ irréductible.",
+            "Alors : $a^{2}=6b^{2}=2(3b^{2})$, donc $a^{2}$ est pair, donc $a$ est pair.",
+            "Alors : $a=2q$ avec $q\\in\\mathbb{N}^{*}$, et $4q^{2}=6b^{2}$, c'est-à-dire $3b^{2}=2q^{2}$.",
+            "Alors : $3b^{2}$ est pair. Or : si $b^{2}$ était impair, $3b^{2}$ serait impair. Donc $b^{2}$ est pair, et $b$ est pair.",
+            "Alors : $2$ divise $a$ et $b$ : contradiction, car $\\dfrac{a}{b}$ est irréductible.",
+            "Donc : $\\boxed{\\sqrt{6}\\notin\\mathbb{Q}}$"
+          ],
+          "verify": "sqrt(6).is_rational == False",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

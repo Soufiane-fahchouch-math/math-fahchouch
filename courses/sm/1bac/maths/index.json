@@ -5,8 +5,56 @@
   "matiere": "maths",
   "chapters": [
     {
-      "id": "ensembles-applications",
+      "id": "logique",
       "number": 1,
+      "mode": "entrainement",
+      "semestre": "s1",
+      "title": {
+        "fr": "Logique",
+        "en": "Logic"
+      },
+      "lessons": [
+        {
+          "id": "partie-1-propositions-quantificateurs",
+          "number": 1,
+          "title": {
+            "fr": "Propositions et quantificateurs",
+            "en": "Statements and quantifiers"
+          },
+          "file": "logique/partie-1-propositions-quantificateurs.json"
+        },
+        {
+          "id": "partie-2-connecteurs-lois",
+          "number": 2,
+          "title": {
+            "fr": "Connecteurs et lois logiques",
+            "en": "Connectives and logical laws"
+          },
+          "file": "logique/partie-2-connecteurs-lois.json"
+        },
+        {
+          "id": "partie-3-direct-contraposee-absurde",
+          "number": 3,
+          "title": {
+            "fr": "Démontrer : direct, contraposée, absurde",
+            "en": "Proofs: direct, contrapositive, contradiction"
+          },
+          "file": "logique/partie-3-direct-contraposee-absurde.json"
+        },
+        {
+          "id": "partie-4-equivalence-cas-recurrence",
+          "number": 4,
+          "title": {
+            "fr": "Démontrer : équivalences, cas, récurrence",
+            "en": "Proofs: equivalences, cases, induction"
+          },
+          "file": "logique/partie-4-equivalence-cas-recurrence.json"
+        }
+      ]
+    },
+    {
+      "id": "ensembles-applications",
+      "number": 2,
       "mode": "entrainement",
       "semestre": "s1",
       "title": {
@@ -54,7 +102,7 @@
     },
     {
       "id": "fonctions-numeriques",
-      "number": 2,
+      "number": 3,
       "mode": "entrainement",
       "semestre": "s1",
       "title": {
@@ -102,7 +150,7 @@
     },
     {
       "id": "suites-numeriques",
-      "number": 3,
+      "number": 4,
       "mode": "entrainement",
       "semestre": "s1",
       "title": {
@@ -159,9 +207,9 @@
     },
     {
       "id": "limites-fonction",
-      "number": 4,
+      "number": 5,
       "mode": "entrainement",
-      "semestre": "s2",
+      "semestre": "s1",
       "locked": true,
       "title": {
         "fr": "Limite d'une fonction numérique",
@@ -226,7 +274,7 @@
     },
     {
       "id": "derivation-cours",
-      "number": 5,
+      "number": 6,
       "mode": "cours",
       "locked": true,
       "title": {
@@ -301,7 +349,7 @@
     },
     {
       "id": "derivation",
-      "number": 5,
+      "number": 6,
       "mode": "entrainement",
       "semestre": "s2",
       "title": {

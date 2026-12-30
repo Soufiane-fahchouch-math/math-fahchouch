@@ -818,6 +818,234 @@
       "hash": "32960b8152c9f56d",
       "at": "2026-12-03"
     },
+    "sm/1bac/maths/logique/partie-1-propositions-quantificateurs#g1-1-q1": {
+      "hash": "32714cc25fbdc814",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-1-propositions-quantificateurs#g1-1-q2": {
+      "hash": "d2038ce5cc418058",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-1-propositions-quantificateurs#g1-1-q3": {
+      "hash": "016a832106bc2b4d",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-1-propositions-quantificateurs#g1-1-q4": {
+      "hash": "be25f52a989caf89",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-1-propositions-quantificateurs#g1-2-m1": {
+      "hash": "ecc5c393a7e6ed7c",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-1-propositions-quantificateurs#g1-2-q1": {
+      "hash": "a143f64283e1158c",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-1-propositions-quantificateurs#g1-2-q2": {
+      "hash": "1c3e24a2f39f58ce",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-1-propositions-quantificateurs#g1-2-q3": {
+      "hash": "0a3b2be3b5ac31c9",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-1-propositions-quantificateurs#g1-2-q4": {
+      "hash": "ce86e229c8e1635c",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-1-propositions-quantificateurs#g1-3-q1": {
+      "hash": "43d356626c73937a",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-1-propositions-quantificateurs#g1-3-q2": {
+      "hash": "b036172203894af1",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-1-propositions-quantificateurs#g1-3-q3": {
+      "hash": "9230f91f490eed5d",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-1-propositions-quantificateurs#g1-3-q4": {
+      "hash": "12c768f359726d0f",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-2-connecteurs-lois#g2-1-q1": {
+      "hash": "e957d93e889c7cf0",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-2-connecteurs-lois#g2-1-q2": {
+      "hash": "23d574f5582bb390",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-2-connecteurs-lois#g2-1-q3": {
+      "hash": "59cd6b82adce9434",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-2-connecteurs-lois#g2-1-q4": {
+      "hash": "d0d9c6620b7cc156",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-2-connecteurs-lois#g2-2-m1": {
+      "hash": "736c04b8f9983eb3",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-2-connecteurs-lois#g2-2-q1": {
+      "hash": "1b35e680b28b98c0",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-2-connecteurs-lois#g2-2-q2": {
+      "hash": "16ecb2964dce06b9",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-2-connecteurs-lois#g2-2-q3": {
+      "hash": "740fa5a8f19d9085",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-2-connecteurs-lois#g2-2-q4": {
+      "hash": "78dffa667886efad",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-2-connecteurs-lois#g2-3-m1": {
+      "hash": "f4a1a603b7f6383c",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-2-connecteurs-lois#g2-3-q1": {
+      "hash": "c7b22f0d175ab5cc",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-2-connecteurs-lois#g2-3-q2": {
+      "hash": "5ec0c6f04e1f7dcb",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-2-connecteurs-lois#g2-3-q3": {
+      "hash": "9817d2fcf17d219b",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-2-connecteurs-lois#g2-3-q4": {
+      "hash": "bc1bb11a1a17d6db",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-3-direct-contraposee-absurde#g3-1-m1": {
+      "hash": "ffee48a670f0cc2a",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-3-direct-contraposee-absurde#g3-1-q1": {
+      "hash": "a65ed1e269d2b363",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-3-direct-contraposee-absurde#g3-1-q2": {
+      "hash": "ae6a8d42308a9b35",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-3-direct-contraposee-absurde#g3-1-q3": {
+      "hash": "eed7c3ebea0556ee",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-3-direct-contraposee-absurde#g3-1-q4": {
+      "hash": "96a1a5fe76dd0b82",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-3-direct-contraposee-absurde#g3-2-m1": {
+      "hash": "ed2503dc2ac86012",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-3-direct-contraposee-absurde#g3-2-q1": {
+      "hash": "7638cf322269da94",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-3-direct-contraposee-absurde#g3-2-q2": {
+      "hash": "5dd3732c30c0ae1c",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-3-direct-contraposee-absurde#g3-2-q3": {
+      "hash": "430e9e8948bbac46",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-3-direct-contraposee-absurde#g3-2-q4": {
+      "hash": "1220286114d1d0ff",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-3-direct-contraposee-absurde#g3-3-m1": {
+      "hash": "58705823e03363ce",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-3-direct-contraposee-absurde#g3-3-q1": {
+      "hash": "d3065c6cfe242da6",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-3-direct-contraposee-absurde#g3-3-q2": {
+      "hash": "1211feaba5174384",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-3-direct-contraposee-absurde#g3-3-q3": {
+      "hash": "ba1b747cd705e4a5",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-3-direct-contraposee-absurde#g3-3-q4": {
+      "hash": "3203027c7154180c",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-4-equivalence-cas-recurrence#g4-1-m1": {
+      "hash": "2e972a57ea7f8262",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-4-equivalence-cas-recurrence#g4-1-q1": {
+      "hash": "6bdc16d7bb80bb91",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-4-equivalence-cas-recurrence#g4-1-q2": {
+      "hash": "3865f991652004b7",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-4-equivalence-cas-recurrence#g4-1-q3": {
+      "hash": "b07a9c892da66e53",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-4-equivalence-cas-recurrence#g4-1-q4": {
+      "hash": "bbd9b2649f8014ad",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-4-equivalence-cas-recurrence#g4-2-m1": {
+      "hash": "efb58aef26ac7509",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-4-equivalence-cas-recurrence#g4-2-q1": {
+      "hash": "7e295785431b4049",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-4-equivalence-cas-recurrence#g4-2-q2": {
+      "hash": "a66e478fdcda92d6",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-4-equivalence-cas-recurrence#g4-2-q3": {
+      "hash": "06be722b28c7ce5f",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-4-equivalence-cas-recurrence#g4-2-q4": {
+      "hash": "4593fb36ca5dd439",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-4-equivalence-cas-recurrence#g4-3-m1": {
+      "hash": "34368706f4bb8c5e",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-4-equivalence-cas-recurrence#g4-3-q1": {
+      "hash": "630e17a4394ed691",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-4-equivalence-cas-recurrence#g4-3-q2": {
+      "hash": "960ac65fe16ec900",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-4-equivalence-cas-recurrence#g4-3-q3": {
+      "hash": "96945625c298ddfe",
+      "at": "2026-12-30"
+    },
+    "sm/1bac/maths/logique/partie-4-equivalence-cas-recurrence#g4-3-q4": {
+      "hash": "3f10ea92f95455da",
+      "at": "2026-12-30"
+    },
     "sm/1bac/maths/suites-numeriques/partie-1-definition-recurrence-bornes#s1-1-m1": {
       "hash": "034b7e0c5d16c842",
       "at": "2026-12-06"
@@ -1108,6 +1336,7 @@
     "2026-12-03 : approbation EN BLOC des 107 questions restantes, sur demande explicite du professeur (« je veux toutes les questions sur le site »). Elles n'ont PAS ete lues une par une par lui : elles ont ete relues et verifiees par l'assistant (enonce, reponse unique, distracteurs faux, corrections, 167 verifications SymPy). Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>.",
     "2026-12-06 : approbation EN BLOC des 71 questions du chapitre des suites (sm/1bac/maths/suites-numeriques), sur ordre explicite du professeur (« 3awed verifie dakchi nta olo7o » : revois tout toi-meme et mets-le en ligne). Il avait lu le PDF de relecture ; il a demande a l'assistant de tout reverifier plutot que de cliquer question par question. Audit fait partie par partie : 4 vraies erreurs corrigees (s2-1-q3 correction, s2-2-q2 erreur frequente d, s3-3-q1 option f, s4-2-q3 erreur frequente c) et 8 formulations ameliorees, avant approbation. Ce n'est PAS la facon normale de faire : par defaut le professeur approuve une par une dans tools/review.html. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>.",
     "2026-12-13 : approbation EN BLOC des 86 questions du chapitre de derivation (sm/1bac/maths/derivation) et retrait du verrou du chapitre, sur demande explicite du professeur. Il avait recu le PDF de relecture ; il a demande que l'assistant reverifie tout plutot que de cliquer question par question, comme le 2026-12-03 et le 2026-12-06. 5 questions ont ete laissees en brouillon : d3-3-q2, d6-1-q3, d6-3-q1, d6-3-q2, d7-1-q2. Le chapitre des limites reste verrouille. Ce n'est PAS la facon normale de faire : par defaut le professeur approuve une par une dans tools/review.html. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>.",
-    "2026-12-14 : approbation des 5 dernieres questions de derivation (d3-3-q2, d6-1-q3, d6-3-q1, d6-3-q2, d7-1-q2), sur demande explicite du professeur (« lo7 dakchi » : mets ca en ligne), apres qu'il a lu les cinq enonces dans la conversation. Le chapitre de derivation est donc complet : 91 questions en ligne. Les quatre dernieres avaient ete mises de cote la veille parce que l'assistant avait corrige leur enonce apres relecture ; d3-3-q2 a ete reecrite le meme jour pour retirer la racine cubique, hors programme en 1re Bac. Le chapitre des limites reste verrouille. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>."
+    "2026-12-14 : approbation des 5 dernieres questions de derivation (d3-3-q2, d6-1-q3, d6-3-q1, d6-3-q2, d7-1-q2), sur demande explicite du professeur (« lo7 dakchi » : mets ca en ligne), apres qu'il a lu les cinq enonces dans la conversation. Le chapitre de derivation est donc complet : 91 questions en ligne. Les quatre dernieres avaient ete mises de cote la veille parce que l'assistant avait corrige leur enonce apres relecture ; d3-3-q2 a ete reecrite le meme jour pour retirer la racine cubique, hors programme en 1re Bac. Le chapitre des limites reste verrouille. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>.",
+    "2026-12-30 : approbation EN BLOC des 57 questions du chapitre de logique (sm/1bac/maths/logique : 48 QCM, 9 methodes) par l'assistant. Le professeur l'a autorise, pour la seule tache « terminer la 1ere Bac SM » (docs/PLAN_1bac-sm.md), a approuver et publier lui-meme un chapitre une fois tous les controles passes ; ses consignes etant arrivees coupees, il a demande a l'assistant de les completer (« kamal mn 3andk »), donc les controles sont ceux ecrits dans le plan. Le professeur n'a PAS lu ces questions une par une. Ce n'est PAS la facon normale de faire : par defaut le professeur approuve une par une dans tools/review.html. Pour remettre une question en relecture : node tools/publish-approved.mjs --unapprove <id>."
   ]
 }
