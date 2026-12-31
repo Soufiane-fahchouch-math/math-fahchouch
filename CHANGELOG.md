@@ -4,6 +4,7 @@ Toutes les modifications notables du projet. Format : date — résumé.
 
 ## 2026-12-31
 
+- **Série générale de Limites et continuité en ligne** (2ème Bac SM, chapitre 1), sur demande du professeur : 7 exercices, énoncés seulement. Service worker `mcf-v39`.
 - **Premier chapitre de la 2ème Bac SM en ligne : Limites et continuité** (chapitre 1), sur accord du professeur : 4 Parties, 13 sous-parties, 52 QCM et 8 exercices de méthode, nouveaux, capacités `2bac.continuite.c1` à `c6`. Le niveau 2ème Bac SM est ouvert ; ses séries et le Contrôle restent fermés, les autres chapitres viendront un par un. Service worker `mcf-v38`.
 - **Le site s'appelle « Fahchouch Math »** (avant : « Math Contrôle · Fahchouch »), sur demande du professeur. Son nom est retiré de la ligne en haut de l'accueil ; l'adresse e-mail y reste, et le nom reste dans le pied de page. Service worker `mcf-v37`.
 

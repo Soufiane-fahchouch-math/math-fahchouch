@@ -151,7 +151,16 @@
             "en": "2nd year Bac — Mathematical Sciences"
           },
           "controleLocked": true,
-          "series": { "locked": true },
+          "series": {
+            "items": [
+              {
+                "id": "limites-continuite-serie-generale",
+                "chapter": "limites-continuite",
+                "title": { "fr": "Limites et continuité : série générale (7 exercices)", "en": "Limits and continuity: general series (7 exercises)" },
+                "file": "sm/2bac/maths/series/limites-continuite-serie-generale.pdf"
+              }
+            ]
+          },
           "matieres": [
             {
               "id": "maths",
