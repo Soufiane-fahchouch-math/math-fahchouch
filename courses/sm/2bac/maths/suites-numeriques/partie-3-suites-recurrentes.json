@@ -1,0 +1,772 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-3-suites-recurrentes",
+  "filiere": "sm",
+  "niveau": "2bac",
+  "matiere": "maths",
+  "chapter": "suites-numeriques",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 3,
+  "title": "Suites récurrentes définies par une fonction",
+  "summary": "Après cette Partie, tu sais étudier une suite $u_{n+1}=f(u_n)$ : intervalle stable, sens de variation, limite avec $f(\\ell)=\\ell$, et majoration de l'écart à la limite.",
+  "capacites": [
+    "2bac.suites.c1",
+    "2bac.suites.c2",
+    "2bac.suites.c3",
+    "2bac.suites.c4"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-31"
+  },
+  "paragraphs": [
+    {
+      "id": "su3-1",
+      "number": 1,
+      "title": "Intervalle stable et sens de variation",
+      "exercises": [
+        {
+          "id": "su3-1-q1",
+          "capacites": [
+            "2bac.suites.c4"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f$ une fonction strictement croissante sur un intervalle $I$, avec $f(I)\\subset I$. On pose $u_0\\in I$ et $u_{n+1}=f(u_n)$. On sait que $u_0<u_1$. Que peut-on affirmer ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(u_n)$ est strictement croissante"
+            },
+            {
+              "id": "b",
+              "text": "$(u_n)$ est strictement décroissante"
+            },
+            {
+              "id": "c",
+              "text": "$(u_n)$ n'est pas monotone"
+            },
+            {
+              "id": "d",
+              "text": "$(u_n)$ est convergente"
+            },
+            {
+              "id": "e",
+              "text": "$(u_n)$ tend vers $+\\infty$"
+            },
+            {
+              "id": "f",
+              "text": "on ne sait rien, il faut étudier le signe de $f(x)-x$ sur tout $I$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Fais une récurrence : si $u_n<u_{n+1}$, que donne $f$ ?",
+          "correction": [
+            "On montre par récurrence que $u_n<u_{n+1}$ pour tout $n\\in\\mathbb{N}$.",
+            "Initialisation : $u_0<u_1$ (donné).",
+            "Hérédité : soit $n\\in\\mathbb{N}$ avec $u_n<u_{n+1}$. Tous les termes sont dans $I$, car $u_0\\in I$ et $f(I)\\subset I$.",
+            "$f$ est strictement croissante sur $I$, alors $f(u_n)<f(u_{n+1})$, c'est-à-dire $u_{n+1}<u_{n+2}$.",
+            "Donc : $\\boxed{(u_n)\\text{ est strictement croissante}}$"
+          ],
+          "misconceptions": {
+            "b": "$f$ garde l'ordre : de $u_0<u_1$ on obtient $u_1<u_2$, puis $u_2<u_3$.",
+            "c": "Une fonction croissante garde l'ordre à chaque étape : la suite est monotone.",
+            "d": "Il manque une majoration : avec $f(x)=x+1$ sur $\\mathbb{R}$, on a $u_0<u_1$ et $u_n\\to+\\infty$.",
+            "e": "La suite peut être majorée, et alors elle converge ; on n'a pas assez d'informations.",
+            "f": "C'est une autre méthode, mais elle n'est pas obligatoire : ici, $u_0<u_1$ et $f$ croissante suffisent."
+          },
+          "verify": "limit(n+1, n, oo) == oo",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "su3-1-q2",
+          "capacites": [
+            "2bac.suites.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=\\dfrac{x^{2}+6}5$ et $(u_n)$ la suite définie par $u_0=\\dfrac52$ et $u_{n+1}=f(u_n)$. Quelle affirmation est vraie pour tout $n\\in\\mathbb{N}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2<u_n<3$ et $u_{n+1}<u_n$"
+            },
+            {
+              "id": "b",
+              "text": "$2<u_n<3$ et $u_{n+1}>u_n$"
+            },
+            {
+              "id": "c",
+              "text": "$u_n>3$ et $u_{n+1}>u_n$"
+            },
+            {
+              "id": "d",
+              "text": "$u_n<2$ et $u_{n+1}>u_n$"
+            },
+            {
+              "id": "e",
+              "text": "$2<u_n<3$ et $u_{n+1}=u_n$"
+            },
+            {
+              "id": "f",
+              "text": "$u_{n+1}<u_n$, mais $u_n<2$ à partir d'un certain rang"
+            }
+          ],
+          "answer": "a",
+          "hint": "Étudie le signe de $f(x)-x$ sur $]2;3[$.",
+          "correction": [
+            "$f$ est strictement croissante sur $[2;3]$, $f(2)=2$ et $f(3)=3$.",
+            "Par récurrence, $2<u_n<3$ : vrai pour $u_0=\\dfrac52$, et si $2<u_n<3$ alors $f(2)<f(u_n)<f(3)$.",
+            "$u_{n+1}-u_n=\\dfrac{u_n^{2}-5u_n+6}5=\\dfrac{(u_n-2)(u_n-3)}5$",
+            "Or $u_n-2>0$ et $u_n-3<0$, alors $u_{n+1}-u_n<0$.",
+            "Donc : $\\boxed{2<u_n<3 \\text{ et } u_{n+1}<u_n}$"
+          ],
+          "misconceptions": {
+            "b": "$f(x)-x=\\dfrac{(x-2)(x-3)}5$ est négatif entre $2$ et $3$ : la suite est décroissante.",
+            "c": "$u_0=\\dfrac52<3$ et $f$ est croissante sur $[2;3]$ : les termes restent sous $f(3)=3$.",
+            "d": "$u_0=\\dfrac52>2$ et $f$ est croissante sur $[2;3]$ : les termes restent au-dessus de $f(2)=2$.",
+            "e": "La suite serait constante si $u_0=2$ ou $u_0=3$, les solutions de $f(x)=x$.",
+            "f": "$2=f(2)$ et $f$ est strictement croissante sur $[2;3]$ : si $u_n>2$, alors $u_{n+1}>2$."
+          },
+          "verify": "And(factor((x**2+6)/5-x) == (x-3)*(x-2)/5, Rational(5,2) > 2, (Rational(25,4)+6)/5 < Rational(5,2))",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "su3-1-q3",
+          "capacites": [
+            "2bac.suites.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $(u_n)$ la suite définie par $u_0=1$ et, pour tout $n\\in\\mathbb{N}$, $u_{n+1}=\\dfrac6{1+u_n}$. Tous les termes sont strictement positifs. Quelle affirmation est vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(u_n)$ n'est pas monotone, car $u_n-2$ change de signe à chaque étape"
+            },
+            {
+              "id": "b",
+              "text": "$(u_n)$ est croissante, car $u_0<u_1$"
+            },
+            {
+              "id": "c",
+              "text": "$(u_n)$ est décroissante, car $f$ est décroissante sur $[0;+\\infty[$"
+            },
+            {
+              "id": "d",
+              "text": "$u_n\\geq2$ pour tout $n\\geq1$"
+            },
+            {
+              "id": "e",
+              "text": "$u_n\\leq2$ pour tout $n\\in\\mathbb{N}$"
+            },
+            {
+              "id": "f",
+              "text": "$(u_n)$ est constante à partir d'un certain rang"
+            }
+          ],
+          "answer": "a",
+          "hint": "Exprime $u_{n+1}-2$ en fonction de $u_n-2$.",
+          "correction": [
+            "Soit $n\\in\\mathbb{N}$ : $u_{n+1}-2=\\dfrac{6-2-2u_n}{1+u_n}=\\dfrac{-2(u_n-2)}{1+u_n}$",
+            "Or $u_n>0$, alors $\\dfrac{-2}{1+u_n}<0$ : $u_{n+1}-2$ et $u_n-2$ sont de signes contraires.",
+            "$u_0-2=-1<0$, alors $u_1>2$, $u_2<2$, $u_3>2$, etc.",
+            "On a $u_0<u_1$ et $u_1>u_2$.",
+            "Donc : $\\boxed{(u_n)\\text{ n'est pas monotone}}$"
+          ],
+          "misconceptions": {
+            "b": "Cette méthode demande $f$ croissante ; ici $f$ est décroissante, et $u_2=\\dfrac32<u_1=3$.",
+            "c": "Le sens de $f$ n'est pas celui de la suite : $u_1=3>u_0=1$.",
+            "d": "$u_2=\\dfrac32<2$.",
+            "e": "$u_1=3>2$.",
+            "f": "Il faudrait $u_n=2$ pour un certain $n$ ; or si $u_n\\neq2$, alors $u_{n+1}\\neq2$, et $u_0\\neq2$."
+          },
+          "verify": "simplify(6/(1+x)-2+2*(x-2)/(1+x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "su3-1-q4",
+          "capacites": [
+            "2bac.suites.c4"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $(u_n)$ la suite définie par $u_0\\geq0$ et, pour tout $n\\in\\mathbb{N}$, $u_{n+1}=\\dfrac{u_n^{2}+3}4$. Pour quelles valeurs de $u_0$ la suite $(u_n)$ converge-t-elle ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$0\\leq u_0\\leq3$"
+            },
+            {
+              "id": "b",
+              "text": "$0\\leq u_0<3$"
+            },
+            {
+              "id": "c",
+              "text": "$0\\leq u_0\\leq1$"
+            },
+            {
+              "id": "d",
+              "text": "$1\\leq u_0\\leq3$"
+            },
+            {
+              "id": "e",
+              "text": "toutes les valeurs $u_0\\geq0$"
+            },
+            {
+              "id": "f",
+              "text": "$u_0=1$ ou $u_0=3$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $f(x)=\\dfrac{x^{2}+3}4$ : résous $f(x)=x$, puis étudie le signe de $f(x)-x$.",
+          "correction": [
+            "$f(x)=\\dfrac{x^{2}+3}4$ est strictement croissante et continue sur $[0;+\\infty[$, et $f(x)-x=\\dfrac{(x-1)(x-3)}4$.",
+            "Si $0\\leq u_0\\leq1$ : les termes restent dans $[0;1]$, la suite est croissante et majorée par $1$ : elle converge.",
+            "Si $1<u_0\\leq3$ : les termes restent dans $[1;3]$, la suite est décroissante et minorée par $1$ : elle converge.",
+            "Si $u_0>3$ : les termes restent dans $]3;+\\infty[$ et la suite est croissante. Une limite réelle $\\ell$ vérifierait $\\ell\\geq u_0>3$ et $f(\\ell)=\\ell$ : impossible.",
+            "Donc : $\\boxed{(u_n)\\text{ converge}\\iff0\\leq u_0\\leq3}$"
+          ],
+          "misconceptions": {
+            "b": "Si $u_0=3$, la suite est constante et vaut $3$ : elle converge.",
+            "c": "Si $1<u_0<3$, la suite est décroissante et minorée par $1$ : elle converge aussi.",
+            "d": "Si $0\\leq u_0<1$, la suite est croissante et majorée par $1$ : elle converge aussi.",
+            "e": "Si $u_0>3$, la suite est croissante et ne peut pas converger, car les solutions de $f(x)=x$ sont $1$ et $3$.",
+            "f": "Pour ces valeurs la suite est constante ; mais elle converge aussi pour d'autres valeurs de $u_0$."
+          },
+          "verify": "And(factor((x**2+3)/4-x) == (x-3)*(x-1)/4, solveset(Eq((x**2+3)/4, x), x, Reals) == FiniteSet(1, 3))",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "su3-2",
+      "number": 2,
+      "title": "Trouver la limite",
+      "exercises": [
+        {
+          "id": "su3-2-q1",
+          "capacites": [
+            "2bac.suites.c4"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $(u_n)$ la suite définie par $u_0=4$ et, pour tout $n\\in\\mathbb{N}$, $u_{n+1}=\\sqrt{2u_n+3}$. On admet que $(u_n)$ converge et que $u_n>0$ pour tout $n$. Quelle est sa limite ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3$"
+            },
+            {
+              "id": "b",
+              "text": "$-1$"
+            },
+            {
+              "id": "c",
+              "text": "$4$"
+            },
+            {
+              "id": "d",
+              "text": "$\\sqrt3$"
+            },
+            {
+              "id": "e",
+              "text": "$-\\dfrac32$"
+            },
+            {
+              "id": "f",
+              "text": "$1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "La limite $\\ell$ vérifie $\\ell=\\sqrt{2\\ell+3}$, et $\\ell\\geq0$.",
+          "correction": [
+            "$f(x)=\\sqrt{2x+3}$ est continue sur $[0;+\\infty[$, et la limite $\\ell$ vérifie $\\ell\\geq0$.",
+            "Alors $\\ell=\\sqrt{2\\ell+3}$ $\\quad\\{f(\\ell)=\\ell\\}$",
+            "$\\ell^{2}-2\\ell-3=0$, alors $\\ell=-1$ ou $\\ell=3$.",
+            "Or $\\ell\\geq0$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{n\\to+\\infty}u_n=3}$"
+          ],
+          "misconceptions": {
+            "b": "$-1$ est une solution de $x^{2}=2x+3$, mais la limite d'une suite positive ne peut pas être négative.",
+            "c": "$4$ est le premier terme ; $\\sqrt{2\\times4+3}=\\sqrt{11}\\neq4$.",
+            "d": "$\\sqrt3$ est la valeur de $\\sqrt{2x+3}$ en $0$ ; il faut résoudre $\\sqrt{2x+3}=x$.",
+            "e": "$-\\dfrac32$ annule $2x+3$ ; il faut résoudre $f(x)=x$, pas $f(x)=0$.",
+            "f": "$\\sqrt{2\\times1+3}=\\sqrt5\\neq1$ : c'est sûrement une erreur de signe dans les solutions $-1$ et $3$."
+          },
+          "verify": "solve(Eq(sqrt(2*x+3), x), x) == [3]",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "su3-2-q2",
+          "capacites": [
+            "2bac.suites.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $(u_n)$ la suite définie par $u_0=4$ et, pour tout $n\\in\\mathbb{N}$, $u_{n+1}=\\dfrac{u_n^{2}+10}7$. On admet que $(u_n)$ est décroissante et que $2<u_n<5$ pour tout $n$. Quelle est sa limite ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2$"
+            },
+            {
+              "id": "b",
+              "text": "$5$"
+            },
+            {
+              "id": "c",
+              "text": "$4$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{10}7$"
+            },
+            {
+              "id": "e",
+              "text": "$2$ ou $5$, on ne peut pas choisir"
+            },
+            {
+              "id": "f",
+              "text": "$0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Résous $f(x)=x$, puis utilise le sens de variation pour choisir.",
+          "correction": [
+            "$(u_n)$ est décroissante et minorée par $2$ : elle converge vers un réel $\\ell$, et $2\\leq\\ell\\leq u_0=4$.",
+            "$f(x)=\\dfrac{x^{2}+10}7$ est continue, alors $f(\\ell)=\\ell$.",
+            "$\\ell^{2}-7\\ell+10=0\\iff\\ell=2$ ou $\\ell=5$",
+            "Or $\\ell\\leq4$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{n\\to+\\infty}u_n=2}$"
+          ],
+          "misconceptions": {
+            "b": "$5$ est bien une solution de $f(x)=x$, mais $(u_n)$ est décroissante : $u_n\\leq u_0=4$, alors la limite est au plus $4$.",
+            "c": "$4=u_0$, et $u_1=\\dfrac{26}7<4$ : la suite descend sous $\\dfrac{26}7$.",
+            "d": "$\\dfrac{10}7=f(0)$ ; ce n'est pas une solution de $f(x)=x$, et $u_n>2$.",
+            "e": "On peut choisir : la suite est décroissante et part de $4$, alors sa limite ne peut pas être $5$.",
+            "f": "$u_n>2$ pour tout $n$ : la limite est au moins $2$."
+          },
+          "verify": "solveset(Eq((x**2+10)/7, x), x, Reals) == FiniteSet(2, 5)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "su3-2-q3",
+          "capacites": [
+            "2bac.suites.c4",
+            "2bac.suites.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $(u_n)$ la suite définie par $u_0=1$ et, pour tout $n\\in\\mathbb{N}$, $u_{n+1}=u_n+u_n^{2}$. Quelle est la limite de la suite $(u_n)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "$1$"
+            },
+            {
+              "id": "d",
+              "text": "$2$"
+            },
+            {
+              "id": "e",
+              "text": "$-1$"
+            },
+            {
+              "id": "f",
+              "text": "elle n'existe pas, car $f(x)=x$ n'a pas de solution $\\geq1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Montre que la suite est croissante, puis suppose qu'elle converge.",
+          "correction": [
+            "$u_{n+1}-u_n=u_n^{2}\\geq0$, alors $(u_n)$ est croissante et $u_n\\geq u_0=1$.",
+            "On suppose que $(u_n)$ converge vers $\\ell$. Alors $\\ell\\geq1$.",
+            "$x\\mapsto x+x^{2}$ est continue, alors $\\ell=\\ell+\\ell^{2}$ et $\\ell=0$ : impossible.",
+            "$(u_n)$ est croissante et n'est pas convergente, alors elle n'est pas majorée.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{n\\to+\\infty}u_n=+\\infty}$"
+          ],
+          "misconceptions": {
+            "b": "$0$ est la seule solution de $x+x^{2}=x$, mais $(u_n)$ est croissante et $u_n\\geq1$ : elle ne peut pas tendre vers $0$.",
+            "c": "$u_1=2$ et la suite est croissante : elle ne peut pas tendre vers $1$.",
+            "d": "$u_2=2+4=6$ et la suite est croissante : elle dépasse $2$.",
+            "e": "$-1$ annule $x+x^{2}$ ; ce n'est pas une solution de $x+x^{2}=x$, et les termes sont positifs.",
+            "f": "Cela prouve que la suite n'a pas de limite réelle ; mais elle est croissante, alors elle tend vers $+\\infty$."
+          },
+          "verify": "solve(Eq(x+x**2, x), x) == [0]",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "su3-2-q4",
+          "capacites": [
+            "2bac.suites.c1",
+            "2bac.suites.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $a>0$ et $(u_n)$ la suite définie par $u_0=a$ et, pour tout $n\\in\\mathbb{N}$, $u_{n+1}=\\dfrac{u_n}{\\sqrt{1+u_n^{2}}}$. Tous les termes sont strictement positifs. Quelle est la limite de $\\sqrt n\\,u_n$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$1$, pour tout $a>0$"
+            },
+            {
+              "id": "b",
+              "text": "$a$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac1a$"
+            },
+            {
+              "id": "f",
+              "text": "$1$ si $a=1$ ; sinon elle n'existe pas"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $v_n=\\dfrac1{u_n^{2}}$ et calcule $v_{n+1}-v_n$.",
+          "correction": [
+            "Soit $n\\in\\mathbb{N}$. On pose $v_n=\\dfrac1{u_n^{2}}$.",
+            "$v_{n+1}=\\dfrac{1+u_n^{2}}{u_n^{2}}=v_n+1$ : $(v_n)$ est arithmétique de raison $1$.",
+            "$v_n=\\dfrac1{a^{2}}+n$, et $u_n>0$, alors $u_n=\\dfrac1{\\sqrt{\\frac1{a^{2}}+n}}$.",
+            "Pour $n\\geq1$ : $\\sqrt n\\,u_n=\\dfrac1{\\sqrt{\\frac1{na^{2}}+1}}$",
+            "Donc : $\\boxed{\\displaystyle\\lim_{n\\to+\\infty}\\sqrt n\\,u_n=1}$"
+          ],
+          "misconceptions": {
+            "b": "$u_n=\\dfrac a{\\sqrt{1+na^{2}}}$ : le facteur $a$ se simplifie avec $\\sqrt{na^{2}}=a\\sqrt n$.",
+            "c": "$(u_n)$ tend vers $0$, mais $\\sqrt n\\to+\\infty$ : la forme est indéterminée.",
+            "d": "$\\sqrt n\\to+\\infty$, mais $(u_n)$ tend vers $0$ : la forme est indéterminée.",
+            "e": "$\\dfrac1{u_n^{2}}=\\dfrac1{a^{2}}+n$ : le terme $\\dfrac1{a^{2}}$ devient négligeable devant $n$.",
+            "f": "Le calcul ne demande pas $a=1$ : $\\dfrac{a\\sqrt n}{\\sqrt{1+na^{2}}}=\\dfrac{1}{\\sqrt{\\frac1{na^{2}}+1}}\\to1$."
+          },
+          "verify": "And(simplify((1+x**2)/x**2-1/x**2) == 1, limit(1/sqrt(1/(9*n)+1), n, oo) == 1)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "su3-2-m1",
+          "capacites": [
+            "2bac.suites.c4"
+          ],
+          "title": "Méthode : étude complète d'une suite récurrente",
+          "statement": "Soit $f(x)=\\dfrac{5x^{2}}{x^{2}+4}$ et $(u_n)$ la suite définie par $u_0=2$ et, pour tout $n\\in\\mathbb{N}$, $u_{n+1}=f(u_n)$.\n1) Montrer que $f$ est strictement croissante sur $[0;+\\infty[$ et que $f(x)-x=\\dfrac{-x(x-1)(x-4)}{x^{2}+4}$.\n2) Montrer que $2\\leq u_n<4$ pour tout $n$.\n3) Étudier le sens de variation de $(u_n)$.\n4) Montrer que $(u_n)$ converge et déterminer sa limite.",
+          "method": [
+            "Étudier $f$, puis le signe de $f(x)-x$ : les solutions de $f(x)=x$ donnent les bornes de l'intervalle.",
+            "Montrer l'encadrement par récurrence, avec le sens de variation de $f$.",
+            "Le signe de $u_{n+1}-u_n=f(u_n)-u_n$ donne le sens de variation.",
+            "Croissante et majorée : la suite converge. Ensuite seulement, écrire $f(\\ell)=\\ell$ et choisir la bonne solution."
+          ],
+          "correction": [
+            "1) $f(x)=5-\\dfrac{20}{x^{2}+4}$, et $x\\mapsto x^{2}+4$ est strictement croissante et strictement positive sur $[0;+\\infty[$, alors $f$ est strictement croissante.",
+            "$f(x)-x=\\dfrac{5x^{2}-x^{3}-4x}{x^{2}+4}=\\dfrac{-x(x^{2}-5x+4)}{x^{2}+4}=\\dfrac{-x(x-1)(x-4)}{x^{2}+4}$",
+            "2) Initialisation : $2\\leq u_0<4$. Hérédité : si $2\\leq u_n<4$, alors $f(2)\\leq f(u_n)<f(4)$, avec $f(2)=\\dfrac52\\geq2$ et $f(4)=4$. Alors $2\\leq u_{n+1}<4$.",
+            "3) Pour $u_n\\in[2;4[$ : $u_n>0$, $u_n-1>0$ et $u_n-4<0$, alors $u_{n+1}-u_n>0$ : $(u_n)$ est strictement croissante.",
+            "4) $(u_n)$ est croissante et majorée par $4$, alors elle converge vers un réel $\\ell$, et $2\\leq\\ell\\leq4$.",
+            "$f$ est continue, alors $f(\\ell)=\\ell$, et $\\ell\\in\\{0;1;4\\}$. Or $\\ell\\geq2$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{n\\to+\\infty}u_n=4}$"
+          ],
+          "verify": "And(simplify(5*x**2/(x**2+4)-x+x*(x-1)*(x-4)/(x**2+4)) == 0, simplify(5-20/(x**2+4)-5*x**2/(x**2+4)) == 0)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "su3-3",
+      "number": 3,
+      "title": "Majorer l'écart à la limite",
+      "exercises": [
+        {
+          "id": "su3-3-q1",
+          "capacites": [
+            "2bac.suites.c2",
+            "2bac.suites.c4"
+          ],
+          "difficulty": "easy",
+          "question": "Une suite $(u_n)$ vérifie $u_0=8$ et, pour tout $n\\in\\mathbb{N}$, $|u_{n+1}-5|\\leq\\dfrac23|u_n-5|$. Quelle affirmation est sûre pour tout $n\\in\\mathbb{N}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$|u_n-5|\\leq3\\left(\\dfrac23\\right)^{n}$"
+            },
+            {
+              "id": "b",
+              "text": "$|u_n-5|\\leq\\left(\\dfrac23\\right)^{n}$"
+            },
+            {
+              "id": "c",
+              "text": "$|u_n-5|\\leq3\\left(\\dfrac23\\right)^{n+1}$"
+            },
+            {
+              "id": "d",
+              "text": "$|u_n-5|=3\\left(\\dfrac23\\right)^{n}$"
+            },
+            {
+              "id": "e",
+              "text": "$|u_n-5|\\leq\\dfrac{2n}3$"
+            },
+            {
+              "id": "f",
+              "text": "$u_n-5\\leq-3\\left(\\dfrac23\\right)^{n}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Fais une récurrence, et n'oublie pas $|u_0-5|$.",
+          "correction": [
+            "On montre par récurrence que $|u_n-5|\\leq3\\left(\\dfrac23\\right)^{n}$.",
+            "Initialisation : $|u_0-5|=3\\leq3\\left(\\dfrac23\\right)^{0}$.",
+            "Hérédité : si c'est vrai au rang $n$, alors $|u_{n+1}-5|\\leq\\dfrac23|u_n-5|\\leq\\dfrac23\\times3\\left(\\dfrac23\\right)^{n}=3\\left(\\dfrac23\\right)^{n+1}$.",
+            "Donc : $\\boxed{|u_n-5|\\leq3\\left(\\dfrac23\\right)^{n}}$"
+          ],
+          "misconceptions": {
+            "b": "On a oublié le facteur $|u_0-5|=3$ : pour $n=0$, l'inégalité donnerait $3\\leq1$.",
+            "c": "L'exposant est faux : pour $n=0$, on aurait $3\\leq2$.",
+            "d": "L'hypothèse est une inégalité : elle ne donne pas une égalité.",
+            "e": "À chaque étape on multiplie par $\\dfrac23$ : on obtient une puissance, pas un produit par $n$.",
+            "f": "$u_0-5=3$ est positif : l'inégalité est fausse pour $n=0$."
+          },
+          "verify": "And(Abs(8-5) == 3, simplify(Rational(2,3)*3*Rational(2,3)**n-3*Rational(2,3)**(n+1)) == 0)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "su3-3-q2",
+          "capacites": [
+            "2bac.suites.c2",
+            "2bac.suites.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $(u_n)$ la suite définie par $u_0=10$ et, pour tout $n\\in\\mathbb{N}$, $u_{n+1}=\\sqrt{u_n+6}$. On admet que $u_n\\geq3$ pour tout $n$. Quel est le plus petit réel $k$ tel que, pour tout $x\\geq3$, $\\sqrt{x+6}-3\\leq k(x-3)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac16$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac13$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac19$"
+            },
+            {
+              "id": "d",
+              "text": "$1$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac17$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac12$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Multiplie $\\sqrt{x+6}-3$ par la quantité conjuguée, puis minore le dénominateur.",
+          "correction": [
+            "Soit $x>3$ : $\\sqrt{x+6}-3=\\dfrac{x-3}{\\sqrt{x+6}+3}$",
+            "$x>3$, alors $\\sqrt{x+6}>3$ et $\\sqrt{x+6}+3>6$.",
+            "Alors $\\sqrt{x+6}-3\\leq\\dfrac16(x-3)$ : $\\dfrac16$ convient (pour $x=3$, les deux membres valent $0$).",
+            "Si $k$ convient, alors $k\\geq\\dfrac1{\\sqrt{x+6}+3}$ pour tout $x>3$ ; quand $x\\to3^{+}$, on obtient $k\\geq\\dfrac16$.",
+            "Donc : $\\boxed{k=\\dfrac16}$"
+          ],
+          "misconceptions": {
+            "b": "$\\dfrac13$ convient, mais ce n'est pas le plus petit : pour $x\\geq3$, on a $\\sqrt{x+6}\\geq3$, alors le dénominateur est au moins $6$.",
+            "c": "$9$ est $x+6$ pour $x=3$ ; il faut $\\sqrt{x+6}+3=\\sqrt9+3=6$.",
+            "d": "$1$ convient, mais ce n'est pas le plus petit, et il ne permet pas de conclure pour la limite.",
+            "e": "$\\dfrac17$ est la valeur de $\\dfrac1{\\sqrt{x+6}+3}$ pour $x=10$ ; près de $3$, le quotient dépasse $\\dfrac17$.",
+            "f": "$\\dfrac12$ convient, mais ce n'est pas le plus petit : la quantité conjuguée donne $\\dfrac16$."
+          },
+          "verify": "And(limit((sqrt(x+6)-3)/(x-3), x, 3) == Rational(1,6), (sqrt(10+6)-3)/(10-3) == Rational(1,7))",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "su3-3-q3",
+          "capacites": [
+            "2bac.suites.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Une suite $(u_n)$ vérifie, pour tout $n\\in\\mathbb{N}$ : $0<u_n-2\\leq3\\left(\\dfrac15\\right)^{n}$. Quel est le plus petit entier $n$ pour lequel cette majoration garantit $0<u_n-2\\leq10^{-3}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$5$"
+            },
+            {
+              "id": "b",
+              "text": "$3$"
+            },
+            {
+              "id": "c",
+              "text": "$4$"
+            },
+            {
+              "id": "d",
+              "text": "$6$"
+            },
+            {
+              "id": "e",
+              "text": "$600$"
+            },
+            {
+              "id": "f",
+              "text": "$3000$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Résous $5^{n}\\geq3000$ en calculant les puissances de $5$.",
+          "correction": [
+            "$3\\left(\\dfrac15\\right)^{n}\\leq10^{-3}\\iff5^{n}\\geq3000$",
+            "$5^{4}=625<3000$ et $5^{5}=3125\\geq3000$.",
+            "La suite $(5^{n})$ est croissante.",
+            "Donc : $\\boxed{n=5}$"
+          ],
+          "misconceptions": {
+            "b": "$n$ n'est pas l'exposant de $10$ : pour $n=3$, $\\dfrac3{125}=0{,}024>10^{-3}$.",
+            "c": "$5^{4}=625<3000$ : $\\dfrac3{625}=0{,}0048>10^{-3}$.",
+            "d": "$6$ convient, mais $5$ suffit déjà : $5^{5}=3125\\geq3000$.",
+            "e": "On a remplacé $5^{n}$ par $5n$ : $5n\\geq3000$ donne $600$.",
+            "f": "$3000$ est la valeur que doit atteindre $5^{n}$, pas $n$."
+          },
+          "verify": "And(5**4 < 3000, 5**5 >= 3000)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "su3-3-q4",
+          "capacites": [
+            "2bac.suites.c2",
+            "2bac.suites.c4"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $(u_n)$ la suite définie par $u_0=2$ et, pour tout $n\\in\\mathbb{N}$, $u_{n+1}=2+\\dfrac1{u_n}$. On pose $\\alpha=1+\\sqrt2$, qui vérifie $\\alpha=2+\\dfrac1\\alpha$. On admet que $2\\leq u_n\\leq\\dfrac52$. Quelle inégalité est vraie pour tout $n$ et permet de démontrer que $(u_n)$ converge vers $\\alpha$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$|u_{n+1}-\\alpha|\\leq\\dfrac14|u_n-\\alpha|$"
+            },
+            {
+              "id": "b",
+              "text": "$|u_{n+1}-\\alpha|\\leq|u_n-\\alpha|$"
+            },
+            {
+              "id": "c",
+              "text": "$u_{n+1}-\\alpha\\leq\\dfrac14(u_n-\\alpha)$"
+            },
+            {
+              "id": "d",
+              "text": "$|u_{n+1}-\\alpha|\\leq\\dfrac18|u_n-\\alpha|$"
+            },
+            {
+              "id": "e",
+              "text": "$|u_{n+1}-\\alpha|\\leq2|u_n-\\alpha|$"
+            },
+            {
+              "id": "f",
+              "text": "$|u_{n+1}-\\alpha|=\\dfrac14|u_n-\\alpha|$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $u_{n+1}-\\alpha=\\dfrac1{u_n}-\\dfrac1\\alpha$, puis minore $\\alpha u_n$.",
+          "correction": [
+            "Soit $n\\in\\mathbb{N}$ : $u_{n+1}-\\alpha=\\dfrac1{u_n}-\\dfrac1\\alpha=\\dfrac{\\alpha-u_n}{\\alpha u_n}$",
+            "Alors $|u_{n+1}-\\alpha|=\\dfrac{|u_n-\\alpha|}{\\alpha u_n}$.",
+            "$\\alpha\\geq2$ et $u_n\\geq2$, alors $\\alpha u_n\\geq4$ et $\\dfrac1{\\alpha u_n}\\leq\\dfrac14$.",
+            "Alors $|u_n-\\alpha|\\leq\\left(\\dfrac14\\right)^{n}|u_0-\\alpha|$, qui tend vers $0$ $\\quad\\{-1<\\frac14<1\\}$",
+            "Donc : $\\boxed{|u_{n+1}-\\alpha|\\leq\\dfrac14|u_n-\\alpha|}$, et $u_n\\to\\alpha$."
+          ],
+          "misconceptions": {
+            "b": "Elle est vraie, mais elle ne permet pas de conclure : l'écart pourrait rester constant.",
+            "c": "Sans valeur absolue, elle est fausse pour $n=0$ : $u_1-\\alpha>0$ et $u_0-\\alpha<0$.",
+            "d": "Elle est fausse : $\\dfrac1{\\alpha u_n}\\geq\\dfrac{1}{\\frac52\\alpha}>\\dfrac18$, car $\\dfrac52\\alpha\\approx6{,}04$.",
+            "e": "Elle est vraie, mais $2^{n}\\to+\\infty$ : elle ne donne aucune limite.",
+            "f": "Le quotient est $\\dfrac1{\\alpha u_n}$ ; il dépend de $n$ et il est plus petit que $\\dfrac14$."
+          },
+          "verify": "And(simplify(2+1/(1+sqrt(2))-(1+sqrt(2))) == 0, 1/(Rational(5,2)*(1+sqrt(2))) > Rational(1,8), 1/(2*(1+sqrt(2))) < Rational(1,4))",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "su3-3-m1",
+          "capacites": [
+            "2bac.suites.c2",
+            "2bac.suites.c4"
+          ],
+          "title": "Méthode : trouver un rang pour une précision donnée",
+          "statement": "Soit $(u_n)$ la suite définie par $u_0=0$ et, pour tout $n\\in\\mathbb{N}$, $u_{n+1}=\\dfrac4{u_n+3}$. On admet que $u_n\\geq0$ pour tout $n$.\n1) Montrer que $|u_{n+1}-1|\\leq\\dfrac13|u_n-1|$ pour tout $n$.\n2) En déduire que $|u_n-1|\\leq\\left(\\dfrac13\\right)^{n}$, puis la limite de $(u_n)$.\n3) Déterminer un entier $n_0$ tel que, pour tout $n\\geq n_0$, $|u_n-1|\\leq10^{-4}$.",
+          "method": [
+            "Calculer $u_{n+1}-\\ell$ et mettre $u_n-\\ell$ en facteur.",
+            "Majorer l'autre facteur par une constante $k$ avec $0<k<1$.",
+            "Faire une récurrence pour obtenir $|u_n-\\ell|\\leq k^{n}|u_0-\\ell|$, puis conclure avec les gendarmes.",
+            "Pour la précision, comparer les puissances avec $10^{4}$. Le rang trouvé est suffisant, il n'est pas forcément le plus petit."
+          ],
+          "correction": [
+            "1) $u_{n+1}-1=\\dfrac{4-u_n-3}{u_n+3}=\\dfrac{-(u_n-1)}{u_n+3}$, alors $|u_{n+1}-1|=\\dfrac{|u_n-1|}{u_n+3}$.",
+            "$u_n+3\\geq3$, alors $|u_{n+1}-1|\\leq\\dfrac13|u_n-1|$.",
+            "2) Initialisation : $|u_0-1|=1=\\left(\\dfrac13\\right)^{0}$. Hérédité : $|u_{n+1}-1|\\leq\\dfrac13\\left(\\dfrac13\\right)^{n}=\\left(\\dfrac13\\right)^{n+1}$.",
+            "$\\left(\\dfrac13\\right)^{n}\\to0$, alors $\\displaystyle\\lim_{n\\to+\\infty}u_n=1$.",
+            "3) Il suffit que $3^{n}\\geq10^{4}$. Or $3^{8}=6561$ et $3^{9}=19683$, et $(3^{n})$ est croissante.",
+            "Donc : $\\boxed{n_0=9 \\text{ convient}}$"
+          ],
+          "verify": "And(simplify(4/(x+3)-1+(x-1)/(x+3)) == 0, 3**8 < 10**4, 3**9 >= 10**4)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

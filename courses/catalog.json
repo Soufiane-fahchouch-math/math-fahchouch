@@ -160,6 +160,12 @@
                 "file": "sm/2bac/maths/series/limites-continuite-serie-generale.pdf"
               },
               {
+                "id": "suites-numeriques-2bac-serie-generale",
+                "chapter": "suites-numeriques",
+                "title": { "fr": "Suites numériques : série générale (8 exercices)", "en": "Sequences: general series (8 exercises)" },
+                "file": "sm/2bac/maths/series/suites-numeriques-serie-generale.pdf"
+              },
+              {
                 "id": "derivation-primitives-serie-generale",
                 "chapter": "derivation-primitives",
                 "title": { "fr": "Dérivation, étude des fonctions et primitives : série générale (8 exercices)", "en": "Differentiation, study of functions and antiderivatives: general series (8 exercises)" },

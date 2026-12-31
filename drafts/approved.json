@@ -4481,6 +4481,230 @@
     "sm/2bac/maths/limites-continuite/partie-4-reciproque-racine-arctan#lc4-3-q4": {
       "hash": "0146e26556624dfa",
       "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-1-limite-d-une-suite#su1-1-m1": {
+      "hash": "3f5df4baff9b732c",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-1-limite-d-une-suite#su1-1-q1": {
+      "hash": "11e98677e8cc5603",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-1-limite-d-une-suite#su1-1-q2": {
+      "hash": "806c9e128340f66a",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-1-limite-d-une-suite#su1-1-q3": {
+      "hash": "07e9e64d52ed6982",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-1-limite-d-une-suite#su1-1-q4": {
+      "hash": "f8c3c65beaafbea1",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-1-limite-d-une-suite#su1-2-q1": {
+      "hash": "a9cdb5ade098fb89",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-1-limite-d-une-suite#su1-2-q2": {
+      "hash": "609ecb9958ba20a2",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-1-limite-d-une-suite#su1-2-q3": {
+      "hash": "bcef3104bcd19b68",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-1-limite-d-une-suite#su1-2-q4": {
+      "hash": "ce4c0d95853d2d0a",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-1-limite-d-une-suite#su1-3-m1": {
+      "hash": "8c25a10586824de2",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-1-limite-d-une-suite#su1-3-q1": {
+      "hash": "9cd9afbc07817442",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-1-limite-d-une-suite#su1-3-q2": {
+      "hash": "95b116fff3db82d5",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-1-limite-d-une-suite#su1-3-q3": {
+      "hash": "75a2044081c521f0",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-1-limite-d-une-suite#su1-3-q4": {
+      "hash": "79567e0fe9871f64",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-2-critere-de-convergence#su2-1-q1": {
+      "hash": "a7846ac8e2e3f354",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-2-critere-de-convergence#su2-1-q2": {
+      "hash": "a8a203423bd1c4ad",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-2-critere-de-convergence#su2-1-q3": {
+      "hash": "10cbad26fc8052f3",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-2-critere-de-convergence#su2-1-q4": {
+      "hash": "3639cf1dc6b3d32c",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-2-critere-de-convergence#su2-2-m1": {
+      "hash": "e0cb92ed87b8e3f9",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-2-critere-de-convergence#su2-2-q1": {
+      "hash": "2cc1b7f364c5111a",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-2-critere-de-convergence#su2-2-q2": {
+      "hash": "0ed2572beb6183d5",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-2-critere-de-convergence#su2-2-q3": {
+      "hash": "3019e7f3a10c9c67",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-2-critere-de-convergence#su2-2-q4": {
+      "hash": "0dbda6878a3b285b",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-2-critere-de-convergence#su2-3-m1": {
+      "hash": "b3953dcd3c66236b",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-2-critere-de-convergence#su2-3-q1": {
+      "hash": "982d3fb1e929aa88",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-2-critere-de-convergence#su2-3-q2": {
+      "hash": "1cd73b50ecee0334",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-2-critere-de-convergence#su2-3-q3": {
+      "hash": "8006061845822916",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-2-critere-de-convergence#su2-3-q4": {
+      "hash": "d288141ab3c5d4c6",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-3-suites-recurrentes#su3-1-q1": {
+      "hash": "400f12b8c1374abd",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-3-suites-recurrentes#su3-1-q2": {
+      "hash": "4dfc19a6345b88f0",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-3-suites-recurrentes#su3-1-q3": {
+      "hash": "365088dea41d2dd8",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-3-suites-recurrentes#su3-1-q4": {
+      "hash": "e2bd634e6cac95fa",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-3-suites-recurrentes#su3-2-m1": {
+      "hash": "9b59a0fbf5a5006b",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-3-suites-recurrentes#su3-2-q1": {
+      "hash": "1527010fd82a9993",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-3-suites-recurrentes#su3-2-q2": {
+      "hash": "0ba61a557e41a399",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-3-suites-recurrentes#su3-2-q3": {
+      "hash": "84f57f8f1b59e453",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-3-suites-recurrentes#su3-2-q4": {
+      "hash": "d615416386eeac04",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-3-suites-recurrentes#su3-3-m1": {
+      "hash": "20272cf8f72434dd",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-3-suites-recurrentes#su3-3-q1": {
+      "hash": "94e3fa772fa12390",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-3-suites-recurrentes#su3-3-q2": {
+      "hash": "b880f75fe357e151",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-3-suites-recurrentes#su3-3-q3": {
+      "hash": "648a2c68ab0ff51e",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-3-suites-recurrentes#su3-3-q4": {
+      "hash": "e79ca30195ac84f0",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-4-suites-adjacentes-et-equations#su4-1-q1": {
+      "hash": "85b44a69c9edf532",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-4-suites-adjacentes-et-equations#su4-1-q2": {
+      "hash": "d578f7cf1f043f17",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-4-suites-adjacentes-et-equations#su4-1-q3": {
+      "hash": "7716bfa5e5234b38",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-4-suites-adjacentes-et-equations#su4-1-q4": {
+      "hash": "5f94caff4cd36641",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-4-suites-adjacentes-et-equations#su4-2-m1": {
+      "hash": "603621c64397a69c",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-4-suites-adjacentes-et-equations#su4-2-q1": {
+      "hash": "ed06d0ba2a4420a1",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-4-suites-adjacentes-et-equations#su4-2-q2": {
+      "hash": "6b9bb791cb85309a",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-4-suites-adjacentes-et-equations#su4-2-q3": {
+      "hash": "65ae66d8200c6ab9",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-4-suites-adjacentes-et-equations#su4-2-q4": {
+      "hash": "0c2eb07060a87714",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-4-suites-adjacentes-et-equations#su4-3-m1": {
+      "hash": "67f9889727b8ec94",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-4-suites-adjacentes-et-equations#su4-3-q1": {
+      "hash": "0a176ea85d5a3180",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-4-suites-adjacentes-et-equations#su4-3-q2": {
+      "hash": "1c9d99dc64b3156a",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-4-suites-adjacentes-et-equations#su4-3-q3": {
+      "hash": "bbc744fc9820ea17",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/suites-numeriques/partie-4-suites-adjacentes-et-equations#su4-3-q4": {
+      "hash": "956e0e5935507744",
+      "at": "2026-12-31"
     }
   },
   "_historique": [

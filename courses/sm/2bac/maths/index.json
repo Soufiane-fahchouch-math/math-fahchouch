@@ -53,6 +53,54 @@
       ]
     },
     {
+      "id": "suites-numeriques",
+      "number": 2,
+      "mode": "entrainement",
+      "semestre": "s1",
+      "title": {
+        "fr": "Suites numériques",
+        "en": "Sequences"
+      },
+      "lessons": [
+        {
+          "id": "partie-1-limite-d-une-suite",
+          "number": 1,
+          "title": {
+            "fr": "Limite d'une suite : calcul et encadrement",
+            "en": "Limit of a sequence: computation and bounds"
+          },
+          "file": "suites-numeriques/partie-1-limite-d-une-suite.json"
+        },
+        {
+          "id": "partie-2-critere-de-convergence",
+          "number": 2,
+          "title": {
+            "fr": "Suites monotones, suites auxiliaires et suites composées",
+            "en": "Monotone, auxiliary and composed sequences"
+          },
+          "file": "suites-numeriques/partie-2-critere-de-convergence.json"
+        },
+        {
+          "id": "partie-3-suites-recurrentes",
+          "number": 3,
+          "title": {
+            "fr": "Suites récurrentes définies par une fonction",
+            "en": "Recurrent sequences defined by a function"
+          },
+          "file": "suites-numeriques/partie-3-suites-recurrentes.json"
+        },
+        {
+          "id": "partie-4-suites-adjacentes-et-equations",
+          "number": 4,
+          "title": {
+            "fr": "Suites adjacentes, suites définies par une équation, encadrements",
+            "en": "Adjacent sequences, sequences defined by an equation, bounds"
+          },
+          "file": "suites-numeriques/partie-4-suites-adjacentes-et-equations.json"
+        }
+      ]
+    },
+    {
       "id": "derivation-primitives",
       "number": 3,
       "mode": "entrainement",

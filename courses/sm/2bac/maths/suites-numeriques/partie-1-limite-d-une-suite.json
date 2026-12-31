@@ -1,0 +1,758 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-1-limite-d-une-suite",
+  "filiere": "sm",
+  "niveau": "2bac",
+  "matiere": "maths",
+  "chapter": "suites-numeriques",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 1,
+  "title": "Limite d'une suite : calcul et encadrement",
+  "summary": "Après cette Partie, tu sais calculer la limite d'une suite avec les opérations, la quantité conjuguée et les suites $(a^{n})$ et $(n^{r})$, et trouver une limite par encadrement ou par comparaison.",
+  "capacites": [
+    "2bac.suites.c2",
+    "2bac.suites.c3"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-31"
+  },
+  "paragraphs": [
+    {
+      "id": "su1-1",
+      "number": 1,
+      "title": "Calculer une limite",
+      "exercises": [
+        {
+          "id": "su1-1-q1",
+          "capacites": [
+            "2bac.suites.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Pour tout $n\\in\\mathbb{N}$, on pose $u_n=\\dfrac{5n^{2}-3n+1}{2n^{2}+7}$. Quelle est la limite de la suite $(u_n)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac52$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac17$"
+            },
+            {
+              "id": "c",
+              "text": "$-\\dfrac32$"
+            },
+            {
+              "id": "d",
+              "text": "$5$"
+            },
+            {
+              "id": "e",
+              "text": "$0$"
+            },
+            {
+              "id": "f",
+              "text": "$+\\infty$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Factorise le numérateur et le dénominateur par $n^{2}$.",
+          "correction": [
+            "Pour $n\\geq1$ : $u_n=\\dfrac{n^{2}\\left(5-\\frac3n+\\frac1{n^{2}}\\right)}{n^{2}\\left(2+\\frac7{n^{2}}\\right)}$",
+            "Alors $u_n=\\dfrac{5-\\frac3n+\\frac1{n^{2}}}{2+\\frac7{n^{2}}}$ $\\quad\\{\\text{on simplifie par } n^{2}\\neq0\\}$",
+            "Or $\\frac3n$, $\\frac1{n^{2}}$ et $\\frac7{n^{2}}$ tendent vers $0$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{n\\to+\\infty}u_n=\\dfrac52}$"
+          ],
+          "misconceptions": {
+            "b": "$\\dfrac17$ est la valeur de $u_0$. Ici $n$ tend vers $+\\infty$ : ce sont les termes en $n^{2}$ qui comptent.",
+            "c": "On a pris le terme $-3n$ au numérateur ; il faut comparer les termes de plus haut degré, $5n^{2}$ et $2n^{2}$.",
+            "d": "Le coefficient de $n^{2}$ au dénominateur est $2$ : il ne faut pas l'oublier.",
+            "e": "La limite serait $0$ si le dénominateur avait un degré plus grand ; ici les deux degrés sont égaux.",
+            "f": "Le numérateur et le dénominateur tendent tous les deux vers $+\\infty$ : c'est une forme indéterminée, il faut factoriser."
+          },
+          "verify": "limit((5*n**2-3*n+1)/(2*n**2+7), n, oo) == Rational(5,2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "su1-1-q2",
+          "capacites": [
+            "2bac.suites.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Pour tout $n\\in\\mathbb{N}$, on pose $u_n=\\sqrt{9n^{2}+6n}-3n$. Quelle est la limite de la suite $(u_n)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$1$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "$2$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "f",
+              "text": "$6$"
+            }
+          ],
+          "answer": "a",
+          "hint": "C'est une forme $(+\\infty)-(+\\infty)$ : utilise la quantité conjuguée.",
+          "correction": [
+            "Pour $n\\geq1$ : $u_n=\\dfrac{(9n^{2}+6n)-9n^{2}}{\\sqrt{9n^{2}+6n}+3n}$ $\\quad\\{\\text{conjugué}\\}$",
+            "$u_n=\\dfrac{6n}{n\\left(\\sqrt{9+\\frac6n}+3\\right)}$ $\\quad\\{n>0\\}$",
+            "$u_n=\\dfrac{6}{\\sqrt{9+\\frac6n}+3}$",
+            "Or $\\sqrt{9+\\frac6n}\\to3$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{n\\to+\\infty}u_n=\\dfrac66=1}$"
+          ],
+          "misconceptions": {
+            "b": "$\\sqrt{9n^{2}+6n}$ et $3n$ tendent vers $+\\infty$, mais leur différence ne tend pas forcément vers $0$ : c'est une forme indéterminée.",
+            "c": "On ne peut pas dire que la racine « gagne » : après la quantité conjuguée, le quotient a une limite finie.",
+            "d": "Au dénominateur, on a oublié la racine : elle se comporte comme $3n$, alors le dénominateur se comporte comme $6n$, et non comme $3n$.",
+            "e": "$\\sqrt{9n^{2}}=3n$, et non $9n$ : le dénominateur est $n\\left(\\sqrt{9+\\frac6n}+3\\right)$, et la parenthèse tend vers $6$.",
+            "f": "$6$ est seulement le coefficient du numérateur $6n$ ; il faut diviser par la limite du dénominateur."
+          },
+          "verify": "limit(sqrt(9*n**2+6*n)-3*n, n, oo) == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "su1-1-q3",
+          "capacites": [
+            "2bac.suites.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Pour tout $n\\geq1$, on pose $u_n=\\dfrac{n\\sqrt n-5n}{2n\\sqrt n+\\sqrt n}$. Quelle est la limite de la suite $(u_n)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "b",
+              "text": "$-\\dfrac52$"
+            },
+            {
+              "id": "c",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "$0$"
+            },
+            {
+              "id": "e",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "f",
+              "text": "$1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le terme dominant est $n\\sqrt n$ : factorise par lui en haut et en bas.",
+          "correction": [
+            "Pour $n\\geq1$ : $u_n=\\dfrac{n\\sqrt n\\left(1-\\frac5{\\sqrt n}\\right)}{n\\sqrt n\\left(2+\\frac1n\\right)}$",
+            "$u_n=\\dfrac{1-\\frac5{\\sqrt n}}{2+\\frac1n}$ $\\quad\\{\\text{on simplifie par } n\\sqrt n\\neq0\\}$",
+            "Or $\\frac5{\\sqrt n}\\to0$ et $\\frac1n\\to0$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{n\\to+\\infty}u_n=\\dfrac12}$"
+          ],
+          "misconceptions": {
+            "b": "$-5n$ et $2n\\sqrt n$ n'ont pas la même puissance de $n$ : on ne divise pas leurs coefficients.",
+            "c": "On a cru que $-5n$ l'emporte sur $n\\sqrt n$ ; or $\\dfrac{5n}{n\\sqrt n}=\\dfrac5{\\sqrt n}\\to0$.",
+            "d": "Le numérateur et le dénominateur ont le même terme dominant $n\\sqrt n$ : le quotient ne tend pas vers $0$.",
+            "e": "Le dénominateur contient aussi $n\\sqrt n$ : la limite est finie.",
+            "f": "Le coefficient de $n\\sqrt n$ au dénominateur est $2$, il ne faut pas l'oublier."
+          },
+          "verify": "limit((n*sqrt(n)-5*n)/(2*n*sqrt(n)+sqrt(n)), n, oo) == Rational(1,2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "su1-1-q4",
+          "capacites": [
+            "2bac.suites.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Pour tout $n\\in\\mathbb{N}$, on pose $u_n=\\sqrt[3]{n^{3}+6n^{2}}-\\sqrt{n^{2}+2n}$. Quelle est la limite de la suite $(u_n)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$1$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "$2$"
+            },
+            {
+              "id": "e",
+              "text": "$3$"
+            },
+            {
+              "id": "f",
+              "text": "$-1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $u_n=\\left(\\sqrt[3]{n^{3}+6n^{2}}-n\\right)-\\left(\\sqrt{n^{2}+2n}-n\\right)$, puis utilise deux conjugués différents.",
+          "correction": [
+            "Soit $n\\geq1$. On pose $A=\\sqrt[3]{n^{3}+6n^{2}}$ et $B=\\sqrt{n^{2}+2n}$. Alors $u_n=(A-n)-(B-n)$.",
+            "$A-n=\\dfrac{A^{3}-n^{3}}{A^{2}+An+n^{2}}=\\dfrac{6n^{2}}{A^{2}+An+n^{2}}$",
+            "$A-n=\\dfrac{6}{\\left(\\frac An\\right)^{2}+\\frac An+1}$ avec $\\dfrac An=\\sqrt[3]{1+\\dfrac6n}\\to1$, alors $A-n\\to\\dfrac63=2$.",
+            "$B-n=\\dfrac{2n}{B+n}=\\dfrac{2}{\\sqrt{1+\\frac2n}+1}\\to1$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{n\\to+\\infty}u_n=2-1=1}$"
+          ],
+          "misconceptions": {
+            "b": "Les deux racines se comportent comme $n$, mais leur différence est une forme indéterminée : il faut étudier $\\sqrt[3]{n^{3}+6n^{2}}-n$ et $\\sqrt{n^{2}+2n}-n$.",
+            "c": "On a cru que la racine cubique est beaucoup plus grande que la racine carrée ; les deux se comportent comme $n$.",
+            "d": "$2$ est la limite de $\\sqrt[3]{n^{3}+6n^{2}}-n$ seulement ; il faut encore enlever la limite de $\\sqrt{n^{2}+2n}-n$.",
+            "e": "On a ajouté les deux limites $2$ et $1$ ; or $u_n$ est une différence : $2-1$.",
+            "f": "C'est l'ordre inverse : $u_n=\\left(\\sqrt[3]{n^{3}+6n^{2}}-n\\right)-\\left(\\sqrt{n^{2}+2n}-n\\right)$, et la première limite est la plus grande."
+          },
+          "verify": "limit((n**3+6*n**2)**Rational(1,3)-sqrt(n**2+2*n), n, oo) == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "su1-1-m1",
+          "capacites": [
+            "2bac.suites.c3"
+          ],
+          "title": "Méthode : discuter une limite selon un paramètre",
+          "statement": "Soit $a\\in\\mathbb{R}$. Pour tout $n\\geq1$, on pose $u_n=\\sqrt{4n^{2}+n}-an$.\n1) Écrire $u_n$ avec $n$ en facteur.\n2) Déterminer la limite de $(u_n)$ si $a<2$, puis si $a>2$.\n3) Déterminer la limite de $(u_n)$ si $a=2$.",
+          "method": [
+            "Mettre $n$ en facteur : cela marche si la parenthèse a une limite différente de $0$.",
+            "Chercher la valeur de $a$ pour laquelle la parenthèse tend vers $0$ : c'est le cas spécial.",
+            "Dans le cas spécial, la forme est $(+\\infty)-(+\\infty)$ : multiplier par la quantité conjuguée.",
+            "Conclure par une phrase pour chaque cas."
+          ],
+          "correction": [
+            "1) Pour $n\\geq1$ : $u_n=n\\left(\\sqrt{4+\\dfrac1n}-a\\right)$ $\\quad\\{n>0\\}$",
+            "2) On a $\\sqrt{4+\\dfrac1n}-a\\to2-a$.",
+            "Si $a<2$ : $2-a>0$, alors $\\displaystyle\\lim_{n\\to+\\infty}u_n=+\\infty$.",
+            "Si $a>2$ : $2-a<0$, alors $\\displaystyle\\lim_{n\\to+\\infty}u_n=-\\infty$.",
+            "3) Si $a=2$ : $u_n=\\dfrac{(4n^{2}+n)-4n^{2}}{\\sqrt{4n^{2}+n}+2n}=\\dfrac{1}{\\sqrt{4+\\frac1n}+2}$",
+            "Or $\\sqrt{4+\\dfrac1n}\\to2$.",
+            "Donc, pour $a=2$ : $\\boxed{\\displaystyle\\lim_{n\\to+\\infty}u_n=\\dfrac14}$"
+          ],
+          "verify": "limit(sqrt(4*n**2+n)-2*n, n, oo) == Rational(1,4)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "su1-2",
+      "number": 2,
+      "title": "Suites géométriques et puissances de n",
+      "exercises": [
+        {
+          "id": "su1-2-q1",
+          "capacites": [
+            "2bac.suites.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Une seule de ces suites tend vers $0$. Laquelle ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\left(-\\dfrac34\\right)^{n}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\left(-\\dfrac43\\right)^{n}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\left(\\dfrac54\\right)^{n}$"
+            },
+            {
+              "id": "d",
+              "text": "$(-1)^{n}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\left(\\sqrt2\\right)^{n}$"
+            },
+            {
+              "id": "f",
+              "text": "$1{,}01^{n}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$(a^{n})$ tend vers $0$ quand $-1<a<1$.",
+          "correction": [
+            "$(a^{n})$ tend vers $0$ si $-1<a<1$.",
+            "Or $-1<-\\dfrac34<1$.",
+            "Les autres raisons sont $-\\dfrac43\\leq-1$, $-1$, et $\\dfrac54$, $\\sqrt2$, $1{,}01$ qui sont plus grandes que $1$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{n\\to+\\infty}\\left(-\\dfrac34\\right)^{n}=0}$"
+          ],
+          "misconceptions": {
+            "b": "$-\\dfrac43\\leq-1$ : cette suite n'a pas de limite.",
+            "c": "$\\dfrac54>1$ : cette suite tend vers $+\\infty$.",
+            "d": "Cette suite prend les valeurs $1$ et $-1$ : elle n'a pas de limite.",
+            "e": "$\\sqrt2>1$ : cette suite tend vers $+\\infty$.",
+            "f": "$1{,}01$ est proche de $1$, mais il est plus grand que $1$ : la suite tend vers $+\\infty$."
+          },
+          "verify": "And(limit(Rational(3,4)**n, n, oo) == 0, Rational(4,3) > 1)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "su1-2-q2",
+          "capacites": [
+            "2bac.suites.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Pour tout $n\\in\\mathbb{N}$, on pose $u_n=\\dfrac{3\\times5^{n}-2\\times4^{n+1}}{5^{n+1}+(-3)^{n}}$. Quelle est la limite de la suite $(u_n)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac35$"
+            },
+            {
+              "id": "b",
+              "text": "$3$"
+            },
+            {
+              "id": "c",
+              "text": "$-8$"
+            },
+            {
+              "id": "d",
+              "text": "$0$"
+            },
+            {
+              "id": "e",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "f",
+              "text": "elle n'existe pas, car $\\big((-3)^{n}\\big)$ n'a pas de limite"
+            }
+          ],
+          "answer": "a",
+          "hint": "Factorise en haut et en bas par $5^{n}$, la puissance qui a la plus grande base.",
+          "correction": [
+            "Soit $n\\in\\mathbb{N}$ : $u_n=\\dfrac{5^{n}\\left(3-8\\left(\\frac45\\right)^{n}\\right)}{5^{n}\\left(5+\\left(-\\frac35\\right)^{n}\\right)}$ $\\quad\\{2\\times4^{n+1}=8\\times4^{n}\\}$",
+            "$u_n=\\dfrac{3-8\\left(\\frac45\\right)^{n}}{5+\\left(-\\frac35\\right)^{n}}$",
+            "Or $\\left(\\frac45\\right)^{n}\\to0$ et $\\left(-\\frac35\\right)^{n}\\to0$ $\\quad\\{-1<a<1\\}$",
+            "Donc : $\\boxed{\\displaystyle\\lim_{n\\to+\\infty}u_n=\\dfrac35}$"
+          ],
+          "misconceptions": {
+            "b": "$5^{n+1}=5\\times5^{n}$ : après la simplification par $5^{n}$, il reste $5$ au dénominateur.",
+            "c": "$-8$ est le coefficient de $4^{n}$ ; or $4^{n}$ est négligeable devant $5^{n}$, car $\\left(\\dfrac45\\right)^{n}\\to0$.",
+            "d": "Le terme dominant est $5^{n}$ en haut et en bas : la limite est le quotient de leurs coefficients.",
+            "e": "Le dénominateur tend lui aussi vers $+\\infty$, avec la même puissance $5^{n}$.",
+            "f": "Après la factorisation par $5^{n}$, on trouve $\\left(-\\dfrac35\\right)^{n}$, qui tend vers $0$."
+          },
+          "verify": "Abs(Rational(3*5**200-2*4**201, 5**201+3**200) - Rational(3,5)) < Rational(1,10**15)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "su1-2-q3",
+          "capacites": [
+            "2bac.suites.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Pour tout $n\\geq1$, on pose $u_n=n^{\\frac34}-n^{\\frac23}$. Quelle est la limite de la suite $(u_n)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac1{12}$"
+            },
+            {
+              "id": "e",
+              "text": "$1$"
+            },
+            {
+              "id": "f",
+              "text": "elle n'existe pas, car la forme est indéterminée"
+            }
+          ],
+          "answer": "a",
+          "hint": "Factorise par $n^{\\frac34}$, la plus grande puissance.",
+          "correction": [
+            "Soit $n\\geq1$ : $u_n=n^{\\frac34}\\left(1-n^{\\frac23-\\frac34}\\right)=n^{\\frac34}\\left(1-n^{-\\frac1{12}}\\right)$",
+            "Or $n^{\\frac34}\\to+\\infty$ $\\quad\\{\\frac34>0\\}$",
+            "et $n^{-\\frac1{12}}\\to0$ $\\quad\\{-\\frac1{12}<0\\}$, alors $1-n^{-\\frac1{12}}\\to1$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{n\\to+\\infty}u_n=+\\infty}$"
+          ],
+          "misconceptions": {
+            "b": "$(+\\infty)-(+\\infty)$ est une forme indéterminée, elle ne donne pas $0$ sans calcul.",
+            "c": "$\\dfrac34>\\dfrac23$ : c'est $n^{\\frac34}$ qui l'emporte.",
+            "d": "$\\dfrac1{12}=\\dfrac34-\\dfrac23$ est la différence des exposants, pas la limite.",
+            "e": "$1$ est la limite de $1-n^{-\\frac1{12}}$ ; il reste le facteur $n^{\\frac34}$, qui tend vers $+\\infty$.",
+            "f": "Une forme indéterminée demande une transformation ; ici la factorisation par $n^{\\frac34}$ donne la limite."
+          },
+          "verify": "limit(n**Rational(3,4)-n**Rational(2,3), n, oo) == oo",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "su1-2-q4",
+          "capacites": [
+            "2bac.suites.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $a>0$. Pour tout $n\\in\\mathbb{N}$, on pose $u_n=\\dfrac{a^{n}+2^{n+1}}{a^{n}+3\\times2^{n}}$. Pour quelles valeurs de $a$ la suite $(u_n)$ tend-elle vers $\\dfrac23$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$0<a<2$"
+            },
+            {
+              "id": "b",
+              "text": "$0<a\\leq2$"
+            },
+            {
+              "id": "c",
+              "text": "$0<a<1$"
+            },
+            {
+              "id": "d",
+              "text": "$a=2$"
+            },
+            {
+              "id": "e",
+              "text": "$a>2$"
+            },
+            {
+              "id": "f",
+              "text": "toutes les valeurs $a>0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Divise en haut et en bas par $2^{n}$, puis compare $\\dfrac a2$ avec $1$.",
+          "correction": [
+            "Soit $n\\in\\mathbb{N}$ : $u_n=\\dfrac{\\left(\\frac a2\\right)^{n}+2}{\\left(\\frac a2\\right)^{n}+3}$ $\\quad\\{\\text{on divise par } 2^{n}\\neq0\\}$",
+            "Si $0<a<2$ : $0<\\frac a2<1$, alors $\\left(\\frac a2\\right)^{n}\\to0$ et $u_n\\to\\dfrac23$.",
+            "Si $a=2$ : $u_n=\\dfrac34$ pour tout $n$.",
+            "Si $a>2$ : on factorise par $a^{n}$, $u_n=\\dfrac{1+2\\left(\\frac2a\\right)^{n}}{1+3\\left(\\frac2a\\right)^{n}}\\to1$.",
+            "Donc : $\\boxed{u_n\\to\\dfrac23\\iff0<a<2}$"
+          ],
+          "misconceptions": {
+            "b": "Pour $a=2$ : $u_n=\\dfrac{2^{n}+2\\times2^{n}}{2^{n}+3\\times2^{n}}=\\dfrac34$ pour tout $n$ : la limite est $\\dfrac34$.",
+            "c": "Ces valeurs conviennent, mais ce ne sont pas les seules : ce qui compte est $\\left(\\dfrac a2\\right)^{n}\\to0$, vrai aussi pour $1\\leq a<2$.",
+            "d": "Pour $a=2$, la suite est constante et vaut $\\dfrac34$.",
+            "e": "Si $a>2$, c'est $a^{n}$ qui domine en haut et en bas : la limite est $1$.",
+            "f": "La limite dépend de $a$ : elle vaut $1$ si $a>2$ et $\\dfrac34$ si $a=2$."
+          },
+          "verify": "And(limit((Rational(3,4)**n+2)/(Rational(3,4)**n+3), n, oo) == Rational(2,3), Rational(1+2,1+3) != Rational(2,3))",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "su1-3",
+      "number": 3,
+      "title": "Encadrer, comparer, utiliser la définition",
+      "exercises": [
+        {
+          "id": "su1-3-q1",
+          "capacites": [
+            "2bac.suites.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Une suite $(u_n)$ vérifie, pour tout $n\\geq1$ : $3-\\dfrac1n\\leq u_n\\leq\\dfrac{3n+2}{n}$. Que peut-on affirmer ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(u_n)$ converge vers $3$"
+            },
+            {
+              "id": "b",
+              "text": "on ne peut rien dire, car on ne connaît pas $u_n$"
+            },
+            {
+              "id": "c",
+              "text": "$(u_n)$ est bornée, mais elle n'a peut-être pas de limite"
+            },
+            {
+              "id": "d",
+              "text": "$(u_n)$ converge vers $5$"
+            },
+            {
+              "id": "e",
+              "text": "$(u_n)$ converge vers $2$"
+            },
+            {
+              "id": "f",
+              "text": "$(u_n)$ tend vers $+\\infty$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule la limite de chaque borne.",
+          "correction": [
+            "$3-\\dfrac1n\\to3$",
+            "$\\dfrac{3n+2}{n}=3+\\dfrac2n\\to3$",
+            "Les deux bornes ont la même limite $3$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{n\\to+\\infty}u_n=3}$ $\\quad\\{\\text{théorème des gendarmes}\\}$"
+          ],
+          "misconceptions": {
+            "b": "On n'a pas besoin de connaître $u_n$ : les deux bornes ont la même limite, cela suffit.",
+            "c": "L'encadrement dit plus que « bornée » : les deux bornes tendent vers le même réel.",
+            "d": "$5$ est la valeur de $\\dfrac{3n+2}{n}$ pour $n=1$, pas sa limite.",
+            "e": "$2$ est la valeur de $3-\\dfrac1n$ pour $n=1$, pas sa limite.",
+            "f": "$\\dfrac{3n+2}n=3+\\dfrac2n$ a une limite finie, alors $(u_n)$ ne peut pas tendre vers $+\\infty$."
+          },
+          "verify": "And(limit(3-1/n, n, oo) == 3, limit((3*n+2)/n, n, oo) == 3)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "su1-3-q2",
+          "capacites": [
+            "2bac.suites.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Pour tout $n\\in\\mathbb{N}$, on pose $u_n=\\dfrac{4n+3\\cos n}{2n+5}$. Quelle est la limite de la suite $(u_n)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2$"
+            },
+            {
+              "id": "b",
+              "text": "elle n'existe pas, car $(\\cos n)$ n'a pas de limite"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac72$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac45$"
+            },
+            {
+              "id": "e",
+              "text": "$0$"
+            },
+            {
+              "id": "f",
+              "text": "$+\\infty$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Utilise $-1\\leq\\cos n\\leq1$ pour encadrer $u_n$.",
+          "correction": [
+            "Soit $n\\in\\mathbb{N}$. On a $-1\\leq\\cos n\\leq1$ et $2n+5>0$.",
+            "Alors $\\dfrac{4n-3}{2n+5}\\leq u_n\\leq\\dfrac{4n+3}{2n+5}$.",
+            "Or $\\dfrac{4n-3}{2n+5}\\to2$ et $\\dfrac{4n+3}{2n+5}\\to2$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{n\\to+\\infty}u_n=2}$ $\\quad\\{\\text{théorème des gendarmes}\\}$"
+          ],
+          "misconceptions": {
+            "b": "$\\cos n$ est divisé par $2n+5$ : le quotient $\\dfrac{3\\cos n}{2n+5}$ tend vers $0$.",
+            "c": "On a remplacé $\\cos n$ par $n$ ; or $3\\cos n$ reste entre $-3$ et $3$, il n'est pas multiplié par $n$.",
+            "d": "On a divisé $4$ par $5$ ; il faut prendre le coefficient de $n$ au dénominateur, qui est $2$.",
+            "e": "$\\dfrac{3\\cos n}{2n+5}$ tend vers $0$, mais $\\dfrac{4n}{2n+5}$ ne tend pas vers $0$.",
+            "f": "$4n$ et $2n+5$ ont le même degré : la limite est finie."
+          },
+          "verify": "And(limit((4*n-3)/(2*n+5), n, oo) == 2, limit((4*n+3)/(2*n+5), n, oo) == 2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "su1-3-q3",
+          "capacites": [
+            "2bac.suites.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Pour tout $n\\in\\mathbb{N}$, on pose $u_n=n^{2}+5n\\sin n$. Que peut-on affirmer ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$u_n\\geq n^{2}-5n$ pour tout $n$, alors $(u_n)$ tend vers $+\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "$(u_n)$ n'a pas de limite, car $(\\sin n)$ n'a pas de limite"
+            },
+            {
+              "id": "c",
+              "text": "$u_n\\leq n^{2}+5n$ pour tout $n$, alors $(u_n)$ tend vers $+\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "$u_n\\geq n^{2}+5n$ pour tout $n$, alors $(u_n)$ tend vers $+\\infty$"
+            },
+            {
+              "id": "e",
+              "text": "$(u_n)$ est bornée, car $(\\sin n)$ est bornée"
+            },
+            {
+              "id": "f",
+              "text": "$u_n\\geq-5n$ pour tout $n$, alors $(u_n)$ tend vers $-\\infty$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pour montrer que $(u_n)$ tend vers $+\\infty$, il faut une minoration.",
+          "correction": [
+            "Soit $n\\in\\mathbb{N}$. On a $\\sin n\\geq-1$ et $5n\\geq0$.",
+            "Alors $5n\\sin n\\geq-5n$, et $u_n\\geq n^{2}-5n$.",
+            "Or $n^{2}-5n=n^{2}\\left(1-\\dfrac5n\\right)\\to+\\infty$ (avec $n\\geq1$).",
+            "Donc : $\\boxed{\\displaystyle\\lim_{n\\to+\\infty}u_n=+\\infty}$ $\\quad\\{\\text{comparaison}\\}$"
+          ],
+          "misconceptions": {
+            "b": "$5n\\sin n$ reste entre $-5n$ et $5n$ ; il est négligeable devant $n^{2}$.",
+            "c": "L'inégalité est vraie, mais une majoration par une suite qui tend vers $+\\infty$ ne prouve rien : il faut une minoration.",
+            "d": "L'inégalité est fausse, par exemple pour $n=1$ : $\\sin1<1$, alors $u_1<1+5$.",
+            "e": "$\\sin n$ est multiplié par $5n$, et il y a aussi $n^{2}$ : la suite n'est pas bornée.",
+            "f": "Être plus grand qu'une suite qui tend vers $-\\infty$ ne donne aucune limite."
+          },
+          "verify": "limit(n**2-5*n, n, oo) == oo",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "su1-3-q4",
+          "capacites": [
+            "2bac.suites.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Pour tout $n\\in\\mathbb{N}$, on pose $u_n=\\dfrac{6n+1}{2n+3}$ ; cette suite converge vers $3$. Quel est le plus petit entier $N$ tel que : pour tout $n\\geq N$, $|u_n-3|<10^{-2}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$399$"
+            },
+            {
+              "id": "b",
+              "text": "$398$"
+            },
+            {
+              "id": "c",
+              "text": "$400$"
+            },
+            {
+              "id": "d",
+              "text": "$798$"
+            },
+            {
+              "id": "e",
+              "text": "$801$"
+            },
+            {
+              "id": "f",
+              "text": "$39$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $u_n-3$ : le numérateur devient une constante.",
+          "correction": [
+            "Soit $n\\in\\mathbb{N}$ : $u_n-3=\\dfrac{6n+1-6n-9}{2n+3}=\\dfrac{-8}{2n+3}$",
+            "Alors $|u_n-3|=\\dfrac{8}{2n+3}$.",
+            "$|u_n-3|<10^{-2}\\iff2n+3>800\\iff n>398{,}5$",
+            "Le plus petit entier strictement plus grand que $398{,}5$ est $399$.",
+            "Donc : $\\boxed{N=399}$"
+          ],
+          "misconceptions": {
+            "b": "Pour $n=398$ : $|u_n-3|=\\dfrac8{799}$, qui est plus grand que $\\dfrac8{800}=10^{-2}$.",
+            "c": "$400$ convient, mais ce n'est pas le plus petit : $\\dfrac8{2\\times399+3}=\\dfrac8{801}<10^{-2}$.",
+            "d": "On a écrit $n+3>800$ ; il faut résoudre $2n+3>800$ et diviser par $2$.",
+            "e": "$800$ est la valeur que doit dépasser $2n+3$, pas $n$.",
+            "f": "$39$ est le rang obtenu avec la précision $10^{-1}$ ; ici on demande $10^{-2}$."
+          },
+          "verify": "And(Rational(8,2*399+3) < Rational(1,100), Rational(8,2*398+3) >= Rational(1,100), simplify((6*n+1)/(2*n+3)-3+8/(2*n+3)) == 0)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "su1-3-m1",
+          "capacites": [
+            "2bac.suites.c2"
+          ],
+          "title": "Méthode : encadrer une somme",
+          "statement": "On note $E(x)$ la partie entière du réel $x$. Pour tout $n\\geq1$, on pose $u_n=\\dfrac1{n^{2}}\\displaystyle\\sum_{k=1}^{n}E\\!\\left(k\\sqrt3\\right)$.\n1) Soit $k\\in\\mathbb{N}^*$. Encadrer $E\\!\\left(k\\sqrt3\\right)$ par deux expressions de $k$.\n2) En déduire un encadrement de $u_n$.\n3) Déterminer la limite de $(u_n)$.",
+          "method": [
+            "Encadrer un seul terme de la somme, pour $k$ fixé.",
+            "Additionner les $n$ encadrements, de $k=1$ à $k=n$.",
+            "Utiliser $1+2+\\dots+n=\\dfrac{n(n+1)}2$, puis diviser par $n^{2}>0$.",
+            "Vérifier que les deux bornes ont la même limite, puis conclure avec le théorème des gendarmes."
+          ],
+          "correction": [
+            "1) Pour tout réel $x$ : $x-1<E(x)\\leq x$. Alors $k\\sqrt3-1<E\\!\\left(k\\sqrt3\\right)\\leq k\\sqrt3$.",
+            "2) On additionne de $k=1$ à $k=n$ :",
+            "$\\sqrt3\\,\\dfrac{n(n+1)}2-n<\\displaystyle\\sum_{k=1}^{n}E\\!\\left(k\\sqrt3\\right)\\leq\\sqrt3\\,\\dfrac{n(n+1)}2$",
+            "On divise par $n^{2}>0$ : $\\dfrac{\\sqrt3}2\\left(1+\\dfrac1n\\right)-\\dfrac1n<u_n\\leq\\dfrac{\\sqrt3}2\\left(1+\\dfrac1n\\right)$",
+            "3) Les deux bornes tendent vers $\\dfrac{\\sqrt3}2$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{n\\to+\\infty}u_n=\\dfrac{\\sqrt3}2}$ $\\quad\\{\\text{théorème des gendarmes}\\}$"
+          ],
+          "verify": "And(limit(sqrt(3)/2*(1+1/n)-1/n, n, oo) == sqrt(3)/2, limit(sqrt(3)/2*(1+1/n), n, oo) == sqrt(3)/2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}
