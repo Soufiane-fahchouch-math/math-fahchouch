@@ -164,6 +164,12 @@
                 "chapter": "derivation-primitives",
                 "title": { "fr": "Dérivation, étude des fonctions et primitives : série générale (8 exercices)", "en": "Differentiation, study of functions and antiderivatives: general series (8 exercises)" },
                 "file": "sm/2bac/maths/series/derivation-primitives-serie-generale.pdf"
+              },
+              {
+                "id": "fonctions-logarithmes-serie-generale",
+                "chapter": "fonctions-logarithmes",
+                "title": { "fr": "Fonctions logarithmes : série générale (7 exercices)", "en": "Logarithm functions: general series (7 exercises)" },
+                "file": "sm/2bac/maths/series/fonctions-logarithmes-serie-generale.pdf"
               }
             ]
           },

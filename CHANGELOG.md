@@ -4,6 +4,7 @@ Toutes les modifications notables du projet. Format : date — résumé.
 
 ## 2026-12-31
 
+- **Troisième chapitre de la 2ème Bac SM en ligne : Fonctions logarithmes** (chapitre 4), sur accord du professeur : 4 Parties, 12 sous-parties, 48 QCM et 8 exercices de méthode, nouveaux, capacités `2bac.ln.c1` à `c5`. Sa série générale est en ligne aussi (7 exercices, énoncés seulement). Service worker `mcf-v41`.
 - **Deuxième chapitre de la 2ème Bac SM en ligne : Dérivation, étude des fonctions et primitives** (chapitre 3), sur accord du professeur : 4 Parties, 12 sous-parties, 48 QCM et 8 exercices de méthode, nouveaux, capacités `2bac.derivation.c1` à `c7`, `2bac.taf.c1` et `c2`. Sa série générale est en ligne aussi (8 exercices, énoncés seulement). Le chapitre 2 (Suites numériques) viendra après. Service worker `mcf-v40`.
 - **Série générale de Limites et continuité en ligne** (2ème Bac SM, chapitre 1), sur demande du professeur : 7 exercices, énoncés seulement. Service worker `mcf-v39`.
 - **Premier chapitre de la 2ème Bac SM en ligne : Limites et continuité** (chapitre 1), sur accord du professeur : 4 Parties, 13 sous-parties, 52 QCM et 8 exercices de méthode, nouveaux, capacités `2bac.continuite.c1` à `c6`. Le niveau 2ème Bac SM est ouvert ; ses séries et le Contrôle restent fermés, les autres chapitres viendront un par un. Service worker `mcf-v38`.

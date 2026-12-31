@@ -1,0 +1,756 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-2-limites-et-continuite",
+  "filiere": "sm",
+  "niveau": "2bac",
+  "matiere": "maths",
+  "chapter": "fonctions-logarithmes",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 2,
+  "title": "Limites, continuité et branches infinies",
+  "summary": "Après cette Partie, tu sais lever une forme indéterminée avec les limites fondamentales de $\\ln$, étudier la continuité et la dérivabilité en un point, et étudier une branche infinie.",
+  "capacites": [
+    "2bac.ln.c4",
+    "2bac.ln.c5"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-31"
+  },
+  "paragraphs": [
+    {
+      "id": "lo2-1",
+      "number": 1,
+      "title": "Croissances comparées",
+      "exercises": [
+        {
+          "id": "lo2-1-q1",
+          "capacites": [
+            "2bac.ln.c4"
+          ],
+          "difficulty": "easy",
+          "question": "Que vaut $\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{5\\ln x-2x}{x+1}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-2$"
+            },
+            {
+              "id": "b",
+              "text": "$5$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "e",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "f",
+              "text": "$3$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Divise le numérateur et le dénominateur par $x$.",
+          "correction": [
+            "Soit $x>0$. On a : $\\dfrac{5\\ln x-2x}{x+1}=\\dfrac{5\\times\\frac{\\ln x}x-2}{1+\\frac1x}$",
+            "Or $\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{\\ln x}x=0$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{5\\ln x-2x}{x+1}=-2}$"
+          ],
+          "misconceptions": {
+            "b": "On a pris le coefficient de $\\ln x$ ; c'est $x$ qui l'emporte, pas $\\ln x$.",
+            "c": "$\\dfrac{\\ln x}x$ tend vers $0$, mais il reste le terme $-2$.",
+            "d": "Le numérateur tend vers $-\\infty$, mais le dénominateur tend vers $+\\infty$ : c'est une forme indéterminée.",
+            "e": "$5\\ln x$ est plus petit que $2x$ pour $x$ grand : le numérateur tend vers $-\\infty$.",
+            "f": "On a ajouté $5$ et $-2$, comme si $\\ln x$ était égal à $x$."
+          },
+          "verify": "limit((5*log(x)-2*x)/(x+1), x, oo) == -2",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lo2-1-q2",
+          "capacites": [
+            "2bac.ln.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Que vaut $\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{\\ln(x^{2}+1)}{\\ln x}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2$"
+            },
+            {
+              "id": "b",
+              "text": "$1$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "e",
+              "text": "$\\ln2$"
+            },
+            {
+              "id": "f",
+              "text": "$3$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Mets $x^{2}$ en facteur dans le logarithme.",
+          "correction": [
+            "Soit $x>1$. On a : $\\ln(x^{2}+1)=\\ln\\left(x^{2}\\left(1+\\dfrac1{x^{2}}\\right)\\right)=2\\ln x+\\ln\\left(1+\\dfrac1{x^{2}}\\right)$",
+            "Alors : $\\dfrac{\\ln(x^{2}+1)}{\\ln x}=2+\\dfrac{\\ln\\left(1+\\frac1{x^{2}}\\right)}{\\ln x}$",
+            "Or $\\ln\\left(1+\\dfrac1{x^{2}}\\right)\\to0$ et $\\ln x\\to+\\infty$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{\\ln(x^{2}+1)}{\\ln x}=2}$"
+          ],
+          "misconceptions": {
+            "b": "On a négligé le carré : $\\ln(x^{2})=2\\ln x$.",
+            "c": "Le numérateur n'est pas petit devant $\\ln x$ : il est proche de $2\\ln x$.",
+            "d": "$x^{2}$ est grand devant $x$, mais $\\ln(x^{2})$ vaut seulement $2\\ln x$.",
+            "e": "Le facteur $2$ sort du logarithme : on obtient $2$, et non $\\ln2$.",
+            "f": "On a écrit $\\ln(x^{2}+1)=\\ln(x^{2})+\\ln x$ ; il faut mettre $x^{2}$ en facteur."
+          },
+          "verify": "limit(log(1+1/x**2), x, oo) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lo2-1-q3",
+          "capacites": [
+            "2bac.ln.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Que vaut $\\displaystyle\\lim_{x\\to0^{+}}\\left((\\ln x)^{2}+\\ln x\\right)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$2$"
+            },
+            {
+              "id": "e",
+              "text": "$-\\dfrac14$"
+            },
+            {
+              "id": "f",
+              "text": "$1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Mets $\\ln x$ en facteur.",
+          "correction": [
+            "Soit $0<x<1$. On a : $(\\ln x)^{2}+\\ln x=\\ln x\\,(\\ln x+1)$",
+            "Or $\\displaystyle\\lim_{x\\to0^{+}}\\ln x=-\\infty$ et $\\displaystyle\\lim_{x\\to0^{+}}(\\ln x+1)=-\\infty$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to0^{+}}\\left((\\ln x)^{2}+\\ln x\\right)=+\\infty}$"
+          ],
+          "misconceptions": {
+            "b": "$\\ln x\\to-\\infty$, mais $(\\ln x)^{2}$ tend vers $+\\infty$ plus vite.",
+            "c": "« $+\\infty-\\infty$ » est une forme indéterminée : on ne peut pas dire que la somme est nulle.",
+            "d": "On a remplacé $\\ln x$ par $1$ ; or $\\ln x\\to-\\infty$ quand $x\\to0^{+}$.",
+            "e": "C'est le minimum de $t^{2}+t$, atteint pour $t=-\\dfrac12$ ; ce n'est pas la limite.",
+            "f": "C'est la limite de $1+\\dfrac1{\\ln x}$ ; il reste à multiplier par $(\\ln x)^{2}$."
+          },
+          "verify": "limit(log(x)**2+log(x), x, 0, '+') == oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lo2-1-q4",
+          "capacites": [
+            "2bac.ln.c4"
+          ],
+          "difficulty": "hard",
+          "question": "Que vaut $\\displaystyle\\lim_{x\\to+\\infty}\\left(\\left(\\ln(x+\\sqrt x)\\right)^{2}-(\\ln x)^{2}\\right)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$0$"
+            },
+            {
+              "id": "b",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$1$"
+            },
+            {
+              "id": "d",
+              "text": "$2$"
+            },
+            {
+              "id": "e",
+              "text": "$\\ln2$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac14$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Factorise $A^{2}-B^{2}$ et écris $\\ln(x+\\sqrt x)-\\ln x=\\ln\\left(1+\\frac1{\\sqrt x}\\right)$.",
+          "correction": [
+            "Soit $x>1$. On pose $u(x)=\\ln\\left(1+\\dfrac1{\\sqrt x}\\right)$. On a : $\\ln(x+\\sqrt x)=\\ln x+u(x)$",
+            "Alors l'expression est égale à $u(x)\\left(2\\ln x+u(x)\\right)=2u(x)\\ln x+(u(x))^{2}$.",
+            "On a : $u(x)\\ln x=\\sqrt x\\,u(x)\\times\\dfrac{\\ln x}{\\sqrt x}$",
+            "Avec $t=\\dfrac1{\\sqrt x}\\to0^{+}$ : $\\sqrt x\\,u(x)=\\dfrac{\\ln(1+t)}t\\to1$. Et $\\dfrac{\\ln x}{\\sqrt x}=2\\times\\dfrac{\\ln\\sqrt x}{\\sqrt x}\\to0$.",
+            "Et $u(x)\\to0$.",
+            "Donc : $\\boxed{\\text{la limite est }0}$"
+          ],
+          "misconceptions": {
+            "b": "Le facteur $\\ln(x+\\sqrt x)+\\ln x$ tend vers $+\\infty$, mais l'autre facteur tend vers $0$ : c'est une forme indéterminée.",
+            "c": "Il manque un facteur : $\\sqrt x\\ln\\left(1+\\frac1{\\sqrt x}\\right)\\to1$, mais il est multiplié par $\\dfrac{2\\ln x}{\\sqrt x}$, qui tend vers $0$.",
+            "d": "On a remplacé $\\dfrac{\\ln x}{\\sqrt x}$ par $1$ ; sa limite est $0$.",
+            "e": "$x+\\sqrt x$ n'est pas proche de $2x$ : $\\dfrac{x+\\sqrt x}x\\to1$.",
+            "f": "$\\ln(\\sqrt x)=\\dfrac12\\ln x$, mais $\\ln(x+\\sqrt x)$ n'est pas $\\ln x+\\ln\\sqrt x$."
+          },
+          "verify": "limit(log(1+x)*(-4*log(x)+log(1+x)), x, 0, '+') == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lo2-2",
+      "number": 2,
+      "title": "Limites avec un nombre dérivé",
+      "exercises": [
+        {
+          "id": "lo2-2-q1",
+          "capacites": [
+            "2bac.ln.c4"
+          ],
+          "difficulty": "easy",
+          "question": "Que vaut $\\displaystyle\\lim_{x\\to0}\\dfrac{\\ln(1+5x)}{2x}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac52$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac25$"
+            },
+            {
+              "id": "d",
+              "text": "$5$"
+            },
+            {
+              "id": "e",
+              "text": "$0$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{\\ln5}2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $t=5x$.",
+          "correction": [
+            "On pose $t=5x$. Quand $x\\to0$ : $t\\to0$.",
+            "On a : $\\dfrac{\\ln(1+5x)}{2x}=\\dfrac52\\times\\dfrac{\\ln(1+t)}t$",
+            "Or $\\displaystyle\\lim_{t\\to0}\\dfrac{\\ln(1+t)}t=1$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to0}\\dfrac{\\ln(1+5x)}{2x}=\\dfrac52}$"
+          ],
+          "misconceptions": {
+            "b": "$\\dfrac{\\ln(1+5x)}x$ tend vers $5$, et non vers $1$ : il faut $5x$ au dénominateur.",
+            "c": "Le quotient est inversé : $\\dfrac{\\ln(1+5x)}{5x}\\times\\dfrac{5x}{2x}$.",
+            "d": "On a oublié le facteur $2$ du dénominateur.",
+            "e": "Le numérateur tend vers $0$, mais le dénominateur aussi : c'est une forme indéterminée.",
+            "f": "$\\ln(1+5x)$ n'est pas $\\ln5+\\ln x$ : c'est une forme $\\ln(1+t)$ avec $t=5x$."
+          },
+          "verify": "limit(log(1+5*x)/(2*x), x, 0) == Rational(5,2)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lo2-2-q2",
+          "capacites": [
+            "2bac.ln.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Que vaut $\\displaystyle\\lim_{x\\to e}\\dfrac{\\ln x-1}{x-e}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac1e$"
+            },
+            {
+              "id": "b",
+              "text": "$1$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$e$"
+            },
+            {
+              "id": "e",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "f",
+              "text": "$-\\dfrac1e$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Reconnais le taux d'accroissement de $\\ln$ en $e$.",
+          "correction": [
+            "On a : $\\ln e=1$, alors $\\dfrac{\\ln x-1}{x-e}=\\dfrac{\\ln x-\\ln e}{x-e}$",
+            "$\\ln$ est dérivable en $e$ et $\\ln'(e)=\\dfrac1e$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to e}\\dfrac{\\ln x-1}{x-e}=\\dfrac1e}$"
+          ],
+          "misconceptions": {
+            "b": "$\\dfrac{\\ln x}{x-1}$ tend vers $1$ en $1$ ; ici on est en $e$.",
+            "c": "Le numérateur tend vers $0$, mais le dénominateur aussi.",
+            "d": "$\\ln'(e)=\\dfrac1e$, et non $e$.",
+            "e": "$\\ln$ est dérivable en $e$, alors la limite de ce quotient est finie.",
+            "f": "$\\ln$ est croissante : ce quotient est positif."
+          },
+          "verify": "diff(log(x), x).subs(x, E) == 1/E",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lo2-2-q3",
+          "capacites": [
+            "2bac.ln.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Que vaut $\\displaystyle\\lim_{x\\to0}\\dfrac{\\ln(1+x^{2})}{1-\\cos x}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "c",
+              "text": "$1$"
+            },
+            {
+              "id": "d",
+              "text": "$0$"
+            },
+            {
+              "id": "e",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "f",
+              "text": "$-2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Fais apparaître $x^{2}$ : $\\dfrac{\\ln(1+x^{2})}{x^{2}}$ et $\\dfrac{1-\\cos x}{x^{2}}$.",
+          "correction": [
+            "Pour $x$ proche de $0$ et $x\\neq0$ : $\\dfrac{\\ln(1+x^{2})}{1-\\cos x}=\\dfrac{\\ln(1+x^{2})}{x^{2}}\\times\\dfrac{x^{2}}{1-\\cos x}$",
+            "Avec $t=x^{2}\\to0$ : $\\dfrac{\\ln(1+t)}t\\to1$. Et $\\dfrac{1-\\cos x}{x^{2}}\\to\\dfrac12$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to0}\\dfrac{\\ln(1+x^{2})}{1-\\cos x}=1\\times2=2}$"
+          ],
+          "misconceptions": {
+            "b": "$\\dfrac{1-\\cos x}{x^{2}}$ tend vers $\\dfrac12$, mais elle est au dénominateur : il faut prendre l'inverse.",
+            "c": "On a pris $\\dfrac{1-\\cos x}{x^{2}}\\to1$ ; or ce quotient tend vers $\\dfrac12$, alors la limite cherchée est $2$.",
+            "d": "C'est une forme « $\\frac00$ » : on ne peut pas garder seulement le numérateur.",
+            "e": "Le dénominateur tend vers $0$, mais le numérateur aussi.",
+            "f": "$\\ln(1+x^{2})\\geq0$ et $1-\\cos x\\geq0$ : le quotient est positif."
+          },
+          "verify": "limit(log(1+x**2)/(1-cos(x)), x, 0) == 2",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lo2-2-q4",
+          "capacites": [
+            "2bac.ln.c4",
+            "2bac.ln.c5"
+          ],
+          "difficulty": "hard",
+          "question": "Pour tout entier $n\\geq2$, on pose $u_n=\\left(\\dfrac{n+3}{n-1}\\right)^{2n}$. Que vaut $\\displaystyle\\lim_{n\\to+\\infty}u_n$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$e^{8}$"
+            },
+            {
+              "id": "b",
+              "text": "$1$"
+            },
+            {
+              "id": "c",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "$8$"
+            },
+            {
+              "id": "e",
+              "text": "$e^{4}$"
+            },
+            {
+              "id": "f",
+              "text": "$e^{6}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Étudie $\\ln(u_n)$ en écrivant $\\dfrac{n+3}{n-1}=1+\\dfrac4{n-1}$.",
+          "correction": [
+            "Soit $n\\geq2$. On a : $u_n>0$ et $\\ln(u_n)=2n\\ln\\left(1+\\dfrac4{n-1}\\right)$",
+            "On pose $t_n=\\dfrac4{n-1}$, avec $t_n\\to0$ : $\\ln(u_n)=\\dfrac{8n}{n-1}\\times\\dfrac{\\ln(1+t_n)}{t_n}$",
+            "Alors $\\displaystyle\\lim_{n\\to+\\infty}\\ln(u_n)=8\\times1=8$.",
+            "Or la fonction réciproque de $\\ln$ est continue en $8$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{n\\to+\\infty}u_n=e^{8}}$"
+          ],
+          "misconceptions": {
+            "b": "$\\dfrac{n+3}{n-1}\\to1$, mais l'exposant tend vers $+\\infty$ : c'est une forme indéterminée.",
+            "c": "$\\dfrac{n+3}{n-1}>1$ et l'exposant tend vers $+\\infty$, mais $\\dfrac{n+3}{n-1}$ dépend de $n$ et tend vers $1$.",
+            "d": "C'est la limite de $\\ln(u_n)$ ; il reste à revenir à $u_n$.",
+            "e": "On a oublié le facteur $2$ de l'exposant.",
+            "f": "$\\dfrac{n+3}{n-1}=1+\\dfrac4{n-1}$, et non $1+\\dfrac3{n-1}$."
+          },
+          "verify": "limit(2*x*log(1+4/(x-1)), x, oo) == 8",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "lo2-2-m1",
+          "capacites": [
+            "2bac.ln.c4",
+            "2bac.ln.c5"
+          ],
+          "title": "Méthode : prolonger puis étudier en 0 et en 1",
+          "statement": "Soit $f$ la fonction définie sur $[0;+\\infty[$ par $f(0)=0$, $f(1)=1$ et $f(x)=\\dfrac{x-1}{\\ln x}$ si $x>0$ et $x\\neq1$.\n1) Montrer que $f$ est continue en $1$, puis à droite en $0$.\n2) Étudier la dérivabilité de $f$ à droite en $0$ et interpréter.",
+          "method": [
+            "En $1$ : reconnaître l'inverse d'une limite fondamentale.",
+            "En $0$ : regarder les limites du numérateur et du dénominateur.",
+            "Dérivabilité : écrire $\\dfrac{f(x)-f(0)}x$ et utiliser $x\\ln x\\to0$ avec son signe."
+          ],
+          "correction": [
+            "1) On a : $\\displaystyle\\lim_{x\\to1}\\dfrac{\\ln x}{x-1}=1$, alors $\\displaystyle\\lim_{x\\to1}f(x)=1=f(1)$ : $f$ est continue en $1$.",
+            "Quand $x\\to0^{+}$ : $x-1\\to-1$ et $\\ln x\\to-\\infty$, alors $f(x)\\to0=f(0)$ : $f$ est continue à droite en $0$.",
+            "2) Soit $0<x<1$. On a : $\\dfrac{f(x)-f(0)}x=\\dfrac{x-1}{x\\ln x}$",
+            "Or $x-1\\to-1$, et $x\\ln x\\to0$ avec $x\\ln x<0$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to0^{+}}\\dfrac{f(x)-f(0)}x=+\\infty}$",
+            "$f$ n'est pas dérivable à droite en $0$ ; sa courbe admet au point $O$ une demi-tangente verticale dirigée vers le haut."
+          ],
+          "verify": "limit(x*log(x), x, 0, '+') == 0 and limit((x-1)/log(x), x, 1) == 1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lo2-3",
+      "number": 3,
+      "title": "Continuité, dérivabilité et branches infinies",
+      "exercises": [
+        {
+          "id": "lo2-3-q1",
+          "capacites": [
+            "2bac.ln.c4",
+            "2bac.ln.c5"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f$ la fonction définie sur $[0;+\\infty[$ par $f(0)=0$ et $f(x)=x\\sqrt x\\ln x$ si $x>0$. Que peut-on dire de $f$ en $0$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f$ est dérivable à droite en $0$ et $f'_d(0)=0$."
+            },
+            {
+              "id": "b",
+              "text": "$f$ n'est pas continue à droite en $0$."
+            },
+            {
+              "id": "c",
+              "text": "La courbe a une demi-tangente verticale au point $O$."
+            },
+            {
+              "id": "d",
+              "text": "$f$ est dérivable à droite en $0$ et $f'_d(0)=1$."
+            },
+            {
+              "id": "e",
+              "text": "$f$ est continue à droite en $0$ mais pas dérivable à droite en $0$."
+            },
+            {
+              "id": "f",
+              "text": "On ne peut rien dire, car $\\ln0$ n'existe pas."
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule la limite de $\\dfrac{f(x)-f(0)}x$ quand $x\\to0^{+}$.",
+          "correction": [
+            "Soit $x>0$. On a : $\\dfrac{f(x)-f(0)}{x-0}=\\sqrt x\\ln x$",
+            "Avec $t=\\sqrt x$ : $\\sqrt x\\ln x=2t\\ln t$, et $t\\to0^{+}$, alors la limite est $0$.",
+            "Donc : $\\boxed{f\\text{ est dérivable à droite en }0\\text{ et }f'_d(0)=0}$"
+          ],
+          "misconceptions": {
+            "b": "$x\\sqrt x\\ln x=\\sqrt x\\times(x\\ln x)$ tend vers $0=f(0)$.",
+            "c": "C'est le cas pour $x\\ln x$, où le quotient est $\\ln x$ ; ici le quotient est $\\sqrt x\\ln x$.",
+            "d": "Le quotient $\\sqrt x\\ln x$ tend vers $0$, et non vers $1$.",
+            "e": "Le quotient $\\dfrac{f(x)-f(0)}x$ a une limite finie : $f$ est dérivable à droite en $0$.",
+            "f": "On utilise $f(0)=0$ et la limite du quotient quand $x\\to0^{+}$, pas $\\ln0$."
+          },
+          "verify": "limit(sqrt(x)*log(x), x, 0, '+') == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lo2-3-q2",
+          "capacites": [
+            "2bac.ln.c4",
+            "2bac.ln.c5"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=2x-1+\\dfrac{\\ln x}x$ sur $]0;+\\infty[$. Quelle affirmation est vraie au voisinage de $+\\infty$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "La droite $y=2x-1$ est une asymptote et la courbe est au-dessus."
+            },
+            {
+              "id": "b",
+              "text": "La droite $y=2x-1$ est une asymptote et la courbe est au-dessous."
+            },
+            {
+              "id": "c",
+              "text": "La droite $y=2x$ est une asymptote."
+            },
+            {
+              "id": "d",
+              "text": "La courbe admet une branche parabolique de direction la droite $y=2x$."
+            },
+            {
+              "id": "e",
+              "text": "La courbe admet une branche parabolique de direction $(Oy)$."
+            },
+            {
+              "id": "f",
+              "text": "La courbe n'a pas d'asymptote, car $\\ln x\\to+\\infty$."
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $f(x)-(2x-1)$, sa limite et son signe pour $x>1$.",
+          "correction": [
+            "Soit $x>1$. On a : $f(x)-(2x-1)=\\dfrac{\\ln x}x$",
+            "Or $\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{\\ln x}x=0$, alors la droite $y=2x-1$ est une asymptote.",
+            "Et $\\dfrac{\\ln x}x>0$ pour $x>1$.",
+            "Donc : $\\boxed{\\text{asymptote }y=2x-1\\text{, et la courbe est au-dessus pour }x>1}$"
+          ],
+          "misconceptions": {
+            "b": "Pour $x>1$ : $\\dfrac{\\ln x}x>0$, alors $f(x)>2x-1$.",
+            "c": "$f(x)-2x$ tend vers $-1$, et non vers $0$.",
+            "d": "$f(x)-2x$ a une limite finie, alors il y a une asymptote.",
+            "e": "$\\dfrac{f(x)}x$ tend vers $2$, et non vers $+\\infty$.",
+            "f": "C'est $\\dfrac{\\ln x}x$ qui compte, et ce quotient tend vers $0$."
+          },
+          "verify": "limit(log(x)/x, x, oo) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lo2-3-q3",
+          "capacites": [
+            "2bac.ln.c4",
+            "2bac.ln.c5"
+          ],
+          "difficulty": "medium",
+          "question": "Quelle est la branche infinie de la courbe de $f:x\\mapsto x+\\ln x$ au voisinage de $+\\infty$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Branche parabolique de direction la droite $y=x$"
+            },
+            {
+              "id": "b",
+              "text": "Asymptote d'équation $y=x$"
+            },
+            {
+              "id": "c",
+              "text": "Branche parabolique de direction $(Ox)$"
+            },
+            {
+              "id": "d",
+              "text": "Branche parabolique de direction $(Oy)$"
+            },
+            {
+              "id": "e",
+              "text": "Asymptote d'équation $y=x+1$"
+            },
+            {
+              "id": "f",
+              "text": "Asymptote horizontale"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule les limites de $\\dfrac{f(x)}x$ puis de $f(x)-x$.",
+          "correction": [
+            "Soit $x>0$. On a : $\\dfrac{f(x)}x=1+\\dfrac{\\ln x}x$, qui tend vers $1$.",
+            "Et $f(x)-x=\\ln x$, qui tend vers $+\\infty$.",
+            "Donc : $\\boxed{\\text{branche parabolique de direction la droite }y=x}$"
+          ],
+          "misconceptions": {
+            "b": "$f(x)-x=\\ln x$ tend vers $+\\infty$, et non vers $0$.",
+            "c": "C'est le cas de la courbe de $\\ln$ ; ici $\\dfrac{f(x)}x\\to1$, et non $0$.",
+            "d": "Il faudrait $\\dfrac{f(x)}x\\to+\\infty$ ; ici la limite est $1$.",
+            "e": "$f(x)-(x+1)=\\ln x-1$ tend vers $+\\infty$.",
+            "f": "$f(x)$ tend vers $+\\infty$ : sa limite n'est pas finie."
+          },
+          "verify": "limit((x+log(x))/x, x, oo) == 1 and limit(log(x), x, oo) == oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lo2-3-q4",
+          "capacites": [
+            "2bac.ln.c4",
+            "2bac.ln.c5"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f(x)=x\\ln\\left|1+\\dfrac1x\\right|$, de courbe $(C)$. Quelles sont toutes les asymptotes de $(C)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Les droites $x=-1$ et $y=1$"
+            },
+            {
+              "id": "b",
+              "text": "Les droites $x=-1$, $x=0$ et $y=1$"
+            },
+            {
+              "id": "c",
+              "text": "La droite $y=1$ seulement"
+            },
+            {
+              "id": "d",
+              "text": "Les droites $x=-1$ et $y=0$"
+            },
+            {
+              "id": "e",
+              "text": "Les droites $x=-1$, $y=1$ et $y=-1$"
+            },
+            {
+              "id": "f",
+              "text": "Les droites $x=0$ et $y=1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Étudie $f$ en $-1$, en $0$, en $+\\infty$ et en $-\\infty$.",
+          "correction": [
+            "On a : $D_f=\\mathbb{R}\\setminus\\{-1;0\\}$",
+            "En $+\\infty$ et en $-\\infty$ : avec $t=\\dfrac1x\\to0$, $f(x)=\\dfrac{\\ln(1+t)}t\\to1$.",
+            "En $-1$ : $\\left|1+\\dfrac1x\\right|\\to0^{+}$, alors $\\ln\\left|1+\\dfrac1x\\right|\\to-\\infty$ et $f(x)\\to+\\infty$ $\\quad\\{x\\to-1<0\\}$",
+            "En $0$ : $f(x)=x\\ln|x+1|-x\\ln|x|$, et $x\\ln|x|\\to0$, alors $f(x)\\to0$.",
+            "Donc : $\\boxed{\\text{deux asymptotes : }x=-1\\text{ et }y=1}$"
+          ],
+          "misconceptions": {
+            "b": "En $0$, $f$ n'est pas définie, mais $x\\ln|x+1|-x\\ln|x|\\to0$ : il n'y a pas d'asymptote verticale.",
+            "c": "En $-1$ : $1+\\dfrac1x\\to0$, alors $\\ln\\left|1+\\dfrac1x\\right|\\to-\\infty$.",
+            "d": "$\\ln\\left|1+\\dfrac1x\\right|\\to0$ à l'infini, mais on multiplie par $x$ : la limite est $1$.",
+            "e": "En $-\\infty$ aussi, avec $t=\\dfrac1x\\to0^{-}$ : $\\dfrac{\\ln(1+t)}t\\to1$. Le signe ne change pas.",
+            "f": "Les rôles de $0$ et $-1$ sont échangés : la limite est infinie en $-1$, et nulle en $0$."
+          },
+          "verify": "limit(x*log(1+1/x), x, oo) == 1 and limit(x*log(x+1)-x*log(x), x, 0, '+') == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "lo2-3-m1",
+          "capacites": [
+            "2bac.ln.c4",
+            "2bac.ln.c5"
+          ],
+          "title": "Méthode : asymptote oblique avec un logarithme",
+          "statement": "Soit $f$ la fonction définie sur $]0;+\\infty[$ par $f(x)=x+\\ln x-\\ln(3x+1)$, et $(C)$ sa courbe.\nMontrer que $(C)$ admet une asymptote oblique au voisinage de $+\\infty$, et étudier leur position relative.",
+          "method": [
+            "Regrouper les deux logarithmes en un seul.",
+            "Chercher la limite de $f(x)-x$.",
+            "Pour la position, étudier le signe de $f(x)-(x+b)$."
+          ],
+          "correction": [
+            "Soit $x>0$. On a : $f(x)-x=\\ln\\dfrac x{3x+1}$",
+            "Or $\\displaystyle\\lim_{x\\to+\\infty}\\dfrac x{3x+1}=\\dfrac13$ et $\\ln$ est continue en $\\dfrac13$, alors $f(x)-x\\to-\\ln3$.",
+            "Donc : $\\boxed{\\text{la droite }y=x-\\ln3\\text{ est une asymptote au voisinage de }+\\infty}$",
+            "On a : $f(x)-(x-\\ln3)=\\ln\\dfrac x{3x+1}+\\ln3=\\ln\\dfrac{3x}{3x+1}$",
+            "Or $0<\\dfrac{3x}{3x+1}<1$, alors cette différence est strictement négative.",
+            "Donc : $\\boxed{(C)\\text{ est au-dessous de son asymptote sur }]0;+\\infty[}$"
+          ],
+          "verify": "limit(x/(3*x+1), x, oo) == Rational(1,3)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,764 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-4-base-a-et-suites",
+  "filiere": "sm",
+  "niveau": "2bac",
+  "matiere": "maths",
+  "chapter": "fonctions-logarithmes",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 4,
+  "title": "Logarithme de base a, logarithme décimal et suites",
+  "summary": "Après cette Partie, tu sais calculer avec $\\log_a$ et $\\log$, résoudre $10^{x}=a$, compter les chiffres d'un entier, et utiliser $\\ln$ pour étudier une suite.",
+  "capacites": [
+    "2bac.ln.c1",
+    "2bac.ln.c2",
+    "2bac.ln.c3",
+    "2bac.ln.c4",
+    "2bac.ln.c5"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-31"
+  },
+  "paragraphs": [
+    {
+      "id": "lo4-1",
+      "number": 1,
+      "title": "Logarithme de base a",
+      "exercises": [
+        {
+          "id": "lo4-1-q1",
+          "capacites": [
+            "2bac.ln.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Quelle est la valeur de $\\log_3\\left(\\dfrac1{9\\sqrt3}\\right)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\dfrac52$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac52$"
+            },
+            {
+              "id": "c",
+              "text": "$-1$"
+            },
+            {
+              "id": "d",
+              "text": "$-\\dfrac32$"
+            },
+            {
+              "id": "e",
+              "text": "$-4$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac1{27}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $9\\sqrt3$ comme une puissance de $3$.",
+          "correction": [
+            "On a : $9\\sqrt3=3^{2}\\times3^{\\frac12}=3^{\\frac52}$, alors $\\dfrac1{9\\sqrt3}=3^{-\\frac52}$",
+            "Or $\\log_3(3^{r})=r$.",
+            "Donc : $\\boxed{\\log_3\\left(\\dfrac1{9\\sqrt3}\\right)=-\\dfrac52}$"
+          ],
+          "misconceptions": {
+            "b": "Le signe est faux : $\\dfrac1{9\\sqrt3}<1$, alors son logarithme de base $3$ est négatif.",
+            "c": "On a multiplié les exposants $2$ et $\\dfrac12$ ; il faut les additionner.",
+            "d": "On a soustrait les exposants : $9\\sqrt3=3^{2+\\frac12}$.",
+            "e": "On a pris $\\sqrt3=3^{2}$ ; or $\\sqrt3=3^{\\frac12}$.",
+            "f": "On demande l'exposant de $3$, et non une puissance de $3$."
+          },
+          "verify": "3**Rational(-5,2) == 1/(9*sqrt(3))",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lo4-1-q2",
+          "capacites": [
+            "2bac.ln.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Quel est l'ensemble des solutions dans $\\mathbb{R}$ de l'inéquation $\\log_{\\frac13}(x-2)>-2$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$]2;11[$"
+            },
+            {
+              "id": "b",
+              "text": "$]11;+\\infty[$"
+            },
+            {
+              "id": "c",
+              "text": "$]-\\infty;11[$"
+            },
+            {
+              "id": "d",
+              "text": "$\\left]2;\\dfrac{19}9\\right[$"
+            },
+            {
+              "id": "e",
+              "text": "$]2;9[$"
+            },
+            {
+              "id": "f",
+              "text": "$]2;11]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $-2=\\log_{\\frac13}(9)$ et pense au sens de variation.",
+          "correction": [
+            "On a : $D=\\,]2;+\\infty[$, et $-2=\\log_{\\frac13}(9)$ car $\\left(\\dfrac13\\right)^{-2}=9$.",
+            "Soit $x\\in D$. $\\log_{\\frac13}$ est strictement décroissante, alors : $\\log_{\\frac13}(x-2)>\\log_{\\frac13}(9)\\iff x-2<9$",
+            "C'est-à-dire $x<11$, avec $x>2$.",
+            "Donc : $\\boxed{S=\\,]2;11[}$"
+          ],
+          "misconceptions": {
+            "b": "On a gardé le sens de l'inégalité ; or $\\log_{\\frac13}$ est strictement décroissante.",
+            "c": "On a oublié la condition $x-2>0$.",
+            "d": "$\\left(\\dfrac13\\right)^{-2}=9$, et non $\\dfrac19$.",
+            "e": "Erreur de calcul : $x-2<9$ donne $x<11$, et non $x<9$.",
+            "f": "En $11$, on a $\\log_{\\frac13}(9)=-2$ : l'inégalité est stricte."
+          },
+          "verify": "Rational(1,3)**(-2) == 9",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lo4-1-q3",
+          "capacites": [
+            "2bac.ln.c2",
+            "2bac.ln.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Quel est l'ensemble des solutions dans $\\mathbb{R}$ de l'équation $10^{2x}-3\\times10^{x}+2=0$ ? (On admet que $10^{2x}=(10^{x})^{2}$.)",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\{0;\\log2\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\{1;2\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\{\\log2\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\{0;\\ln2\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\{0;100\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\{1;\\log2\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $t=10^{x}$, avec $t>0$.",
+          "correction": [
+            "On pose $t=10^{x}>0$ : $t^{2}-3t+2=0\\iff t=1\\text{ ou }t=2$",
+            "$10^{x}=1\\iff x=\\log1=0$ et $10^{x}=2\\iff x=\\log2$",
+            "Donc : $\\boxed{S=\\{0;\\log2\\}}$"
+          ],
+          "misconceptions": {
+            "b": "Ce sont les valeurs de $10^{x}$ ; il reste à trouver $x$.",
+            "c": "$10^{x}=1$ a aussi une solution : $x=0$.",
+            "d": "$10^{x}=2\\iff x=\\log2$ : c'est le logarithme décimal, et non $\\ln$.",
+            "e": "$10^{x}=2$ donne $x=\\log2$ ; $100$ est $10^{2}$.",
+            "f": "$10^{x}=1$ donne $x=0$, car $\\log1=0$."
+          },
+          "verify": "solve(x**2-3*x+2, x) == [1, 2]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lo4-1-q4",
+          "capacites": [
+            "2bac.ln.c1",
+            "2bac.ln.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Quel est l'ensemble des solutions dans $\\mathbb{R}$ de l'équation $\\log_2(x)-6\\log_x(2)=1$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\left\\{\\dfrac14;8\\right\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\{-2;3\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\{8\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\left\\{\\dfrac18;4\\right\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\{4;8\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\{-4;8\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Montre que $\\log_x(2)=\\dfrac1{\\log_2(x)}$, puis pose $t=\\log_2(x)$.",
+          "correction": [
+            "On a : $D=\\,]0;1[\\,\\cup\\,]1;+\\infty[$. Soit $x\\in D$. On pose $t=\\log_2(x)\\neq0$.",
+            "$\\log_x(2)=\\dfrac{\\ln2}{\\ln x}=\\dfrac1t$, alors l'équation s'écrit $t-\\dfrac6t=1$.",
+            "$t-\\dfrac6t=1\\iff t^{2}-t-6=0\\iff t=3\\text{ ou }t=-2$",
+            "$\\log_2(x)=3\\iff x=8$ et $\\log_2(x)=-2\\iff x=\\dfrac14$. Ces deux nombres sont dans $D$.",
+            "Donc : $\\boxed{S=\\left\\{\\dfrac14;8\\right\\}}$"
+          ],
+          "misconceptions": {
+            "b": "Ce sont les valeurs de $t=\\log_2(x)$ ; il reste à écrire $x=2^{t}$.",
+            "c": "$t=-2$ donne aussi une solution : $x=2^{-2}=\\dfrac14$, qui est strictement positif et différent de $1$.",
+            "d": "Erreur de signe : $t^{2}-t-6=(t-3)(t+2)$, de racines $3$ et $-2$.",
+            "e": "$2^{-2}=\\dfrac14$, et non $4$.",
+            "f": "$2^{-2}$ est positif : $x$ doit être dans $]0;+\\infty[$."
+          },
+          "verify": "solve(x**2-x-6, x) == [-2, 3]",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "lo4-1-m1",
+          "capacites": [
+            "2bac.ln.c1"
+          ],
+          "title": "Méthode : montrer qu'un logarithme est irrationnel",
+          "statement": "1) Montrer que $\\log_2(3)$ est un nombre irrationnel.\n2) Exprimer $\\log_6(2)$ en fonction de $\\log_2(3)$ et en déduire que $\\log_6(2)$ est irrationnel.",
+          "method": [
+            "Raisonner par l'absurde : écrire $\\log_2(3)=\\dfrac pq$.",
+            "Se ramener à une égalité entre deux entiers.",
+            "Utiliser la parité.",
+            "Pour 2), passer par $\\ln$ et écrire $\\ln6=\\ln2+\\ln3$."
+          ],
+          "correction": [
+            "1) On suppose que $\\log_2(3)=\\dfrac pq$, avec $p\\in\\mathbb{Z}$ et $q\\in\\mathbb{N}^{*}$. Or $\\log_2(3)>0$, alors $p\\geq1$.",
+            "$\\dfrac{\\ln3}{\\ln2}=\\dfrac pq$, alors $q\\ln3=p\\ln2$, c'est-à-dire $\\ln(3^{q})=\\ln(2^{p})$, alors $3^{q}=2^{p}$.",
+            "Or $3^{q}$ est impair et $2^{p}$ est pair $\\quad\\{p\\geq1\\}$ : contradiction.",
+            "Donc : $\\boxed{\\log_2(3)\\text{ est irrationnel}}$",
+            "2) On a : $\\log_6(2)=\\dfrac{\\ln2}{\\ln2+\\ln3}=\\dfrac1{1+\\log_2(3)}$",
+            "Si $\\log_6(2)$ était rationnel, alors $\\log_2(3)=\\dfrac1{\\log_6(2)}-1$ serait rationnel : contradiction.",
+            "Donc : $\\boxed{\\log_6(2)\\text{ est irrationnel}}$"
+          ],
+          "verify": "simplify(expand_log(log(2)/log(6)-1/(1+log(3)/log(2)), force=True)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lo4-2",
+      "number": 2,
+      "title": "Applications du logarithme décimal",
+      "exercises": [
+        {
+          "id": "lo4-2-q1",
+          "capacites": [
+            "2bac.ln.c3"
+          ],
+          "difficulty": "easy",
+          "question": "On donne $\\log5\\approx0{,}69897$. Combien de chiffres a l'entier $5^{40}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$28$"
+            },
+            {
+              "id": "b",
+              "text": "$27$"
+            },
+            {
+              "id": "c",
+              "text": "$40$"
+            },
+            {
+              "id": "d",
+              "text": "$29$"
+            },
+            {
+              "id": "e",
+              "text": "$200$"
+            },
+            {
+              "id": "f",
+              "text": "$20$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $40\\log5$ et encadre-le par deux entiers.",
+          "correction": [
+            "On a : $\\log(5^{40})=40\\log5\\approx27{,}96$",
+            "Alors $27\\leq\\log(5^{40})<28$, c'est-à-dire $10^{27}\\leq5^{40}<10^{28}$.",
+            "Donc : $\\boxed{5^{40}\\text{ a }28\\text{ chiffres}}$"
+          ],
+          "misconceptions": {
+            "b": "$\\log(5^{40})\\approx27{,}96$ : le nombre de chiffres est la partie entière plus $1$.",
+            "c": "C'est l'exposant ; un entier de $40$ chiffres est supérieur ou égal à $10^{39}$, or $5^{40}<10^{28}$.",
+            "d": "$27\\leq\\log(5^{40})<28$, alors $5^{40}<10^{28}$ : il a $28$ chiffres.",
+            "e": "On a multiplié $5$ par $40$.",
+            "f": "On a pris $5^{40}$ comme la moitié de $10^{40}$ ; or $5^{40}=\\dfrac{10^{40}}{2^{40}}$."
+          },
+          "verify": "10**27 <= 5**40 and 5**40 < 10**28",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lo4-2-q2",
+          "capacites": [
+            "2bac.ln.c2",
+            "2bac.ln.c3"
+          ],
+          "difficulty": "medium",
+          "question": "On donne $\\log(0{,}9)\\approx-0{,}0458$. Quel est le plus petit entier naturel $n$ tel que $(0{,}9)^{n}\\leq0{,}01$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$44$"
+            },
+            {
+              "id": "b",
+              "text": "$43$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$10$"
+            },
+            {
+              "id": "e",
+              "text": "$22$"
+            },
+            {
+              "id": "f",
+              "text": "$90$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Prends le logarithme décimal, et fais attention au signe de $\\log(0{,}9)$.",
+          "correction": [
+            "Soit $n\\in\\mathbb{N}$. On a : $(0{,}9)^{n}\\leq0{,}01\\iff n\\log(0{,}9)\\leq-2$",
+            "Or $\\log(0{,}9)<0$, alors cela équivaut à $n\\geq\\dfrac{-2}{\\log(0{,}9)}\\approx43{,}7$.",
+            "Donc : $\\boxed{n=44}$"
+          ],
+          "misconceptions": {
+            "b": "$\\dfrac{-2}{\\log(0{,}9)}\\approx43{,}7$ et $n$ doit être supérieur ou égal à ce nombre.",
+            "c": "On a oublié de changer le sens en divisant par $\\log(0{,}9)<0$ : on obtient $n\\leq43{,}7$, et $0$ ne convient pas.",
+            "d": "$(0{,}9)^{10}\\approx0{,}35$ : ce n'est pas assez petit.",
+            "e": "$\\log(0{,}01)=-2$, et non $-1$ : pour $n=22$, on a $(0{,}9)^{n}\\approx0{,}1$.",
+            "f": "$(0{,}9)^{90}\\leq0{,}01$ est vrai, mais $90$ n'est pas le plus petit."
+          },
+          "verify": "Rational(9,10)**44 <= Rational(1,100) and Rational(9,10)**43 > Rational(1,100)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lo4-2-q3",
+          "capacites": [
+            "2bac.ln.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Une population augmente à taux constant et double tous les $5$ ans. On donne $\\log2\\approx0{,}301$. Après combien d'années est-elle multipliée par $10$ ? (Réponse arrondie au dixième.)",
+          "options": [
+            {
+              "id": "a",
+              "text": "$16{,}6$ ans"
+            },
+            {
+              "id": "b",
+              "text": "$25$ ans"
+            },
+            {
+              "id": "c",
+              "text": "$3{,}3$ ans"
+            },
+            {
+              "id": "d",
+              "text": "$1{,}5$ an"
+            },
+            {
+              "id": "e",
+              "text": "$50$ ans"
+            },
+            {
+              "id": "f",
+              "text": "$20$ ans"
+            }
+          ],
+          "answer": "a",
+          "hint": "Après $t$ années, elle est multipliée par $M$ avec $\\log M=\\dfrac t5\\log2$.",
+          "correction": [
+            "Après $t$ années, elle est multipliée par $M$, avec $\\log M=\\dfrac t5\\log2$.",
+            "On veut $M=10$, alors $\\dfrac t5\\log2=1$, c'est-à-dire $t=\\dfrac5{\\log2}\\approx16{,}6$.",
+            "Donc : $\\boxed{\\text{environ }16{,}6\\text{ ans}}$"
+          ],
+          "misconceptions": {
+            "b": "On a pris $5$ périodes de $5$ ans car $5\\times2=10$ ; or doubler $5$ fois multiplie par $2^{5}=32$.",
+            "c": "C'est le nombre de périodes, $\\dfrac1{\\log2}$ ; il reste à multiplier par $5$ ans.",
+            "d": "On a multiplié par $\\log2$ au lieu de diviser.",
+            "e": "On a multiplié $10$ par $5$ : l'évolution n'est pas proportionnelle au temps.",
+            "f": "Après $20$ ans, elle est multipliée par $2^{4}=16$."
+          },
+          "verify": "Abs(5*log(10)/log(2)-Rational(166,10)).evalf() < 0.05",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lo4-2-q4",
+          "capacites": [
+            "2bac.ln.c3"
+          ],
+          "difficulty": "hard",
+          "question": "On donne $\\log7\\approx0{,}84510$, $\\log3\\approx0{,}47712$ et $\\log2\\approx0{,}30103$. Quel est le premier chiffre (à gauche) de l'entier $7^{100}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3$"
+            },
+            {
+              "id": "b",
+              "text": "$8$"
+            },
+            {
+              "id": "c",
+              "text": "$5$"
+            },
+            {
+              "id": "d",
+              "text": "$7$"
+            },
+            {
+              "id": "e",
+              "text": "$1$"
+            },
+            {
+              "id": "f",
+              "text": "$4$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $\\log(7^{100})=84+0{,}510$ et compare $0{,}510$ avec $\\log3$ et $\\log4$.",
+          "correction": [
+            "On a : $\\log(7^{100})=100\\log7\\approx84{,}510$",
+            "Alors : $7^{100}=10^{84}\\times d$, avec $\\log d\\approx0{,}510$",
+            "Or $\\log3\\approx0{,}477$ et $\\log4=2\\log2\\approx0{,}602$, alors $\\log3<\\log d<\\log4$, alors $3<d<4$.",
+            "C'est-à-dire $3\\times10^{84}<7^{100}<4\\times10^{84}$.",
+            "Donc : $\\boxed{\\text{le premier chiffre est }3}$"
+          ],
+          "misconceptions": {
+            "b": "$84$ est la partie entière de $\\log(7^{100})$ : elle donne le nombre de chiffres, $85$, et non le premier chiffre.",
+            "c": "On a lu le premier chiffre de $0{,}510$ ; il faut chercher $c$ tel que $\\log c\\leq0{,}510<\\log(c+1)$.",
+            "d": "Le premier chiffre de $7^{n}$ change avec $n$ : $7^{2}=49$ commence par $4$.",
+            "e": "C'est le dernier chiffre de $7^{100}$, et non le premier.",
+            "f": "$\\log4=2\\log2\\approx0{,}602$ est plus grand que $0{,}510$."
+          },
+          "verify": "3*10**84 < 7**100 and 7**100 < 4*10**84",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lo4-3",
+      "number": 3,
+      "title": "Le logarithme et les suites",
+      "exercises": [
+        {
+          "id": "lo4-3-q1",
+          "capacites": [
+            "2bac.ln.c4"
+          ],
+          "difficulty": "easy",
+          "question": "Que vaut $\\displaystyle\\lim_{n\\to+\\infty}\\left(1-\\dfrac1n\\right)^{n}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac1e$"
+            },
+            {
+              "id": "b",
+              "text": "$1$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$e$"
+            },
+            {
+              "id": "e",
+              "text": "$-1$"
+            },
+            {
+              "id": "f",
+              "text": "$-e$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Étudie la limite de $n\\ln\\left(1-\\dfrac1n\\right)$ avec $t=-\\dfrac1n$.",
+          "correction": [
+            "Soit $n\\geq2$. On pose $u_n=\\left(1-\\dfrac1n\\right)^{n}$. On a : $\\ln(u_n)=n\\ln\\left(1-\\dfrac1n\\right)$",
+            "Avec $t_n=-\\dfrac1n\\to0$ : $\\ln(u_n)=-\\dfrac{\\ln(1+t_n)}{t_n}\\to-1$",
+            "Or la fonction réciproque de $\\ln$ est continue en $-1$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{n\\to+\\infty}\\left(1-\\dfrac1n\\right)^{n}=e^{-1}=\\dfrac1e}$"
+          ],
+          "misconceptions": {
+            "b": "$1-\\dfrac1n\\to1$, mais l'exposant tend vers $+\\infty$ : c'est une forme indéterminée.",
+            "c": "$0<1-\\dfrac1n<1$, mais ce nombre dépend de $n$ et tend vers $1$.",
+            "d": "Le signe est faux : $n\\ln\\left(1-\\dfrac1n\\right)\\to-1$, et non $1$.",
+            "e": "C'est la limite de $n\\ln\\left(1-\\dfrac1n\\right)$ ; il reste à revenir à la suite.",
+            "f": "$e^{-1}=\\dfrac1e$ est positif ; ce n'est pas $-e$."
+          },
+          "verify": "limit(x*log(1-1/x), x, oo) == -1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lo4-3-q2",
+          "capacites": [
+            "2bac.ln.c1",
+            "2bac.ln.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Pour tout $n\\in\\mathbb{N}^{*}$, on pose $S_n=\\displaystyle\\sum_{k=1}^{n}\\ln\\left(1+\\dfrac1k\\right)$. Quelle affirmation est vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$S_n=\\ln(n+1)$ et $S_n\\to+\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "$S_n$ converge, car $\\ln\\left(1+\\frac1k\\right)\\to0$"
+            },
+            {
+              "id": "c",
+              "text": "$S_n=\\ln n$ et $S_n\\to+\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "$S_n=\\ln\\left(1+\\frac1n\\right)$ et $S_n\\to0$"
+            },
+            {
+              "id": "e",
+              "text": "$S_n=\\ln\\left(n+1+\\frac12+\\dots+\\frac1n\\right)$ et $S_n\\to+\\infty$"
+            },
+            {
+              "id": "f",
+              "text": "$S_n=\\dfrac1{n+1}$ et $S_n\\to0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $\\ln\\left(1+\\dfrac1k\\right)=\\ln(k+1)-\\ln k$.",
+          "correction": [
+            "Soit $k\\in\\mathbb{N}^{*}$. On a : $\\ln\\left(1+\\dfrac1k\\right)=\\ln\\dfrac{k+1}k=\\ln(k+1)-\\ln k$",
+            "On additionne pour $k$ de $1$ à $n$ : $S_n=\\ln(n+1)-\\ln1=\\ln(n+1)$",
+            "Donc : $\\boxed{S_n=\\ln(n+1)\\text{ et }\\displaystyle\\lim_{n\\to+\\infty}S_n=+\\infty}$"
+          ],
+          "misconceptions": {
+            "b": "Le terme tend vers $0$, mais la somme peut tendre vers $+\\infty$ : c'est le cas ici.",
+            "c": "Pour $n=1$ : $S_1=\\ln2$, et non $\\ln1=0$.",
+            "d": "On a gardé seulement le dernier terme.",
+            "e": "$\\ln a+\\ln b$ est $\\ln(ab)$, et non $\\ln(a+b)$.",
+            "f": "$1+\\dfrac1k=\\dfrac{k+1}k$, et le produit est $n+1$, pas son inverse ; de plus, il faut le logarithme."
+          },
+          "verify": "simplify((1+1/k)-(k+1)/k) == 0 and limit(log(x+1), x, oo) == oo",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lo4-3-q3",
+          "capacites": [
+            "2bac.ln.c1",
+            "2bac.ln.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $(u_n)$ la suite définie par $u_0=1$ et $u_{n+1}=\\sqrt{e\\,u_n}$. On pose $v_n=\\ln(u_n)-1$. Quelle affirmation est vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(v_n)$ est géométrique de raison $\\dfrac12$, et $u_n\\to e$"
+            },
+            {
+              "id": "b",
+              "text": "$(v_n)$ est géométrique de raison $\\dfrac12$, et $u_n\\to1$"
+            },
+            {
+              "id": "c",
+              "text": "$(v_n)$ est arithmétique de raison $\\dfrac12$, et $u_n\\to+\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "$(v_n)$ est géométrique de raison $2$, et $u_n\\to0$"
+            },
+            {
+              "id": "e",
+              "text": "$(v_n)$ est géométrique de raison $\\dfrac12$, et $u_n\\to0$"
+            },
+            {
+              "id": "f",
+              "text": "$(v_n)$ est géométrique de raison $\\dfrac e2$, et $u_n\\to+\\infty$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $v_{n+1}$ avec $\\ln\\sqrt a=\\dfrac12\\ln a$.",
+          "correction": [
+            "On a $u_n>0$ pour tout $n$. Soit $n\\in\\mathbb{N}$. $v_{n+1}=\\ln\\sqrt{e\\,u_n}-1=\\dfrac12\\left(1+\\ln(u_n)\\right)-1$",
+            "Alors : $v_{n+1}=\\dfrac12\\left(\\ln(u_n)-1\\right)=\\dfrac12v_n$",
+            "$v_0=-1$, alors $v_n=-\\left(\\dfrac12\\right)^{n}\\to0$, alors $\\ln(u_n)\\to1$.",
+            "Or la fonction réciproque de $\\ln$ est continue en $1$.",
+            "Donc : $\\boxed{(v_n)\\text{ est géométrique de raison }\\dfrac12\\text{ et }\\displaystyle\\lim_{n\\to+\\infty}u_n=e}$"
+          ],
+          "misconceptions": {
+            "b": "$v_n\\to0$, alors $\\ln(u_n)\\to1$ et $u_n\\to e$.",
+            "c": "$\\ln(u_{n+1})=\\dfrac12+\\dfrac12\\ln(u_n)$ : $\\ln(u_n)$ est multiplié par $\\dfrac12$.",
+            "d": "La racine carrée divise le logarithme par $2$.",
+            "e": "C'est $v_n$ qui tend vers $0$, et non $u_n$.",
+            "f": "$\\ln(e\\,u_n)=1+\\ln(u_n)$ : le nombre $e$ ne multiplie pas le logarithme."
+          },
+          "verify": "simplify((1+x)/2-1-(x-1)/2) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lo4-3-q4",
+          "capacites": [
+            "2bac.ln.c4",
+            "2bac.ln.c5"
+          ],
+          "difficulty": "hard",
+          "question": "Pour tout $n\\in\\mathbb{N}^{*}$, on note $x_n$ la solution unique de l'équation $x+\\ln x=n$ dans $]0;+\\infty[$. On admet que $x_n\\to+\\infty$. Que vaut $\\displaystyle\\lim_{n\\to+\\infty}(x_n-n+\\ln n)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$0$"
+            },
+            {
+              "id": "b",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "$1$"
+            },
+            {
+              "id": "e",
+              "text": "$-1$"
+            },
+            {
+              "id": "f",
+              "text": "$e$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $x_n-n=-\\ln x_n$, puis étudie $\\dfrac n{x_n}$.",
+          "correction": [
+            "Soit $n\\in\\mathbb{N}^{*}$. On a : $x_n+\\ln x_n=n$, alors $x_n-n+\\ln n=\\ln n-\\ln x_n=\\ln\\dfrac n{x_n}$",
+            "Et $\\dfrac n{x_n}=\\dfrac{x_n+\\ln x_n}{x_n}=1+\\dfrac{\\ln x_n}{x_n}$",
+            "Or $x_n\\to+\\infty$ et $\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{\\ln x}x=0$, alors $\\dfrac n{x_n}\\to1$.",
+            "$\\ln$ est continue en $1$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{n\\to+\\infty}(x_n-n+\\ln n)=\\ln1=0}$"
+          ],
+          "misconceptions": {
+            "b": "$\\ln n\\to+\\infty$, mais $x_n-n=-\\ln x_n\\to-\\infty$ : c'est une forme indéterminée.",
+            "c": "$x_n-n\\to-\\infty$, mais $\\ln n\\to+\\infty$ : on ne peut pas conclure directement.",
+            "d": "$1$ est la limite de $\\dfrac{x_n}n$ ; ici on cherche $-\\ln\\dfrac{x_n}n$, qui tend vers $\\ln1=0$.",
+            "e": "$1$ est la limite de $\\dfrac n{x_n}$ ; il faut prendre son logarithme.",
+            "f": "La limite est $\\ln1$ ; le nombre $e$ n'intervient pas ici."
+          },
+          "verify": "limit(log(1+log(x)/x), x, oo) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "lo4-3-m1",
+          "capacites": [
+            "2bac.ln.c4",
+            "2bac.ln.c5"
+          ],
+          "title": "Méthode : étudier une suite à l'aide d'une fonction",
+          "statement": "Pour tout $n\\in\\mathbb{N}^{*}$, on pose $u_1=1$ et $u_n=\\sqrt[n]n$ si $n\\geq2$.\n1) Étudier les variations de $f:x\\mapsto\\dfrac{\\ln x}x$ sur $]0;+\\infty[$.\n2) Montrer que $(u_n)_{n\\geq3}$ est strictement décroissante, et calculer sa limite.\n3) Quel est le plus grand terme de la suite $(u_n)_{n\\geq1}$ ?",
+          "method": [
+            "Écrire $\\ln(u_n)=f(n)$.",
+            "Utiliser le sens de variation de $f$ sur $[e;+\\infty[$, car $3>e$.",
+            "Revenir à $u_n$ avec $\\ln$ strictement croissante.",
+            "Comparer à part les premiers termes."
+          ],
+          "correction": [
+            "1) Soit $x>0$. On a : $f'(x)=\\dfrac{1-\\ln x}{x^{2}}$. $f$ est strictement croissante sur $]0;e]$ et strictement décroissante sur $[e;+\\infty[$.",
+            "2) Soit $n\\geq3$. On a : $\\ln(u_n)=\\dfrac1n\\ln n=f(n)$",
+            "$e<3\\leq n<n+1$, alors $f(n+1)<f(n)$, alors $\\ln(u_{n+1})<\\ln(u_n)$, alors $u_{n+1}<u_n$.",
+            "$\\displaystyle\\lim_{n\\to+\\infty}\\dfrac{\\ln n}n=0$, alors $\\ln(u_n)\\to0$, et la fonction réciproque de $\\ln$ est continue en $0$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{n\\to+\\infty}\\sqrt[n]n=1}$",
+            "3) Pour $n\\geq3$ : $u_n\\leq u_3=\\sqrt[3]3$. Et $u_1=1$, $u_2=\\sqrt2$.",
+            "$(\\sqrt2)^{6}=8$ et $(\\sqrt[3]3)^{6}=9$, alors $\\sqrt2<\\sqrt[3]3$.",
+            "Donc : $\\boxed{\\text{le plus grand terme est }u_3=\\sqrt[3]3}$"
+          ],
+          "verify": "limit(log(x)/x, x, oo) == 0 and 2**3 < 3**2",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

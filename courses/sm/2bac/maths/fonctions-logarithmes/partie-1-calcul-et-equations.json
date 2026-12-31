@@ -1,0 +1,749 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-1-calcul-et-equations",
+  "filiere": "sm",
+  "niveau": "2bac",
+  "matiere": "maths",
+  "chapter": "fonctions-logarithmes",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 1,
+  "title": "Calcul avec ln, équations et inéquations",
+  "summary": "Après cette Partie, tu sais utiliser les propriétés algébriques de $\\ln$, déterminer un ensemble de définition, et résoudre des équations, des inéquations et des systèmes.",
+  "capacites": [
+    "2bac.ln.c1",
+    "2bac.ln.c2"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-31"
+  },
+  "paragraphs": [
+    {
+      "id": "lo1-1",
+      "number": 1,
+      "title": "Propriétés algébriques",
+      "exercises": [
+        {
+          "id": "lo1-1-q1",
+          "capacites": [
+            "2bac.ln.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Quelle est la valeur de $\\ln\\left(\\dfrac{\\sqrt e}{e^{3}}\\right)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\dfrac52$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac52$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac16$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac72$"
+            },
+            {
+              "id": "e",
+              "text": "$-1$"
+            },
+            {
+              "id": "f",
+              "text": "$-\\dfrac32$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $\\sqrt e=e^{\\frac12}$ et utilise $\\ln(e^{r})=r$.",
+          "correction": [
+            "On a : $\\ln\\left(\\dfrac{\\sqrt e}{e^{3}}\\right)=\\ln\\sqrt e-\\ln(e^{3})$",
+            "Or $\\ln\\sqrt e=\\dfrac12$ et $\\ln(e^{3})=3$.",
+            "Donc : $\\boxed{\\ln\\left(\\dfrac{\\sqrt e}{e^{3}}\\right)=\\dfrac12-3=-\\dfrac52}$"
+          ],
+          "misconceptions": {
+            "b": "Le signe est faux : $\\ln\\dfrac ab=\\ln a-\\ln b$, et ici $\\dfrac12<3$.",
+            "c": "On a divisé les logarithmes : $\\ln\\dfrac ab$ n'est pas $\\dfrac{\\ln a}{\\ln b}$.",
+            "d": "On a ajouté les logarithmes : c'est la valeur de $\\ln\\left(\\sqrt e\\times e^{3}\\right)$.",
+            "e": "On a pris $\\ln\\sqrt e=2$ ; or $\\sqrt e=e^{\\frac12}$, alors $\\ln\\sqrt e=\\dfrac12$.",
+            "f": "On a multiplié $\\dfrac12$ et $-3$ ; il faut les additionner."
+          },
+          "verify": "Rational(1,2)-3 == Rational(-5,2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lo1-1-q2",
+          "capacites": [
+            "2bac.ln.c1"
+          ],
+          "difficulty": "medium",
+          "question": "On pose $a=\\ln2$ et $b=\\ln5$. Exprimer $\\ln(0{,}016)$ en fonction de $a$ et $b$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$a-3b$"
+            },
+            {
+              "id": "b",
+              "text": "$a+3b$"
+            },
+            {
+              "id": "c",
+              "text": "$4a-3b$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac a{3b}$"
+            },
+            {
+              "id": "e",
+              "text": "$a-b^{3}$"
+            },
+            {
+              "id": "f",
+              "text": "$4a-2b$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $0{,}016$ comme une fraction et simplifie-la.",
+          "correction": [
+            "On a : $0{,}016=\\dfrac{16}{1000}=\\dfrac2{125}=\\dfrac2{5^{3}}$",
+            "Alors : $\\ln(0{,}016)=\\ln2-3\\ln5$",
+            "Donc : $\\boxed{\\ln(0{,}016)=a-3b}$"
+          ],
+          "misconceptions": {
+            "b": "$0{,}016=\\dfrac2{125}$ : le logarithme du dénominateur se retranche.",
+            "c": "$0{,}016=\\dfrac{16}{1000}$ et $1000=2^{3}\\times5^{3}$ : on a oublié de retrancher $3a$.",
+            "d": "$\\ln\\dfrac2{125}$ est une différence de logarithmes, ce n'est pas un quotient de logarithmes.",
+            "e": "$\\ln(5^{3})=3\\ln5$, et non $(\\ln5)^{3}$.",
+            "f": "$1000$ est $10^{3}$, et non $10^{2}$ ; de plus, $10=2\\times5$ apporte aussi des facteurs $2$."
+          },
+          "verify": "Rational(2,125) == Rational(16,1000)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lo1-1-q3",
+          "capacites": [
+            "2bac.ln.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Quel nombre est égal à $2\\ln(\\sqrt3-1)-\\ln2$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\ln(2+\\sqrt3)$"
+            },
+            {
+              "id": "b",
+              "text": "$\\ln(2+\\sqrt3)$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$\\ln(4-2\\sqrt3)$"
+            },
+            {
+              "id": "e",
+              "text": "$\\ln(\\sqrt3-1)$"
+            },
+            {
+              "id": "f",
+              "text": "$\\ln(2\\sqrt3-4)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Mets tout dans un seul logarithme, puis multiplie $2-\\sqrt3$ par $2+\\sqrt3$.",
+          "correction": [
+            "On a : $\\sqrt3-1>0$, alors $2\\ln(\\sqrt3-1)-\\ln2=\\ln\\dfrac{(\\sqrt3-1)^{2}}2$",
+            "Or $(\\sqrt3-1)^{2}=4-2\\sqrt3$, alors ce nombre est $\\ln(2-\\sqrt3)$.",
+            "Et $(2-\\sqrt3)(2+\\sqrt3)=1$, alors $2-\\sqrt3=\\dfrac1{2+\\sqrt3}$.",
+            "Donc : $\\boxed{2\\ln(\\sqrt3-1)-\\ln2=-\\ln(2+\\sqrt3)}$"
+          ],
+          "misconceptions": {
+            "b": "Le signe est faux : $0<\\sqrt3-1<1$, alors le nombre cherché est négatif.",
+            "c": "On a écrit $(\\sqrt3-1)^{2}=3-1=2$ ; on a oublié le double produit $-2\\sqrt3$.",
+            "d": "C'est $\\ln\\left((\\sqrt3-1)^{2}\\right)$ ; on a oublié de retrancher $\\ln2$.",
+            "e": "On a calculé $\\dfrac12\\ln\\left((\\sqrt3-1)^{2}\\right)$ ; or il faut $\\ln\\dfrac{(\\sqrt3-1)^{2}}2$ : le $2$ est à l'intérieur du logarithme.",
+            "f": "$2\\sqrt3-4<0$ : ce logarithme n'existe pas."
+          },
+          "verify": "simplify((sqrt(3)-1)**2/2*(2+sqrt(3))) == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lo1-1-q4",
+          "capacites": [
+            "2bac.ln.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Pour tout $n\\in\\mathbb{N}^{*}$, on pose $S_n=\\displaystyle\\sum_{k=1}^{n}\\ln\\left(1-\\dfrac1{(k+1)^{2}}\\right)$. Que vaut $\\displaystyle\\lim_{n\\to+\\infty}S_n$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\ln2$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "$\\ln2$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "f",
+              "text": "$\\ln\\dfrac34$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $1-\\dfrac1{(k+1)^{2}}=\\dfrac{k(k+2)}{(k+1)^{2}}$ et cherche une différence de termes qui se suivent.",
+          "correction": [
+            "Soit $k\\in\\mathbb{N}^{*}$. On a : $1-\\dfrac1{(k+1)^{2}}=\\dfrac{(k+1)^{2}-1}{(k+1)^{2}}=\\dfrac{k(k+2)}{(k+1)^{2}}$",
+            "On pose $v_k=\\ln\\dfrac{k+1}k$. Alors $\\ln\\left(1-\\dfrac1{(k+1)^{2}}\\right)=\\ln\\dfrac{k+2}{k+1}-\\ln\\dfrac{k+1}k=v_{k+1}-v_k$",
+            "On additionne pour $k$ de $1$ à $n$ : $S_n=v_{n+1}-v_1=\\ln\\dfrac{n+2}{n+1}-\\ln2$",
+            "Or $\\displaystyle\\lim_{n\\to+\\infty}\\dfrac{n+2}{n+1}=1$, et $\\ln$ est continue en $1$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{n\\to+\\infty}S_n=-\\ln2}$"
+          ],
+          "misconceptions": {
+            "b": "Chaque terme tend vers $0$, mais le nombre de termes augmente : on ne peut pas conclure ainsi pour la somme.",
+            "c": "$(S_n)$ est décroissante car chaque terme est négatif, mais elle est minorée : les termes se simplifient et $S_n=\\ln\\dfrac{n+2}{2(n+1)}$.",
+            "d": "Tous les termes sont négatifs, alors la limite ne peut pas être positive.",
+            "e": "C'est la limite du produit $\\left(1-\\frac1{2^{2}}\\right)\\cdots\\left(1-\\frac1{(n+1)^{2}}\\right)$ ; il reste à prendre le logarithme.",
+            "f": "C'est seulement le premier terme $S_1$ ; les autres termes ne sont pas nuls."
+          },
+          "verify": "simplify((1-1/(k+1)**2)-((k+2)/(k+1))/((k+1)/k)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lo1-2",
+      "number": 2,
+      "title": "Ensemble de définition",
+      "exercises": [
+        {
+          "id": "lo1-2-q1",
+          "capacites": [
+            "2bac.ln.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Quel est l'ensemble de définition de $f:x\\mapsto\\ln(5-x)+\\ln(x+2)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$]-2;5[$"
+            },
+            {
+              "id": "b",
+              "text": "$[-2;5]$"
+            },
+            {
+              "id": "c",
+              "text": "$]-\\infty;5[$"
+            },
+            {
+              "id": "d",
+              "text": "$]-2;+\\infty[$"
+            },
+            {
+              "id": "e",
+              "text": "$]-\\infty;-2[\\,\\cup\\,]5;+\\infty[$"
+            },
+            {
+              "id": "f",
+              "text": "$]0;5[$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Les deux nombres dans les logarithmes doivent être strictement positifs.",
+          "correction": [
+            "On a : $D_f=\\{x\\in\\mathbb{R}\\ /\\ 5-x>0\\text{ et }x+2>0\\}$",
+            "$5-x>0\\iff x<5$ et $x+2>0\\iff x>-2$",
+            "Donc : $\\boxed{D_f=\\,]-2;5[}$"
+          ],
+          "misconceptions": {
+            "b": "En $-2$ et en $5$, un des logarithmes serait $\\ln0$, qui n'existe pas.",
+            "c": "On a oublié la condition $x+2>0$.",
+            "d": "On a oublié la condition $5-x>0$.",
+            "e": "C'est l'ensemble où $(5-x)(x+2)<0$ : le signe est inversé.",
+            "f": "On demande que $5-x$ et $x+2$ soient strictement positifs ; $x$ peut être négatif."
+          },
+          "verify": "solve([5-x>0, x+2>0], x).as_set() == Interval.open(-2,5)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lo1-2-q2",
+          "capacites": [
+            "2bac.ln.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Quel est l'ensemble de définition de $f:x\\mapsto\\sqrt{\\ln(x-1)}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$[2;+\\infty[$"
+            },
+            {
+              "id": "b",
+              "text": "$]1;+\\infty[$"
+            },
+            {
+              "id": "c",
+              "text": "$]2;+\\infty[$"
+            },
+            {
+              "id": "d",
+              "text": "$[1;+\\infty[$"
+            },
+            {
+              "id": "e",
+              "text": "$[e+1;+\\infty[$"
+            },
+            {
+              "id": "f",
+              "text": "$[0;+\\infty[$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Deux conditions : le logarithme existe, puis il est positif ou nul.",
+          "correction": [
+            "On a : $D_f=\\{x\\in\\mathbb{R}\\ /\\ x-1>0\\text{ et }\\ln(x-1)\\geq0\\}$",
+            "Or, pour $x>1$ : $\\ln(x-1)\\geq0\\iff x-1\\geq1\\iff x\\geq2$",
+            "Donc : $\\boxed{D_f=[2;+\\infty[}$"
+          ],
+          "misconceptions": {
+            "b": "C'est la condition pour que $\\ln(x-1)$ existe ; il faut aussi $\\ln(x-1)\\geq0$.",
+            "c": "$2$ convient : $\\ln(2-1)=0$ et $\\sqrt0=0$.",
+            "d": "En $1$, on aurait $\\ln0$, qui n'existe pas ; et on a oublié la racine.",
+            "e": "$\\ln(x-1)\\geq0$ équivaut à $x-1\\geq1$, et non à $x-1\\geq e$.",
+            "f": "On a appliqué la condition de la racine à $x$, et non à $\\ln(x-1)$."
+          },
+          "verify": "log(2-1) == 0 and log(Rational(3,2)-1) < 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lo1-2-q3",
+          "capacites": [
+            "2bac.ln.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Quel est l'ensemble de définition de $f:x\\mapsto\\ln(\\ln|x|)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$]-\\infty;-1[\\,\\cup\\,]1;+\\infty[$"
+            },
+            {
+              "id": "b",
+              "text": "$]1;+\\infty[$"
+            },
+            {
+              "id": "c",
+              "text": "$\\mathbb{R}^{*}$"
+            },
+            {
+              "id": "d",
+              "text": "$]-1;0[\\,\\cup\\,]0;1[$"
+            },
+            {
+              "id": "e",
+              "text": "$]-\\infty;-e[\\,\\cup\\,]e;+\\infty[$"
+            },
+            {
+              "id": "f",
+              "text": "$]-\\infty;-1]\\,\\cup\\,[1;+\\infty[$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Il faut $\\ln|x|>0$ : compare $|x|$ avec $1$.",
+          "correction": [
+            "On a : $D_f=\\{x\\in\\mathbb{R}\\ /\\ x\\neq0\\text{ et }\\ln|x|>0\\}$",
+            "Or, pour $x\\neq0$ : $\\ln|x|>0\\iff|x|>1\\iff x<-1\\text{ ou }x>1$",
+            "Donc : $\\boxed{D_f=\\,]-\\infty;-1[\\,\\cup\\,]1;+\\infty[}$"
+          ],
+          "misconceptions": {
+            "b": "On a oublié la valeur absolue : pour $x<-1$, on a $|x|>1$ et $\\ln|x|>0$.",
+            "c": "C'est l'ensemble de définition de $\\ln|x|$ ; il faut aussi $\\ln|x|>0$.",
+            "d": "Sur cet ensemble $\\ln|x|<0$ : c'est la condition contraire.",
+            "e": "$\\ln|x|>0$ équivaut à $|x|>1$, et non à $|x|>e$.",
+            "f": "En $1$ et $-1$, on a $\\ln|x|=0$, et $\\ln0$ n'existe pas."
+          },
+          "verify": "log(Abs(-2)) > 0 and log(Rational(1,2)) < 0 and log(1) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lo1-2-q4",
+          "capacites": [
+            "2bac.ln.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Pour quelles valeurs du réel $m$ la fonction $x\\mapsto\\ln(x^{2}-2mx+m+2)$ est-elle définie sur $\\mathbb{R}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m\\in\\,]-1;2[$"
+            },
+            {
+              "id": "b",
+              "text": "$m\\in[-1;2]$"
+            },
+            {
+              "id": "c",
+              "text": "$m\\in\\,]-\\infty;-1[\\,\\cup\\,]2;+\\infty[$"
+            },
+            {
+              "id": "d",
+              "text": "$m\\in\\,]-2;+\\infty[$"
+            },
+            {
+              "id": "e",
+              "text": "$m\\in\\,]-2;1[$"
+            },
+            {
+              "id": "f",
+              "text": "aucune valeur de $m$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le trinôme doit être strictement positif pour tout réel $x$ : étudie son discriminant.",
+          "correction": [
+            "$f$ est définie sur $\\mathbb{R}$ si et seulement si : $(\\forall x\\in\\mathbb{R}) : x^{2}-2mx+m+2>0$",
+            "Le coefficient de $x^{2}$ est positif, alors cela équivaut à $\\Delta<0$.",
+            "On a : $\\Delta=4m^{2}-4(m+2)=4(m^{2}-m-2)=4(m+1)(m-2)$",
+            "Et $(m+1)(m-2)<0\\iff-1<m<2$",
+            "Donc : $\\boxed{m\\in\\,]-1;2[}$"
+          ],
+          "misconceptions": {
+            "b": "Si $m=2$, le trinôme est $(x-2)^{2}$ : il s'annule en $2$ et $\\ln0$ n'existe pas.",
+            "c": "Dans ce cas le discriminant est strictement positif : le trinôme a deux racines.",
+            "d": "On a demandé seulement $m+2>0$, c'est-à-dire la condition en $x=0$ ; il faut la condition pour tout $x$.",
+            "e": "Le discriminant réduit est $m^{2}-(m+2)=m^{2}-m-2$, et non $m^{2}+m-2$.",
+            "f": "Pour $m=0$, on a $x^{2}+2>0$ pour tout réel $x$ : cette valeur convient."
+          },
+          "verify": "expand((x+1)*(x-2)) == x**2-x-2 and discriminant(y**2-2*x*y+x+2, y).expand() == expand(4*(x+1)*(x-2))",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lo1-3",
+      "number": 3,
+      "title": "Équations, inéquations et systèmes",
+      "exercises": [
+        {
+          "id": "lo1-3-q1",
+          "capacites": [
+            "2bac.ln.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Quel est l'ensemble des solutions dans $\\mathbb{R}$ de l'équation $\\ln(x+6)=2\\ln x$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\{3\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\{-2;3\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\{6\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\{-3;2\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\{-2\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\varnothing$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $2\\ln x=\\ln(x^{2})$ pour $x>0$, et garde seulement les solutions de $D$.",
+          "correction": [
+            "On a : $D=\\{x\\in\\mathbb{R}\\ /\\ x+6>0\\text{ et }x>0\\}=\\,]0;+\\infty[$",
+            "Soit $x\\in D$. On a : $\\ln(x+6)=2\\ln x\\iff x+6=x^{2}\\iff(x-3)(x+2)=0$",
+            "Or $3\\in D$ et $-2\\notin D$.",
+            "Donc : $\\boxed{S=\\{3\\}}$"
+          ],
+          "misconceptions": {
+            "b": "$-2$ est solution de $x^{2}=x+6$, mais $\\ln(-2)$ n'existe pas.",
+            "c": "On a écrit $x+6=2x$ ; or $2\\ln x=\\ln(x^{2})$, et non $\\ln(2x)$.",
+            "d": "Erreur de signe dans la factorisation : $x^{2}-x-6=(x-3)(x+2)$.",
+            "e": "On a gardé la mauvaise racine : il faut $x>0$.",
+            "f": "$3$ convient : $\\ln9=2\\ln3$."
+          },
+          "verify": "log(3+6)-2*log(3) == 0 or simplify(expand_log(log(9)-2*log(3), force=True)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lo1-3-q2",
+          "capacites": [
+            "2bac.ln.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Quel est l'ensemble des solutions dans $\\mathbb{R}$ de l'inéquation $2\\ln x\\leq\\ln(3x+4)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$]0;4]$"
+            },
+            {
+              "id": "b",
+              "text": "$[-1;4]$"
+            },
+            {
+              "id": "c",
+              "text": "$[4;+\\infty[$"
+            },
+            {
+              "id": "d",
+              "text": "$]0;4[$"
+            },
+            {
+              "id": "e",
+              "text": "$\\left]-\\dfrac43;4\\right]$"
+            },
+            {
+              "id": "f",
+              "text": "$]0;+\\infty[$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche $D$, puis compare $x^{2}$ et $3x+4$.",
+          "correction": [
+            "On a : $D=\\{x\\in\\mathbb{R}\\ /\\ x>0\\text{ et }3x+4>0\\}=\\,]0;+\\infty[$",
+            "Soit $x\\in D$. On a : $2\\ln x\\leq\\ln(3x+4)\\iff x^{2}\\leq3x+4\\iff(x+1)(x-4)\\leq0$",
+            "Or $x+1>0$, alors cela équivaut à $x\\leq4$.",
+            "Donc : $\\boxed{S=\\,]0;4]}$"
+          ],
+          "misconceptions": {
+            "b": "C'est l'ensemble des solutions de $x^{2}\\leq3x+4$ ; on a oublié la condition $x>0$.",
+            "c": "Le sens est inversé : $x^{2}-3x-4\\leq0$ entre les racines.",
+            "d": "$4$ convient : $2\\ln4=\\ln16=\\ln(3\\times4+4)$.",
+            "e": "Cet intervalle contient des nombres négatifs ; or $\\ln x$ n'existe que pour $x>0$.",
+            "f": "C'est l'ensemble de définition ; par exemple $x=5$ ne convient pas, car $25>19$."
+          },
+          "verify": "expand((x+1)*(x-4)) == x**2-3*x-4",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lo1-3-q3",
+          "capacites": [
+            "2bac.ln.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Quel couple $(x;y)$ est la solution du système : $2\\ln x-\\ln y=5$ et $\\ln x+3\\ln y=-1$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(e^{2};e^{-1})$"
+            },
+            {
+              "id": "b",
+              "text": "$(2;-1)$"
+            },
+            {
+              "id": "c",
+              "text": "$(e^{-1};e^{2})$"
+            },
+            {
+              "id": "d",
+              "text": "$(e^{2};e)$"
+            },
+            {
+              "id": "e",
+              "text": "$(e^{2};-e)$"
+            },
+            {
+              "id": "f",
+              "text": "$\\left(2e;\\dfrac1e\\right)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $a=\\ln x$ et $b=\\ln y$ : c'est un système linéaire.",
+          "correction": [
+            "On cherche $x>0$ et $y>0$. On pose $a=\\ln x$ et $b=\\ln y$ : $2a-b=5$ et $a+3b=-1$",
+            "$b=2a-5$, alors $a+6a-15=-1$, c'est-à-dire $7a=14$, alors $a=2$ et $b=-1$.",
+            "Alors $\\ln x=2$ et $\\ln y=-1$.",
+            "Donc : $\\boxed{(x;y)=(e^{2};e^{-1})}$"
+          ],
+          "misconceptions": {
+            "b": "Ce sont les valeurs de $\\ln x$ et de $\\ln y$ ; il reste à trouver $x$ et $y$.",
+            "c": "$x$ et $y$ sont échangés : ici $2\\ln x-\\ln y=-4$.",
+            "d": "La deuxième équation donne $3\\ln y=-3$, alors $\\ln y=-1$, et non $1$.",
+            "e": "$e^{-1}$ est l'inverse de $e$, ce n'est pas $-e$ ; de plus, il faut $y>0$.",
+            "f": "$\\ln x=2$ donne $x=e^{2}$, et non $2e$."
+          },
+          "verify": "solve([2*x-y-5, x+3*y+1], [x, y]) == {x: 2, y: -1}",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lo1-3-q4",
+          "capacites": [
+            "2bac.ln.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Pour quelles valeurs du réel $m$ l'équation $(\\ln x)^{2}-2m\\ln x+1=0$ a-t-elle deux solutions distinctes strictement supérieures à $1$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m>1$"
+            },
+            {
+              "id": "b",
+              "text": "$m\\geq1$"
+            },
+            {
+              "id": "c",
+              "text": "$m<-1$ ou $m>1$"
+            },
+            {
+              "id": "d",
+              "text": "$m>0$"
+            },
+            {
+              "id": "e",
+              "text": "$m<-1$"
+            },
+            {
+              "id": "f",
+              "text": "$-1<m<1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $t=\\ln x$ : on veut deux racines distinctes strictement positives.",
+          "correction": [
+            "On pose $t=\\ln x$. On a : $x>1\\iff t>0$, et à chaque $t$ correspond un seul $x$.",
+            "On cherche $m$ tel que $t^{2}-2mt+1=0$ ait deux racines distinctes strictement positives.",
+            "On a : $\\Delta=4(m^{2}-1)$, alors $\\Delta>0\\iff m<-1\\text{ ou }m>1$",
+            "Le produit des racines est $1>0$ : elles ont le même signe, celui de leur somme $2m$.",
+            "Il faut $m>0$, avec $m<-1$ ou $m>1$.",
+            "Donc : $\\boxed{m>1}$"
+          ],
+          "misconceptions": {
+            "b": "Pour $m=1$, on a $(\\ln x-1)^{2}=0$ : une seule solution, $e$.",
+            "c": "C'est la condition $\\Delta>0$ seulement ; pour $m<-1$, les solutions sont dans $]0;1[$.",
+            "d": "Pour $0<m<1$, le discriminant est négatif : il n'y a pas de solution.",
+            "e": "Dans ce cas $\\ln x$ prend deux valeurs négatives : les deux solutions sont inférieures à $1$.",
+            "f": "Dans ce cas $\\Delta<0$ : l'équation n'a pas de solution."
+          },
+          "verify": "discriminant(y**2-2*x*y+1, y).expand() == 4*x**2-4",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "lo1-3-m1",
+          "capacites": [
+            "2bac.ln.c2"
+          ],
+          "title": "Méthode : inéquation du troisième degré en ln x",
+          "statement": "Résoudre dans $\\mathbb{R}$ l'inéquation : $(\\ln x)^{3}-4\\ln x\\leq0$.",
+          "method": [
+            "Déterminer l'ensemble de définition.",
+            "Poser $t=\\ln x$ et factoriser.",
+            "Étudier le signe avec un tableau.",
+            "Revenir à $x$ avec les équivalences sur $\\ln$."
+          ],
+          "correction": [
+            "On a : $D=\\,]0;+\\infty[$. Soit $x\\in D$. On pose $t=\\ln x$.",
+            "$t^{3}-4t=t(t-2)(t+2)$, de racines $-2$, $0$ et $2$.",
+            "Avec le tableau de signe : $t^{3}-4t\\leq0\\iff t\\leq-2\\text{ ou }0\\leq t\\leq2$",
+            "$\\ln x\\leq-2\\iff0<x\\leq e^{-2}$ et $0\\leq\\ln x\\leq2\\iff1\\leq x\\leq e^{2}$",
+            "Donc : $\\boxed{S=\\,]0;e^{-2}]\\cup[1;e^{2}]}$"
+          ],
+          "verify": "factor(x**3-4*x) == x*(x-2)*(x+2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lo1-3-m2",
+          "capacites": [
+            "2bac.ln.c2"
+          ],
+          "title": "Méthode : système avec une somme de logarithmes",
+          "statement": "Résoudre dans $\\mathbb{R}^{2}$ le système : $x^{2}+y^{2}=17$ et $\\ln x+\\ln y=2\\ln2$.",
+          "method": [
+            "Écrire les conditions : $x>0$ et $y>0$.",
+            "Transformer la deuxième équation en une condition sur $xy$.",
+            "Calculer $(x+y)^{2}$ pour trouver $x+y$.",
+            "Utiliser somme et produit : $x$ et $y$ sont les racines de $t^{2}-st+p=0$."
+          ],
+          "correction": [
+            "On a : $D=\\,]0;+\\infty[\\,\\times\\,]0;+\\infty[$. Soit $(x;y)\\in D$.",
+            "$\\ln x+\\ln y=2\\ln2\\iff\\ln(xy)=\\ln4\\iff xy=4$",
+            "Avec $xy=4$ : $x^{2}+y^{2}=17\\iff(x+y)^{2}=17+2\\times4=25\\iff x+y=5$ $\\quad\\{x+y>0\\}$",
+            "$(x;y)$ est solution si et seulement si $x$ et $y$ sont les deux racines de $t^{2}-5t+4=0$, c'est-à-dire $1$ et $4$.",
+            "Ces deux nombres sont strictement positifs.",
+            "Donc : $\\boxed{S=\\{(1;4);(4;1)\\}}$"
+          ],
+          "verify": "1+16 == 17 and expand((x-1)*(x-4)) == x**2-5*x+4",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

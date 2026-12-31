@@ -99,6 +99,54 @@
           "file": "derivation-primitives/partie-4-primitives.json"
         }
       ]
+    },
+    {
+      "id": "fonctions-logarithmes",
+      "number": 4,
+      "mode": "entrainement",
+      "semestre": "s1",
+      "title": {
+        "fr": "Fonctions logarithmes",
+        "en": "Logarithm functions"
+      },
+      "lessons": [
+        {
+          "id": "partie-1-calcul-et-equations",
+          "number": 1,
+          "title": {
+            "fr": "Calcul avec ln, équations et inéquations",
+            "en": "Calculating with ln, equations and inequalities"
+          },
+          "file": "fonctions-logarithmes/partie-1-calcul-et-equations.json"
+        },
+        {
+          "id": "partie-2-limites-et-continuite",
+          "number": 2,
+          "title": {
+            "fr": "Limites, continuité et branches infinies",
+            "en": "Limits, continuity and infinite branches"
+          },
+          "file": "fonctions-logarithmes/partie-2-limites-et-continuite.json"
+        },
+        {
+          "id": "partie-3-etude-et-primitives",
+          "number": 3,
+          "title": {
+            "fr": "Dérivées, étude de fonctions et primitives",
+            "en": "Derivatives, study of functions and antiderivatives"
+          },
+          "file": "fonctions-logarithmes/partie-3-etude-et-primitives.json"
+        },
+        {
+          "id": "partie-4-base-a-et-suites",
+          "number": 4,
+          "title": {
+            "fr": "Logarithme de base a, logarithme décimal et suites",
+            "en": "Logarithm to base a, decimal logarithm and sequences"
+          },
+          "file": "fonctions-logarithmes/partie-4-base-a-et-suites.json"
+        }
+      ]
     }
   ]
 }

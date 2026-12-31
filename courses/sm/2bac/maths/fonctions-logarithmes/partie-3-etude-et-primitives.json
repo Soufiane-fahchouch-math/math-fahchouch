@@ -1,0 +1,750 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-3-etude-et-primitives",
+  "filiere": "sm",
+  "niveau": "2bac",
+  "matiere": "maths",
+  "chapter": "fonctions-logarithmes",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 3,
+  "title": "Dérivées, étude de fonctions et primitives",
+  "summary": "Après cette Partie, tu sais dériver une fonction qui contient $\\ln$, étudier ses variations et sa courbe, discuter une équation, et déterminer des primitives de la forme $\\dfrac{u'}u$.",
+  "capacites": [
+    "2bac.ln.c1",
+    "2bac.ln.c2",
+    "2bac.ln.c5"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-31"
+  },
+  "paragraphs": [
+    {
+      "id": "lo3-1",
+      "number": 1,
+      "title": "Dérivées et dérivée logarithmique",
+      "exercises": [
+        {
+          "id": "lo3-1-q1",
+          "capacites": [
+            "2bac.ln.c5"
+          ],
+          "difficulty": "easy",
+          "question": "Quelle est la dérivée de $f:x\\mapsto x^{2}\\ln x$ sur $]0;+\\infty[$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x(2\\ln x+1)$"
+            },
+            {
+              "id": "b",
+              "text": "$2$"
+            },
+            {
+              "id": "c",
+              "text": "$2x\\ln x$"
+            },
+            {
+              "id": "d",
+              "text": "$2x\\ln x+\\dfrac1x$"
+            },
+            {
+              "id": "e",
+              "text": "$2x+\\dfrac1x$"
+            },
+            {
+              "id": "f",
+              "text": "$x(2\\ln x-1)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Utilise $(uv)'=u'v+uv'$.",
+          "correction": [
+            "Soit $x>0$. On a : $f'(x)=2x\\ln x+x^{2}\\times\\dfrac1x=2x\\ln x+x$",
+            "Donc : $\\boxed{f'(x)=x(2\\ln x+1)}$"
+          ],
+          "misconceptions": {
+            "b": "On a multiplié les deux dérivées : $2x\\times\\dfrac1x$. Or $(uv)'=u'v+uv'$.",
+            "c": "On a oublié le terme $x^{2}\\times\\dfrac1x=x$.",
+            "d": "Le deuxième terme est $x^{2}\\times\\dfrac1x$, et non $\\dfrac1x$.",
+            "e": "C'est la dérivée de la somme $x^{2}+\\ln x$, et non du produit.",
+            "f": "Le signe est faux : dans $(uv)'$, on additionne."
+          },
+          "verify": "simplify(diff(x**2*log(x), x)-x*(2*log(x)+1)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lo3-1-q2",
+          "capacites": [
+            "2bac.ln.c5"
+          ],
+          "difficulty": "medium",
+          "question": "Quelle est la dérivée de $f:x\\mapsto\\ln\\left(\\dfrac{x^{2}+1}{\\sqrt x}\\right)$ sur $]0;+\\infty[$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{3x^{2}-1}{2x(x^{2}+1)}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{\\sqrt x}{x^{2}+1}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{x^{2}-1}{x(x^{2}+1)}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{5x^{2}+1}{2x(x^{2}+1)}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{2x}{x^{2}+1}$"
+            },
+            {
+              "id": "f",
+              "text": "$4x\\sqrt x$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris d'abord $f(x)=\\ln(x^{2}+1)-\\dfrac12\\ln x$.",
+          "correction": [
+            "Soit $x>0$. On a : $f(x)=\\ln(x^{2}+1)-\\dfrac12\\ln x$",
+            "Alors : $f'(x)=\\dfrac{2x}{x^{2}+1}-\\dfrac1{2x}=\\dfrac{4x^{2}-(x^{2}+1)}{2x(x^{2}+1)}$",
+            "Donc : $\\boxed{f'(x)=\\dfrac{3x^{2}-1}{2x(x^{2}+1)}}$"
+          ],
+          "misconceptions": {
+            "b": "$(\\ln u)'=\\dfrac{u'}u$, et non $\\dfrac1u$.",
+            "c": "On a pris $(\\ln\\sqrt x)'=\\dfrac1x$ ; or $\\ln\\sqrt x=\\dfrac12\\ln x$.",
+            "d": "On a ajouté les deux dérivées ; le logarithme du dénominateur se retranche.",
+            "e": "On a oublié le terme $-\\dfrac12\\ln x$.",
+            "f": "On a divisé les dérivées de $x^{2}+1$ et de $\\sqrt x$ : ce n'est pas la dérivée d'un logarithme."
+          },
+          "verify": "simplify(diff(log(x**2+1)-log(x)/2, x)-(3*x**2-1)/(2*x*(x**2+1))) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lo3-1-q3",
+          "capacites": [
+            "2bac.ln.c5"
+          ],
+          "difficulty": "medium",
+          "question": "Quelle est la dérivée de $f:x\\mapsto\\ln|\\cos(2x)|$ sur $\\left]\\dfrac\\pi4;\\dfrac{3\\pi}4\\right[$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-2\\tan(2x)$"
+            },
+            {
+              "id": "b",
+              "text": "$2\\tan(2x)$"
+            },
+            {
+              "id": "c",
+              "text": "$-\\tan(2x)$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac1{\\cos(2x)}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{-2}{\\tan(2x)}$"
+            },
+            {
+              "id": "f",
+              "text": "$-2\\sin(2x)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Utilise $(\\ln|u|)'=\\dfrac{u'}u$ avec $u(x)=\\cos(2x)$.",
+          "correction": [
+            "On pose $u(x)=\\cos(2x)$. $u$ est dérivable et ne s'annule pas sur l'intervalle, et $u'(x)=-2\\sin(2x)$.",
+            "On a : $f'(x)=\\dfrac{u'(x)}{u(x)}=\\dfrac{-2\\sin(2x)}{\\cos(2x)}$",
+            "Donc : $\\boxed{f'(x)=-2\\tan(2x)}$"
+          ],
+          "misconceptions": {
+            "b": "Sur cet intervalle $\\cos(2x)<0$, mais $(\\ln|u|)'=\\dfrac{u'}u$ dans les deux cas : on ne change pas le signe.",
+            "c": "On a oublié la dérivée de $2x$ : $(\\cos(2x))'=-2\\sin(2x)$.",
+            "d": "C'est $\\dfrac1u$ ; il faut $\\dfrac{u'}u$.",
+            "e": "Le quotient est inversé : $\\dfrac{\\sin(2x)}{\\cos(2x)}=\\tan(2x)$.",
+            "f": "C'est $u'$ ; il reste à diviser par $u=\\cos(2x)$."
+          },
+          "verify": "simplify(diff(log(-cos(2*x)), x)+2*tan(2*x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lo3-1-q4",
+          "capacites": [
+            "2bac.ln.c5"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f(x)=(x+1)(x+2)(x+3)(x+4)$. En utilisant la dérivée logarithmique sur $]-1;+\\infty[$, calculer $f'(0)$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$50$"
+            },
+            {
+              "id": "b",
+              "text": "$24$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{25}{12}$"
+            },
+            {
+              "id": "d",
+              "text": "$1$"
+            },
+            {
+              "id": "e",
+              "text": "$10$"
+            },
+            {
+              "id": "f",
+              "text": "$96$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $\\dfrac{f'(x)}{f(x)}$ à partir de $\\ln(f(x))$.",
+          "correction": [
+            "Soit $x>-1$. On a : $f(x)>0$ et $\\ln(f(x))=\\ln(x+1)+\\ln(x+2)+\\ln(x+3)+\\ln(x+4)$",
+            "On dérive : $\\dfrac{f'(x)}{f(x)}=\\dfrac1{x+1}+\\dfrac1{x+2}+\\dfrac1{x+3}+\\dfrac1{x+4}$",
+            "En $0$ : $\\dfrac{f'(0)}{f(0)}=1+\\dfrac12+\\dfrac13+\\dfrac14=\\dfrac{25}{12}$, et $f(0)=24$.",
+            "Donc : $\\boxed{f'(0)=24\\times\\dfrac{25}{12}=50}$"
+          ],
+          "misconceptions": {
+            "b": "C'est $f(0)$ ; on a oublié de multiplier par $\\dfrac{f'(0)}{f(0)}=\\dfrac{25}{12}$.",
+            "c": "C'est $\\dfrac{f'(0)}{f(0)}$ ; il reste à multiplier par $f(0)=24$.",
+            "d": "On a multiplié les dérivées des quatre facteurs ; la dérivée d'un produit n'est pas le produit des dérivées.",
+            "e": "On a ajouté $1+2+3+4$ ; il faut ajouter les inverses, puis multiplier par $24$.",
+            "f": "On a calculé $4\\times24$ : les quatre termes $\\dfrac1{x+k}$ ne valent pas tous $1$ en $0$."
+          },
+          "verify": "diff((x+1)*(x+2)*(x+3)*(x+4), x).subs(x,0) == 50",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lo3-2",
+      "number": 2,
+      "title": "Variations, inégalités et discussion",
+      "exercises": [
+        {
+          "id": "lo3-2-q1",
+          "capacites": [
+            "2bac.ln.c5"
+          ],
+          "difficulty": "easy",
+          "question": "Quel est le minimum de $f:x\\mapsto x-3\\ln x$ sur $]0;+\\infty[$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3-3\\ln3$"
+            },
+            {
+              "id": "b",
+              "text": "$3$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$1$"
+            },
+            {
+              "id": "e",
+              "text": "$3-\\ln3$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac13+3\\ln3$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Étudie le signe de $f'(x)=1-\\dfrac3x$.",
+          "correction": [
+            "Soit $x>0$. On a : $f'(x)=1-\\dfrac3x=\\dfrac{x-3}x$",
+            "$f$ est décroissante sur $]0;3]$ et croissante sur $[3;+\\infty[$.",
+            "Donc : $\\boxed{\\text{le minimum est }f(3)=3-3\\ln3}$"
+          ],
+          "misconceptions": {
+            "b": "C'est la valeur de $x$ où le minimum est atteint ; le minimum est $f(3)$.",
+            "c": "$f'(3)=0$, mais on demande $f(3)$.",
+            "d": "C'est $f(1)$ ; or $f'(1)=-2\\neq0$ et $f(3)<1$.",
+            "e": "On a oublié le coefficient $3$ de $\\ln x$.",
+            "f": "C'est $f\\left(\\dfrac13\\right)$ ; $f'$ s'annule en $3$, et non en $\\dfrac13$."
+          },
+          "verify": "solve(diff(x-3*log(x), x), x) == [3]",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lo3-2-q2",
+          "capacites": [
+            "2bac.ln.c5"
+          ],
+          "difficulty": "medium",
+          "question": "Quel est le point d'inflexion de la courbe de $f:x\\mapsto(\\ln x)^{2}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(e;1)$"
+            },
+            {
+              "id": "b",
+              "text": "$(1;0)$"
+            },
+            {
+              "id": "c",
+              "text": "$\\left(\\dfrac1e;1\\right)$"
+            },
+            {
+              "id": "d",
+              "text": "$(e;e)$"
+            },
+            {
+              "id": "e",
+              "text": "$(e^{2};4)$"
+            },
+            {
+              "id": "f",
+              "text": "La courbe n'a pas de point d'inflexion."
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $f''(x)$ et étudie son signe.",
+          "correction": [
+            "Soit $x>0$. On a : $f'(x)=\\dfrac{2\\ln x}x$",
+            "$f''(x)=\\dfrac{\\frac2x\\times x-2\\ln x}{x^{2}}=\\dfrac{2(1-\\ln x)}{x^{2}}$",
+            "$f''$ s'annule en $e$ en changeant de signe, et $f(e)=1$.",
+            "Donc : $\\boxed{\\text{le point d'inflexion est }(e;1)}$"
+          ],
+          "misconceptions": {
+            "b": "C'est le point où $f'$ s'annule : un minimum, et non un point d'inflexion.",
+            "c": "$f''(x)=\\dfrac{2(1-\\ln x)}{x^{2}}$ s'annule pour $\\ln x=1$, et non pour $\\ln x=-1$.",
+            "d": "L'ordonnée est $f(e)=(\\ln e)^{2}=1$.",
+            "e": "En $e^{2}$ : $f''(e^{2})=\\dfrac{-2}{e^{4}}\\neq0$.",
+            "f": "$f''$ s'annule en $e$ en changeant de signe."
+          },
+          "verify": "solve(diff(log(x)**2, x, 2), x) == [E]",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lo3-2-q3",
+          "capacites": [
+            "2bac.ln.c2",
+            "2bac.ln.c5"
+          ],
+          "difficulty": "medium",
+          "question": "Pour quelles valeurs du réel $m$ l'équation $\\ln x=mx^{2}$ a-t-elle exactement deux solutions ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$0<m<\\dfrac1{2e}$"
+            },
+            {
+              "id": "b",
+              "text": "$0<m<\\dfrac1e$"
+            },
+            {
+              "id": "c",
+              "text": "$m<\\dfrac1{2e}$"
+            },
+            {
+              "id": "d",
+              "text": "$m>\\dfrac1{2e}$"
+            },
+            {
+              "id": "e",
+              "text": "$0\\leq m<\\dfrac1{2e}$"
+            },
+            {
+              "id": "f",
+              "text": "$0<m\\leq\\dfrac1{2e}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Étudie la fonction $x\\mapsto\\dfrac{\\ln x}{x^{2}}$ et utilise son tableau de variations.",
+          "correction": [
+            "Soit $x>0$. On a : $\\ln x=mx^{2}\\iff f(x)=m$, avec $f(x)=\\dfrac{\\ln x}{x^{2}}$",
+            "$f'(x)=\\dfrac{1-2\\ln x}{x^{3}}$, qui s'annule en $\\sqrt e$, et $f(\\sqrt e)=\\dfrac1{2e}$.",
+            "$f$ est une bijection de $]0;\\sqrt e]$ sur $\\left]-\\infty;\\dfrac1{2e}\\right]$, et de $[\\sqrt e;+\\infty[$ sur $\\left]0;\\dfrac1{2e}\\right]$.",
+            "Il y a deux solutions si $m$ est dans les deux ensembles et $m\\neq\\dfrac1{2e}$.",
+            "Donc : $\\boxed{0<m<\\dfrac1{2e}}$"
+          ],
+          "misconceptions": {
+            "b": "C'est la réponse pour $\\ln x=mx$ ; ici on étudie $\\dfrac{\\ln x}{x^{2}}$, de maximum $\\dfrac1{2e}$.",
+            "c": "Pour $m\\leq0$, il y a une seule solution, dans $]0;1]$.",
+            "d": "$\\dfrac{\\ln x}{x^{2}}$ ne dépasse jamais $\\dfrac1{2e}$ : il n'y a pas de solution.",
+            "e": "Pour $m=0$, la seule solution est $1$.",
+            "f": "Pour $m=\\dfrac1{2e}$, il y a une seule solution, $\\sqrt e$."
+          },
+          "verify": "simplify(diff(log(x)/x**2, x)-(1-2*log(x))/x**3) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lo3-2-q4",
+          "capacites": [
+            "2bac.ln.c5"
+          ],
+          "difficulty": "hard",
+          "question": "Quel est le plus petit réel $k$ tel que : $(\\forall x>0) : \\ln x\\leq k\\sqrt x$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac2e$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac1e$"
+            },
+            {
+              "id": "c",
+              "text": "$1$"
+            },
+            {
+              "id": "d",
+              "text": "$e^{2}$"
+            },
+            {
+              "id": "e",
+              "text": "$0$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac1{2e}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche le maximum de $x\\mapsto\\dfrac{\\ln x}{\\sqrt x}$ sur $]0;+\\infty[$.",
+          "correction": [
+            "L'inégalité équivaut à : $(\\forall x>0) : \\dfrac{\\ln x}{\\sqrt x}\\leq k$. On cherche le maximum de $f(x)=\\dfrac{\\ln x}{\\sqrt x}$.",
+            "Soit $x>0$. On a : $f'(x)=\\dfrac{\\frac{\\sqrt x}x-\\frac{\\ln x}{2\\sqrt x}}x=\\dfrac{2-\\ln x}{2x\\sqrt x}$",
+            "$f$ est croissante sur $]0;e^{2}]$ et décroissante sur $[e^{2};+\\infty[$.",
+            "Le maximum est $f(e^{2})=\\dfrac2{\\sqrt{e^{2}}}=\\dfrac2e$, et il est atteint.",
+            "Donc : $\\boxed{\\text{le plus petit réel est }k=\\dfrac2e}$"
+          ],
+          "misconceptions": {
+            "b": "C'est le plus petit $k$ pour $\\ln x\\leq kx$ ; avec $\\sqrt x$, on a $\\ln x=2\\ln\\sqrt x$.",
+            "c": "$k=1$ convient, mais ce n'est pas le plus petit.",
+            "d": "C'est la valeur de $x$ où le maximum est atteint ; on demande la valeur du maximum.",
+            "e": "Pour $x=e$, on a $\\ln x=1>0$ : $k=0$ ne convient pas.",
+            "f": "Pour $x=e^{2}$, il faut $2\\leq ke$, alors $k\\geq\\dfrac2e$."
+          },
+          "verify": "simplify(diff(log(x)/sqrt(x), x)-(2-log(x))/(2*x*sqrt(x))) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "lo3-2-m1",
+          "capacites": [
+            "2bac.ln.c1",
+            "2bac.ln.c5"
+          ],
+          "title": "Méthode : une inégalité et ses conséquences",
+          "statement": "1) Montrer que : $(\\forall x>0) : x\\ln x\\geq x-1$, et préciser le cas d'égalité.\n2) En déduire que, pour tous réels $a$ et $b$ strictement positifs : $a\\ln\\dfrac ab\\geq a-b$.",
+          "method": [
+            "Étudier la fonction différence sur $]0;+\\infty[$.",
+            "Trouver son minimum et montrer qu'il est nul.",
+            "Pour 2), choisir la bonne valeur de $x$, puis multiplier par un nombre positif."
+          ],
+          "correction": [
+            "1) On pose $f(x)=x\\ln x-x+1$ sur $]0;+\\infty[$. Soit $x>0$. On a : $f'(x)=\\ln x+1-1=\\ln x$",
+            "$f$ est strictement décroissante sur $]0;1]$ et strictement croissante sur $[1;+\\infty[$, et $f(1)=0$.",
+            "Donc : $\\boxed{(\\forall x>0) : x\\ln x\\geq x-1}$, avec égalité seulement pour $x=1$.",
+            "2) Soient $a>0$ et $b>0$. On prend $x=\\dfrac ab>0$ : $\\dfrac ab\\ln\\dfrac ab\\geq\\dfrac ab-1$",
+            "On multiplie par $b>0$.",
+            "Donc : $\\boxed{a\\ln\\dfrac ab\\geq a-b}$"
+          ],
+          "verify": "simplify(diff(x*log(x)-x+1, x)-log(x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lo3-3",
+      "number": 3,
+      "title": "Primitives de la forme u'/u",
+      "exercises": [
+        {
+          "id": "lo3-3-q1",
+          "capacites": [
+            "2bac.ln.c5"
+          ],
+          "difficulty": "easy",
+          "question": "Quelle fonction est une primitive de $f:x\\mapsto\\dfrac{x+1}{x^{2}+2x+5}$ sur $\\mathbb{R}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto\\dfrac12\\ln(x^{2}+2x+5)$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto\\ln(x^{2}+2x+5)$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto2\\ln(x^{2}+2x+5)$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto\\dfrac{-1}{2(x^{2}+2x+5)}$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto(x+1)\\ln(x^{2}+2x+5)$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto\\ln\\dfrac{x+1}{x^{2}+2x+5}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Dérive $u(x)=x^{2}+2x+5$ et compare avec le numérateur.",
+          "correction": [
+            "On pose $u(x)=x^{2}+2x+5=(x+1)^{2}+4>0$. On a : $u'(x)=2(x+1)$",
+            "Alors : $f=\\dfrac12\\times\\dfrac{u'}u$",
+            "Donc : $\\boxed{F(x)=\\dfrac12\\ln(x^{2}+2x+5)}$ est une primitive de $f$ sur $\\mathbb{R}$."
+          ],
+          "misconceptions": {
+            "b": "Il manque le facteur $\\dfrac12$ : la dérivée de $x^{2}+2x+5$ est $2(x+1)$.",
+            "c": "On a multiplié par $2$ au lieu de diviser.",
+            "d": "C'est la forme $\\dfrac{u'}{u^{2}}$ ; ici on a $\\dfrac{u'}u$.",
+            "e": "$x+1$ n'est pas une constante : on ne peut pas le laisser devant.",
+            "f": "Une primitive de $f$ n'est pas $\\ln f$ ; de plus, $f$ prend des valeurs négatives."
+          },
+          "verify": "simplify(diff(log(x**2+2*x+5)/2, x)-(x+1)/(x**2+2*x+5)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lo3-3-q2",
+          "capacites": [
+            "2bac.ln.c5"
+          ],
+          "difficulty": "medium",
+          "question": "Quelle fonction est une primitive de $f:x\\mapsto\\dfrac1{x(1+\\ln x)}$ sur $\\left]0;\\dfrac1e\\right[$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto\\ln(-1-\\ln x)$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto\\ln(1+\\ln x)$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto-\\ln(-1-\\ln x)$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto\\ln(1-\\ln x)$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto\\dfrac{-1}{1+\\ln x}$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto\\ln|x|+\\ln|1+\\ln x|$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $u(x)=1+\\ln x$ et cherche son signe sur l'intervalle.",
+          "correction": [
+            "On pose $u(x)=1+\\ln x$. On a : $u'(x)=\\dfrac1x$, alors $f=\\dfrac{u'}u$",
+            "Si $0<x<\\dfrac1e$ : $\\ln x<-1$, alors $u(x)<0$ et $|u(x)|=-1-\\ln x$.",
+            "Donc : $\\boxed{F(x)=\\ln(-1-\\ln x)}$ est une primitive de $f$."
+          ],
+          "misconceptions": {
+            "b": "Sur $\\left]0;\\dfrac1e\\right[$, on a $1+\\ln x<0$ : ce logarithme n'existe pas.",
+            "c": "$\\ln|u|$ a pour dérivée $\\dfrac{u'}u$, même si $u<0$ : il n'y a pas de signe à ajouter.",
+            "d": "$|1+\\ln x|=-1-\\ln x$ sur cet intervalle, et non $1-\\ln x$.",
+            "e": "C'est une primitive de $\\dfrac{u'}{u^{2}}$, c'est-à-dire de $\\dfrac1{x(1+\\ln x)^{2}}$.",
+            "f": "Le facteur $\\dfrac1x$ est $u'$ : on ne lui cherche pas une primitive à part."
+          },
+          "verify": "simplify(diff(log(-1-log(x)), x)-1/(x*(1+log(x)))) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lo3-3-q3",
+          "capacites": [
+            "2bac.ln.c5"
+          ],
+          "difficulty": "medium",
+          "question": "Quelle fonction est une primitive de $f:x\\mapsto\\dfrac1{x^{2}+3x}$ sur $]-3;0[$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto\\dfrac13\\ln\\left(\\dfrac{-x}{x+3}\\right)$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto\\dfrac13\\ln\\left(\\dfrac x{x+3}\\right)$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto\\ln\\left(\\dfrac{-x}{x+3}\\right)$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto\\dfrac13\\ln\\left(\\dfrac{x+3}{-x}\\right)$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto\\ln(-x^{2}-3x)$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto\\dfrac13\\ln\\left(-x(x+3)\\right)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche $a$ et $b$ tels que $\\dfrac1{x(x+3)}=\\dfrac ax+\\dfrac b{x+3}$.",
+          "correction": [
+            "Soit $x\\in\\,]-3;0[$. On a : $\\dfrac1x-\\dfrac1{x+3}=\\dfrac3{x(x+3)}$, alors $f(x)=\\dfrac13\\left(\\dfrac1x-\\dfrac1{x+3}\\right)$",
+            "Une primitive est $\\dfrac13\\left(\\ln|x|-\\ln|x+3|\\right)$.",
+            "Or $x<0$ et $x+3>0$, alors $|x|=-x$ et $|x+3|=x+3$.",
+            "Donc : $\\boxed{F(x)=\\dfrac13\\ln\\left(\\dfrac{-x}{x+3}\\right)}$ est une primitive de $f$."
+          ],
+          "misconceptions": {
+            "b": "Sur $]-3;0[$, $\\dfrac x{x+3}<0$ : ce logarithme n'existe pas.",
+            "c": "Il manque le facteur $\\dfrac13$ : $\\dfrac1x-\\dfrac1{x+3}=\\dfrac3{x(x+3)}$.",
+            "d": "Le quotient est inversé : on obtient $-f$ en dérivant.",
+            "e": "Sa dérivée est $\\dfrac{2x+3}{x^{2}+3x}$ : le numérateur n'est pas $1$.",
+            "f": "Il faut une différence de logarithmes, et non une somme : les coefficients sont $\\dfrac13$ et $-\\dfrac13$."
+          },
+          "verify": "simplify(diff(log(-x/(x+3))/3, x)-1/(x**2+3*x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lo3-3-q4",
+          "capacites": [
+            "2bac.ln.c5"
+          ],
+          "difficulty": "hard",
+          "question": "Quelle fonction est une primitive de $f:x\\mapsto\\dfrac{\\ln x}{x^{2}}$ sur $]0;+\\infty[$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto-\\dfrac{1+\\ln x}x$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto\\dfrac{1+\\ln x}x$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto-\\dfrac{\\ln x}x$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto\\dfrac{(\\ln x)^{2}}2$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto\\dfrac{1-\\ln x}x$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto-\\dfrac{(\\ln x)^{2}}{2x}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Dérive d'abord $x\\mapsto\\dfrac{\\ln x}x$ et compare avec $f$.",
+          "correction": [
+            "Soit $x>0$. On a : $\\left(\\dfrac{\\ln x}x\\right)'=\\dfrac{1-\\ln x}{x^{2}}=\\dfrac1{x^{2}}-f(x)$",
+            "Alors : $f(x)=\\dfrac1{x^{2}}-\\left(\\dfrac{\\ln x}x\\right)'$",
+            "Or une primitive de $\\dfrac1{x^{2}}$ est $-\\dfrac1x$, alors une primitive de $f$ est $-\\dfrac1x-\\dfrac{\\ln x}x$.",
+            "Donc : $\\boxed{F(x)=-\\dfrac{1+\\ln x}x}$ est une primitive de $f$."
+          ],
+          "misconceptions": {
+            "b": "Le signe est faux : la dérivée de cette fonction est $-\\dfrac{\\ln x}{x^{2}}$.",
+            "c": "Sa dérivée est $\\dfrac{\\ln x-1}{x^{2}}$ : il reste $-\\dfrac1{x^{2}}$ en trop.",
+            "d": "C'est une primitive de $\\dfrac{\\ln x}x$, avec $x$ et non $x^{2}$ au dénominateur.",
+            "e": "Sa dérivée est $\\dfrac{\\ln x-2}{x^{2}}$.",
+            "f": "On a multiplié une primitive de $\\dfrac{\\ln x}x$ et un autre facteur : une primitive d'un produit n'est pas un produit."
+          },
+          "verify": "simplify(diff(-(1+log(x))/x, x)-log(x)/x**2) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "lo3-3-m1",
+          "capacites": [
+            "2bac.ln.c5"
+          ],
+          "title": "Méthode : décomposer un quotient avant de chercher une primitive",
+          "statement": "Soit $f(x)=\\dfrac{x^{2}+1}{x(x-1)^{2}}$ sur $]1;+\\infty[$.\n1) Déterminer les réels $a$, $b$ et $c$ tels que : $f(x)=\\dfrac ax+\\dfrac b{x-1}+\\dfrac c{(x-1)^{2}}$.\n2) Déterminer la primitive $F$ de $f$ sur $]1;+\\infty[$ telle que $F(2)=0$.",
+          "method": [
+            "Réduire au même dénominateur et comparer les numérateurs.",
+            "Reconnaître $\\dfrac{u'}u$ et $\\dfrac{u'}{u^{2}}$.",
+            "Trouver la constante avec $F(2)=0$."
+          ],
+          "correction": [
+            "1) On veut, pour tout $x>1$ : $x^{2}+1=a(x-1)^{2}+bx(x-1)+cx$",
+            "Le membre de droite est $(a+b)x^{2}+(-2a-b+c)x+a$.",
+            "On prend $a=1$, $a+b=1$ et $-2a-b+c=0$, alors $b=0$ et $c=2$.",
+            "Donc : $\\boxed{f(x)=\\dfrac1x+\\dfrac2{(x-1)^{2}}}$",
+            "2) Les primitives de $f$ sont $x\\mapsto\\ln x-\\dfrac2{x-1}+k$, avec $k\\in\\mathbb{R}$ $\\quad\\{x>1\\}$",
+            "$F(2)=\\ln2-2+k=0$, alors $k=2-\\ln2$.",
+            "Donc : $\\boxed{F(x)=\\ln x-\\dfrac2{x-1}+2-\\ln2}$"
+          ],
+          "verify": "simplify((x**2+1)/(x*(x-1)**2)-1/x-2/(x-1)**2) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}
