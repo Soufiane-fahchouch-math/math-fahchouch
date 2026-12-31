@@ -5,6 +5,7 @@ import { initialLeaveState, leaveReducer, syncLeave } from '../src/lib/leaveTab.
 import { miniBankSize, isMastered, masteryProgress, orderByDifficulty, buildPracticeSet } from '../src/lib/mastery.js';
 import { rescoreAttempts, applyChanges } from '../src/lib/rescoring.js';
 import { encouragementKey } from '../src/lib/encouragement.js';
+import { mailHref, mailProps } from '../src/lib/mail.js';
 
 const MIN = 60_000;
 
@@ -190,5 +191,21 @@ describe('encouragement', () => {
     assert.equal(encouragementKey(10), 'passed');
     assert.equal(encouragementKey(9.99), 'almost');
     assert.equal(encouragementKey(0), 'keepGoing');
+  });
+});
+
+describe('mail links', () => {
+  test('computer: Gmail website, new tab, subject encoded', () => {
+    const p = mailProps('prof@example.org', 'Erreur à vérifier — Q1 & Q2', true);
+    const u = new URL(p.href);
+    assert.equal(u.origin, 'https://mail.google.com');
+    assert.equal(u.searchParams.get('to'), 'prof@example.org');
+    assert.equal(u.searchParams.get('su'), 'Erreur à vérifier — Q1 & Q2');
+    assert.equal(p.target, '_blank');
+  });
+  test('phone: mail app', () => {
+    assert.equal(mailHref('prof@example.org', 'a b', false), 'mailto:prof@example.org?subject=a%20b');
+    assert.equal(mailHref('prof@example.org'), 'mailto:prof@example.org');
+    assert.equal(mailProps('prof@example.org', '', false).target, undefined);
   });
 });

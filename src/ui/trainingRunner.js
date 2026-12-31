@@ -10,13 +10,13 @@ import { explanationSteps } from './question.js';
 import { qcmCard } from './qcmCard.js';
 import { recordAnswer, advance, isFinished, scoreFor, questionCounter } from '../lib/practiceSession.js';
 import { SETTINGS } from '../config/settings.js';
+import { mailProps } from '../lib/mail.js';
 
 /** « Signaler une erreur »: e-mail to the teacher (address: settings.js, one value). */
 export function reportLink(ref) {
   const email = SETTINGS.site.author.email;
   if (!email) return null;
-  const subject = encodeURIComponent(t('training.reportSubject', { ref }));
-  return h('a', { class: 'btn btn-ghost btn-sm training-report', href: `mailto:${email}?subject=${subject}` }, icon('mail'), t('training.report'));
+  return h('a', { class: 'btn btn-ghost btn-sm training-report', ...mailProps(email, t('training.reportSubject', { ref })) }, icon('mail'), t('training.report'));
 }
 
 /** The invitation to write to the teacher; the address is shown so it can be copied without a mail app. */

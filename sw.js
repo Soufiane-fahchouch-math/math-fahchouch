@@ -11,7 +11,7 @@
 //    exam screens refuse to start without network.
 // Bump CACHE_VERSION when the list below changes (a test checks the list).
 // ─────────────────────────────────────────────────────────────
-const CACHE_VERSION = 'mcf-v42';
+const CACHE_VERSION = 'mcf-v43';
 const COURSES_CACHE = 'mcf-courses';
 const KATEX = 'vendor/katex/';   // copie locale, voir vendor/katex/README.md
 
@@ -49,6 +49,7 @@ const CORE = [
   'src/lib/devoirs.js',
   'src/lib/encouragement.js',
   'src/lib/leaveTab.js',
+  'src/lib/mail.js',
   'src/lib/mastery.js',
   'src/lib/offlineQueue.js',
   'src/lib/practiceSession.js',

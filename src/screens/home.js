@@ -10,6 +10,7 @@ import { isLocked } from '../lib/courses.js';
 import { label } from './courses.js';
 import { levelLine } from './niveau.js';
 import { SETTINGS } from '../config/settings.js';
+import { mailProps } from '../lib/mail.js';
 
 export function title() { return ''; }
 
@@ -21,7 +22,7 @@ export function teacherBar() {
   return h('aside', { class: 'teacher-bar', 'aria-label': t('home.authorLabel') },
     email ? h('a', {
       class: 'btn btn-ghost btn-sm teacher-mail',
-      href: `mailto:${email}`,
+      ...mailProps(email),
       // The accessible name contains the visible text (the address), as WCAG « Label in Name » asks.
       'aria-label': `${t('home.mailLabel', { name })} : ${email}`,
       title: t('home.mailLabel', { name }),
