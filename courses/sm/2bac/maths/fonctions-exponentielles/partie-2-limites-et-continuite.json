@@ -1,0 +1,755 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-2-limites-et-continuite",
+  "filiere": "sm",
+  "niveau": "2bac",
+  "matiere": "maths",
+  "chapter": "fonctions-exponentielles",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 2,
+  "title": "Limites, continuité et branches infinies",
+  "summary": "Après cette Partie, tu sais utiliser les croissances comparées et la limite de $\\dfrac{e^{x}-1}x$ en $0$, étudier une fonction en un point, et trouver les asymptotes d'une courbe.",
+  "capacites": [
+    "2bac.exp.c2",
+    "2bac.exp.c3"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-31"
+  },
+  "paragraphs": [
+    {
+      "id": "lk2-1",
+      "number": 1,
+      "title": "Croissances comparées",
+      "exercises": [
+        {
+          "id": "lk2-1-q1",
+          "capacites": [
+            "2bac.exp.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Que vaut $\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{3e^{x}-x^{2}}{e^{x}+1}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3$"
+            },
+            {
+              "id": "b",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "$0$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac32$"
+            },
+            {
+              "id": "f",
+              "text": "$1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Factorise $e^{x}$ en haut et en bas.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On a : $\\dfrac{3e^{x}-x^{2}}{e^{x}+1}=\\dfrac{3-x^{2}e^{-x}}{1+e^{-x}}$",
+            "Or $\\displaystyle\\lim_{x\\to+\\infty}x^{2}e^{-x}=0$ et $\\displaystyle\\lim_{x\\to+\\infty}e^{-x}=0$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{3e^{x}-x^{2}}{e^{x}+1}=3}$"
+          ],
+          "misconceptions": {
+            "b": "Le numérateur tend vers $+\\infty$, mais le dénominateur aussi : il faut diviser les deux par $e^{x}$.",
+            "c": "On a cru que $x^{2}$ gagne contre $e^{x}$ ; c'est le contraire en $+\\infty$.",
+            "d": "Le numérateur et le dénominateur sont du même ordre : $3e^{x}$ et $e^{x}$.",
+            "e": "On a remplacé $e^{x}$ par $1$ ; c'est la valeur en $x=0$, et non la limite en $+\\infty$.",
+            "f": "On a oublié le coefficient $3$."
+          },
+          "verify": "limit((3*exp(x)-x**2)/(exp(x)+1), x, oo) == 3",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lk2-1-q2",
+          "capacites": [
+            "2bac.exp.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Que vaut $\\displaystyle\\lim_{x\\to-\\infty}\\dfrac{xe^{x}+2}{e^{x}-1}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-2$"
+            },
+            {
+              "id": "b",
+              "text": "$2$"
+            },
+            {
+              "id": "c",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "e",
+              "text": "$0$"
+            },
+            {
+              "id": "f",
+              "text": "$1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Utilise $\\displaystyle\\lim_{x\\to-\\infty}xe^{x}=0$ et $\\displaystyle\\lim_{x\\to-\\infty}e^{x}=0$.",
+          "correction": [
+            "On a : $\\displaystyle\\lim_{x\\to-\\infty}xe^{x}=0$, alors le numérateur tend vers $2$.",
+            "Et $\\displaystyle\\lim_{x\\to-\\infty}e^{x}=0$, alors le dénominateur tend vers $-1$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to-\\infty}\\dfrac{xe^{x}+2}{e^{x}-1}=-2}$"
+          ],
+          "misconceptions": {
+            "b": "On a oublié que le dénominateur tend vers $-1$.",
+            "c": "On a cru que $xe^{x}$ tend vers $-\\infty$, puis on a divisé par $-1$ ; or $xe^{x}$ tend vers $0$ en $-\\infty$.",
+            "d": "$xe^{x}$ est une forme indéterminée « $\\infty\\times0$ » en $-\\infty$, et sa limite est $0$.",
+            "e": "$xe^{x}$ tend vers $0$, mais il reste le terme $2$ au numérateur.",
+            "f": "On a gardé seulement les termes avec $e^{x}$ ; en $-\\infty$, ces termes tendent vers $0$."
+          },
+          "verify": "limit((x*exp(x)+2)/(exp(x)-1), x, -oo) == -2",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lk2-1-q3",
+          "capacites": [
+            "2bac.exp.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Que vaut $\\displaystyle\\lim_{x\\to+\\infty}x^{2}e^{-\\sqrt x}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$0$"
+            },
+            {
+              "id": "b",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$1$"
+            },
+            {
+              "id": "d",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "e",
+              "text": "$2$"
+            },
+            {
+              "id": "f",
+              "text": "la limite n'existe pas"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $t=\\sqrt x$.",
+          "correction": [
+            "On pose $t=\\sqrt x$, alors $x^{2}=t^{4}$, et quand $x\\to+\\infty$ : $t\\to+\\infty$.",
+            "On a : $x^{2}e^{-\\sqrt x}=t^{4}e^{-t}$",
+            "Or $\\displaystyle\\lim_{t\\to+\\infty}t^{4}e^{-t}=0$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to+\\infty}x^{2}e^{-\\sqrt x}=0}$"
+          ],
+          "misconceptions": {
+            "b": "On a cru que $x^{2}$ gagne, car $\\sqrt x$ est petit devant $x^{2}$ ; mais $\\sqrt x$ est dans l'exposant.",
+            "c": "Une forme « $\\infty\\times0$ » ne donne pas $1$ par une règle : il faut transformer l'expression.",
+            "d": "L'expression est strictement positive pour $x>0$ : sa limite ne peut pas être $-\\infty$.",
+            "e": "On a pris l'exposant de $x$ ; ce n'est pas une limite.",
+            "f": "L'expression est indéterminée au départ, mais avec $t=\\sqrt x$ on trouve une limite."
+          },
+          "verify": "limit(y**4*exp(-y), y, oo) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lk2-1-q4",
+          "capacites": [
+            "2bac.exp.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Que vaut $\\displaystyle\\lim_{x\\to+\\infty}\\left(e^{x}+x\\right)^{\\frac1x}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$e$"
+            },
+            {
+              "id": "b",
+              "text": "$1$"
+            },
+            {
+              "id": "c",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "$e^{2}$"
+            },
+            {
+              "id": "e",
+              "text": "$0$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac1e$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $\\left(e^{x}+x\\right)^{\\frac1x}=e^{\\frac{\\ln(e^{x}+x)}x}$, puis factorise $e^{x}$ dans le logarithme.",
+          "correction": [
+            "Soit $x>0$. On a : $\\left(e^{x}+x\\right)^{\\frac1x}=e^{\\frac{\\ln(e^{x}+x)}x}$",
+            "Et : $\\ln(e^{x}+x)=\\ln\\left(e^{x}(1+xe^{-x})\\right)=x+\\ln(1+xe^{-x})$",
+            "Alors : $\\dfrac{\\ln(e^{x}+x)}x=1+\\dfrac{\\ln(1+xe^{-x})}x$",
+            "Or $\\displaystyle\\lim_{x\\to+\\infty}xe^{-x}=0$, alors $\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{\\ln(1+xe^{-x})}x=0$, et l'exposant tend vers $1$.",
+            "$\\exp$ est continue en $1$. Donc : $\\boxed{\\displaystyle\\lim_{x\\to+\\infty}\\left(e^{x}+x\\right)^{\\frac1x}=e}$"
+          ],
+          "misconceptions": {
+            "b": "L'exposant tend vers $0$, mais la base tend vers $+\\infty$ : « $\\infty^{0}$ » est une forme indéterminée.",
+            "c": "La base tend vers $+\\infty$, mais l'exposant tend vers $0$ : il faut passer à la forme $e^{\\frac{\\ln(e^{x}+x)}x}$.",
+            "d": "On a compté deux fois $e^{x}$ ; or $\\ln(e^{x}+x)=x+\\ln(1+xe^{-x})$, et le deuxième terme tend vers $0$.",
+            "e": "$e^{x}+x>1$ pour $x>0$, alors l'expression est plus grande que $1$.",
+            "f": "Erreur de signe : $\\dfrac{\\ln(e^{x}+x)}x$ tend vers $1$, et non vers $-1$."
+          },
+          "verify": "limit(1+log(1+x*exp(-x))/x, x, oo) == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lk2-2",
+      "number": 2,
+      "title": "Limites avec un nombre dérivé",
+      "exercises": [
+        {
+          "id": "lk2-2-q1",
+          "capacites": [
+            "2bac.exp.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Que vaut $\\displaystyle\\lim_{x\\to0}\\dfrac{e^{4x}-1}{3x}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac43$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac34$"
+            },
+            {
+              "id": "c",
+              "text": "$1$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac13$"
+            },
+            {
+              "id": "e",
+              "text": "$0$"
+            },
+            {
+              "id": "f",
+              "text": "$4$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Fais apparaître $\\dfrac{e^{t}-1}t$ avec $t=4x$.",
+          "correction": [
+            "Soit $x\\neq0$. On a : $\\dfrac{e^{4x}-1}{3x}=\\dfrac43\\times\\dfrac{e^{4x}-1}{4x}$",
+            "Quand $x\\to0$ : $4x\\to0$, alors $\\dfrac{e^{4x}-1}{4x}\\to1$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to0}\\dfrac{e^{4x}-1}{3x}=\\dfrac43}$"
+          ],
+          "misconceptions": {
+            "b": "On a inversé : $\\dfrac{e^{4x}-1}{3x}=\\dfrac43\\times\\dfrac{e^{4x}-1}{4x}$.",
+            "c": "La limite $1$ demande le même nombre dans l'exposant et au dénominateur.",
+            "d": "On a oublié le coefficient $4$ de l'exposant.",
+            "e": "Le numérateur tend vers $0$, mais le dénominateur aussi.",
+            "f": "On a oublié le $3$ du dénominateur."
+          },
+          "verify": "limit((exp(4*x)-1)/(3*x), x, 0) == Rational(4,3)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lk2-2-q2",
+          "capacites": [
+            "2bac.exp.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Que vaut $\\displaystyle\\lim_{x\\to2}\\dfrac{e^{x}-e^{2}}{x-2}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$e^{2}$"
+            },
+            {
+              "id": "b",
+              "text": "$1$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "e",
+              "text": "$2e$"
+            },
+            {
+              "id": "f",
+              "text": "$2e^{2}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Reconnais le nombre dérivé de $\\exp$ en $2$.",
+          "correction": [
+            "$\\exp$ est dérivable en $2$ et $\\dfrac{e^{x}-e^{2}}{x-2}$ est son taux de variation entre $2$ et $x$.",
+            "Alors la limite est $\\exp'(2)$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to2}\\dfrac{e^{x}-e^{2}}{x-2}=e^{2}}$"
+          ],
+          "misconceptions": {
+            "b": "C'est la limite de $\\dfrac{e^{t}-1}t$ en $0$ ; ici il reste le facteur $e^{2}$.",
+            "c": "Le numérateur tend vers $0$, mais le dénominateur aussi.",
+            "d": "Le dénominateur tend vers $0$, mais le numérateur aussi : c'est un taux de variation, et sa limite est le nombre dérivé de $\\exp$ en $2$.",
+            "e": "On a dérivé $e^{x}$ comme une puissance de $x$ ; or la dérivée de $\\exp$ est $\\exp$.",
+            "f": "On a multiplié par $2$ sans raison : le nombre dérivé de $\\exp$ en $2$ est $e^{2}$."
+          },
+          "verify": "diff(exp(x), x).subs(x, 2) == exp(2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lk2-2-q3",
+          "capacites": [
+            "2bac.exp.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Que vaut $\\displaystyle\\lim_{x\\to0}\\dfrac{e^{x^{2}}-\\cos x}{x^{2}}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac32$"
+            },
+            {
+              "id": "b",
+              "text": "$1$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "d",
+              "text": "$0$"
+            },
+            {
+              "id": "e",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "f",
+              "text": "$2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Ajoute et retranche $1$ au numérateur.",
+          "correction": [
+            "Soit $x\\neq0$. On a : $\\dfrac{e^{x^{2}}-\\cos x}{x^{2}}=\\dfrac{e^{x^{2}}-1}{x^{2}}+\\dfrac{1-\\cos x}{x^{2}}$",
+            "Quand $x\\to0$ : $x^{2}\\to0$, alors $\\dfrac{e^{x^{2}}-1}{x^{2}}\\to1$. Et $\\dfrac{1-\\cos x}{x^{2}}\\to\\dfrac12$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to0}\\dfrac{e^{x^{2}}-\\cos x}{x^{2}}=\\dfrac32}$"
+          ],
+          "misconceptions": {
+            "b": "On a remplacé $\\cos x$ par $1$ : on a perdu la limite de $\\dfrac{1-\\cos x}{x^{2}}$.",
+            "c": "Erreur de signe : les limites $1$ et $\\dfrac12$ s'ajoutent.",
+            "d": "Le numérateur tend vers $0$, mais le dénominateur aussi.",
+            "e": "Le dénominateur tend vers $0$, mais le numérateur aussi : c'est une forme indéterminée.",
+            "f": "On a pris $\\displaystyle\\lim_{x\\to0}\\dfrac{1-\\cos x}{x^{2}}=1$ ; or cette limite est $\\dfrac12$."
+          },
+          "verify": "limit((exp(x**2)-cos(x))/x**2, x, 0) == Rational(3,2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lk2-2-q4",
+          "capacites": [
+            "2bac.exp.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Que vaut $\\displaystyle\\lim_{n\\to+\\infty}n^{2}\\left(e^{\\frac1n}-e^{\\frac1{n+1}}\\right)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$1$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "$e$"
+            },
+            {
+              "id": "e",
+              "text": "$2$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac12$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Factorise $e^{\\frac1{n+1}}$ et calcule $\\dfrac1n-\\dfrac1{n+1}$.",
+          "correction": [
+            "Soit $n\\in\\mathbb{N}^{*}$. On pose $a_n=\\dfrac1n-\\dfrac1{n+1}=\\dfrac1{n(n+1)}$.",
+            "On a : $e^{\\frac1n}-e^{\\frac1{n+1}}=e^{\\frac1{n+1}}\\left(e^{a_n}-1\\right)$",
+            "Alors : $n^{2}\\left(e^{\\frac1n}-e^{\\frac1{n+1}}\\right)=e^{\\frac1{n+1}}\\times\\dfrac{e^{a_n}-1}{a_n}\\times n^{2}a_n$",
+            "Or $e^{\\frac1{n+1}}\\to1$ ; $a_n\\to0$ avec $a_n\\neq0$, alors $\\dfrac{e^{a_n}-1}{a_n}\\to1$ ; et $n^{2}a_n=\\dfrac n{n+1}\\to1$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{n\\to+\\infty}n^{2}\\left(e^{\\frac1n}-e^{\\frac1{n+1}}\\right)=1}$"
+          ],
+          "misconceptions": {
+            "b": "La différence tend vers $0$, mais elle est multipliée par $n^{2}$ : c'est une forme indéterminée.",
+            "c": "$n^{2}$ tend vers $+\\infty$, mais la différence tend vers $0$ aussi vite que $\\dfrac1{n^{2}}$.",
+            "d": "Le facteur est $e^{\\frac1{n+1}}$, qui tend vers $e^{0}=1$, et non vers $e$.",
+            "e": "On a ajouté deux limites égales à $1$ ; or $\\dfrac1n-\\dfrac1{n+1}=\\dfrac1{n(n+1)}$ donne un seul terme.",
+            "f": "$\\dfrac{n^{2}}{n(n+1)}$ tend vers $1$, et non vers $\\dfrac12$."
+          },
+          "verify": "simplify(1/x-1/(x+1)-1/(x*(x+1))) == 0 and limit(x**2/(x*(x+1)), x, oo) == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "lk2-2-m1",
+          "capacites": [
+            "2bac.exp.c2",
+            "2bac.exp.c3"
+          ],
+          "title": "Méthode : étudier en 0, puis à l'infini",
+          "statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(0)=1$ et $f(x)=\\dfrac{e^{2x}-e^{x}}x$ si $x\\neq0$. On note $(C)$ sa courbe.\n1) Montrer que $f$ est continue en $0$.\n2) Calculer la limite de $f$ en $-\\infty$ et interpréter.\n3) Étudier la branche infinie de $(C)$ au voisinage de $+\\infty$.",
+          "method": [
+            "En $0$, factoriser $e^{x}$ pour faire apparaître $\\dfrac{e^{x}-1}x$.",
+            "En $-\\infty$, utiliser les limites de $e^{x}$ et $e^{2x}$.",
+            "En $+\\infty$, factoriser pour utiliser $\\dfrac{e^{x}}x$.",
+            "Si $f(x)$ tend vers $+\\infty$, étudier ensuite $\\dfrac{f(x)}x$."
+          ],
+          "correction": [
+            "1) Soit $x\\neq0$. On a : $f(x)=e^{x}\\times\\dfrac{e^{x}-1}x$",
+            "Or $\\displaystyle\\lim_{x\\to0}e^{x}=1$ et $\\displaystyle\\lim_{x\\to0}\\dfrac{e^{x}-1}x=1$, alors $\\displaystyle\\lim_{x\\to0}f(x)=1=f(0)$. Donc : $\\boxed{f\\text{ est continue en }0}$",
+            "2) En $-\\infty$ : $e^{2x}-e^{x}\\to0$ et $\\dfrac1x\\to0$, alors $\\displaystyle\\lim_{x\\to-\\infty}f(x)=0$. Donc : l'axe des abscisses est une asymptote horizontale à $(C)$ au voisinage de $-\\infty$.",
+            "3) Pour $x>0$ : $f(x)=\\dfrac{e^{x}}x\\left(e^{x}-1\\right)$, alors $\\displaystyle\\lim_{x\\to+\\infty}f(x)=+\\infty$",
+            "Et : $\\dfrac{f(x)}x=\\dfrac{e^{x}}{x^{2}}\\left(e^{x}-1\\right)$, alors $\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{f(x)}x=+\\infty$",
+            "Donc : $(C)$ admet une branche parabolique de direction l'axe des ordonnées au voisinage de $+\\infty$."
+          ],
+          "verify": "limit((exp(2*x)-exp(x))/x, x, 0) == 1 and limit((exp(2*x)-exp(x))/x**2, x, oo) == oo",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lk2-3",
+      "number": 3,
+      "title": "Continuité, dérivabilité et asymptotes",
+      "exercises": [
+        {
+          "id": "lk2-3-q1",
+          "capacites": [
+            "2bac.exp.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Que vaut $\\displaystyle\\lim_{x\\to0^{-}}e^{\\frac1x}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$0$"
+            },
+            {
+              "id": "b",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$1$"
+            },
+            {
+              "id": "d",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "e",
+              "text": "$e$"
+            },
+            {
+              "id": "f",
+              "text": "la limite n'existe pas"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche d'abord la limite de $\\dfrac1x$ à gauche en $0$.",
+          "correction": [
+            "Quand $x\\to0^{-}$ : $\\dfrac1x\\to-\\infty$",
+            "Or $\\displaystyle\\lim_{t\\to-\\infty}e^{t}=0$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to0^{-}}e^{\\frac1x}=0}$"
+          ],
+          "misconceptions": {
+            "b": "C'est la limite à droite ; à gauche de $0$, $\\dfrac1x$ tend vers $-\\infty$.",
+            "c": "On a remplacé $\\dfrac1x$ par $0$ ; c'est la limite de $e^{\\frac1x}$ à l'infini.",
+            "d": "C'est la limite de l'exposant ; et une exponentielle est toujours positive.",
+            "e": "On a remplacé $\\dfrac1x$ par $1$ ; or $\\dfrac1x$ tend vers $-\\infty$.",
+            "f": "La limite en $0$ n'existe pas, mais ici on demande seulement la limite à gauche."
+          },
+          "verify": "limit(exp(1/x), x, 0, '-') == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lk2-3-q2",
+          "capacites": [
+            "2bac.exp.c2",
+            "2bac.exp.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(0)=0$ et $f(x)=e^{-\\frac1{x^{2}}}$ si $x\\neq0$. Que peut-on dire de $f$ en $0$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f$ est dérivable en $0$ et $f'(0)=0$"
+            },
+            {
+              "id": "b",
+              "text": "$f$ n'est pas continue en $0$"
+            },
+            {
+              "id": "c",
+              "text": "$f$ est continue en $0$, mais pas dérivable en $0$"
+            },
+            {
+              "id": "d",
+              "text": "$f$ est dérivable en $0$ et $f'(0)=1$"
+            },
+            {
+              "id": "e",
+              "text": "$f$ est continue seulement à droite en $0$"
+            },
+            {
+              "id": "f",
+              "text": "$\\displaystyle\\lim_{x\\to0}f(x)=1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Étudie le taux de variation avec $t=\\dfrac1x$.",
+          "correction": [
+            "Soit $x\\neq0$. On a : $\\dfrac{f(x)-f(0)}{x-0}=\\dfrac1xe^{-\\frac1{x^{2}}}$",
+            "On pose $t=\\dfrac1x$ : ce taux est $te^{-t^{2}}=\\dfrac1t\\times t^{2}e^{-t^{2}}$, et $|t|\\to+\\infty$ quand $x\\to0$.",
+            "Or $t^{2}e^{-t^{2}}\\to0$ et $\\dfrac1t\\to0$, alors le taux de variation tend vers $0$.",
+            "Donc : $\\boxed{f\\text{ est dérivable en }0\\text{ et }f'(0)=0}$"
+          ],
+          "misconceptions": {
+            "b": "Quand $x\\to0$, $-\\dfrac1{x^{2}}\\to-\\infty$, alors $f(x)\\to0=f(0)$.",
+            "c": "Avec $t=\\dfrac1x$, le taux de variation est $te^{-t^{2}}$, qui tend vers $0$ : cette limite est finie.",
+            "d": "Le taux de variation $\\dfrac1xe^{-\\frac1{x^{2}}}$ tend vers $0$, et non vers $1$.",
+            "e": "$f$ est paire : elle a la même limite $0$ à gauche et à droite.",
+            "f": "On a remplacé $-\\dfrac1{x^{2}}$ par $0$ ; c'est la limite de $f$ à l'infini."
+          },
+          "verify": "limit(y*exp(-y**2), y, oo) == 0 and limit(y*exp(-y**2), y, -oo) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lk2-3-q3",
+          "capacites": [
+            "2bac.exp.c2",
+            "2bac.exp.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f(x)=2x+1-xe^{-x}$, de courbe $(C)$. Quelle affirmation est vraie au voisinage de $+\\infty$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$y=2x+1$ est une asymptote et $(C)$ est au-dessous"
+            },
+            {
+              "id": "b",
+              "text": "$y=2x+1$ est une asymptote et $(C)$ est au-dessus"
+            },
+            {
+              "id": "c",
+              "text": "$y=2x$ est une asymptote"
+            },
+            {
+              "id": "d",
+              "text": "$y=x+1$ est une asymptote"
+            },
+            {
+              "id": "e",
+              "text": "$(C)$ a une branche parabolique de direction $y=2x$"
+            },
+            {
+              "id": "f",
+              "text": "$(C)$ a une branche parabolique de direction $(Oy)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Étudie la limite et le signe de $f(x)-(2x+1)$.",
+          "correction": [
+            "On a : $f(x)-(2x+1)=-xe^{-x}$, et $\\displaystyle\\lim_{x\\to+\\infty}xe^{-x}=0$",
+            "Alors la droite d'équation $y=2x+1$ est une asymptote à $(C)$ au voisinage de $+\\infty$.",
+            "Et pour $x>0$ : $-xe^{-x}<0$",
+            "Donc : $\\boxed{y=2x+1\\text{ est une asymptote et }(C)\\text{ est au-dessous}}$"
+          ],
+          "misconceptions": {
+            "b": "$f(x)-(2x+1)=-xe^{-x}$ est négatif pour $x>0$.",
+            "c": "$f(x)-2x$ tend vers $1$, et non vers $0$ : il faut ajouter $1$.",
+            "d": "On a écrit $xe^{-x}\\approx x$ ; or $xe^{-x}$ tend vers $0$ en $+\\infty$.",
+            "e": "C'est le cas quand $f(x)-2x$ tend vers l'infini ; ici cette différence tend vers $1$.",
+            "f": "C'est vrai au voisinage de $-\\infty$ ; en $+\\infty$, $\\dfrac{f(x)}x$ tend vers $2$."
+          },
+          "verify": "limit(-x*exp(-x), x, oo) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lk2-3-q4",
+          "capacites": [
+            "2bac.exp.c2",
+            "2bac.exp.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f(x)=(x-1)e^{\\frac1x}$ sur $\\mathbb{R}^{*}$, de courbe $(C)$. Quelles sont toutes les asymptotes de $(C)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x=0$ et $y=x$"
+            },
+            {
+              "id": "b",
+              "text": "$x=0$ et $y=x-1$"
+            },
+            {
+              "id": "c",
+              "text": "$x=0$ et $y=x+1$"
+            },
+            {
+              "id": "d",
+              "text": "$y=x$ seulement"
+            },
+            {
+              "id": "e",
+              "text": "$x=0$ seulement"
+            },
+            {
+              "id": "f",
+              "text": "$x=0$, $y=0$ et $y=x$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $t=\\dfrac1x$ pour calculer la limite de $f(x)-x$ à l'infini, et étudie $0^{+}$ et $0^{-}$.",
+          "correction": [
+            "Quand $x\\to0^{+}$ : $x-1\\to-1$ et $e^{\\frac1x}\\to+\\infty$, alors $f(x)\\to-\\infty$ : la droite d'équation $x=0$ est une asymptote.",
+            "Quand $x\\to0^{-}$ : $e^{\\frac1x}\\to0$, alors $f(x)\\to0$ : pas de nouvelle asymptote.",
+            "Soit $x\\neq0$. On a : $f(x)-x=x\\left(e^{\\frac1x}-1\\right)-e^{\\frac1x}$",
+            "Avec $t=\\dfrac1x\\to0$ quand $x\\to\\pm\\infty$ : $x\\left(e^{\\frac1x}-1\\right)=\\dfrac{e^{t}-1}t\\to1$ et $e^{\\frac1x}\\to1$, alors $f(x)-x\\to0$.",
+            "Donc : $\\boxed{\\text{les asymptotes sont les droites }x=0\\text{ et }y=x}$"
+          ],
+          "misconceptions": {
+            "b": "$x\\left(e^{\\frac1x}-1\\right)$ tend vers $1$, et non vers $0$ : ce terme change l'ordonnée à l'origine.",
+            "c": "C'est l'asymptote oblique de $x\\mapsto xe^{\\frac1x}$ ; il faut encore retrancher $e^{\\frac1x}$, qui tend vers $1$.",
+            "d": "À droite en $0$, $f(x)$ tend vers $-\\infty$ : il y a une asymptote verticale.",
+            "e": "$\\dfrac{f(x)}x$ tend vers $1$ et $f(x)-x$ a une limite finie à l'infini : il y a une asymptote oblique.",
+            "f": "$f(x)$ tend vers $0$ quand $x\\to0^{-}$, et non à l'infini : cela ne donne pas l'asymptote $y=0$."
+          },
+          "verify": "limit((1/y-1)*exp(y)-1/y, y, 0) == 0 and limit((x-1)*exp(1/x), x, 0, '+') == -oo",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "lk2-3-m1",
+          "capacites": [
+            "2bac.exp.c2",
+            "2bac.exp.c3"
+          ],
+          "title": "Méthode : point anguleux et asymptote oblique",
+          "statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(0)=0$ et $f(x)=\\dfrac x{2+e^{\\frac1x}}$ si $x\\neq0$. On note $(C)$ sa courbe.\n1) Étudier la dérivabilité de $f$ à droite et à gauche en $0$, et interpréter.\n2) Calculer $\\displaystyle\\lim_{x\\to+\\infty}\\left(f(x)-\\dfrac x3\\right)$ et en déduire l'asymptote à $(C)$ au voisinage de $+\\infty$.",
+          "method": [
+            "Simplifier le taux de variation en $0$, puis séparer $x\\to0^{+}$ et $x\\to0^{-}$.",
+            "Si les deux nombres dérivés sont différents, la courbe a un point anguleux.",
+            "Pour la question 2), poser $t=\\dfrac1x$ et réduire au même dénominateur.",
+            "Faire apparaître $\\dfrac{e^{t}-1}t$."
+          ],
+          "correction": [
+            "1) Soit $x\\neq0$. On a : $\\dfrac{f(x)-f(0)}{x-0}=\\dfrac1{2+e^{\\frac1x}}$",
+            "Quand $x\\to0^{+}$ : $e^{\\frac1x}\\to+\\infty$, alors $f'_d(0)=0$. Quand $x\\to0^{-}$ : $e^{\\frac1x}\\to0$, alors $f'_g(0)=\\dfrac12$.",
+            "Donc : $f$ est dérivable à droite et à gauche en $0$, mais n'est pas dérivable en $0$ ; $O$ est un point anguleux de $(C)$, avec deux demi-tangentes de pentes $0$ et $\\dfrac12$.",
+            "2) Soit $x>0$ et $t=\\dfrac1x$. On a : $f(x)-\\dfrac x3=\\dfrac1t\\left(\\dfrac1{2+e^{t}}-\\dfrac13\\right)=-\\dfrac{e^{t}-1}t\\times\\dfrac1{3(2+e^{t})}$",
+            "Quand $x\\to+\\infty$ : $t\\to0^{+}$, alors $\\dfrac{e^{t}-1}t\\to1$ et $2+e^{t}\\to3$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to+\\infty}\\left(f(x)-\\dfrac x3\\right)=-\\dfrac19}$, et la droite d'équation $y=\\dfrac x3-\\dfrac19$ est une asymptote à $(C)$ au voisinage de $+\\infty$."
+          ],
+          "verify": "limit((1/(2+exp(y))-Rational(1,3))/y, y, 0) == Rational(-1,9)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

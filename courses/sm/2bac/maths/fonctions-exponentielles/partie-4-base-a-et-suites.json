@@ -1,0 +1,750 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-4-base-a-et-suites",
+  "filiere": "sm",
+  "niveau": "2bac",
+  "matiere": "maths",
+  "chapter": "fonctions-exponentielles",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 4,
+  "title": "Exponentielle de base a, modèles et suites",
+  "summary": "Après cette Partie, tu sais écrire $a^{x}=e^{x\\ln a}$, résoudre des équations et des inéquations avec $a^{x}$, utiliser une décroissance exponentielle, et étudier des suites avec l'exponentielle.",
+  "capacites": [
+    "2bac.exp.c1",
+    "2bac.exp.c2",
+    "2bac.exp.c3",
+    "2bac.exp.c4"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-31"
+  },
+  "paragraphs": [
+    {
+      "id": "lk4-1",
+      "number": 1,
+      "title": "Exponentielle de base a",
+      "exercises": [
+        {
+          "id": "lk4-1-q1",
+          "capacites": [
+            "2bac.exp.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Quelle est la solution dans $\\mathbb{R}$ de l'équation $4^{x}=\\dfrac18$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\dfrac32$"
+            },
+            {
+              "id": "b",
+              "text": "$-2$"
+            },
+            {
+              "id": "c",
+              "text": "$-\\dfrac23$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac32$"
+            },
+            {
+              "id": "e",
+              "text": "$-3$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac1{32}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris les deux membres avec la base $2$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On a : $4^{x}=2^{2x}$ et $\\dfrac18=2^{-3}$",
+            "Alors : $4^{x}=\\dfrac18\\iff2x=-3$",
+            "Donc : $\\boxed{S=\\left\\{-\\dfrac32\\right\\}}$"
+          ],
+          "misconceptions": {
+            "b": "$4^{-2}=\\dfrac1{16}$, et non $\\dfrac18$.",
+            "c": "On a inversé le quotient : de $2x=-3$ on tire $x=-\\dfrac32$.",
+            "d": "Erreur de signe : $4^{\\frac32}=8$, et non $\\dfrac18$.",
+            "e": "C'est la solution de $2^{x}=\\dfrac18$ ; ici la base est $4=2^{2}$.",
+            "f": "On a divisé $\\dfrac18$ par $4$ ; or $x$ est dans l'exposant."
+          },
+          "verify": "Integer(4)**Rational(-3,2) == Rational(1,8)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lk4-1-q2",
+          "capacites": [
+            "2bac.exp.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Quel est l'ensemble des solutions dans $\\mathbb{R}$ de l'inéquation $\\left(\\dfrac13\\right)^{x^{2}}>\\left(\\dfrac13\\right)^{x+2}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$]-1;2[$"
+            },
+            {
+              "id": "b",
+              "text": "$]-\\infty;-1[\\,\\cup\\,]2;+\\infty[$"
+            },
+            {
+              "id": "c",
+              "text": "$[-1;2]$"
+            },
+            {
+              "id": "d",
+              "text": "$]-2;1[$"
+            },
+            {
+              "id": "e",
+              "text": "$]2;+\\infty[$"
+            },
+            {
+              "id": "f",
+              "text": "$]-\\infty;2[$"
+            }
+          ],
+          "answer": "a",
+          "hint": "La base est plus petite que $1$ : le sens de l'inégalité change.",
+          "correction": [
+            "La fonction $t\\mapsto\\left(\\dfrac13\\right)^{t}$ est strictement décroissante sur $\\mathbb{R}$.",
+            "Soit $x\\in\\mathbb{R}$. L'inéquation équivaut à : $x^{2}<x+2\\iff(x+1)(x-2)<0$",
+            "Donc : $\\boxed{S=\\,]-1;2[}$"
+          ],
+          "misconceptions": {
+            "b": "$0<\\dfrac13<1$ : la fonction est strictement décroissante, alors le sens change.",
+            "c": "L'inégalité est stricte : en $-1$ et en $2$, les deux membres sont égaux.",
+            "d": "Erreur de signe : $x^{2}-x-2=(x+1)(x-2)$.",
+            "e": "On n'a pas changé le sens et on a oublié un intervalle ; pour $x=3$ : $\\left(\\dfrac13\\right)^{9}<\\left(\\dfrac13\\right)^{5}$.",
+            "f": "Pour $x=-2$ : $\\left(\\dfrac13\\right)^{4}<\\left(\\dfrac13\\right)^{0}$, l'inégalité est fausse."
+          },
+          "verify": "expand((x+1)*(x-2)) == x**2-x-2",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lk4-1-q3",
+          "capacites": [
+            "2bac.exp.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Quelle est la dérivée de $f:x\\mapsto2^{\\frac1x}$ sur $]0;+\\infty[$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\dfrac{\\ln2}{x^{2}}\\,2^{\\frac1x}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac1x\\,2^{\\frac1x-1}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\ln2\\times2^{\\frac1x}$"
+            },
+            {
+              "id": "d",
+              "text": "$-\\dfrac1{x^{2}}\\,2^{\\frac1x}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{\\ln2}{x^{2}}\\,2^{\\frac1x}$"
+            },
+            {
+              "id": "f",
+              "text": "$-\\dfrac1{x^{2}\\ln2}\\,2^{\\frac1x}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $2^{\\frac1x}=e^{\\frac{\\ln2}x}$.",
+          "correction": [
+            "Soit $x>0$. On a : $f(x)=e^{u(x)}$ avec $u(x)=\\dfrac{\\ln2}x$, et $u'(x)=-\\dfrac{\\ln2}{x^{2}}$",
+            "Donc : $\\boxed{f'(x)=-\\dfrac{\\ln2}{x^{2}}\\,2^{\\frac1x}}$"
+          ],
+          "misconceptions": {
+            "b": "La formule $rx^{r-1}$ est pour une variable dans la base ; ici la variable est dans l'exposant.",
+            "c": "On a oublié la dérivée de l'exposant $\\dfrac1x$.",
+            "d": "On a oublié $\\ln2$ : $2^{\\frac1x}=e^{\\frac{\\ln2}x}$.",
+            "e": "Erreur de signe : la dérivée de $\\dfrac1x$ est $-\\dfrac1{x^{2}}$.",
+            "f": "On a divisé par $\\ln2$ ; c'est pour une primitive de $2^{x}$. Ici on multiplie."
+          },
+          "verify": "simplify(diff(exp(log(2)/x), x)+log(2)/x**2*exp(log(2)/x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lk4-1-q4",
+          "capacites": [
+            "2bac.exp.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Quel est l'ensemble des solutions dans $\\mathbb{R}$ de l'équation $9^{x}+6^{x}=2\\times4^{x}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\{0\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\{1\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\{-2;1\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\left\\{0;\\dfrac{\\ln2}{\\ln3-\\ln2}\\right\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\{0;1\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\varnothing$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Divise par $4^{x}$ et pose $t=\\left(\\dfrac32\\right)^{x}$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On divise par $4^{x}>0$ : $\\left(\\dfrac94\\right)^{x}+\\left(\\dfrac64\\right)^{x}=2$",
+            "On pose $t=\\left(\\dfrac32\\right)^{x}>0$. On a : $\\left(\\dfrac94\\right)^{x}=t^{2}$ et $\\left(\\dfrac64\\right)^{x}=t$",
+            "Alors : $t^{2}+t-2=0\\iff(t-1)(t+2)=0\\iff t=1$ $\\quad\\{t>0\\}$",
+            "Et : $\\left(\\dfrac32\\right)^{x}=1\\iff x\\ln\\dfrac32=0\\iff x=0$",
+            "Donc : $\\boxed{S=\\{0\\}}$"
+          ],
+          "misconceptions": {
+            "b": "$1$ est la valeur de $t=\\left(\\dfrac32\\right)^{x}$ ; il reste à résoudre $\\left(\\dfrac32\\right)^{x}=1$.",
+            "c": "Ce sont les racines de $t^{2}+t-2$ ; il faut $t>0$, puis revenir à $x$.",
+            "d": "On a remplacé la racine $-2$ par $2$ ; or $t=-2$ est impossible, et $2$ n'est pas une racine.",
+            "e": "$1$ ne convient pas : $9+6=15$ et $2\\times4=8$.",
+            "f": "$0$ convient : $1+1=2\\times1$."
+          },
+          "verify": "expand((x-1)*(x+2)) == x**2+x-2",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "lk4-1-m1",
+          "capacites": [
+            "2bac.exp.c1",
+            "2bac.exp.c3"
+          ],
+          "title": "Méthode : une équation avec trois bases",
+          "statement": "Résoudre dans $\\mathbb{R}$ l'équation : $3^{x}+4^{x}=5^{x}$.",
+          "method": [
+            "Diviser par $5^{x}$ pour obtenir une constante à droite.",
+            "Étudier la monotonie de la fonction obtenue à gauche.",
+            "Chercher une solution évidente.",
+            "Conclure : une fonction strictement monotone prend chaque valeur au plus une fois."
+          ],
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On divise par $5^{x}>0$ : $3^{x}+4^{x}=5^{x}\\iff f(x)=1$ avec $f(x)=\\left(\\dfrac35\\right)^{x}+\\left(\\dfrac45\\right)^{x}$",
+            "On a : $0<\\dfrac35<1$ et $0<\\dfrac45<1$, alors $f$ est la somme de deux fonctions strictement décroissantes sur $\\mathbb{R}$ : $f$ est strictement décroissante.",
+            "Et : $f(2)=\\dfrac9{25}+\\dfrac{16}{25}=1$",
+            "Alors $2$ est la seule solution. Donc : $\\boxed{S=\\{2\\}}$"
+          ],
+          "verify": "3**2+4**2 == 5**2",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lk4-2",
+      "number": 2,
+      "title": "Croissance et décroissance exponentielles",
+      "exercises": [
+        {
+          "id": "lk4-2-q1",
+          "capacites": [
+            "2bac.exp.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Une population est donnée par $N(t)=N_0\\times2^{\\frac t3}$, avec $t$ en années. Par combien est-elle multipliée en $9$ ans ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$8$"
+            },
+            {
+              "id": "b",
+              "text": "$6$"
+            },
+            {
+              "id": "c",
+              "text": "$3$"
+            },
+            {
+              "id": "d",
+              "text": "$9$"
+            },
+            {
+              "id": "e",
+              "text": "$2^{27}$"
+            },
+            {
+              "id": "f",
+              "text": "$18$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $\\dfrac{N(9)}{N_0}$.",
+          "correction": [
+            "On a : $\\dfrac{N(9)}{N_0}=2^{\\frac93}=2^{3}$",
+            "Donc : $\\boxed{\\text{elle est multipliée par }8}$"
+          ],
+          "misconceptions": {
+            "b": "On a écrit $2\\times3$ ; or elle est multipliée par $2$ trois fois de suite : $2^{3}$.",
+            "c": "C'est le nombre de fois où elle double ; il faut calculer $2^{3}$.",
+            "d": "C'est la durée, et non le coefficient.",
+            "e": "On a multiplié $9$ par $3$ dans l'exposant ; il faut diviser : $\\dfrac93=3$.",
+            "f": "On a écrit $2\\times9$ ; or $t$ est dans l'exposant."
+          },
+          "verify": "2**Rational(9,3) == 8",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lk4-2-q2",
+          "capacites": [
+            "2bac.exp.c1"
+          ],
+          "difficulty": "medium",
+          "question": "La température d'un liquide (en °C) est $T(t)=20+60e^{-0{,}1t}$, avec $t$ en minutes. On donne $\\ln3\\approx1{,}1$. Après combien de minutes environ est-elle égale à $40$ °C ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$11$"
+            },
+            {
+              "id": "b",
+              "text": "$4$"
+            },
+            {
+              "id": "c",
+              "text": "$2$"
+            },
+            {
+              "id": "d",
+              "text": "$3$"
+            },
+            {
+              "id": "e",
+              "text": "$110$"
+            },
+            {
+              "id": "f",
+              "text": "$0{,}11$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Isole l'exponentielle, puis applique $\\ln$.",
+          "correction": [
+            "Soit $t\\geq0$. On a : $T(t)=40\\iff60e^{-0{,}1t}=20\\iff e^{-0{,}1t}=\\dfrac13$",
+            "$\\iff-0{,}1t=-\\ln3\\iff t=10\\ln3$",
+            "Or $\\ln3\\approx1{,}1$. Donc : $\\boxed{t=10\\ln3\\approx11\\text{ minutes}}$"
+          ],
+          "misconceptions": {
+            "b": "On a oublié de retrancher $20$ : on a résolu $60e^{-0{,}1t}=40$.",
+            "c": "On a supposé que la baisse est la même chaque minute ; elle est exponentielle, et non linéaire.",
+            "d": "$3$ est le quotient $\\dfrac{60}{20}$ ; il faut encore prendre $\\ln3$ et diviser par $0{,}1$.",
+            "e": "On a divisé par $0{,}01$ au lieu de $0{,}1$.",
+            "f": "On a multiplié $\\ln3$ par $0{,}1$ ; il faut diviser par $0{,}1$."
+          },
+          "verify": "simplify(20+60*exp(-Rational(1,10)*10*log(3))) == 40",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lk4-2-q3",
+          "capacites": [
+            "2bac.exp.c1"
+          ],
+          "difficulty": "medium",
+          "question": "On donne $\\ln2\\approx0{,}693$ et $\\ln5\\approx1{,}609$. Quel est le plus petit entier naturel $n$ tel que $\\left(\\dfrac45\\right)^{n}\\leq\\dfrac1{10}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$11$"
+            },
+            {
+              "id": "b",
+              "text": "$10$"
+            },
+            {
+              "id": "c",
+              "text": "$5$"
+            },
+            {
+              "id": "d",
+              "text": "$13$"
+            },
+            {
+              "id": "e",
+              "text": "$3$"
+            },
+            {
+              "id": "f",
+              "text": "$0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Applique $\\ln$, et fais attention au signe de $\\ln\\dfrac45$.",
+          "correction": [
+            "Soit $n\\in\\mathbb{N}$. On a : $\\left(\\dfrac45\\right)^{n}\\leq\\dfrac1{10}\\iff n\\ln\\dfrac45\\leq-\\ln10$",
+            "Or $\\ln\\dfrac45<0$, alors cela équivaut à : $n\\geq\\dfrac{\\ln10}{\\ln5-2\\ln2}$",
+            "Et : $\\dfrac{\\ln10}{\\ln5-2\\ln2}\\approx\\dfrac{2{,}302}{0{,}223}\\approx10{,}3$",
+            "Donc : $\\boxed{n=11}$"
+          ],
+          "misconceptions": {
+            "b": "$\\dfrac{\\ln10}{\\ln5-2\\ln2}\\approx10{,}3$ : pour $n=10$, la puissance est encore plus grande que $\\dfrac1{10}$.",
+            "c": "On a écrit $n\\times\\dfrac15\\geq1$ ; or la diminution s'applique chaque fois à ce qui reste.",
+            "d": "$13$ convient, mais ce n'est pas le plus petit entier.",
+            "e": "On a divisé $\\ln10$ par $\\ln2$ ; il faut diviser par $\\ln\\dfrac54$.",
+            "f": "On n'a pas changé le sens en divisant par $\\ln\\dfrac45<0$ ; pour $n=0$, la puissance vaut $1$."
+          },
+          "verify": "(Rational(4,5)**11 <= Rational(1,10)) == True and (Rational(4,5)**10 > Rational(1,10)) == True",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lk4-2-q4",
+          "capacites": [
+            "2bac.exp.c1",
+            "2bac.exp.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Pour tout $n\\in\\mathbb{N}^{*}$, on pose $u_n=n^{2}\\left(\\dfrac34\\right)^{n}$. On donne $\\dfrac2{\\sqrt3}\\approx1{,}155$. Pour quel entier $n$ le terme $u_n$ est-il le plus grand ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$7$"
+            },
+            {
+              "id": "b",
+              "text": "$6$"
+            },
+            {
+              "id": "c",
+              "text": "$8$"
+            },
+            {
+              "id": "d",
+              "text": "$1$"
+            },
+            {
+              "id": "e",
+              "text": "$2$"
+            },
+            {
+              "id": "f",
+              "text": "il n'existe pas"
+            }
+          ],
+          "answer": "a",
+          "hint": "Compare $\\dfrac{u_{n+1}}{u_n}$ avec $1$.",
+          "correction": [
+            "Soit $n\\in\\mathbb{N}^{*}$. On a : $u_n>0$ et $\\dfrac{u_{n+1}}{u_n}=\\dfrac34\\left(1+\\dfrac1n\\right)^{2}$",
+            "$\\dfrac{u_{n+1}}{u_n}>1\\iff1+\\dfrac1n>\\dfrac2{\\sqrt3}\\iff n<\\dfrac1{\\frac2{\\sqrt3}-1}$",
+            "Or $\\dfrac1{\\frac2{\\sqrt3}-1}\\approx\\dfrac1{0{,}155}\\approx6{,}5$, alors $u_{n+1}>u_n$ pour $n\\leq6$ et $u_{n+1}<u_n$ pour $n\\geq7$.",
+            "Alors : $u_1<u_2<\\cdots<u_7$ et $u_7>u_8>\\cdots$",
+            "Donc : $\\boxed{n=7}$"
+          ],
+          "misconceptions": {
+            "b": "$\\dfrac{u_7}{u_6}=\\dfrac34\\times\\dfrac{49}{36}>1$ : $u_7$ est plus grand que $u_6$.",
+            "c": "$\\dfrac{u_8}{u_7}=\\dfrac34\\times\\dfrac{64}{49}<1$ : $u_8$ est plus petit que $u_7$.",
+            "d": "$\\left(\\dfrac34\\right)^{n}$ est décroissante, mais $n^{2}$ est croissante : au début, $n^{2}$ gagne.",
+            "e": "$\\dfrac{u_3}{u_2}=\\dfrac34\\times\\dfrac94=\\dfrac{27}{16}>1$ : $u_3$ est plus grand que $u_2$.",
+            "f": "$u_n$ tend vers $0$ et la suite est croissante puis décroissante : elle a un plus grand terme."
+          },
+          "verify": "49*Rational(3,4)**7 > 36*Rational(3,4)**6 and 49*Rational(3,4)**7 > 64*Rational(3,4)**8",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lk4-3",
+      "number": 3,
+      "title": "L'exponentielle et les suites",
+      "exercises": [
+        {
+          "id": "lk4-3-q1",
+          "capacites": [
+            "2bac.exp.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Pour tout $n\\in\\mathbb{N}$, on pose $S_n=1+e^{-1}+e^{-2}+\\cdots+e^{-n}$. Que vaut $\\displaystyle\\lim_{n\\to+\\infty}S_n$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac e{e-1}$"
+            },
+            {
+              "id": "b",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac1{e-1}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac1{1-e}$"
+            },
+            {
+              "id": "e",
+              "text": "$1$"
+            },
+            {
+              "id": "f",
+              "text": "$0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "C'est la somme des termes d'une suite géométrique de raison $e^{-1}$.",
+          "correction": [
+            "Soit $n\\in\\mathbb{N}$. On a : $S_n=\\dfrac{1-e^{-(n+1)}}{1-e^{-1}}$",
+            "Or $\\displaystyle\\lim_{n\\to+\\infty}e^{-(n+1)}=0$, alors $\\displaystyle\\lim_{n\\to+\\infty}S_n=\\dfrac1{1-\\frac1e}$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{n\\to+\\infty}S_n=\\dfrac e{e-1}}$"
+          ],
+          "misconceptions": {
+            "b": "On ajoute beaucoup de termes, mais c'est une somme géométrique de raison $\\dfrac1e$, avec $0<\\dfrac1e<1$ : elle est majorée.",
+            "c": "On a oublié le premier terme $1$ : c'est la limite de $e^{-1}+e^{-2}+\\cdots+e^{-n}$.",
+            "d": "La raison est $\\dfrac1e$, et non $e$ ; de plus ce nombre est négatif.",
+            "e": "$1$ est seulement le premier terme ; les autres sont strictement positifs.",
+            "f": "C'est la limite de $e^{-n}$, et non celle de la somme."
+          },
+          "verify": "simplify(1/(1-exp(-1))-E/(E-1)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lk4-3-q2",
+          "capacites": [
+            "2bac.exp.c2",
+            "2bac.exp.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $(u_n)$ la suite définie par $u_0=1$ et $u_{n+1}=u_ne^{-u_n}$. Quelle affirmation est vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(u_n)$ est décroissante et converge vers $0$"
+            },
+            {
+              "id": "b",
+              "text": "$(u_n)$ est croissante et converge vers $1$"
+            },
+            {
+              "id": "c",
+              "text": "$(u_n)$ est décroissante et tend vers $-\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "$(u_n)$ est décroissante et converge vers $\\dfrac1e$"
+            },
+            {
+              "id": "e",
+              "text": "$(u_n)$ converge vers $0$, mais n'est pas monotone"
+            },
+            {
+              "id": "f",
+              "text": "$(u_n)$ est constante"
+            }
+          ],
+          "answer": "a",
+          "hint": "Montre que $u_n>0$, puis étudie $\\dfrac{u_{n+1}}{u_n}$.",
+          "correction": [
+            "Par récurrence, $u_n>0$ pour tout $n$ : $u_0=1>0$, et si $u_n>0$, alors $u_{n+1}=u_ne^{-u_n}>0$.",
+            "Et : $\\dfrac{u_{n+1}}{u_n}=e^{-u_n}<1$, alors $(u_n)$ est décroissante et minorée par $0$ : elle converge vers un réel $\\ell\\geq0$.",
+            "La fonction $x\\mapsto xe^{-x}$ est continue, alors $\\ell=\\ell e^{-\\ell}$, c'est-à-dire $\\ell=0$ ou $e^{-\\ell}=1$ : dans les deux cas $\\ell=0$.",
+            "Donc : $\\boxed{(u_n)\\text{ est décroissante et converge vers }0}$"
+          ],
+          "misconceptions": {
+            "b": "$u_1=e^{-1}<1=u_0$ : la suite n'est pas croissante.",
+            "c": "Tous les termes sont strictement positifs : la suite est minorée par $0$.",
+            "d": "$\\dfrac1e$ est la valeur de $u_1$ ; la limite doit vérifier $\\ell=\\ell e^{-\\ell}$, alors $\\ell=0$.",
+            "e": "$\\dfrac{u_{n+1}}{u_n}=e^{-u_n}<1$ pour tout $n$ : la suite est décroissante.",
+            "f": "$u_1=e^{-1}\\neq u_0$."
+          },
+          "verify": "exp(-1) < 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lk4-3-q3",
+          "capacites": [
+            "2bac.exp.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $(u_n)$ la suite définie par $u_0=0$ et $u_{n+1}=\\ln\\left(e^{u_n}+2\\right)$. Quelle est l'expression de $u_n$ en fonction de $n$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$u_n=\\ln(2n+1)$"
+            },
+            {
+              "id": "b",
+              "text": "$u_n=2n$"
+            },
+            {
+              "id": "c",
+              "text": "$u_n=n\\ln3$"
+            },
+            {
+              "id": "d",
+              "text": "$u_n=n\\ln2$"
+            },
+            {
+              "id": "e",
+              "text": "$u_n=\\ln(n+2)$"
+            },
+            {
+              "id": "f",
+              "text": "$u_n=\\ln(2n)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $v_n=e^{u_n}$.",
+          "correction": [
+            "Soit $n\\in\\mathbb{N}$. On pose $v_n=e^{u_n}$. On a : $v_{n+1}=e^{\\ln\\left(e^{u_n}+2\\right)}=v_n+2$",
+            "Alors $(v_n)$ est une suite arithmétique de raison $2$ et de premier terme $v_0=e^{0}=1$ : $v_n=2n+1$",
+            "Donc : $\\boxed{(\\forall n\\in\\mathbb{N}) : u_n=\\ln(2n+1)}$"
+          ],
+          "misconceptions": {
+            "b": "C'est $e^{u_n}$ qui augmente de $2$ à chaque étape, et non $u_n$.",
+            "c": "$u_1=\\ln3$ est juste, mais $e^{u_n}$ est arithmétique et non géométrique : $u_2=\\ln5$.",
+            "d": "$u_1=\\ln(e^{0}+2)=\\ln3$, et non $\\ln2$.",
+            "e": "Pour $n=0$, on trouve $\\ln2\\neq u_0$.",
+            "f": "On a oublié $e^{u_0}=1$ ; de plus, $\\ln0$ n'existe pas."
+          },
+          "verify": "expand((2*(n+1)+1)-((2*n+1)+2)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lk4-3-q4",
+          "capacites": [
+            "2bac.exp.c2",
+            "2bac.exp.c4"
+          ],
+          "difficulty": "hard",
+          "question": "Pour tout entier $n\\geq2$, on note $x_n$ la solution unique de l'équation $xe^{x}=n$ dans $]0;+\\infty[$. On admet que $x_n\\to+\\infty$. Que vaut $\\displaystyle\\lim_{n\\to+\\infty}\\dfrac{x_n}{\\ln n}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$1$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "$e$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac1e$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Applique $\\ln$ à l'égalité $x_ne^{x_n}=n$, puis divise par $x_n$.",
+          "correction": [
+            "Soit $n\\geq2$. On a : $x_ne^{x_n}=n$, alors $\\ln(x_n)+x_n=\\ln n$",
+            "On divise par $x_n>0$ : $\\dfrac{\\ln n}{x_n}=1+\\dfrac{\\ln(x_n)}{x_n}$",
+            "Or $x_n\\to+\\infty$, alors $\\dfrac{\\ln(x_n)}{x_n}\\to0$, et $\\dfrac{\\ln n}{x_n}\\to1$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{n\\to+\\infty}\\dfrac{x_n}{\\ln n}=1}$"
+          ],
+          "misconceptions": {
+            "b": "$x_n$ est plus petit que $\\ln n$ pour $n$ grand, mais il est du même ordre : $\\dfrac{\\ln n}{x_n}=1+\\dfrac{\\ln(x_n)}{x_n}$.",
+            "c": "Pour $x_n\\geq1$, on a $e^{x_n}\\leq n$, alors $x_n\\leq\\ln n$ : le quotient est plus petit que $1$.",
+            "d": "On a confondu avec l'équation $xe^{x}=e$ ; ici on applique $\\ln$ aux deux membres.",
+            "e": "On a cru que $\\ln(x_n)$ et $x_n$ sont du même ordre ; or $\\dfrac{\\ln(x_n)}{x_n}\\to0$.",
+            "f": "Il n'y a pas de facteur $e$ : $\\ln\\left(x_ne^{x_n}\\right)=\\ln(x_n)+x_n$."
+          },
+          "verify": "limit(1+log(x)/x, x, oo) == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "lk4-3-m1",
+          "capacites": [
+            "2bac.exp.c2",
+            "2bac.exp.c3"
+          ],
+          "title": "Méthode : encadrer un produit avec l'exponentielle",
+          "statement": "Pour tout $n\\in\\mathbb{N}^{*}$, on pose $P_n=\\left(1+\\dfrac12\\right)\\left(1+\\dfrac1{2^{2}}\\right)\\cdots\\left(1+\\dfrac1{2^{n}}\\right)$. On rappelle que : $(\\forall x\\in\\mathbb{R}) : 1+x\\leq e^{x}$\n1) Montrer que : $(\\forall n\\in\\mathbb{N}^{*}) : P_n\\leq e$\n2) Montrer que la suite $(P_n)$ est convergente et que sa limite $\\ell$ vérifie : $\\dfrac32\\leq\\ell\\leq e$",
+          "method": [
+            "Appliquer l'inégalité à chaque facteur ; tous les facteurs sont positifs.",
+            "Le produit des exponentielles est l'exponentielle de la somme.",
+            "Calculer la somme géométrique dans l'exposant.",
+            "Étudier $\\dfrac{P_{n+1}}{P_n}$ pour la monotonie."
+          ],
+          "correction": [
+            "1) Soit $n\\in\\mathbb{N}^{*}$. Pour $k$ de $1$ à $n$ : $0<1+\\dfrac1{2^{k}}\\leq e^{\\frac1{2^{k}}}$. On multiplie : $P_n\\leq e^{\\frac12+\\frac1{2^{2}}+\\cdots+\\frac1{2^{n}}}$",
+            "Or $\\dfrac12+\\dfrac1{2^{2}}+\\cdots+\\dfrac1{2^{n}}=1-\\dfrac1{2^{n}}\\leq1$, et $\\exp$ est croissante. Donc : $\\boxed{(\\forall n\\in\\mathbb{N}^{*}) : P_n\\leq e}$",
+            "2) Soit $n\\in\\mathbb{N}^{*}$. On a : $P_n>0$ et $\\dfrac{P_{n+1}}{P_n}=1+\\dfrac1{2^{n+1}}>1$, alors $(P_n)$ est croissante.",
+            "Elle est croissante et majorée par $e$, alors elle converge vers un réel $\\ell$.",
+            "Et : $P_1=\\dfrac32\\leq P_n\\leq e$ pour tout $n\\in\\mathbb{N}^{*}$. On passe à la limite. Donc : $\\boxed{\\dfrac32\\leq\\ell\\leq e}$"
+          ],
+          "verify": "Rational(1,2)+Rational(1,4)+Rational(1,8)+Rational(1,16) == 1-Rational(1,16)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

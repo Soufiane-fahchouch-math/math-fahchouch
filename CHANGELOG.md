@@ -4,6 +4,7 @@ Toutes les modifications notables du projet. Format : date — résumé.
 
 ## 2026-12-31
 
+- **Chapitre 5 de la 2ème Bac SM en ligne : Fonctions exponentielles**, sur accord du professeur : 4 Parties, 12 sous-parties, 48 QCM et 8 exercices de méthode, nouveaux, capacités `2bac.exp.c1` à `c4`. Sa série générale est en ligne aussi (7 exercices, énoncés seulement). Service worker `mcf-v44`.
 - **« Signaler une erreur » ouvre Gmail**, sur demande du professeur (avant : Outlook s'ouvrait sur l'ordinateur). Sur ordinateur, un message Gmail vers l'adresse du professeur s'ouvre dans un nouvel onglet, avec l'objet déjà écrit ; sur téléphone, l'application mail s'ouvre comme avant. Même chose pour l'adresse en haut de l'accueil. L'adresse reste écrite en clair (`src/lib/mail.js`). Service worker `mcf-v43`.
 - **Chapitre 2 de la 2ème Bac SM en ligne : Suites numériques**, sur accord du professeur : 4 Parties, 12 sous-parties, 48 QCM et 8 exercices de méthode, nouveaux, capacités `2bac.suites.c1` à `c7`. Sa série générale est en ligne aussi (8 exercices, énoncés seulement). Service worker `mcf-v42`.
 - **Troisième chapitre de la 2ème Bac SM en ligne : Fonctions logarithmes** (chapitre 4), sur accord du professeur : 4 Parties, 12 sous-parties, 48 QCM et 8 exercices de méthode, nouveaux, capacités `2bac.ln.c1` à `c5`. Sa série générale est en ligne aussi (7 exercices, énoncés seulement). Service worker `mcf-v41`.

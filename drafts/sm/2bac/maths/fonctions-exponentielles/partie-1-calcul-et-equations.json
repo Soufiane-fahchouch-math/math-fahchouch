@@ -1,0 +1,743 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-1-calcul-et-equations",
+  "filiere": "sm",
+  "niveau": "2bac",
+  "matiere": "maths",
+  "chapter": "fonctions-exponentielles",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 1,
+  "title": "Calcul avec exp, équations et inéquations",
+  "summary": "Après cette Partie, tu sais utiliser les propriétés algébriques de l'exponentielle, poser $t=e^{x}$ avec $t>0$, et résoudre des équations, des inéquations et des systèmes.",
+  "capacites": [
+    "2bac.exp.c1",
+    "2bac.exp.c3"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-31"
+  },
+  "paragraphs": [
+    {
+      "id": "lk1-1",
+      "number": 1,
+      "title": "Propriétés algébriques",
+      "exercises": [
+        {
+          "id": "lk1-1-q1",
+          "capacites": [
+            "2bac.exp.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Quelle est la valeur de $e^{2\\ln3-\\ln6}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac32$"
+            },
+            {
+              "id": "b",
+              "text": "$3$"
+            },
+            {
+              "id": "c",
+              "text": "$1$"
+            },
+            {
+              "id": "d",
+              "text": "$\\ln\\dfrac32$"
+            },
+            {
+              "id": "e",
+              "text": "$54$"
+            },
+            {
+              "id": "f",
+              "text": "$0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Utilise $e^{a-b}=\\dfrac{e^{a}}{e^{b}}$ et $e^{2\\ln3}=\\left(e^{\\ln3}\\right)^{2}$.",
+          "correction": [
+            "On a : $e^{2\\ln3-\\ln6}=\\dfrac{\\left(e^{\\ln3}\\right)^{2}}{e^{\\ln6}}=\\dfrac96$",
+            "Donc : $\\boxed{e^{2\\ln3-\\ln6}=\\dfrac32}$"
+          ],
+          "misconceptions": {
+            "b": "On a calculé $e^{2\\ln3}-e^{\\ln6}=9-6$ ; or $e^{a-b}$ est un quotient, et non une différence.",
+            "c": "On a écrit $e^{2\\ln3}=2\\times3=6$ ; or $e^{2\\ln3}=3^{2}=9$.",
+            "d": "C'est la valeur de l'exposant $2\\ln3-\\ln6$ ; il reste à prendre l'exponentielle.",
+            "e": "On a multiplié $9$ par $6$ ; le signe « $-$ » dans l'exposant donne un quotient.",
+            "f": "Une exponentielle est toujours strictement positive."
+          },
+          "verify": "simplify(exp(2*log(3)-log(6))) == Rational(3,2)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lk1-1-q2",
+          "capacites": [
+            "2bac.exp.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Pour tout réel $x$, que vaut $\\dfrac{e^{2x+1}\\times\\left(e^{-x}\\right)^{3}}{e^{1-x}}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$1$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "$e^{2-2x}$"
+            },
+            {
+              "id": "d",
+              "text": "$e^{2x+3}$"
+            },
+            {
+              "id": "e",
+              "text": "$e^{6x}$"
+            },
+            {
+              "id": "f",
+              "text": "$e^{3x-x^{3}}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris tout sous la forme d'une seule exponentielle, puis réduis l'exposant.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On a : $\\left(e^{-x}\\right)^{3}=e^{-3x}$",
+            "L'exposant total est : $(2x+1)-3x-(1-x)=2x+1-3x-1+x=0$",
+            "Donc : $\\boxed{\\dfrac{e^{2x+1}\\times\\left(e^{-x}\\right)^{3}}{e^{1-x}}=e^{0}=1}$"
+          ],
+          "misconceptions": {
+            "b": "L'exposant total est $0$, mais $e^{0}=1$.",
+            "c": "Erreur de signe : diviser par $e^{1-x}$, c'est retrancher $1-x$, c'est-à-dire ajouter $x-1$.",
+            "d": "$\\left(e^{-x}\\right)^{3}=e^{-3x}$, et non $e^{3-x}$ : on multiplie l'exposant par $3$.",
+            "e": "On a perdu le signe « $-$ » : $\\left(e^{-x}\\right)^{3}=e^{-3x}$, et non $e^{3x}$.",
+            "f": "$\\left(e^{-x}\\right)^{3}=e^{-3x}$, et non $e^{(-x)^{3}}$."
+          },
+          "verify": "expand((2*x+1)-3*x-(1-x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lk1-1-q3",
+          "capacites": [
+            "2bac.exp.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Pour tout réel $x\\neq0$, à quoi est égal $\\dfrac{e^{3x}-1}{e^{x}-1}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$e^{2x}+e^{x}+1$"
+            },
+            {
+              "id": "b",
+              "text": "$e^{2x}$"
+            },
+            {
+              "id": "c",
+              "text": "$e^{2x}+1$"
+            },
+            {
+              "id": "d",
+              "text": "$e^{2x}-e^{x}+1$"
+            },
+            {
+              "id": "e",
+              "text": "$3$"
+            },
+            {
+              "id": "f",
+              "text": "$e^{2x}+2e^{x}+1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $a=e^{x}$ et factorise $a^{3}-1$.",
+          "correction": [
+            "Soit $x\\neq0$. On pose $a=e^{x}$, alors $a\\neq1$ et $e^{3x}=a^{3}$.",
+            "On a : $a^{3}-1=(a-1)(a^{2}+a+1)$",
+            "Donc : $\\boxed{\\dfrac{e^{3x}-1}{e^{x}-1}=e^{2x}+e^{x}+1}$"
+          ],
+          "misconceptions": {
+            "b": "On ne peut pas simplifier les « $-1$ » : ce sont des termes, et non des facteurs.",
+            "c": "Il manque le terme $e^{x}$ : $a^{3}-1=(a-1)(a^{2}+a+1)$.",
+            "d": "C'est le facteur de $a^{3}+1$ ; ici on factorise $a^{3}-1$.",
+            "e": "C'est la limite de ce quotient quand $x$ tend vers $0$ ; ce n'est pas sa valeur pour tout $x$.",
+            "f": "C'est $\\left(e^{x}+1\\right)^{2}$ ; le facteur de $a^{3}-1$ est $a^{2}+a+1$, sans le $2$."
+          },
+          "verify": "factor(x**3-1) == (x-1)*(x**2+x+1)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lk1-1-q4",
+          "capacites": [
+            "2bac.exp.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $x$ un réel tel que $e^{x}+e^{-x}=3$. Quelle est la valeur de $e^{3x}+e^{-3x}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$18$"
+            },
+            {
+              "id": "b",
+              "text": "$27$"
+            },
+            {
+              "id": "c",
+              "text": "$9$"
+            },
+            {
+              "id": "d",
+              "text": "$7$"
+            },
+            {
+              "id": "e",
+              "text": "$24$"
+            },
+            {
+              "id": "f",
+              "text": "$36$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Développe $\\left(e^{x}+e^{-x}\\right)^{3}$ et utilise $e^{x}\\times e^{-x}=1$.",
+          "correction": [
+            "On a : $(a+b)^{3}=a^{3}+b^{3}+3ab(a+b)$",
+            "Avec $a=e^{x}$ et $b=e^{-x}$ : $ab=1$ et $a+b=3$",
+            "Alors : $27=e^{3x}+e^{-3x}+3\\times1\\times3$",
+            "Donc : $\\boxed{e^{3x}+e^{-3x}=27-9=18}$"
+          ],
+          "misconceptions": {
+            "b": "On a écrit $\\left(e^{x}+e^{-x}\\right)^{3}=e^{3x}+e^{-3x}$ ; on a oublié les termes du milieu.",
+            "c": "On a multiplié $3$ par $3$ ; or $e^{3x}$ n'est pas $3e^{x}$.",
+            "d": "C'est la valeur de $e^{2x}+e^{-2x}=3^{2}-2$ ; il faut encore passer à l'exposant $3x$.",
+            "e": "On a retranché $3$ une seule fois : les termes du milieu sont $3e^{x}+3e^{-x}=3\\times3=9$.",
+            "f": "Erreur de signe : il faut retrancher $9$ de $27$, et non l'ajouter."
+          },
+          "verify": "expand((x+1/x)**3-3*(x+1/x)) == expand(x**3+1/x**3) and 27-9 == 18",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lk1-2",
+      "number": 2,
+      "title": "Équations",
+      "exercises": [
+        {
+          "id": "lk1-2-q1",
+          "capacites": [
+            "2bac.exp.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Quelle est la solution dans $\\mathbb{R}$ de l'équation $e^{x+2}=5$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\ln5-2$"
+            },
+            {
+              "id": "b",
+              "text": "$\\ln5+2$"
+            },
+            {
+              "id": "c",
+              "text": "$\\ln3$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{\\ln5}2$"
+            },
+            {
+              "id": "e",
+              "text": "$5-e^{2}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\ln\\dfrac52$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$e^{u}=5$ équivaut à $u=\\ln5$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On a : $e^{x+2}=5\\iff x+2=\\ln5$",
+            "Donc : $\\boxed{S=\\{\\ln5-2\\}}$"
+          ],
+          "misconceptions": {
+            "b": "Erreur de signe : $x+2=\\ln5$ donne $x=\\ln5-2$.",
+            "c": "On a écrit $e^{x}=5-2$ ; or $e^{x+2}=e^{x}\\times e^{2}$, et non $e^{x}+2$.",
+            "d": "C'est la solution de $e^{2x}=5$.",
+            "e": "$e^{x+2}=e^{x}\\times e^{2}$ : on divise par $e^{2}$, puis on applique $\\ln$.",
+            "f": "$\\ln\\dfrac52=\\ln5-\\ln2$ ; or il faut retrancher $2$, et non $\\ln2$."
+          },
+          "verify": "simplify(exp(log(5)-2+2)) == 5",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lk1-2-q2",
+          "capacites": [
+            "2bac.exp.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Quel est l'ensemble des solutions dans $\\mathbb{R}$ de l'équation $e^{2x}+2e^{x}-15=0$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\{\\ln3\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\{-5;3\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\{\\ln3;-\\ln5\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\{3\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\{\\ln5\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\varnothing$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $t=e^{x}$, avec $t>0$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On pose $t=e^{x}$, alors $t>0$.",
+            "L'équation devient : $t^{2}+2t-15=0\\iff(t-3)(t+5)=0\\iff t=3$ $\\quad\\{t>0\\}$",
+            "Et : $e^{x}=3\\iff x=\\ln3$",
+            "Donc : $\\boxed{S=\\{\\ln3\\}}$"
+          ],
+          "misconceptions": {
+            "b": "Ce sont les solutions en $t=e^{x}$ ; il faut garder $t>0$, puis revenir à $x$.",
+            "c": "$t=-5$ est impossible car $e^{x}>0$ ; et $e^{-\\ln5}=\\dfrac15$, et non $-5$.",
+            "d": "$3$ est la valeur de $e^{x}$ ; il reste à écrire $x=\\ln3$.",
+            "e": "Erreur de signe dans la factorisation : $t^{2}+2t-15=(t-3)(t+5)$.",
+            "f": "Une des deux valeurs de $t$ est négative, mais l'autre, $t=3$, convient."
+          },
+          "verify": "expand((x-3)*(x+5)) == x**2+2*x-15",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lk1-2-q3",
+          "capacites": [
+            "2bac.exp.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Quel est l'ensemble des solutions dans $\\mathbb{R}$ de l'équation $3e^{x}-4e^{-x}=1$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\left\\{\\ln\\dfrac43\\right\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\left\\{-1;\\dfrac43\\right\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\left\\{0;\\ln\\dfrac43\\right\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\left\\{\\dfrac{\\ln4}{\\ln3}\\right\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\left\\{\\ln\\dfrac34\\right\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\left\\{\\ln3-\\ln4;0\\right\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Multiplie par $e^{x}$, qui n'est jamais nul.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On multiplie par $e^{x}\\neq0$ : $3e^{2x}-4=e^{x}$",
+            "On pose $t=e^{x}>0$ : $3t^{2}-t-4=0\\iff(3t-4)(t+1)=0\\iff t=\\dfrac43$ $\\quad\\{t>0\\}$",
+            "Donc : $\\boxed{S=\\left\\{\\ln\\dfrac43\\right\\}}$"
+          ],
+          "misconceptions": {
+            "b": "Ce sont les racines de $3t^{2}-t-4$ ; il faut $t>0$, puis $x=\\ln t$.",
+            "c": "$0$ ne convient pas : $3e^{0}-4e^{0}=-1$. La racine $t=-1$ est impossible, car $e^{x}>0$.",
+            "d": "$\\ln\\dfrac43=\\ln4-\\ln3$ : ce n'est pas un quotient de logarithmes.",
+            "e": "La racine positive de $3t^{2}-t-4$ est $\\dfrac43$, et non $\\dfrac34$.",
+            "f": "$\\ln3-\\ln4=-\\ln\\dfrac43$ : on a changé le signe de la solution. Et $0$ ne convient pas, car $3e^{0}-4e^{0}=-1$."
+          },
+          "verify": "expand((3*x-4)*(x+1)) == 3*x**2-x-4",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lk1-2-q4",
+          "capacites": [
+            "2bac.exp.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Pour quelles valeurs du réel $m$ l'équation $e^{2x}-2me^{x}+m+6=0$ a-t-elle deux solutions distinctes dans $\\mathbb{R}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m\\in\\,]3;+\\infty[$"
+            },
+            {
+              "id": "b",
+              "text": "$m\\in\\,]-\\infty;-2[\\,\\cup\\,]3;+\\infty[$"
+            },
+            {
+              "id": "c",
+              "text": "$m\\in[3;+\\infty[$"
+            },
+            {
+              "id": "d",
+              "text": "$m\\in\\,]-2;3[$"
+            },
+            {
+              "id": "e",
+              "text": "$m\\in\\,]-6;-2[$"
+            },
+            {
+              "id": "f",
+              "text": "$m\\in\\,]0;+\\infty[$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $t=e^{x}$ : l'équation en $t$ doit avoir deux racines distinctes strictement positives.",
+          "correction": [
+            "On pose $t=e^{x}>0$ : $t^{2}-2mt+m+6=0$ $\\ (E)$. À chaque $t>0$ correspond un seul réel $x=\\ln t$.",
+            "Il faut et il suffit que $(E)$ ait deux racines distinctes strictement positives : $\\Delta>0$, somme $2m>0$ et produit $m+6>0$.",
+            "On a : $\\Delta=4(m^{2}-m-6)=4(m-3)(m+2)$, alors $\\Delta>0\\iff m<-2\\text{ ou }m>3$",
+            "Avec $m>0$, il reste $m>3$, et alors $m+6>0$.",
+            "Donc : $\\boxed{m\\in\\,]3;+\\infty[}$"
+          ],
+          "misconceptions": {
+            "b": "C'est la condition $\\Delta>0$ ; il faut aussi que les deux racines en $t$ soient strictement positives.",
+            "c": "Si $m=3$, on a $t^{2}-6t+9=(t-3)^{2}$ : une seule valeur de $t$, donc une seule solution.",
+            "d": "Dans ce cas $\\Delta<0$ : il n'y a pas de solution.",
+            "e": "La somme des racines est $2m<0$ et leur produit est positif : les deux racines en $t$ sont négatives.",
+            "f": "On a demandé seulement que la somme $2m$ soit positive ; il faut aussi $\\Delta>0$."
+          },
+          "verify": "expand((x-3)*(x+2)) == x**2-x-6 and discriminant(y**2-2*x*y+x+6, y).expand() == expand(4*(x-3)*(x+2))",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lk1-3",
+      "number": 3,
+      "title": "Inéquations, systèmes et ensembles de définition",
+      "exercises": [
+        {
+          "id": "lk1-3-q1",
+          "capacites": [
+            "2bac.exp.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Quel est l'ensemble des solutions dans $\\mathbb{R}$ de l'inéquation $e^{1-2x}>1$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\left]-\\infty;\\dfrac12\\right[$"
+            },
+            {
+              "id": "b",
+              "text": "$\\left]\\dfrac12;+\\infty\\right[$"
+            },
+            {
+              "id": "c",
+              "text": "$]-\\infty;0[$"
+            },
+            {
+              "id": "d",
+              "text": "$\\left]-\\infty;\\dfrac12\\right]$"
+            },
+            {
+              "id": "e",
+              "text": "$\\left]-\\infty;-\\dfrac12\\right[$"
+            },
+            {
+              "id": "f",
+              "text": "$\\mathbb{R}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $1=e^{0}$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On a : $e^{1-2x}>1\\iff1-2x>0\\iff x<\\dfrac12$",
+            "Donc : $\\boxed{S=\\left]-\\infty;\\dfrac12\\right[}$"
+          ],
+          "misconceptions": {
+            "b": "On divise par $-2<0$ : le sens de l'inégalité change.",
+            "c": "On a écrit $1-2x>1$ ; or $1=e^{0}$, alors il faut $1-2x>0$.",
+            "d": "Pour $x=\\dfrac12$, on a $e^{0}=1$ : l'inégalité est stricte.",
+            "e": "Erreur de signe : $1-2x>0$ équivaut à $2x<1$.",
+            "f": "$e^{u}>0$ est toujours vrai, mais $e^{u}>1$ demande $u>0$."
+          },
+          "verify": "solveset(1-2*x>0, x, S.Reals) == Interval.open(-oo, Rational(1,2))",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lk1-3-q2",
+          "capacites": [
+            "2bac.exp.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Quel est l'ensemble des solutions dans $\\mathbb{R}$ de l'inéquation $e^{2x}-3e^{x}\\leq4$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$]-\\infty;2\\ln2]$"
+            },
+            {
+              "id": "b",
+              "text": "$[-1;4]$"
+            },
+            {
+              "id": "c",
+              "text": "$]0;2\\ln2]$"
+            },
+            {
+              "id": "d",
+              "text": "$[2\\ln2;+\\infty[$"
+            },
+            {
+              "id": "e",
+              "text": "$]-\\infty;4]$"
+            },
+            {
+              "id": "f",
+              "text": "$]-\\infty;2\\ln2[$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Factorise $t^{2}-3t-4$ avec $t=e^{x}$, et utilise le signe de $t+1$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On a : $e^{2x}-3e^{x}-4=\\left(e^{x}-4\\right)\\left(e^{x}+1\\right)$",
+            "Or $e^{x}+1>0$, alors : $e^{2x}-3e^{x}\\leq4\\iff e^{x}\\leq4\\iff x\\leq\\ln4$",
+            "Donc : $\\boxed{S=\\,]-\\infty;2\\ln2]}$"
+          ],
+          "misconceptions": {
+            "b": "C'est l'ensemble des valeurs de $t$ pour $t^{2}-3t-4\\leq0$ ; il reste à revenir à $x$.",
+            "c": "$t=e^{x}$ est positif, mais $x$ peut être négatif : pour $x=-1$, l'inégalité est vraie.",
+            "d": "Le sens est inversé : $t^{2}-3t-4$ est négatif entre ses racines.",
+            "e": "On a confondu $e^{x}\\leq4$ et $x\\leq4$ : il faut prendre le logarithme, $x\\leq\\ln4$.",
+            "f": "Pour $x=2\\ln2$, on a $e^{x}=4$ et $16-12=4$ : l'égalité est permise."
+          },
+          "verify": "expand((x-4)*(x+1)) == x**2-3*x-4 and simplify(log(4)-2*log(2)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lk1-3-q3",
+          "capacites": [
+            "2bac.exp.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Quel couple $(x;y)$ est la solution dans $\\mathbb{R}^{2}$ du système : $e^{x}=3e^{y}$ et $x+y=2\\ln2+\\ln3$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(\\ln6;\\ln2)$"
+            },
+            {
+              "id": "b",
+              "text": "$(6;2)$"
+            },
+            {
+              "id": "c",
+              "text": "$(\\ln2;\\ln6)$"
+            },
+            {
+              "id": "d",
+              "text": "$(\\ln9;\\ln3)$"
+            },
+            {
+              "id": "e",
+              "text": "$(\\ln4;\\ln3)$"
+            },
+            {
+              "id": "f",
+              "text": "$\\left(\\dfrac{\\ln15}2;\\dfrac{\\ln9}2\\right)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Applique $\\ln$ à la première équation : tu obtiens un système en $x$ et $y$ du premier degré.",
+          "correction": [
+            "Soit $(x;y)\\in\\mathbb{R}^{2}$. On a : $e^{x}=3e^{y}\\iff x=y+\\ln3$",
+            "Alors : $x+y=2y+\\ln3$, et le système équivaut à $x=y+\\ln3$ et $2y+\\ln3=2\\ln2+\\ln3$",
+            "C'est-à-dire : $y=\\ln2$ et $x=\\ln2+\\ln3=\\ln6$",
+            "Donc : $\\boxed{S=\\{(\\ln6;\\ln2)\\}}$"
+          ],
+          "misconceptions": {
+            "b": "Ce sont les valeurs de $e^{x}$ et $e^{y}$ ; il faut encore prendre les logarithmes.",
+            "c": "On a échangé $x$ et $y$ : ici $e^{x}$ est le plus grand, car $e^{x}=3e^{y}$.",
+            "d": "La première équation est vraie, mais $\\ln9+\\ln3=\\ln27$, et non $\\ln12$.",
+            "e": "La deuxième équation est vraie, mais $e^{x}=4$ et $3e^{y}=9$.",
+            "f": "On a écrit $\\ln12+\\ln3=\\ln15$ et $\\ln12-\\ln3=\\ln9$ ; or $\\ln12+\\ln3=\\ln36$ et $\\ln12-\\ln3=\\ln4$."
+          },
+          "verify": "simplify(exp(log(6))-3*exp(log(2))) == 0 and simplify(expand_log(log(6)+log(2)-2*log(2)-log(3), force=True)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lk1-3-q4",
+          "capacites": [
+            "2bac.exp.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Quel est l'ensemble de définition de $f:x\\mapsto\\sqrt{\\dfrac{e^{x}-2}{\\ln x}}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$]0;\\ln2]\\,\\cup\\,]1;+\\infty[$"
+            },
+            {
+              "id": "b",
+              "text": "$]1;+\\infty[$"
+            },
+            {
+              "id": "c",
+              "text": "$[\\ln2;+\\infty[$"
+            },
+            {
+              "id": "d",
+              "text": "$]-\\infty;\\ln2]\\,\\cup\\,]1;+\\infty[$"
+            },
+            {
+              "id": "e",
+              "text": "$]0;\\ln2[\\,\\cup\\,]1;+\\infty[$"
+            },
+            {
+              "id": "f",
+              "text": "$]\\ln2;1[$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Place $\\ln2$ et $1$ sur une droite, puis fais le tableau de signe du quotient sur $]0;+\\infty[$.",
+          "correction": [
+            "On a : $D_f=\\left\\{x\\in\\mathbb{R}\\ /\\ x>0,\\ \\ln x\\neq0\\text{ et }\\dfrac{e^{x}-2}{\\ln x}\\geq0\\right\\}$",
+            "$e^{x}-2\\geq0\\iff x\\geq\\ln2$, et $\\ln x>0\\iff x>1$. Et $0<\\ln2<1$, car $1<2<e$.",
+            "Sur $]0;\\ln2]$ : $e^{x}-2\\leq0$ et $\\ln x<0$, alors le quotient est positif ou nul.",
+            "Sur $]\\ln2;1[$ : $e^{x}-2>0$ et $\\ln x<0$, alors le quotient est strictement négatif.",
+            "Sur $]1;+\\infty[$ : $e^{x}-2>0$ et $\\ln x>0$, alors le quotient est strictement positif.",
+            "Donc : $\\boxed{D_f=\\,]0;\\ln2]\\,\\cup\\,]1;+\\infty[}$"
+          ],
+          "misconceptions": {
+            "b": "On a oublié le cas où le numérateur et le dénominateur sont tous les deux négatifs.",
+            "c": "On a étudié seulement le numérateur ; pour $\\ln2<x<1$, on a $\\ln x<0$ et le quotient est négatif.",
+            "d": "Pour $x\\leq0$, $\\ln x$ n'existe pas.",
+            "e": "$\\ln2$ convient : le numérateur est nul, $\\ln(\\ln2)\\neq0$, et $\\sqrt0=0$.",
+            "f": "Sur cet intervalle le quotient est strictement négatif : c'est la condition contraire."
+          },
+          "verify": "(exp(Rational(1,2))-2 < 0) == True and (log(Rational(1,2)) < 0) == True and (log(2) < 1) == True",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "lk1-3-m1",
+          "capacites": [
+            "2bac.exp.c1"
+          ],
+          "title": "Méthode : inéquation du troisième degré en exponentielle",
+          "statement": "Résoudre dans $\\mathbb{R}$ l'inéquation : $e^{3x}-7e^{x}+6\\leq0$.",
+          "method": [
+            "Poser $t=e^{x}$, avec $t>0$.",
+            "Chercher une racine simple du polynôme $t^{3}-7t+6$, puis factoriser.",
+            "Étudier le signe seulement pour $t>0$.",
+            "Revenir à $x$ avec $\\ln$, qui est strictement croissante."
+          ],
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On pose $t=e^{x}$, alors $t>0$.",
+            "$1$ est une racine de $t^{3}-7t+6$, et on a : $t^{3}-7t+6=(t-1)(t^{2}+t-6)=(t-1)(t-2)(t+3)$",
+            "Or $t+3>0$, alors le signe est celui de $(t-1)(t-2)$.",
+            "Alors : $t^{3}-7t+6\\leq0\\iff1\\leq t\\leq2\\iff0\\leq x\\leq\\ln2$",
+            "Donc : $\\boxed{S=[0;\\ln2]}$"
+          ],
+          "verify": "factor(x**3-7*x+6) == (x-1)*(x-2)*(x+3)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lk1-3-m2",
+          "capacites": [
+            "2bac.exp.c1",
+            "2bac.exp.c3"
+          ],
+          "title": "Méthode : résoudre une équation avec la monotonie",
+          "statement": "Soit $g$ la fonction définie sur $\\mathbb{R}$ par $g(x)=e^{x}+x$.\n1) Montrer que $g$ est strictement croissante sur $\\mathbb{R}$, puis résoudre l'équation $g(x)=1$.\n2) Résoudre dans $\\mathbb{R}$ l'équation : $e^{x^{2}}+x^{2}=e^{3x-2}+3x-2$.",
+          "method": [
+            "Calculer $g'$ et chercher une solution évidente de $g(x)=1$.",
+            "Une fonction strictement monotone prend chaque valeur au plus une fois.",
+            "Reconnaître $g(x^{2})$ et $g(3x-2)$ dans l'équation de la question 2).",
+            "Utiliser : $g(a)=g(b)\\iff a=b$."
+          ],
+          "correction": [
+            "1) $g$ est dérivable sur $\\mathbb{R}$ et $(\\forall x\\in\\mathbb{R}) : g'(x)=e^{x}+1>0$, alors $g$ est strictement croissante sur $\\mathbb{R}$.",
+            "On a : $g(0)=e^{0}+0=1$, et $g$ est strictement croissante, alors $0$ est la seule solution : $\\boxed{S=\\{0\\}}$",
+            "2) Soit $x\\in\\mathbb{R}$. L'équation s'écrit : $g(x^{2})=g(3x-2)$",
+            "Or $g$ est strictement croissante, alors : $g(x^{2})=g(3x-2)\\iff x^{2}=3x-2\\iff(x-1)(x-2)=0$",
+            "Donc : $\\boxed{S=\\{1;2\\}}$"
+          ],
+          "verify": "expand((x-1)*(x-2)) == x**2-3*x+2 and exp(0)+0 == 1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

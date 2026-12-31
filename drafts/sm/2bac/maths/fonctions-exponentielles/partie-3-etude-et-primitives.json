@@ -1,0 +1,747 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-3-etude-et-primitives",
+  "filiere": "sm",
+  "niveau": "2bac",
+  "matiere": "maths",
+  "chapter": "fonctions-exponentielles",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 3,
+  "title": "Dérivées, étude de fonctions et primitives",
+  "summary": "Après cette Partie, tu sais dériver des fonctions avec $e^{u}$, étudier leurs variations, démontrer des inégalités, et trouver des primitives de la forme $u'e^{u}$.",
+  "capacites": [
+    "2bac.exp.c1",
+    "2bac.exp.c3",
+    "2bac.exp.c4"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-31"
+  },
+  "paragraphs": [
+    {
+      "id": "lk3-1",
+      "number": 1,
+      "title": "Dérivées",
+      "exercises": [
+        {
+          "id": "lk3-1-q1",
+          "capacites": [
+            "2bac.exp.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Quelle est la dérivée de $f:x\\mapsto x^{2}e^{3x}$ sur $\\mathbb{R}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x(3x+2)e^{3x}$"
+            },
+            {
+              "id": "b",
+              "text": "$6xe^{3x}$"
+            },
+            {
+              "id": "c",
+              "text": "$2xe^{3x}$"
+            },
+            {
+              "id": "d",
+              "text": "$x(x+2)e^{3x}$"
+            },
+            {
+              "id": "e",
+              "text": "$3x^{2}e^{3x}$"
+            },
+            {
+              "id": "f",
+              "text": "$2x+3e^{3x}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Utilise $(uv)'=u'v+uv'$ avec $v(x)=e^{3x}$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On a : $f'(x)=2xe^{3x}+x^{2}\\times3e^{3x}$",
+            "Donc : $\\boxed{f'(x)=x(3x+2)e^{3x}}$"
+          ],
+          "misconceptions": {
+            "b": "On a multiplié les deux dérivées ; or $(uv)'=u'v+uv'$.",
+            "c": "On a dérivé seulement $x^{2}$ ; il faut aussi dériver $e^{3x}$.",
+            "d": "La dérivée de $e^{3x}$ est $3e^{3x}$, et non $e^{3x}$.",
+            "e": "On a dérivé seulement $e^{3x}$ ; il faut aussi dériver $x^{2}$.",
+            "f": "On a ajouté les deux dérivées ; or $f$ est un produit."
+          },
+          "verify": "simplify(diff(x**2*exp(3*x), x)-x*(3*x+2)*exp(3*x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lk3-1-q2",
+          "capacites": [
+            "2bac.exp.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Quelle est la dérivée de $f:x\\mapsto\\dfrac{e^{x}-1}{e^{x}+1}$ sur $\\mathbb{R}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{2e^{x}}{\\left(e^{x}+1\\right)^{2}}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{-2e^{x}}{\\left(e^{x}+1\\right)^{2}}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{2e^{2x}}{\\left(e^{x}+1\\right)^{2}}$"
+            },
+            {
+              "id": "d",
+              "text": "$1$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{2e^{x}}{e^{x}+1}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{2}{\\left(e^{x}+1\\right)^{2}}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Applique la formule de la dérivée d'un quotient, puis simplifie le numérateur.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On a : $f'(x)=\\dfrac{e^{x}(e^{x}+1)-(e^{x}-1)e^{x}}{\\left(e^{x}+1\\right)^{2}}$",
+            "Et : $e^{x}(e^{x}+1)-(e^{x}-1)e^{x}=e^{x}\\times2$",
+            "Donc : $\\boxed{f'(x)=\\dfrac{2e^{x}}{\\left(e^{x}+1\\right)^{2}}}$"
+          ],
+          "misconceptions": {
+            "b": "On a inversé l'ordre : c'est $u'v-uv'$, et non $uv'-u'v$.",
+            "c": "Les termes $e^{2x}$ se simplifient : $e^{x}(e^{x}+1)-(e^{x}-1)e^{x}=2e^{x}$.",
+            "d": "On a divisé la dérivée du numérateur par celle du dénominateur ; ce n'est pas la dérivée d'un quotient.",
+            "e": "On a oublié le carré au dénominateur.",
+            "f": "On a oublié le facteur $e^{x}$ dans les dérivées $u'$ et $v'$."
+          },
+          "verify": "simplify(diff((exp(x)-1)/(exp(x)+1), x)-2*exp(x)/(exp(x)+1)**2) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lk3-1-q3",
+          "capacites": [
+            "2bac.exp.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Quelle est la dérivée de $f:x\\mapsto e^{x}\\ln x$ sur $]0;+\\infty[$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$e^{x}\\left(\\ln x+\\dfrac1x\\right)$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{e^{x}}x$"
+            },
+            {
+              "id": "c",
+              "text": "$e^{x}+\\dfrac1x$"
+            },
+            {
+              "id": "d",
+              "text": "$e^{x}\\left(\\ln x+1\\right)$"
+            },
+            {
+              "id": "e",
+              "text": "$e^{x}\\ln x$"
+            },
+            {
+              "id": "f",
+              "text": "$e^{x}\\left(\\ln x-\\dfrac1x\\right)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$f$ est un produit : dérive chaque facteur.",
+          "correction": [
+            "Soit $x>0$. On a : $f'(x)=e^{x}\\times\\ln x+e^{x}\\times\\dfrac1x$",
+            "Donc : $\\boxed{f'(x)=e^{x}\\left(\\ln x+\\dfrac1x\\right)}$"
+          ],
+          "misconceptions": {
+            "b": "On a multiplié les deux dérivées ; or $(uv)'=u'v+uv'$.",
+            "c": "On a ajouté les deux dérivées ; or $f$ est un produit.",
+            "d": "La dérivée de $\\ln x$ est $\\dfrac1x$, et non $1$.",
+            "e": "$\\exp$ est sa propre dérivée, mais il faut aussi dériver $\\ln x$.",
+            "f": "Erreur de signe : dans la dérivée d'un produit, on ajoute."
+          },
+          "verify": "simplify(diff(exp(x)*log(x), x)-exp(x)*(log(x)+1/x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lk3-1-q4",
+          "capacites": [
+            "2bac.exp.c4"
+          ],
+          "difficulty": "hard",
+          "question": "Quelle est la dérivée de $f:x\\mapsto x^{\\sqrt x}$ sur $]0;+\\infty[$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{\\ln x+2}{2\\sqrt x}\\,x^{\\sqrt x}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\sqrt x\\,x^{\\sqrt x-1}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\ln x\\;x^{\\sqrt x}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{\\ln x+2}{\\sqrt x}\\,x^{\\sqrt x}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{\\ln x}{2\\sqrt x}\\,x^{\\sqrt x}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac1{2x\\sqrt x}\\,x^{\\sqrt x}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $x^{\\sqrt x}=e^{\\sqrt x\\ln x}$.",
+          "correction": [
+            "Soit $x>0$. On a : $f(x)=e^{u(x)}$ avec $u(x)=\\sqrt x\\ln x$",
+            "Et : $u'(x)=\\dfrac{\\ln x}{2\\sqrt x}+\\dfrac{\\sqrt x}x=\\dfrac{\\ln x}{2\\sqrt x}+\\dfrac1{\\sqrt x}=\\dfrac{\\ln x+2}{2\\sqrt x}$",
+            "Or $f'(x)=u'(x)e^{u(x)}$.",
+            "Donc : $\\boxed{f'(x)=\\dfrac{\\ln x+2}{2\\sqrt x}\\,x^{\\sqrt x}}$"
+          ],
+          "misconceptions": {
+            "b": "La formule $rx^{r-1}$ est vraie pour un exposant constant ; ici l'exposant dépend de $x$.",
+            "c": "C'est la formule $(a^{x})'=(\\ln a)a^{x}$ avec $a$ constant ; ici la base dépend aussi de $x$.",
+            "d": "La dérivée de $\\sqrt x$ est $\\dfrac1{2\\sqrt x}$ : on a oublié le facteur $\\dfrac12$.",
+            "e": "On a dérivé seulement $\\sqrt x$ dans $\\sqrt x\\ln x$ ; il manque $\\sqrt x\\times\\dfrac1x$.",
+            "f": "On a multiplié les dérivées de $\\sqrt x$ et de $\\ln x$ ; or $\\sqrt x\\ln x$ est un produit."
+          },
+          "verify": "simplify(diff(sqrt(y)*log(y), y)-(log(y)+2)/(2*sqrt(y))) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lk3-2",
+      "number": 2,
+      "title": "Variations, inégalités et nombre de solutions",
+      "exercises": [
+        {
+          "id": "lk3-2-q1",
+          "capacites": [
+            "2bac.exp.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Quel est le maximum de $f:x\\mapsto xe^{-2x}$ sur $\\mathbb{R}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac1{2e}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac1e$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac e2$"
+            },
+            {
+              "id": "e",
+              "text": "$0$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac1{e^{2}}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Montre que $f'(x)=(1-2x)e^{-2x}$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On a : $f'(x)=e^{-2x}-2xe^{-2x}=(1-2x)e^{-2x}$, du signe de $1-2x$",
+            "Alors $f$ est croissante sur $\\left]-\\infty;\\dfrac12\\right]$ et décroissante sur $\\left[\\dfrac12;+\\infty\\right[$.",
+            "Donc : $\\boxed{\\text{le maximum est }f\\left(\\dfrac12\\right)=\\dfrac1{2e}}$"
+          ],
+          "misconceptions": {
+            "b": "C'est la valeur de $x$ où le maximum est atteint ; il faut calculer $f\\left(\\dfrac12\\right)$.",
+            "c": "C'est le maximum de $x\\mapsto xe^{-x}$ ; ici l'exposant est $-2x$.",
+            "d": "Erreur de signe dans l'exposant : $e^{-2\\times\\frac12}=e^{-1}$.",
+            "e": "$0$ est la limite en $+\\infty$ ; mais $f(x)>0$ pour $x>0$.",
+            "f": "C'est $f(1)$ ; or $f'$ s'annule en $\\dfrac12$, et non en $1$."
+          },
+          "verify": "simplify(diff(x*exp(-2*x), x)-(1-2*x)*exp(-2*x)) == 0 and Rational(1,2)*exp(-1) == 1/(2*E)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lk3-2-q2",
+          "capacites": [
+            "2bac.exp.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Quelles sont les abscisses des points d'inflexion de la courbe de $f:x\\mapsto x^{2}e^{x}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-2-\\sqrt2$ et $-2+\\sqrt2$"
+            },
+            {
+              "id": "b",
+              "text": "$-2$ et $0$"
+            },
+            {
+              "id": "c",
+              "text": "$2-\\sqrt2$ et $2+\\sqrt2$"
+            },
+            {
+              "id": "d",
+              "text": "$-1$"
+            },
+            {
+              "id": "e",
+              "text": "$0$"
+            },
+            {
+              "id": "f",
+              "text": "il n'y en a pas"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $f'(x)=(x^{2}+2x)e^{x}$, puis dérive encore.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On a : $f'(x)=(x^{2}+2x)e^{x}$ et $f''(x)=(2x+2+x^{2}+2x)e^{x}=(x^{2}+4x+2)e^{x}$",
+            "$x^{2}+4x+2=0\\iff(x+2)^{2}=2\\iff x=-2-\\sqrt2\\text{ ou }x=-2+\\sqrt2$",
+            "$f''$ s'annule en changeant de signe en chacun de ces deux réels.",
+            "Donc : $\\boxed{\\text{les abscisses sont }-2-\\sqrt2\\text{ et }-2+\\sqrt2}$"
+          ],
+          "misconceptions": {
+            "b": "Ce sont les zéros de $f'$ : les extremums, et non les points d'inflexion.",
+            "c": "Ce sont les racines de $x^{2}-4x+2$ ; ici $f''(x)=(x^{2}+4x+2)e^{x}$.",
+            "d": "C'est la solution de $2x+2=0$ ; on a dérivé seulement $x^{2}+2x$ et oublié de dériver $e^{x}$.",
+            "e": "$f''(0)=2\\neq0$ : la courbe n'a pas de point d'inflexion en $0$.",
+            "f": "$x^{2}+4x+2$ a deux racines et change de signe en chacune."
+          },
+          "verify": "simplify(diff(x**2*exp(x), x, 2)-(x**2+4*x+2)*exp(x)) == 0 and expand((-2+sqrt(2))**2+4*(-2+sqrt(2))+2) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lk3-2-q3",
+          "capacites": [
+            "2bac.exp.c1",
+            "2bac.exp.c3"
+          ],
+          "difficulty": "medium",
+          "question": "On donne $e^{2}\\approx7{,}4$. Combien de solutions dans $\\mathbb{R}$ a l'équation $e^{x}=2x^{2}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3$"
+            },
+            {
+              "id": "b",
+              "text": "$2$"
+            },
+            {
+              "id": "c",
+              "text": "$1$"
+            },
+            {
+              "id": "d",
+              "text": "$0$"
+            },
+            {
+              "id": "e",
+              "text": "$4$"
+            },
+            {
+              "id": "f",
+              "text": "une infinité"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris l'équation sous la forme $x^{2}e^{-x}=\\dfrac12$ et étudie $g:x\\mapsto x^{2}e^{-x}$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On a : $e^{x}=2x^{2}\\iff g(x)=\\dfrac12$ avec $g(x)=x^{2}e^{-x}$",
+            "Et $g'(x)=x(2-x)e^{-x}$ : $g$ est continue, strictement décroissante sur $]-\\infty;0]$, strictement croissante sur $[0;2]$, strictement décroissante sur $[2;+\\infty[$.",
+            "On a : $\\displaystyle\\lim_{x\\to-\\infty}g(x)=+\\infty$, $g(0)=0$, $g(2)=\\dfrac4{e^{2}}\\approx0{,}54$ et $\\displaystyle\\lim_{x\\to+\\infty}g(x)=0$",
+            "Or $0<\\dfrac12<\\dfrac4{e^{2}}$, alors $g$ prend la valeur $\\dfrac12$ une seule fois sur chacun des trois intervalles.",
+            "Donc : $\\boxed{\\text{l'équation a }3\\text{ solutions}}$"
+          ],
+          "misconceptions": {
+            "b": "On a oublié la solution négative, ou une des deux solutions positives.",
+            "c": "On a trouvé seulement la solution négative ; or $\\dfrac4{e^{2}}>\\dfrac12$ donne deux solutions positives.",
+            "d": "Avec $g(x)=x^{2}e^{-x}$ : $g$ est continue, $g(0)=0<\\dfrac12$ et $g(2)\\approx0{,}54>\\dfrac12$. Il y a donc une solution entre $0$ et $2$.",
+            "e": "La fonction $x\\mapsto x^{2}e^{-x}$ est strictement monotone sur $]-\\infty;0]$, $[0;2]$ et $[2;+\\infty[$ : une seule solution sur chacun, donc pas quatre.",
+            "f": "La courbe de $x\\mapsto x^{2}e^{-x}$ change de sens deux fois seulement : elle coupe une droite horizontale en trois points au plus."
+          },
+          "verify": "simplify(diff(x**2*exp(-x), x)-x*(2-x)*exp(-x)) == 0 and (4/exp(2) > Rational(1,2)) == True",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lk3-2-q4",
+          "capacites": [
+            "2bac.exp.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Quel est le plus grand réel $k$ tel que : $(\\forall x>0) : e^{x}\\geq kx^{2}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{e^{2}}4$"
+            },
+            {
+              "id": "b",
+              "text": "$e$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac4{e^{2}}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "e",
+              "text": "$e^{2}$"
+            },
+            {
+              "id": "f",
+              "text": "$2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$k$ doit être plus petit ou égal au minimum de $x\\mapsto\\dfrac{e^{x}}{x^{2}}$ sur $]0;+\\infty[$.",
+          "correction": [
+            "Soit $x>0$. On a : $e^{x}\\geq kx^{2}\\iff k\\leq g(x)$ avec $g(x)=\\dfrac{e^{x}}{x^{2}}$",
+            "$g'(x)=\\dfrac{x^{2}e^{x}-2xe^{x}}{x^{4}}=\\dfrac{(x-2)e^{x}}{x^{3}}$, du signe de $x-2$",
+            "Alors $g$ est décroissante sur $]0;2]$ et croissante sur $[2;+\\infty[$ : son minimum est $g(2)=\\dfrac{e^{2}}4$.",
+            "L'inégalité est vraie pour tout $x>0$ si et seulement si $k\\leq\\dfrac{e^{2}}4$.",
+            "Donc : $\\boxed{k=\\dfrac{e^{2}}4}$"
+          ],
+          "misconceptions": {
+            "b": "Pour $x=1$, on a $e\\geq k$, mais il faut l'inégalité pour tout $x>0$ : avec $x=2$, $e^{2}<4e$.",
+            "c": "C'est le maximum de $\\dfrac{x^{2}}{e^{x}}$ ; il faut prendre l'inverse.",
+            "d": "L'inégalité est vraie avec $k=\\dfrac12$, mais ce n'est pas le plus grand réel possible.",
+            "e": "On a oublié de diviser par $x^{2}=4$ : le minimum de $\\dfrac{e^{x}}{x^{2}}$ est $\\dfrac{e^{2}}{2^{2}}$.",
+            "f": "C'est la valeur de $x$ où le minimum est atteint, et non le minimum."
+          },
+          "verify": "simplify(diff(exp(x)/x**2, x)-(x-2)*exp(x)/x**3) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "lk3-2-m1",
+          "capacites": [
+            "2bac.exp.c3"
+          ],
+          "title": "Méthode : une inégalité et un encadrement",
+          "statement": "1) Montrer que : $(\\forall x\\in\\mathbb{R}) : xe^{x}\\geq e^{x}-1$\n2) En déduire que, pour tous réels $a$ et $b$ : si $a<b$, alors $e^{a}\\leq\\dfrac{e^{b}-e^{a}}{b-a}\\leq e^{b}$",
+          "method": [
+            "Étudier les variations de $h:x\\mapsto xe^{x}-e^{x}+1$.",
+            "Pour l'inégalité de droite, prendre $x=b-a$, puis multiplier par $e^{a}$.",
+            "Pour l'inégalité de gauche, prendre $x=a-b$, puis multiplier par $e^{b}$.",
+            "Diviser par $b-a>0$."
+          ],
+          "correction": [
+            "1) On considère la fonction $h:x\\mapsto xe^{x}-e^{x}+1$ sur $\\mathbb{R}$. On a : $h'(x)=e^{x}+xe^{x}-e^{x}=xe^{x}$, du signe de $x$",
+            "Alors $h$ admet un minimum en $0$, et $h(0)=0$. Donc : $\\boxed{(\\forall x\\in\\mathbb{R}) : xe^{x}\\geq e^{x}-1}$",
+            "2) Soient $a<b$. Avec $x=b-a$ : $(b-a)e^{b-a}\\geq e^{b-a}-1$. On multiplie par $e^{a}>0$ : $(b-a)e^{b}\\geq e^{b}-e^{a}$",
+            "Avec $x=a-b$ : $(a-b)e^{a-b}\\geq e^{a-b}-1$. On multiplie par $e^{b}>0$ : $(a-b)e^{a}\\geq e^{a}-e^{b}$, c'est-à-dire $(b-a)e^{a}\\leq e^{b}-e^{a}$",
+            "On divise par $b-a>0$. Donc : $\\boxed{e^{a}\\leq\\dfrac{e^{b}-e^{a}}{b-a}\\leq e^{b}}$"
+          ],
+          "verify": "simplify(diff(x*exp(x)-exp(x)+1, x)-x*exp(x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lk3-3",
+      "number": 3,
+      "title": "Primitives",
+      "exercises": [
+        {
+          "id": "lk3-3-q1",
+          "capacites": [
+            "2bac.exp.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Quelle fonction est une primitive de $f:x\\mapsto xe^{-x^{2}}$ sur $\\mathbb{R}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto-\\dfrac12e^{-x^{2}}$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto\\dfrac12e^{-x^{2}}$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto-2e^{-x^{2}}$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto\\dfrac{x^{2}}2e^{-x^{2}}$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto e^{-x^{2}}$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto(1-2x^{2})e^{-x^{2}}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $u(x)=-x^{2}$ et compare $f$ avec $u'e^{u}$.",
+          "correction": [
+            "On pose $u(x)=-x^{2}$. On a : $u'(x)=-2x$",
+            "Alors : $f=-\\dfrac12u'e^{u}$",
+            "Donc : $\\boxed{x\\mapsto-\\dfrac12e^{-x^{2}}\\text{ est une primitive de }f}$"
+          ],
+          "misconceptions": {
+            "b": "Erreur de signe : la dérivée de $-x^{2}$ est $-2x$.",
+            "c": "On a multiplié par $-2$ ; il faut diviser par $-2$.",
+            "d": "On a pris une primitive de $x$ seulement ; sa dérivée contient un autre terme.",
+            "e": "Sa dérivée est $-2xe^{-x^{2}}$ : il manque le facteur $-\\dfrac12$.",
+            "f": "C'est la dérivée de $f$, et non une primitive."
+          },
+          "verify": "simplify(diff(-exp(-x**2)/2, x)-x*exp(-x**2)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lk3-3-q2",
+          "capacites": [
+            "2bac.exp.c3",
+            "2bac.exp.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Quelle fonction est une primitive de $f:x\\mapsto\\dfrac1{1+e^{-x}}$ sur $\\mathbb{R}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto\\ln\\left(1+e^{x}\\right)$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto\\ln\\left(1+e^{-x}\\right)$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto-\\ln\\left(1+e^{-x}\\right)$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto x+e^{x}$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto-\\dfrac1{1+e^{-x}}$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto x\\ln\\left(1+e^{-x}\\right)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Multiplie le numérateur et le dénominateur par $e^{x}$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On multiplie en haut et en bas par $e^{x}$ : $f(x)=\\dfrac{e^{x}}{e^{x}+1}$",
+            "On pose $u(x)=e^{x}+1>0$. On a : $u'(x)=e^{x}$, alors $f=\\dfrac{u'}u$",
+            "Donc : $\\boxed{x\\mapsto\\ln\\left(1+e^{x}\\right)\\text{ est une primitive de }f}$"
+          ],
+          "misconceptions": {
+            "b": "Sa dérivée est $\\dfrac{-e^{-x}}{1+e^{-x}}$ : il faut d'abord transformer $f$.",
+            "c": "Sa dérivée est $\\dfrac{e^{-x}}{1+e^{-x}}=\\dfrac1{e^{x}+1}$, et non $f(x)$.",
+            "d": "On a écrit $\\dfrac1{1+e^{-x}}=1+e^{x}$ ; l'inverse d'une somme n'est pas la somme des inverses.",
+            "e": "C'est la forme de la primitive de $\\dfrac{u'}{u^{2}}$ ; ici on n'a pas ce type.",
+            "f": "Sa dérivée est $\\ln\\left(1+e^{-x}\\right)-\\dfrac{x}{e^{x}+1}$ : en $0$, elle vaut $\\ln2$, et non $f(0)=\\dfrac12$."
+          },
+          "verify": "simplify(diff(log(1+exp(x)), x)-1/(1+exp(-x))) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lk3-3-q3",
+          "capacites": [
+            "2bac.exp.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Quelle fonction est une primitive de $f:x\\mapsto\\dfrac{e^{x}}{\\sqrt{e^{x}+3}}$ sur $\\mathbb{R}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto2\\sqrt{e^{x}+3}$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto\\sqrt{e^{x}+3}$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto\\dfrac12\\sqrt{e^{x}+3}$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto\\ln\\left(e^{x}+3\\right)$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto\\ln\\sqrt{e^{x}+3}$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto\\dfrac23\\left(e^{x}+3\\right)\\sqrt{e^{x}+3}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Rappel : $\\left(\\sqrt u\\right)'=\\dfrac{u'}{2\\sqrt u}$.",
+          "correction": [
+            "On pose $u(x)=e^{x}+3>0$. On a : $u'(x)=e^{x}$",
+            "Alors : $f=\\dfrac{u'}{\\sqrt u}=2\\times\\dfrac{u'}{2\\sqrt u}=2\\left(\\sqrt u\\right)'$",
+            "Donc : $\\boxed{x\\mapsto2\\sqrt{e^{x}+3}\\text{ est une primitive de }f}$"
+          ],
+          "misconceptions": {
+            "b": "Sa dérivée est $\\dfrac{e^{x}}{2\\sqrt{e^{x}+3}}$ : il manque le facteur $2$.",
+            "c": "On a divisé par $2$ ; il faut multiplier par $2$.",
+            "d": "C'est une primitive de $\\dfrac{u'}u$ ; ici on a $\\dfrac{u'}{\\sqrt u}$.",
+            "e": "Sa dérivée est $\\dfrac{e^{x}}{2(e^{x}+3)}$ : la racine a disparu.",
+            "f": "C'est une primitive de $u'\\sqrt u$, et non de $\\dfrac{u'}{\\sqrt u}$."
+          },
+          "verify": "simplify(diff(2*sqrt(exp(x)+3), x)-exp(x)/sqrt(exp(x)+3)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lk3-3-q4",
+          "capacites": [
+            "2bac.exp.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $F$ la primitive sur $\\mathbb{R}$ de $f:x\\mapsto(x^{2}+1)e^{x}$ qui s'annule en $0$. Quelle est l'expression de $F(x)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(x^{2}-2x+3)e^{x}-3$"
+            },
+            {
+              "id": "b",
+              "text": "$(x^{2}-2x+3)e^{x}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\left(\\dfrac{x^{3}}3+x\\right)e^{x}$"
+            },
+            {
+              "id": "d",
+              "text": "$(x^{2}-2x+1)e^{x}-1$"
+            },
+            {
+              "id": "e",
+              "text": "$(x^{2}+1)e^{x}-1$"
+            },
+            {
+              "id": "f",
+              "text": "$(x^{2}+2x+3)e^{x}-3$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche une primitive de la forme $x\\mapsto(ax^{2}+bx+c)e^{x}$.",
+          "correction": [
+            "On pose $G(x)=(ax^{2}+bx+c)e^{x}$. On a : $G'(x)=\\left(ax^{2}+(2a+b)x+b+c\\right)e^{x}$",
+            "$G'=f$ si $a=1$, $2a+b=0$ et $b+c=1$, c'est-à-dire $a=1$, $b=-2$ et $c=3$.",
+            "Alors : $F(x)=(x^{2}-2x+3)e^{x}+k$ avec $F(0)=3+k=0$, c'est-à-dire $k=-3$.",
+            "Donc : $\\boxed{F(x)=(x^{2}-2x+3)e^{x}-3}$"
+          ],
+          "misconceptions": {
+            "b": "C'est une primitive de $f$, mais elle vaut $3$ en $0$ : on a oublié la constante.",
+            "c": "On a multiplié les primitives des deux facteurs ; or la dérivée d'un produit a deux termes.",
+            "d": "On a écrit $b+c=-1$ au lieu de $b+c=1$ : avec $b=-2$, on trouve $c=3$, et non $c=1$.",
+            "e": "On a dérivé seulement $e^{x}$ : la dérivée de cette fonction est $(x^{2}+2x+1)e^{x}$.",
+            "f": "Erreur de signe : la condition $2a+b=0$ avec $a=1$ donne $b=-2$."
+          },
+          "verify": "simplify(diff((x**2-2*x+3)*exp(x)-3, x)-(x**2+1)*exp(x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "lk3-3-m1",
+          "capacites": [
+            "2bac.exp.c3",
+            "2bac.exp.c4"
+          ],
+          "title": "Méthode : décomposer avant de chercher une primitive",
+          "statement": "Soit $f(x)=\\dfrac1{e^{x}(e^{x}+1)}$ sur $\\mathbb{R}$.\n1) Montrer que : $(\\forall x\\in\\mathbb{R}) : f(x)=e^{-x}-1+\\dfrac{e^{x}}{e^{x}+1}$\n2) En déduire la primitive $F$ de $f$ sur $\\mathbb{R}$ telle que $F(0)=\\ln2$.",
+          "method": [
+            "Pour la question 1), partir du membre de droite et réduire au même dénominateur.",
+            "Chercher une primitive de chaque terme ; le dernier est de la forme $\\dfrac{u'}u$.",
+            "Ajouter une constante $c$ et la trouver avec $F(0)=\\ln2$."
+          ],
+          "correction": [
+            "1) Soit $x\\in\\mathbb{R}$. On pose $t=e^{x}$. On a : $\\dfrac1t-1+\\dfrac t{t+1}=\\dfrac{(t+1)-t(t+1)+t^{2}}{t(t+1)}=\\dfrac1{t(t+1)}$",
+            "Donc : $(\\forall x\\in\\mathbb{R}) : f(x)=e^{-x}-1+\\dfrac{e^{x}}{e^{x}+1}$",
+            "2) Les primitives de $f$ sur $\\mathbb{R}$ sont : $F(x)=-e^{-x}-x+\\ln(e^{x}+1)+c$ $\\quad\\{e^{x}+1>0\\}$",
+            "$F(0)=-1-0+\\ln2+c=\\ln2\\iff c=1$",
+            "Donc : $\\boxed{F(x)=1-e^{-x}-x+\\ln(e^{x}+1)}$"
+          ],
+          "verify": "simplify(1/x-1+x/(x+1)-1/(x*(x+1))) == 0 and simplify(diff(1-exp(-x)-x+log(exp(x)+1), x)-1/(exp(x)*(exp(x)+1))) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

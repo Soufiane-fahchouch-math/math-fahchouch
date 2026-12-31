@@ -195,6 +195,54 @@
           "file": "fonctions-logarithmes/partie-4-base-a-et-suites.json"
         }
       ]
+    },
+    {
+      "id": "fonctions-exponentielles",
+      "number": 5,
+      "mode": "entrainement",
+      "semestre": "s1",
+      "title": {
+        "fr": "Fonctions exponentielles",
+        "en": "Exponential functions"
+      },
+      "lessons": [
+        {
+          "id": "partie-1-calcul-et-equations",
+          "number": 1,
+          "title": {
+            "fr": "Calcul avec exp, équations et inéquations",
+            "en": "Calculating with exp, equations and inequalities"
+          },
+          "file": "fonctions-exponentielles/partie-1-calcul-et-equations.json"
+        },
+        {
+          "id": "partie-2-limites-et-continuite",
+          "number": 2,
+          "title": {
+            "fr": "Limites, continuité et branches infinies",
+            "en": "Limits, continuity and infinite branches"
+          },
+          "file": "fonctions-exponentielles/partie-2-limites-et-continuite.json"
+        },
+        {
+          "id": "partie-3-etude-et-primitives",
+          "number": 3,
+          "title": {
+            "fr": "Dérivées, étude de fonctions et primitives",
+            "en": "Derivatives, study of functions and antiderivatives"
+          },
+          "file": "fonctions-exponentielles/partie-3-etude-et-primitives.json"
+        },
+        {
+          "id": "partie-4-base-a-et-suites",
+          "number": 4,
+          "title": {
+            "fr": "Exponentielle de base a, modèles et suites",
+            "en": "Exponential to base a, models and sequences"
+          },
+          "file": "fonctions-exponentielles/partie-4-base-a-et-suites.json"
+        }
+      ]
     }
   ]
 }
