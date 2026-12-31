@@ -10,13 +10,13 @@ export const SETTINGS = Object.freeze({
    *  index.html, manifest.webmanifest and styleguide/index.html get it at deploy time
    *  (tools/apply-site-settings.mjs); the app reads it from here. */
   site: Object.freeze({
-    name: 'Math Contrôle · Fahchouch',
-    shortName: 'Math Contrôle',
-    /** The header shows the name split on " · " with a coloured dot. */
+    name: 'Fahchouch Math',
+    shortName: 'Fahchouch Math',
+    /** If the name contains " · ", the header shows a coloured dot there. */
     separator: ' · ',
     themeColor: '#f8f4ea',
     backgroundColor: '#f8f4ea',
-    /** Author shown on the home page (small card) and in the footer. */
+    /** Author: the name is shown in the footer, the e-mail on the home page and in the footer. */
     author: Object.freeze({
       name: 'Soufiane Fahchouch',
       email: 'soufiane.fahchouch.1@gmail.com',

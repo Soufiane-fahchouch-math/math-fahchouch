@@ -1,4 +1,4 @@
-# MASTER BRIEF — Math Contrôle · Fahchouch
+# MASTER BRIEF — Fahchouch Math
 
 > Single source of truth for Claude Code. Read it fully, then work **step by step** through "Build steps". Do not change a decision without asking the teacher.
 
@@ -12,7 +12,7 @@ Constraints: 100% free (GitHub Pages + Supabase free plan, no credit card, no pa
 - Back end: **Supabase free plan**: Postgres + Auth + Row Level Security + RPC / Edge Functions.
 - Math: **KaTeX** (LaTeX). Figures/curves: inline SVG or images in Supabase Storage.
 - Framework: keep it simple and deployable on GitHub Pages without paid tools (decide in the plan: plain JS or a small build tool).
-- Site name: **"Math Contrôle · Fahchouch"**, written only in `src/config/settings.js` (`SETTINGS.site`).
+- Site name: **"Fahchouch Math"** (since 2026-12-31, teacher's decision), written only in `src/config/settings.js` (`SETTINGS.site`).
 
 ## 3. Security rules (non-negotiable)
 - The repo is PUBLIC. Never commit: **exam** questions, options, correct answers, student data, `service_role` key, DB password, `.env`. Set `.gitignore` in the first commit. The ONLY question content allowed in the repo is the **public practice bank** (section 6c), which is public by design.
@@ -80,7 +80,7 @@ Constraints: 100% free (GitHub Pages + Supabase free plan, no credit card, no pa
 - Data model must leave room for later features (parameterized questions with changing numbers, spaced revision of weak skills, 5-minute "flash" quizzes, pre-exam revision paths, numeric/expression answers, interactive graphs, student progress sheet, Arabic UI). Do not build these yet.
 
 ## 6f. Home page & resources (decision 2026-12-02, updated the same day — see 6g)
-- Home page shows a **compact one-line teacher bar**: name · ✉ (`SETTINGS.site.author`). No role line (removed 2026-12-30, teacher's decision), no school name, phone or address anywhere.
+- Home page shows a **compact one-line teacher bar**: ✉ and the e-mail address (`SETTINGS.site.author.email`). The name was removed from it on 2026-12-31 (teacher's decision); it stays in the footer. No role line (removed 2026-12-30, teacher's decision), no school name, phone or address anywhere.
 - **Email**: `soufiane.fahchouch.1@gmail.com`, a **single value** in `src/config/settings.js` (`SETTINGS.site.author.email`), used by the teacher bar, the footer and every « Signaler une erreur » link. Empty value → no mail link. (The old address remains in old git history only.)
 - **Ressources** section: PDF documents and devoirs maison listed in `resources/catalog.json` (file in the repo or Google Drive link). Devoirs have a due date; their correction unlocks on a date (display only: add the correction file on that date). Public: never exam material. Guide: `docs/GUIDE_RESSOURCES.md`.
 

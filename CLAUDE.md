@@ -1,4 +1,4 @@
-# CLAUDE.md — Math Contrôle · Fahchouch
+# CLAUDE.md — Fahchouch Math
 
 Read `SPEC.md` first (the master brief). It holds every product, design and security decision plus the build steps. Do not change decisions without asking.
 

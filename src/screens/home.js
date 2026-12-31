@@ -1,7 +1,7 @@
 // Home: ONLY the compact teacher bar and the LEVELS (the footer is drawn by app.js).
 // A level with "locked": true in courses/catalog.json shows a padlock and
-// « Bientôt disponible » and cannot be opened. Name, role and e-mail come
-// from settings.js (one value each).
+// « Bientôt disponible » and cannot be opened. The e-mail comes
+// from settings.js (one value).
 import { h } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { t } from '../i18n/i18n.js';
@@ -13,13 +13,12 @@ import { SETTINGS } from '../config/settings.js';
 
 export function title() { return ''; }
 
-/** Teacher bar: name · ✉ + the e-mail ADDRESS in clear (hidden if no e-mail in
+/** Teacher bar: ✉ + the e-mail ADDRESS in clear (hidden if no e-mail in
  *  settings.js). The address is shown as text so it can be read and copied even when the
  *  computer has no mail application set up; it wraps to its own line on a phone. */
 export function teacherBar() {
   const { name, email } = SETTINGS.site.author;
   return h('aside', { class: 'teacher-bar', 'aria-label': t('home.authorLabel') },
-    h('strong', null, name),
     email ? h('a', {
       class: 'btn btn-ghost btn-sm teacher-mail',
       href: `mailto:${email}`,

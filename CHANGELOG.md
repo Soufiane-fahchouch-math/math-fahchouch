@@ -2,6 +2,10 @@
 
 Toutes les modifications notables du projet. Format : date — résumé.
 
+## 2026-12-31
+
+- **Le site s'appelle « Fahchouch Math »** (avant : « Math Contrôle · Fahchouch »), sur demande du professeur. Son nom est retiré de la ligne en haut de l'accueil ; l'adresse e-mail y reste, et le nom reste dans le pied de page. Service worker `mcf-v37`.
+
 ## 2026-12-30
 
 - **Nouveau chapitre en ligne : Limite d'une fonction** (1ère Bac SM, chapitre 9), sur demande du professeur : 6 Parties, 80 questions (QCM et méthodes), capacités `1bac.limites.c1` à `c3`. Sa série générale est en ligne (7 exercices, énoncés seulement) ; la question avec E(1/x) n'y est pas, car E(f(x)) est hors programme. Service worker `mcf-v36`.

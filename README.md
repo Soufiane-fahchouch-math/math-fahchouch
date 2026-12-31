@@ -1,4 +1,4 @@
-# Math Contrôle · Fahchouch
+# Fahchouch Math
 
 Plateforme gratuite de **contrôles QCM chronométrés** et d'**entraînement en mathématiques** pour le lycée.
 Les élèves passent le contrôle sur téléphone ou ordinateur, voient leur note /20, puis s'entraînent sur les compétences ratées.
