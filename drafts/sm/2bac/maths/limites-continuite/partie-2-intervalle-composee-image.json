@@ -1,0 +1,766 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-2-intervalle-composee-image",
+  "filiere": "sm",
+  "niveau": "2bac",
+  "matiere": "maths",
+  "chapter": "limites-continuite",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 2,
+  "title": "Continuité sur un intervalle, composée et image d'un intervalle",
+  "summary": "Après cette Partie, tu sais justifier la continuité sur un intervalle, calculer la limite d'une fonction composée, et trouver l'image d'un intervalle par une fonction continue.",
+  "capacites": [
+    "2bac.continuite.c1",
+    "2bac.continuite.c2",
+    "2bac.continuite.c3"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-31"
+  },
+  "paragraphs": [
+    {
+      "id": "lc2-1",
+      "number": 1,
+      "title": "Continuité sur un intervalle",
+      "exercises": [
+        {
+          "id": "lc2-1-q1",
+          "capacites": [
+            "2bac.continuite.c2"
+          ],
+          "difficulty": "easy",
+          "question": "On pose $f(x)=\\dfrac{x+1}{x^{2}-4}$. Sur lequel de ces intervalles $f$ est-elle continue ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$]-2;2[$"
+            },
+            {
+              "id": "b",
+              "text": "$[-2;2]$"
+            },
+            {
+              "id": "c",
+              "text": "$]-3;0[$"
+            },
+            {
+              "id": "d",
+              "text": "$[0;3]$"
+            },
+            {
+              "id": "e",
+              "text": "$\\mathbb{R}$"
+            },
+            {
+              "id": "f",
+              "text": "$]0;+\\infty[$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche les valeurs qui annulent $x^{2}-4$.",
+          "correction": [
+            "$x^{2}-4=0\\iff x=2$ ou $x=-2$, alors $D_f=\\mathbb{R}\\setminus\\{-2;2\\}$.",
+            "$f$ est continue sur chaque intervalle contenu dans $D_f$ $\\quad\\{\\text{fonction rationnelle}\\}$",
+            "$]-2;2[$ ne contient ni $-2$ ni $2$.",
+            "Les autres intervalles contiennent $-2$ ou $2$.",
+            "Donc : $\\boxed{f \\text{ est continue sur } ]-2;2[}$"
+          ],
+          "misconceptions": {
+            "b": "$f$ n'est pas définie en $-2$ ni en $2$ : le dénominateur y est nul.",
+            "c": "$-2$ est dans $]-3;0[$, et $f$ n'est pas définie en $-2$.",
+            "d": "$2$ est dans $[0;3]$, et $f$ n'est pas définie en $2$.",
+            "e": "Une fonction rationnelle est continue sur chaque intervalle de son domaine ; ici il faut enlever $-2$ et $2$.",
+            "f": "$2$ est dans $]0;+\\infty[$ : cet intervalle n'est pas contenu dans $D_f$."
+          },
+          "verify": "solveset(x**2-4, x, S.Reals) == FiniteSet(-2, 2)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lc2-1-q2",
+          "capacites": [
+            "2bac.continuite.c2"
+          ],
+          "difficulty": "medium",
+          "question": "La fonction $f(x)=\\sqrt{x^{2}-3x}$ est définie et continue :",
+          "options": [
+            {
+              "id": "a",
+              "text": "sur $]-\\infty;0]$ et sur $[3;+\\infty[$"
+            },
+            {
+              "id": "b",
+              "text": "sur $[0;3]$"
+            },
+            {
+              "id": "c",
+              "text": "sur $\\mathbb{R}$"
+            },
+            {
+              "id": "d",
+              "text": "seulement sur $]3;+\\infty[$"
+            },
+            {
+              "id": "e",
+              "text": "sur $]-\\infty;-3]$ et sur $[0;+\\infty[$"
+            },
+            {
+              "id": "f",
+              "text": "sur $]0;3[$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Étudie le signe de $x(x-3)$.",
+          "correction": [
+            "$x^{2}-3x=x(x-3)$, de racines $0$ et $3$.",
+            "$x^{2}-3x\\geq0\\iff x\\leq0$ ou $x\\geq3$.",
+            "$x\\mapsto x^{2}-3x$ est continue et positive sur chacun de ces deux intervalles $\\quad\\{\\text{polynôme}\\}$",
+            "Si $u$ est continue et positive sur $I$, alors $\\sqrt u$ est continue sur $I$.",
+            "Donc : $\\boxed{f \\text{ est continue sur } ]-\\infty;0] \\text{ et sur } [3;+\\infty[}$"
+          ],
+          "misconceptions": {
+            "b": "Entre $0$ et $3$, $x^{2}-3x\\leq0$ : la racine carrée n'est pas définie (sauf en $0$ et en $3$).",
+            "c": "$x\\mapsto x^{2}-3x$ est continue sur $\\mathbb{R}$, mais il faut aussi qu'elle soit positive.",
+            "d": "$x^{2}-3x$ est positif aussi pour $x\\leq0$, et la racine carrée est continue même là où $x^{2}-3x=0$.",
+            "e": "$x^{2}-3x=x(x-3)$ : les racines sont $0$ et $3$, et non $-3$ et $0$.",
+            "f": "Sur $]0;3[$, $x^{2}-3x<0$ : $f$ n'y est pas définie. On a pris le mauvais signe."
+          },
+          "verify": "solveset(x**2-3*x >= 0, x, S.Reals) == Union(Interval(-oo, 0), Interval(3, oo))",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lc2-1-q3",
+          "capacites": [
+            "2bac.continuite.c2"
+          ],
+          "difficulty": "medium",
+          "question": "On considère $f(x)=\\dfrac{1}{1-2\\cos x}$ pour $x\\in[0;\\pi]$. La fonction $f$ est continue :",
+          "options": [
+            {
+              "id": "a",
+              "text": "sur $\\left[0;\\dfrac{\\pi}{3}\\right[$ et sur $\\left]\\dfrac{\\pi}{3};\\pi\\right]$"
+            },
+            {
+              "id": "b",
+              "text": "sur $[0;\\pi]$"
+            },
+            {
+              "id": "c",
+              "text": "sur $\\left[0;\\dfrac{\\pi}{6}\\right[$ et sur $\\left]\\dfrac{\\pi}{6};\\pi\\right]$"
+            },
+            {
+              "id": "d",
+              "text": "sur $\\left[0;\\dfrac{2\\pi}{3}\\right[$ et sur $\\left]\\dfrac{2\\pi}{3};\\pi\\right]$"
+            },
+            {
+              "id": "e",
+              "text": "sur $\\left[0;\\dfrac{\\pi}{2}\\right[$ et sur $\\left]\\dfrac{\\pi}{2};\\pi\\right]$"
+            },
+            {
+              "id": "f",
+              "text": "seulement sur $\\left]\\dfrac{\\pi}{3};\\pi\\right]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Résous $1-2\\cos x=0$ dans $[0;\\pi]$.",
+          "correction": [
+            "$x\\mapsto1-2\\cos x$ est continue sur $[0;\\pi]$ $\\quad\\{\\cos \\text{ est continue}\\}$",
+            "$1-2\\cos x=0\\iff\\cos x=\\dfrac12$",
+            "Dans $[0;\\pi]$ : $\\cos x=\\dfrac12\\iff x=\\dfrac{\\pi}{3}$.",
+            "L'inverse d'une fonction continue qui ne s'annule pas est continu.",
+            "Donc : $\\boxed{f \\text{ est continue sur } \\left[0;\\dfrac{\\pi}{3}\\right[ \\text{ et sur } \\left]\\dfrac{\\pi}{3};\\pi\\right]}$"
+          ],
+          "misconceptions": {
+            "b": "$x\\mapsto1-2\\cos x$ est continue, mais elle s'annule en $\\dfrac{\\pi}{3}$ : l'inverse n'y est pas défini.",
+            "c": "$\\cos\\dfrac{\\pi}{6}=\\dfrac{\\sqrt3}{2}$ ; c'est $\\sin\\dfrac{\\pi}{6}$ qui vaut $\\dfrac12$.",
+            "d": "$\\cos\\dfrac{2\\pi}{3}=-\\dfrac12$ : on a fait une erreur de signe dans $1-2\\cos x=0$.",
+            "e": "$\\cos x=0$ en $\\dfrac{\\pi}{2}$, mais alors $1-2\\cos x=1\\neq0$ : ce point ne pose pas de problème.",
+            "f": "Sur $\\left[0;\\dfrac{\\pi}{3}\\right[$, $1-2\\cos x$ est négatif mais non nul : l'inverse y est aussi continu."
+          },
+          "verify": "And(1-2*cos(pi/3) == 0, 1-2*cos(pi/6) != 0, 1-2*cos(2*pi/3) != 0)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lc2-1-q4",
+          "capacites": [
+            "2bac.continuite.c1",
+            "2bac.continuite.c2"
+          ],
+          "difficulty": "hard",
+          "question": "On pose $f(x)=ax+7$ si $x<-1$, $f(x)=x^{2}+b$ si $-1\\leq x\\leq2$, et $f(x)=bx-a$ si $x>2$. La fonction $f$ est continue sur $\\mathbb{R}$ pour :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$a=1$ et $b=5$"
+            },
+            {
+              "id": "b",
+              "text": "$a=5$ et $b=1$"
+            },
+            {
+              "id": "c",
+              "text": "$a=-1$ et $b=7$"
+            },
+            {
+              "id": "d",
+              "text": "$a=0$ et $b=4$"
+            },
+            {
+              "id": "e",
+              "text": "$a=2$ et $b=4$"
+            },
+            {
+              "id": "f",
+              "text": "aucun couple $(a;b)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris une condition en $-1$ et une condition en $2$, puis résous le système.",
+          "correction": [
+            "Sur $]-\\infty;-1[$, $]-1;2[$ et $]2;+\\infty[$, $f$ est continue $\\quad\\{\\text{polynômes}\\}$",
+            "En $-1$ : $\\displaystyle\\lim_{x\\to-1^-}f(x)=7-a$ et $f(-1)=1+b$. Condition : $a+b=6$.",
+            "En $2$ : $\\displaystyle\\lim_{x\\to2^+}f(x)=2b-a$ et $f(2)=4+b$. Condition : $b-a=4$.",
+            "On ajoute : $2b=10$, alors $b=5$ et $a=1$.",
+            "Donc : $\\boxed{a=1 \\text{ et } b=5}$"
+          ],
+          "misconceptions": {
+            "b": "Les deux valeurs sont échangées : avec $a=5$ et $b=1$, on trouve $2$ des deux côtés de $-1$, mais $5$ et $-3$ de chaque côté de $2$.",
+            "c": "Le raccord en $-1$ est bon ($8=8$), mais pas en $2$ : à gauche $4+7=11$, à droite $14+1=15$.",
+            "d": "Le raccord en $2$ est bon ($8=8$), mais pas en $-1$ : à gauche $7$, à droite $1+4=5$.",
+            "e": "Le raccord en $-1$ est bon ($5=5$), mais pas en $2$ : à gauche $4+4=8$, à droite $8-2=6$.",
+            "f": "Les deux conditions $a+b=6$ et $b-a=4$ forment un système qui a une solution."
+          },
+          "verify": "And(-1+7 == 1+5, 4+5 == 5*2-1)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lc2-2",
+      "number": 2,
+      "title": "Composée et limite d'une composée",
+      "exercises": [
+        {
+          "id": "lc2-2-q1",
+          "capacites": [
+            "2bac.continuite.c2"
+          ],
+          "difficulty": "easy",
+          "question": "$\\displaystyle\\lim_{x\\to+\\infty}\\cos\\!\\left(\\dfrac{\\pi x}{3x+1}\\right)$ est égale à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "b",
+              "text": "$1$"
+            },
+            {
+              "id": "c",
+              "text": "$-1$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{\\sqrt3}{2}$"
+            },
+            {
+              "id": "e",
+              "text": "$0$"
+            },
+            {
+              "id": "f",
+              "text": "elle n'existe pas"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche d'abord la limite de $\\dfrac{\\pi x}{3x+1}$.",
+          "correction": [
+            "$\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{\\pi x}{3x+1}=\\dfrac{\\pi}{3}$ $\\quad\\{\\text{termes de plus haut degré}\\}$",
+            "$\\cos$ est continue en $\\dfrac{\\pi}{3}$.",
+            "Alors la limite est $\\cos\\dfrac{\\pi}{3}$ $\\quad\\{\\text{limite d'une composée}\\}$",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to+\\infty}\\cos\\!\\left(\\dfrac{\\pi x}{3x+1}\\right)=\\dfrac12}$"
+          ],
+          "misconceptions": {
+            "b": "L'intérieur ne tend pas vers $0$ : $\\dfrac{\\pi x}{3x+1}\\to\\dfrac{\\pi}{3}$.",
+            "c": "$-1=\\cos\\pi$ : on a oublié de diviser par $3$ dans la limite de $\\dfrac{\\pi x}{3x+1}$.",
+            "d": "$\\dfrac{\\sqrt3}{2}=\\sin\\dfrac{\\pi}{3}$ ; ici la fonction extérieure est le cosinus.",
+            "e": "Le cosinus s'annule en $\\dfrac{\\pi}{2}$ ; ici l'intérieur tend vers $\\dfrac{\\pi}{3}$.",
+            "f": "$\\cos$ n'a pas de limite en $+\\infty$, mais ici l'intérieur tend vers le réel $\\dfrac{\\pi}{3}$, où $\\cos$ est continue."
+          },
+          "verify": "cos(limit(pi*x/(3*x+1), x, oo)) == Rational(1,2)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lc2-2-q2",
+          "capacites": [
+            "2bac.continuite.c1",
+            "2bac.continuite.c2"
+          ],
+          "difficulty": "medium",
+          "question": "$f$ est une fonction continue sur $\\mathbb{R}$ avec $f(3)=-2$ et $f(0)=5$. On pose $v_n=f\\!\\left(\\dfrac{3n+1}{n+2}\\right)$ pour $n\\in\\mathbb{N}$. Alors $\\displaystyle\\lim_{n\\to+\\infty}v_n$ est égale à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-2$"
+            },
+            {
+              "id": "b",
+              "text": "$3$"
+            },
+            {
+              "id": "c",
+              "text": "$5$"
+            },
+            {
+              "id": "d",
+              "text": "$f\\!\\left(\\dfrac12\\right)$"
+            },
+            {
+              "id": "e",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "f",
+              "text": "on ne peut pas la trouver sans la formule de $f$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche la limite de $\\dfrac{3n+1}{n+2}$, puis utilise la continuité de $f$.",
+          "correction": [
+            "$\\dfrac{3n+1}{n+2}=\\dfrac{3+\\frac1n}{1+\\frac2n}$ pour $n\\geq1$, alors sa limite est $3$.",
+            "$f$ est continue en $3$.",
+            "Alors $\\displaystyle\\lim_{n\\to+\\infty}v_n=f(3)$ $\\quad\\{\\text{suite et fonction continue}\\}$",
+            "Donc : $\\boxed{\\displaystyle\\lim_{n\\to+\\infty}v_n=-2}$"
+          ],
+          "misconceptions": {
+            "b": "$3$ est la limite de $\\dfrac{3n+1}{n+2}$ ; il faut encore prendre son image par $f$.",
+            "c": "$5=f(0)$, mais $\\dfrac{3n+1}{n+2}$ tend vers $3$, et non vers $0$.",
+            "d": "$\\dfrac12$ est la valeur de $\\dfrac{3n+1}{n+2}$ pour $n=0$, pas sa limite.",
+            "e": "$n$ tend vers $+\\infty$, mais l'intérieur de $f$ tend vers $3$, où $f$ est continue.",
+            "f": "La continuité de $f$ en $3$ et la valeur $f(3)$ suffisent."
+          },
+          "verify": "limit((3*n+1)/(n+2), n, oo) == 3",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lc2-2-q3",
+          "capacites": [
+            "2bac.continuite.c1",
+            "2bac.continuite.c2"
+          ],
+          "difficulty": "medium",
+          "question": "$\\displaystyle\\lim_{x\\to0}\\sqrt{\\dfrac{1-\\cos x}{x^{2}}+\\dfrac72}$ est égale à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2$"
+            },
+            {
+              "id": "b",
+              "text": "$\\sqrt{\\dfrac72}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{3\\sqrt2}{2}$"
+            },
+            {
+              "id": "d",
+              "text": "$4$"
+            },
+            {
+              "id": "e",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "f",
+              "text": "elle n'existe pas"
+            }
+          ],
+          "answer": "a",
+          "hint": "Limite usuelle : $\\displaystyle\\lim_{x\\to0}\\dfrac{1-\\cos x}{x^{2}}=\\dfrac12$.",
+          "correction": [
+            "$\\displaystyle\\lim_{x\\to0}\\dfrac{1-\\cos x}{x^{2}}=\\dfrac12$ $\\quad\\{\\text{limite usuelle}\\}$",
+            "Alors l'intérieur tend vers $\\dfrac12+\\dfrac72=4$.",
+            "$t\\mapsto\\sqrt t$ est continue en $4$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to0}\\sqrt{\\dfrac{1-\\cos x}{x^{2}}+\\dfrac72}=\\sqrt4=2}$"
+          ],
+          "misconceptions": {
+            "b": "$\\dfrac{1-\\cos x}{x^{2}}$ est une forme $\\dfrac00$ : sa limite est $\\dfrac12$, et non $0$.",
+            "c": "On a pris $1$ comme limite de $\\dfrac{1-\\cos x}{x^{2}}$ ; la limite usuelle est $\\dfrac12$.",
+            "d": "$4$ est la limite de l'intérieur ; il reste à prendre la racine carrée.",
+            "e": "Le dénominateur $x^{2}$ tend vers $0$, mais le numérateur aussi : la limite de l'intérieur est finie.",
+            "f": "L'intérieur tend vers $4$ et $\\sqrt{\\phantom{x}}$ est continue en $4$ : la limite existe."
+          },
+          "verify": "limit(sqrt((1-cos(x))/x**2+Rational(7,2)), x, 0) == 2",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lc2-2-q4",
+          "capacites": [
+            "2bac.continuite.c1"
+          ],
+          "difficulty": "hard",
+          "question": "$E$ est la fonction partie entière. $\\displaystyle\\lim_{x\\to0}E\\!\\left(1-x^{2}\\right)$ est égale à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$0$"
+            },
+            {
+              "id": "b",
+              "text": "$1$"
+            },
+            {
+              "id": "c",
+              "text": "elle n'existe pas"
+            },
+            {
+              "id": "d",
+              "text": "$-1$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "f",
+              "text": "on ne peut pas conclure, car $E$ n'est pas continue en $1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$E$ n'est pas continue en $1$. Encadre $1-x^{2}$ pour $x$ proche de $0$ et $x\\neq0$.",
+          "correction": [
+            "$\\displaystyle\\lim_{x\\to0}(1-x^{2})=1$, mais $E$ n'est pas continue en $1$ : le théorème de la composée ne s'applique pas.",
+            "Soit $x\\in\\,]-1;1[$ avec $x\\neq0$ : $0<x^{2}<1$.",
+            "Alors $0<1-x^{2}<1$, et $E(1-x^{2})=0$.",
+            "$x\\mapsto E(1-x^{2})$ est constante sur $]-1;0[\\,\\cup\\,]0;1[$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to0}E(1-x^{2})=0}$"
+          ],
+          "misconceptions": {
+            "b": "$1=E(1)$ : on a écrit « limite de $E(u)$ $=$ $E$ de la limite », mais $E$ n'est pas continue en $1$.",
+            "c": "$1-x^{2}$ s'approche de $1$ seulement par des valeurs plus petites que $1$ : $E$ y est constante.",
+            "d": "Près de $0$, $1-x^{2}$ est entre $0$ et $1$ : sa partie entière est $0$.",
+            "e": "$E$ prend seulement des valeurs entières : près de $0$, $E(1-x^{2})$ est constante, égale à $0$.",
+            "f": "Le théorème sur la limite d'une composée ne s'applique pas, mais un calcul direct donne la limite."
+          },
+          "verify": "floor(1-Rational(1,1000)**2) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "lc2-2-m1",
+          "capacites": [
+            "2bac.continuite.c1",
+            "2bac.continuite.c2"
+          ],
+          "title": "Méthode : étudier une composée",
+          "statement": "On pose $F(x)=\\sin\\!\\left(\\dfrac{\\pi\\sqrt{x^{2}+1}}{2(x+1)}\\right)$ pour $x\\in\\,]-1;+\\infty[$.\n1) Montrer que $F$ est continue sur $]-1;+\\infty[$.\n2) Calculer $\\displaystyle\\lim_{x\\to+\\infty}F(x)$.",
+          "method": [
+            "Nommer la fonction intérieure $u$ et la fonction extérieure.",
+            "Montrer que $u$ est continue : somme, racine carrée, quotient avec dénominateur non nul.",
+            "Conclure pour la composée : la fonction extérieure est continue sur $\\mathbb{R}$.",
+            "Pour la limite : chercher d'abord la limite de $u$, puis utiliser la continuité de la fonction extérieure."
+          ],
+          "correction": [
+            "1) On pose $u(x)=\\dfrac{\\pi\\sqrt{x^{2}+1}}{2(x+1)}$.",
+            "$x\\mapsto x^{2}+1$ est continue et positive, alors $x\\mapsto\\sqrt{x^{2}+1}$ est continue sur $\\mathbb{R}$.",
+            "$x+1\\neq0$ sur $]-1;+\\infty[$, alors $u$ est continue sur $]-1;+\\infty[$ $\\quad\\{\\text{quotient}\\}$",
+            "$\\sin$ est continue sur $\\mathbb{R}$, alors $F=\\sin\\circ\\,u$ est continue sur $]-1;+\\infty[$.",
+            "2) Pour $x>0$ : $u(x)=\\dfrac{\\pi}{2}\\times\\dfrac{\\sqrt{1+\\frac{1}{x^{2}}}}{1+\\frac1x}$ $\\quad\\{\\sqrt{x^{2}}=x\\}$",
+            "Alors $\\displaystyle\\lim_{x\\to+\\infty}u(x)=\\dfrac{\\pi}{2}$, et $\\sin$ est continue en $\\dfrac{\\pi}{2}$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to+\\infty}F(x)=\\sin\\dfrac{\\pi}{2}=1}$"
+          ],
+          "verify": "limit(pi*sqrt(x**2+1)/(2*(x+1)), x, oo) == pi/2",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lc2-3",
+      "number": 3,
+      "title": "Image d'un intervalle",
+      "exercises": [
+        {
+          "id": "lc2-3-q1",
+          "capacites": [
+            "2bac.continuite.c3"
+          ],
+          "difficulty": "easy",
+          "question": "On pose $f(x)=3-2x$. L'image $f([-1;4])$ est égale à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$[-5;5]$"
+            },
+            {
+              "id": "b",
+              "text": "$[5;-5]$"
+            },
+            {
+              "id": "c",
+              "text": "$]-5;5[$"
+            },
+            {
+              "id": "d",
+              "text": "$[-1;4]$"
+            },
+            {
+              "id": "e",
+              "text": "$\\{-5;5\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$[-5;1]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$f$ est continue et strictement décroissante : $f([a;b])=[f(b);f(a)]$.",
+          "correction": [
+            "$f$ est continue et strictement décroissante sur $[-1;4]$ $\\quad\\{-2<0\\}$",
+            "$f(-1)=3+2=5$ et $f(4)=3-8=-5$.",
+            "Donc : $\\boxed{f([-1;4])=[f(4);f(-1)]=[-5;5]}$"
+          ],
+          "misconceptions": {
+            "b": "$f$ est décroissante : on échange les bornes. Un intervalle s'écrit avec la plus petite borne à gauche.",
+            "c": "$-1$ et $4$ sont dans l'intervalle, donc $f(-1)=5$ et $f(4)=-5$ sont atteints : les crochets sont fermés.",
+            "d": "C'est l'intervalle de départ ; il faut l'intervalle des images.",
+            "e": "$f$ prend aussi toutes les valeurs entre $-5$ et $5$, car elle est continue.",
+            "f": "$f(-1)=3-2\\times(-1)=5$, et non $1$ : erreur de signe."
+          },
+          "verify": "And(3-2*(-1) == 5, 3-2*4 == -5)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lc2-3-q2",
+          "capacites": [
+            "2bac.continuite.c3"
+          ],
+          "difficulty": "medium",
+          "question": "On pose $f(x)=x^{2}-6x+5$. L'image $f(\\,]1;6]\\,)$ est égale à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$[-4;5]$"
+            },
+            {
+              "id": "b",
+              "text": "$]0;5]$"
+            },
+            {
+              "id": "c",
+              "text": "$]-4;5]$"
+            },
+            {
+              "id": "d",
+              "text": "$[-4;0[$"
+            },
+            {
+              "id": "e",
+              "text": "$[-4;5[$"
+            },
+            {
+              "id": "f",
+              "text": "$[0;5]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le minimum de $f$ est atteint en $3$ : coupe l'intervalle en deux.",
+          "correction": [
+            "$f'(x)=2x-6$ : $f$ est strictement décroissante sur $]1;3]$ et strictement croissante sur $[3;6]$.",
+            "$f$ est continue, $\\displaystyle\\lim_{x\\to1^+}f(x)=0$, $f(3)=-4$ et $f(6)=5$.",
+            "$f(\\,]1;3]\\,)=[-4;0[$ et $f([3;6])=[-4;5]$.",
+            "$f(\\,]1;6]\\,)=[-4;0[\\,\\cup\\,[-4;5]$",
+            "Donc : $\\boxed{f(\\,]1;6]\\,)=[-4;5]}$"
+          ],
+          "misconceptions": {
+            "b": "On a pris seulement les images des bornes, mais $f$ n'est pas monotone sur $]1;6]$ : elle descend jusqu'à $f(3)=-4$.",
+            "c": "$-4=f(3)$ et $3\\in\\,]1;6]$ : la valeur $-4$ est atteinte.",
+            "d": "C'est seulement l'image de $]1;3]$ ; il faut ajouter l'image de $[3;6]$.",
+            "e": "$5=f(6)$ et $6\\in\\,]1;6]$ : la valeur $5$ est atteinte.",
+            "f": "Entre $1$ et $5$, $f$ est négative : par exemple $f(3)=-4$."
+          },
+          "verify": "And(3**2-6*3+5 == -4, 6**2-6*6+5 == 5, 1-6+5 == 0)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lc2-3-q3",
+          "capacites": [
+            "2bac.continuite.c3"
+          ],
+          "difficulty": "medium",
+          "question": "On pose $f(x)=\\sqrt{x+1}-\\sqrt x$. L'image $f([0;+\\infty[)$ est égale à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$]0;1]$"
+            },
+            {
+              "id": "b",
+              "text": "$[0;1]$"
+            },
+            {
+              "id": "c",
+              "text": "$[1;+\\infty[$"
+            },
+            {
+              "id": "d",
+              "text": "$]0;1[$"
+            },
+            {
+              "id": "e",
+              "text": "$[0;+\\infty[$"
+            },
+            {
+              "id": "f",
+              "text": "$[0;1[$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Avec le conjugué : $f(x)=\\dfrac{1}{\\sqrt{x+1}+\\sqrt x}$.",
+          "correction": [
+            "$f(x)=\\dfrac{(x+1)-x}{\\sqrt{x+1}+\\sqrt x}=\\dfrac{1}{\\sqrt{x+1}+\\sqrt x}$",
+            "$x\\mapsto\\sqrt{x+1}+\\sqrt x$ est strictement positive et strictement croissante, alors $f$ est strictement décroissante.",
+            "$f$ est continue sur $[0;+\\infty[$, $f(0)=1$ et $\\displaystyle\\lim_{x\\to+\\infty}f(x)=0$.",
+            "Donc : $\\boxed{f([0;+\\infty[)=\\,]0;1]}$"
+          ],
+          "misconceptions": {
+            "b": "$0$ est la limite en $+\\infty$, mais $f(x)=0$ est impossible car $\\sqrt{x+1}>\\sqrt x$ : le crochet en $0$ est ouvert.",
+            "c": "$f(0)=1$ est la plus grande valeur de $f$ : $f$ est décroissante.",
+            "d": "$1=f(0)$ est atteint, car $0\\in[0;+\\infty[$ : le crochet en $1$ est fermé.",
+            "e": "La forme $\\infty-\\infty$ ne donne pas $+\\infty$ : avec le conjugué, la limite est $0$.",
+            "f": "Les crochets sont échangés : $1$ est atteint en $0$, et $0$ n'est jamais atteint."
+          },
+          "verify": "And(limit(sqrt(x+1)-sqrt(x), x, oo) == 0, sqrt(0+1)-sqrt(0) == 1)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lc2-3-q4",
+          "capacites": [
+            "2bac.continuite.c3"
+          ],
+          "difficulty": "hard",
+          "question": "On pose $f(x)=x^{3}-3x^{2}+2$. L'image $f(\\,]-1;3[\\,)$ est égale à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$[-2;2]$"
+            },
+            {
+              "id": "b",
+              "text": "$]-2;2[$"
+            },
+            {
+              "id": "c",
+              "text": "$]-2;2]$"
+            },
+            {
+              "id": "d",
+              "text": "$[-2;2[$"
+            },
+            {
+              "id": "e",
+              "text": "$]-1;3[$"
+            },
+            {
+              "id": "f",
+              "text": "$\\{-2;2\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Dresse le tableau de variations sur $]-1;3[$. Une borne ouverte au départ peut donner une borne fermée à l'arrivée.",
+          "correction": [
+            "$f'(x)=3x^{2}-6x=3x(x-2)$ : $f$ croît sur $]-1;0]$, décroît sur $[0;2]$, croît sur $[2;3[$.",
+            "$\\displaystyle\\lim_{x\\to-1^+}f(x)=-2$, $f(0)=2$, $f(2)=-2$ et $\\displaystyle\\lim_{x\\to3^-}f(x)=2$.",
+            "Images : $]-2;2]$, puis $[-2;2]$, puis $[-2;2[$ $\\quad\\{f \\text{ continue}\\}$",
+            "La réunion des trois est $[-2;2]$.",
+            "Donc : $\\boxed{f(\\,]-1;3[\\,)=[-2;2]}$"
+          ],
+          "misconceptions": {
+            "b": "$-2$ est la limite en $-1$ et $2$ la limite en $3$, mais ces valeurs sont aussi atteintes dans l'intervalle : $f(2)=-2$ et $f(0)=2$.",
+            "c": "$-2$ est atteint : $f(2)=8-12+2=-2$ et $2\\in\\,]-1;3[$.",
+            "d": "$2$ est atteint : $f(0)=2$ et $0\\in\\,]-1;3[$.",
+            "e": "C'est l'intervalle de départ ; il faut l'intervalle des images.",
+            "f": "Ce sont seulement les valeurs extrêmes ; $f$ est continue, elle prend aussi toutes les valeurs entre $-2$ et $2$."
+          },
+          "verify": "And((x**3-3*x**2+2).subs(x,-1) == -2, (x**3-3*x**2+2).subs(x,0) == 2, (x**3-3*x**2+2).subs(x,2) == -2, (x**3-3*x**2+2).subs(x,3) == 2)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "lc2-3-m1",
+          "capacites": [
+            "2bac.continuite.c3"
+          ],
+          "title": "Méthode : image d'un intervalle avec un tableau de variations",
+          "statement": "On pose $f(x)=\\dfrac{x^{2}}{x-1}$ pour $x\\in\\,]1;+\\infty[$.\n1) Étudier les variations de $f$ sur $]1;+\\infty[$.\n2) Déterminer $f(\\,]1;+\\infty[\\,)$.\n3) Déterminer $f\\!\\left(\\left[\\dfrac32;3\\right]\\right)$.",
+          "method": [
+            "Calculer $f'$ et chercher où elle s'annule : ce sont les points où on coupe l'intervalle.",
+            "Sur chaque morceau, $f$ est continue et strictement monotone : on lit l'image avec les valeurs et les limites aux bornes.",
+            "Valeur atteinte : crochet fermé. Limite non atteinte : crochet ouvert.",
+            "Faire la réunion des images."
+          ],
+          "correction": [
+            "1) $f'(x)=\\dfrac{2x(x-1)-x^{2}}{(x-1)^{2}}=\\dfrac{x(x-2)}{(x-1)^{2}}$",
+            "Sur $]1;+\\infty[$, $f'(x)$ a le signe de $x-2$ : $f$ est strictement décroissante sur $]1;2]$ et strictement croissante sur $[2;+\\infty[$.",
+            "2) $\\displaystyle\\lim_{x\\to1^+}f(x)=+\\infty$, $f(2)=4$ et $\\displaystyle\\lim_{x\\to+\\infty}f(x)=+\\infty$.",
+            "$f$ est continue sur $]1;+\\infty[$, alors $f(\\,]1;2]\\,)=[4;+\\infty[$ et $f([2;+\\infty[)=[4;+\\infty[$.",
+            "Alors $f(\\,]1;+\\infty[\\,)=[4;+\\infty[$.",
+            "3) $f\\!\\left(\\dfrac32\\right)=\\dfrac92$, $f(2)=4$ et $f(3)=\\dfrac92$.",
+            "Donc : $\\boxed{f\\!\\left(\\left[\\dfrac32;3\\right]\\right)=\\left[4;\\dfrac92\\right]}$"
+          ],
+          "verify": "And(Rational(3,2)**2/(Rational(3,2)-1) == Rational(9,2), Rational(9)/(3-1) == Rational(9,2), 4/(2-1) == 4)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

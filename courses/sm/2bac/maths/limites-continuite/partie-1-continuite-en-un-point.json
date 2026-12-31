@@ -1,0 +1,765 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-1-continuite-en-un-point",
+  "filiere": "sm",
+  "niveau": "2bac",
+  "matiere": "maths",
+  "chapter": "limites-continuite",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 1,
+  "title": "Continuité en un point et prolongement",
+  "summary": "Après cette Partie, tu sais étudier la continuité d'une fonction en un point avec les limites, à droite et à gauche, trouver un paramètre, et prolonger une fonction par continuité.",
+  "capacites": [
+    "2bac.continuite.c1"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-31"
+  },
+  "paragraphs": [
+    {
+      "id": "lc1-1",
+      "number": 1,
+      "title": "Comparer la limite et f(a)",
+      "exercises": [
+        {
+          "id": "lc1-1-q1",
+          "capacites": [
+            "2bac.continuite.c1"
+          ],
+          "difficulty": "easy",
+          "question": "On pose $f(x)=\\dfrac{x^{2}-x-6}{x-3}$ si $x\\neq3$, et $f(3)=6$. Quelle affirmation est vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f$ n'est pas continue en $3$, car $\\displaystyle\\lim_{x\\to3}f(x)=5$"
+            },
+            {
+              "id": "b",
+              "text": "$f$ est continue en $3$, car $f(3)$ existe"
+            },
+            {
+              "id": "c",
+              "text": "$f$ est continue en $3$, car $\\displaystyle\\lim_{x\\to3}f(x)=6$"
+            },
+            {
+              "id": "d",
+              "text": "$f$ n'est pas continue en $3$, car $f$ n'a pas de limite en $3$"
+            },
+            {
+              "id": "e",
+              "text": "$f$ n'est pas continue en $3$, car $f(3)$ n'existe pas"
+            },
+            {
+              "id": "f",
+              "text": "on ne peut pas conclure, car on trouve la forme $\\dfrac00$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Factorise $x^{2}-x-6$ par $x-3$, puis compare la limite avec $f(3)$.",
+          "correction": [
+            "Pour $x\\neq3$ : $x^{2}-x-6=(x-3)(x+2)$.",
+            "Alors $f(x)=x+2$ $\\quad\\{\\text{on simplifie par } x-3\\neq0\\}$",
+            "$\\displaystyle\\lim_{x\\to3}f(x)=3+2=5$",
+            "Or $f(3)=6$ et $5\\neq6$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to3}f(x)=5\\neq f(3)}$ et $f$ n'est pas continue en $3$."
+          ],
+          "misconceptions": {
+            "b": "Avoir une image en $3$ ne suffit pas : il faut aussi que la limite en $3$ soit égale à $f(3)$ ; ici la limite est $5$ et $f(3)=6$.",
+            "c": "La limite se calcule avec $x+2$, obtenu après simplification : elle vaut $3+2=5$, et non $6$.",
+            "d": "La forme $\\dfrac00$ n'empêche pas l'existence de la limite : après factorisation, on trouve la limite $5$.",
+            "e": "L'énoncé donne $f(3)=6$ : l'image de $3$ existe. C'est l'égalité avec la limite qui est fausse.",
+            "f": "La forme $\\dfrac00$ demande une transformation, ici une factorisation par $x-3$ ; ensuite on peut conclure."
+          },
+          "verify": "limit((x**2-x-6)/(x-3), x, 3) == 5",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lc1-1-q2",
+          "capacites": [
+            "2bac.continuite.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Pour $x\\in[-1;+\\infty[$ et $x\\neq0$, on pose $f(x)=\\dfrac{\\sin(4x)}{\\sqrt{1+x}-1}$. Quelle valeur faut-il donner à $f(0)$ pour que $f$ soit continue en $0$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$8$"
+            },
+            {
+              "id": "b",
+              "text": "$4$"
+            },
+            {
+              "id": "c",
+              "text": "$2$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "e",
+              "text": "$1$"
+            },
+            {
+              "id": "f",
+              "text": "$0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $f(x)=\\dfrac{\\sin(4x)}{x}\\times\\dfrac{x}{\\sqrt{1+x}-1}$, puis utilise la quantité conjuguée.",
+          "correction": [
+            "Pour $x\\neq0$ : $\\dfrac{x}{\\sqrt{1+x}-1}=\\dfrac{x(\\sqrt{1+x}+1)}{(1+x)-1}=\\sqrt{1+x}+1$ $\\quad\\{\\text{conjugué}\\}$",
+            "Alors $\\displaystyle\\lim_{x\\to0}\\dfrac{x}{\\sqrt{1+x}-1}=2$.",
+            "$\\dfrac{\\sin(4x)}{x}=4\\times\\dfrac{\\sin(4x)}{4x}\\to4$ $\\quad\\{\\text{limite usuelle}\\}$",
+            "Alors $\\displaystyle\\lim_{x\\to0}f(x)=4\\times2=8$.",
+            "$f$ est continue en $0$ si et seulement si $f(0)$ est égal à cette limite.",
+            "Donc : $\\boxed{f(0)=8}$"
+          ],
+          "misconceptions": {
+            "b": "$4$ est la limite de $\\dfrac{\\sin(4x)}{x}$ ; il reste le facteur $\\dfrac{x}{\\sqrt{1+x}-1}$, qui tend vers $2$.",
+            "c": "$2$ est seulement la limite de $\\dfrac{x}{\\sqrt{1+x}-1}$ ; on a oublié le facteur $\\dfrac{\\sin(4x)}{x}$, qui tend vers $4$.",
+            "d": "$\\dfrac12$ est la limite de $\\dfrac{\\sqrt{1+x}-1}{x}$ ; ici cette expression est au dénominateur, et il y a aussi $\\sin(4x)$.",
+            "e": "$\\dfrac{\\sin u}{u}\\to1$ demande le même $u$ en haut et en bas ; ici le dénominateur n'est pas $4x$.",
+            "f": "$\\sin(4x)$ tend vers $0$, mais le dénominateur aussi : c'est une forme $\\dfrac00$, il faut la transformer."
+          },
+          "verify": "limit(sin(4*x)/(sqrt(1+x)-1), x, 0) == 8",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lc1-1-q3",
+          "capacites": [
+            "2bac.continuite.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Pour $x\\in\\,]-\\pi;\\pi[$ et $x\\neq0$, on pose $f(x)=\\dfrac{1-\\cos(2x)}{x\\sin x}$. La fonction $f$ est continue en $0$ si $f(0)$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2$"
+            },
+            {
+              "id": "b",
+              "text": "$1$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "d",
+              "text": "$4$"
+            },
+            {
+              "id": "e",
+              "text": "$0$"
+            },
+            {
+              "id": "f",
+              "text": "aucune valeur : $f$ n'a pas de limite finie en $0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Utilise $1-\\cos(2x)=2\\sin^{2}x$.",
+          "correction": [
+            "Pour $x\\in\\,]-\\pi;\\pi[$ et $x\\neq0$ : $\\sin x\\neq0$.",
+            "$f(x)=\\dfrac{2\\sin^{2}x}{x\\sin x}$ $\\quad\\{1-\\cos(2x)=2\\sin^{2}x\\}$",
+            "$f(x)=2\\times\\dfrac{\\sin x}{x}$ $\\quad\\{\\text{on simplifie par } \\sin x\\neq0\\}$",
+            "Or $\\displaystyle\\lim_{x\\to0}\\dfrac{\\sin x}{x}=1$ $\\quad\\{\\text{limite usuelle}\\}$",
+            "Alors $\\displaystyle\\lim_{x\\to0}f(x)=2$.",
+            "Donc : $\\boxed{f(0)=2}$"
+          ],
+          "misconceptions": {
+            "b": "On obtient $1$ si on oublie le facteur $2$ dans $1-\\cos(2x)=2\\sin^{2}x$.",
+            "c": "$\\dfrac12$ est la limite de $\\dfrac{1-\\cos x}{x^{2}}$ ; ici l'angle est $2x$, ce qui multiplie par $4$.",
+            "d": "On a bien un facteur $4$ avec $(2x)^{2}=4x^{2}$, mais il faut aussi multiplier par $\\dfrac12$ : $4\\times\\dfrac12=2$.",
+            "e": "Le numérateur tend vers $0$, mais le dénominateur aussi : la limite d'une forme $\\dfrac00$ n'est pas $0$ sans calcul.",
+            "f": "La forme $\\dfrac00$ se transforme ici : $f(x)=2\\times\\dfrac{\\sin x}{x}$, et cette expression a une limite finie."
+          },
+          "verify": "limit((1-cos(2*x))/(x*sin(x)), x, 0) == 2",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lc1-1-q4",
+          "capacites": [
+            "2bac.continuite.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Une fonction $f$ est définie sur $\\mathbb{R}$ et vérifie, pour tout réel $x$ : $|f(x)-3x|\\leq(x-1)^{2}$. On n'a pas d'autre information. Que peut-on affirmer ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f(1)=3$ et $f$ est continue en $1$"
+            },
+            {
+              "id": "b",
+              "text": "$f(1)=3$, mais on ne sait pas si $f$ est continue en $1$"
+            },
+            {
+              "id": "c",
+              "text": "$\\displaystyle\\lim_{x\\to1}f(x)=3$, mais $f(1)$ est inconnu"
+            },
+            {
+              "id": "d",
+              "text": "$f$ est continue sur $\\mathbb{R}$"
+            },
+            {
+              "id": "e",
+              "text": "$f(x)=3x$ pour tout réel $x$"
+            },
+            {
+              "id": "f",
+              "text": "$f(1)=0$ et $f$ est continue en $1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Remplace d'abord $x$ par $1$. Ensuite, écris un encadrement de $f(x)$.",
+          "correction": [
+            "Pour $x=1$ : $|f(1)-3|\\leq0$, alors $f(1)=3$ $\\quad\\{\\text{une valeur absolue est positive}\\}$",
+            "Pour tout $x$ : $3x-(x-1)^{2}\\leq f(x)\\leq3x+(x-1)^{2}$.",
+            "$\\displaystyle\\lim_{x\\to1}\\big(3x-(x-1)^{2}\\big)=3$ et $\\displaystyle\\lim_{x\\to1}\\big(3x+(x-1)^{2}\\big)=3$.",
+            "Alors $\\displaystyle\\lim_{x\\to1}f(x)=3$ $\\quad\\{\\text{théorème des gendarmes}\\}$",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to1}f(x)=3=f(1)}$ et $f$ est continue en $1$."
+          ],
+          "misconceptions": {
+            "b": "L'inégalité donne aussi la limite : $3x-(x-1)^{2}\\leq f(x)\\leq3x+(x-1)^{2}$, et les deux bornes tendent vers $3$ en $1$.",
+            "c": "L'inégalité est vraie pour tout réel, donc aussi pour $x=1$ : $|f(1)-3|\\leq0$, ce qui donne $f(1)=3$.",
+            "d": "Loin de $1$, $f$ peut faire un saut : par exemple $f(x)=3x$ si $x<5$ et $f(x)=3x+1$ si $x\\geq5$ vérifie l'inégalité.",
+            "e": "$f(x)=3x+(x-1)^{2}$ vérifie aussi l'inégalité ; l'égalité $f(x)=3x$ est obligatoire seulement en $x=1$.",
+            "f": "C'est l'écart $f(1)-3$ qui est nul, et non $f(1)$."
+          },
+          "verify": "limit(3*x-(x-1)**2, x, 1) == limit(3*x+(x-1)**2, x, 1)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lc1-2",
+      "number": 2,
+      "title": "À droite, à gauche, et avec des paramètres",
+      "exercises": [
+        {
+          "id": "lc1-2-q1",
+          "capacites": [
+            "2bac.continuite.c1"
+          ],
+          "difficulty": "easy",
+          "question": "On pose $f(x)=x^{2}-1$ si $x\\leq2$, et $f(x)=x+2$ si $x>2$. En $2$, la fonction $f$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "continue à gauche, mais pas à droite"
+            },
+            {
+              "id": "b",
+              "text": "continue à droite, mais pas à gauche"
+            },
+            {
+              "id": "c",
+              "text": "continue"
+            },
+            {
+              "id": "d",
+              "text": "ni continue à gauche, ni continue à droite"
+            },
+            {
+              "id": "e",
+              "text": "non définie"
+            },
+            {
+              "id": "f",
+              "text": "continue, car les deux limites sont finies"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $f(2)$, puis la limite de chaque côté de $2$.",
+          "correction": [
+            "$f(2)=2^{2}-1=3$ $\\quad\\{2\\leq2\\}$",
+            "$\\displaystyle\\lim_{x\\to2^-}f(x)=\\lim_{x\\to2^-}(x^{2}-1)=3=f(2)$",
+            "$\\displaystyle\\lim_{x\\to2^+}f(x)=\\lim_{x\\to2^+}(x+2)=4\\neq f(2)$",
+            "Donc : $\\boxed{f \\text{ est continue à gauche en } 2 \\text{, pas à droite}}$"
+          ],
+          "misconceptions": {
+            "b": "$f(2)$ se calcule avec la première formule : $f(2)=3$. C'est la limite à gauche qui vaut $3$ ; à droite on trouve $4$.",
+            "c": "Il faut les deux côtés : à gauche la limite est $3=f(2)$, mais à droite elle vaut $4$.",
+            "d": "À gauche, $\\displaystyle\\lim_{x\\to2^-}(x^{2}-1)=3=f(2)$ : $f$ est continue à gauche.",
+            "e": "$2$ vérifie $x\\leq2$ : $f(2)=2^{2}-1=3$ existe.",
+            "f": "Des limites finies ne suffisent pas : elles doivent être égales entre elles et égales à $f(2)$."
+          },
+          "verify": "And(limit(x**2-1, x, 2) == 3, limit(x+2, x, 2) == 4)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lc1-2-q2",
+          "capacites": [
+            "2bac.continuite.c1"
+          ],
+          "difficulty": "medium",
+          "question": "On pose $f(x)=\\dfrac{x^{2}-9}{x-3}$ si $x<3$, $f(3)=a$, et $f(x)=b\\sqrt{x+1}$ si $x>3$. La fonction $f$ est continue en $3$ si et seulement si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$a=6$ et $b=3$"
+            },
+            {
+              "id": "b",
+              "text": "$a=6$ et $b=6$"
+            },
+            {
+              "id": "c",
+              "text": "$a=0$ et $b=0$"
+            },
+            {
+              "id": "d",
+              "text": "$a=6$ et $b=12$"
+            },
+            {
+              "id": "e",
+              "text": "$a=3$ et $b=3$"
+            },
+            {
+              "id": "f",
+              "text": "$a=6$ et $b=\\dfrac32$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Il faut trois nombres égaux : la limite à gauche, $f(3)$ et la limite à droite.",
+          "correction": [
+            "Pour $x<3$ : $f(x)=\\dfrac{(x-3)(x+3)}{x-3}=x+3$, alors $\\displaystyle\\lim_{x\\to3^-}f(x)=6$.",
+            "$\\displaystyle\\lim_{x\\to3^+}f(x)=b\\sqrt4=2b$",
+            "$f$ est continue en $3$ si et seulement si $6=a=2b$.",
+            "Donc : $\\boxed{a=6 \\text{ et } b=3}$"
+          ],
+          "misconceptions": {
+            "b": "À droite, la limite est $b\\sqrt{3+1}=2b$, et non $b$ : l'équation est $2b=6$.",
+            "c": "$x^{2}-9$ tend vers $0$, mais $x-3$ aussi ; après simplification par $x-3$, la limite à gauche est $6$.",
+            "d": "L'équation est $2b=6$, donc on divise par $2$ ; ici on a multiplié.",
+            "e": "$a$ doit être égal à la limite à gauche, c'est-à-dire $3+3=6$, et non à la valeur de $x$.",
+            "f": "$\\sqrt{3+1}=\\sqrt4=2$, et non $4$ : on a oublié la racine carrée."
+          },
+          "verify": "And(limit((x**2-9)/(x-3), x, 3) == 6, 3*sqrt(3+1) == 6)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lc1-2-q3",
+          "capacites": [
+            "2bac.continuite.c1"
+          ],
+          "difficulty": "medium",
+          "question": "On pose $f(x)=\\dfrac{|x^{2}-4|}{x-2}$ si $x\\neq2$, et $f(2)=4$. En $2$, la fonction $f$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "continue à droite seulement"
+            },
+            {
+              "id": "b",
+              "text": "continue à gauche seulement"
+            },
+            {
+              "id": "c",
+              "text": "continue"
+            },
+            {
+              "id": "d",
+              "text": "ni continue à droite, ni continue à gauche"
+            },
+            {
+              "id": "e",
+              "text": "continue à droite et à gauche, mais pas continue"
+            },
+            {
+              "id": "f",
+              "text": "sans limite à droite ni à gauche"
+            }
+          ],
+          "answer": "a",
+          "hint": "Étudie le signe de $x^{2}-4$ de chaque côté de $2$.",
+          "correction": [
+            "Si $x>2$ : $x^{2}-4>0$, alors $f(x)=\\dfrac{(x-2)(x+2)}{x-2}=x+2$.",
+            "$\\displaystyle\\lim_{x\\to2^+}f(x)=4=f(2)$",
+            "Si $-2<x<2$ : $x^{2}-4<0$, alors $f(x)=-(x+2)$.",
+            "$\\displaystyle\\lim_{x\\to2^-}f(x)=-4\\neq f(2)$",
+            "Donc : $\\boxed{f \\text{ est continue à droite seulement en } 2}$"
+          ],
+          "misconceptions": {
+            "b": "À gauche de $2$ (près de $2$), $x^{2}-4<0$, alors $|x^{2}-4|=-(x^{2}-4)$ et la limite est $-4$, différente de $f(2)$.",
+            "c": "On a enlevé la valeur absolue sans regarder le signe : à gauche de $2$, la limite est $-4$, et non $4$.",
+            "d": "À droite de $2$, $f(x)=x+2$ et la limite est $4=f(2)$ : $f$ est continue à droite.",
+            "e": "C'est impossible : continue à droite et à gauche en $2$ veut dire continue en $2$.",
+            "f": "Les deux limites existent : $4$ à droite et $-4$ à gauche. Elles sont seulement différentes."
+          },
+          "verify": "And(limit(Abs(x**2-4)/(x-2), x, 2, '+') == 4, limit(Abs(x**2-4)/(x-2), x, 2, '-') == -4)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lc1-2-q4",
+          "capacites": [
+            "2bac.continuite.c1"
+          ],
+          "difficulty": "hard",
+          "question": "$E$ est la fonction partie entière. On pose $f(x)=E(x)\\cos\\!\\left(\\dfrac{\\pi x}{2}\\right)$ pour tout réel $x$. En quels entiers $n$ la fonction $f$ est-elle continue ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "en tous les entiers impairs, et seulement en eux"
+            },
+            {
+              "id": "b",
+              "text": "en tous les entiers pairs, et seulement en eux"
+            },
+            {
+              "id": "c",
+              "text": "en tous les entiers"
+            },
+            {
+              "id": "d",
+              "text": "en aucun entier"
+            },
+            {
+              "id": "e",
+              "text": "seulement en $0$"
+            },
+            {
+              "id": "f",
+              "text": "seulement en $1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pour un entier $n$, compare les limites à droite et à gauche : $E(x)$ vaut $n$ à droite et $n-1$ à gauche.",
+          "correction": [
+            "Soit $n\\in\\mathbb{Z}$ et $c=\\cos\\!\\left(\\dfrac{\\pi n}{2}\\right)$. On a $f(n)=nc$.",
+            "À droite de $n$ : $E(x)=n$, alors $\\displaystyle\\lim_{x\\to n^+}f(x)=nc=f(n)$.",
+            "À gauche de $n$ : $E(x)=n-1$, alors $\\displaystyle\\lim_{x\\to n^-}f(x)=(n-1)c$.",
+            "$f$ est continue en $n\\iff(n-1)c=nc\\iff c=0$",
+            "$\\cos\\!\\left(\\dfrac{\\pi n}{2}\\right)=0\\iff n \\text{ est impair}$",
+            "Donc : $\\boxed{f \\text{ est continue en } n\\iff n \\text{ est impair}}$"
+          ],
+          "misconceptions": {
+            "b": "Si $n$ est pair, $\\cos\\!\\left(\\dfrac{\\pi n}{2}\\right)=\\pm1$ : les limites à droite et à gauche diffèrent de $1$ en valeur absolue.",
+            "c": "En $n=0$ : la limite à droite est $0$ et la limite à gauche est $-1$, donc $f$ n'est pas continue en $0$.",
+            "d": "$E$ n'est continue en aucun entier, mais le facteur $\\cos\\!\\left(\\dfrac{\\pi x}{2}\\right)$ s'annule en certains entiers et supprime le saut.",
+            "e": "$E(0)=0$, mais à gauche de $0$ on a $E(x)=-1$ : la limite à gauche est $-1$, et non $0$.",
+            "f": "$1$ convient, mais $3$, $5$, $-1$ aussi : en chacun d'eux le cosinus est nul."
+          },
+          "verify": "And(cos(pi*3/2) == 0, cos(pi*4/2) != 0)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "lc1-2-m1",
+          "capacites": [
+            "2bac.continuite.c1"
+          ],
+          "title": "Méthode : trouver deux paramètres",
+          "statement": "On pose $f(x)=\\dfrac{\\sqrt{1+x}-\\sqrt{1-x}}{x}$ si $x\\in[-1;0[$, $f(0)=c$, et $f(x)=\\dfrac{\\sin(ax)}{x}$ si $x>0$, avec $a\\neq0$.\n1) Calculer $\\displaystyle\\lim_{x\\to0^-}f(x)$.\n2) Calculer $\\displaystyle\\lim_{x\\to0^+}f(x)$ en fonction de $a$.\n3) Déterminer $a$ et $c$ pour que $f$ soit continue en $0$.",
+          "method": [
+            "Séparer le travail : limite à gauche avec une formule, limite à droite avec l'autre.",
+            "À gauche, on trouve la forme $\\dfrac00$ avec des racines : multiplier par la quantité conjuguée.",
+            "À droite, faire apparaître $\\dfrac{\\sin u}{u}$ avec $u=ax$.",
+            "Écrire la condition : limite à gauche $=f(0)=$ limite à droite, puis résoudre."
+          ],
+          "correction": [
+            "1) Pour $x\\in[-1;0[$ : $f(x)=\\dfrac{(1+x)-(1-x)}{x(\\sqrt{1+x}+\\sqrt{1-x})}$ $\\quad\\{\\text{conjugué}\\}$",
+            "$f(x)=\\dfrac{2x}{x(\\sqrt{1+x}+\\sqrt{1-x})}=\\dfrac{2}{\\sqrt{1+x}+\\sqrt{1-x}}$ $\\quad\\{x\\neq0\\}$",
+            "Alors $\\displaystyle\\lim_{x\\to0^-}f(x)=\\dfrac{2}{1+1}=1$.",
+            "2) Pour $x>0$ : $f(x)=a\\times\\dfrac{\\sin(ax)}{ax}$, alors $\\displaystyle\\lim_{x\\to0^+}f(x)=a$.",
+            "3) $f$ est continue en $0$ si et seulement si $1=c=a$.",
+            "Donc : $\\boxed{a=1 \\text{ et } c=1}$"
+          ],
+          "verify": "And(limit((sqrt(1+x)-sqrt(1-x))/x, x, 0) == 1, limit(sin(x)/x, x, 0) == 1)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lc1-3",
+      "number": 3,
+      "title": "Prolongement par continuité",
+      "exercises": [
+        {
+          "id": "lc1-3-q1",
+          "capacites": [
+            "2bac.continuite.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Le prolongement par continuité en $4$ de $f(x)=\\dfrac{x^{2}-5x+4}{x-4}$ est la fonction $g$ telle que $g(x)=f(x)$ si $x\\neq4$, et :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$g(4)=3$"
+            },
+            {
+              "id": "b",
+              "text": "$g(4)=0$"
+            },
+            {
+              "id": "c",
+              "text": "$g(4)=4$"
+            },
+            {
+              "id": "d",
+              "text": "$g(4)=5$"
+            },
+            {
+              "id": "e",
+              "text": "$g(4)=-1$"
+            },
+            {
+              "id": "f",
+              "text": "aucune valeur : $f$ n'est pas prolongeable en $4$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Factorise $x^{2}-5x+4$ par $x-4$.",
+          "correction": [
+            "$x^{2}-5x+4=(x-4)(x-1)$",
+            "Pour $x\\neq4$ : $f(x)=x-1$ $\\quad\\{\\text{on simplifie par } x-4\\neq0\\}$",
+            "$\\displaystyle\\lim_{x\\to4}f(x)=3$, et $3$ est un réel : $f$ est prolongeable par continuité en $4$.",
+            "Donc : $\\boxed{g(4)=3}$"
+          ],
+          "misconceptions": {
+            "b": "Le numérateur est nul en $4$, mais le dénominateur aussi : il faut simplifier par $x-4$ avant de calculer.",
+            "c": "$4$ est le point où on prolonge, pas la limite : $f(x)=x-1$ tend vers $3$.",
+            "d": "L'autre racine de $x^{2}-5x+4$ est $1$ : on obtient $x-1$, et non $x+1$.",
+            "e": "$-1$ est la valeur de $x-1$ en $0$ ; il faut remplacer $x$ par $4$.",
+            "f": "$f$ n'est pas définie en $4$, mais elle a une limite finie en $4$ : c'est exactement la condition pour la prolonger."
+          },
+          "verify": "limit((x**2-5*x+4)/(x-4), x, 4) == 3",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lc1-3-q2",
+          "capacites": [
+            "2bac.continuite.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Une seule de ces fonctions, définies sur $\\mathbb{R}^{*}$, est prolongeable par continuité en $0$. Laquelle ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto x\\sin\\!\\left(\\dfrac1x\\right)$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto\\sin\\!\\left(\\dfrac1x\\right)$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto\\dfrac{|x|}{x}$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto\\dfrac{1}{x^{2}}$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto\\dfrac{x+1}{x}$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto\\dfrac{\\cos x}{x}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Il faut une limite finie en $0$. Pense à un encadrement.",
+          "correction": [
+            "Pour $x\\neq0$ : $\\left|\\sin\\!\\left(\\dfrac1x\\right)\\right|\\leq1$.",
+            "Alors $0\\leq\\left|x\\sin\\!\\left(\\dfrac1x\\right)\\right|\\leq|x|$ $\\quad\\{\\text{on multiplie par } |x|\\}$",
+            "Or $\\displaystyle\\lim_{x\\to0}|x|=0$, alors la limite de $x\\sin\\!\\left(\\dfrac1x\\right)$ est $0$ $\\quad\\{\\text{gendarmes}\\}$",
+            "Cette limite est finie ; les cinq autres fonctions n'ont pas de limite finie en $0$.",
+            "Donc : $\\boxed{x\\mapsto x\\sin\\!\\left(\\dfrac1x\\right) \\text{ est prolongeable, par la valeur } 0}$"
+          ],
+          "misconceptions": {
+            "b": "Quand $x\\to0$, $\\sin\\!\\left(\\dfrac1x\\right)$ prend sans arrêt les valeurs $1$ et $-1$ : il n'y a pas de limite.",
+            "c": "La limite à droite est $1$ et la limite à gauche est $-1$ : elles sont différentes.",
+            "d": "La limite est $+\\infty$ : pour prolonger, il faut une limite finie.",
+            "e": "$\\dfrac{x+1}{x}=1+\\dfrac1x$ : les limites en $0$ sont infinies.",
+            "f": "$\\cos x\\to1$ et non $0$ : le quotient a des limites infinies en $0$. Ce n'est pas $\\dfrac{\\sin x}{x}$."
+          },
+          "verify": "limit(x*sin(1/x), x, 0) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lc1-3-q3",
+          "capacites": [
+            "2bac.continuite.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Pour $x\\in[0;+\\infty[$ et $x\\neq1$, on pose $f(x)=\\dfrac{x\\sqrt x-1}{x-1}$. Pour prolonger $f$ par continuité en $1$, on prend $g(1)=$",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac32$"
+            },
+            {
+              "id": "b",
+              "text": "$3$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac23$"
+            },
+            {
+              "id": "d",
+              "text": "$1$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "f",
+              "text": "$0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $t=\\sqrt x$ : le numérateur devient $t^{3}-1$ et le dénominateur $t^{2}-1$.",
+          "correction": [
+            "On pose $t=\\sqrt x$. Quand $x\\to1$ : $t\\to1$, et $t\\neq1$.",
+            "$f(x)=\\dfrac{t^{3}-1}{t^{2}-1}=\\dfrac{(t-1)(t^{2}+t+1)}{(t-1)(t+1)}$",
+            "$f(x)=\\dfrac{t^{2}+t+1}{t+1}$ $\\quad\\{\\text{on simplifie par } t-1\\neq0\\}$",
+            "$\\displaystyle\\lim_{x\\to1}f(x)=\\dfrac{1+1+1}{1+1}=\\dfrac32$",
+            "Donc : $\\boxed{g(1)=\\dfrac32}$"
+          ],
+          "misconceptions": {
+            "b": "$3$ est la limite du numérateur simplifié $t^{2}+t+1$ ; il faut encore diviser par $t+1$, qui tend vers $2$.",
+            "c": "On a inversé le quotient : le numérateur donne $3$ et le dénominateur donne $2$.",
+            "d": "$x\\sqrt x$ et $x$ sont différents : on ne peut pas simplifier en remplaçant $\\sqrt x$ par $1$ avant de lever la forme $\\dfrac00$.",
+            "e": "$\\dfrac12$ est la limite de $\\dfrac{\\sqrt x-1}{x-1}$ ; ici le numérateur est $x\\sqrt x-1$.",
+            "f": "Le numérateur tend vers $0$, mais le dénominateur aussi : il faut factoriser."
+          },
+          "verify": "limit((x*sqrt(x)-1)/(x-1), x, 1) == Rational(3,2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lc1-3-q4",
+          "capacites": [
+            "2bac.continuite.c1"
+          ],
+          "difficulty": "hard",
+          "question": "$a$ et $b$ sont deux réels. La fonction $f(x)=\\dfrac{\\sqrt{x+a}-b}{x-2}$ admet un prolongement par continuité $g$ en $2$, avec $g(2)=\\dfrac14$. Alors :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$a=2$ et $b=2$"
+            },
+            {
+              "id": "b",
+              "text": "$a=14$ et $b=4$"
+            },
+            {
+              "id": "c",
+              "text": "$a=2$ et $b=4$"
+            },
+            {
+              "id": "d",
+              "text": "$a=6$ et $b=2$"
+            },
+            {
+              "id": "e",
+              "text": "$a=-1$ et $b=1$"
+            },
+            {
+              "id": "f",
+              "text": "$a=7$ et $b=3$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le dénominateur tend vers $0$. Que doit faire le numérateur pour que la limite soit finie ?",
+          "correction": [
+            "$\\sqrt{x+a}-b=(x-2)f(x)$, et $\\displaystyle\\lim_{x\\to2}(x-2)f(x)=0\\times\\dfrac14=0$.",
+            "Alors $\\sqrt{2+a}=b$ : $b\\geq0$ et $a=b^{2}-2$.",
+            "Pour $x\\neq2$ : $f(x)=\\dfrac{x+a-b^{2}}{(x-2)(\\sqrt{x+a}+b)}=\\dfrac{1}{\\sqrt{x+a}+b}$ $\\quad\\{a-b^{2}=-2\\}$",
+            "$\\displaystyle\\lim_{x\\to2}f(x)=\\dfrac{1}{2b}$ $\\quad\\{b\\neq0 \\text{, sinon la limite n'est pas finie}\\}$",
+            "$\\dfrac{1}{2b}=\\dfrac14\\iff b=2$, puis $a=2^{2}-2=2$.",
+            "Donc : $\\boxed{a=2 \\text{ et } b=2}$"
+          ],
+          "misconceptions": {
+            "b": "La limite est $\\dfrac{1}{2b}$, et non $\\dfrac1b$ : le conjugué $\\sqrt{x+a}+b$ tend vers $b+b$.",
+            "c": "$b=2+a$ est faux : il faut $b=\\sqrt{2+a}$ pour que le numérateur s'annule en $2$.",
+            "d": "Avec ces valeurs, le numérateur tend vers $\\sqrt8-2\\neq0$ : la limite est infinie. Il faut $2+a=b^{2}$, donc $a=b^{2}-2$, et non $b^{2}+2$.",
+            "e": "Le numérateur s'annule bien en $2$, mais la limite est alors $\\dfrac{1}{2\\times1}=\\dfrac12$, et non $\\dfrac14$.",
+            "f": "Le numérateur s'annule bien en $2$, mais la limite est alors $\\dfrac{1}{2\\times3}=\\dfrac16$, et non $\\dfrac14$."
+          },
+          "verify": "limit((sqrt(x+2)-2)/(x-2), x, 2) == Rational(1,4)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "lc1-3-m1",
+          "capacites": [
+            "2bac.continuite.c1"
+          ],
+          "title": "Méthode : prolonger, ou montrer que c'est impossible",
+          "statement": "On pose $f(x)=\\dfrac{x^{3}-3x+2}{(x-1)^{2}(x+1)}$.\n1) Déterminer $D_f$.\n2) Montrer que $x^{3}-3x+2=(x-1)^{2}(x+2)$.\n3) $f$ est-elle prolongeable par continuité en $1$ ? En $-1$ ? Donner le prolongement quand il existe.",
+          "method": [
+            "Chercher les points où le dénominateur s'annule : ce sont les seuls points à étudier.",
+            "Factoriser le numérateur, puis simplifier pour $x\\neq1$.",
+            "Calculer la limite en chaque point. Finie : on prolonge. Infinie : le prolongement est impossible.",
+            "Écrire le prolongement avec deux lignes : la formule, et la valeur au point."
+          ],
+          "correction": [
+            "1) $(x-1)^{2}(x+1)=0\\iff x=1$ ou $x=-1$. Alors $D_f=\\mathbb{R}\\setminus\\{-1;1\\}$.",
+            "2) $(x-1)^{2}(x+2)=(x^{2}-2x+1)(x+2)=x^{3}-3x+2$.",
+            "3) Pour $x\\in D_f$ : $f(x)=\\dfrac{x+2}{x+1}$ $\\quad\\{\\text{on simplifie par } (x-1)^{2}\\neq0\\}$",
+            "En $1$ : $\\displaystyle\\lim_{x\\to1}f(x)=\\dfrac32$, limite finie : $f$ est prolongeable par continuité en $1$.",
+            "En $-1$ : $x+2\\to1$ et $x+1\\to0^+$ à droite, alors $\\displaystyle\\lim_{x\\to-1^+}f(x)=+\\infty$ : $f$ n'est pas prolongeable en $-1$.",
+            "Donc : $\\boxed{g(x)=f(x) \\text{ si } x\\in D_f \\text{, et } g(1)=\\dfrac32}$"
+          ],
+          "verify": "And(expand((x-1)**2*(x+2)) == x**3-3*x+2, limit((x+2)/(x+1), x, 1) == Rational(3,2))",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -3,5 +3,54 @@
   "filiere": "sm",
   "niveau": "2bac",
   "matiere": "maths",
-  "chapters": []
+  "chapters": [
+    {
+      "id": "limites-continuite",
+      "number": 1,
+      "mode": "entrainement",
+      "semestre": "s1",
+      "title": {
+        "fr": "Limites et continuité",
+        "en": "Limits and continuity"
+      },
+      "lessons": [
+        {
+          "id": "partie-1-continuite-en-un-point",
+          "number": 1,
+          "title": {
+            "fr": "Continuité en un point et prolongement",
+            "en": "Continuity at a point and extension"
+          },
+          "file": "limites-continuite/partie-1-continuite-en-un-point.json"
+        },
+        {
+          "id": "partie-2-intervalle-composee-image",
+          "number": 2,
+          "title": {
+            "fr": "Continuité sur un intervalle, composée et image d'un intervalle",
+            "en": "Continuity on an interval, composition and image of an interval"
+          },
+          "file": "limites-continuite/partie-2-intervalle-composee-image.json"
+        },
+        {
+          "id": "partie-3-tvi-dichotomie",
+          "number": 3,
+          "title": {
+            "fr": "Théorème des valeurs intermédiaires et dichotomie",
+            "en": "Intermediate value theorem and bisection"
+          },
+          "file": "limites-continuite/partie-3-tvi-dichotomie.json"
+        },
+        {
+          "id": "partie-4-reciproque-racine-arctan",
+          "number": 4,
+          "title": {
+            "fr": "Fonction réciproque, racine n-ième et Arctan",
+            "en": "Inverse function, n-th root and Arctan"
+          },
+          "file": "limites-continuite/partie-4-reciproque-racine-arctan.json"
+        }
+      ]
+    }
+  ]
 }

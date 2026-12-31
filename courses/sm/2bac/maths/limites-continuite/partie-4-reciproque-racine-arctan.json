@@ -1,0 +1,767 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-4-reciproque-racine-arctan",
+  "filiere": "sm",
+  "niveau": "2bac",
+  "matiere": "maths",
+  "chapter": "limites-continuite",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 4,
+  "title": "Fonction réciproque, racine n-ième et Arctan",
+  "summary": "Après cette Partie, tu sais montrer qu'une fonction est une bijection et trouver sa réciproque, calculer avec les racines $n$-ièmes et les puissances rationnelles, et utiliser la fonction $\\operatorname{Arctan}$.",
+  "capacites": [
+    "2bac.continuite.c1",
+    "2bac.continuite.c2",
+    "2bac.continuite.c3",
+    "2bac.continuite.c6"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-31"
+  },
+  "paragraphs": [
+    {
+      "id": "lc4-1",
+      "number": 1,
+      "title": "Bijection et fonction réciproque",
+      "exercises": [
+        {
+          "id": "lc4-1-q1",
+          "capacites": [
+            "2bac.continuite.c3",
+            "2bac.continuite.c6"
+          ],
+          "difficulty": "easy",
+          "question": "La fonction $f(x)=5-x^{2}$ est une bijection de $[0;+\\infty[$ vers :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$]-\\infty;5]$"
+            },
+            {
+              "id": "b",
+              "text": "$[5;+\\infty[$"
+            },
+            {
+              "id": "c",
+              "text": "$\\mathbb{R}$"
+            },
+            {
+              "id": "d",
+              "text": "$[0;+\\infty[$"
+            },
+            {
+              "id": "e",
+              "text": "$]-\\infty;5[$"
+            },
+            {
+              "id": "f",
+              "text": "$[0;5]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "L'intervalle d'arrivée est l'image $f([0;+\\infty[)$.",
+          "correction": [
+            "$f$ est continue et strictement décroissante sur $[0;+\\infty[$.",
+            "$f(0)=5$ et $\\displaystyle\\lim_{x\\to+\\infty}f(x)=-\\infty$.",
+            "$f$ est une bijection de $[0;+\\infty[$ vers $f([0;+\\infty[)$ $\\quad\\{\\text{théorème de la bijection}\\}$",
+            "Donc : $\\boxed{J=\\,]-\\infty;5]}$"
+          ],
+          "misconceptions": {
+            "b": "$f$ est strictement décroissante sur $[0;+\\infty[$ : $5=f(0)$ est la plus grande valeur.",
+            "c": "$5-x^{2}\\leq5$ : $f$ ne prend aucune valeur plus grande que $5$.",
+            "d": "C'est l'intervalle de départ ; l'intervalle d'arrivée est $f([0;+\\infty[)$.",
+            "e": "$5=f(0)$ est atteint : le crochet en $5$ est fermé.",
+            "f": "$f$ prend aussi des valeurs négatives : par exemple $f(3)=-4$."
+          },
+          "verify": "And(limit(5-x**2, x, oo) == -oo, 5-0**2 == 5)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lc4-1-q2",
+          "capacites": [
+            "2bac.continuite.c6"
+          ],
+          "difficulty": "medium",
+          "question": "$f(x)=\\dfrac{2x}{x+3}$ est une bijection de $]-3;+\\infty[$ vers $]-\\infty;2[$. Pour $x<2$, $f^{-1}(x)$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{3x}{2-x}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{x+3}{2x}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{3x}{x-2}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{3x}{2+x}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{2x}{3-x}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{x-3}{2x}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Résous l'équation $\\dfrac{2y}{y+3}=x$ d'inconnue $y$.",
+          "correction": [
+            "Soit $x\\in\\,]-\\infty;2[$ et $y\\in\\,]-3;+\\infty[$.",
+            "$f^{-1}(x)=y\\iff\\dfrac{2y}{y+3}=x$",
+            "$\\iff2y=xy+3x$ $\\quad\\{y+3\\neq0\\}$",
+            "$\\iff y(2-x)=3x$",
+            "$\\iff y=\\dfrac{3x}{2-x}$ $\\quad\\{2-x\\neq0\\}$",
+            "Donc : $\\boxed{f^{-1}(x)=\\dfrac{3x}{2-x}}$"
+          ],
+          "misconceptions": {
+            "b": "C'est l'inverse $\\dfrac{1}{f(x)}$ ; la réciproque se trouve en résolvant $f(y)=x$.",
+            "c": "Erreur de signe : $2y-xy=3x$ donne $y(2-x)=3x$.",
+            "d": "En passant $xy$ de l'autre côté, son signe change : on obtient $2-x$, et non $2+x$.",
+            "e": "On a échangé les rôles de $2$ et $3$. Vérification : $f(3)=1$, donc on doit trouver $f^{-1}(1)=3$, et non $1$.",
+            "f": "On n'obtient pas la réciproque en changeant seulement un signe dans l'inverse ; il faut résoudre $\\dfrac{2y}{y+3}=x$."
+          },
+          "verify": "simplify((2*(3*x/(2-x)))/((3*x/(2-x))+3)-x) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lc4-1-q3",
+          "capacites": [
+            "2bac.continuite.c6"
+          ],
+          "difficulty": "medium",
+          "question": "$f(x)=x^{3}+x+1$ est une bijection de $\\mathbb{R}$ vers $\\mathbb{R}$. Que vaut $f^{-1}(11)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$2$"
+            },
+            {
+              "id": "b",
+              "text": "$1343$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{1}{1343}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{1}{11}$"
+            },
+            {
+              "id": "e",
+              "text": "$-2$"
+            },
+            {
+              "id": "f",
+              "text": "on ne peut pas la trouver sans la formule de $f^{-1}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$f^{-1}(11)=y\\iff f(y)=11$. Essaie des entiers simples.",
+          "correction": [
+            "$f^{-1}(11)=y\\iff f(y)=11$",
+            "$f(2)=8+2+1=11$",
+            "$f$ est une bijection : $2$ est le seul antécédent de $11$.",
+            "Donc : $\\boxed{f^{-1}(11)=2}$"
+          ],
+          "misconceptions": {
+            "b": "$1343=f(11)$ ; on cherche le nombre dont l'image est $11$, et non l'image de $11$.",
+            "c": "$\\dfrac{1}{f(11)}$ n'est pas $f^{-1}(11)$ : la réciproque n'est pas l'inverse.",
+            "d": "$f^{-1}(11)$ n'est pas $\\dfrac{1}{11}$ : la notation $f^{-1}$ désigne la fonction réciproque.",
+            "e": "$f(-2)=-8-2+1=-9$, et non $11$.",
+            "f": "Il suffit de trouver $y$ tel que $f(y)=11$ ; comme $f$ est une bijection, ce $y$ est unique."
+          },
+          "verify": "solveset(x**3+x+1-11, x, S.Reals) == FiniteSet(2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lc4-1-q4",
+          "capacites": [
+            "2bac.continuite.c3",
+            "2bac.continuite.c6"
+          ],
+          "difficulty": "hard",
+          "question": "$f(x)=\\dfrac{x^{2}}{x^{2}+1}$ est une bijection de $]-\\infty;0]$ vers $[0;1[$. Pour $x\\in[0;1[$, $f^{-1}(x)$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\sqrt{\\dfrac{x}{1-x}}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\sqrt{\\dfrac{x}{1-x}}$"
+            },
+            {
+              "id": "c",
+              "text": "$-\\sqrt{\\dfrac{x}{1+x}}$"
+            },
+            {
+              "id": "d",
+              "text": "$-\\sqrt{\\dfrac{1-x}{x}}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{x^{2}+1}{x^{2}}$"
+            },
+            {
+              "id": "f",
+              "text": "$-\\dfrac{x}{1-x}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Résous $\\dfrac{y^{2}}{y^{2}+1}=x$, puis utilise $y\\leq0$.",
+          "correction": [
+            "Soit $x\\in[0;1[$ et $y\\in\\,]-\\infty;0]$.",
+            "$f^{-1}(x)=y\\iff y^{2}=x(y^{2}+1)$ $\\quad\\{y^{2}+1\\neq0\\}$",
+            "$\\iff y^{2}(1-x)=x\\iff y^{2}=\\dfrac{x}{1-x}$ $\\quad\\{1-x>0\\}$",
+            "$\\iff y=-\\sqrt{\\dfrac{x}{1-x}}$ $\\quad\\{y\\leq0\\}$",
+            "Donc : $\\boxed{f^{-1}(x)=-\\sqrt{\\dfrac{x}{1-x}}}$"
+          ],
+          "misconceptions": {
+            "b": "$f^{-1}(x)$ doit être dans $]-\\infty;0]$ : il faut choisir la racine négative.",
+            "c": "$y^{2}=xy^{2}+x$ donne $y^{2}(1-x)=x$ : c'est $1-x$ au dénominateur, et non $1+x$.",
+            "d": "Le quotient est inversé ; et cette expression n'est pas définie en $0$, alors que $f^{-1}(0)=0$.",
+            "e": "C'est l'inverse $\\dfrac{1}{f(x)}$, et non la réciproque.",
+            "f": "On a trouvé $y^{2}=\\dfrac{x}{1-x}$, mais on a oublié la racine carrée."
+          },
+          "verify": "And(simplify((x/(1-x))/((x/(1-x))+1)-x) == 0, (-2)**2/((-2)**2+Integer(1)) == Rational(4,5), -sqrt(Rational(4,5)/(1-Rational(4,5))) == -2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "lc4-1-m1",
+          "capacites": [
+            "2bac.continuite.c2",
+            "2bac.continuite.c3",
+            "2bac.continuite.c6"
+          ],
+          "title": "Méthode : montrer une bijection et trouver la réciproque",
+          "statement": "On pose $f(x)=\\dfrac{\\sqrt x}{\\sqrt x+2}$ pour $x\\in[0;+\\infty[$.\n1) Vérifier que $f(x)=1-\\dfrac{2}{\\sqrt x+2}$, puis donner le sens de variation de $f$.\n2) Montrer que $f$ est une bijection de $[0;+\\infty[$ vers un intervalle $J$ à déterminer.\n3) Déterminer $f^{-1}(x)$ pour tout $x\\in J$.",
+          "method": [
+            "Montrer que $f$ est continue et strictement monotone sur l'intervalle.",
+            "Calculer $J=f(I)$ avec la valeur et la limite aux bornes.",
+            "Écrire : soit $x\\in J$ et $y\\in I$, $f^{-1}(x)=y\\iff f(y)=x$.",
+            "Isoler $y$ par équivalences, en vérifiant chaque fois les signes (avant d'élever au carré)."
+          ],
+          "correction": [
+            "1) $1-\\dfrac{2}{\\sqrt x+2}=\\dfrac{\\sqrt x+2-2}{\\sqrt x+2}=f(x)$.",
+            "$x\\mapsto\\sqrt x+2$ est strictement croissante et strictement positive, alors $x\\mapsto-\\dfrac{2}{\\sqrt x+2}$ est strictement croissante, et $f$ aussi.",
+            "2) $f$ est continue sur $[0;+\\infty[$ $\\quad\\{\\text{quotient, dénominateur non nul}\\}$",
+            "$f(0)=0$ et $\\displaystyle\\lim_{x\\to+\\infty}f(x)=1$, alors $\\boxed{J=[0;1[}$ $\\quad\\{\\text{théorème de la bijection}\\}$",
+            "3) Soit $x\\in[0;1[$ et $y\\in[0;+\\infty[$.",
+            "$f^{-1}(x)=y\\iff\\sqrt y=x\\sqrt y+2x\\iff\\sqrt y\\,(1-x)=2x$",
+            "$\\iff\\sqrt y=\\dfrac{2x}{1-x}$ $\\quad\\{1-x>0\\}$",
+            "$\\iff y=\\left(\\dfrac{2x}{1-x}\\right)^{2}$ $\\quad\\left\\{\\dfrac{2x}{1-x}\\geq0\\right\\}$",
+            "Donc : $\\boxed{f^{-1}(x)=\\left(\\dfrac{2x}{1-x}\\right)^{2}}$"
+          ],
+          "verify": "And(simplify((2*x/(1-x))/((2*x/(1-x))+2)-x) == 0, limit(sqrt(x)/(sqrt(x)+2), x, oo) == 1)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lc4-2",
+      "number": 2,
+      "title": "Racine n-ième et puissances rationnelles",
+      "exercises": [
+        {
+          "id": "lc4-2-q1",
+          "capacites": [
+            "2bac.continuite.c6"
+          ],
+          "difficulty": "easy",
+          "question": "Le nombre $\\sqrt[3]{64}+\\sqrt[4]{16}$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$6$"
+            },
+            {
+              "id": "b",
+              "text": "$12$"
+            },
+            {
+              "id": "c",
+              "text": "$10$"
+            },
+            {
+              "id": "d",
+              "text": "$8$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{76}{3}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\sqrt[7]{80}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\sqrt[3]{64}$ est le nombre positif dont le cube est $64$.",
+          "correction": [
+            "$4^{3}=64$, alors $\\sqrt[3]{64}=4$.",
+            "$2^{4}=16$, alors $\\sqrt[4]{16}=2$.",
+            "Donc : $\\boxed{\\sqrt[3]{64}+\\sqrt[4]{16}=6}$"
+          ],
+          "misconceptions": {
+            "b": "On a pris deux racines carrées : $\\sqrt{64}+\\sqrt{16}=8+4$.",
+            "c": "$\\sqrt[3]{64}=4$, car $4^{3}=64$ ; $8$ est la racine carrée de $64$.",
+            "d": "$\\sqrt[4]{16}=2$, car $2^{4}=16$ ; $4$ est la racine carrée de $16$.",
+            "e": "$\\sqrt[3]{64}$ n'est pas $\\dfrac{64}{3}$ et $\\sqrt[4]{16}$ n'est pas $\\dfrac{16}{4}$ : la racine $n$-ième n'est pas une division.",
+            "f": "On ne peut pas ajouter les indices et les nombres sous les racines."
+          },
+          "verify": "root(64, 3)+root(16, 4) == 6",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lc4-2-q2",
+          "capacites": [
+            "2bac.continuite.c6"
+          ],
+          "difficulty": "medium",
+          "question": "Pour $a>0$, le nombre $\\dfrac{\\sqrt[6]{a^{5}}\\times\\sqrt[3]{a}}{\\sqrt a}$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\sqrt[3]{a^{2}}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\sqrt{a^{3}}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\sqrt[3]{a^{5}}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\sqrt[9]{a^{5}}$"
+            },
+            {
+              "id": "e",
+              "text": "$a$"
+            },
+            {
+              "id": "f",
+              "text": "$\\sqrt[6]{a}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris tout sous la forme $a^{r}$.",
+          "correction": [
+            "$\\sqrt[6]{a^{5}}=a^{\\frac56}$, $\\sqrt[3]{a}=a^{\\frac13}$ et $\\sqrt a=a^{\\frac12}$.",
+            "L'exposant est $\\dfrac56+\\dfrac13-\\dfrac12=\\dfrac{5+2-3}{6}=\\dfrac46=\\dfrac23$.",
+            "Donc : $\\boxed{a^{\\frac23}=\\sqrt[3]{a^{2}}}$"
+          ],
+          "misconceptions": {
+            "b": "$\\dfrac23$ correspond à $\\sqrt[3]{a^{2}}$ : le dénominateur est l'indice de la racine, le numérateur est la puissance.",
+            "c": "On a ajouté l'exposant $\\dfrac12$ au lieu de le retrancher : $\\dfrac56+\\dfrac13+\\dfrac12=\\dfrac53$.",
+            "d": "Pour multiplier, on ajoute les exposants $\\dfrac56$ et $\\dfrac13$ ; on n'ajoute pas les indices des racines.",
+            "e": "$\\dfrac56+\\dfrac13=\\dfrac76$, puis $\\dfrac76-\\dfrac12=\\dfrac23$, et non $1$.",
+            "f": "$\\dfrac56+\\dfrac26-\\dfrac36=\\dfrac46$, et non $\\dfrac16$."
+          },
+          "verify": "Rational(5,6)+Rational(1,3)-Rational(1,2) == Rational(2,3)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lc4-2-q3",
+          "capacites": [
+            "2bac.continuite.c6"
+          ],
+          "difficulty": "medium",
+          "question": "Le bon ordre des nombres $\\sqrt3$, $\\sqrt[3]{5}$ et $\\sqrt[6]{26}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\sqrt[3]{5}<\\sqrt[6]{26}<\\sqrt3$"
+            },
+            {
+              "id": "b",
+              "text": "$\\sqrt3<\\sqrt[3]{5}<\\sqrt[6]{26}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\sqrt[6]{26}<\\sqrt[3]{5}<\\sqrt3$"
+            },
+            {
+              "id": "d",
+              "text": "$\\sqrt3<\\sqrt[6]{26}<\\sqrt[3]{5}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\sqrt[3]{5}<\\sqrt3<\\sqrt[6]{26}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\sqrt[6]{26}<\\sqrt3<\\sqrt[3]{5}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris les trois nombres avec l'indice $6$.",
+          "correction": [
+            "$\\sqrt3=\\sqrt[6]{3^{3}}=\\sqrt[6]{27}$",
+            "$\\sqrt[3]{5}=\\sqrt[6]{5^{2}}=\\sqrt[6]{25}$",
+            "$25<26<27$, et $x\\mapsto\\sqrt[6]{x}$ est strictement croissante sur $[0;+\\infty[$.",
+            "Donc : $\\boxed{\\sqrt[3]{5}<\\sqrt[6]{26}<\\sqrt3}$"
+          ],
+          "misconceptions": {
+            "b": "On a comparé $3$, $5$ et $26$ sans regarder les indices ; il faut d'abord un indice commun.",
+            "c": "$\\sqrt[3]{5}=\\sqrt[6]{25}$ et $25<26$ : $\\sqrt[3]{5}$ est plus petit que $\\sqrt[6]{26}$.",
+            "d": "L'ordre est inversé : $\\sqrt3=\\sqrt[6]{27}$ est le plus grand des trois.",
+            "e": "$\\sqrt3=\\sqrt[6]{3^{3}}=\\sqrt[6]{27}$ et $27>26$.",
+            "f": "Il ne suffit pas de comparer les indices : $\\sqrt[3]{5}=\\sqrt[6]{25}$ est le plus petit des trois."
+          },
+          "verify": "And(5**2 < 26, 26 < 3**3)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lc4-2-q4",
+          "capacites": [
+            "2bac.continuite.c1",
+            "2bac.continuite.c6"
+          ],
+          "difficulty": "hard",
+          "question": "$\\displaystyle\\lim_{x\\to1}\\dfrac{\\sqrt[4]{x}-1}{\\sqrt[3]{x}-1}$ est égale à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac34$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac43$"
+            },
+            {
+              "id": "c",
+              "text": "$1$"
+            },
+            {
+              "id": "d",
+              "text": "$0$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{1}{12}$"
+            },
+            {
+              "id": "f",
+              "text": "$+\\infty$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $t=\\sqrt[12]{x}$ : que deviennent $\\sqrt[4]{x}$ et $\\sqrt[3]{x}$ ?",
+          "correction": [
+            "On pose $t=\\sqrt[12]{x}$ pour $x>0$. Quand $x\\to1$ : $t\\to1$, et $t\\neq1$ si $x\\neq1$.",
+            "$\\sqrt[4]{x}=x^{\\frac{3}{12}}=t^{3}$ et $\\sqrt[3]{x}=x^{\\frac{4}{12}}=t^{4}$.",
+            "Le quotient est $\\dfrac{t^{3}-1}{t^{4}-1}=\\dfrac{(t-1)(t^{2}+t+1)}{(t-1)(t^{3}+t^{2}+t+1)}$.",
+            "On simplifie par $t-1\\neq0$ : $\\dfrac{t^{2}+t+1}{t^{3}+t^{2}+t+1}$, qui tend vers $\\dfrac34$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to1}\\dfrac{\\sqrt[4]{x}-1}{\\sqrt[3]{x}-1}=\\dfrac34}$"
+          ],
+          "misconceptions": {
+            "b": "Le quotient est inversé : avec $t=\\sqrt[12]{x}$, on a $\\sqrt[4]{x}=t^{3}$ en haut et $\\sqrt[3]{x}=t^{4}$ en bas.",
+            "c": "Le numérateur et le dénominateur tendent vers $0$, mais pas à la même vitesse : il faut lever la forme $\\dfrac00$.",
+            "d": "Le numérateur tend vers $0$, mais le dénominateur aussi : c'est une forme $\\dfrac00$.",
+            "e": "On a multiplié $\\dfrac14$ par $\\dfrac13$ ; ici il faut diviser $\\dfrac14$ par $\\dfrac13$.",
+            "f": "Le dénominateur tend vers $0$, mais le numérateur aussi : après simplification, la limite est finie."
+          },
+          "verify": "limit((x**3-1)/(x**4-1), x, 1) == Rational(3,4)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lc4-3",
+      "number": 3,
+      "title": "La fonction Arctan",
+      "exercises": [
+        {
+          "id": "lc4-3-q1",
+          "capacites": [
+            "2bac.continuite.c6"
+          ],
+          "difficulty": "easy",
+          "question": "$\\operatorname{Arctan}\\!\\left(-\\sqrt3\\right)$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\dfrac{\\pi}{3}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{\\pi}{3}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{2\\pi}{3}$"
+            },
+            {
+              "id": "d",
+              "text": "$-\\dfrac{\\pi}{6}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{5\\pi}{3}$"
+            },
+            {
+              "id": "f",
+              "text": "il n'existe pas"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche l'angle de $\\left]-\\dfrac{\\pi}{2};\\dfrac{\\pi}{2}\\right[$ dont la tangente est $-\\sqrt3$.",
+          "correction": [
+            "$\\tan\\!\\left(-\\dfrac{\\pi}{3}\\right)=-\\tan\\dfrac{\\pi}{3}=-\\sqrt3$",
+            "$-\\dfrac{\\pi}{3}\\in\\left]-\\dfrac{\\pi}{2};\\dfrac{\\pi}{2}\\right[$",
+            "Donc : $\\boxed{\\operatorname{Arctan}\\!\\left(-\\sqrt3\\right)=-\\dfrac{\\pi}{3}}$"
+          ],
+          "misconceptions": {
+            "b": "$\\tan\\dfrac{\\pi}{3}=\\sqrt3$ : on a oublié le signe moins ; $\\operatorname{Arctan}$ est impaire.",
+            "c": "$\\tan\\dfrac{2\\pi}{3}=-\\sqrt3$, mais $\\dfrac{2\\pi}{3}$ n'est pas dans $\\left]-\\dfrac{\\pi}{2};\\dfrac{\\pi}{2}\\right[$.",
+            "d": "$\\tan\\!\\left(-\\dfrac{\\pi}{6}\\right)=-\\dfrac{\\sqrt3}{3}$, et non $-\\sqrt3$.",
+            "e": "$\\tan\\dfrac{5\\pi}{3}=-\\sqrt3$, mais $\\dfrac{5\\pi}{3}$ n'est pas dans $\\left]-\\dfrac{\\pi}{2};\\dfrac{\\pi}{2}\\right[$.",
+            "f": "$\\operatorname{Arctan}$ est définie sur $\\mathbb{R}$ entier, donc aussi pour les nombres négatifs."
+          },
+          "verify": "atan(-sqrt(3)) == -pi/3",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lc4-3-q2",
+          "capacites": [
+            "2bac.continuite.c6"
+          ],
+          "difficulty": "medium",
+          "question": "$\\operatorname{Arctan}\\!\\left(\\tan\\dfrac{5\\pi}{6}\\right)$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\dfrac{\\pi}{6}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{5\\pi}{6}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{\\pi}{6}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{11\\pi}{6}$"
+            },
+            {
+              "id": "e",
+              "text": "$-\\dfrac{\\pi}{3}$"
+            },
+            {
+              "id": "f",
+              "text": "$-\\dfrac{5\\pi}{6}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\tan$ a pour période $\\pi$ : ramène l'angle dans $\\left]-\\dfrac{\\pi}{2};\\dfrac{\\pi}{2}\\right[$.",
+          "correction": [
+            "$\\dfrac{5\\pi}{6}\\notin\\left]-\\dfrac{\\pi}{2};\\dfrac{\\pi}{2}\\right[$",
+            "$\\tan\\dfrac{5\\pi}{6}=\\tan\\!\\left(\\dfrac{5\\pi}{6}-\\pi\\right)=\\tan\\!\\left(-\\dfrac{\\pi}{6}\\right)$ $\\quad\\{\\text{période } \\pi\\}$",
+            "$-\\dfrac{\\pi}{6}\\in\\left]-\\dfrac{\\pi}{2};\\dfrac{\\pi}{2}\\right[$",
+            "Donc : $\\boxed{\\operatorname{Arctan}\\!\\left(\\tan\\dfrac{5\\pi}{6}\\right)=-\\dfrac{\\pi}{6}}$"
+          ],
+          "misconceptions": {
+            "b": "$\\operatorname{Arctan}(\\tan x)=x$ est vrai seulement si $x\\in\\left]-\\dfrac{\\pi}{2};\\dfrac{\\pi}{2}\\right[$ ; ici $\\dfrac{5\\pi}{6}>\\dfrac{\\pi}{2}$.",
+            "c": "$\\tan\\dfrac{5\\pi}{6}$ est négatif : le résultat est négatif aussi.",
+            "d": "On a ajouté $\\pi$ au lieu de l'enlever ; et $\\dfrac{11\\pi}{6}$ n'est pas dans $\\left]-\\dfrac{\\pi}{2};\\dfrac{\\pi}{2}\\right[$.",
+            "e": "$\\tan\\!\\left(-\\dfrac{\\pi}{3}\\right)=-\\sqrt3$, alors que $\\tan\\dfrac{5\\pi}{6}=-\\dfrac{\\sqrt3}{3}$.",
+            "f": "$-\\dfrac{5\\pi}{6}$ n'est pas dans $\\left]-\\dfrac{\\pi}{2};\\dfrac{\\pi}{2}\\right[$ : la période de $\\tan$ est $\\pi$, on enlève $\\pi$."
+          },
+          "verify": "atan(tan(5*pi/6)) == -pi/6",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lc4-3-q3",
+          "capacites": [
+            "2bac.continuite.c1",
+            "2bac.continuite.c6"
+          ],
+          "difficulty": "medium",
+          "question": "$\\displaystyle\\lim_{x\\to-\\infty}\\operatorname{Arctan}\\!\\left(\\dfrac{x^{2}+1}{x-1}\\right)$ est égale à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\dfrac{\\pi}{2}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{\\pi}{2}$"
+            },
+            {
+              "id": "c",
+              "text": "$-\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "$0$"
+            },
+            {
+              "id": "e",
+              "text": "$-\\dfrac{\\pi}{4}$"
+            },
+            {
+              "id": "f",
+              "text": "elle n'existe pas"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche d'abord la limite de $\\dfrac{x^{2}+1}{x-1}$ en $-\\infty$.",
+          "correction": [
+            "$\\displaystyle\\lim_{x\\to-\\infty}\\dfrac{x^{2}+1}{x-1}=\\lim_{x\\to-\\infty}\\dfrac{x^{2}}{x}=\\lim_{x\\to-\\infty}x=-\\infty$",
+            "$\\displaystyle\\lim_{X\\to-\\infty}\\operatorname{Arctan}X=-\\dfrac{\\pi}{2}$",
+            "On compose les deux limites.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to-\\infty}\\operatorname{Arctan}\\!\\left(\\dfrac{x^{2}+1}{x-1}\\right)=-\\dfrac{\\pi}{2}}$"
+          ],
+          "misconceptions": {
+            "b": "$\\dfrac{x^{2}+1}{x-1}$ se comporte comme $x$ : il tend vers $-\\infty$, et non vers $+\\infty$.",
+            "c": "$-\\infty$ est la limite de l'intérieur ; $\\operatorname{Arctan}$ reste entre $-\\dfrac{\\pi}{2}$ et $\\dfrac{\\pi}{2}$.",
+            "d": "L'intérieur ne tend pas vers $0$ : le degré du numérateur est plus grand que celui du dénominateur.",
+            "e": "$-\\dfrac{\\pi}{4}=\\operatorname{Arctan}(-1)$ ; mais l'intérieur tend vers $-\\infty$, et non vers $-1$.",
+            "f": "$\\tan$ n'a pas de limite en $-\\infty$, mais $\\operatorname{Arctan}$ en a une."
+          },
+          "verify": "And(limit((x**2+1)/(x-1), x, -oo) == -oo, limit(atan(x), x, -oo) == -pi/2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lc4-3-q4",
+          "capacites": [
+            "2bac.continuite.c6"
+          ],
+          "difficulty": "hard",
+          "question": "Pour tout réel $x$, le nombre $\\operatorname{Arctan}\\!\\left(\\sqrt{1+x^{2}}-x\\right)$ est égal à :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{\\pi}{4}-\\dfrac12\\operatorname{Arctan}x$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{\\pi}{4}+\\dfrac12\\operatorname{Arctan}x$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{\\pi}{2}-\\operatorname{Arctan}x$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{\\pi}{4}-\\operatorname{Arctan}x$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac12\\operatorname{Arctan}x$"
+            },
+            {
+              "id": "f",
+              "text": "$\\operatorname{Arctan}\\!\\left(\\sqrt{1+x^{2}}\\right)-\\operatorname{Arctan}x$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $\\theta=\\operatorname{Arctan}x$, puis $u=\\dfrac{\\pi}{2}-\\theta$. Écris $\\sqrt{1+x^{2}}$ avec $\\cos\\theta$.",
+          "correction": [
+            "On pose $\\theta=\\operatorname{Arctan}x$ : $x=\\tan\\theta$ et $\\theta\\in\\left]-\\dfrac{\\pi}{2};\\dfrac{\\pi}{2}\\right[$, alors $\\cos\\theta>0$.",
+            "$\\sqrt{1+\\tan^{2}\\theta}=\\dfrac{1}{\\cos\\theta}$, alors $\\sqrt{1+x^{2}}-x=\\dfrac{1-\\sin\\theta}{\\cos\\theta}$.",
+            "On pose $u=\\dfrac{\\pi}{2}-\\theta\\in\\,]0;\\pi[$ : $\\dfrac{1-\\sin\\theta}{\\cos\\theta}=\\dfrac{1-\\cos u}{\\sin u}$.",
+            "$\\dfrac{1-\\cos u}{\\sin u}=\\dfrac{2\\sin^{2}\\frac u2}{2\\sin\\frac u2\\cos\\frac u2}=\\tan\\dfrac u2$",
+            "$\\dfrac u2=\\dfrac{\\pi}{4}-\\dfrac{\\theta}{2}\\in\\left]0;\\dfrac{\\pi}{2}\\right[$, alors $\\operatorname{Arctan}\\!\\left(\\tan\\dfrac u2\\right)=\\dfrac u2$.",
+            "Donc : $\\boxed{\\operatorname{Arctan}\\!\\left(\\sqrt{1+x^{2}}-x\\right)=\\dfrac{\\pi}{4}-\\dfrac12\\operatorname{Arctan}x}$"
+          ],
+          "misconceptions": {
+            "b": "Erreur de signe : quand $x\\to+\\infty$, $\\sqrt{1+x^{2}}-x\\to0$, donc l'expression doit tendre vers $0$, et non vers $\\dfrac{\\pi}{2}$.",
+            "c": "En $x=0$, l'expression vaut $\\operatorname{Arctan}1=\\dfrac{\\pi}{4}$, et non $\\dfrac{\\pi}{2}$ : on a oublié de diviser par $2$.",
+            "d": "La valeur en $0$ est bonne, mais quand $x\\to+\\infty$ on trouve $-\\dfrac{\\pi}{4}$, alors que l'expression est toujours positive.",
+            "e": "En $x=0$, on trouve $0$ au lieu de $\\operatorname{Arctan}1=\\dfrac{\\pi}{4}$.",
+            "f": "$\\operatorname{Arctan}(a-b)$ n'est pas $\\operatorname{Arctan}a-\\operatorname{Arctan}b$ : par exemple $\\operatorname{Arctan}(\\sqrt3-1)\\neq\\dfrac{\\pi}{3}-\\dfrac{\\pi}{4}$."
+          },
+          "verify": "simplify(diff(atan(sqrt(1+x**2)-x)-pi/4+atan(x)/2, x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "lc4-3-m1",
+          "capacites": [
+            "2bac.continuite.c6"
+          ],
+          "title": "Méthode : calculer une somme de trois Arctan",
+          "statement": "On rappelle : si $a,b\\in\\,]-1;1[$, alors $\\operatorname{Arctan}a+\\operatorname{Arctan}b=\\operatorname{Arctan}\\!\\left(\\dfrac{a+b}{1-ab}\\right)$.\n1) Montrer que $\\operatorname{Arctan}\\dfrac12+\\operatorname{Arctan}\\dfrac15=\\operatorname{Arctan}\\dfrac79$.\n2) En déduire la valeur exacte de $S=\\operatorname{Arctan}\\dfrac12+\\operatorname{Arctan}\\dfrac15+\\operatorname{Arctan}\\dfrac18$.",
+          "method": [
+            "Vérifier la condition : les deux nombres sont dans $]-1;1[$.",
+            "Calculer $\\dfrac{a+b}{1-ab}$ pour les deux premiers.",
+            "Recommencer avec le résultat et le troisième nombre, en vérifiant encore la condition.",
+            "Reconnaître une valeur connue de $\\operatorname{Arctan}$."
+          ],
+          "correction": [
+            "1) $\\dfrac12$ et $\\dfrac15$ sont dans $]-1;1[$.",
+            "$\\dfrac{\\frac12+\\frac15}{1-\\frac12\\times\\frac15}=\\dfrac{\\frac{7}{10}}{\\frac{9}{10}}=\\dfrac79$, alors $\\operatorname{Arctan}\\dfrac12+\\operatorname{Arctan}\\dfrac15=\\operatorname{Arctan}\\dfrac79$.",
+            "2) $S=\\operatorname{Arctan}\\dfrac79+\\operatorname{Arctan}\\dfrac18$, avec $\\dfrac79$ et $\\dfrac18$ dans $]-1;1[$.",
+            "$\\dfrac{\\frac79+\\frac18}{1-\\frac79\\times\\frac18}=\\dfrac{\\frac{65}{72}}{\\frac{65}{72}}=1$",
+            "Alors $S=\\operatorname{Arctan}1$.",
+            "Donc : $\\boxed{S=\\dfrac{\\pi}{4}}$"
+          ],
+          "verify": "And((Rational(1,2)+Rational(1,5))/(1-Rational(1,10)) == Rational(7,9), (Rational(7,9)+Rational(1,8))/(1-Rational(7,72)) == 1)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

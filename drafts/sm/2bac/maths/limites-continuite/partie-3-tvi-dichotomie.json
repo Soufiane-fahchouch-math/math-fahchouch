@@ -1,0 +1,1008 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-3-tvi-dichotomie",
+  "filiere": "sm",
+  "niveau": "2bac",
+  "matiere": "maths",
+  "chapter": "limites-continuite",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 3,
+  "title": "Théorème des valeurs intermédiaires et dichotomie",
+  "summary": "Après cette Partie, tu sais montrer qu'une équation a une solution, dire combien elle en a, trouver le signe d'une expression, et encadrer une solution par dichotomie.",
+  "capacites": [
+    "2bac.continuite.c3",
+    "2bac.continuite.c4",
+    "2bac.continuite.c5",
+    "2bac.continuite.c6"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-31"
+  },
+  "paragraphs": [
+    {
+      "id": "lc3-1",
+      "number": 1,
+      "title": "Existence d'une solution",
+      "exercises": [
+        {
+          "id": "lc3-1-q1",
+          "capacites": [
+            "2bac.continuite.c4"
+          ],
+          "difficulty": "easy",
+          "question": "Dans lequel de ces intervalles l'équation $x^{3}+x-5=0$ a-t-elle une solution ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$]1;2[$"
+            },
+            {
+              "id": "b",
+              "text": "$]0;1[$"
+            },
+            {
+              "id": "c",
+              "text": "$]-1;0[$"
+            },
+            {
+              "id": "d",
+              "text": "$]2;3[$"
+            },
+            {
+              "id": "e",
+              "text": "$]3;4[$"
+            },
+            {
+              "id": "f",
+              "text": "$]-2;-1[$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $f(0)$, $f(1)$, $f(2)$ avec $f(x)=x^{3}+x-5$ et cherche un changement de signe.",
+          "correction": [
+            "$f(x)=x^{3}+x-5$ est continue sur $[1;2]$ $\\quad\\{\\text{polynôme}\\}$",
+            "$f(1)=1+1-5=-3<0$ et $f(2)=8+2-5=5>0$.",
+            "$f(1)\\times f(2)<0$ $\\quad\\{\\text{TVI}\\}$",
+            "Donc : $\\boxed{x^{3}+x-5=0 \\text{ a une solution dans } ]1;2[}$"
+          ],
+          "misconceptions": {
+            "b": "Avec $f(x)=x^{3}+x-5$ : $f(0)=-5$ et $f(1)=-3$. $f$ est strictement croissante, donc elle reste négative sur $]0;1[$.",
+            "c": "$f(-1)=-7$ et $f(0)=-5$ : $f$ est strictement croissante et reste négative sur $]-1;0[$.",
+            "d": "$f(2)=5$ et $f(3)=25$ : $f$ est strictement croissante et reste positive sur $]2;3[$.",
+            "e": "$f(3)=25>0$, et $f$ est croissante : elle ne revient pas à $0$ après $3$.",
+            "f": "Si $x<0$, alors $x^{3}+x-5<0$ : il n'y a pas de solution négative."
+          },
+          "verify": "And((x**3+x-5).subs(x,1) < 0, (x**3+x-5).subs(x,2) > 0)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lc3-1-q2",
+          "capacites": [
+            "2bac.continuite.c4"
+          ],
+          "difficulty": "medium",
+          "question": "$f$ est continue sur $[0;4]$, avec $f(0)=-1$ et $f(4)=3$. Quelle affirmation est toujours vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "l'équation $f(x)=2$ a au moins une solution dans $]0;4[$"
+            },
+            {
+              "id": "b",
+              "text": "l'équation $f(x)=2$ a une seule solution dans $]0;4[$"
+            },
+            {
+              "id": "c",
+              "text": "l'équation $f(x)=4$ n'a pas de solution"
+            },
+            {
+              "id": "d",
+              "text": "pour tout $x\\in[0;4]$ : $f(x)\\geq-1$"
+            },
+            {
+              "id": "e",
+              "text": "$f(2)=1$"
+            },
+            {
+              "id": "f",
+              "text": "$f$ est strictement croissante sur $[0;4]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$2$ est entre $f(0)$ et $f(4)$.",
+          "correction": [
+            "$f$ est continue sur $[0;4]$.",
+            "$f(0)=-1<2<3=f(4)$ : $2$ est compris entre $f(0)$ et $f(4)$.",
+            "Alors il existe $c\\in[0;4]$ tel que $f(c)=2$ $\\quad\\{\\text{TVI}\\}$",
+            "$c\\neq0$ et $c\\neq4$, car $f(0)\\neq2$ et $f(4)\\neq2$.",
+            "Donc : $\\boxed{f(x)=2 \\text{ a au moins une solution dans } ]0;4[}$"
+          ],
+          "misconceptions": {
+            "b": "Le TVI donne « au moins une ». Pour « une seule », il faut une hypothèse en plus, par exemple $f$ strictement monotone.",
+            "c": "$f$ peut monter au-dessus de $3$ entre $0$ et $4$, puis redescendre : on ne connaît que les valeurs aux bornes.",
+            "d": "$f$ peut descendre plus bas que $-1$ entre $0$ et $4$ : rien ne dit que $f(0)$ est le minimum.",
+            "e": "$1$ est le milieu de $-1$ et $3$, mais $f$ n'est pas forcément affine.",
+            "f": "$f(0)<f(4)$ ne suffit pas : $f$ peut monter et descendre entre les deux."
+          },
+          "verify": "And(-1 < 2, 2 < 3)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lc3-1-q3",
+          "capacites": [
+            "2bac.continuite.c4"
+          ],
+          "difficulty": "medium",
+          "question": "On veut montrer avec le TVI que l'équation $\\cos x=2x$ a une solution dans $\\left]0;\\dfrac{\\pi}{3}\\right[$. Quelle étape est correcte ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "on pose $h(x)=\\cos x-2x$ : $h(0)>0$ et $h\\!\\left(\\dfrac{\\pi}{3}\\right)<0$"
+            },
+            {
+              "id": "b",
+              "text": "on pose $h(x)=\\cos x-2x$ : $h(0)<0$ et $h\\!\\left(\\dfrac{\\pi}{3}\\right)>0$"
+            },
+            {
+              "id": "c",
+              "text": "$\\cos0>0$ et $\\cos\\dfrac{\\pi}{3}>0$, donc il n'y a pas de solution"
+            },
+            {
+              "id": "d",
+              "text": "on pose $h(x)=\\cos x+2x$ : $h(0)>0$ et $h\\!\\left(\\dfrac{\\pi}{3}\\right)<0$"
+            },
+            {
+              "id": "e",
+              "text": "on pose $h(x)=\\dfrac{\\cos x}{2x}$ et on applique le TVI sur $\\left[0;\\dfrac{\\pi}{3}\\right]$"
+            },
+            {
+              "id": "f",
+              "text": "on pose $h(x)=2x\\cos x$ : $h(0)=0$, donc $0$ est solution"
+            }
+          ],
+          "answer": "a",
+          "hint": "Mets tout du même côté : $f(x)=g(x)\\iff f(x)-g(x)=0$.",
+          "correction": [
+            "$\\cos x=2x\\iff\\cos x-2x=0$. On pose $h(x)=\\cos x-2x$.",
+            "$h$ est continue sur $\\left[0;\\dfrac{\\pi}{3}\\right]$ $\\quad\\{\\text{somme}\\}$",
+            "$h(0)=1>0$",
+            "$h\\!\\left(\\dfrac{\\pi}{3}\\right)=\\dfrac12-\\dfrac{2\\pi}{3}<0$ $\\quad\\left\\{\\dfrac{2\\pi}{3}>2\\right\\}$",
+            "Donc : $\\boxed{h(0)\\times h\\!\\left(\\dfrac{\\pi}{3}\\right)<0}$ et l'équation a une solution dans $\\left]0;\\dfrac{\\pi}{3}\\right[$."
+          ],
+          "misconceptions": {
+            "b": "$h(0)=\\cos0-0=1>0$ et $h\\!\\left(\\dfrac{\\pi}{3}\\right)=\\dfrac12-\\dfrac{2\\pi}{3}<0$ : les deux signes sont échangés.",
+            "c": "Il faut étudier le signe de la différence $\\cos x-2x$, et non le signe de $\\cos x$.",
+            "d": "$\\cos x=2x$ équivaut à $\\cos x-2x=0$ ; et $\\cos x+2x$ est positif sur $\\left[0;\\dfrac{\\pi}{3}\\right]$.",
+            "e": "$\\dfrac{\\cos x}{2x}$ n'est pas définie en $0$ : elle n'est pas continue sur $\\left[0;\\dfrac{\\pi}{3}\\right]$.",
+            "f": "$2x\\cos x=0$ est une autre équation ; et $0$ n'est pas solution de $\\cos x=2x$, car $\\cos0=1$."
+          },
+          "verify": "And(cos(0)-0 > 0, cos(pi/3)-2*pi/3 < 0)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lc3-1-q4",
+          "capacites": [
+            "2bac.continuite.c4"
+          ],
+          "difficulty": "hard",
+          "question": "$f$ est continue sur $[0;1]$ et $f(0)=f(1)$. On s'intéresse à l'équation $f\\!\\left(x+\\dfrac12\\right)=f(x)$, avec $x\\in\\left[0;\\dfrac12\\right]$. Quelle affirmation est vraie pour toute fonction $f$ de ce type ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "l'équation a au moins une solution"
+            },
+            {
+              "id": "b",
+              "text": "l'équation a exactement une solution"
+            },
+            {
+              "id": "c",
+              "text": "l'équation peut n'avoir aucune solution"
+            },
+            {
+              "id": "d",
+              "text": "l'équation a toujours une infinité de solutions"
+            },
+            {
+              "id": "e",
+              "text": "l'équation a une solution seulement si $f$ est monotone"
+            },
+            {
+              "id": "f",
+              "text": "$0$ est toujours solution"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $h(x)=f\\!\\left(x+\\dfrac12\\right)-f(x)$ et compare $h(0)$ et $h\\!\\left(\\dfrac12\\right)$.",
+          "correction": [
+            "On pose $h(x)=f\\!\\left(x+\\dfrac12\\right)-f(x)$ : $h$ est continue sur $\\left[0;\\dfrac12\\right]$ $\\quad\\{\\text{composée et somme}\\}$",
+            "$h(0)=f\\!\\left(\\dfrac12\\right)-f(0)$",
+            "$h\\!\\left(\\dfrac12\\right)=f(1)-f\\!\\left(\\dfrac12\\right)=f(0)-f\\!\\left(\\dfrac12\\right)=-h(0)$ $\\quad\\{f(1)=f(0)\\}$",
+            "Alors $h(0)\\times h\\!\\left(\\dfrac12\\right)=-h(0)^{2}\\leq0$.",
+            "Si $h(0)=0$ : $0$ est solution. Sinon le produit est strictement négatif : $h$ s'annule $\\quad\\{\\text{TVI}\\}$",
+            "Donc : $\\boxed{\\text{il existe } c\\in\\left[0;\\dfrac12\\right] \\text{ tel que } f\\!\\left(c+\\dfrac12\\right)=f(c)}$"
+          ],
+          "misconceptions": {
+            "b": "Si $f$ est constante, tout réel de $\\left[0;\\dfrac12\\right]$ est solution : il peut y en avoir plusieurs.",
+            "c": "Avec $h(x)=f\\!\\left(x+\\dfrac12\\right)-f(x)$, on trouve $h\\!\\left(\\dfrac12\\right)=-h(0)$ : $h$ s'annule toujours.",
+            "d": "Avec $f(x)=x(1-x)$, on a $f\\!\\left(x+\\dfrac12\\right)-f(x)=\\dfrac14-x$ : une seule solution, $\\dfrac14$.",
+            "e": "Le TVI demande la continuité, pas la monotonie. Et si $f$ est monotone avec $f(0)=f(1)$, elle est constante.",
+            "f": "$0$ est solution seulement si $f\\!\\left(\\dfrac12\\right)=f(0)$ : c'est faux pour $f(x)=x(1-x)$."
+          },
+          "verify": "expand((x+Rational(1,2))*(1-x-Rational(1,2))-x*(1-x)) == Rational(1,4)-x",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lc3-2",
+      "number": 2,
+      "title": "Unicité et nombre de solutions",
+      "exercises": [
+        {
+          "id": "lc3-2-q1",
+          "capacites": [
+            "2bac.continuite.c4",
+            "2bac.continuite.c6"
+          ],
+          "difficulty": "easy",
+          "question": "Dans $\\mathbb{R}$, l'équation $x^{3}+3x+1=0$ a :",
+          "options": [
+            {
+              "id": "a",
+              "text": "une seule solution, et elle est dans $]-1;0[$"
+            },
+            {
+              "id": "b",
+              "text": "une seule solution, et elle est dans $]0;1[$"
+            },
+            {
+              "id": "c",
+              "text": "une seule solution, et elle est dans $]-2;-1[$"
+            },
+            {
+              "id": "d",
+              "text": "trois solutions"
+            },
+            {
+              "id": "e",
+              "text": "deux solutions"
+            },
+            {
+              "id": "f",
+              "text": "aucune solution"
+            }
+          ],
+          "answer": "a",
+          "hint": "Étudie le sens de variation de $f(x)=x^{3}+3x+1$, puis calcule $f(-1)$ et $f(0)$.",
+          "correction": [
+            "$f'(x)=3x^{2}+3>0$ : $f$ est continue et strictement croissante sur $\\mathbb{R}$.",
+            "$\\displaystyle\\lim_{x\\to-\\infty}f(x)=-\\infty$ et $\\displaystyle\\lim_{x\\to+\\infty}f(x)=+\\infty$, alors $f(\\mathbb{R})=\\mathbb{R}$ : il y a une seule solution.",
+            "$f(-1)=-3<0$ et $f(0)=1>0$ $\\quad\\{\\text{TVI}\\}$",
+            "Donc : $\\boxed{\\text{une seule solution, dans } ]-1;0[}$"
+          ],
+          "misconceptions": {
+            "b": "Si $x>0$, alors $x^{3}+3x+1>1$ : il n'y a pas de solution positive.",
+            "c": "Avec $f(x)=x^{3}+3x+1$ : $f(-1)=-3$ et $f$ est croissante, donc $f<0$ avant $-1$.",
+            "d": "Un polynôme de degré $3$ a au plus trois racines, pas toujours trois. Ici $f$ est strictement croissante : une seule.",
+            "e": "$f'(x)=3x^{2}+3>0$ : $f$ est strictement croissante, elle prend la valeur $0$ une seule fois.",
+            "f": "$f(-1)=-3<0$ et $f(0)=1>0$ : le TVI donne une solution."
+          },
+          "verify": "And((x**3+3*x+1).subs(x,-1) < 0, (x**3+3*x+1).subs(x,0) > 0)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lc3-2-q2",
+          "capacites": [
+            "2bac.continuite.c4",
+            "2bac.continuite.c6"
+          ],
+          "difficulty": "medium",
+          "question": "Combien l'équation $x^{3}-12x=10$ a-t-elle de solutions dans $\\mathbb{R}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3$"
+            },
+            {
+              "id": "b",
+              "text": "$1$"
+            },
+            {
+              "id": "c",
+              "text": "$2$"
+            },
+            {
+              "id": "d",
+              "text": "$0$"
+            },
+            {
+              "id": "e",
+              "text": "$4$"
+            },
+            {
+              "id": "f",
+              "text": "une infinité"
+            }
+          ],
+          "answer": "a",
+          "hint": "Dresse le tableau de variations de $f(x)=x^{3}-12x$, puis place $10$.",
+          "correction": [
+            "$f'(x)=3x^{2}-12=3(x-2)(x+2)$",
+            "$f$ croît sur $]-\\infty;-2]$, décroît sur $[-2;2]$, croît sur $[2;+\\infty[$.",
+            "$f(-2)=16$ et $f(2)=-16$.",
+            "Images : $]-\\infty;16]$, $[-16;16]$ et $[-16;+\\infty[$. Chacune contient $10$.",
+            "$10\\neq16$ et $10\\neq-16$ : les trois solutions sont différentes.",
+            "Donc : $\\boxed{3 \\text{ solutions}}$"
+          ],
+          "misconceptions": {
+            "b": "$f(x)=x^{3}-12x$ n'est pas monotone sur $\\mathbb{R}$ : il faut compter dans chacun des trois intervalles.",
+            "c": "On a oublié un morceau : $10$ est dans l'image de $]-\\infty;-2]$, de $[-2;2]$ et de $[2;+\\infty[$.",
+            "d": "$f$ est continue et ses limites sont $-\\infty$ et $+\\infty$ : toute valeur est atteinte au moins une fois.",
+            "e": "Un polynôme de degré $3$ a au plus $3$ racines.",
+            "f": "Sur chaque intervalle de monotonie, il y a au plus une solution : au plus $3$ en tout."
+          },
+          "verify": "And((x**3-12*x).subs(x,-2) == 16, (x**3-12*x).subs(x,2) == -16, discriminant(x**3-12*x-10, x) > 0)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lc3-2-q3",
+          "capacites": [
+            "2bac.continuite.c4",
+            "2bac.continuite.c6"
+          ],
+          "difficulty": "medium",
+          "question": "On pose $f(x)=x^{4}-8x^{2}$. L'équation $f(x)=m$ a exactement trois solutions dans $\\mathbb{R}$ si et seulement si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m=0$"
+            },
+            {
+              "id": "b",
+              "text": "$m=-16$"
+            },
+            {
+              "id": "c",
+              "text": "$-16<m<0$"
+            },
+            {
+              "id": "d",
+              "text": "$m>0$"
+            },
+            {
+              "id": "e",
+              "text": "$m<-16$"
+            },
+            {
+              "id": "f",
+              "text": "$m=2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Dresse le tableau de variations : $f'(x)=4x(x-2)(x+2)$.",
+          "correction": [
+            "$f'(x)=4x^{3}-16x=4x(x-2)(x+2)$",
+            "$f$ décroît sur $]-\\infty;-2]$, croît sur $[-2;0]$, décroît sur $[0;2]$, croît sur $[2;+\\infty[$.",
+            "$f(-2)=f(2)=-16$, $f(0)=0$, et les limites en $\\pm\\infty$ sont $+\\infty$.",
+            "$m<-16$ : $0$ solution. $m=-16$ : $2$. $-16<m<0$ : $4$. $m>0$ : $2$.",
+            "$m=0$ : $x^{2}(x^{2}-8)=0\\iff x=0$ ou $x=2\\sqrt2$ ou $x=-2\\sqrt2$.",
+            "Donc : $\\boxed{m=0}$"
+          ],
+          "misconceptions": {
+            "b": "$-16$ est le minimum, atteint seulement en $-2$ et en $2$ : il y a deux solutions.",
+            "c": "Pour ces valeurs, il y a une solution dans chacun des quatre intervalles de monotonie : quatre solutions.",
+            "d": "Il y a alors seulement deux solutions, une avant $-2$ et une après $2$.",
+            "e": "$-16$ est le minimum de $f$ : il n'y a pas de solution.",
+            "f": "$2$ est un point où $f'$ s'annule, pas une valeur de $m$ ; pour $m=2>0$, il y a deux solutions."
+          },
+          "verify": "solveset(x**4-8*x**2, x, S.Reals) == FiniteSet(0, 2*sqrt(2), -2*sqrt(2))",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lc3-2-q4",
+          "capacites": [
+            "2bac.continuite.c3",
+            "2bac.continuite.c4",
+            "2bac.continuite.c6"
+          ],
+          "difficulty": "hard",
+          "question": "On pose $f(x)=\\dfrac{x^{2}+3}{x-1}$ pour $x\\neq1$. L'équation $f(x)=m$ a exactement deux solutions si et seulement si :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m<-2$ ou $m>6$"
+            },
+            {
+              "id": "b",
+              "text": "$-2<m<6$"
+            },
+            {
+              "id": "c",
+              "text": "$m\\leq-2$ ou $m\\geq6$"
+            },
+            {
+              "id": "d",
+              "text": "$m=-2$ ou $m=6$"
+            },
+            {
+              "id": "e",
+              "text": "$m>6$"
+            },
+            {
+              "id": "f",
+              "text": "$m\\neq1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Étudie $f$ sur $]-\\infty;1[$ et sur $]1;+\\infty[$ séparément.",
+          "correction": [
+            "$f'(x)=\\dfrac{2x(x-1)-(x^{2}+3)}{(x-1)^{2}}=\\dfrac{(x+1)(x-3)}{(x-1)^{2}}$",
+            "Sur $]-\\infty;1[$ : $f$ croît jusqu'à $f(-1)=-2$, puis décroît ; les limites en $-\\infty$ et en $1^-$ sont $-\\infty$.",
+            "Sur $]1;+\\infty[$ : $f$ décroît jusqu'à $f(3)=6$, puis croît ; les limites en $1^+$ et en $+\\infty$ sont $+\\infty$.",
+            "$m<-2$ : deux solutions dans $]-\\infty;1[$, aucune dans $]1;+\\infty[$.",
+            "$m>6$ : deux solutions dans $]1;+\\infty[$, aucune dans $]-\\infty;1[$.",
+            "$m=-2$ ou $m=6$ : une solution. $-2<m<6$ : aucune.",
+            "Donc : $\\boxed{m<-2 \\text{ ou } m>6}$"
+          ],
+          "misconceptions": {
+            "b": "Entre $-2$ et $6$, il n'y a aucune solution : $f\\leq-2$ avant $1$ et $f\\geq6$ après $1$.",
+            "c": "Pour $m=-2$ ou $m=6$, on est à un extremum : il y a une seule solution.",
+            "d": "Ce sont les valeurs où il y a exactement une solution.",
+            "e": "On a oublié le côté gauche : sur $]-\\infty;1[$, toute valeur $m<-2$ est atteinte deux fois.",
+            "f": "$1$ est la valeur interdite pour $x$, pas pour $m$. Par exemple, $f(x)=0$ n'a pas de solution, car $x^{2}+3>0$."
+          },
+          "verify": "And(simplify(diff((x**2+3)/(x-1), x)-(x+1)*(x-3)/(x-1)**2) == 0, (1+3)/(-1-1) == -2, (9+3)/(3-1) == 6)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "lc3-2-m1",
+          "capacites": [
+            "2bac.continuite.c4",
+            "2bac.continuite.c6"
+          ],
+          "title": "Méthode : nombre de solutions selon un paramètre",
+          "statement": "On pose $f(x)=x^{3}-3x^{2}-9x$.\n1) Dresser le tableau de variations de $f$ sur $\\mathbb{R}$.\n2) Pour quelles valeurs de $m$ l'équation $f(x)=m$ a-t-elle trois solutions ?\n3) Pour $m=1$, donner le signe de chaque solution.",
+          "method": [
+            "Calculer $f'$, ses racines, les valeurs de $f$ en ces points et les limites.",
+            "Écrire l'image de chaque intervalle de monotonie.",
+            "Compter dans combien de ces images se trouve $m$, sans compter deux fois une solution placée à une borne commune.",
+            "Pour le signe des solutions, comparer $m$ avec $f(0)$."
+          ],
+          "correction": [
+            "1) $f'(x)=3x^{2}-6x-9=3(x+1)(x-3)$",
+            "$f$ croît sur $]-\\infty;-1]$, décroît sur $[-1;3]$, croît sur $[3;+\\infty[$. $f(-1)=5$ et $f(3)=-27$.",
+            "Les limites sont $-\\infty$ en $-\\infty$ et $+\\infty$ en $+\\infty$.",
+            "2) Images : $]-\\infty;5]$, $[-27;5]$ et $[-27;+\\infty[$.",
+            "Il y a trois solutions différentes si et seulement si $\\boxed{-27<m<5}$.",
+            "3) $-27<1<5$ : trois solutions $x_1<-1<x_2<3<x_3$.",
+            "$f(0)=0<1$, et $f$ décroît sur $[-1;3]$ : $f(x_2)=1>f(0)$, alors $x_2<0$.",
+            "Donc : $\\boxed{x_1<0 \\text{ , } x_2<0 \\text{ et } x_3>0}$"
+          ],
+          "verify": "And((x**3-3*x**2-9*x).subs(x,-1) == 5, (x**3-3*x**2-9*x).subs(x,3) == -27)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lc3-3",
+      "number": 3,
+      "title": "Signe d'une expression",
+      "exercises": [
+        {
+          "id": "lc3-3-q1",
+          "capacites": [
+            "2bac.continuite.c4"
+          ],
+          "difficulty": "easy",
+          "question": "$f$ est continue sur $[1;5]$, elle ne s'annule pas sur $[1;5]$, et $f(2)=-3$. Alors :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f(x)<0$ pour tout $x\\in[1;5]$"
+            },
+            {
+              "id": "b",
+              "text": "$f(x)>0$ pour tout $x\\in[1;5]$"
+            },
+            {
+              "id": "c",
+              "text": "$f(x)=-3$ pour tout $x\\in[1;5]$"
+            },
+            {
+              "id": "d",
+              "text": "$f$ change de signe en $2$"
+            },
+            {
+              "id": "e",
+              "text": "$f$ est décroissante sur $[1;5]$"
+            },
+            {
+              "id": "f",
+              "text": "on connaît seulement le signe de $f(2)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Que dit le TVI si $f$ prend une valeur négative et une valeur positive ?",
+          "correction": [
+            "Si $f(x_0)>0$ pour un $x_0\\in[1;5]$, alors $f$ s'annule entre $2$ et $x_0$ $\\quad\\{\\text{TVI}\\}$",
+            "C'est impossible, car $f$ ne s'annule pas sur $[1;5]$.",
+            "$f$ garde un signe constant, celui de $f(2)=-3$.",
+            "Donc : $\\boxed{f(x)<0 \\text{ pour tout } x\\in[1;5]}$"
+          ],
+          "misconceptions": {
+            "b": "$f(2)=-3$ est négatif : le signe constant est celui de $f(2)$.",
+            "c": "C'est le signe qui est constant, pas la valeur.",
+            "d": "$f(2)=-3\\neq0$, et $f$ ne s'annule jamais : elle ne peut pas changer de signe.",
+            "e": "Le signe de $f$ ne donne pas son sens de variation.",
+            "f": "Une fonction continue qui ne s'annule pas sur un intervalle garde un signe constant : une valeur suffit."
+          },
+          "verify": "-3 < 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lc3-3-q2",
+          "capacites": [
+            "2bac.continuite.c4",
+            "2bac.continuite.c6"
+          ],
+          "difficulty": "medium",
+          "question": "Le signe de $f(x)=x^{3}+x-10$ sur $\\mathbb{R}$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "négatif si $x<2$, positif si $x>2$"
+            },
+            {
+              "id": "b",
+              "text": "positif si $x<2$, négatif si $x>2$"
+            },
+            {
+              "id": "c",
+              "text": "négatif si $x<0$, positif si $x>0$"
+            },
+            {
+              "id": "d",
+              "text": "négatif si $x<10$, positif si $x>10$"
+            },
+            {
+              "id": "e",
+              "text": "négatif si $-2<x<2$, positif si $x<-2$ ou $x>2$"
+            },
+            {
+              "id": "f",
+              "text": "positif pour tout $x$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche une solution évidente de $f(x)=0$, puis utilise la monotonie.",
+          "correction": [
+            "$f(2)=8+2-10=0$",
+            "$f'(x)=3x^{2}+1>0$ : $f$ est strictement croissante sur $\\mathbb{R}$.",
+            "Si $x<2$ : $f(x)<f(2)=0$. Si $x>2$ : $f(x)>f(2)=0$.",
+            "Donc : $\\boxed{f(x)<0 \\text{ si } x<2 \\text{ et } f(x)>0 \\text{ si } x>2}$"
+          ],
+          "misconceptions": {
+            "b": "Les signes sont échangés : $f(0)=-10<0$, et $0<2$.",
+            "c": "C'est le signe de $x^{3}+x$ ; avec $-10$, la fonction s'annule en $2$. Par exemple $f(1)=-8$.",
+            "d": "$10$ est la constante, pas la solution de $f(x)=0$ : $f(3)=20>0$.",
+            "e": "$f(-2)=-8-2-10=-20\\neq0$ : $f$ s'annule une seule fois, en $2$.",
+            "f": "$f(0)=-10$ est négatif."
+          },
+          "verify": "solveset(x**3+x-10, x, S.Reals) == FiniteSet(2)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lc3-3-q3",
+          "capacites": [
+            "2bac.continuite.c4"
+          ],
+          "difficulty": "medium",
+          "question": "On pose $f(x)=\\sqrt{x+6}-x$ pour $x\\in[-6;+\\infty[$. Le signe de $f$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "positif sur $[-6;3[$, négatif sur $]3;+\\infty[$"
+            },
+            {
+              "id": "b",
+              "text": "positif sur $]-2;3[$, négatif ailleurs"
+            },
+            {
+              "id": "c",
+              "text": "négatif sur $[-6;3[$, positif sur $]3;+\\infty[$"
+            },
+            {
+              "id": "d",
+              "text": "positif sur $[-6;+\\infty[$"
+            },
+            {
+              "id": "e",
+              "text": "positif sur $[-6;0[$, négatif sur $]0;+\\infty[$"
+            },
+            {
+              "id": "f",
+              "text": "positif sur $[-6;-2[$, négatif sur $]-2;+\\infty[$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Résous $\\sqrt{x+6}=x$ sans oublier la condition $x\\geq0$. Ensuite, teste une valeur dans chaque intervalle.",
+          "correction": [
+            "$f$ est continue sur $[-6;+\\infty[$.",
+            "$f(x)=0\\iff x\\geq0$ et $x+6=x^{2}$",
+            "$x^{2}-x-6=(x-3)(x+2)$ : seule la racine $3$ est positive, alors $f$ s'annule seulement en $3$.",
+            "$f$ garde un signe constant sur $[-6;3[$ et sur $]3;+\\infty[$ $\\quad\\{\\text{TVI}\\}$",
+            "$f(0)=\\sqrt6>0$ et $f(10)=-6<0$.",
+            "Donc : $\\boxed{f>0 \\text{ sur } [-6;3[ \\text{ et } f<0 \\text{ sur } ]3;+\\infty[}$"
+          ],
+          "misconceptions": {
+            "b": "$-2$ n'est pas une solution de $\\sqrt{x+6}=x$ : $\\sqrt4=2\\neq-2$. En élevant au carré, on a ajouté une fausse solution.",
+            "c": "$f(0)=\\sqrt6>0$ et $0\\in[-6;3[$ : les signes sont échangés.",
+            "d": "$f(10)=4-10=-6<0$ : $f$ change de signe en $3$.",
+            "e": "$f(1)=\\sqrt7-1>0$ : le changement de signe se fait en $3$, et non en $0$.",
+            "f": "$f(-2)=2+2=4\\neq0$ : $f$ ne change pas de signe en $-2$."
+          },
+          "verify": "And(sqrt(3+6)-3 == 0, sqrt(-2+6)-(-2) == 4, sqrt(10+6)-10 == -6)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lc3-3-q4",
+          "capacites": [
+            "2bac.continuite.c4",
+            "2bac.continuite.c6"
+          ],
+          "difficulty": "hard",
+          "question": "Dans $[0;+\\infty[$, l'ensemble des solutions de l'inéquation $\\dfrac{x\\sqrt x+x-12}{x-9}\\leq0$ est :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$[4;9[$"
+            },
+            {
+              "id": "b",
+              "text": "$]4;9[$"
+            },
+            {
+              "id": "c",
+              "text": "$[4;9]$"
+            },
+            {
+              "id": "d",
+              "text": "$[0;4]\\cup\\,]9;+\\infty[$"
+            },
+            {
+              "id": "e",
+              "text": "$[0;9[$"
+            },
+            {
+              "id": "f",
+              "text": "$[4;+\\infty[$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le numérateur est strictement croissant sur $[0;+\\infty[$. Cherche où il s'annule.",
+          "correction": [
+            "$N(x)=x\\sqrt x+x-12$ est continue et strictement croissante sur $[0;+\\infty[$ $\\quad\\{\\text{somme de fonctions croissantes}\\}$",
+            "$N(4)=4\\times2+4-12=0$, alors $N<0$ sur $[0;4[$ et $N>0$ sur $]4;+\\infty[$.",
+            "$x-9<0$ sur $[0;9[$ et $x-9>0$ sur $]9;+\\infty[$.",
+            "Le quotient est positif sur $[0;4[$, nul en $4$, négatif sur $]4;9[$, positif sur $]9;+\\infty[$.",
+            "Donc : $\\boxed{S=[4;9[}$"
+          ],
+          "misconceptions": {
+            "b": "En $x=4$, le numérateur est $8+4-12=0$ : le quotient est nul, et $0\\leq0$ est vrai.",
+            "c": "En $x=9$, le dénominateur est nul : le quotient n'existe pas.",
+            "d": "Sur $[0;4[$, le numérateur et le dénominateur sont négatifs : le quotient est positif.",
+            "e": "C'est seulement le signe de $x-9$ ; il faut aussi le signe du numérateur, qui change en $4$.",
+            "f": "C'est l'ensemble où le numérateur est positif ; après $9$, le dénominateur est positif aussi, et le quotient est positif."
+          },
+          "verify": "And(4*sqrt(4)+4-12 == 0, (1+1-12)/(1-9) > 0, (5*sqrt(5)+5-12)/(5-9) < 0, (16*4+16-12)/(16-9) > 0)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lc3-4",
+      "number": 4,
+      "title": "Dichotomie",
+      "exercises": [
+        {
+          "id": "lc3-4-q1",
+          "capacites": [
+            "2bac.continuite.c5"
+          ],
+          "difficulty": "easy",
+          "question": "$f$ est continue et strictement croissante sur $[2;3]$, et $\\alpha$ est la solution de $f(x)=0$. On a $f(2)<0$, $f(3)>0$ et $f(2{,}5)<0$. Alors $\\alpha$ est dans :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$]2{,}5;3[$"
+            },
+            {
+              "id": "b",
+              "text": "$]2;2{,}5[$"
+            },
+            {
+              "id": "c",
+              "text": "$]2{,}5;2{,}75[$"
+            },
+            {
+              "id": "d",
+              "text": "$]2;2{,}75[$"
+            },
+            {
+              "id": "e",
+              "text": "$\\{2{,}5\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$]3;+\\infty[$"
+            }
+          ],
+          "answer": "a",
+          "hint": "La solution est là où $f$ change de signe.",
+          "correction": [
+            "$f(2{,}5)<0$ et $f(3)>0$.",
+            "$f$ est continue sur $[2{,}5;3]$ $\\quad\\{\\text{TVI}\\}$",
+            "$f$ est strictement croissante : la solution $\\alpha$ est unique.",
+            "Donc : $\\boxed{\\alpha\\in\\,]2{,}5;3[}$"
+          ],
+          "misconceptions": {
+            "b": "$f(2)$ et $f(2{,}5)$ sont tous les deux négatifs : le changement de signe se fait après $2{,}5$.",
+            "c": "On ne connaît pas encore le signe de $f(2{,}75)$ : c'est l'étape suivante.",
+            "d": "$\\alpha>2{,}5$ est sûr, mais $\\alpha<2{,}75$ n'est pas démontré.",
+            "e": "$f(2{,}5)<0$, donc $f(2{,}5)\\neq0$ : $2{,}5$ n'est pas la solution.",
+            "f": "$f(2)<0<f(3)$ : la solution est entre $2$ et $3$."
+          },
+          "verify": "Rational(2+3,2) == Rational(5,2)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lc3-4-q2",
+          "capacites": [
+            "2bac.continuite.c5"
+          ],
+          "difficulty": "medium",
+          "question": "L'équation $x^{3}+2x-7=0$ a une unique solution $\\alpha$ dans $]1;2[$. Après deux étapes de dichotomie, on trouve :",
+          "options": [
+            {
+              "id": "a",
+              "text": "$1{,}5<\\alpha<1{,}75$"
+            },
+            {
+              "id": "b",
+              "text": "$1{,}25<\\alpha<1{,}5$"
+            },
+            {
+              "id": "c",
+              "text": "$1{,}75<\\alpha<2$"
+            },
+            {
+              "id": "d",
+              "text": "$1<\\alpha<1{,}25$"
+            },
+            {
+              "id": "e",
+              "text": "$1{,}5<\\alpha<2$"
+            },
+            {
+              "id": "f",
+              "text": "$1{,}5<\\alpha<1{,}625$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Teste $1{,}5$, puis le milieu du nouvel intervalle.",
+          "correction": [
+            "$f(x)=x^{3}+2x-7$ est continue, $f(1)=-4<0$ et $f(2)=5>0$.",
+            "Étape 1 : $f(1{,}5)=3{,}375+3-7=-0{,}625<0$, alors $\\alpha\\in\\,]1{,}5;2[$.",
+            "Étape 2 : $f(1{,}75)=5{,}359375+3{,}5-7>0$, alors $\\alpha\\in\\,]1{,}5;1{,}75[$.",
+            "Donc : $\\boxed{1{,}5<\\alpha<1{,}75}$"
+          ],
+          "misconceptions": {
+            "b": "À la première étape, $f(1{,}5)=-0{,}625<0$ : $\\alpha$ est après $1{,}5$, et non avant.",
+            "c": "À la deuxième étape, $f(1{,}75)>0$ : $\\alpha$ est avant $1{,}75$.",
+            "d": "$f(1{,}25)$ est négatif, comme $f(1)$ : pas de changement de signe sur cet intervalle.",
+            "e": "C'est le résultat après une seule étape ; il faut encore tester le milieu $1{,}75$.",
+            "f": "C'est l'intervalle après trois étapes, pas après deux."
+          },
+          "verify": "And((x**3+2*x-7).subs(x,Rational(3,2)) < 0, (x**3+2*x-7).subs(x,Rational(7,4)) > 0, (x**3+2*x-7).subs(x,Rational(13,8)) > 0)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lc3-4-q3",
+          "capacites": [
+            "2bac.continuite.c5"
+          ],
+          "difficulty": "medium",
+          "question": "On commence une dichotomie sur $[0;1]$. Quel est le plus petit nombre d'étapes pour obtenir un intervalle d'amplitude inférieure ou égale à $10^{-2}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$7$"
+            },
+            {
+              "id": "b",
+              "text": "$6$"
+            },
+            {
+              "id": "c",
+              "text": "$8$"
+            },
+            {
+              "id": "d",
+              "text": "$10$"
+            },
+            {
+              "id": "e",
+              "text": "$50$"
+            },
+            {
+              "id": "f",
+              "text": "$100$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Après $n$ étapes, l'amplitude est $\\dfrac{1}{2^{n}}$.",
+          "correction": [
+            "Après $n$ étapes, l'amplitude est $\\dfrac{1-0}{2^{n}}=\\dfrac{1}{2^{n}}$.",
+            "$\\dfrac{1}{2^{n}}\\leq\\dfrac{1}{100}\\iff2^{n}\\geq100$",
+            "$2^{6}=64<100$ et $2^{7}=128\\geq100$.",
+            "Donc : $\\boxed{n=7}$"
+          ],
+          "misconceptions": {
+            "b": "Après $6$ étapes, l'amplitude est $\\dfrac{1}{64}\\approx0{,}016$ : c'est encore plus grand que $0{,}01$.",
+            "c": "$8$ étapes suffisent, mais $7$ aussi : $\\dfrac{1}{2^{7}}=\\dfrac{1}{128}<0{,}01$. On demande le plus petit nombre.",
+            "d": "L'amplitude est divisée par $2$ à chaque étape ; $10$ étapes donnent environ $10^{-3}$.",
+            "e": "On a divisé $100$ par $2$ ; mais l'amplitude est $\\dfrac{1}{2^{n}}$, et non $\\dfrac{1}{2n}$.",
+            "f": "Ce serait le cas en coupant $[0;1]$ en $100$ morceaux ; la dichotomie divise par $2$ à chaque étape."
+          },
+          "verify": "And(2**6 < 100, 2**7 >= 100)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lc3-4-q4",
+          "capacites": [
+            "2bac.continuite.c5"
+          ],
+          "difficulty": "hard",
+          "question": "On commence une dichotomie sur $[1;4]$. À la fin, on prend le milieu $m$ du dernier intervalle comme valeur approchée de $\\alpha$. Quel est le plus petit nombre d'étapes qui garantit $|\\alpha-m|\\leq10^{-2}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$8$"
+            },
+            {
+              "id": "b",
+              "text": "$9$"
+            },
+            {
+              "id": "c",
+              "text": "$7$"
+            },
+            {
+              "id": "d",
+              "text": "$6$"
+            },
+            {
+              "id": "e",
+              "text": "$10$"
+            },
+            {
+              "id": "f",
+              "text": "$150$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Si $\\alpha$ est dans un intervalle d'amplitude $L$, de milieu $m$, alors $|\\alpha-m|\\leq\\dfrac L2$.",
+          "correction": [
+            "Après $n$ étapes, l'amplitude est $L=\\dfrac{4-1}{2^{n}}=\\dfrac{3}{2^{n}}$.",
+            "$|\\alpha-m|\\leq\\dfrac L2=\\dfrac{3}{2^{n+1}}$ $\\quad\\{m \\text{ est le milieu}\\}$",
+            "$\\dfrac{3}{2^{n+1}}\\leq\\dfrac{1}{100}\\iff2^{n+1}\\geq300$",
+            "$2^{8}=256<300$ et $2^{9}=512\\geq300$, alors $n+1=9$.",
+            "Donc : $\\boxed{n=8}$"
+          ],
+          "misconceptions": {
+            "b": "$9$ est le nombre d'étapes pour que l'amplitude soit au plus $10^{-2}$ ; mais avec le milieu, l'erreur est au plus la moitié de l'amplitude.",
+            "c": "Après $7$ étapes, la moitié de l'amplitude est $\\dfrac{3}{2^{8}}\\approx0{,}0117$ : c'est plus grand que $0{,}01$.",
+            "d": "On a oublié que l'amplitude de départ est $3$, et non $1$ : avec $6$ étapes, l'erreur peut atteindre $\\dfrac{3}{2^{7}}\\approx0{,}023$.",
+            "e": "$10$ étapes suffisent, mais ce n'est pas le plus petit nombre : $\\dfrac{3}{2^{9}}\\approx0{,}0059$ avec $8$ étapes.",
+            "f": "On a calculé $\\dfrac{3}{2n}\\leq0{,}01$ ; mais l'amplitude est divisée par $2$ à chaque étape : $\\dfrac{3}{2^{n}}$."
+          },
+          "verify": "And(2**8 < 300, 2**9 >= 300)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "lc3-4-m1",
+          "capacites": [
+            "2bac.continuite.c4",
+            "2bac.continuite.c5",
+            "2bac.continuite.c6"
+          ],
+          "title": "Méthode : existence, unicité, encadrement et signe",
+          "statement": "On pose $f(x)=x^{3}+x^{2}+x-1$.\n1) Montrer que l'équation $f(x)=0$ a une unique solution $\\alpha$ dans $\\mathbb{R}$, et que $\\alpha\\in\\,]0;1[$.\n2) Donner un encadrement de $\\alpha$ d'amplitude $0{,}125$ par dichotomie.\n3) En déduire le signe de $f(x)$ sur $\\mathbb{R}$.",
+          "method": [
+            "Existence et unicité : $f$ continue et strictement monotone, et $0$ dans l'image.",
+            "Localiser : calculer $f$ aux bornes de $[0;1]$ et comparer les signes.",
+            "Dichotomie : tester le milieu et garder la moitié où $f$ change de signe, jusqu'à l'amplitude demandée.",
+            "Signe : utiliser le sens de variation et $f(\\alpha)=0$."
+          ],
+          "correction": [
+            "1) $f'(x)=3x^{2}+2x+1$, de discriminant $4-12=-8<0$ : $f'>0$, alors $f$ est strictement croissante sur $\\mathbb{R}$.",
+            "$f$ est continue, de limites $-\\infty$ et $+\\infty$ : $f(\\mathbb{R})=\\mathbb{R}$, alors $f(x)=0$ a une unique solution $\\alpha$.",
+            "$f(0)=-1<0$ et $f(1)=2>0$, alors $\\alpha\\in\\,]0;1[$ $\\quad\\{\\text{TVI}\\}$",
+            "2) $f(0{,}5)=-0{,}125<0$ : $\\alpha\\in\\,]0{,}5;1[$.",
+            "$f(0{,}75)\\approx0{,}73>0$ : $\\alpha\\in\\,]0{,}5;0{,}75[$.",
+            "$f(0{,}625)\\approx0{,}26>0$ : $\\alpha\\in\\,]0{,}5;0{,}625[$, et l'amplitude est $0{,}125$.",
+            "Alors $\\boxed{0{,}5<\\alpha<0{,}625}$",
+            "3) $f$ est strictement croissante et $f(\\alpha)=0$.",
+            "Donc : $\\boxed{f(x)<0 \\text{ si } x<\\alpha \\text{ et } f(x)>0 \\text{ si } x>\\alpha}$"
+          ],
+          "verify": "And((x**3+x**2+x-1).subs(x,Rational(1,2)) == -Rational(1,8), (x**3+x**2+x-1).subs(x,Rational(5,8)) > 0, (x**3+x**2+x-1).subs(x,Rational(3,4)) > 0)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}
