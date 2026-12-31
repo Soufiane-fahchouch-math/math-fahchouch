@@ -51,6 +51,54 @@
           "file": "limites-continuite/partie-4-reciproque-racine-arctan.json"
         }
       ]
+    },
+    {
+      "id": "derivation-primitives",
+      "number": 3,
+      "mode": "entrainement",
+      "semestre": "s1",
+      "title": {
+        "fr": "Dérivation, étude des fonctions et primitives",
+        "en": "Differentiation, study of functions and antiderivatives"
+      },
+      "lessons": [
+        {
+          "id": "partie-1-derivabilite-et-derivees",
+          "number": 1,
+          "title": {
+            "fr": "Dérivabilité, dérivées et fonction réciproque",
+            "en": "Differentiability, derivatives and inverse function"
+          },
+          "file": "derivation-primitives/partie-1-derivabilite-et-derivees.json"
+        },
+        {
+          "id": "partie-2-rolle-et-accroissements-finis",
+          "number": 2,
+          "title": {
+            "fr": "Théorème de Rolle et accroissements finis",
+            "en": "Rolle's theorem and mean value theorem"
+          },
+          "file": "derivation-primitives/partie-2-rolle-et-accroissements-finis.json"
+        },
+        {
+          "id": "partie-3-etude-de-fonctions",
+          "number": 3,
+          "title": {
+            "fr": "Étude de fonctions",
+            "en": "Study of functions"
+          },
+          "file": "derivation-primitives/partie-3-etude-de-fonctions.json"
+        },
+        {
+          "id": "partie-4-primitives",
+          "number": 4,
+          "title": {
+            "fr": "Primitives d'une fonction",
+            "en": "Antiderivatives of a function"
+          },
+          "file": "derivation-primitives/partie-4-primitives.json"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,767 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-2-rolle-et-accroissements-finis",
+  "filiere": "sm",
+  "niveau": "2bac",
+  "matiere": "maths",
+  "chapter": "derivation-primitives",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 2,
+  "title": "Théorème de Rolle et accroissements finis",
+  "summary": "Après cette Partie, tu sais vérifier les hypothèses du théorème de Rolle et du théorème des accroissements finis, les interpréter sur une courbe, encadrer des expressions et étudier une suite $u_{n+1}=f(u_n)$.",
+  "capacites": [
+    "2bac.derivation.c1",
+    "2bac.taf.c1",
+    "2bac.taf.c2"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-31"
+  },
+  "paragraphs": [
+    {
+      "id": "de2-1",
+      "number": 1,
+      "title": "Théorème de Rolle",
+      "exercises": [
+        {
+          "id": "de2-1-q1",
+          "capacites": [
+            "2bac.taf.c1"
+          ],
+          "difficulty": "easy",
+          "question": "À quelle fonction peut-on appliquer le théorème de Rolle sur $[-1;1]$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto x^{4}-x^{2}$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto|x|$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto x^{3}$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto\\sqrt[3]{x^{2}}$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto\\dfrac1{x^{2}}$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto\\sqrt{1+x}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Vérifie trois conditions : continue sur $[-1;1]$, dérivable sur $]-1;1[$, même image en $-1$ et en $1$.",
+          "correction": [
+            "La fonction $f:x\\mapsto x^{4}-x^{2}$ est un polynôme : elle est continue sur $[-1;1]$ et dérivable sur $]-1;1[$.",
+            "Et $f(-1)=1-1=0$, $f(1)=1-1=0$, alors $f(-1)=f(1)$.",
+            "Donc : $\\boxed{\\text{les trois hypothèses sont vraies pour }x\\mapsto x^{4}-x^{2}}$"
+          ],
+          "misconceptions": {
+            "b": "Cette fonction n'est pas dérivable en $0$, qui est dans $]-1;1[$.",
+            "c": "Les images de $-1$ et de $1$ sont différentes : $-1$ et $1$.",
+            "d": "Cette fonction n'est pas dérivable en $0$ : le quotient tend vers $+\\infty$ à droite et vers $-\\infty$ à gauche.",
+            "e": "Cette fonction n'est pas définie en $0$, alors elle n'est pas continue sur $[-1;1]$.",
+            "f": "Les images de $-1$ et de $1$ sont différentes : $0$ et $\\sqrt2$."
+          },
+          "verify": "(x**4-x**2).subs(x,-1) == (x**4-x**2).subs(x,1)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de2-1-q2",
+          "capacites": [
+            "2bac.taf.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f$ la fonction définie sur $[0;2]$ par $f(x)=x^{3}-4x+1$. Quels sont tous les réels $c$ donnés par le théorème de Rolle sur $[0;2]$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$c=\\dfrac2{\\sqrt3}$ seulement"
+            },
+            {
+              "id": "b",
+              "text": "$c=\\dfrac2{\\sqrt3}$ et $c=-\\dfrac2{\\sqrt3}$"
+            },
+            {
+              "id": "c",
+              "text": "$c=\\dfrac43$ seulement"
+            },
+            {
+              "id": "d",
+              "text": "$c=1$ seulement"
+            },
+            {
+              "id": "e",
+              "text": "$c=0$ et $c=2$"
+            },
+            {
+              "id": "f",
+              "text": "aucun réel $c$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Vérifie $f(0)=f(2)$, puis résous $f'(c)=0$ dans $]0;2[$.",
+          "correction": [
+            "$f$ est continue sur $[0;2]$, dérivable sur $]0;2[$, et $f(0)=1$, $f(2)=8-8+1=1$.",
+            "Alors il existe $c\\in\\,]0;2[$ tel que $f'(c)=0$ $\\quad\\{\\text{Rolle}\\}$",
+            "$f'(c)=0\\iff3c^{2}-4=0\\iff c=\\dfrac2{\\sqrt3}\\text{ ou }c=-\\dfrac2{\\sqrt3}$",
+            "Or $c\\in\\,]0;2[$.",
+            "Donc : $\\boxed{c=\\dfrac2{\\sqrt3}}$"
+          ],
+          "misconceptions": {
+            "b": "$-\\dfrac2{\\sqrt3}$ annule $f'$, mais il n'est pas dans $]0;2[$.",
+            "c": "On a oublié la racine carrée : $f'(c)=0$ donne $c^{2}=\\dfrac43$.",
+            "d": "$1$ est le milieu de $[0;2]$, mais $f'(1)=-1\\neq0$.",
+            "e": "Ce sont les bornes, où $f$ prend la même valeur ; le réel $c$ est dans l'intervalle ouvert et il annule $f'$.",
+            "f": "Les hypothèses sont vraies : $f(0)=f(2)=1$. Le théorème assure qu'il existe au moins un $c$."
+          },
+          "verify": "diff(x**3-4*x+1, x).subs(x, 2/sqrt(3)) == 0 and 0 < 2/sqrt(3) < 2",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de2-1-q3",
+          "capacites": [
+            "2bac.taf.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f$ une fonction dérivable sur $\\mathbb{R}$ telle que $f'$ s'annule exactement $3$ fois. Que peut-on dire du nombre de solutions de l'équation $f(x)=0$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Il y a au plus $4$ solutions."
+            },
+            {
+              "id": "b",
+              "text": "Il y a exactement $4$ solutions."
+            },
+            {
+              "id": "c",
+              "text": "Il y a au plus $3$ solutions."
+            },
+            {
+              "id": "d",
+              "text": "Il y a au plus $2$ solutions."
+            },
+            {
+              "id": "e",
+              "text": "Il y a au moins $4$ solutions."
+            },
+            {
+              "id": "f",
+              "text": "Il y a exactement $3$ solutions."
+            }
+          ],
+          "answer": "a",
+          "hint": "Suppose que $f$ a $5$ zéros et applique le théorème de Rolle entre deux zéros consécutifs.",
+          "correction": [
+            "On suppose que $f$ s'annule en $5$ réels $x_1<x_2<x_3<x_4<x_5$.",
+            "Sur chaque $[x_i;x_{i+1}]$, $f$ est continue et dérivable, et $f(x_i)=f(x_{i+1})=0$.",
+            "Alors $f'$ s'annule dans chacun des $4$ intervalles ouverts $]x_i;x_{i+1}[$ $\\quad\\{\\text{Rolle}\\}$",
+            "Ces intervalles sont disjoints, alors $f'$ s'annule au moins $4$ fois : c'est faux.",
+            "Donc : $\\boxed{f(x)=0\\text{ a au plus }4\\text{ solutions}}$"
+          ],
+          "misconceptions": {
+            "b": "Le théorème de Rolle donne un maximum, pas l'existence : la courbe peut rester au-dessus de l'axe des abscisses.",
+            "c": "Entre $4$ solutions, il y a $3$ intervalles et chacun contient un zéro de $f'$ : $4$ solutions sont possibles, par exemple avec $f(x)=(x^{2}-1)(x^{2}-4)$.",
+            "d": "On a retiré $1$ au lieu d'ajouter $1$ : $f$ peut avoir un zéro de plus que $f'$.",
+            "e": "C'est le sens contraire : le théorème de Rolle donne un nombre maximal de solutions ; $f$ peut n'avoir aucun zéro.",
+            "f": "Les zéros de $f'$ ne sont pas les zéros de $f$, et leur nombre n'est pas toujours le même."
+          },
+          "verify": "len(solve(diff((x**2-1)*(x**2-4), x), x)) == 3 and len(solve((x**2-1)*(x**2-4), x)) == 4",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de2-1-q4",
+          "capacites": [
+            "2bac.taf.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f$ une fonction continue sur $[0;1]$, dérivable sur $]0;1[$, avec $f(1)=0$. On veut montrer qu'il existe $c\\in\\,]0;1[$ tel que $f'(c)=-\\dfrac{2f(c)}c$. À quelle fonction $g$ peut-on appliquer le théorème de Rolle sur $[0;1]$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$g(x)=x^{2}f(x)$"
+            },
+            {
+              "id": "b",
+              "text": "$g(x)=xf(x)$"
+            },
+            {
+              "id": "c",
+              "text": "$g(x)=\\dfrac{f(x)}{x^{2}}$"
+            },
+            {
+              "id": "d",
+              "text": "$g(x)=\\left(f(x)\\right)^{2}$"
+            },
+            {
+              "id": "e",
+              "text": "$g(x)=f(x)+x^{2}$"
+            },
+            {
+              "id": "f",
+              "text": "$g(x)=f(x)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "L'égalité s'écrit $cf'(c)+2f(c)=0$. Multiplie par $c$ et reconnais la dérivée d'un produit.",
+          "correction": [
+            "Pour $c\\neq0$ : $f'(c)=-\\dfrac{2f(c)}c\\iff cf'(c)+2f(c)=0\\iff c^{2}f'(c)+2cf(c)=0$ $\\quad\\{\\times c\\}$",
+            "Or $c^{2}f'(c)+2cf(c)=g'(c)$ avec $g(x)=x^{2}f(x)$.",
+            "$g$ est continue sur $[0;1]$, dérivable sur $]0;1[$, $g(0)=0$ et $g(1)=f(1)=0$.",
+            "Alors il existe $c\\in\\,]0;1[$ tel que $g'(c)=0$ $\\quad\\{\\text{Rolle}\\}$",
+            "Donc : $\\boxed{g(x)=x^{2}f(x)}$"
+          ],
+          "misconceptions": {
+            "b": "On obtient $g'(c)=f(c)+cf'(c)=0$, c'est-à-dire $f'(c)=-\\dfrac{f(c)}c$ : il manque le facteur $2$.",
+            "c": "$g$ n'est pas définie en $0$, et sa dérivée donne $f'(c)=+\\dfrac{2f(c)}c$.",
+            "d": "On obtient $2f(c)f'(c)=0$, et on n'a pas toujours $g(0)=g(1)$ car $f(0)$ n'est pas donné.",
+            "e": "On obtient $f'(c)=-2c$, et on n'a pas toujours $g(0)=g(1)$.",
+            "f": "$f(0)$ n'est pas donné : on n'a pas toujours $f(0)=f(1)$, et la conclusion serait $f'(c)=0$."
+          },
+          "verify": "simplify(diff(x**2*(1-x**3), x)-x*(2*(1-x**3)+x*diff(1-x**3, x))) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "de2-2",
+      "number": 2,
+      "title": "Théorème des accroissements finis",
+      "exercises": [
+        {
+          "id": "de2-2-q1",
+          "capacites": [
+            "2bac.taf.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f:x\\mapsto x^{2}$, et $A$ et $B$ les points de sa courbe d'abscisses $1$ et $5$. En quel point la tangente est-elle parallèle à la droite $(AB)$ ? Donner son abscisse.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3$"
+            },
+            {
+              "id": "b",
+              "text": "$6$"
+            },
+            {
+              "id": "c",
+              "text": "$2$"
+            },
+            {
+              "id": "d",
+              "text": "$4$"
+            },
+            {
+              "id": "e",
+              "text": "$24$"
+            },
+            {
+              "id": "f",
+              "text": "$12$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule la pente $\\dfrac{f(5)-f(1)}{5-1}$, puis résous $f'(c)=$ cette pente.",
+          "correction": [
+            "La pente de $(AB)$ est $\\dfrac{f(5)-f(1)}{5-1}=\\dfrac{25-1}4=6$.",
+            "Les droites sont parallèles si $f'(c)=6$, c'est-à-dire $2c=6$.",
+            "Donc : $\\boxed{c=3}$, et $3\\in\\,]1;5[$."
+          ],
+          "misconceptions": {
+            "b": "$6$ est la pente de $(AB)$ ; il faut encore résoudre $f'(c)=2c=6$.",
+            "c": "$2$ est la moitié de $5-1$ ; on cherche $c$ tel que $f'(c)$ est égal à la pente de $(AB)$.",
+            "d": "$4=5-1$ est la différence des abscisses, et non l'abscisse du point.",
+            "e": "$24=f(5)-f(1)$ ; il faut diviser par $5-1$, puis résoudre $2c=6$.",
+            "f": "On a résolu $\\dfrac c2=6$ au lieu de $2c=6$."
+          },
+          "verify": "Rational(25-1,5-1) == diff(x**2, x).subs(x,3)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de2-2-q2",
+          "capacites": [
+            "2bac.taf.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Quel encadrement, vrai pour tout $x>0$, obtient-on avec le théorème des accroissements finis appliqué à $t\\mapsto\\sqrt t$ sur $[x;x+1]$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac1{2\\sqrt{x+1}}<\\sqrt{x+1}-\\sqrt x<\\dfrac1{2\\sqrt x}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac1{2\\sqrt x}<\\sqrt{x+1}-\\sqrt x<\\dfrac1{2\\sqrt{x+1}}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac1{\\sqrt{x+1}}<\\sqrt{x+1}-\\sqrt x<\\dfrac1{\\sqrt x}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\sqrt x<\\sqrt{x+1}-\\sqrt x<\\sqrt{x+1}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac1{2(x+1)}<\\sqrt{x+1}-\\sqrt x<\\dfrac1{2x}$"
+            },
+            {
+              "id": "f",
+              "text": "$0<\\sqrt{x+1}-\\sqrt x<\\dfrac1{2\\sqrt{x+1}}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Il existe $c\\in\\,]x;x+1[$ tel que $\\sqrt{x+1}-\\sqrt x=\\dfrac1{2\\sqrt c}$.",
+          "correction": [
+            "Soit $x>0$. $t\\mapsto\\sqrt t$ est continue sur $[x;x+1]$ et dérivable sur $]x;x+1[$.",
+            "Alors il existe $c\\in\\,]x;x+1[$ tel que $\\sqrt{x+1}-\\sqrt x=\\dfrac1{2\\sqrt c}\\times1$ $\\quad\\{\\text{TAF}\\}$",
+            "Or $0<x<c<x+1$, alors $\\dfrac1{2\\sqrt{x+1}}<\\dfrac1{2\\sqrt c}<\\dfrac1{2\\sqrt x}$.",
+            "Donc : $\\boxed{\\dfrac1{2\\sqrt{x+1}}<\\sqrt{x+1}-\\sqrt x<\\dfrac1{2\\sqrt x}}$"
+          ],
+          "misconceptions": {
+            "b": "L'ordre est inversé : $t\\mapsto\\dfrac1{2\\sqrt t}$ est décroissante, la plus grande valeur est en $x$.",
+            "c": "Il manque le facteur $2$ : $\\left(\\sqrt t\\right)'=\\dfrac1{2\\sqrt t}$.",
+            "d": "On a encadré $\\sqrt c$ au lieu de $f'(c)=\\dfrac1{2\\sqrt c}$.",
+            "e": "On a oublié la racine carrée au dénominateur de la dérivée.",
+            "f": "$\\dfrac1{2\\sqrt{x+1}}$ est le minorant, et non le majorant."
+          },
+          "verify": "1/(2*sqrt(2)) < sqrt(2)-1 and sqrt(2)-1 < Rational(1,2) and 1/(2*sqrt(10)) < sqrt(10)-3 and sqrt(10)-3 < Rational(1,6)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de2-2-q3",
+          "capacites": [
+            "2bac.taf.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Quelle est la valeur de $\\displaystyle\\lim_{x\\to+\\infty}x^{2}\\big(\\mathrm{Arctan}(x+1)-\\mathrm{Arctan}(x)\\big)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$1$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac\\pi2$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac12$"
+            },
+            {
+              "id": "f",
+              "text": "$\\pi$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Applique le TAF à $\\mathrm{Arctan}$ sur $[x;x+1]$, puis encadre.",
+          "correction": [
+            "Soit $x>0$. Il existe $c\\in\\,]x;x+1[$ tel que $\\mathrm{Arctan}(x+1)-\\mathrm{Arctan}(x)=\\dfrac1{1+c^{2}}$ $\\quad\\{\\text{TAF}\\}$",
+            "Or $x<c<x+1$, alors $\\dfrac1{1+(x+1)^{2}}<\\dfrac1{1+c^{2}}<\\dfrac1{1+x^{2}}$.",
+            "On multiplie par $x^{2}>0$ : $\\dfrac{x^{2}}{1+(x+1)^{2}}<x^{2}\\big(\\mathrm{Arctan}(x+1)-\\mathrm{Arctan}(x)\\big)<\\dfrac{x^{2}}{1+x^{2}}$",
+            "Les deux bornes tendent vers $1$.",
+            "Donc : $\\boxed{\\text{la limite est }1}$ $\\quad\\{\\text{gendarmes}\\}$"
+          ],
+          "misconceptions": {
+            "b": "La différence tend vers $0$, mais elle est multipliée par $x^{2}$, qui tend vers $+\\infty$ : c'est une forme indéterminée.",
+            "c": "$x^{2}$ tend vers $+\\infty$, mais la différence se comporte comme $\\dfrac1{x^{2}}$ : la limite est finie.",
+            "d": "$\\dfrac\\pi2$ est la limite de $\\mathrm{Arctan}(x)$ ; ici il faut étudier la différence multipliée par $x^{2}$.",
+            "e": "$\\dfrac12$ est la valeur de $\\dfrac1{1+x^{2}}$ en $1$ ; ici le réel $c$ est entre $x$ et $x+1$ et tend vers $+\\infty$.",
+            "f": "On a ajouté les limites des deux $\\mathrm{Arctan}$ ; il y a une différence, pas une somme, et le facteur $x^{2}$ compte."
+          },
+          "verify": "limit(x**2/(1+(x+1)**2), x, oo) == 1 and limit(x**2/(1+x**2), x, oo) == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de2-2-q4",
+          "capacites": [
+            "2bac.taf.c1",
+            "2bac.taf.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f$ une fonction dérivable sur $[0;4]$, avec $f(0)=1$, $f(4)=9$ et $f'$ strictement croissante sur $[0;4]$. Quelle affirmation est toujours vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(\\forall x\\in\\,]0;4[) : f(x)<2x+1$"
+            },
+            {
+              "id": "b",
+              "text": "$(\\forall x\\in\\,]0;4[) : f(x)>2x+1$"
+            },
+            {
+              "id": "c",
+              "text": "$f'(2)=2$"
+            },
+            {
+              "id": "d",
+              "text": "$f'(4)\\leq2$"
+            },
+            {
+              "id": "e",
+              "text": "$f$ est croissante sur $[0;4]$"
+            },
+            {
+              "id": "f",
+              "text": "$f'(0)\\geq0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "La droite $y=2x+1$ passe par $(0;1)$ et $(4;9)$. Applique le TAF sur $[0;x]$, puis sur $[x;4]$.",
+          "correction": [
+            "Soit $x\\in\\,]0;4[$. Il existe $c_1\\in\\,]0;x[$ et $c_2\\in\\,]x;4[$ tels que : $\\dfrac{f(x)-1}x=f'(c_1)$ et $\\dfrac{9-f(x)}{4-x}=f'(c_2)$ $\\quad\\{\\text{TAF}\\}$",
+            "Or $c_1<x<c_2$ et $f'$ est strictement croissante, alors $\\dfrac{f(x)-1}x<\\dfrac{9-f(x)}{4-x}$.",
+            "On multiplie par $x(4-x)>0$ : $(4-x)(f(x)-1)<x(9-f(x))$",
+            "Alors $4f(x)-4+x<9x$, c'est-à-dire $4f(x)<8x+4$.",
+            "Donc : $\\boxed{(\\forall x\\in\\,]0;4[) : f(x)<2x+1}$"
+          ],
+          "misconceptions": {
+            "b": "C'est l'ordre inverse : quand $f'$ est croissante, la courbe est au-dessous de la corde. Exemple : $f(x)=x^{2}-2x+1$ et $f(1)=0<3$.",
+            "c": "Il existe $c$ tel que $f'(c)=2$, mais $c$ n'est pas toujours le milieu. Exemple : $f(x)=\\dfrac{x^{3}}8+1$, $f'(2)=\\dfrac32$.",
+            "d": "Il existe $c\\in\\,]0;4[$ tel que $f'(c)=2$ ; $f'$ est strictement croissante et $4>c$, alors $f'(4)>2$.",
+            "e": "C'est $f'$ qui est croissante, pas $f$. Exemple : $f(x)=x^{2}-2x+1$ est décroissante sur $[0;1]$.",
+            "f": "$f(0)<f(4)$ ne donne pas le signe de $f'(0)$. Exemple : $f(x)=x^{2}-2x+1$, $f'(0)=-2$."
+          },
+          "verify": "expand((4-x)*(y-1)-x*(9-y)-(4*y-8*x-4)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "de2-2-m1",
+          "capacites": [
+            "2bac.taf.c2"
+          ],
+          "title": "Méthode : encadrer avec le TAF, puis étudier une somme",
+          "statement": "1) Montrer que, pour tout $n\\in\\mathbb{N}^{*}$ : $\\dfrac1{2(n+1)\\sqrt{n+1}}<\\dfrac1{\\sqrt n}-\\dfrac1{\\sqrt{n+1}}<\\dfrac1{2n\\sqrt n}$.\n2) En déduire $\\displaystyle\\lim_{n\\to+\\infty}n\\sqrt n\\left(\\dfrac1{\\sqrt n}-\\dfrac1{\\sqrt{n+1}}\\right)$.\n3) Pour tout $n\\in\\mathbb{N}^{*}$, on pose $S_n=\\displaystyle\\sum_{k=1}^{n}\\dfrac1{(k+1)\\sqrt{k+1}}$. Montrer que la suite $(S_n)$ est convergente.",
+          "method": [
+            "Reconnaître $f(b)-f(a)$ avec $b-a=1$, et choisir la fonction $f$.",
+            "Écrire l'égalité du TAF, puis encadrer $f'(c)$ avec $a<c<b$ et la monotonie de $f'$.",
+            "Pour la limite : multiplier par l'expression positive et utiliser les gendarmes.",
+            "Pour la somme : utiliser l'inégalité pour chaque $k$ et additionner ; les termes s'annulent deux à deux."
+          ],
+          "correction": [
+            "1) Soit $n\\in\\mathbb{N}^{*}$ et $f:t\\mapsto\\dfrac1{\\sqrt t}$, continue sur $[n;n+1]$ et dérivable sur $]n;n+1[$, avec $f'(t)=-\\dfrac1{2t\\sqrt t}$.",
+            "Il existe $c\\in\\,]n;n+1[$ tel que $\\dfrac1{\\sqrt{n+1}}-\\dfrac1{\\sqrt n}=-\\dfrac1{2c\\sqrt c}$ $\\quad\\{\\text{TAF}\\}$",
+            "Alors $\\dfrac1{\\sqrt n}-\\dfrac1{\\sqrt{n+1}}=\\dfrac1{2c\\sqrt c}$, et $0<n\\sqrt n<c\\sqrt c<(n+1)\\sqrt{n+1}$, d'où l'encadrement.",
+            "2) On multiplie par $n\\sqrt n>0$ : le terme de droite est $\\dfrac12$ ; celui de gauche est $\\dfrac12\\times\\dfrac n{n+1}\\times\\sqrt{\\dfrac n{n+1}}$, qui tend vers $\\dfrac12$.",
+            "Donc la limite est $\\dfrac12$ $\\quad\\{\\text{gendarmes}\\}$",
+            "3) Pour tout $k\\in\\mathbb{N}^{*}$ : $\\dfrac1{(k+1)\\sqrt{k+1}}<2\\left(\\dfrac1{\\sqrt k}-\\dfrac1{\\sqrt{k+1}}\\right)$. On additionne de $k=1$ à $k=n$ :",
+            "$S_n<2\\left(1-\\dfrac1{\\sqrt{n+1}}\\right)<2$, alors $(S_n)$ est majorée par $2$.",
+            "Et $S_{n+1}-S_n=\\dfrac1{(n+2)\\sqrt{n+2}}>0$, alors $(S_n)$ est croissante.",
+            "Donc : $\\boxed{(S_n)\\text{ est convergente}}$ $\\quad\\{\\text{croissante et majorée}\\}$"
+          ],
+          "verify": "limit(n*sqrt(n)*(1/sqrt(n)-1/sqrt(n+1)), n, oo) == Rational(1,2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "de2-3",
+      "number": 3,
+      "title": "Inégalité des accroissements finis et suites",
+      "exercises": [
+        {
+          "id": "de2-3-q1",
+          "capacites": [
+            "2bac.taf.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f$ une fonction dérivable sur $\\mathbb{R}$ telle que $f(0)=2$ et : $(\\forall x\\in\\mathbb{R}) : |f'(x)|\\leq\\dfrac13$. Dans quel intervalle l'inégalité des accroissements finis permet-elle de placer $f(6)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$[0;4]$"
+            },
+            {
+              "id": "b",
+              "text": "$[-2;2]$"
+            },
+            {
+              "id": "c",
+              "text": "$[2;4]$"
+            },
+            {
+              "id": "d",
+              "text": "$\\left[\\dfrac53;\\dfrac73\\right]$"
+            },
+            {
+              "id": "e",
+              "text": "$[-4;8]$"
+            },
+            {
+              "id": "f",
+              "text": "$[4;8]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $|f(6)-f(0)|\\leq k\\,|6-0|$ avec $k=\\dfrac13$.",
+          "correction": [
+            "On a : $|f(6)-f(0)|\\leq\\dfrac13|6-0|=2$ $\\quad\\{\\text{IAF}\\}$",
+            "Alors $-2\\leq f(6)-2\\leq2$.",
+            "Donc : $\\boxed{0\\leq f(6)\\leq4}$"
+          ],
+          "misconceptions": {
+            "b": "C'est l'encadrement de $f(6)-f(0)$ ; il faut ajouter $f(0)=2$.",
+            "c": "On a supposé $f'\\geq0$ ; on sait seulement que $f'(x)$ est entre $-\\dfrac13$ et $\\dfrac13$.",
+            "d": "On a oublié de multiplier $\\dfrac13$ par la distance $|6-0|=6$.",
+            "e": "On a multiplié par $1$ au lieu de $\\dfrac13$ : le majorant est $\\dfrac13\\times6=2$, et non $6$.",
+            "f": "L'intervalle est centré en $f(0)=2$, et non en $6$."
+          },
+          "verify": "2-Rational(1,3)*6 == 0 and 2+Rational(1,3)*6 == 4",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de2-3-q2",
+          "capacites": [
+            "2bac.taf.c2"
+          ],
+          "difficulty": "medium",
+          "question": "On pose $f(x)=\\sqrt{3x+4}$ et $I=[0;+\\infty[$. Quel est le plus petit réel $k$ tel que : $(\\forall x\\in I) : |f'(x)|\\leq k$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac34$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac32$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac38$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac14$"
+            },
+            {
+              "id": "e",
+              "text": "$3$"
+            },
+            {
+              "id": "f",
+              "text": "$0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$f'$ est décroissante et positive sur $I$ : où est sa plus grande valeur ?",
+          "correction": [
+            "Soit $x\\geq0$. On a : $f'(x)=\\dfrac3{2\\sqrt{3x+4}}>0$.",
+            "Or $3x+4\\geq4$, alors $\\sqrt{3x+4}\\geq2$, alors $f'(x)\\leq\\dfrac3{2\\times2}=\\dfrac34$.",
+            "Et $f'(0)=\\dfrac34$ : cette valeur est atteinte.",
+            "Donc : $\\boxed{k=\\dfrac34}$"
+          ],
+          "misconceptions": {
+            "b": "On a oublié la racine au dénominateur : $f'(x)=\\dfrac3{2\\sqrt{3x+4}}$, et $\\sqrt{3x+4}\\geq2$.",
+            "c": "C'est $f'(4)$, la valeur au point fixe ; il faut majorer sur tout l'intervalle $I$.",
+            "d": "On a oublié le facteur $3$, dérivée de $3x+4$.",
+            "e": "$3$ est seulement le numérateur ; il faut diviser par $2\\sqrt{3x+4}\\geq4$.",
+            "f": "$0$ est la limite de $f'(x)$ en $+\\infty$ : $f'(x)$ s'en approche, mais $f'(x)>0$, alors $0$ n'est pas un majorant."
+          },
+          "verify": "diff(sqrt(3*x+4), x).subs(x,0) == Rational(3,4)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de2-3-q3",
+          "capacites": [
+            "2bac.taf.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Une suite $(u_n)$ vérifie $|u_0-2|\\leq1$ et : $(\\forall n\\in\\mathbb{N}) : |u_{n+1}-2|\\leq\\dfrac25|u_n-2|$. Quel est le plus petit $n$ pour lequel ces inégalités garantissent que $u_n$ est une valeur approchée de $2$ à $10^{-2}$ près ?\nOn donne : $0{,}4^{5}=0{,}01024$ et $0{,}4^{6}=0{,}004096$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$6$"
+            },
+            {
+              "id": "b",
+              "text": "$5$"
+            },
+            {
+              "id": "c",
+              "text": "$7$"
+            },
+            {
+              "id": "d",
+              "text": "$2$"
+            },
+            {
+              "id": "e",
+              "text": "$40$"
+            },
+            {
+              "id": "f",
+              "text": "$100$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Montre par récurrence que $|u_n-2|\\leq\\left(\\dfrac25\\right)^{n}$.",
+          "correction": [
+            "Par récurrence : $(\\forall n\\in\\mathbb{N}) : |u_n-2|\\leq\\left(\\dfrac25\\right)^{n}|u_0-2|\\leq\\left(\\dfrac25\\right)^{n}$",
+            "On cherche le plus petit $n$ tel que $0{,}4^{n}\\leq10^{-2}$.",
+            "Or $0{,}4^{5}=0{,}01024>10^{-2}$ et $0{,}4^{6}=0{,}004096\\leq10^{-2}$, et la suite $(0{,}4^{n})$ est décroissante.",
+            "Donc : $\\boxed{n=6}$"
+          ],
+          "misconceptions": {
+            "b": "$0{,}4^{5}=0{,}01024$ est encore plus grand que $10^{-2}$.",
+            "c": "$7$ convient, mais $6$ convient déjà : on demande le plus petit.",
+            "d": "On a pris l'exposant de $10^{-2}$ ; or $0{,}4^{2}=0{,}16$.",
+            "e": "On a multiplié $0{,}4$ par $100$ ; la majoration est $0{,}4^{n}$, une puissance.",
+            "f": "On a utilisé $\\dfrac1n\\leq10^{-2}$ ; ici la majoration est $\\left(\\dfrac25\\right)^{n}$."
+          },
+          "verify": "Rational(2,5)**6 <= Rational(1,100) < Rational(2,5)**5",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de2-3-q4",
+          "capacites": [
+            "2bac.derivation.c1",
+            "2bac.taf.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $\\lambda>0$. Pour approcher $\\sqrt3$, on pose $f(x)=x-\\lambda(x^{2}-3)$ sur $I=[1;2]$, avec $f(\\sqrt3)=\\sqrt3$. Quel est l'ensemble des réels $\\lambda>0$ tels que : $(\\forall x\\in I) : |f'(x)|\\leq\\dfrac12$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\left[\\dfrac14;\\dfrac38\\right]$"
+            },
+            {
+              "id": "b",
+              "text": "$\\left]0;\\dfrac38\\right]$"
+            },
+            {
+              "id": "c",
+              "text": "$\\left[\\dfrac14;+\\infty\\right[$"
+            },
+            {
+              "id": "d",
+              "text": "$\\left[\\dfrac14;\\dfrac34\\right]$"
+            },
+            {
+              "id": "e",
+              "text": "$\\left[\\dfrac18;\\dfrac38\\right]$"
+            },
+            {
+              "id": "f",
+              "text": "$\\left[\\dfrac12;\\dfrac34\\right]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$f'(x)=1-2\\lambda x$ : trouve sa plus grande et sa plus petite valeur sur $[1;2]$.",
+          "correction": [
+            "Soit $x\\in[1;2]$. On a : $f'(x)=1-2\\lambda x$ et $\\lambda>0$, alors $1-4\\lambda\\leq f'(x)\\leq1-2\\lambda$.",
+            "Les deux bornes sont atteintes, en $2$ et en $1$. La condition est donc équivalente à : $1-4\\lambda\\geq-\\dfrac12$ et $1-2\\lambda\\leq\\dfrac12$.",
+            "$1-4\\lambda\\geq-\\dfrac12\\iff\\lambda\\leq\\dfrac38$",
+            "$1-2\\lambda\\leq\\dfrac12\\iff\\lambda\\geq\\dfrac14$",
+            "Donc : $\\boxed{\\lambda\\in\\left[\\dfrac14;\\dfrac38\\right]}$"
+          ],
+          "misconceptions": {
+            "b": "On a écrit seulement $f'(x)\\geq-\\dfrac12$ ; il faut aussi $f'(x)\\leq\\dfrac12$, à vérifier en $x=1$.",
+            "c": "On a écrit seulement $f'(x)\\leq\\dfrac12$ ; il faut aussi $f'(x)\\geq-\\dfrac12$, à vérifier en $x=2$.",
+            "d": "On a utilisé $x=1$ pour les deux inégalités ; $f'(x)\\geq-\\dfrac12$ se vérifie en $x=2$, où $f'$ est la plus petite.",
+            "e": "On a utilisé $x=2$ pour les deux inégalités ; $f'(x)\\leq\\dfrac12$ se vérifie en $x=1$, où $f'$ est la plus grande.",
+            "f": "En oubliant le facteur $2$, on obtient à tort $f'(x)=1-\\lambda x$, d'où cet intervalle ; la vraie dérivée est $1-2\\lambda x$."
+          },
+          "verify": "1-4*Rational(3,8) == -Rational(1,2) and 1-2*Rational(1,4) == Rational(1,2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "de2-3-m1",
+          "capacites": [
+            "2bac.taf.c2"
+          ],
+          "title": "Méthode : suite récurrente et inégalité des accroissements finis",
+          "statement": "Soit $(u_n)$ la suite définie par $u_0=0$ et $u_{n+1}=\\dfrac12\\cos(u_n)$. On pose $f(x)=\\dfrac12\\cos x$ et $I=\\left[0;\\dfrac12\\right]$.\n1) Montrer que l'équation $f(x)=x$ admet une unique solution $\\alpha$ dans $I$.\n2) Montrer que : $(\\forall n\\in\\mathbb{N}) : u_n\\in I$.\n3) Montrer que : $(\\forall n\\in\\mathbb{N}) : |u_{n+1}-\\alpha|\\leq\\dfrac12|u_n-\\alpha|$.\n4) En déduire la limite de $(u_n)$ et un entier $n$ tel que $u_n$ soit une valeur approchée de $\\alpha$ à $10^{-3}$ près.",
+          "method": [
+            "Étudier $g(x)=f(x)-x$ : continue, strictement monotone, changement de signe.",
+            "Montrer que $f(I)\\subset I$, puis faire une récurrence.",
+            "Majorer $|f'|$ sur $I$ par $k<1$, puis appliquer l'inégalité des accroissements finis entre $u_n$ et $\\alpha$.",
+            "Par récurrence : $|u_n-\\alpha|\\leq k^{n}|u_0-\\alpha|$ ; majorer $|u_0-\\alpha|$ et résoudre une inégalité sur $n$."
+          ],
+          "correction": [
+            "1) On pose $g(x)=f(x)-x$. $g$ est continue et dérivable sur $I$ et $g'(x)=-\\dfrac12\\sin x-1<0$ : $g$ est strictement décroissante.",
+            "$g(0)=\\dfrac12>0$ et $g\\left(\\dfrac12\\right)=\\dfrac12\\left(\\cos\\dfrac12-1\\right)<0$. Alors $g(x)=0$ admet une unique solution $\\alpha$ dans $I$ $\\quad\\{\\text{TVI et stricte monotonie}\\}$",
+            "2) Soit $x\\in I$. On a : $0\\leq x\\leq\\dfrac12<\\dfrac\\pi2$, alors $0\\leq\\cos x\\leq1$, alors $f(x)\\in I$. Et $u_0=0\\in I$.",
+            "Donc, par récurrence : $(\\forall n\\in\\mathbb{N}) : u_n\\in I$.",
+            "3) Soit $x\\in I$. On a : $|f'(x)|=\\dfrac12|\\sin x|\\leq\\dfrac12$.",
+            "$u_n\\in I$ et $\\alpha\\in I$, alors $|f(u_n)-f(\\alpha)|\\leq\\dfrac12|u_n-\\alpha|$ $\\quad\\{\\text{IAF}\\}$",
+            "Or $f(u_n)=u_{n+1}$ et $f(\\alpha)=\\alpha$, d'où le résultat.",
+            "4) Par récurrence : $|u_n-\\alpha|\\leq\\left(\\dfrac12\\right)^{n}|u_0-\\alpha|\\leq\\left(\\dfrac12\\right)^{n+1}$ $\\quad\\{u_0,\\alpha\\in I\\}$",
+            "Or $\\left(\\dfrac12\\right)^{n+1}\\to0$, alors $(u_n)$ converge vers $\\alpha$.",
+            "$2^{10}=1024\\geq1000$, alors $\\left(\\dfrac12\\right)^{10}\\leq10^{-3}$.",
+            "Donc : $\\boxed{n=9\\text{ convient}}$"
+          ],
+          "verify": "2**10 >= 1000 and cos(Rational(1,2))/2 < Rational(1,2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

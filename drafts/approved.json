@@ -3794,6 +3794,230 @@
       "hash": "05bdef36f33422d1",
       "at": "2026-12-30"
     },
+    "sm/2bac/maths/derivation-primitives/partie-1-derivabilite-et-derivees#de1-1-q1": {
+      "hash": "38a35f9721173929",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-1-derivabilite-et-derivees#de1-1-q2": {
+      "hash": "d8c8e759dbe65275",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-1-derivabilite-et-derivees#de1-1-q3": {
+      "hash": "ae3edf987d7a830f",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-1-derivabilite-et-derivees#de1-1-q4": {
+      "hash": "f11c6645d4cbce08",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-1-derivabilite-et-derivees#de1-2-m1": {
+      "hash": "0f9cd677fa4bceb7",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-1-derivabilite-et-derivees#de1-2-q1": {
+      "hash": "40fd1bb412aa5690",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-1-derivabilite-et-derivees#de1-2-q2": {
+      "hash": "c84e6b3fd2f8554c",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-1-derivabilite-et-derivees#de1-2-q3": {
+      "hash": "a52f108c45c3f3bf",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-1-derivabilite-et-derivees#de1-2-q4": {
+      "hash": "aba43b99c4147df6",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-1-derivabilite-et-derivees#de1-3-m1": {
+      "hash": "23711335c9ea5ae9",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-1-derivabilite-et-derivees#de1-3-q1": {
+      "hash": "9237101851d8fd36",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-1-derivabilite-et-derivees#de1-3-q2": {
+      "hash": "79e863c99d97fbaf",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-1-derivabilite-et-derivees#de1-3-q3": {
+      "hash": "c2138735cadec713",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-1-derivabilite-et-derivees#de1-3-q4": {
+      "hash": "2cf6a2b9f9915b68",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-2-rolle-et-accroissements-finis#de2-1-q1": {
+      "hash": "74fb02251eab2b25",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-2-rolle-et-accroissements-finis#de2-1-q2": {
+      "hash": "8b8d501e89b5ad65",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-2-rolle-et-accroissements-finis#de2-1-q3": {
+      "hash": "b1b66467a2ce92f5",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-2-rolle-et-accroissements-finis#de2-1-q4": {
+      "hash": "a67e056056cbcf27",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-2-rolle-et-accroissements-finis#de2-2-m1": {
+      "hash": "92858bf341887176",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-2-rolle-et-accroissements-finis#de2-2-q1": {
+      "hash": "b7ac629f42200597",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-2-rolle-et-accroissements-finis#de2-2-q2": {
+      "hash": "7baff7ca7da93726",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-2-rolle-et-accroissements-finis#de2-2-q3": {
+      "hash": "0010180e329d27ec",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-2-rolle-et-accroissements-finis#de2-2-q4": {
+      "hash": "5c1ebbede3544456",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-2-rolle-et-accroissements-finis#de2-3-m1": {
+      "hash": "903268f02c0339e1",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-2-rolle-et-accroissements-finis#de2-3-q1": {
+      "hash": "b12057ba2999d09b",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-2-rolle-et-accroissements-finis#de2-3-q2": {
+      "hash": "2dfc76ee55436149",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-2-rolle-et-accroissements-finis#de2-3-q3": {
+      "hash": "0b4c71844aa7abc9",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-2-rolle-et-accroissements-finis#de2-3-q4": {
+      "hash": "37f963a494100909",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-3-etude-de-fonctions#de3-1-m1": {
+      "hash": "2de6cde720aab2db",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-3-etude-de-fonctions#de3-1-q1": {
+      "hash": "ed1e4153f8336c01",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-3-etude-de-fonctions#de3-1-q2": {
+      "hash": "fc0019df9fa8b662",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-3-etude-de-fonctions#de3-1-q3": {
+      "hash": "acca8435e2b80895",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-3-etude-de-fonctions#de3-1-q4": {
+      "hash": "737f6f0ab674220d",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-3-etude-de-fonctions#de3-2-q1": {
+      "hash": "34bc2f9d7fffc475",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-3-etude-de-fonctions#de3-2-q2": {
+      "hash": "1c95d7f7987118cd",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-3-etude-de-fonctions#de3-2-q3": {
+      "hash": "222fc4a497f175cb",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-3-etude-de-fonctions#de3-2-q4": {
+      "hash": "44d049f4131ffb6d",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-3-etude-de-fonctions#de3-3-m1": {
+      "hash": "e3e431098d6bad02",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-3-etude-de-fonctions#de3-3-q1": {
+      "hash": "684576f1c1df5f81",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-3-etude-de-fonctions#de3-3-q2": {
+      "hash": "aa090271f2fc0425",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-3-etude-de-fonctions#de3-3-q3": {
+      "hash": "344754bbafbf8222",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-3-etude-de-fonctions#de3-3-q4": {
+      "hash": "ad527396ccecce82",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-4-primitives#de4-1-q1": {
+      "hash": "ed161c9964cbe959",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-4-primitives#de4-1-q2": {
+      "hash": "390fa239dc9692c8",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-4-primitives#de4-1-q3": {
+      "hash": "a1ecbfc9f86e762a",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-4-primitives#de4-1-q4": {
+      "hash": "cbe0036fe46cd505",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-4-primitives#de4-2-m1": {
+      "hash": "4ba184da59eaf029",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-4-primitives#de4-2-q1": {
+      "hash": "eea8f41fc445caf3",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-4-primitives#de4-2-q2": {
+      "hash": "62cd18fcd2e9ff1f",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-4-primitives#de4-2-q3": {
+      "hash": "6d5b2a9e5a2a492e",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-4-primitives#de4-2-q4": {
+      "hash": "297da606c2a8a34f",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-4-primitives#de4-3-m1": {
+      "hash": "3550cf94b90bd8b2",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-4-primitives#de4-3-q1": {
+      "hash": "6879eba99ed4a3f8",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-4-primitives#de4-3-q2": {
+      "hash": "1beae92f14b0da17",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-4-primitives#de4-3-q3": {
+      "hash": "c7c618e2694b7e3d",
+      "at": "2026-12-31"
+    },
+    "sm/2bac/maths/derivation-primitives/partie-4-primitives#de4-3-q4": {
+      "hash": "820fea1be6d3d0a4",
+      "at": "2026-12-31"
+    },
     "sm/2bac/maths/limites-continuite/partie-1-continuite-en-un-point#lc1-1-q1": {
       "hash": "f45db75b978796f8",
       "at": "2026-12-31"

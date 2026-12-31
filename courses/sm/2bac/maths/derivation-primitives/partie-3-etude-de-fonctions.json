@@ -1,0 +1,768 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-3-etude-de-fonctions",
+  "filiere": "sm",
+  "niveau": "2bac",
+  "matiere": "maths",
+  "chapter": "derivation-primitives",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 3,
+  "title": "Étude de fonctions",
+  "summary": "Après cette Partie, tu sais utiliser le signe de la dérivée (variations, extremums, signe, inégalités), la dérivée seconde, les éléments de symétrie et les branches infinies, et résoudre une équation irrationnelle.",
+  "capacites": [
+    "2bac.derivation.c1",
+    "2bac.derivation.c2",
+    "2bac.derivation.c3",
+    "2bac.derivation.c4"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-31"
+  },
+  "paragraphs": [
+    {
+      "id": "de3-1",
+      "number": 1,
+      "title": "Variations, extremums et signe",
+      "exercises": [
+        {
+          "id": "de3-1-q1",
+          "capacites": [
+            "2bac.derivation.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f:x\\mapsto x^{3}-6x^{2}+9x$. Sur quel intervalle $f$ est-elle strictement décroissante ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$[1;3]$"
+            },
+            {
+              "id": "b",
+              "text": "$[-3;-1]$"
+            },
+            {
+              "id": "c",
+              "text": "$]-\\infty;1]$"
+            },
+            {
+              "id": "d",
+              "text": "$[0;3]$"
+            },
+            {
+              "id": "e",
+              "text": "$[2;+\\infty[$"
+            },
+            {
+              "id": "f",
+              "text": "$[3;+\\infty[$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $f'(x)$ et factorise-la.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On a : $f'(x)=3x^{2}-12x+9=3(x-1)(x-3)$",
+            "$f'(x)<0\\iff1<x<3$",
+            "Et $f'$ s'annule seulement en $1$ et en $3$.",
+            "Donc : $\\boxed{f\\text{ est strictement décroissante sur }[1;3]}$"
+          ],
+          "misconceptions": {
+            "b": "Erreur de signe sur les racines : $f'(x)=3(x-1)(x-3)$ s'annule en $1$ et en $3$. Sur $[-3;-1]$, $f'(x)>0$ : $f$ est croissante.",
+            "c": "Pour $x<1$, $f'(x)>0$ : $f$ est croissante sur cet intervalle.",
+            "d": "$0$ et $3$ sont les zéros de $f$ ; on doit étudier le signe de $f'$, et $f$ est croissante sur $[0;1]$.",
+            "e": "$2$ annule $f''$ ; et pour $x>3$, $f'(x)>0$.",
+            "f": "Pour $x>3$, les deux facteurs de $f'(x)$ sont positifs : $f$ est croissante."
+          },
+          "verify": "expand(3*(x-1)*(x-3)-diff(x**3-6*x**2+9*x, x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de3-1-q2",
+          "capacites": [
+            "2bac.derivation.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Une fonction $f$ est définie et continue sur $\\mathbb{R}$. Elle est strictement croissante sur $]-\\infty;1]$ et strictement décroissante sur $[1;+\\infty[$. On sait que $f(-2)=0$, $f(1)=4$ et $f(5)=0$. Quel est l'ensemble des réels $x$ tels que $f(x)\\geq0$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$[-2;5]$"
+            },
+            {
+              "id": "b",
+              "text": "$[-2;1]$"
+            },
+            {
+              "id": "c",
+              "text": "$]-\\infty;1]$"
+            },
+            {
+              "id": "d",
+              "text": "$]-\\infty;-2]\\cup[5;+\\infty[$"
+            },
+            {
+              "id": "e",
+              "text": "$[5;+\\infty[$"
+            },
+            {
+              "id": "f",
+              "text": "$[0;4]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Dresse le tableau de variations et place les deux zéros.",
+          "correction": [
+            "Sur $]-\\infty;1]$, $f$ est strictement croissante et $f(-2)=0$ : $f(x)\\geq0\\iff x\\geq-2$.",
+            "Sur $[1;+\\infty[$, $f$ est strictement décroissante et $f(5)=0$ : $f(x)\\geq0\\iff x\\leq5$.",
+            "Donc : $\\boxed{f(x)\\geq0\\iff x\\in[-2;5]}$"
+          ],
+          "misconceptions": {
+            "b": "C'est la partie de $[-2;5]$ où $f$ est croissante ; sur $[1;5]$, on a aussi $f(x)\\geq f(5)=0$.",
+            "c": "C'est l'intervalle où $f$ est croissante : on a confondu le signe de $f$ et son sens de variation.",
+            "d": "C'est là que $f(x)\\leq0$ : à gauche de $-2$, $f$ est croissante, alors $f(x)<f(-2)=0$.",
+            "e": "À droite de $5$, $f$ est décroissante, alors $f(x)\\leq f(5)=0$.",
+            "f": "$4$ est le maximum de $f$ : on a donné des valeurs de $f(x)$, et non des valeurs de $x$."
+          },
+          "verify": "(-2 < 1) and (1 < 5)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de3-1-q3",
+          "capacites": [
+            "2bac.derivation.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Quel est le minimum de la fonction $f:x\\mapsto x^{2}+\\dfrac{16}x$ sur $]0;+\\infty[$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$12$"
+            },
+            {
+              "id": "b",
+              "text": "$2$"
+            },
+            {
+              "id": "c",
+              "text": "$8$"
+            },
+            {
+              "id": "d",
+              "text": "$17$"
+            },
+            {
+              "id": "e",
+              "text": "$0$"
+            },
+            {
+              "id": "f",
+              "text": "$f$ n'a pas de minimum"
+            }
+          ],
+          "answer": "a",
+          "hint": "Montre que $f'(x)=\\dfrac{2(x^{3}-8)}{x^{2}}$.",
+          "correction": [
+            "Soit $x>0$. On a : $f'(x)=2x-\\dfrac{16}{x^{2}}=\\dfrac{2(x^{3}-8)}{x^{2}}$",
+            "$f'(x)\\geq0\\iff x^{3}\\geq8\\iff x\\geq2$",
+            "Alors $f$ est décroissante sur $]0;2]$ et croissante sur $[2;+\\infty[$.",
+            "Donc : $\\boxed{\\text{le minimum est }f(2)=4+8=12}$"
+          ],
+          "misconceptions": {
+            "b": "$2$ est le réel où le minimum est atteint ; le minimum est $f(2)$.",
+            "c": "On a oublié le terme $x^{2}$ : $f(2)=4+8$, et non $8$.",
+            "d": "$17=f(1)$, mais $f'(1)=-14\\neq0$ : $f$ continue à diminuer après $1$.",
+            "e": "$0$ est la valeur de $f'(2)$, et non celle de $f(2)$ ; de plus $f(x)>0$ pour $x>0$.",
+            "f": "$f$ est décroissante sur $]0;2]$ puis croissante sur $[2;+\\infty[$ : elle a un minimum en $2$."
+          },
+          "verify": "diff(x**2+16/x, x).subs(x,2) == 0 and (x**2+16/x).subs(x,2) == 12",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de3-1-q4",
+          "capacites": [
+            "2bac.derivation.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $m\\in\\mathbb{R}$ et $f_m$ la fonction définie sur $\\mathbb{R}$ par $f_m(x)=mx+\\sqrt{x^{2}+1}$. Quel est l'ensemble des réels $m$ pour lesquels $f_m$ est strictement croissante sur $\\mathbb{R}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$[1;+\\infty[$"
+            },
+            {
+              "id": "b",
+              "text": "$]1;+\\infty[$"
+            },
+            {
+              "id": "c",
+              "text": "$[0;+\\infty[$"
+            },
+            {
+              "id": "d",
+              "text": "$]-1;+\\infty[$"
+            },
+            {
+              "id": "e",
+              "text": "$]-\\infty;-1]$"
+            },
+            {
+              "id": "f",
+              "text": "$]-\\infty;-1]\\cup[1;+\\infty[$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$f_m'(x)=m+\\dfrac x{\\sqrt{x^{2}+1}}$. Quelles valeurs prend $\\dfrac x{\\sqrt{x^{2}+1}}$ quand $x$ décrit $\\mathbb{R}$ ?",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On a : $f_m'(x)=m+\\varphi(x)$ avec $\\varphi(x)=\\dfrac x{\\sqrt{x^{2}+1}}$.",
+            "$|x|=\\sqrt{x^{2}}<\\sqrt{x^{2}+1}$, alors $-1<\\varphi(x)<1$.",
+            "Si $m\\geq1$ : $f_m'(x)>m-1\\geq0$, alors $f_m$ est strictement croissante sur $\\mathbb{R}$.",
+            "Si $m<1$ : $\\displaystyle\\lim_{x\\to-\\infty}f_m'(x)=m-1<0$, alors $f_m'(x)<0$ au voisinage de $-\\infty$, et $f_m$ n'est pas croissante.",
+            "Donc : $\\boxed{m\\in[1;+\\infty[}$"
+          ],
+          "misconceptions": {
+            "b": "$m=1$ convient aussi : $\\dfrac x{\\sqrt{x^{2}+1}}>-1$ pour tout $x$, alors $f_1'(x)>0$.",
+            "c": "Pour $m=0$, $f_0(x)=\\sqrt{x^{2}+1}$ est décroissante sur $]-\\infty;0]$.",
+            "d": "On a étudié la limite de $f_m'$ en $+\\infty$, égale à $m+1$ ; le cas le plus gênant est en $-\\infty$, où la limite est $m-1$.",
+            "e": "Pour ces valeurs, $f_m'(x)<0$ : $f_m$ est strictement décroissante.",
+            "f": "Dans ce cas $f_m$ est strictement monotone, mais pour $m\\leq-1$ elle est décroissante."
+          },
+          "verify": "limit(x/sqrt(x**2+1), x, -oo) == -1 and simplify(diff(sqrt(x**2+1), x)-x/sqrt(x**2+1)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "de3-1-m1",
+          "capacites": [
+            "2bac.derivation.c1",
+            "2bac.derivation.c2",
+            "2bac.derivation.c3"
+          ],
+          "title": "Méthode : démontrer une inégalité avec une étude de fonction",
+          "statement": "Montrer que : $\\left(\\forall x\\in\\left[0;\\dfrac\\pi2\\right[\\right) : 2\\sin x+\\tan x\\geq3x$.",
+          "method": [
+            "Poser $g(x)=$ (membre de gauche) $-$ (membre de droite) et vérifier la valeur au bord : ici $g(0)=0$.",
+            "Dériver et mettre $g'(x)$ sous la forme d'un quotient factorisé.",
+            "Si $g'\\geq0$, alors $g$ est croissante et $g(x)\\geq g(0)$ pour $x\\geq0$.",
+            "Si le signe de $g'$ n'est pas visible : poser une nouvelle variable (ici $c=\\cos x$) ou dériver encore."
+          ],
+          "correction": [
+            "On pose $g(x)=2\\sin x+\\tan x-3x$. $g$ est dérivable sur $\\left[0;\\dfrac\\pi2\\right[$ et $g(0)=0$.",
+            "Soit $x\\in\\left[0;\\dfrac\\pi2\\right[$. On a : $g'(x)=2\\cos x+\\dfrac1{\\cos^{2}x}-3$",
+            "On pose $c=\\cos x$, avec $0<c\\leq1$. Alors $g'(x)=\\dfrac{2c^{3}-3c^{2}+1}{c^{2}}$.",
+            "Or $2c^{3}-3c^{2}+1=(c-1)^{2}(2c+1)$ $\\quad\\{\\text{on développe pour vérifier}\\}$",
+            "Alors $g'(x)=\\dfrac{(c-1)^{2}(2c+1)}{c^{2}}\\geq0$, et $g$ est croissante sur $\\left[0;\\dfrac\\pi2\\right[$.",
+            "Alors, pour tout $x\\in\\left[0;\\dfrac\\pi2\\right[$ : $g(x)\\geq g(0)=0$.",
+            "Donc : $\\boxed{\\left(\\forall x\\in\\left[0;\\frac\\pi2\\right[\\right) : 2\\sin x+\\tan x\\geq3x}$"
+          ],
+          "verify": "expand((x-1)**2*(2*x+1)-(2*x**3-3*x**2+1)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "de3-2",
+      "number": 2,
+      "title": "Symétries, concavité et points d'inflexion",
+      "exercises": [
+        {
+          "id": "de3-2-q1",
+          "capacites": [
+            "2bac.derivation.c4"
+          ],
+          "difficulty": "easy",
+          "question": "Quel est l'axe de symétrie de la courbe de $f:x\\mapsto\\sqrt{x^{2}-6x+10}$, dans un repère orthogonal ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "la droite $x=3$"
+            },
+            {
+              "id": "b",
+              "text": "la droite $x=-3$"
+            },
+            {
+              "id": "c",
+              "text": "la droite $x=6$"
+            },
+            {
+              "id": "d",
+              "text": "la droite $x=1$"
+            },
+            {
+              "id": "e",
+              "text": "la droite $y=3$"
+            },
+            {
+              "id": "f",
+              "text": "la droite $x=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Mets $x^{2}-6x+10$ sous forme canonique, puis calcule $f(6-x)$.",
+          "correction": [
+            "$f$ est définie sur $\\mathbb{R}$ car $x^{2}-6x+10=(x-3)^{2}+1>0$.",
+            "Soit $x\\in\\mathbb{R}$. On a : $6-x\\in\\mathbb{R}$ et $f(6-x)=\\sqrt{(3-x)^{2}+1}=\\sqrt{(x-3)^{2}+1}=f(x)$",
+            "Alors $f(2\\times3-x)=f(x)$.",
+            "Donc : $\\boxed{\\text{l'axe de symétrie est la droite }x=3}$"
+          ],
+          "misconceptions": {
+            "b": "Le signe est faux : $x^{2}-6x+10=(x-3)^{2}+1$.",
+            "c": "On a $f(6-x)=f(x)$ ; l'axe est $x=\\dfrac62$, et non $x=6$.",
+            "d": "$1$ est la valeur $f(3)$, le minimum de $f$ ; l'axe passe par l'abscisse $3$.",
+            "e": "Ici, l'axe est une droite verticale $x=a$ ; $y=3$ est horizontale.",
+            "f": "$f$ n'est pas paire : $f(1)=\\sqrt5$ et $f(-1)=\\sqrt{17}$."
+          },
+          "verify": "expand((6-x)**2-6*(6-x)+10-(x**2-6*x+10)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de3-2-q2",
+          "capacites": [
+            "2bac.derivation.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Une fonction $f$ est deux fois dérivable sur $\\mathbb{R}$, et : $(\\forall x\\in\\mathbb{R}) : f''(x)=(x-1)(x+2)^{2}$. Quelles sont les abscisses des points d'inflexion de sa courbe ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$1$ seulement"
+            },
+            {
+              "id": "b",
+              "text": "$-2$ et $1$"
+            },
+            {
+              "id": "c",
+              "text": "$-2$ seulement"
+            },
+            {
+              "id": "d",
+              "text": "$-1$ et $2$"
+            },
+            {
+              "id": "e",
+              "text": "$2$ seulement"
+            },
+            {
+              "id": "f",
+              "text": "il n'y en a pas"
+            }
+          ],
+          "answer": "a",
+          "hint": "Un point d'inflexion demande que $f''$ s'annule en changeant de signe.",
+          "correction": [
+            "$f''(x)=0\\iff x=1\\text{ ou }x=-2$",
+            "Or $(x+2)^{2}\\geq0$, alors $f''(x)$ a le signe de $x-1$ pour $x\\neq-2$.",
+            "En $-2$ : $f''$ est négative des deux côtés, pas de changement de signe.",
+            "En $1$ : $f''$ passe de négative à positive.",
+            "Donc : $\\boxed{\\text{un seul point d'inflexion, d'abscisse }1}$"
+          ],
+          "misconceptions": {
+            "b": "$f''$ s'annule en $-2$ mais ne change pas de signe, car $(x+2)^{2}\\geq0$ : pas d'inflexion en $-2$.",
+            "c": "C'est en $-2$ que $f''$ ne change pas de signe ; elle change de signe en $1$.",
+            "d": "Les signes des racines sont faux : $x-1=0$ donne $1$, et $x+2=0$ donne $-2$.",
+            "e": "Le signe est faux : $(x+2)^{2}=0$ donne $x=-2$, et on doit étudier le changement de signe.",
+            "f": "$f''(x)$ est négatif avant $1$ (sauf en $-2$, où il est nul) et positif après $1$ : il y a une inflexion en $1$."
+          },
+          "verify": "((x-1)*(x+2)**2).subs(x,Rational(-21,10)) < 0 and ((x-1)*(x+2)**2).subs(x,Rational(-19,10)) < 0 and ((x-1)*(x+2)**2).subs(x,Rational(11,10)) > 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de3-2-q3",
+          "capacites": [
+            "2bac.derivation.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Quel est le centre de symétrie de la courbe de $f:x\\mapsto x^{3}-3x^{2}+5$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\Omega(1;3)$"
+            },
+            {
+              "id": "b",
+              "text": "$\\Omega(1;0)$"
+            },
+            {
+              "id": "c",
+              "text": "$\\Omega(0;5)$"
+            },
+            {
+              "id": "d",
+              "text": "$\\Omega(2;1)$"
+            },
+            {
+              "id": "e",
+              "text": "$\\Omega(-1;1)$"
+            },
+            {
+              "id": "f",
+              "text": "$\\Omega(1;-3)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Le centre de symétrie d'une courbe de degré $3$ est son point d'inflexion.",
+          "correction": [
+            "$f'(x)=3x^{2}-6x$ et $f''(x)=6(x-1)$ : $f''$ s'annule en changeant de signe en $1$, et $f(1)=3$.",
+            "On vérifie. Soit $x\\in\\mathbb{R}$ : $f(1+x)=(1+x)^{3}-3(1+x)^{2}+5=x^{3}-3x+3$",
+            "Et $f(1-x)=-x^{3}+3x+3$, alors $f(1+x)+f(1-x)=6=2\\times3$.",
+            "Donc : $\\boxed{\\Omega(1;3)\\text{ est le centre de symétrie}}$"
+          ],
+          "misconceptions": {
+            "b": "$0$ est la valeur de $f''(1)$ ; l'ordonnée est $f(1)=3$.",
+            "c": "C'est le point de la courbe sur l'axe des ordonnées ; $f''(0)=-6\\neq0$.",
+            "d": "$f'(2)=0$ : c'est un minimum local, et non le centre de symétrie.",
+            "e": "Le signe est faux : $f''(x)=6x-6$ s'annule en $1$.",
+            "f": "$-3$ est $f'(1)$ ; l'ordonnée du point est $f(1)=1-3+5=3$."
+          },
+          "verify": "expand((x**3-3*x**2+5).subs(x,1+y)+(x**3-3*x**2+5).subs(x,1-y)) == 6",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de3-2-q4",
+          "capacites": [
+            "2bac.derivation.c2",
+            "2bac.derivation.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $m\\in\\mathbb{R}$ et $f_m:x\\mapsto x^{4}-4x^{3}+mx^{2}$. Quel est l'ensemble des réels $m$ pour lesquels la courbe de $f_m$ est convexe sur $\\mathbb{R}$ (au-dessus de toutes ses tangentes) ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$[6;+\\infty[$"
+            },
+            {
+              "id": "b",
+              "text": "$]6;+\\infty[$"
+            },
+            {
+              "id": "c",
+              "text": "$[12;+\\infty[$"
+            },
+            {
+              "id": "d",
+              "text": "$[4;+\\infty[$"
+            },
+            {
+              "id": "e",
+              "text": "$]-\\infty;6]$"
+            },
+            {
+              "id": "f",
+              "text": "$\\left[\\dfrac92;+\\infty\\right[$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Il faut $f_m''(x)\\geq0$ pour tout réel $x$ : c'est un trinôme.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On a : $f_m'(x)=4x^{3}-12x^{2}+2mx$ et $f_m''(x)=12x^{2}-24x+2m$",
+            "$f_m''(x)=12(x-1)^{2}+2m-12$",
+            "Si $m\\geq6$ : $f_m''(x)\\geq0$ pour tout $x$, la courbe est convexe.",
+            "Si $m<6$ : $f_m''(1)=2m-12<0$, et $f_m''<0$ autour de $1$ : la courbe est concave près de $1$.",
+            "Donc : $\\boxed{m\\in[6;+\\infty[}$"
+          ],
+          "misconceptions": {
+            "b": "$m=6$ convient : $f_6''(x)=12(x-1)^{2}\\geq0$, elle s'annule sans changer de signe.",
+            "c": "On a oublié un facteur $2$ : la dérivée seconde de $mx^{2}$ est $2m$, et non $m$.",
+            "d": "On a étudié le signe de $f_m(x)=x^{2}(x^{2}-4x+m)$ ; la concavité dépend du signe de $f_m''$.",
+            "e": "L'inégalité est inversée : pour $m<6$, le discriminant est positif et $f_m''$ prend des valeurs négatives.",
+            "f": "On a étudié $f_m'(x)=2x(2x^{2}-6x+m)$, c'est-à-dire les variations, et non la concavité."
+          },
+          "verify": "expand(diff(x**4-4*x**3+n*x**2, x, 2)-(12*(x-1)**2+2*n-12)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "de3-3",
+      "number": 3,
+      "title": "Branches infinies et équations irrationnelles",
+      "exercises": [
+        {
+          "id": "de3-3-q1",
+          "capacites": [
+            "2bac.derivation.c3",
+            "2bac.derivation.c4"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f:x\\mapsto2x-1+\\dfrac3{x^{2}+1}$ et $\\mathcal{C}$ sa courbe. Quelle affirmation est vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$y=2x-1$ est une asymptote et $\\mathcal{C}$ est au-dessus d'elle sur $\\mathbb{R}$"
+            },
+            {
+              "id": "b",
+              "text": "$y=2x-1$ est une asymptote et $\\mathcal{C}$ est au-dessous d'elle sur $\\mathbb{R}$"
+            },
+            {
+              "id": "c",
+              "text": "$y=2x+2$ est une asymptote et $\\mathcal{C}$ est au-dessous d'elle"
+            },
+            {
+              "id": "d",
+              "text": "$y=2x$ est une asymptote et $\\mathcal{C}$ est au-dessous d'elle"
+            },
+            {
+              "id": "e",
+              "text": "$\\mathcal{C}$ a une branche parabolique de direction la droite $y=2x$"
+            },
+            {
+              "id": "f",
+              "text": "$y=2x-1$ est une asymptote et $\\mathcal{C}$ la coupe en un point"
+            }
+          ],
+          "answer": "a",
+          "hint": "Étudie la limite et le signe de $f(x)-(2x-1)$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On a : $f(x)-(2x-1)=\\dfrac3{x^{2}+1}$",
+            "Cette différence tend vers $0$ en $+\\infty$ et en $-\\infty$ : $y=2x-1$ est une asymptote.",
+            "Et $\\dfrac3{x^{2}+1}>0$.",
+            "Donc : $\\boxed{\\mathcal{C}\\text{ est au-dessus de l'asymptote }y=2x-1}$"
+          ],
+          "misconceptions": {
+            "b": "La différence $f(x)-(2x-1)=\\dfrac3{x^{2}+1}$ est strictement positive : la courbe est au-dessus.",
+            "c": "On a ajouté $3$, la valeur du quotient en $0$ ; ce quotient tend vers $0$ à l'infini.",
+            "d": "On a oublié $-1$ : $f(x)-2x$ tend vers $-1$, et non vers $0$.",
+            "e": "$f(x)-2x$ a une limite finie, $-1$ : il y a une asymptote oblique.",
+            "f": "$\\dfrac3{x^{2}+1}$ ne s'annule jamais : la courbe ne coupe pas la droite."
+          },
+          "verify": "limit(3/(x**2+1), x, oo) == 0 and limit(3/(x**2+1), x, -oo) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de3-3-q2",
+          "capacites": [
+            "2bac.derivation.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Quelle est l'asymptote à la courbe de $f:x\\mapsto\\sqrt{x^{2}+6x}$ au voisinage de $-\\infty$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$y=-x-3$"
+            },
+            {
+              "id": "b",
+              "text": "$y=x+3$"
+            },
+            {
+              "id": "c",
+              "text": "$y=-x+3$"
+            },
+            {
+              "id": "d",
+              "text": "$y=-x$"
+            },
+            {
+              "id": "e",
+              "text": "$y=-x-6$"
+            },
+            {
+              "id": "f",
+              "text": "$y=x-3$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule la limite de $\\dfrac{f(x)}x$ (avec $|x|=-x$), puis celle de $f(x)+x$.",
+          "correction": [
+            "Soit $x\\leq-6$. On a : $\\dfrac{f(x)}x=\\dfrac{-x\\sqrt{1+\\frac6x}}x=-\\sqrt{1+\\dfrac6x}$, qui tend vers $-1$.",
+            "$f(x)+x=\\dfrac{(x^{2}+6x)-x^{2}}{\\sqrt{x^{2}+6x}-x}=\\dfrac{6x}{-x\\left(\\sqrt{1+\\frac6x}+1\\right)}=\\dfrac{-6}{\\sqrt{1+\\frac6x}+1}$",
+            "Alors $\\displaystyle\\lim_{x\\to-\\infty}(f(x)+x)=-3$.",
+            "Donc : $\\boxed{y=-x-3}$"
+          ],
+          "misconceptions": {
+            "b": "C'est l'asymptote en $+\\infty$ ; en $-\\infty$, $\\sqrt{x^{2}}=-x$.",
+            "c": "Le signe de l'ordonnée à l'origine est faux : $f(x)+x\\to-3$ en $-\\infty$.",
+            "d": "La pente est juste, mais $f(x)+x$ tend vers $-3$, et non vers $0$.",
+            "e": "On a oublié de diviser par $2$ : après le conjugué, le dénominateur se comporte comme $-2x$.",
+            "f": "$f(x)\\geq0$ tend vers $+\\infty$ en $-\\infty$ : la pente de l'asymptote doit être négative."
+          },
+          "verify": "limit(sqrt(x**2+6*x)+x, x, -oo) == -3",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de3-3-q3",
+          "capacites": [
+            "2bac.derivation.c4"
+          ],
+          "difficulty": "medium",
+          "question": "Quel est l'ensemble des solutions réelles de l'équation $\\sqrt{5-2x}=x-1$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\{2\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\{-2;2\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\{-2\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\varnothing$"
+            },
+            {
+              "id": "e",
+              "text": "$\\left\\{-1+\\sqrt7\\right\\}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\left\\{\\dfrac52\\right\\}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\sqrt A=B\\iff A=B^{2}\\text{ et }B\\geq0$.",
+          "correction": [
+            "$\\sqrt{5-2x}=x-1\\iff5-2x=(x-1)^{2}\\text{ et }x-1\\geq0$",
+            "$5-2x=x^{2}-2x+1\\iff x^{2}=4\\iff x=2\\text{ ou }x=-2$",
+            "Or $x\\geq1$, alors $x=2$.",
+            "Donc : $\\boxed{S=\\{2\\}}$"
+          ],
+          "misconceptions": {
+            "b": "On a élevé au carré sans la condition $x-1\\geq0$ : pour $x=-2$, $\\sqrt9=3$ et $x-1=-3$.",
+            "c": "$-2$ donne $x-1<0$ : une racine carrée n'est pas négative.",
+            "d": "$x=2$ convient : $\\sqrt{5-4}=1$ et $2-1=1$.",
+            "e": "On a écrit $(x-1)^{2}=x^{2}-1$ ; il manque le terme $-2x$.",
+            "f": "$\\dfrac52$ annule la racine, mais $x-1=\\dfrac32$ : l'égalité est fausse."
+          },
+          "verify": "sqrt(5-2*Integer(2)) == 1 and expand((x-1)**2-(5-2*x)) == x**2-4",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de3-3-q4",
+          "capacites": [
+            "2bac.derivation.c3",
+            "2bac.derivation.c4"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $m>0$ et $f$ la fonction définie sur $[0;+\\infty[$ par $f(x)=\\sqrt{4x^{2}+mx}-x$. On veut que la droite $(\\Delta):y=x+3$ soit une asymptote à sa courbe $\\mathcal{C}$ en $+\\infty$. Quelle réponse est juste ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$m=12$ et $\\mathcal{C}$ est au-dessous de $(\\Delta)$"
+            },
+            {
+              "id": "b",
+              "text": "$m=12$ et $\\mathcal{C}$ est au-dessus de $(\\Delta)$"
+            },
+            {
+              "id": "c",
+              "text": "$m=6$ et $\\mathcal{C}$ est au-dessous de $(\\Delta)$"
+            },
+            {
+              "id": "d",
+              "text": "$m=3$ et $\\mathcal{C}$ est au-dessous de $(\\Delta)$"
+            },
+            {
+              "id": "e",
+              "text": "$m=9$ et $\\mathcal{C}$ est au-dessus de $(\\Delta)$"
+            },
+            {
+              "id": "f",
+              "text": "$m=24$ et $\\mathcal{C}$ est au-dessous de $(\\Delta)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule la limite de $f(x)-x$ en $+\\infty$ avec le conjugué, puis compare $4x^{2}+mx$ et $(2x+3)^{2}$.",
+          "correction": [
+            "Soit $x>0$. On a : $f(x)-x=\\sqrt{4x^{2}+mx}-2x=\\dfrac{mx}{\\sqrt{4x^{2}+mx}+2x}=\\dfrac m{\\sqrt{4+\\frac mx}+2}$",
+            "Alors $\\displaystyle\\lim_{x\\to+\\infty}(f(x)-x)=\\dfrac m4$. $(\\Delta)$ est une asymptote si, et seulement si, $\\dfrac m4=3$, c'est-à-dire $m=12$.",
+            "Position : soit $x\\geq0$. $4x^{2}+12x<4x^{2}+12x+9=(2x+3)^{2}$ et $2x+3>0$, alors $\\sqrt{4x^{2}+12x}<2x+3$.",
+            "Alors $f(x)<x+3$.",
+            "Donc : $\\boxed{m=12\\text{ et }\\mathcal{C}\\text{ est au-dessous de }(\\Delta)}$"
+          ],
+          "misconceptions": {
+            "b": "$m$ est juste, mais $(2x+3)^{2}=4x^{2}+12x+9>4x^{2}+12x$, alors $f(x)<x+3$.",
+            "c": "On a pris $\\dfrac m2$ pour la limite de $f(x)-x$ ; le dénominateur se comporte comme $4x$, alors la limite est $\\dfrac m4$.",
+            "d": "On a cru que l'ordonnée à l'origine est $m$ ; elle est $\\dfrac m4$.",
+            "e": "On a pris $m=3^{2}$ ; il faut calculer la limite de $f(x)-x=\\sqrt{4x^{2}+mx}-2x$.",
+            "f": "On a pris $\\dfrac m8$ : après le conjugué, le dénominateur se comporte comme $2x+2x=4x$, et non $8x$."
+          },
+          "verify": "limit(sqrt(4*x**2+12*x)-2*x, x, oo) == 3 and expand((2*x+3)**2-(4*x**2+12*x)) == 9",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "de3-3-m1",
+          "capacites": [
+            "2bac.derivation.c4"
+          ],
+          "title": "Méthode : deux branches infinies différentes",
+          "statement": "Soit $f$ la fonction définie sur $D=\\,]-\\infty;0]\\cup[2;+\\infty[$ par $f(x)=x+\\sqrt{x^{2}-2x}$, et $\\mathcal{C}$ sa courbe.\n1) Étudier la branche infinie de $\\mathcal{C}$ au voisinage de $+\\infty$.\n2) Étudier la branche infinie de $\\mathcal{C}$ au voisinage de $-\\infty$.\n3) Étudier la position de $\\mathcal{C}$ par rapport à chaque asymptote.",
+          "method": [
+            "Calculer la limite de $f(x)$. Si elle est finie : asymptote horizontale.",
+            "Si elle est infinie : limite $a$ de $\\dfrac{f(x)}x$, puis limite $b$ de $f(x)-ax$.",
+            "Au voisinage de $-\\infty$ : $\\sqrt{x^{2}}=-x$, et la forme indéterminée demande souvent le conjugué.",
+            "Position : signe de $f(x)-(ax+b)$, en comparant des carrés."
+          ],
+          "correction": [
+            "1) $\\displaystyle\\lim_{x\\to+\\infty}f(x)=+\\infty$. Pour $x\\geq2$ : $\\dfrac{f(x)}x=1+\\sqrt{1-\\dfrac2x}$, qui tend vers $2$.",
+            "$f(x)-2x=\\sqrt{x^{2}-2x}-x=\\dfrac{-2x}{\\sqrt{x^{2}-2x}+x}=\\dfrac{-2}{\\sqrt{1-\\frac2x}+1}$, qui tend vers $-1$.",
+            "Donc $y=2x-1$ est une asymptote oblique en $+\\infty$.",
+            "2) Soit $x<0$. On a : $f(x)=\\dfrac{(x^{2}-2x)-x^{2}}{\\sqrt{x^{2}-2x}-x}=\\dfrac{-2x}{-x\\left(\\sqrt{1-\\frac2x}+1\\right)}=\\dfrac2{\\sqrt{1-\\frac2x}+1}$, qui tend vers $1$.",
+            "Donc $y=1$ est une asymptote horizontale en $-\\infty$.",
+            "3) $x^{2}-2x<x^{2}-2x+1=(x-1)^{2}$, alors $\\sqrt{x^{2}-2x}<|x-1|$.",
+            "Sur $[2;+\\infty[$ : $|x-1|=x-1$, alors $f(x)<2x-1$ ; et $f(x)\\geq x\\geq2>1$.",
+            "Sur $]-\\infty;0]$ : $|x-1|=1-x$, alors $f(x)<1$ ; et $\\sqrt{x^{2}-2x}\\geq0>x-1$, alors $f(x)>2x-1$.",
+            "Donc : $\\boxed{\\text{sur }[2;+\\infty[,\\ \\mathcal{C}\\text{ est au-dessous de }y=2x-1\\text{ et au-dessus de }y=1}$",
+            "Et : $\\boxed{\\text{sur }]-\\infty;0],\\ \\mathcal{C}\\text{ est au-dessous de }y=1\\text{ et au-dessus de }y=2x-1}$"
+          ],
+          "verify": "limit(sqrt(x**2-2*x)-x, x, oo) == -1 and limit(x+sqrt(x**2-2*x), x, -oo) == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

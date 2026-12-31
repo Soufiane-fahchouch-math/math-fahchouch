@@ -1,0 +1,760 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-1-derivabilite-et-derivees",
+  "filiere": "sm",
+  "niveau": "2bac",
+  "matiere": "maths",
+  "chapter": "derivation-primitives",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 1,
+  "title": "Dérivabilité, dérivées et fonction réciproque",
+  "summary": "Après cette Partie, tu sais étudier la dérivabilité en un point (à droite, à gauche), dériver une composée, et calculer le nombre dérivé d'une fonction réciproque.",
+  "capacites": [
+    "2bac.derivation.c1",
+    "2bac.derivation.c5",
+    "2bac.derivation.c6"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-31"
+  },
+  "paragraphs": [
+    {
+      "id": "de1-1",
+      "number": 1,
+      "title": "Nombre dérivé et demi-tangentes",
+      "exercises": [
+        {
+          "id": "de1-1-q1",
+          "capacites": [
+            "2bac.derivation.c1"
+          ],
+          "difficulty": "easy",
+          "question": "En reconnaissant un nombre dérivé, calculer $\\displaystyle\\lim_{x\\to3}\\dfrac{\\sqrt{x+6}-3}{x-3}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac16$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac13$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "e",
+              "text": "$3$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac1{18}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $f(x)=\\sqrt{x+6}$ et calcule $f(3)$.",
+          "correction": [
+            "On pose $f(x)=\\sqrt{x+6}$. On a : $f(3)=\\sqrt9=3$.",
+            "La limite demandée est celle de $\\dfrac{f(x)-f(3)}{x-3}$ en $3$ : c'est $f'(3)$.",
+            "$f$ est dérivable sur $]-6;+\\infty[$ et $f'(x)=\\dfrac1{2\\sqrt{x+6}}$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to3}\\dfrac{\\sqrt{x+6}-3}{x-3}=f'(3)=\\dfrac16}$"
+          ],
+          "misconceptions": {
+            "b": "Il manque le facteur $2$ : la dérivée de $x\\mapsto\\sqrt{x+6}$ est $\\dfrac1{2\\sqrt{x+6}}$, et non $\\dfrac1{\\sqrt{x+6}}$.",
+            "c": "Le numérateur tend vers $0$, mais le dénominateur aussi : c'est une forme indéterminée.",
+            "d": "Le dénominateur tend vers $0$, mais le numérateur aussi : la fonction est dérivable en $3$, alors la limite est finie.",
+            "e": "$3$ est la valeur $f(3)=\\sqrt9$, et non le nombre dérivé $f'(3)$.",
+            "f": "On a oublié la racine : $2\\sqrt{x+6}$ vaut $6$ en $3$, et non $2\\times9=18$."
+          },
+          "verify": "limit((sqrt(x+6)-3)/(x-3), x, 3) == Rational(1,6)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de1-1-q2",
+          "capacites": [
+            "2bac.derivation.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=|x^{2}-5x+6|$. On note $f'_d(2)$ et $f'_g(2)$ les nombres dérivés à droite et à gauche en $2$. Quelle affirmation est vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f'_d(2)=1$ et $f'_g(2)=-1$"
+            },
+            {
+              "id": "b",
+              "text": "$f'_d(2)=-1$ et $f'_g(2)=1$"
+            },
+            {
+              "id": "c",
+              "text": "$f'_d(2)=-1$ et $f'_g(2)=-1$"
+            },
+            {
+              "id": "d",
+              "text": "$f'_d(2)=1$ et $f'_g(2)=1$"
+            },
+            {
+              "id": "e",
+              "text": "$f'_d(2)=0$ et $f'_g(2)=0$"
+            },
+            {
+              "id": "f",
+              "text": "$f'_d(2)=5$ et $f'_g(2)=-5$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Factorise $x^{2}-5x+6$ et étudie son signe à droite et à gauche de $2$.",
+          "correction": [
+            "On a : $x^{2}-5x+6=(x-2)(x-3)$ et $f(2)=0$.",
+            "Si $2<x<3$ : $f(x)=(x-2)(3-x)$, alors $\\dfrac{f(x)-f(2)}{x-2}=3-x$, qui tend vers $1$.",
+            "Si $x<2$ : $f(x)=(x-2)(x-3)$, alors $\\dfrac{f(x)-f(2)}{x-2}=x-3$, qui tend vers $-1$.",
+            "Donc : $\\boxed{f'_d(2)=1\\text{ et }f'_g(2)=-1}$, et $f$ n'est pas dérivable en $2$."
+          ],
+          "misconceptions": {
+            "b": "Les deux côtés sont échangés : juste à droite de $2$ (sur $]2;3[$), on a $x^{2}-5x+6<0$, alors $f(x)=-(x^{2}-5x+6)$.",
+            "c": "On a dérivé $x^{2}-5x+6$ sans tenir compte de la valeur absolue à droite de $2$.",
+            "d": "On a changé le signe des deux côtés ; à gauche de $2$, $x^{2}-5x+6>0$ et on ne change rien.",
+            "e": "$f(2)=0$ est la valeur de la fonction ; ce n'est pas la limite du quotient.",
+            "f": "$2x-5$ vaut $-5$ en $0$ ; ici on étudie $f$ en $2$, où $2x-5=-1$."
+          },
+          "verify": "limit(Abs(x**2-5*x+6)/(x-2), x, 2, '+') == 1 and limit(Abs(x**2-5*x+6)/(x-2), x, 2, '-') == -1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de1-1-q3",
+          "capacites": [
+            "2bac.derivation.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f$ la fonction définie sur $]-\\infty;3]$ par $f(x)=2-\\sqrt{3-x}$. Que peut-on dire de sa courbe au point $A(3;2)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Elle admet en $A$ une demi-tangente verticale dirigée vers le bas."
+            },
+            {
+              "id": "b",
+              "text": "Elle admet en $A$ une demi-tangente verticale dirigée vers le haut."
+            },
+            {
+              "id": "c",
+              "text": "Elle admet en $A$ une demi-tangente horizontale."
+            },
+            {
+              "id": "d",
+              "text": "Elle admet en $A$ une demi-tangente de pente $\\dfrac12$."
+            },
+            {
+              "id": "e",
+              "text": "Elle admet en $A$ un point anguleux."
+            },
+            {
+              "id": "f",
+              "text": "Elle n'a pas de demi-tangente en $A$."
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $\\dfrac{f(x)-2}{x-3}$ pour $x<3$, avec $x-3=-\\left(\\sqrt{3-x}\\right)^{2}$.",
+          "correction": [
+            "Soit $x<3$. On a : $\\dfrac{f(x)-f(3)}{x-3}=\\dfrac{-\\sqrt{3-x}}{x-3}=\\dfrac{\\sqrt{3-x}}{3-x}=\\dfrac1{\\sqrt{3-x}}$",
+            "Alors $\\displaystyle\\lim_{x\\to3^{-}}\\dfrac{f(x)-f(3)}{x-3}=+\\infty$.",
+            "Et pour $x<3$ : $f(x)<2$, la courbe arrive en $A$ par le bas.",
+            "Donc : $\\boxed{\\text{demi-tangente verticale en }A\\text{, dirigée vers le bas}}$"
+          ],
+          "misconceptions": {
+            "b": "À gauche de $3$, la limite $+\\infty$ du quotient donne une demi-tangente vers le bas : on a $f(x)<2$ pour $x<3$.",
+            "c": "Le quotient ne tend pas vers $0$ : il est égal à $\\dfrac1{\\sqrt{3-x}}$, qui tend vers $+\\infty$.",
+            "d": "$\\dfrac1{2\\sqrt{3-x}}$ est $f'(x)$ pour $x<3$ ; en $3$ le dénominateur est nul, la pente n'est pas finie.",
+            "e": "Un point anguleux demande deux demi-tangentes, à gauche et à droite, de directions différentes ; ici $f$ est définie seulement à gauche de $3$.",
+            "f": "$f$ n'est pas dérivable à gauche en $3$, mais une limite infinie du quotient donne une demi-tangente verticale."
+          },
+          "verify": "limit((-sqrt(3-x))/(x-3), x, 3, '-') == oo",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de1-1-q4",
+          "capacites": [
+            "2bac.derivation.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Soient $a$ et $b$ deux réels et $f$ la fonction définie sur $[-3;+\\infty[$ par :\n$f(x)=a\\sqrt{x+3}+bx$ si $x\\leq1$, et $f(x)=\\dfrac{x^{2}+5}{x+1}$ si $x>1$.\nPour quel couple $(a;b)$ la fonction $f$ est-elle dérivable en $1$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(2;-1)$"
+            },
+            {
+              "id": "b",
+              "text": "$(1;1)$"
+            },
+            {
+              "id": "c",
+              "text": "$\\left(0;-\\dfrac12\\right)$"
+            },
+            {
+              "id": "d",
+              "text": "$\\left(\\dfrac73;-\\dfrac53\\right)$"
+            },
+            {
+              "id": "e",
+              "text": "$\\left(\\dfrac{10}7;\\dfrac17\\right)$"
+            },
+            {
+              "id": "f",
+              "text": "$(-1;2)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris deux conditions : $f$ continue en $1$, puis $f'_g(1)=f'_d(1)$.",
+          "correction": [
+            "Si $f$ est dérivable en $1$, alors elle est continue en $1$ : $2a+b=\\dfrac{1+5}{1+1}=3$.",
+            "À gauche : $f'_g(1)=\\dfrac a{2\\sqrt4}+b=\\dfrac a4+b$.",
+            "À droite, $\\left(\\dfrac{x^{2}+5}{x+1}\\right)'=\\dfrac{2x(x+1)-(x^{2}+5)}{(x+1)^{2}}$, alors $f'_d(1)=\\dfrac{4-6}4=-\\dfrac12$ $\\quad\\{2a+b=3\\}$",
+            "On résout $2a+b=3$ et $\\dfrac a4+b=-\\dfrac12$ : par différence, $\\dfrac{7a}4=\\dfrac72$, alors $a=2$ et $b=-1$.",
+            "Réciproquement, avec ces valeurs, $f$ est continue en $1$ et $f'_g(1)=f'_d(1)$.",
+            "Donc : $\\boxed{(a;b)=(2;-1)}$"
+          ],
+          "misconceptions": {
+            "b": "$f$ est continue en $1$ car $2a+b=3$, mais $f'_g(1)=\\dfrac54$ et $f'_d(1)=-\\dfrac12$ sont différents.",
+            "c": "Les dérivées des deux expressions sont égales en $1$, mais $f$ n'est pas continue en $1$, alors elle n'y est pas dérivable : $f(1)=-\\dfrac12$, et la limite à droite est $3$.",
+            "d": "On a pris $\\left(\\sqrt{x+3}\\right)'=\\dfrac1{\\sqrt{x+3}}$ : il manque le facteur $2$ au dénominateur.",
+            "e": "Erreur de signe dans la dérivée du quotient : elle vaut $-\\dfrac12$ en $1$, et non $\\dfrac12$.",
+            "f": "Les valeurs de $a$ et de $b$ sont échangées : ce couple donne $2a+b=0$, alors que la limite à droite est $3$."
+          },
+          "verify": "2*2-1 == 3 and Rational(2,4)-1 == diff((x**2+5)/(x+1), x).subs(x,1)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "de1-2",
+      "number": 2,
+      "title": "Dérivée d'une fonction composée",
+      "exercises": [
+        {
+          "id": "de1-2-q1",
+          "capacites": [
+            "2bac.derivation.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Quelle est la dérivée de $f:x\\mapsto(3x^{2}+1)^{4}$ sur $\\mathbb{R}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$24x(3x^{2}+1)^{3}$"
+            },
+            {
+              "id": "b",
+              "text": "$4(3x^{2}+1)^{3}$"
+            },
+            {
+              "id": "c",
+              "text": "$6x(3x^{2}+1)^{3}$"
+            },
+            {
+              "id": "d",
+              "text": "$24x(3x^{2}+1)^{4}$"
+            },
+            {
+              "id": "e",
+              "text": "$4(6x)^{3}$"
+            },
+            {
+              "id": "f",
+              "text": "$12x(3x^{2}+1)^{3}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Utilise $(u^{n})'=nu'u^{n-1}$ avec $u(x)=3x^{2}+1$.",
+          "correction": [
+            "On a : $f=u^{4}$ avec $u(x)=3x^{2}+1$ et $u'(x)=6x$.",
+            "Soit $x\\in\\mathbb{R}$. On a : $f'(x)=4u'(x)\\left(u(x)\\right)^{3}=4\\times6x\\times(3x^{2}+1)^{3}$",
+            "Donc : $\\boxed{f'(x)=24x(3x^{2}+1)^{3}}$"
+          ],
+          "misconceptions": {
+            "b": "On a oublié de multiplier par $u'(x)=6x$ : $(u^{4})'=4u'u^{3}$.",
+            "c": "On a oublié l'exposant $4$ devant : $(u^{4})'=4u'u^{3}$.",
+            "d": "L'exposant diminue de $1$ : on a $u^{3}$, et non $u^{4}$.",
+            "e": "On a remplacé $u$ par $u'$ dans la puissance ; $u$ ne change pas, et on multiplie par $u'$.",
+            "f": "La dérivée de $3x^{2}+1$ est $6x$, et non $3x$."
+          },
+          "verify": "simplify(diff((3*x**2+1)**4, x)-24*x*(3*x**2+1)**3) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de1-2-q2",
+          "capacites": [
+            "2bac.derivation.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Quelle est la dérivée de $f:x\\mapsto\\sin^{2}(3x)$ sur $\\mathbb{R}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3\\sin(6x)$"
+            },
+            {
+              "id": "b",
+              "text": "$2\\sin(3x)$"
+            },
+            {
+              "id": "c",
+              "text": "$\\sin(6x)$"
+            },
+            {
+              "id": "d",
+              "text": "$6\\cos(3x)$"
+            },
+            {
+              "id": "e",
+              "text": "$9\\cos^{2}(3x)$"
+            },
+            {
+              "id": "f",
+              "text": "$-3\\sin(6x)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $f=u^{2}$ avec $u(x)=\\sin(3x)$, puis utilise $2\\sin a\\cos a=\\sin(2a)$.",
+          "correction": [
+            "On a : $f=u^{2}$ avec $u(x)=\\sin(3x)$ et $u'(x)=3\\cos(3x)$.",
+            "Soit $x\\in\\mathbb{R}$. On a : $f'(x)=2u'(x)u(x)=6\\sin(3x)\\cos(3x)$",
+            "Or $2\\sin(3x)\\cos(3x)=\\sin(6x)$.",
+            "Donc : $\\boxed{f'(x)=3\\sin(6x)}$"
+          ],
+          "misconceptions": {
+            "b": "On a dérivé le carré seulement ; il faut multiplier par la dérivée de $\\sin(3x)$, égale à $3\\cos(3x)$.",
+            "c": "On a oublié le facteur $3$ : la dérivée de $x\\mapsto\\sin(3x)$ est $3\\cos(3x)$.",
+            "d": "On a oublié le facteur $\\sin(3x)$ : $(u^{2})'=2u'u$.",
+            "e": "On a pris le carré de la dérivée ; $(u^{2})'$ n'est pas $(u')^{2}$.",
+            "f": "Le signe est faux : $\\sin'=\\cos$. C'est la dérivée de $\\cos^{2}(3x)$."
+          },
+          "verify": "simplify(diff(sin(3*x)**2, x)-3*sin(6*x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de1-2-q3",
+          "capacites": [
+            "2bac.derivation.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Quelle est la dérivée de $f:x\\mapsto\\sqrt[3]{(x^{2}+4)^{2}}$ sur $\\mathbb{R}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{4x}{3\\sqrt[3]{x^{2}+4}}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{2x}{3\\sqrt[3]{x^{2}+4}}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{2}{3\\sqrt[3]{x^{2}+4}}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{4x}{3\\sqrt[3]{(x^{2}+4)^{2}}}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{4x\\sqrt[3]{x^{2}+4}}3$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{8x}{3\\sqrt[3]{x^{2}+4}}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $f(x)=(x^{2}+4)^{\\frac23}$ et utilise $(u^{r})'=ru'u^{r-1}$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On a : $x^{2}+4>0$, alors $f(x)=(x^{2}+4)^{\\frac23}$ et $f$ est dérivable sur $\\mathbb{R}$.",
+            "$f'(x)=\\dfrac23\\times2x\\times(x^{2}+4)^{-\\frac13}$",
+            "Donc : $\\boxed{f'(x)=\\dfrac{4x}{3\\sqrt[3]{x^{2}+4}}}$"
+          ],
+          "misconceptions": {
+            "b": "Il manque un facteur $2$ : $\\dfrac23\\times2x=\\dfrac{4x}3$.",
+            "c": "On a oublié de multiplier par la dérivée de $x^{2}+4$, égale à $2x$.",
+            "d": "L'exposant est faux : $\\dfrac23-1=-\\dfrac13$, et non $-\\dfrac23$.",
+            "e": "L'exposant $\\dfrac23-1=-\\dfrac13$ est négatif : la racine est au dénominateur.",
+            "f": "On a compté deux fois l'exposant $2$ : il est déjà dans $\\dfrac23$."
+          },
+          "verify": "simplify(diff((x**2+4)**Rational(2,3), x)-4*x/(3*(x**2+4)**Rational(1,3))) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de1-2-q4",
+          "capacites": [
+            "2bac.derivation.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f$ une fonction dérivable sur $\\mathbb{R}$ telle que : $(\\forall t\\in\\mathbb{R}) : f'(t)=\\sqrt{1+t^{2}}$.\nPour tout $x>0$, on pose $g(x)=x\\,f\\left(\\dfrac1x\\right)$. Quelle est la dérivée seconde $g''(x)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac1{x^{3}\\sqrt{1+x^{2}}}$"
+            },
+            {
+              "id": "b",
+              "text": "$-\\dfrac1{x^{3}\\sqrt{1+x^{2}}}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac x{\\sqrt{1+x^{2}}}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac1{x\\sqrt{1+x^{2}}}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac1{x^{2}\\sqrt{1+x^{2}}}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac1{x^{3}\\sqrt{1+x^{2}}}-\\dfrac{2\\sqrt{1+x^{2}}}{x^{3}}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule d'abord $g'(x)$ en fonction de $f\\left(\\frac1x\\right)$ et $f'\\left(\\frac1x\\right)$, puis dérive encore ; deux termes s'annulent.",
+          "correction": [
+            "Soit $x>0$. On a : $g'(x)=f\\left(\\dfrac1x\\right)+x\\times\\left(-\\dfrac1{x^{2}}\\right)f'\\left(\\dfrac1x\\right)=f\\left(\\dfrac1x\\right)-\\dfrac1xf'\\left(\\dfrac1x\\right)$",
+            "$g''(x)=-\\dfrac1{x^{2}}f'\\left(\\dfrac1x\\right)+\\dfrac1{x^{2}}f'\\left(\\dfrac1x\\right)+\\dfrac1{x^{3}}f''\\left(\\dfrac1x\\right)=\\dfrac1{x^{3}}f''\\left(\\dfrac1x\\right)$",
+            "$f'$ est dérivable sur $\\mathbb{R}$ et $f''(t)=\\dfrac t{\\sqrt{1+t^{2}}}$, alors $f''\\left(\\dfrac1x\\right)=\\dfrac{\\frac1x}{\\frac{\\sqrt{x^{2}+1}}x}=\\dfrac1{\\sqrt{1+x^{2}}}$ $\\quad\\{x>0\\}$",
+            "Donc : $\\boxed{g''(x)=\\dfrac1{x^{3}\\sqrt{1+x^{2}}}}$"
+          ],
+          "misconceptions": {
+            "b": "On a oublié un signe : $\\left(-\\frac1xf'\\left(\\frac1x\\right)\\right)'$ contient le produit $\\left(-\\frac1x\\right)\\left(-\\frac1{x^{2}}\\right)=\\frac1{x^{3}}$.",
+            "c": "C'est $f''(x)$ : on n'a pas utilisé $\\dfrac1x$ ni le facteur $x$ de $g$.",
+            "d": "Il manque le facteur $\\dfrac1{x^{2}}$, qui vient de la dérivée de $\\dfrac1x$.",
+            "e": "Il manque un facteur $\\dfrac1x$ : $g''(x)=\\dfrac1{x^{3}}f''\\left(\\dfrac1x\\right)$, et non $\\dfrac1{x^{2}}f''\\left(\\dfrac1x\\right)$.",
+            "f": "Les deux termes avec $f'\\left(\\dfrac1x\\right)$ s'annulent : $\\left(-\\dfrac1x\\right)'=+\\dfrac1{x^{2}}$, et non $-\\dfrac1{x^{2}}$."
+          },
+          "verify": "Abs((diff(x*(asinh(1/x)/2+sqrt(1+1/x**2)/(2*x)), x, 2).subs(x,2)-1/(8*sqrt(5))).evalf(30)) < Rational(1,10**9)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "de1-2-m1",
+          "capacites": [
+            "2bac.derivation.c1"
+          ],
+          "title": "Méthode : dérivabilité aux bornes d'une fonction avec racine",
+          "statement": "Soit $f$ la fonction définie sur $[0;4]$ par $f(x)=x\\sqrt{4x-x^{2}}$.\n1) Montrer que $f$ est dérivable sur $]0;4[$ et calculer $f'(x)$.\n2) Étudier la dérivabilité de $f$ à droite en $0$.\n3) Étudier la dérivabilité de $f$ à gauche en $4$. Interpréter les résultats.",
+          "method": [
+            "À l'intérieur : vérifier que l'expression sous la racine est strictement positive, puis appliquer $(\\sqrt u)'=\\dfrac{u'}{2\\sqrt u}$.",
+            "Aux bornes, l'expression sous la racine est nulle : on ne peut pas utiliser la formule, on revient au quotient $\\dfrac{f(x)-f(a)}{x-a}$.",
+            "Interpréter : limite finie $\\ell$, demi-tangente de pente $\\ell$ ; limite infinie, demi-tangente verticale (attention au sens à gauche)."
+          ],
+          "correction": [
+            "1) Soit $x\\in\\,]0;4[$. On a : $4x-x^{2}=x(4-x)>0$, alors $f$ est dérivable sur $]0;4[$.",
+            "$f'(x)=\\sqrt{4x-x^{2}}+x\\times\\dfrac{4-2x}{2\\sqrt{4x-x^{2}}}=\\dfrac{(4x-x^{2})+(2x-x^{2})}{\\sqrt{4x-x^{2}}}$",
+            "Donc : $f'(x)=\\dfrac{2x(3-x)}{\\sqrt{4x-x^{2}}}$.",
+            "2) Soit $x\\in\\,]0;4[$. On a : $\\dfrac{f(x)-f(0)}{x-0}=\\sqrt{4x-x^{2}}$, qui tend vers $0$ quand $x\\to0^{+}$.",
+            "Donc $f$ est dérivable à droite en $0$ et $f'_d(0)=0$ : demi-tangente horizontale au point $(0;0)$.",
+            "3) Soit $x\\in\\,]0;4[$. On a : $\\dfrac{f(x)-f(4)}{x-4}=\\dfrac{x\\sqrt x\\sqrt{4-x}}{-(4-x)}=\\dfrac{-x\\sqrt x}{\\sqrt{4-x}}$",
+            "Quand $x\\to4^{-}$ : $-x\\sqrt x\\to-8$ et $\\sqrt{4-x}\\to0^{+}$, alors la limite est $-\\infty$.",
+            "Donc : $\\boxed{f\\text{ n'est pas dérivable à gauche en }4}$ ; la courbe a au point $(4;0)$ une demi-tangente verticale dirigée vers le haut."
+          ],
+          "verify": "simplify(diff(x*sqrt(4*x-x**2), x)-2*x*(3-x)/sqrt(4*x-x**2)) == 0 and limit(-x*sqrt(x)/sqrt(4-x), x, 4, '-') == -oo",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "de1-3",
+      "number": 3,
+      "title": "Dérivée de la fonction réciproque",
+      "exercises": [
+        {
+          "id": "de1-3-q1",
+          "capacites": [
+            "2bac.derivation.c6"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f$ la bijection de $\\mathbb{R}$ sur $\\mathbb{R}$ définie par $f(x)=x^{3}+2x$. Quelle est la valeur de $(f^{-1})'(3)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac15$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac1{29}$"
+            },
+            {
+              "id": "c",
+              "text": "$5$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac13$"
+            },
+            {
+              "id": "e",
+              "text": "$29$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac1{33}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche d'abord $a$ tel que $f(a)=3$.",
+          "correction": [
+            "On a : $f(1)=1+2=3$, alors $f^{-1}(3)=1$.",
+            "Et $f'(x)=3x^{2}+2$, alors $f'(1)=5\\neq0$.",
+            "Donc : $\\boxed{(f^{-1})'(3)=\\dfrac1{f'(1)}=\\dfrac15}$"
+          ],
+          "misconceptions": {
+            "b": "On a calculé $\\dfrac1{f'(3)}$ ; il faut $\\dfrac1{f'(a)}$ avec $f(a)=3$, c'est-à-dire $a=1$.",
+            "c": "$5$ est $f'(1)$ ; il faut prendre son inverse.",
+            "d": "$\\dfrac13$ est l'inverse de $f(1)$, et non l'inverse de $f'(1)$.",
+            "e": "On a calculé $f'(3)$ : il faut l'antécédent de $3$, puis l'inverse du nombre dérivé.",
+            "f": "On a confondu la réciproque $f^{-1}$ avec l'inverse $\\dfrac1f$ : $f(3)=33$."
+          },
+          "verify": "(x**3+2*x).subs(x,1) == 3 and 1/diff(x**3+2*x, x).subs(x,1) == Rational(1,5)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de1-3-q2",
+          "capacites": [
+            "2bac.derivation.c6"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f$ la bijection de $[2;+\\infty[$ sur $[-3;+\\infty[$ définie par $f(x)=x^{2}-4x+1$. Quelle est la valeur de $(f^{-1})'(6)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac16$"
+            },
+            {
+              "id": "b",
+              "text": "$-\\dfrac16$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac18$"
+            },
+            {
+              "id": "d",
+              "text": "$6$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac1{13}$"
+            },
+            {
+              "id": "f",
+              "text": "$5$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Résous $x^{2}-4x+1=6$ dans $[2;+\\infty[$.",
+          "correction": [
+            "Soit $x\\in[2;+\\infty[$. On a : $f(x)=6\\iff x^{2}-4x-5=0\\iff(x-5)(x+1)=0\\iff x=5$ $\\quad\\{x\\geq2\\}$",
+            "Alors $f^{-1}(6)=5$.",
+            "Et $f'(x)=2x-4$, alors $f'(5)=6\\neq0$.",
+            "Donc : $\\boxed{(f^{-1})'(6)=\\dfrac1{f'(5)}=\\dfrac16}$"
+          ],
+          "misconceptions": {
+            "b": "On a pris l'antécédent $-1$ ; il n'est pas dans $[2;+\\infty[$.",
+            "c": "On a calculé $\\dfrac1{f'(6)}$ ; il faut d'abord résoudre $f(a)=6$.",
+            "d": "$6=f'(5)$ : il faut prendre l'inverse.",
+            "e": "$13=f(6)$ : on a confondu $f^{-1}$ avec $\\dfrac1f$.",
+            "f": "$5$ est $f^{-1}(6)$, et non le nombre dérivé de $f^{-1}$ en $6$."
+          },
+          "verify": "(x**2-4*x+1).subs(x,5) == 6 and 1/diff(x**2-4*x+1, x).subs(x,5) == Rational(1,6)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de1-3-q3",
+          "capacites": [
+            "2bac.derivation.c5",
+            "2bac.derivation.c6"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=x^{3}-3x^{2}+3x+2$. On admet que $f$ est une bijection de $\\mathbb{R}$ sur $\\mathbb{R}$. Sur quel ensemble $f^{-1}$ est-elle dérivable ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\mathbb{R}\\setminus\\{3\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\mathbb{R}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\mathbb{R}\\setminus\\{1\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\mathbb{R}\\setminus\\{0\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$]3;+\\infty[$"
+            },
+            {
+              "id": "f",
+              "text": "$]1;+\\infty[$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Où $f'$ s'annule-t-elle ? Quelle est l'image de ce point ?",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On a : $f'(x)=3x^{2}-6x+3=3(x-1)^{2}$, alors $f'(x)=0\\iff x=1$.",
+            "Si $f'(a)\\neq0$, alors $f^{-1}$ est dérivable en $f(a)$ ; si $f'(a)=0$, elle ne l'est pas : le quotient de $f^{-1}$ en $f(a)$ a une limite infinie.",
+            "Et $f(1)=1-3+3+2=3$.",
+            "Donc : $\\boxed{f^{-1}\\text{ est dérivable sur }\\mathbb{R}\\setminus\\{3\\}}$"
+          ],
+          "misconceptions": {
+            "b": "$f$ est dérivable sur $\\mathbb{R}$, mais $f'(1)=0$ : $f^{-1}$ n'est pas dérivable en $f(1)$.",
+            "c": "$1$ est le point où $f'$ s'annule ; pour $f^{-1}$, il faut enlever son image $f(1)=3$.",
+            "d": "$0$ est la valeur de $f'(1)$ ; il faut enlever $f(1)$, et non $f'(1)$.",
+            "e": "Pour $y<3$, on a $f'\\left(f^{-1}(y)\\right)>0$ : $f^{-1}$ y est aussi dérivable.",
+            "f": "On a mélangé l'antécédent $1$ et l'image $3$ ; et à gauche, $f^{-1}$ est aussi dérivable."
+          },
+          "verify": "solve(diff(x**3-3*x**2+3*x+2, x), x) == [1] and (x**3-3*x**2+3*x+2).subs(x,1) == 3",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de1-3-q4",
+          "capacites": [
+            "2bac.derivation.c1",
+            "2bac.derivation.c6"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f$ la bijection de $\\mathbb{R}$ sur $\\mathbb{R}$ définie par $f(x)=x^{3}+x$. Pour tout réel $x$, on pose $h(x)=\\left(f^{-1}(5x)\\right)^{2}$. Quelle est la valeur de $h'(2)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{20}{13}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac4{13}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{10}{13}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{20}{301}$"
+            },
+            {
+              "id": "e",
+              "text": "$260$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac5{13}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$h=u^{2}$ avec $u(x)=f^{-1}(5x)$. Calcule $u(2)$, puis $u'(2)$.",
+          "correction": [
+            "On pose $u(x)=f^{-1}(5x)$, alors $h=u^{2}$ et $h'(x)=2u'(x)u(x)$.",
+            "On a : $f(2)=8+2=10$, alors $u(2)=f^{-1}(10)=2$.",
+            "$f'(x)=3x^{2}+1$ ne s'annule pas, alors $f^{-1}$ est dérivable sur $\\mathbb{R}$ et $u'(x)=5\\,(f^{-1})'(5x)$.",
+            "$u'(2)=5\\times\\dfrac1{f'(2)}=\\dfrac5{13}$",
+            "Donc : $\\boxed{h'(2)=2\\times\\dfrac5{13}\\times2=\\dfrac{20}{13}}$"
+          ],
+          "misconceptions": {
+            "b": "On a oublié le facteur $5$, qui vient de la dérivée de $x\\mapsto5x$.",
+            "c": "On a oublié le facteur $f^{-1}(10)=2$ dans $(u^{2})'=2u'u$.",
+            "d": "On a pris $\\dfrac1{f'(10)}$ ; il faut $\\dfrac1{f'(a)}$ avec $f(a)=10$, c'est-à-dire $a=2$.",
+            "e": "On a multiplié par $f'(2)=13$ au lieu de diviser : $(f^{-1})'(10)=\\dfrac1{f'(2)}$.",
+            "f": "C'est la dérivée de $x\\mapsto f^{-1}(5x)$ en $2$ ; il reste à dériver le carré."
+          },
+          "verify": "(x**3+x).subs(x,2) == 10 and 2*5*2/diff(x**3+x, x).subs(x,2) == Rational(20,13)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "de1-3-m1",
+          "capacites": [
+            "2bac.derivation.c5",
+            "2bac.derivation.c6"
+          ],
+          "title": "Méthode : étudier une réciproque sans la calculer",
+          "statement": "Soit $f$ la fonction définie sur $]0;+\\infty[$ par $f(x)=x-\\dfrac1{\\sqrt x}$.\n1) Montrer que $f$ est une bijection de $]0;+\\infty[$ sur $\\mathbb{R}$. Quelle est la monotonie de $f^{-1}$ ?\n2) Calculer $f(1)$ et $f(4)$, puis $(f^{-1})'(0)$ et $(f^{-1})'\\left(\\dfrac72\\right)$.\n3) Donner une valeur approchée de $f^{-1}(0{,}03)$ avec une approximation affine.",
+          "method": [
+            "Montrer que $f$ est continue et strictement monotone, puis calculer les limites aux bornes.",
+            "Pour $(f^{-1})'(b)$ : trouver $a$ tel que $f(a)=b$ (souvent donné par une question d'avant), vérifier $f'(a)\\neq0$, puis prendre $\\dfrac1{f'(a)}$.",
+            "Approximation affine : $f^{-1}(b+h)\\approx f^{-1}(b)+(f^{-1})'(b)\\,h$ pour $h$ proche de $0$."
+          ],
+          "correction": [
+            "1) $f$ est dérivable sur $]0;+\\infty[$. Soit $x>0$. On a : $f'(x)=1+\\dfrac1{2x\\sqrt x}>0$.",
+            "Alors $f$ est continue et strictement croissante sur $]0;+\\infty[$.",
+            "Et $\\displaystyle\\lim_{x\\to0^{+}}f(x)=-\\infty$ et $\\displaystyle\\lim_{x\\to+\\infty}f(x)=+\\infty$.",
+            "Donc $f$ est une bijection de $]0;+\\infty[$ sur $\\mathbb{R}$, et $f^{-1}$ est strictement croissante sur $\\mathbb{R}$.",
+            "2) $f(1)=0$ et $f(4)=4-\\dfrac12=\\dfrac72$.",
+            "$f'(1)=\\dfrac32$, alors $(f^{-1})'(0)=\\dfrac23$.",
+            "$f'(4)=1+\\dfrac1{16}=\\dfrac{17}{16}$, alors $(f^{-1})'\\left(\\dfrac72\\right)=\\dfrac{16}{17}$.",
+            "3) $f^{-1}(0+0{,}03)\\approx f^{-1}(0)+\\dfrac23\\times0{,}03$.",
+            "Donc : $\\boxed{f^{-1}(0{,}03)\\approx1{,}02}$"
+          ],
+          "verify": "1/diff(x-1/sqrt(x), x).subs(x,1) == Rational(2,3) and 1/diff(x-1/sqrt(x), x).subs(x,4) == Rational(16,17)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

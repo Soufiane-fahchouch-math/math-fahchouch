@@ -1,0 +1,762 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-4-primitives",
+  "filiere": "sm",
+  "niveau": "2bac",
+  "matiere": "maths",
+  "chapter": "derivation-primitives",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 4,
+  "title": "Primitives d'une fonction",
+  "summary": "Après cette Partie, tu sais reconnaître la forme d'une primitive, transformer une expression avant de chercher, déterminer la primitive qui vérifie une condition, et étudier une primitive sans la calculer.",
+  "capacites": [
+    "2bac.derivation.c1",
+    "2bac.derivation.c2",
+    "2bac.derivation.c3",
+    "2bac.derivation.c7",
+    "2bac.taf.c2"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-31"
+  },
+  "paragraphs": [
+    {
+      "id": "de4-1",
+      "number": 1,
+      "title": "Reconnaître une forme",
+      "exercises": [
+        {
+          "id": "de4-1-q1",
+          "capacites": [
+            "2bac.derivation.c7"
+          ],
+          "difficulty": "easy",
+          "question": "Quelle fonction est une primitive de $f:x\\mapsto x(x^{2}+3)^{2}$ sur $\\mathbb{R}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto\\dfrac{(x^{2}+3)^{3}}6$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto\\dfrac{(x^{2}+3)^{3}}3$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto\\dfrac{(x^{2}+3)^{3}}2$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto\\dfrac{x^{2}}2(x^{2}+3)^{2}$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto\\dfrac{x^{2}(x^{2}+3)^{3}}6$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto(x^{2}+3)^{2}+4x^{2}(x^{2}+3)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $u(x)=x^{2}+3$ et fais apparaître $u'u^{2}$.",
+          "correction": [
+            "On pose $u(x)=x^{2}+3$. On a : $u'(x)=2x$, alors $f=\\dfrac12u'u^{2}$.",
+            "Une primitive de $u'u^{2}$ est $\\dfrac{u^{3}}3$.",
+            "Donc : $\\boxed{F(x)=\\dfrac12\\times\\dfrac{(x^{2}+3)^{3}}3=\\dfrac{(x^{2}+3)^{3}}6}$"
+          ],
+          "misconceptions": {
+            "b": "Sa dérivée est $2x(x^{2}+3)^{2}$ : on a oublié que $u'(x)=2x$, et non $x$.",
+            "c": "Sa dérivée est $3x(x^{2}+3)^{2}$ : on a oublié de diviser par l'exposant $3$.",
+            "d": "On a pris une primitive de $x$ seulement ; une primitive d'un produit ne se calcule pas facteur par facteur.",
+            "e": "On a gardé un facteur $x^{2}$ en trop ; il suffit de dériver pour voir que cela ne marche pas.",
+            "f": "C'est la dérivée de $f$ ; on cherche une fonction dont la dérivée est $f$."
+          },
+          "verify": "simplify(diff((x**2+3)**3/6, x)-x*(x**2+3)**2) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de4-1-q2",
+          "capacites": [
+            "2bac.derivation.c7"
+          ],
+          "difficulty": "medium",
+          "question": "Quelle fonction est une primitive de $f:x\\mapsto\\dfrac{x^{2}}{\\sqrt{x^{3}+1}}$ sur $]-1;+\\infty[$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto\\dfrac23\\sqrt{x^{3}+1}$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto\\dfrac13\\sqrt{x^{3}+1}$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto2\\sqrt{x^{3}+1}$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto\\dfrac29(x^{3}+1)\\sqrt{x^{3}+1}$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto\\dfrac{x^{3}}{3\\sqrt{x^{3}+1}}$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto\\dfrac32\\sqrt{x^{3}+1}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $u(x)=x^{3}+1$, avec $u'(x)=3x^{2}$.",
+          "correction": [
+            "Soit $x>-1$. On a : $u(x)=x^{3}+1>0$ et $u'(x)=3x^{2}$.",
+            "Alors $f(x)=\\dfrac13\\times\\dfrac{u'(x)}{\\sqrt{u(x)}}=\\dfrac23\\times\\dfrac{u'(x)}{2\\sqrt{u(x)}}$",
+            "Une primitive de $\\dfrac{u'}{2\\sqrt u}$ est $\\sqrt u$.",
+            "Donc : $\\boxed{F(x)=\\dfrac23\\sqrt{x^{3}+1}}$"
+          ],
+          "misconceptions": {
+            "b": "Sa dérivée est $\\dfrac{x^{2}}{2\\sqrt{x^{3}+1}}$ : une primitive de $\\dfrac{u'}{\\sqrt u}$ est $2\\sqrt u$, et non $\\sqrt u$.",
+            "c": "Sa dérivée est $\\dfrac{3x^{2}}{\\sqrt{x^{3}+1}}$ : on a oublié que $u'(x)=3x^{2}$.",
+            "d": "C'est une primitive de $x^{2}\\sqrt{x^{3}+1}$ : ici la racine est au dénominateur.",
+            "e": "On a pris une primitive du numérateur et gardé le dénominateur ; il faut reconnaître $\\dfrac{u'}{\\sqrt u}$.",
+            "f": "Le coefficient est inversé : $\\dfrac13\\times2=\\dfrac23$."
+          },
+          "verify": "simplify(diff(Rational(2,3)*sqrt(x**3+1), x)-x**2/sqrt(x**3+1)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de4-1-q3",
+          "capacites": [
+            "2bac.derivation.c7"
+          ],
+          "difficulty": "medium",
+          "question": "Quelle fonction est une primitive de $f:x\\mapsto x\\sqrt x$ sur $]0;+\\infty[$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto\\dfrac25x^{2}\\sqrt x$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto\\dfrac52x^{2}\\sqrt x$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto\\dfrac32\\sqrt x$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto\\dfrac13x^{3}\\sqrt x$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto\\dfrac23x\\sqrt x$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto\\dfrac12x^{2}\\sqrt x$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $x\\sqrt x=x^{\\frac32}$.",
+          "correction": [
+            "Soit $x>0$. On a : $f(x)=x^{1+\\frac12}=x^{\\frac32}$",
+            "Une primitive de $x^{r}$ est $\\dfrac{x^{r+1}}{r+1}$ $\\quad\\{r\\neq-1\\}$",
+            "Alors $F(x)=\\dfrac{x^{\\frac52}}{\\frac52}=\\dfrac25x^{\\frac52}$",
+            "Donc : $\\boxed{F(x)=\\dfrac25x^{2}\\sqrt x}$"
+          ],
+          "misconceptions": {
+            "b": "On a multiplié par l'exposant $\\dfrac52$ ; il faut diviser par lui.",
+            "c": "C'est la dérivée de $f$ : on a diminué l'exposant au lieu de l'augmenter.",
+            "d": "On a multiplié les primitives de $x$ et de $\\sqrt x$ ; ce n'est pas une règle de calcul.",
+            "e": "C'est une primitive de $\\sqrt x$, et non de $x\\sqrt x$.",
+            "f": "On a pris une primitive de $x$ et gardé $\\sqrt x$ ; il faut écrire $x\\sqrt x=x^{\\frac32}$."
+          },
+          "verify": "diff(Rational(2,5)*x**Rational(5,2), x) == x**Rational(3,2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de4-1-q4",
+          "capacites": [
+            "2bac.derivation.c1",
+            "2bac.derivation.c7"
+          ],
+          "difficulty": "hard",
+          "question": "Quelle fonction est une primitive de $f:x\\mapsto\\tan^{4}x$ sur $\\left]-\\dfrac\\pi2;\\dfrac\\pi2\\right[$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto\\dfrac{\\tan^{3}x}3-\\tan x+x$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto\\dfrac{\\tan^{5}x}5$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto\\dfrac{\\tan^{3}x}3$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto\\dfrac{\\tan^{3}x}3-\\tan x$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto\\dfrac{\\tan^{3}x}3+\\tan x-x$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto4\\tan^{3}x(1+\\tan^{2}x)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $\\tan^{4}x=\\tan^{2}x(1+\\tan^{2}x)-\\tan^{2}x$, puis $\\tan^{2}x=(1+\\tan^{2}x)-1$.",
+          "correction": [
+            "Soit $x\\in\\left]-\\dfrac\\pi2;\\dfrac\\pi2\\right[$. On a : $\\tan^{4}x=\\tan^{2}x(1+\\tan^{2}x)-\\tan^{2}x$",
+            "Et $\\tan^{2}x=(1+\\tan^{2}x)-1$, alors $\\tan^{4}x=\\tan^{2}x(1+\\tan^{2}x)-(1+\\tan^{2}x)+1$.",
+            "Avec $u=\\tan$ et $u'=1+\\tan^{2}$ : $f=u'u^{2}-u'+1$.",
+            "Donc : $\\boxed{F(x)=\\dfrac{\\tan^{3}x}3-\\tan x+x}$"
+          ],
+          "misconceptions": {
+            "b": "Sa dérivée est $(1+\\tan^{2}x)\\tan^{4}x$ : il manque $u'$ dans $f$ pour utiliser $u'u^{4}$.",
+            "c": "Sa dérivée est $\\tan^{4}x+\\tan^{2}x$ : il reste à corriger le terme $\\tan^{2}x$.",
+            "d": "Sa dérivée est $\\tan^{4}x-1$ : une primitive de $\\tan^{2}x$ est $\\tan x-x$, et non $\\tan x$.",
+            "e": "Le signe est faux : $\\tan^{4}x=(1+\\tan^{2}x)\\tan^{2}x-\\tan^{2}x$, on enlève une primitive de $\\tan^{2}x$.",
+            "f": "C'est la dérivée de $f$, et non une primitive."
+          },
+          "verify": "simplify(diff(tan(x)**3/3-tan(x)+x, x)-tan(x)**4) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "de4-2",
+      "number": 2,
+      "title": "Transformer, puis choisir la constante",
+      "exercises": [
+        {
+          "id": "de4-2-q1",
+          "capacites": [
+            "2bac.derivation.c7"
+          ],
+          "difficulty": "easy",
+          "question": "Quelle est la primitive $F$ de $f:x\\mapsto3x^{2}-2$ sur $\\mathbb{R}$ telle que $F(1)=4$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$F(x)=x^{3}-2x+5$"
+            },
+            {
+              "id": "b",
+              "text": "$F(x)=x^{3}-2x+4$"
+            },
+            {
+              "id": "c",
+              "text": "$F(x)=x^{3}-2x$"
+            },
+            {
+              "id": "d",
+              "text": "$F(x)=x^{3}-2x+3$"
+            },
+            {
+              "id": "e",
+              "text": "$F(x)=6x-2$"
+            },
+            {
+              "id": "f",
+              "text": "$F(x)=x^{3}+3$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $F(x)=x^{3}-2x+c$, puis utilise $F(1)=4$.",
+          "correction": [
+            "Les primitives de $f$ sur $\\mathbb{R}$ sont $x\\mapsto x^{3}-2x+c$, avec $c\\in\\mathbb{R}$.",
+            "$F(1)=4\\iff1-2+c=4\\iff c=5$",
+            "Donc : $\\boxed{F(x)=x^{3}-2x+5}$"
+          ],
+          "misconceptions": {
+            "b": "On a pris $4$ comme constante ; or $F(1)=1-2+c$, alors $c=5$.",
+            "c": "On a oublié la condition : cette fonction prend la valeur $-1$ en $1$.",
+            "d": "Erreur de signe : $4=-1+c$ donne $c=5$, et non $c=3$.",
+            "e": "On a dérivé $3x^{2}$ et gardé $-2$ ; il faut une primitive de $f$, et non une dérivée.",
+            "f": "Le terme $-2$ a pour primitive $-2x$ ; on l'a oublié."
+          },
+          "verify": "diff(x**3-2*x+5, x) == 3*x**2-2 and (x**3-2*x+5).subs(x,1) == 4",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de4-2-q2",
+          "capacites": [
+            "2bac.derivation.c7"
+          ],
+          "difficulty": "medium",
+          "question": "Quelle fonction est une primitive de $f:x\\mapsto\\sin(3x)\\cos x$ sur $\\mathbb{R}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto-\\dfrac{\\cos(4x)}8-\\dfrac{\\cos(2x)}4$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto\\dfrac{\\cos(4x)}8+\\dfrac{\\cos(2x)}4$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto-\\dfrac{\\cos(3x)\\sin x}3$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto-\\dfrac{\\cos(4x)}2-\\dfrac{\\cos(2x)}2$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto-\\dfrac{\\cos(4x)}4-\\dfrac{\\cos(2x)}2$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto-\\dfrac{\\cos(4x)}8+\\dfrac{\\cos(2x)}4$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Utilise $\\sin a\\cos b=\\dfrac12\\left(\\sin(a+b)+\\sin(a-b)\\right)$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On a : $f(x)=\\dfrac12\\left(\\sin(4x)+\\sin(2x)\\right)$",
+            "Une primitive de $\\sin(4x)$ est $-\\dfrac{\\cos(4x)}4$ et une primitive de $\\sin(2x)$ est $-\\dfrac{\\cos(2x)}2$.",
+            "Donc : $\\boxed{F(x)=-\\dfrac{\\cos(4x)}8-\\dfrac{\\cos(2x)}4}$"
+          ],
+          "misconceptions": {
+            "b": "Le signe est faux : une primitive de $\\sin(ax)$ est $-\\dfrac{\\cos(ax)}a$.",
+            "c": "On a multiplié une primitive de $\\sin(3x)$ par une primitive de $\\cos x$ ; il faut linéariser.",
+            "d": "On a oublié de diviser par $4$ et par $2$, les coefficients de $x$.",
+            "e": "On a oublié le facteur $\\dfrac12$ : $\\sin a\\cos b=\\dfrac12\\left(\\sin(a+b)+\\sin(a-b)\\right)$.",
+            "f": "On a utilisé $\\sin(a+b)-\\sin(a-b)$, qui donne $2\\cos a\\sin b$, et non $2\\sin a\\cos b$."
+          },
+          "verify": "simplify(expand_trig(diff(-cos(4*x)/8-cos(2*x)/4, x)-sin(3*x)*cos(x))) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de4-2-q3",
+          "capacites": [
+            "2bac.derivation.c7"
+          ],
+          "difficulty": "medium",
+          "question": "Quelle fonction est une primitive de $f:x\\mapsto\\dfrac1{x^{2}+2x+5}$ sur $\\mathbb{R}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto\\dfrac12\\mathrm{Arctan}\\left(\\dfrac{x+1}2\\right)$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto\\dfrac14\\mathrm{Arctan}\\left(\\dfrac{x+1}2\\right)$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto\\mathrm{Arctan}\\left(\\dfrac{x+1}2\\right)$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto\\mathrm{Arctan}(x+1)$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto-\\dfrac1{x^{2}+2x+5}$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto\\dfrac12\\mathrm{Arctan}(x+1)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $x^{2}+2x+5=4\\left(1+\\left(\\dfrac{x+1}2\\right)^{2}\\right)$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On a : $x^{2}+2x+5=(x+1)^{2}+4=4\\left(1+\\left(\\dfrac{x+1}2\\right)^{2}\\right)$",
+            "On pose $u(x)=\\dfrac{x+1}2$, alors $u'(x)=\\dfrac12$.",
+            "$f(x)=\\dfrac14\\times\\dfrac1{1+u(x)^{2}}=\\dfrac12\\times\\dfrac{u'(x)}{1+u(x)^{2}}$",
+            "Donc : $\\boxed{F(x)=\\dfrac12\\mathrm{Arctan}\\left(\\dfrac{x+1}2\\right)}$"
+          ],
+          "misconceptions": {
+            "b": "On a oublié $u'(x)=\\dfrac12$ : $\\dfrac14\\times\\dfrac1{1+u^{2}}=\\dfrac12\\times\\dfrac{u'}{1+u^{2}}$.",
+            "c": "Sa dérivée est $\\dfrac2{x^{2}+2x+5}$ : il manque le facteur $\\dfrac12$.",
+            "d": "Sa dérivée est $\\dfrac1{x^{2}+2x+2}$ : on a remplacé $4$ par $1$ dans $(x+1)^{2}+4$.",
+            "e": "Une primitive de $\\dfrac{u'}{u^{2}}$ est $-\\dfrac1u$ ; ici on n'a pas cette forme.",
+            "f": "Il faut diviser $x+1$ par $2$ pour avoir $1+u^{2}$ : $u(x)=\\dfrac{x+1}2$."
+          },
+          "verify": "simplify(diff(atan((x+1)/2)/2, x)-1/(x**2+2*x+5)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de4-2-q4",
+          "capacites": [
+            "2bac.derivation.c7"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f$ une fonction dérivable sur $\\mathbb{R}^{*}$ telle que : $(\\forall x\\in\\mathbb{R}^{*}) : f'(x)=1+\\dfrac1{x^{2}}$, avec $f(1)=0$ et $f(-1)=5$. Quelle est la valeur de $f(2)+f(-2)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$5$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "$10$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac72$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac32$"
+            },
+            {
+              "id": "f",
+              "text": "$6$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Travaille séparément sur $]0;+\\infty[$ et sur $]-\\infty;0[$ : il y a deux constantes.",
+          "correction": [
+            "Une primitive de $x\\mapsto1+\\dfrac1{x^{2}}$ est $x\\mapsto x-\\dfrac1x$ sur chacun des intervalles $]-\\infty;0[$ et $]0;+\\infty[$.",
+            "Sur $]0;+\\infty[$ : $f(x)=x-\\dfrac1x+c_1$, et $f(1)=c_1=0$. Alors $f(2)=2-\\dfrac12=\\dfrac32$.",
+            "Sur $]-\\infty;0[$ : $f(x)=x-\\dfrac1x+c_2$, et $f(-1)=-1+1+c_2=5$. Alors $c_2=5$ et $f(-2)=-2+\\dfrac12+5=\\dfrac72$.",
+            "Donc : $\\boxed{f(2)+f(-2)=5}$"
+          ],
+          "misconceptions": {
+            "b": "On a pris la même constante sur $]-\\infty;0[$ et sur $]0;+\\infty[$ ; $\\mathbb{R}^{*}$ n'est pas un intervalle, et $f(-1)=5$ impose une autre constante.",
+            "c": "On a pris la constante $5$ des deux côtés ; sur $]0;+\\infty[$, $f(1)=0$ donne une constante nulle.",
+            "d": "C'est $f(-2)$ seulement ; il faut ajouter $f(2)=\\dfrac32$.",
+            "e": "C'est $f(2)$ seulement ; il faut ajouter $f(-2)=\\dfrac72$.",
+            "f": "On a calculé $f(2)=2+\\dfrac12=\\dfrac52$ : une primitive de $\\dfrac1{x^{2}}$ est $-\\dfrac1x$, et non $\\dfrac1x$ ; $f(2)=\\dfrac32$."
+          },
+          "verify": "(x-1/x).subs(x,2)+(x-1/x+5).subs(x,-2) == 5 and (x-1/x+5).subs(x,-1) == 5",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "de4-2-m1",
+          "capacites": [
+            "2bac.derivation.c7"
+          ],
+          "title": "Méthode : transformer un produit avant de chercher une primitive",
+          "statement": "Soit $f$ la fonction définie sur $]-1;+\\infty[$ par $f(x)=x\\sqrt{x+1}$.\n1) Montrer que : $(\\forall x>-1) : f(x)=(x+1)^{\\frac32}-(x+1)^{\\frac12}$.\n2) En déduire les primitives de $f$ sur $]-1;+\\infty[$.\n3) Déterminer la primitive $F$ de $f$ telle que $F(0)=0$.",
+          "method": [
+            "Faire apparaître l'expression sous la racine : ici $x=(x+1)-1$.",
+            "Écrire les racines avec des exposants rationnels.",
+            "Utiliser : une primitive de $u'u^{r}$ est $\\dfrac{u^{r+1}}{r+1}$, avec $r\\neq-1$.",
+            "Écrire toutes les primitives avec une constante $c$, puis utiliser la condition."
+          ],
+          "correction": [
+            "1) Soit $x>-1$. On a : $x\\sqrt{x+1}=\\big((x+1)-1\\big)(x+1)^{\\frac12}=(x+1)^{\\frac32}-(x+1)^{\\frac12}$",
+            "2) On pose $u(x)=x+1>0$, avec $u'(x)=1$. Alors $f=u'u^{\\frac32}-u'u^{\\frac12}$.",
+            "Les primitives de $f$ sont $x\\mapsto\\dfrac25(x+1)^{\\frac52}-\\dfrac23(x+1)^{\\frac32}+c$, avec $c\\in\\mathbb{R}$.",
+            "C'est-à-dire : $x\\mapsto\\dfrac25(x+1)^{2}\\sqrt{x+1}-\\dfrac23(x+1)\\sqrt{x+1}+c$.",
+            "3) $F(0)=0\\iff\\dfrac25-\\dfrac23+c=0\\iff c=\\dfrac4{15}$",
+            "Donc : $\\boxed{F(x)=\\dfrac25(x+1)^{2}\\sqrt{x+1}-\\dfrac23(x+1)\\sqrt{x+1}+\\dfrac4{15}}$"
+          ],
+          "verify": "simplify(diff(Rational(2,5)*(x+1)**Rational(5,2)-Rational(2,3)*(x+1)**Rational(3,2), x)-x*sqrt(x+1)) == 0 and Rational(2,5)-Rational(2,3)+Rational(4,15) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "de4-3",
+      "number": 3,
+      "title": "Étudier une primitive sans la calculer",
+      "exercises": [
+        {
+          "id": "de4-3-q1",
+          "capacites": [
+            "2bac.derivation.c7"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f$ une fonction continue sur $\\mathbb{R}$, et $F$ et $G$ deux primitives de $f$ sur $\\mathbb{R}$. On donne $F(0)=2$, $G(0)=-1$ et $F(3)=7$. Quelle est la valeur de $G(3)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$4$"
+            },
+            {
+              "id": "b",
+              "text": "$7$"
+            },
+            {
+              "id": "c",
+              "text": "$10$"
+            },
+            {
+              "id": "d",
+              "text": "$-7$"
+            },
+            {
+              "id": "e",
+              "text": "$-\\dfrac72$"
+            },
+            {
+              "id": "f",
+              "text": "$3$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Sur un intervalle, $F-G$ est une constante. Calcule-la en $0$.",
+          "correction": [
+            "$F$ et $G$ sont deux primitives de $f$ sur l'intervalle $\\mathbb{R}$, alors $F-G$ est constante.",
+            "$F(0)-G(0)=2-(-1)=3$",
+            "Alors $F(3)-G(3)=3$.",
+            "Donc : $\\boxed{G(3)=7-3=4}$"
+          ],
+          "misconceptions": {
+            "b": "Deux primitives ne sont pas toujours égales : ici $F-G$ est constante, égale à $3$.",
+            "c": "On a ajouté $3$ au lieu de l'enlever : $G=F-3$.",
+            "d": "$G$ n'est pas l'opposée de $F$ : c'est la différence $F-G$ qui est constante.",
+            "e": "On a pris $\\dfrac GF$ constant ; c'est $F-G$ qui est constante, pas le quotient.",
+            "f": "$3$ est la constante $F-G$ ; il faut encore calculer $G(3)=F(3)-3$."
+          },
+          "verify": "7-(2-(-1)) == 4",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de4-3-q2",
+          "capacites": [
+            "2bac.derivation.c2",
+            "2bac.derivation.c3",
+            "2bac.derivation.c7"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $F$ une primitive sur $\\mathbb{R}$ de $f:x\\mapsto\\dfrac{1-x^{2}}{1+x^{4}}$. Sur quel intervalle $F$ est-elle strictement croissante ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$[-1;1]$"
+            },
+            {
+              "id": "b",
+              "text": "$]-\\infty;0]$"
+            },
+            {
+              "id": "c",
+              "text": "$[0;+\\infty[$"
+            },
+            {
+              "id": "d",
+              "text": "$[1;+\\infty[$"
+            },
+            {
+              "id": "e",
+              "text": "$\\mathbb{R}$"
+            },
+            {
+              "id": "f",
+              "text": "$]-\\infty;-1]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$F'=f$ : étudie le signe de $f$.",
+          "correction": [
+            "On a : $(\\forall x\\in\\mathbb{R}) : F'(x)=f(x)=\\dfrac{1-x^{2}}{1+x^{4}}$",
+            "Or $1+x^{4}>0$, alors $F'(x)$ a le signe de $1-x^{2}$.",
+            "$1-x^{2}\\geq0\\iff-1\\leq x\\leq1$, et $F'$ s'annule seulement en $-1$ et en $1$.",
+            "Donc : $\\boxed{F\\text{ est strictement croissante sur }[-1;1]}$"
+          ],
+          "misconceptions": {
+            "b": "On a étudié où $1-x^{2}$ est croissante ; les variations de $F$ dépendent du signe de $f$.",
+            "c": "Pour $x>1$, $f(x)<0$ : $F$ est décroissante sur $[1;+\\infty[$.",
+            "d": "C'est l'inverse : pour $x>1$, $1-x^{2}<0$, alors $F'(x)<0$.",
+            "e": "$1+x^{4}>0$, mais le numérateur $1-x^{2}$ change de signe en $-1$ et en $1$.",
+            "f": "Pour $x<-1$, $1-x^{2}<0$ : $F$ est décroissante."
+          },
+          "verify": "((1-x**2)/(1+x**4)).subs(x,Rational(1,2)) > 0 and ((1-x**2)/(1+x**4)).subs(x,2) < 0 and ((1-x**2)/(1+x**4)).subs(x,-2) < 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de4-3-q3",
+          "capacites": [
+            "2bac.derivation.c1",
+            "2bac.derivation.c7"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $F$ la primitive sur $\\mathbb{R}$ de $f:x\\mapsto\\dfrac1{\\sqrt{1+x^{4}}}$ telle que $F(0)=3$. Pour tout réel $x$, que vaut $F(x)+F(-x)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$6$"
+            },
+            {
+              "id": "b",
+              "text": "$0$"
+            },
+            {
+              "id": "c",
+              "text": "$2F(x)$"
+            },
+            {
+              "id": "d",
+              "text": "$3$"
+            },
+            {
+              "id": "e",
+              "text": "$9$"
+            },
+            {
+              "id": "f",
+              "text": "$2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Dérive la fonction $\\varphi:x\\mapsto F(x)+F(-x)$.",
+          "correction": [
+            "On pose $\\varphi(x)=F(x)+F(-x)$. $\\varphi$ est dérivable sur $\\mathbb{R}$.",
+            "Soit $x\\in\\mathbb{R}$. On a : $\\varphi'(x)=F'(x)-F'(-x)=f(x)-f(-x)=0$ $\\quad\\{f\\text{ est paire}\\}$",
+            "Alors $\\varphi$ est constante sur l'intervalle $\\mathbb{R}$, et $\\varphi(0)=2F(0)=6$.",
+            "Donc : $\\boxed{(\\forall x\\in\\mathbb{R}) : F(x)+F(-x)=6}$"
+          ],
+          "misconceptions": {
+            "b": "$F$ serait impaire si $F(0)=0$ ; ici $F(0)=3$.",
+            "c": "$f$ est paire, mais $F$ n'est pas paire : $F$ est strictement croissante.",
+            "d": "On a oublié que $F(0)$ compte deux fois : en $x=0$, $F(0)+F(0)=6$.",
+            "e": "On a calculé $F(0)^{2}$ ; en $x=0$, la somme vaut $3+3$.",
+            "f": "On a calculé $f(0)+f(0)$, avec la fonction $f$ et non avec $F$."
+          },
+          "verify": "simplify(1/sqrt(1+x**4)-(1/sqrt(1+x**4)).subs(x,-x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "de4-3-q4",
+          "capacites": [
+            "2bac.derivation.c1",
+            "2bac.derivation.c7"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $F$ une primitive sur $\\mathbb{R}$ de $f:t\\mapsto\\sqrt{4+t^{4}}$. Quelle est la valeur de $\\displaystyle\\lim_{x\\to0}\\dfrac{F(3x)-F(-x)}x$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$8$"
+            },
+            {
+              "id": "b",
+              "text": "$4$"
+            },
+            {
+              "id": "c",
+              "text": "$2$"
+            },
+            {
+              "id": "d",
+              "text": "$6$"
+            },
+            {
+              "id": "e",
+              "text": "$0$"
+            },
+            {
+              "id": "f",
+              "text": "$+\\infty$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $g(x)=F(3x)-F(-x)$ : la limite est $g'(0)$.",
+          "correction": [
+            "On pose $g(x)=F(3x)-F(-x)$. On a : $g(0)=F(0)-F(0)=0$, alors la limite demandée est $g'(0)$.",
+            "$g$ est dérivable sur $\\mathbb{R}$. Soit $x\\in\\mathbb{R}$. On a : $g'(x)=3f(3x)+f(-x)$",
+            "Alors $g'(0)=3f(0)+f(0)=4f(0)$, et $f(0)=\\sqrt4=2$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to0}\\dfrac{F(3x)-F(-x)}x=8}$"
+          ],
+          "misconceptions": {
+            "b": "On a pris $3-1=2$, puis $2f(0)=4$ ; or $F(-x)$ a pour dérivée $-f(-x)$, et on enlève ce terme : $(3+1)f(0)=8$.",
+            "c": "On a pris $f(0)$ seulement ; il faut tenir compte des facteurs $3$ et $-1$.",
+            "d": "On a oublié le terme $-F(-x)$ : sa dérivée en $0$ est $+f(0)$.",
+            "e": "Le numérateur tend vers $0$, mais le dénominateur aussi : c'est une forme indéterminée.",
+            "f": "Le quotient est un taux d'accroissement d'une fonction dérivable en $0$ : la limite est finie."
+          },
+          "verify": "4*sqrt(4+x**4).subs(x,0) == 8",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "de4-3-m1",
+          "capacites": [
+            "2bac.derivation.c2",
+            "2bac.derivation.c7",
+            "2bac.taf.c2"
+          ],
+          "title": "Méthode : étudier une primitive sans formule",
+          "statement": "Soit $F$ la primitive sur $\\mathbb{R}$ de $f:x\\mapsto\\dfrac1{\\sqrt{1+x^{2}}}$ telle que $F(0)=0$. On ne cherche pas l'expression de $F$.\n1) Montrer que $F$ est impaire.\n2) Étudier les variations de $F$ et la concavité de sa courbe.\n3) Montrer que : $(\\forall x>0) : \\dfrac x{\\sqrt{1+x^{2}}}<F(x)<x$.\n4) En déduire $\\displaystyle\\lim_{x\\to0^{+}}\\dfrac{F(x)}x$ et retrouver $F'(0)$.",
+          "method": [
+            "$F$ existe car $f$ est continue sur l'intervalle $\\mathbb{R}$ ; on connaît $F'=f$ et $F(0)$.",
+            "Parité : dériver $x\\mapsto F(x)+F(-x)$ et montrer que cette fonction est constante.",
+            "Variations : signe de $f$. Concavité : signe de $F''=f'$.",
+            "Encadrement : appliquer le TAF à $F$ sur $[0;x]$, puis encadrer $f(c)$."
+          ],
+          "correction": [
+            "1) On pose $\\varphi(x)=F(x)+F(-x)$. Alors $\\varphi'(x)=f(x)-f(-x)=0$ car $f$ est paire. $\\varphi$ est constante sur $\\mathbb{R}$ et $\\varphi(0)=0$, alors $F(-x)=-F(x)$ : $F$ est impaire.",
+            "2) $F'(x)=f(x)>0$ : $F$ est strictement croissante sur $\\mathbb{R}$.",
+            "$F''(x)=f'(x)=\\dfrac{-x}{(1+x^{2})\\sqrt{1+x^{2}}}$ : la courbe est convexe sur $]-\\infty;0]$, concave sur $[0;+\\infty[$, et le point $(0;0)$ est un point d'inflexion.",
+            "3) Soit $x>0$. Il existe $c\\in\\,]0;x[$ tel que $F(x)-F(0)=f(c)(x-0)$ $\\quad\\{\\text{TAF}\\}$",
+            "Or $f$ est strictement décroissante sur $[0;+\\infty[$ et $0<c<x$, alors $f(x)<f(c)<f(0)=1$.",
+            "On multiplie par $x>0$ : $\\dfrac x{\\sqrt{1+x^{2}}}<F(x)<x$.",
+            "4) On divise par $x>0$ : $\\dfrac1{\\sqrt{1+x^{2}}}<\\dfrac{F(x)}x<1$, et $\\dfrac1{\\sqrt{1+x^{2}}}\\to1$.",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to0^{+}}\\dfrac{F(x)}x=1}$ $\\quad\\{\\text{gendarmes}\\}$, ce qui est bien $F'(0)=f(0)=1$."
+          ],
+          "verify": "simplify(diff(asinh(x), x)-1/sqrt(1+x**2)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}
