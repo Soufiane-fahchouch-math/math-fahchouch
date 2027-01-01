@@ -157,31 +157,36 @@
                 "id": "limites-continuite-serie-generale",
                 "chapter": "limites-continuite",
                 "title": { "fr": "Limites et continuité : série générale (7 exercices)", "en": "Limits and continuity: general series (7 exercises)" },
-                "file": "sm/2bac/maths/series/limites-continuite-serie-generale.pdf"
+                "file": "sm/2bac/maths/series/limites-continuite-serie-generale.pdf",
+                "correction": "sm/2bac/maths/series/limites-continuite-serie-generale-correction.pdf"
               },
               {
                 "id": "suites-numeriques-2bac-serie-generale",
                 "chapter": "suites-numeriques",
                 "title": { "fr": "Suites numériques : série générale (8 exercices)", "en": "Sequences: general series (8 exercises)" },
-                "file": "sm/2bac/maths/series/suites-numeriques-serie-generale.pdf"
+                "file": "sm/2bac/maths/series/suites-numeriques-serie-generale.pdf",
+                "correction": "sm/2bac/maths/series/suites-numeriques-serie-generale-correction.pdf"
               },
               {
                 "id": "derivation-primitives-serie-generale",
                 "chapter": "derivation-primitives",
                 "title": { "fr": "Dérivation, étude des fonctions et primitives : série générale (8 exercices)", "en": "Differentiation, study of functions and antiderivatives: general series (8 exercises)" },
-                "file": "sm/2bac/maths/series/derivation-primitives-serie-generale.pdf"
+                "file": "sm/2bac/maths/series/derivation-primitives-serie-generale.pdf",
+                "correction": "sm/2bac/maths/series/derivation-primitives-serie-generale-correction.pdf"
               },
               {
                 "id": "fonctions-logarithmes-serie-generale",
                 "chapter": "fonctions-logarithmes",
                 "title": { "fr": "Fonctions logarithmes : série générale (7 exercices)", "en": "Logarithm functions: general series (7 exercises)" },
-                "file": "sm/2bac/maths/series/fonctions-logarithmes-serie-generale.pdf"
+                "file": "sm/2bac/maths/series/fonctions-logarithmes-serie-generale.pdf",
+                "correction": "sm/2bac/maths/series/fonctions-logarithmes-serie-generale-correction.pdf"
               },
               {
                 "id": "fonctions-exponentielles-serie-generale",
                 "chapter": "fonctions-exponentielles",
                 "title": { "fr": "Fonctions exponentielles : série générale (7 exercices)", "en": "Exponential functions: general series (7 exercises)" },
-                "file": "sm/2bac/maths/series/fonctions-exponentielles-serie-generale.pdf"
+                "file": "sm/2bac/maths/series/fonctions-exponentielles-serie-generale.pdf",
+                "correction": "sm/2bac/maths/series/fonctions-exponentielles-serie-generale-correction.pdf"
               }
             ]
           },

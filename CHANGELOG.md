@@ -2,6 +2,10 @@
 
 Toutes les modifications notables du projet. Format : date — résumé.
 
+## 2027-01-01
+
+- **Corrections des 5 séries générales de la 2ème Bac SM en ligne** (Limites et continuité, Suites numériques, Dérivation et primitives, Fonctions logarithmes, Fonctions exponentielles), sur demande du professeur : bouton « Correction » à côté de chaque énoncé. Énoncés inchangés. Service worker `mcf-v45`.
+
 ## 2026-12-31
 
 - **Chapitre 5 de la 2ème Bac SM en ligne : Fonctions exponentielles**, sur accord du professeur : 4 Parties, 12 sous-parties, 48 QCM et 8 exercices de méthode, nouveaux, capacités `2bac.exp.c1` à `c4`. Sa série générale est en ligne aussi (7 exercices, énoncés seulement). Service worker `mcf-v44`.
