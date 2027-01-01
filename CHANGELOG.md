@@ -4,6 +4,7 @@ Toutes les modifications notables du projet. Format : date — résumé.
 
 ## 2027-01-01
 
+- **Séries générales de la 2ème Bac SM (5 énoncés et 5 corrections) remplacées**, sur demande du professeur : dans les tableaux de variations, la ligne des variations porte `f` seulement (la ligne de la dérivée garde `f'(x)`), et l'adresse e-mail imprimée est celle du site. Énoncés et réponses inchangés. Service worker `mcf-v46`.
 - **Corrections des 5 séries générales de la 2ème Bac SM en ligne** (Limites et continuité, Suites numériques, Dérivation et primitives, Fonctions logarithmes, Fonctions exponentielles), sur demande du professeur : bouton « Correction » à côté de chaque énoncé. Énoncés inchangés. Service worker `mcf-v45`.
 
 ## 2026-12-31
