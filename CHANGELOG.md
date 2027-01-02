@@ -2,6 +2,10 @@
 
 Toutes les modifications notables du projet. Format : date — résumé.
 
+## 2027-01-02
+
+- **Séries générales de la 1ère Bac SM (17 énoncés et 4 corrections) : nouvelle adresse e-mail imprimée**, celle du site, sur demande du professeur. Rien d'autre ne change dans ces PDF. Service worker `mcf-v47`.
+
 ## 2027-01-01
 
 - **Séries générales de la 2ème Bac SM (5 énoncés et 5 corrections) remplacées**, sur demande du professeur : dans les tableaux de variations, la ligne des variations porte `f` seulement (la ligne de la dérivée garde `f'(x)`), et l'adresse e-mail imprimée est celle du site. Énoncés et réponses inchangés. Service worker `mcf-v46`.
