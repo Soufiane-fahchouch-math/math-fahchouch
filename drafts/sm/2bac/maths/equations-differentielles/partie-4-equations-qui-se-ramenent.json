@@ -1,0 +1,756 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-4-equations-qui-se-ramenent",
+  "filiere": "sm",
+  "niveau": "2bac",
+  "matiere": "maths",
+  "chapter": "equations-differentielles",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 4,
+  "title": "Équations qui se ramènent aux précédentes",
+  "summary": "Après cette Partie, tu sais traiter une équation avec second membre, faire un changement de fonction et déterminer des fonctions à partir d'une relation.",
+  "capacites": [
+    "2bac.equadiff.c1",
+    "2bac.equadiff.c2",
+    "2bac.equadiff.c3"
+  ],
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-31"
+  },
+  "paragraphs": [
+    {
+      "id": "lq4-1",
+      "number": 1,
+      "title": "Équations avec second membre",
+      "exercises": [
+        {
+          "id": "lq4-1-q1",
+          "capacites": [
+            "2bac.equadiff.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Pour quels réels $a$ et $b$ la fonction $u:x\\mapsto ax+b$ est-elle solution de l'équation $y'+2y=4x$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$a=2$ et $b=-1$"
+            },
+            {
+              "id": "b",
+              "text": "$a=2$ et $b=0$"
+            },
+            {
+              "id": "c",
+              "text": "$a=2$ et $b=1$"
+            },
+            {
+              "id": "d",
+              "text": "$a=4$ et $b=-2$"
+            },
+            {
+              "id": "e",
+              "text": "$a=-2$ et $b=1$"
+            },
+            {
+              "id": "f",
+              "text": "$a=2$ et $b=-2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $u'(x)+2u(x)$, puis identifie les coefficients.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On a : $u'(x)+2u(x)=a+2(ax+b)=2ax+(a+2b)$",
+            "$u$ est solution si et seulement si : $2a=4$ et $a+2b=0$",
+            "Donc : $\\boxed{a=2\\text{ et }b=-1}$"
+          ],
+          "misconceptions": {
+            "b": "Pour $u(x)=2x$, on a $u'(x)+2u(x)=4x+2$ : on a oublié $u'$.",
+            "c": "Erreur de signe : $a+2b=0$ donne $b=-1$.",
+            "d": "On a oublié le coefficient $2$ de $y$ : $2a=4$, alors $a=2$.",
+            "e": "Les deux signes sont faux : cette fonction vérifie $u'+2u=-4x$.",
+            "f": "On a écrit $a+b=0$ ; or c'est $a+2b=0$."
+          },
+          "verify": "simplify(diff(2*x-1,x)+2*(2*x-1)-4*x) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lq4-1-q2",
+          "capacites": [
+            "2bac.equadiff.c3"
+          ],
+          "difficulty": "medium",
+          "question": "La fonction $u:x\\mapsto-\\dfrac12e^{x}$ est solution de l'équation $(E) : y'-3y=e^{x}$. Quelles sont toutes les solutions de $(E)$ ? ($\\lambda$ est un réel quelconque.)",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto\\lambda e^{3x}-\\dfrac12e^{x}$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto\\lambda e^{3x}+\\dfrac12e^{x}$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto\\lambda\\left(e^{3x}-\\dfrac12e^{x}\\right)$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto\\lambda e^{-3x}-\\dfrac12e^{x}$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto\\lambda e^{3x}+e^{x}$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto-\\dfrac12e^{x}+\\lambda$"
+            }
+          ],
+          "answer": "a",
+          "hint": "$f$ est solution de $(E)$ si et seulement si $f-u$ est solution de $y'-3y=0$.",
+          "correction": [
+            "On a : $f'-3f=e^{x}\\iff f'-3f=u'-3u\\iff(f-u)'=3(f-u)$",
+            "Alors : $f-u$ est de la forme $x\\mapsto\\lambda e^{3x}$",
+            "Donc : $\\boxed{\\text{les solutions sont }x\\mapsto\\lambda e^{3x}-\\dfrac12e^{x}}$"
+          ],
+          "misconceptions": {
+            "b": "On a retranché $u$ ; or $f-u=\\lambda e^{3x}$ donne $f=\\lambda e^{3x}+u$ : il faut ajouter $u$.",
+            "c": "$\\lambda$ multiplie seulement la solution de l'équation sans second membre, et non $u$.",
+            "d": "L'équation sans second membre est $y'=3y$ : l'exposant est $3x$.",
+            "e": "On a ajouté le second membre $e^{x}$ ; il faut ajouter la solution particulière $u$.",
+            "f": "Une constante non nulle n'est pas solution de $y'-3y=0$ : il faut ajouter $\\lambda e^{3x}$."
+          },
+          "verify": "simplify(diff(n*exp(3*x)-exp(x)/2,x)-3*(n*exp(3*x)-exp(x)/2)-exp(x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lq4-1-q3",
+          "capacites": [
+            "2bac.equadiff.c3"
+          ],
+          "difficulty": "medium",
+          "question": "La fonction $u:x\\mapsto2x$ est solution de l'équation $(E) : y''+4y=8x$. Quelle est la solution $f$ de $(E)$ telle que $f(0)=1$ et $f'(0)=0$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto\\cos(2x)-\\sin(2x)+2x$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto\\cos(2x)+2x$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto\\cos(2x)+\\sin(2x)+2x$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto\\cos(2x)$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto\\cos(2x)-2\\sin(2x)+2x$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto\\cos(2x)-\\sin(2x)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris d'abord toutes les solutions de $(E)$ ; les conditions s'utilisent à la fin.",
+          "correction": [
+            "Les solutions de $y''+4y=0$ sont $x\\mapsto\\alpha\\cos(2x)+\\beta\\sin(2x)$, alors : $f(x)=\\alpha\\cos(2x)+\\beta\\sin(2x)+2x$",
+            "$f(0)=1\\iff\\alpha=1$",
+            "$f'(x)=-2\\alpha\\sin(2x)+2\\beta\\cos(2x)+2$, alors $f'(0)=0\\iff2\\beta+2=0\\iff\\beta=-1$",
+            "Par conséquent : $\\boxed{(\\forall x\\in\\mathbb{R}) : f(x)=\\cos(2x)-\\sin(2x)+2x}$"
+          ],
+          "misconceptions": {
+            "b": "On a utilisé $f'(0)=0$ avant d'ajouter $2x$ ; ici $f'(0)=2$.",
+            "c": "Erreur de signe : $2\\beta+2=0$ donne $\\beta=-1$.",
+            "d": "C'est une solution de $y''+4y=0$ : on a oublié $u$.",
+            "e": "On a oublié le facteur $2$ : la dérivée de $\\beta\\sin(2x)$ en $0$ est $2\\beta$.",
+            "f": "On a trouvé les bons coefficients, mais on a oublié d'ajouter $2x$."
+          },
+          "verify": "simplify(diff(cos(2*x)-sin(2*x)+2*x,x,2)+4*(cos(2*x)-sin(2*x)+2*x)-8*x) == 0 and diff(cos(2*x)-sin(2*x)+2*x,x).subs(x,0) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lq4-1-q4",
+          "capacites": [
+            "2bac.equadiff.c1",
+            "2bac.equadiff.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f$ la solution de l'équation $y'+y=2e^{-x}$ telle que $f(0)=1$. (On pose $z(x)=e^{x}y(x)$.) Quel est le maximum de $f$ sur $\\mathbb{R}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac2{\\sqrt e}$"
+            },
+            {
+              "id": "b",
+              "text": "$1$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac3e$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac2e$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac1{\\sqrt e}$"
+            },
+            {
+              "id": "f",
+              "text": "$2\\sqrt e$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Montre que $z'(x)=2$, déduis-en $f(x)$, puis étudie le signe de $f'(x)$.",
+          "correction": [
+            "On pose : $z(x)=e^{x}f(x)$. On a : $z'(x)=e^{x}\\big(f(x)+f'(x)\\big)=2$, alors $z(x)=2x+c$, avec $c=z(0)=1$",
+            "Alors : $f(x)=(2x+1)e^{-x}$ et $f'(x)=(1-2x)e^{-x}$, du signe de $1-2x$",
+            "$f$ est croissante sur $\\left]-\\infty;\\dfrac12\\right]$ et décroissante sur $\\left[\\dfrac12;+\\infty\\right[$",
+            "Donc : $\\boxed{\\text{le maximum est }f\\left(\\dfrac12\\right)=2e^{-\\frac12}=\\dfrac2{\\sqrt e}}$"
+          ],
+          "misconceptions": {
+            "b": "C'est la valeur $f(0)$ ; or $f'(0)=2-f(0)=1\\neq0$, alors ce n'est pas le maximum.",
+            "c": "C'est la valeur $f(1)$ ; or $f'(x)=(1-2x)e^{-x}$ s'annule en $\\dfrac12$.",
+            "d": "On a étudié $x\\mapsto2xe^{-x}$, qui vérifie $f(0)=0$, et non $f(0)=1$.",
+            "e": "On a calculé $e^{-\\frac12}$ sans multiplier par $2x+1=2$.",
+            "f": "Erreur de signe dans l'exposant : $e^{-\\frac12}=\\dfrac1{\\sqrt e}$."
+          },
+          "verify": "simplify(diff((2*x+1)*exp(-x),x)+(2*x+1)*exp(-x)-2*exp(-x)) == 0 and simplify(diff((2*x+1)*exp(-x),x)-(1-2*x)*exp(-x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "lq4-1-m1",
+          "capacites": [
+            "2bac.equadiff.c2",
+            "2bac.equadiff.c3"
+          ],
+          "title": "Méthode : second membre et conditions initiales",
+          "statement": "On considère l'équation $(E) : y''-y'-2y=4x$.\n1) Déterminer les réels $a$ et $b$ pour que $u:x\\mapsto ax+b$ soit solution de $(E)$.\n2) Montrer que $f$ est solution de $(E)$ si et seulement si $f-u$ est solution de $(E_0) : y''-y'-2y=0$, puis résoudre $(E)$.\n3) Déterminer la solution $f$ de $(E)$ telle que $f(0)=3$ et $f'(0)=-1$.",
+          "method": [
+            "Remplacer $u$, $u'$ et $u''$ dans $(E)$, puis identifier.",
+            "Écrire $4x=u''-u'-2u$, puis tout passer dans le premier membre.",
+            "Résoudre $(E_0)$ avec l'équation caractéristique, puis ajouter $u$.",
+            "Utiliser les deux conditions à la fin, sur les solutions de $(E)$."
+          ],
+          "correction": [
+            "1) On a : $u''(x)-u'(x)-2u(x)=-2ax-a-2b$. Alors $u$ est solution si et seulement si $-2a=4$ et $-a-2b=0$, c'est-à-dire $\\boxed{a=-2\\text{ et }b=1}$",
+            "2) On a : $f''-f'-2f=4x\\iff f''-f'-2f=u''-u'-2u\\iff(f-u)''-(f-u)'-2(f-u)=0$",
+            "L'équation caractéristique est : $r^{2}-r-2=0$. Ses solutions sont $2$ et $-1$.",
+            "Donc : $\\boxed{\\text{les solutions de }(E)\\text{ sont }x\\mapsto\\alpha e^{2x}+\\beta e^{-x}-2x+1}$",
+            "3) $f(0)=3\\iff\\alpha+\\beta=2$, et $f'(0)=-1\\iff2\\alpha-\\beta=1$. Alors $\\alpha=\\beta=1$",
+            "Par conséquent : $\\boxed{(\\forall x\\in\\mathbb{R}) : f(x)=e^{2x}+e^{-x}-2x+1}$"
+          ],
+          "verify": "simplify(diff(exp(2*x)+exp(-x)-2*x+1,x,2)-diff(exp(2*x)+exp(-x)-2*x+1,x)-2*(exp(2*x)+exp(-x)-2*x+1)-4*x) == 0 and diff(exp(2*x)+exp(-x)-2*x+1,x).subs(x,0) == -1",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lq4-2",
+      "number": 2,
+      "title": "Changement de fonction",
+      "exercises": [
+        {
+          "id": "lq4-2-q1",
+          "capacites": [
+            "2bac.equadiff.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f$ une fonction dérivable et strictement positive sur $\\mathbb{R}$, telle que $f'=-3f+f^{2}$. On pose $z=\\dfrac1f$. De quelle équation $z$ est-elle solution ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$y'=3y-1$"
+            },
+            {
+              "id": "b",
+              "text": "$y'=-3y+1$"
+            },
+            {
+              "id": "c",
+              "text": "$y'=3y+1$"
+            },
+            {
+              "id": "d",
+              "text": "$y'=-3y-1$"
+            },
+            {
+              "id": "e",
+              "text": "$y'=-3y+y^{2}$"
+            },
+            {
+              "id": "f",
+              "text": "$y'=y-3$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $z'=-\\dfrac{f'}{f^{2}}$, puis remplace $f'$.",
+          "correction": [
+            "$z$ est dérivable sur $\\mathbb{R}$, et on a : $z'=-\\dfrac{f'}{f^{2}}=-\\dfrac{-3f+f^{2}}{f^{2}}$",
+            "Alors : $z'=\\dfrac3f-1=3z-1$",
+            "Donc : $\\boxed{z\\text{ est solution de }y'=3y-1}$"
+          ],
+          "misconceptions": {
+            "b": "On a oublié le signe « $-$ » de $z'=-\\dfrac{f'}{f^{2}}$.",
+            "c": "Erreur de signe pour la constante : $-\\dfrac{f^{2}}{f^{2}}=-1$.",
+            "d": "Erreur de signe : $-\\dfrac{-3f}{f^{2}}=\\dfrac3f=3z$.",
+            "e": "C'est l'équation de $f$ ; il faut calculer $z'$.",
+            "f": "On a échangé les deux coefficients : $\\dfrac{f}{f^{2}}=z$ et $\\dfrac{f^{2}}{f^{2}}=1$."
+          },
+          "verify": "simplify(-(-3*x+x**2)/x**2-(3/x-1)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lq4-2-q2",
+          "capacites": [
+            "2bac.equadiff.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Pour résoudre sur $]0;+\\infty[$ l'équation $xy'+(1-2x)y=4$, on pose $z(x)=xy(x)$. Quelles sont les solutions de cette équation ? ($\\lambda$ est un réel quelconque.)",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto\\dfrac{\\lambda e^{2x}-2}x$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto\\lambda e^{2x}-2$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto\\dfrac{\\lambda e^{2x}}x-2$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto\\dfrac{\\lambda e^{2x}+2}x$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto\\dfrac{\\lambda e^{-2x}-2}x$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto x\\left(\\lambda e^{2x}-2\\right)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $z'=y+xy'$ et reconnais ce terme dans l'équation.",
+          "correction": [
+            "Soit $x>0$. On a : $z'(x)=y(x)+xy'(x)$",
+            "L'équation s'écrit : $\\big(xy'+y\\big)-2xy=4$, c'est-à-dire $z'=2z+4$",
+            "Alors : $z(x)=\\lambda e^{2x}-2$, et $y(x)=\\dfrac{z(x)}x$",
+            "Donc : $\\boxed{\\text{les solutions sont }x\\mapsto\\dfrac{\\lambda e^{2x}-2}x}$"
+          ],
+          "misconceptions": {
+            "b": "C'est $z(x)$ ; il reste à diviser par $x$.",
+            "c": "Il faut diviser toute l'expression de $z(x)$ par $x$, même $-2$.",
+            "d": "Erreur de signe : $z'=2z+4$, et la solution constante est $-2$.",
+            "e": "Erreur de signe : $z'-2z=4$ donne $z'=2z+4$, et l'exposant est $2x$.",
+            "f": "$z=xy$ donne $y=\\dfrac zx$, et non $y=xz$."
+          },
+          "verify": "simplify(x*diff((n*exp(2*x)-2)/x,x)+(1-2*x)*(n*exp(2*x)-2)/x-4) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lq4-2-q3",
+          "capacites": [
+            "2bac.equadiff.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $y$ une solution de l'équation $y''-6y'+8y=0$. On pose $z=y'-2y$. De quelle équation $z$ est-elle solution ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$z'=4z$"
+            },
+            {
+              "id": "b",
+              "text": "$z'=2z$"
+            },
+            {
+              "id": "c",
+              "text": "$z'=6z$"
+            },
+            {
+              "id": "d",
+              "text": "$z'=-4z$"
+            },
+            {
+              "id": "e",
+              "text": "$z'=8z$"
+            },
+            {
+              "id": "f",
+              "text": "$z'=-2z$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $z'=y''-2y'$ et remplace $y''$ par $6y'-8y$.",
+          "correction": [
+            "$y$ est deux fois dérivable, alors $z$ est dérivable, et on a : $z'=y''-2y'$",
+            "Or : $y''=6y'-8y$, alors $z'=4y'-8y=4(y'-2y)$",
+            "Donc : $\\boxed{z'=4z}$"
+          ],
+          "misconceptions": {
+            "b": "C'est l'équation de $y'-4y$ ; ici on a retranché $2y$.",
+            "c": "On a gardé $y''=6y'$ et oublié $-8y$ et $-2y'$.",
+            "d": "Erreur de signe : $z'=4y'-8y=4(y'-2y)$.",
+            "e": "$8$ est le coefficient de $y$ ; il faut mettre $4$ en facteur dans $4y'-8y$.",
+            "f": "$-2$ est le coefficient dans la définition de $z$ ; ce n'est pas celui de l'équation."
+          },
+          "verify": "expand((6*x-8*y)-2*x-4*(x-2*y)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lq4-2-q4",
+          "capacites": [
+            "2bac.equadiff.c1",
+            "2bac.equadiff.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f$ une fonction dérivable et strictement positive sur $\\mathbb{R}$, telle que $f'(x)=f(x)\\ln\\big(f(x)\\big)$ pour tout réel $x$, et $f(0)=e^{2}$. Combien vaut $f(\\ln3)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$e^{6}$"
+            },
+            {
+              "id": "b",
+              "text": "$6$"
+            },
+            {
+              "id": "c",
+              "text": "$3e^{2}$"
+            },
+            {
+              "id": "d",
+              "text": "$e^{5}$"
+            },
+            {
+              "id": "e",
+              "text": "$e^{9}$"
+            },
+            {
+              "id": "f",
+              "text": "$2e^{3}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pose $z(x)=\\ln\\big(f(x)\\big)$ et calcule $z'$.",
+          "correction": [
+            "On pose : $z=\\ln\\circ f$. $z$ est dérivable sur $\\mathbb{R}$, et on a : $z'=\\dfrac{f'}f=\\ln f=z$",
+            "Alors il existe $\\lambda\\in\\mathbb{R}$ tel que $z(x)=\\lambda e^{x}$. Et : $z(0)=\\ln\\left(e^{2}\\right)=2$, alors $\\lambda=2$",
+            "On en déduit : $f(x)=e^{2e^{x}}$, et $f(\\ln3)=e^{2\\times3}$",
+            "Donc : $\\boxed{f(\\ln3)=e^{6}}$"
+          ],
+          "misconceptions": {
+            "b": "C'est la valeur de $\\ln\\big(f(\\ln3)\\big)$ ; il reste à prendre l'exponentielle.",
+            "c": "On a résolu $f'=f$ ; ici c'est $\\ln\\circ f$ qui est solution de $y'=y$.",
+            "d": "On a ajouté $\\ln f(0)=2$ et $3$ ; or $z(x)=2e^{x}$ : on multiplie $2$ par $3$.",
+            "e": "On a calculé $3^{2}$ ; or $z(x)=2e^{x}$, et non $\\left(e^{x}\\right)^{2}$.",
+            "f": "On a mis le facteur $2$ devant l'exponentielle ; il est dans l'exposant : $f(x)=e^{2e^{x}}$."
+          },
+          "verify": "simplify(diff(exp(2*exp(x)),x)-exp(2*exp(x))*2*exp(x)) == 0 and simplify(exp(2*exp(log(3)))) == exp(6)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "lq4-2-m1",
+          "capacites": [
+            "2bac.equadiff.c3"
+          ],
+          "title": "Méthode : changement de fonction donné",
+          "statement": "On considère sur $]0;+\\infty[$ l'équation $(E) : xy'-2y=x^{3}$. Soit $y$ une fonction dérivable sur $]0;+\\infty[$. On pose, pour tout $x>0$ : $z(x)=\\dfrac{y(x)}{x^{2}}$.\n1) Montrer que $y$ est solution de $(E)$ si et seulement si : $(\\forall x>0) : z'(x)=1$\n2) En déduire toutes les solutions de $(E)$, puis la solution $f$ telle que $f(1)=3$.",
+          "method": [
+            "Écrire $y(x)=x^{2}z(x)$ et calculer $y'(x)$ : c'est plus simple que de dériver le quotient.",
+            "Remplacer dans $(E)$ et simplifier par $x^{3}\\neq0$.",
+            "Trouver $z$, revenir à $y$, puis utiliser la condition."
+          ],
+          "correction": [
+            "1) Soit $x>0$. On a : $y(x)=x^{2}z(x)$, alors $y'(x)=2xz(x)+x^{2}z'(x)$",
+            "Alors : $xy'(x)-2y(x)=2x^{2}z(x)+x^{3}z'(x)-2x^{2}z(x)=x^{3}z'(x)$",
+            "Et : $x^{3}z'(x)=x^{3}\\iff z'(x)=1$ $\\quad\\{x\\neq0\\}$. Donc : $\\boxed{y\\text{ est solution de }(E)\\iff(\\forall x>0) : z'(x)=1}$",
+            "2) $z'=1$ sur l'intervalle $]0;+\\infty[$ si et seulement s'il existe $c\\in\\mathbb{R}$ tel que $z(x)=x+c$ pour tout $x>0$",
+            "Donc : $\\boxed{\\text{les solutions de }(E)\\text{ sont }x\\mapsto x^{3}+cx^{2},\\ c\\in\\mathbb{R}}$",
+            "Et : $f(1)=3\\iff1+c=3\\iff c=2$. Par conséquent : $\\boxed{(\\forall x>0) : f(x)=x^{3}+2x^{2}}$"
+          ],
+          "verify": "expand(x*diff(x**3+n*x**2,x)-2*(x**3+n*x**2)) == x**3",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lq4-3",
+      "number": 3,
+      "title": "Déterminer une fonction à partir d'une relation",
+      "exercises": [
+        {
+          "id": "lq4-3-q1",
+          "capacites": [
+            "2bac.equadiff.c1",
+            "2bac.equadiff.c3"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f$ une fonction dérivable sur $\\mathbb{R}$ telle que $f(0)=1$, $f'(0)=3$ et $f(x+y)=f(x)f(y)$ pour tous réels $x$ et $y$. Quelle est cette fonction ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto e^{3x}$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto3e^{x}$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto e^{x}$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto3x+1$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto e^{\\frac x3}$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto e^{3x}+3x$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Fixe $x$ et dérive par rapport à $y$, puis prends $y=0$.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On dérive par rapport à $y$ : $f'(x+y)=f(x)f'(y)$",
+            "Pour $y=0$ : $f'(x)=3f(x)$, alors $f$ est solution de $y'=3y$ avec $f(0)=1$",
+            "Donc : $\\boxed{(\\forall x\\in\\mathbb{R}) : f(x)=e^{3x}}$ $\\quad\\{e^{3(x+y)}=e^{3x}e^{3y}\\}$"
+          ],
+          "misconceptions": {
+            "b": "Ici $f(0)=3$, et non $1$ ; le $3$ doit être dans l'exposant.",
+            "c": "Ici $f'(0)=1$, et non $3$.",
+            "d": "On a bien $f(0)=1$ et $f'(0)=3$, mais $f(x+y)\\neq f(x)f(y)$ : essaie $x=y=1$.",
+            "e": "Ici $f'(0)=\\dfrac13$, et non $3$.",
+            "f": "Ici $f'(0)=6$, et cette fonction ne vérifie pas $f(x+y)=f(x)f(y)$."
+          },
+          "verify": "simplify(exp(3*(x+y))-exp(3*x)*exp(3*y)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lq4-3-q2",
+          "capacites": [
+            "2bac.equadiff.c1",
+            "2bac.equadiff.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f$ une fonction continue sur $\\mathbb{R}$, et $F$ la primitive de $f$ telle que $F(0)=1$. On suppose que : $(\\forall x\\in\\mathbb{R}) : f(x)=2F(x)+4$. Quelle est l'expression de $f(x)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$6e^{2x}$"
+            },
+            {
+              "id": "b",
+              "text": "$3e^{2x}-2$"
+            },
+            {
+              "id": "c",
+              "text": "$3e^{2x}$"
+            },
+            {
+              "id": "d",
+              "text": "$6e^{2x}-2$"
+            },
+            {
+              "id": "e",
+              "text": "$2e^{2x}$"
+            },
+            {
+              "id": "f",
+              "text": "$4e^{2x}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Remplace $f$ par $F'$ : tu obtiens une équation différentielle pour $F$.",
+          "correction": [
+            "$F$ est une primitive de $f$, alors $F'=2F+4$",
+            "Alors : $F(x)=\\lambda e^{2x}-2$. Et : $F(0)=1\\iff\\lambda=3$",
+            "On en déduit : $f(x)=F'(x)$",
+            "Donc : $\\boxed{(\\forall x\\in\\mathbb{R}) : f(x)=6e^{2x}}$"
+          ],
+          "misconceptions": {
+            "b": "C'est $F(x)$ ; la fonction demandée est $f=F'$.",
+            "c": "On a oublié le facteur $2$ : la dérivée de $3e^{2x}-2$ est $6e^{2x}$.",
+            "d": "La constante $-2$ de $F$ disparaît quand on dérive.",
+            "e": "On a pris $\\lambda=F(0)=1$ ; or $F(0)=\\lambda-2$, alors $\\lambda=3$.",
+            "f": "On a pris $f(0)=4$ ; or $f(0)=2F(0)+4=6$."
+          },
+          "verify": "simplify(diff(3*exp(2*x)-2,x)-2*(3*exp(2*x)-2)-4) == 0 and diff(3*exp(2*x)-2,x) == 6*exp(2*x)",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lq4-3-q3",
+          "capacites": [
+            "2bac.equadiff.c2",
+            "2bac.equadiff.c3"
+          ],
+          "difficulty": "medium",
+          "question": "Quelle est la fonction $f$ deux fois dérivable sur $\\mathbb{R}$ telle que $f''=f'$, $f(0)=0$ et $f'(0)=2$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto2e^{x}-2$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto2e^{x}$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto e^{2x}-1$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto2xe^{x}$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto2x$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto e^{x}-1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "L'équation $y''-y'=0$ a pour équation caractéristique $r^{2}-r=0$.",
+          "correction": [
+            "L'équation caractéristique de $y''-y'=0$ est : $r^{2}-r=0$. Ses solutions sont $0$ et $1$",
+            "Alors : $f(x)=\\alpha+\\beta e^{x}$ et $f'(x)=\\beta e^{x}$",
+            "$f'(0)=2\\iff\\beta=2$, et $f(0)=0\\iff\\alpha=-2$",
+            "Par conséquent : $\\boxed{(\\forall x\\in\\mathbb{R}) : f(x)=2e^{x}-2}$"
+          ],
+          "misconceptions": {
+            "b": "C'est $f'(x)$ ; de plus, cette fonction ne vérifie pas $f(0)=0$.",
+            "c": "On a bien $f(0)=0$ et $f'(0)=2$, mais $f''=2f'$, et non $f'$.",
+            "d": "On a bien $f(0)=0$ et $f'(0)=2$, mais $f''(0)=4\\neq f'(0)$.",
+            "e": "Ici $f''=0$ et $f'=2$ : l'équation n'est pas vérifiée.",
+            "f": "Ici $f'(0)=1$, et non $2$."
+          },
+          "verify": "simplify(diff(2*exp(x)-2,x,2)-diff(2*exp(x)-2,x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        },
+        {
+          "id": "lq4-3-q4",
+          "capacites": [
+            "2bac.equadiff.c2",
+            "2bac.equadiff.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Soient $f$ et $g$ deux fonctions dérivables sur $\\mathbb{R}$ telles que $f'=g$, $g'=4f$, $f(0)=1$ et $g(0)=0$. Combien vaut $g(\\ln2)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{15}4$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{17}8$"
+            },
+            {
+              "id": "c",
+              "text": "$\\dfrac{15}8$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac{17}4$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac32$"
+            },
+            {
+              "id": "f",
+              "text": "$4$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Dérive $f'=g$ pour obtenir une équation qui contient seulement $f$.",
+          "correction": [
+            "$f'=g$ et $g$ est dérivable, alors $f$ est deux fois dérivable et $f''=g'=4f$",
+            "Alors : $f(x)=\\alpha e^{2x}+\\beta e^{-2x}$, avec $f(0)=\\alpha+\\beta=1$ et $f'(0)=2\\alpha-2\\beta=g(0)=0$. Alors $\\alpha=\\beta=\\dfrac12$",
+            "On en déduit : $g(x)=f'(x)=e^{2x}-e^{-2x}$",
+            "Or : $e^{2\\ln2}=4$ et $e^{-2\\ln2}=\\dfrac14$",
+            "Donc : $\\boxed{g(\\ln2)=4-\\dfrac14=\\dfrac{15}4}$"
+          ],
+          "misconceptions": {
+            "b": "C'est la valeur de $f(\\ln2)$ ; il faut dériver $f$ pour avoir $g$.",
+            "c": "On a oublié le facteur $2$ en dérivant $e^{2x}$ et $e^{-2x}$.",
+            "d": "Erreur de signe : la dérivée de $e^{-2x}$ est $-2e^{-2x}$.",
+            "e": "On a pris $e^{x}-e^{-x}$ ; or $r^{2}=4$ donne les exposants $2x$ et $-2x$.",
+            "f": "On a oublié le terme $-e^{-2x}$, qui vaut $-\\dfrac14$ en $\\ln2$."
+          },
+          "verify": "simplify(exp(2*log(2))-exp(-2*log(2))) == Rational(15,4) and simplify(diff(exp(2*x)-exp(-2*x),x)-2*(exp(2*x)+exp(-2*x))) == 0",
+          "origin": "new",
+          "review": {
+            "status": "draft"
+          }
+        }
+      ]
+    }
+  ]
+}

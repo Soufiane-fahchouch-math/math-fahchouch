@@ -1,0 +1,743 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-2-condition-initiale-et-phenomenes",
+  "filiere": "sm",
+  "niveau": "2bac",
+  "matiere": "maths",
+  "chapter": "equations-differentielles",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 2,
+  "title": "Condition initiale, variations et phénomènes réels",
+  "summary": "Après cette Partie, tu sais déterminer la solution de $y'=ay+b$ qui vérifie une condition, étudier ses variations et sa limite, et modéliser un phénomène réel.",
+  "capacites": [
+    "2bac.equadiff.c1",
+    "2bac.equadiff.c3"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-31"
+  },
+  "paragraphs": [
+    {
+      "id": "lq2-1",
+      "number": 1,
+      "title": "Condition initiale",
+      "exercises": [
+        {
+          "id": "lq2-1-q1",
+          "capacites": [
+            "2bac.equadiff.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Quelle est la solution $f$ de l'équation $y'=3y$ telle que $f(2)=5$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto5e^{3x-6}$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto5e^{3x}$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto5e^{3x+6}$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto5e^{3x-2}$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto2e^{3x-15}$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto5e^{3x}-6$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Utilise la formule $f(x)=y_0e^{a(x-x_0)}$.",
+          "correction": [
+            "Il existe $\\lambda\\in\\mathbb{R}$ tel que : $(\\forall x\\in\\mathbb{R}) : f(x)=\\lambda e^{3x}$",
+            "On a : $f(2)=5\\iff\\lambda e^{6}=5\\iff\\lambda=5e^{-6}$",
+            "Par conséquent : $\\boxed{(\\forall x\\in\\mathbb{R}) : f(x)=5e^{3x-6}}$"
+          ],
+          "misconceptions": {
+            "b": "Cette fonction vérifie $f(0)=5$, et non $f(2)=5$.",
+            "c": "Erreur de signe : il faut $e^{3(x-2)}$, qui vaut $1$ pour $x=2$.",
+            "d": "On a oublié de multiplier par $3$ : $3(x-2)=3x-6$.",
+            "e": "On a échangé $2$ et $5$ : cette fonction vérifie $f(5)=2$.",
+            "f": "Le $-6$ doit rester dans l'exposant ; cette fonction n'est pas solution de $y'=3y$."
+          },
+          "verify": "simplify(diff(5*exp(3*x-6),x)-15*exp(3*x-6)) == 0 and 5*exp(3*2-6) == 5",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lq2-1-q2",
+          "capacites": [
+            "2bac.equadiff.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Quelle est la solution $f$ de l'équation $y'+2y=8$ telle que $f(0)=1$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto4-3e^{-2x}$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto4+e^{-2x}$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto8-7e^{-2x}$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto4-3e^{2x}$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto4+3e^{-2x}$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto e^{-2x}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris la forme générale des solutions, puis utilise $f(0)=1$.",
+          "correction": [
+            "On a : $y'=-2y+8$, alors les solutions sont $x\\mapsto\\lambda e^{-2x}+4$, avec $\\lambda\\in\\mathbb{R}$.",
+            "On a : $f(0)=1\\iff\\lambda+4=1\\iff\\lambda=-3$",
+            "Par conséquent : $\\boxed{(\\forall x\\in\\mathbb{R}) : f(x)=4-3e^{-2x}}$"
+          ],
+          "misconceptions": {
+            "b": "On a pris $\\lambda=f(0)$ ; or $f(0)=\\lambda+4$, alors $\\lambda=-3$.",
+            "c": "La solution constante est $\\dfrac82=4$, et non $8$.",
+            "d": "L'équation s'écrit $y'=-2y+8$ : l'exposant est $-2x$.",
+            "e": "Erreur de signe : $\\lambda+4=1$ donne $\\lambda=-3$ ; ici $f(0)=7$.",
+            "f": "C'est la solution de $y'+2y=0$ : on a oublié le second membre $8$."
+          },
+          "verify": "simplify(diff(4-3*exp(-2*x),x)+2*(4-3*exp(-2*x))) == 8 and 4-3*exp(0) == 1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lq2-1-q3",
+          "capacites": [
+            "2bac.equadiff.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Quelle est la solution $f$ de l'équation $y'-y=-2$ dont la courbe admet, au point d'abscisse $0$, une tangente parallèle à la droite d'équation $y=3x$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto2+3e^{x}$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto2+e^{x}$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto3+2e^{x}$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto3e^{x}$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto-2+3e^{x}$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto2+5e^{x}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Deux droites parallèles ont la même pente : traduis par $f'(0)=3$.",
+          "correction": [
+            "On a : $y'=y-2$, alors il existe $\\lambda\\in\\mathbb{R}$ tel que : $(\\forall x\\in\\mathbb{R}) : f(x)=\\lambda e^{x}+2$",
+            "Alors : $f'(x)=\\lambda e^{x}$. La condition est $f'(0)=3$, alors $\\lambda=3$.",
+            "Par conséquent : $\\boxed{(\\forall x\\in\\mathbb{R}) : f(x)=2+3e^{x}}$"
+          ],
+          "misconceptions": {
+            "b": "Cette fonction vérifie $f(0)=3$ ; or la condition porte sur la pente : $f'(0)=3$.",
+            "c": "On a échangé $2$ et $3$ : la solution constante est $2$ et $\\lambda=3$.",
+            "d": "La pente est juste, mais c'est une solution de $y'-y=0$ : il manque la constante $2$.",
+            "e": "Erreur de signe : pour une constante $c$, $-c=-2$ donne $c=2$.",
+            "f": "Pour cette fonction, $f'(0)=5$ ; or on veut $f'(0)=3$. Pour la bonne solution, $5$ est la valeur de $f(0)$."
+          },
+          "verify": "simplify(diff(2+3*exp(x),x)-(2+3*exp(x))) == -2",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lq2-1-q4",
+          "capacites": [
+            "2bac.equadiff.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f$ une solution d'une équation $y'=ay+b$, avec $a\\neq0$, telle que $f(0)=2$, $f(1)=5$ et $f(2)=11$. Combien vaut $f(3)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$23$"
+            },
+            {
+              "id": "b",
+              "text": "$17$"
+            },
+            {
+              "id": "c",
+              "text": "$20$"
+            },
+            {
+              "id": "d",
+              "text": "$22$"
+            },
+            {
+              "id": "e",
+              "text": "$24$"
+            },
+            {
+              "id": "f",
+              "text": "$25$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $f(x)=\\lambda e^{ax}+c$ et cherche $c$ avec les trois valeurs.",
+          "correction": [
+            "Il existe $\\lambda$ et $c$ tels que : $(\\forall x\\in\\mathbb{R}) : f(x)=\\lambda q^{x}+c$, avec $q=e^{a}$",
+            "On a : $f(1)-f(0)=\\lambda(q-1)=3$ et $f(2)-f(1)=\\lambda q(q-1)=6$",
+            "On divise, car $\\lambda(q-1)=3\\neq0$ : $q=2$, alors $\\lambda=3$ et $c=2-3=-1$",
+            "Alors : $f(3)=3\\times2^{3}-1$",
+            "Donc : $\\boxed{f(3)=23}$"
+          ],
+          "misconceptions": {
+            "b": "On a encore ajouté $6$ ; or les accroissements $3$, $6$, … sont multipliés par $2$ à chaque étape.",
+            "c": "On a ajouté $9$, comme si les accroissements étaient $3$, $6$, $9$ ; ils sont $3$, $6$, $12$.",
+            "d": "On a multiplié $11$ par $2$ ; c'est $f(x)+1$ qui est multiplié par $2$, et non $f(x)$.",
+            "e": "C'est la valeur de $f(3)+1$ ; il reste à retrancher $1$.",
+            "f": "Erreur de signe : $f(3)+1=24$ donne $f(3)=24-1$, et non $24+1$."
+          },
+          "verify": "[3*2**k-1 for k in (0,1,2,3)] == [2,5,11,23]",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lq2-2",
+      "number": 2,
+      "title": "Variations, limites et lecture graphique",
+      "exercises": [
+        {
+          "id": "lq2-2-q1",
+          "capacites": [
+            "2bac.equadiff.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Soit $f$ la solution de $y'=-\\dfrac12y+3$ telle que $f(0)=10$. Quelle est la limite de $f$ en $+\\infty$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$6$"
+            },
+            {
+              "id": "b",
+              "text": "$3$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$+\\infty$"
+            },
+            {
+              "id": "e",
+              "text": "$-6$"
+            },
+            {
+              "id": "f",
+              "text": "$10$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Quand $a<0$, toutes les solutions tendent vers la solution constante.",
+          "correction": [
+            "Il existe $\\lambda\\in\\mathbb{R}$ tel que : $(\\forall x\\in\\mathbb{R}) : f(x)=\\lambda e^{-\\frac x2}+6$",
+            "Or : $\\displaystyle\\lim_{x\\to+\\infty}e^{-\\frac x2}=0$",
+            "Donc : $\\boxed{\\displaystyle\\lim_{x\\to+\\infty}f(x)=6}$"
+          ],
+          "misconceptions": {
+            "b": "On a pris $b$ ; la limite est $-\\dfrac ba=3\\times2=6$.",
+            "c": "L'exponentielle tend vers $0$, mais il reste la constante $6$.",
+            "d": "Ici $a=-\\dfrac12<0$, alors $e^{ax}$ tend vers $0$ en $+\\infty$.",
+            "e": "Erreur de signe : $-\\dfrac ba=-\\dfrac3{-1/2}=6$.",
+            "f": "C'est la valeur initiale $f(0)$, et non la limite."
+          },
+          "verify": "limit(4*exp(-x/2)+6,x,oo) == 6",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lq2-2-q2",
+          "capacites": [
+            "2bac.equadiff.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f$ la solution de $y'=2y-4$ telle que $f(0)=1$. Quelle affirmation est vraie ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f$ est décroissante et $\\displaystyle\\lim_{x\\to+\\infty}f(x)=-\\infty$"
+            },
+            {
+              "id": "b",
+              "text": "$f$ est croissante et $\\displaystyle\\lim_{x\\to+\\infty}f(x)=+\\infty$"
+            },
+            {
+              "id": "c",
+              "text": "$f$ est décroissante et $\\displaystyle\\lim_{x\\to+\\infty}f(x)=2$"
+            },
+            {
+              "id": "d",
+              "text": "$f$ est croissante et $\\displaystyle\\lim_{x\\to+\\infty}f(x)=2$"
+            },
+            {
+              "id": "e",
+              "text": "$f$ est constante"
+            },
+            {
+              "id": "f",
+              "text": "$f$ est décroissante et $\\displaystyle\\lim_{x\\to-\\infty}f(x)=-\\infty$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Détermine $f(x)$, puis regarde le signe de $\\lambda$ et le signe de $a$.",
+          "correction": [
+            "Les solutions sont $x\\mapsto\\lambda e^{2x}+2$. Et : $f(0)=1\\iff\\lambda=-1$, alors $f(x)=2-e^{2x}$",
+            "On a, pour tout $x\\in\\mathbb{R}$ : $f'(x)=-2e^{2x}<0$, alors $f$ est strictement décroissante.",
+            "Et : $\\displaystyle\\lim_{x\\to+\\infty}e^{2x}=+\\infty$",
+            "Donc : $\\boxed{f\\text{ est décroissante et }\\displaystyle\\lim_{x\\to+\\infty}f(x)=-\\infty}$"
+          ],
+          "misconceptions": {
+            "b": "On a oublié le signe de $\\lambda$ : $f(x)=2-e^{2x}$, avec $\\lambda=-1<0$.",
+            "c": "Le sens est juste, mais $a=2>0$ : c'est en $-\\infty$ que $f$ tend vers $2$.",
+            "d": "Ce serait vrai pour $x\\mapsto2-e^{-2x}$, solution de $y'=-2y+4$.",
+            "e": "La solution constante est $2$ ; or $f(0)=1\\neq2$.",
+            "f": "En $-\\infty$, $e^{2x}$ tend vers $0$, alors $f$ tend vers $2$."
+          },
+          "verify": "simplify(diff(2-exp(2*x),x)-2*(2-exp(2*x))+4) == 0 and limit(2-exp(2*x),x,oo) == -oo",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lq2-2-q3",
+          "capacites": [
+            "2bac.equadiff.c1"
+          ],
+          "difficulty": "medium",
+          "question": "La courbe d'une solution de l'équation $y'=ay+b$ passe par $O$, sa tangente en $O$ a pour équation $y=2x$, et la droite d'équation $y=6$ est son asymptote au voisinage de $+\\infty$. Quel est le couple $(a;b)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\left(-\\dfrac13;2\\right)$"
+            },
+            {
+              "id": "b",
+              "text": "$\\left(\\dfrac13;2\\right)$"
+            },
+            {
+              "id": "c",
+              "text": "$(-3;2)$"
+            },
+            {
+              "id": "d",
+              "text": "$\\left(-\\dfrac13;6\\right)$"
+            },
+            {
+              "id": "e",
+              "text": "$\\left(-\\dfrac13;-2\\right)$"
+            },
+            {
+              "id": "f",
+              "text": "$(2;6)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris l'équation différentielle au point d'abscisse $0$.",
+          "correction": [
+            "On a : $f(0)=0$ et $f'(0)=2$. Or : $f'(0)=af(0)+b$, alors $b=2$",
+            "$f$ n'est pas constante et elle a une limite finie en $+\\infty$, alors $a<0$ et cette limite est $-\\dfrac ba$.",
+            "Alors : $-\\dfrac2a=6$, c'est-à-dire $a=-\\dfrac13$",
+            "Donc : $\\boxed{(a;b)=\\left(-\\dfrac13;2\\right)}$"
+          ],
+          "misconceptions": {
+            "b": "Erreur de signe : $-\\dfrac ba=6$ donne $a=-\\dfrac b6$ ; et une limite finie demande $a<0$ ici.",
+            "c": "On a inversé le quotient : $a=-\\dfrac b6=-\\dfrac13$.",
+            "d": "$6$ est la limite $-\\dfrac ba$, et non $b$ ; en $O$, l'équation donne $b=f'(0)=2$.",
+            "e": "Erreur de signe pour $b$ : $f'(0)=af(0)+b=b=2$.",
+            "f": "On a recopié la pente et l'asymptote ; il faut utiliser $f'(0)=b$ et $-\\dfrac ba=6$."
+          },
+          "verify": "simplify(diff(6-6*exp(-x/3),x)+(6-6*exp(-x/3))/3-2) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lq2-2-q4",
+          "capacites": [
+            "2bac.equadiff.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f$ la solution de $y'=-y+1$ telle que $f(0)=3$. Quel est le plus petit entier naturel $n$ tel que $|f(x)-1|\\leq10^{-2}$ pour tout $x\\geq n$ ? (On donne : $\\ln2\\approx0{,}693$ et $\\ln10\\approx2{,}303$)",
+          "options": [
+            {
+              "id": "a",
+              "text": "$6$"
+            },
+            {
+              "id": "b",
+              "text": "$5$"
+            },
+            {
+              "id": "c",
+              "text": "$7$"
+            },
+            {
+              "id": "d",
+              "text": "$200$"
+            },
+            {
+              "id": "e",
+              "text": "$2$"
+            },
+            {
+              "id": "f",
+              "text": "$3$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $f(x)-1$, puis résous $2e^{-x}\\leq10^{-2}$.",
+          "correction": [
+            "Les solutions sont $x\\mapsto\\lambda e^{-x}+1$. Et : $f(0)=3\\iff\\lambda=2$, alors $|f(x)-1|=2e^{-x}$",
+            "Soit $x\\geq0$. On a : $2e^{-x}\\leq10^{-2}\\iff e^{x}\\geq200\\iff x\\geq\\ln200$",
+            "Or : $\\ln200=\\ln2+2\\ln10\\approx5{,}30$",
+            "Donc : $\\boxed{n=6}$"
+          ],
+          "misconceptions": {
+            "b": "$5<\\ln200$, et on a $2e^{-5}\\approx0{,}013>10^{-2}$ : il faut arrondir par excès.",
+            "c": "$7$ convient, mais ce n'est pas le plus petit : $6$ convient déjà.",
+            "d": "C'est la valeur de $e^{x}$ à atteindre ; il faut prendre $x\\geq\\ln200$.",
+            "e": "C'est l'exposant de $10^{-2}$ ; on a : $2e^{-2}\\approx0{,}27$, qui est trop grand.",
+            "f": "C'est la valeur $f(0)$ ; elle sert à trouver $\\lambda=2$, pas à trouver $n$."
+          },
+          "verify": "ceiling(log(200)) == 6",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lq2-3",
+      "number": 3,
+      "title": "Phénomènes réels",
+      "exercises": [
+        {
+          "id": "lq2-3-q1",
+          "capacites": [
+            "2bac.equadiff.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Le nombre de noyaux d'un échantillon vérifie $N'(t)=-0{,}05\\,N(t)$, avec $t$ en jours. Quelle est la demi-vie, en jours ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$20\\ln2$"
+            },
+            {
+              "id": "b",
+              "text": "$0{,}05\\ln2$"
+            },
+            {
+              "id": "c",
+              "text": "$20$"
+            },
+            {
+              "id": "d",
+              "text": "$10$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{20}{\\ln2}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\ln40$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Résous $e^{-0{,}05t}=\\dfrac12$.",
+          "correction": [
+            "On a : $(\\forall t\\geq0) : N(t)=N(0)e^{-0{,}05t}$",
+            "Soit $T$ la demi-vie. On a : $e^{-0{,}05T}=\\dfrac12\\iff-0{,}05T=-\\ln2$",
+            "Donc : $\\boxed{T=\\dfrac{\\ln2}{0{,}05}=20\\ln2\\approx13{,}9\\text{ jours}}$"
+          ],
+          "misconceptions": {
+            "b": "On a multiplié par $0{,}05$ ; or $T=\\dfrac{\\ln2}{0{,}05}$.",
+            "c": "C'est $\\dfrac1{0{,}05}$ ; après $20$ jours, il reste $e^{-1}\\approx37\\,\\%$ des noyaux, et non la moitié.",
+            "d": "On a fait comme si la perte était de $5\\,\\%$ de la quantité initiale chaque jour ; la décroissance est exponentielle, et non affine.",
+            "e": "On a inversé $\\ln2$ : $e^{-0{,}05T}=\\dfrac12$ donne $0{,}05T=\\ln2$.",
+            "f": "$\\dfrac{\\ln2}{0{,}05}$ n'est pas égal à $\\ln\\dfrac2{0{,}05}$."
+          },
+          "verify": "simplify(exp(-20*log(2)/20)) == Rational(1,2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lq2-3-q2",
+          "capacites": [
+            "2bac.equadiff.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Une population de bactéries vérifie $P'(t)=kP(t)$, avec $t$ en heures. Elle double toutes les $3$ heures. Au bout de combien d'heures est-elle multipliée par $5$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\dfrac{3\\ln5}{\\ln2}$"
+            },
+            {
+              "id": "b",
+              "text": "$7{,}5$"
+            },
+            {
+              "id": "c",
+              "text": "$3\\ln\\dfrac52$"
+            },
+            {
+              "id": "d",
+              "text": "$3\\ln5$"
+            },
+            {
+              "id": "e",
+              "text": "$\\dfrac{\\ln5}{3\\ln2}$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{3\\ln2}{\\ln5}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $k$ avec $P(3)=2P(0)$, puis résous $e^{kt}=5$.",
+          "correction": [
+            "On a : $(\\forall t\\geq0) : P(t)=P(0)e^{kt}$",
+            "$P(3)=2P(0)\\iff e^{3k}=2\\iff k=\\dfrac{\\ln2}3$",
+            "Et : $e^{kt}=5\\iff t=\\dfrac{\\ln5}k$",
+            "Donc : $\\boxed{t=\\dfrac{3\\ln5}{\\ln2}\\approx7\\text{ heures}}$"
+          ],
+          "misconceptions": {
+            "b": "On a utilisé la proportionnalité $\\dfrac{3\\times5}2$ ; or la croissance est exponentielle.",
+            "c": "$\\dfrac{\\ln5}{\\ln2}$ n'est pas égal à $\\ln\\dfrac52$.",
+            "d": "On a oublié de diviser par $\\ln2$ : on a $k=\\dfrac{\\ln2}3$.",
+            "e": "Le $3$ est au numérateur : $t=\\dfrac{\\ln5}k$ avec $k=\\dfrac{\\ln2}3$.",
+            "f": "On a inversé le quotient ; ce nombre est plus petit que $3$, alors que la population n'a pas encore doublé."
+          },
+          "verify": "simplify(exp(log(2)/3*3*log(5)/log(2))) == 5",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lq2-3-q3",
+          "capacites": [
+            "2bac.equadiff.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Un gâteau sort du four à $85\\,°$C, dans une cuisine à $25\\,°$C. Sa température vérifie $\\theta'(t)=-k(\\theta(t)-25)$, avec $k>0$ et $t$ en minutes. Après $5$ minutes, elle est de $55\\,°$C. Quelle est sa température après $15$ minutes ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$32{,}5\\,°$C"
+            },
+            {
+              "id": "b",
+              "text": "$7{,}5\\,°$C"
+            },
+            {
+              "id": "c",
+              "text": "$-5\\,°$C"
+            },
+            {
+              "id": "d",
+              "text": "$25\\,°$C"
+            },
+            {
+              "id": "e",
+              "text": "$40\\,°$C"
+            },
+            {
+              "id": "f",
+              "text": "$28{,}75\\,°$C"
+            }
+          ],
+          "answer": "a",
+          "hint": "Étudie la différence $\\theta(t)-25$ : elle est divisée par $2$ en $5$ minutes.",
+          "correction": [
+            "On pose : $z=\\theta-25$. On a : $z'=-kz$ et $z(0)=60$, alors $z(t)=60e^{-kt}$",
+            "$z(5)=30\\iff e^{-5k}=\\dfrac12$",
+            "Alors : $z(15)=60\\left(e^{-5k}\\right)^{3}=60\\times\\dfrac18=7{,}5$",
+            "Donc : $\\boxed{\\theta(15)=32{,}5\\,°\\text{C}}$"
+          ],
+          "misconceptions": {
+            "b": "C'est la différence avec la cuisine ; il faut ajouter $25$.",
+            "c": "On a retiré $30\\,°$C toutes les $5$ minutes ; or c'est la différence avec la cuisine qui est divisée par $2$.",
+            "d": "C'est la limite en $+\\infty$ ; la température ne l'atteint jamais.",
+            "e": "C'est la température après $10$ minutes : $25+\\dfrac{60}4$.",
+            "f": "C'est la température après $20$ minutes : on a divisé par $2$ une fois de trop."
+          },
+          "verify": "25+60*Rational(1,2)**3 == Rational(65,2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lq2-3-q4",
+          "capacites": [
+            "2bac.equadiff.c1",
+            "2bac.equadiff.c3"
+          ],
+          "difficulty": "hard",
+          "question": "Un bassin contient $200$ litres d'eau pure. À partir de $t=0$, on verse chaque minute $4$ litres d'eau qui contient $5$ g de sel par litre. Le mélange reste homogène et $4$ litres du mélange sortent chaque minute. Au bout de combien de minutes le bassin contient-il $750$ g de sel ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$100\\ln2$"
+            },
+            {
+              "id": "b",
+              "text": "$37{,}5$"
+            },
+            {
+              "id": "c",
+              "text": "$50\\ln2$"
+            },
+            {
+              "id": "d",
+              "text": "$50\\ln\\dfrac43$"
+            },
+            {
+              "id": "e",
+              "text": "$25\\ln2$"
+            },
+            {
+              "id": "f",
+              "text": "$400\\ln2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $q'(t)$ = entrée − sortie, puis résous l'équation avec $q(0)=0$.",
+          "correction": [
+            "Chaque minute, il entre $4\\times5=20$ g de sel, et il en sort $4\\times\\dfrac{q(t)}{200}=\\dfrac{q(t)}{50}$",
+            "Alors : $q'=-\\dfrac1{50}q+20$, avec $q(0)=0$. On en déduit : $q(t)=1000\\left(1-e^{-\\frac t{50}}\\right)$",
+            "On a : $q(t)=750\\iff e^{-\\frac t{50}}=\\dfrac14\\iff t=50\\ln4$",
+            "Donc : $\\boxed{t=100\\ln2\\approx69\\text{ minutes}}$"
+          ],
+          "misconceptions": {
+            "b": "On a calculé $\\dfrac{750}{20}$ : on a oublié le sel qui sort avec le mélange.",
+            "c": "C'est le temps pour $500$ g, la moitié de la limite ; il faut $e^{-\\frac t{50}}=\\dfrac14$.",
+            "d": "C'est le temps pour $250$ g : on a résolu $e^{-\\frac t{50}}=\\dfrac34$.",
+            "e": "$\\ln4=2\\ln2$, et non $\\dfrac12\\ln2$.",
+            "f": "On a oublié le débit de $4$ litres par minute, à l'entrée et à la sortie : on a résolu $q'=5-\\dfrac q{200}$."
+          },
+          "verify": "simplify(diff(1000*(1-exp(-x/50)),x)-20+1000*(1-exp(-x/50))/50) == 0 and simplify(1000*(1-exp(-2*log(2)))) == 750",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "lq2-3-m1",
+          "capacites": [
+            "2bac.equadiff.c1"
+          ],
+          "title": "Méthode : de l'équation à la courbe",
+          "statement": "Soit $f$ la solution de l'équation $y'=-3y+6$ dont la courbe passe par le point $A(1;5)$.\n1) Déterminer $f(x)$ pour tout réel $x$.\n2) Étudier les variations de $f$ et ses limites, puis interpréter graphiquement la limite en $+\\infty$.\n3) Donner l'équation de la tangente à la courbe au point $A$.",
+          "method": [
+            "Écrire les solutions $x\\mapsto\\lambda e^{ax}-\\dfrac ba$, puis traduire « la courbe passe par $A$ » par $f(1)=5$.",
+            "Le signe de $f'$ est celui de $a\\lambda$.",
+            "La pente en $A$ se lit dans l'équation différentielle : $f'(1)=-3f(1)+6$."
+          ],
+          "correction": [
+            "1) Il existe $\\lambda\\in\\mathbb{R}$ tel que : $(\\forall x\\in\\mathbb{R}) : f(x)=\\lambda e^{-3x}+2$. Et : $f(1)=5\\iff\\lambda e^{-3}=3\\iff\\lambda=3e^{3}$",
+            "Par conséquent : $\\boxed{(\\forall x\\in\\mathbb{R}) : f(x)=2+3e^{3-3x}}$",
+            "2) On a, pour tout $x\\in\\mathbb{R}$ : $f'(x)=-9e^{3-3x}<0$, alors $\\boxed{f\\text{ est strictement décroissante sur }\\mathbb{R}}$",
+            "Et : $\\displaystyle\\lim_{x\\to-\\infty}f(x)=+\\infty$ et $\\displaystyle\\lim_{x\\to+\\infty}f(x)=2$. La droite d'équation $y=2$ est une asymptote à la courbe au voisinage de $+\\infty$.",
+            "3) On a : $f'(1)=-3\\times5+6=-9$, alors la tangente a pour équation $y=-9(x-1)+5$, c'est-à-dire $\\boxed{y=-9x+14}$"
+          ],
+          "verify": "simplify(diff(2+3*exp(3-3*x),x)+3*(2+3*exp(3-3*x))-6) == 0 and expand(-9*(x-1)+5) == 14-9*x",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lq2-3-m2",
+          "capacites": [
+            "2bac.equadiff.c1"
+          ],
+          "title": "Méthode : un phénomène en deux phases",
+          "statement": "Une perfusion fait entrer un médicament dans le sang. La concentration $C$ (en mg/L, $t$ en heures) vérifie $C'(t)=-0{,}1\\,C(t)+2$ et $C(0)=0$.\n1) Déterminer $C(t)$, puis l'instant $t_1$ où $C(t_1)=10$.\n2) À l'instant $t_1$, on arrête la perfusion : la concentration vérifie alors $C'(t)=-0{,}1\\,C(t)$. Déterminer $C(t)$ pour $t\\geq t_1$.\n3) À quel instant la concentration descend-elle à $2{,}5$ mg/L ?",
+          "method": [
+            "Résoudre $y'=ay+b$ avec la condition $C(0)=0$.",
+            "La fin de la première phase donne la condition initiale de la deuxième : $C(t_1)=10$.",
+            "Résoudre une équation avec l'exponentielle."
+          ],
+          "correction": [
+            "1) Les solutions sont $t\\mapsto\\lambda e^{-0{,}1t}+20$. Et : $C(0)=0\\iff\\lambda=-20$, alors $\\boxed{C(t)=20\\left(1-e^{-0{,}1t}\\right)}$",
+            "$C(t_1)=10\\iff e^{-0{,}1t_1}=\\dfrac12$, alors $\\boxed{t_1=10\\ln2\\approx6{,}9\\text{ h}}$",
+            "2) Pour $t\\geq t_1$ : $C(t)=10e^{-0{,}1(t-t_1)}$. Or $e^{0{,}1t_1}=2$, alors $\\boxed{C(t)=20e^{-0{,}1t}}$",
+            "3) On a : $20e^{-0{,}1t}=2{,}5\\iff e^{0{,}1t}=8$, alors $\\boxed{t=30\\ln2\\approx20{,}8\\text{ h}}$"
+          ],
+          "verify": "simplify(diff(20*(1-exp(-x/10)),x)+2*(1-exp(-x/10))-2) == 0 and simplify(20*exp(-3*log(2))) == Rational(5,2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

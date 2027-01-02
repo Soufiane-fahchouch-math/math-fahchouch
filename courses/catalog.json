@@ -187,6 +187,13 @@
                 "title": { "fr": "Fonctions exponentielles : série générale (7 exercices)", "en": "Exponential functions: general series (7 exercises)" },
                 "file": "sm/2bac/maths/series/fonctions-exponentielles-serie-generale.pdf",
                 "correction": "sm/2bac/maths/series/fonctions-exponentielles-serie-generale-correction.pdf"
+              },
+              {
+                "id": "equations-differentielles-serie-generale",
+                "chapter": "equations-differentielles",
+                "title": { "fr": "Équations différentielles : série générale (8 exercices)", "en": "Differential equations: general series (8 exercises)" },
+                "file": "sm/2bac/maths/series/equations-differentielles-serie-generale.pdf",
+                "correction": "sm/2bac/maths/series/equations-differentielles-serie-generale-correction.pdf"
               }
             ]
           },

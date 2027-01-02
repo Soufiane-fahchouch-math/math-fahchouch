@@ -243,6 +243,54 @@
           "file": "fonctions-exponentielles/partie-4-base-a-et-suites.json"
         }
       ]
+    },
+    {
+      "id": "equations-differentielles",
+      "number": 6,
+      "mode": "entrainement",
+      "semestre": "s1",
+      "title": {
+        "fr": "Équations différentielles",
+        "en": "Differential equations"
+      },
+      "lessons": [
+        {
+          "id": "partie-1-premier-ordre",
+          "number": 1,
+          "title": {
+            "fr": "Solutions, équations y' = ay et y' = ay + b",
+            "en": "Solutions, equations y' = ay and y' = ay + b"
+          },
+          "file": "equations-differentielles/partie-1-premier-ordre.json"
+        },
+        {
+          "id": "partie-2-condition-initiale-et-phenomenes",
+          "number": 2,
+          "title": {
+            "fr": "Condition initiale, variations et phénomènes réels",
+            "en": "Initial condition, variations and real phenomena"
+          },
+          "file": "equations-differentielles/partie-2-condition-initiale-et-phenomenes.json"
+        },
+        {
+          "id": "partie-3-second-ordre",
+          "number": 3,
+          "title": {
+            "fr": "Équation y'' + ay' + by = 0",
+            "en": "Equation y'' + ay' + by = 0"
+          },
+          "file": "equations-differentielles/partie-3-second-ordre.json"
+        },
+        {
+          "id": "partie-4-equations-qui-se-ramenent",
+          "number": 4,
+          "title": {
+            "fr": "Équations qui se ramènent aux précédentes",
+            "en": "Equations that reduce to the previous ones"
+          },
+          "file": "equations-differentielles/partie-4-equations-qui-se-ramenent.json"
+        }
+      ]
     }
   ]
 }

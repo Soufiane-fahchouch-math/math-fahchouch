@@ -1,0 +1,744 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-3-second-ordre",
+  "filiere": "sm",
+  "niveau": "2bac",
+  "matiere": "maths",
+  "chapter": "equations-differentielles",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 3,
+  "title": "Équation y'' + ay' + by = 0",
+  "summary": "Après cette Partie, tu sais résoudre l'équation $y''+ay'+by=0$ avec l'équation caractéristique, utiliser les conditions initiales et étudier les solutions.",
+  "capacites": [
+    "2bac.equadiff.c2"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-31"
+  },
+  "paragraphs": [
+    {
+      "id": "lq3-1",
+      "number": 1,
+      "title": "Équation caractéristique",
+      "exercises": [
+        {
+          "id": "lq3-1-q1",
+          "capacites": [
+            "2bac.equadiff.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Quelles sont les solutions sur $\\mathbb{R}$ de l'équation $y''-3y'-10y=0$ ? ($\\alpha$ et $\\beta$ sont des réels quelconques.)",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto\\alpha e^{5x}+\\beta e^{-2x}$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto\\alpha e^{-5x}+\\beta e^{2x}$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto\\alpha e^{5x}+\\beta e^{2x}$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto(\\alpha x+\\beta)e^{5x}$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto\\alpha\\left(e^{5x}+e^{-2x}\\right)$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto\\alpha\\cos(5x)+\\beta\\sin(2x)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Résous $r^{2}-3r-10=0$.",
+          "correction": [
+            "L'équation caractéristique est : $r^{2}-3r-10=0$. Son discriminant est : $\\Delta=9+40=49>0$",
+            "Alors elle admet deux solutions réelles distinctes : $r_1=\\dfrac{3+7}2=5$ et $r_2=\\dfrac{3-7}2=-2$",
+            "Donc : $\\boxed{\\text{les solutions sont }x\\mapsto\\alpha e^{5x}+\\beta e^{-2x}}$"
+          ],
+          "misconceptions": {
+            "b": "Erreur de signe : $r^{2}-3r-10=(r-5)(r+2)$, alors les solutions sont $5$ et $-2$.",
+            "c": "Le produit des deux solutions est $-10$ : la deuxième est $-2$, et non $2$.",
+            "d": "C'est la forme du cas $\\Delta=0$ ; ici $\\Delta=49>0$.",
+            "e": "Il faut deux constantes : $\\alpha$ et $\\beta$ peuvent être différentes.",
+            "f": "Le cosinus et le sinus viennent du cas $\\Delta<0$ ; ici $\\Delta=49>0$."
+          },
+          "verify": "expand((x-5)*(x+2)) == x**2-3*x-10",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lq3-1-q2",
+          "capacites": [
+            "2bac.equadiff.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Quelles sont les solutions sur $\\mathbb{R}$ de l'équation $y''+8y'+16y=0$ ? ($\\alpha$ et $\\beta$ sont des réels quelconques.)",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto(\\alpha x+\\beta)e^{-4x}$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto\\alpha e^{-4x}+\\beta$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto\\alpha e^{4x}+\\beta e^{-4x}$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto(\\alpha x+\\beta)e^{4x}$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto\\alpha xe^{-4x}$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto\\alpha\\cos(4x)+\\beta\\sin(4x)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Reconnais une identité remarquable dans l'équation caractéristique.",
+          "correction": [
+            "L'équation caractéristique est : $r^{2}+8r+16=0$, c'est-à-dire $(r+4)^{2}=0$",
+            "Alors elle admet une solution double : $r=-4$",
+            "Donc : $\\boxed{\\text{les solutions sont }x\\mapsto(\\alpha x+\\beta)e^{-4x}}$"
+          ],
+          "misconceptions": {
+            "b": "Une constante non nulle n'est pas solution : il resterait $16\\beta$.",
+            "c": "Ce sont les solutions de $y''-16y=0$ ; ici $-4$ est une solution double.",
+            "d": "Erreur de signe : $r^{2}+8r+16=(r+4)^{2}$, alors $r=-4$.",
+            "e": "Il manque une partie des solutions : $x\\mapsto e^{-4x}$ est aussi solution.",
+            "f": "Ce sont les solutions de $y''+16y=0$ : on a oublié le terme $8y'$."
+          },
+          "verify": "simplify(diff((n*x+k)*exp(-4*x),x,2)+8*diff((n*x+k)*exp(-4*x),x)+16*(n*x+k)*exp(-4*x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lq3-1-q3",
+          "capacites": [
+            "2bac.equadiff.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Quelles sont les solutions sur $\\mathbb{R}$ de l'équation $y''-4y'+29y=0$ ? ($\\alpha$ et $\\beta$ sont des réels quelconques.)",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto e^{2x}\\big(\\alpha\\cos(5x)+\\beta\\sin(5x)\\big)$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto e^{5x}\\big(\\alpha\\cos(2x)+\\beta\\sin(2x)\\big)$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto e^{-2x}\\big(\\alpha\\cos(5x)+\\beta\\sin(5x)\\big)$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto e^{2x}\\big(\\alpha\\cos(10x)+\\beta\\sin(10x)\\big)$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto\\alpha\\cos(5x)+\\beta\\sin(5x)$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto e^{4x}\\big(\\alpha\\cos(5x)+\\beta\\sin(5x)\\big)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $\\Delta$, puis $p=-\\dfrac a2$ et $q=\\dfrac{\\sqrt{-\\Delta}}2$.",
+          "correction": [
+            "L'équation caractéristique est : $r^{2}-4r+29=0$. Son discriminant est : $\\Delta=16-116=-100<0$",
+            "Alors elle n'a pas de solution réelle. On pose : $p=\\dfrac42=2$ et $q=\\dfrac{\\sqrt{100}}2=5$",
+            "Donc : $\\boxed{\\text{les solutions sont }x\\mapsto e^{2x}\\big(\\alpha\\cos(5x)+\\beta\\sin(5x)\\big)}$"
+          ],
+          "misconceptions": {
+            "b": "On a échangé $p$ et $q$ : $p=-\\dfrac a2=2$ est dans l'exponentielle et $q=5$ dans le cosinus.",
+            "c": "Erreur de signe : $p=-\\dfrac a2=-\\dfrac{-4}2=2$.",
+            "d": "On a oublié de diviser par $2$ : $q=\\dfrac{\\sqrt{100}}2=5$.",
+            "e": "On a oublié le facteur $e^{px}$ : ce sont les solutions de $y''+25y=0$.",
+            "f": "On a oublié de diviser par $2$ : $p=-\\dfrac a2=2$, et non $4$."
+          },
+          "verify": "simplify(diff(exp(2*x)*(n*cos(5*x)+k*sin(5*x)),x,2)-4*diff(exp(2*x)*(n*cos(5*x)+k*sin(5*x)),x)+29*exp(2*x)*(n*cos(5*x)+k*sin(5*x))) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lq3-1-q4",
+          "capacites": [
+            "2bac.equadiff.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Pour quelles valeurs du réel $m$ les solutions de l'équation $y''+2my'+(m+6)y=0$ sont-elles les fonctions $x\\mapsto e^{px}\\big(\\alpha\\cos(qx)+\\beta\\sin(qx)\\big)$, avec $p<0$ et $q>0$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$]0;3[$"
+            },
+            {
+              "id": "b",
+              "text": "$]-2;3[$"
+            },
+            {
+              "id": "c",
+              "text": "$]-2;0[$"
+            },
+            {
+              "id": "d",
+              "text": "$]3;+\\infty[$"
+            },
+            {
+              "id": "e",
+              "text": "$[0;3]$"
+            },
+            {
+              "id": "f",
+              "text": "$]-3;2[$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Il faut deux conditions en même temps : $\\Delta<0$ et $p<0$.",
+          "correction": [
+            "L'équation caractéristique est : $r^{2}+2mr+m+6=0$",
+            "On a : $\\Delta=4m^{2}-4(m+6)=4(m^{2}-m-6)=4(m-3)(m+2)$",
+            "$q>0$ demande $\\Delta<0$, c'est-à-dire $-2<m<3$. Et : $p=-m<0\\iff m>0$",
+            "Donc : $\\boxed{m\\in\\,]0;3[}$"
+          ],
+          "misconceptions": {
+            "b": "C'est la condition $\\Delta<0$ seule ; il faut encore $p=-m<0$, c'est-à-dire $m>0$.",
+            "c": "Erreur de signe : $p=-\\dfrac{2m}2=-m$, alors $p<0\\iff m>0$.",
+            "d": "Pour $m>3$, on a $\\Delta>0$ : il n'y a ni cosinus ni sinus.",
+            "e": "Pour $m=0$, on a $p=0$ ; pour $m=3$, on a $\\Delta=0$ : les deux bornes sont exclues.",
+            "f": "On a factorisé avec les mauvais signes ; la bonne factorisation est : $m^{2}-m-6=(m-3)(m+2)$."
+          },
+          "verify": "factor(n**2-n-6) == (n-3)*(n+2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lq3-2",
+      "number": 2,
+      "title": "Conditions initiales",
+      "exercises": [
+        {
+          "id": "lq3-2-q1",
+          "capacites": [
+            "2bac.equadiff.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Quelle est la solution $f$ de l'équation $y''-4y=0$ telle que $f(0)=2$ et $f'(0)=0$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto e^{2x}+e^{-2x}$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto2\\cos(2x)$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto2e^{2x}$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto e^{2x}-e^{-2x}$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto2e^{2x}+2e^{-2x}$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto e^{4x}+e^{-4x}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Les solutions sont $x\\mapsto\\alpha e^{2x}+\\beta e^{-2x}$.",
+          "correction": [
+            "L'équation caractéristique est : $r^{2}-4=0$. Ses solutions sont $2$ et $-2$.",
+            "Alors il existe $\\alpha$ et $\\beta$ tels que : $(\\forall x\\in\\mathbb{R}) : f(x)=\\alpha e^{2x}+\\beta e^{-2x}$",
+            "$f(0)=2\\iff\\alpha+\\beta=2$, et $f'(0)=0\\iff2\\alpha-2\\beta=0$. Alors $\\alpha=\\beta=1$",
+            "Par conséquent : $\\boxed{(\\forall x\\in\\mathbb{R}) : f(x)=e^{2x}+e^{-2x}}$"
+          ],
+          "misconceptions": {
+            "b": "C'est une solution de $y''+4y=0$ ; ici le signe est « $-$ ».",
+            "c": "On a bien $f(0)=2$, mais $f'(0)=4$.",
+            "d": "Ici $f(0)=0$ et $f'(0)=4$ ; or on veut $f(0)=2$ et $f'(0)=0$.",
+            "e": "Ici $f(0)=4$ : on a oublié que $\\alpha+\\beta=2$.",
+            "f": "$r^{2}-4=0$ donne $r=2$ ou $r=-2$, et non $4$ et $-4$."
+          },
+          "verify": "simplify(diff(exp(2*x)+exp(-2*x),x,2)-4*(exp(2*x)+exp(-2*x))) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lq3-2-q2",
+          "capacites": [
+            "2bac.equadiff.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Quelle est la solution $f$ de l'équation $y''+6y'+9y=0$ telle que $f(0)=1$ et $f'(0)=-1$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto(2x+1)e^{-3x}$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto(-x+1)e^{-3x}$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto(x+2)e^{-3x}$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto(2x+1)e^{3x}$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto(-4x+1)e^{-3x}$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto(2x-1)e^{-3x}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $f(x)=(\\alpha x+\\beta)e^{-3x}$, puis calcule $f'(0)$.",
+          "correction": [
+            "L'équation caractéristique est : $(r+3)^{2}=0$, de solution double $-3$. Alors : $f(x)=(\\alpha x+\\beta)e^{-3x}$",
+            "Et : $f'(x)=(\\alpha-3\\beta-3\\alpha x)e^{-3x}$",
+            "$f(0)=1\\iff\\beta=1$, et $f'(0)=-1\\iff\\alpha-3\\beta=-1$. Alors $\\alpha=2$",
+            "Par conséquent : $\\boxed{(\\forall x\\in\\mathbb{R}) : f(x)=(2x+1)e^{-3x}}$"
+          ],
+          "misconceptions": {
+            "b": "On a pris $\\alpha=f'(0)$ ; or $f'(0)=\\alpha-3\\beta$.",
+            "c": "On a échangé $\\alpha$ et $\\beta$ : ici $f(0)=2$.",
+            "d": "Erreur de signe : la solution double de $(r+3)^{2}=0$ est $-3$.",
+            "e": "Erreur de signe : $\\alpha-3=-1$ donne $\\alpha=2$, et non $-4$.",
+            "f": "Ici $f(0)=-1$ ; or on veut $\\beta=f(0)=1$."
+          },
+          "verify": "simplify(diff((2*x+1)*exp(-3*x),x,2)+6*diff((2*x+1)*exp(-3*x),x)+9*(2*x+1)*exp(-3*x)) == 0 and diff((2*x+1)*exp(-3*x),x).subs(x,0) == -1",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lq3-2-q3",
+          "capacites": [
+            "2bac.equadiff.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Quelle est la solution $f$ de l'équation $y''+2y'+2y=0$ telle que $f(0)=0$ et $f'(0)=4$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto4e^{-x}\\sin x$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto4\\sin x$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto4e^{x}\\sin x$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto4e^{-x}\\cos x$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto2e^{-x}\\sin(2x)$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto e^{-x}(\\cos x+4\\sin x)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "La condition $f(0)=0$ donne $\\alpha=0$.",
+          "correction": [
+            "L'équation caractéristique est : $r^{2}+2r+2=0$. Son discriminant est : $\\Delta=4-8=-4<0$",
+            "On pose : $p=-1$ et $q=\\dfrac{\\sqrt4}2=1$. Alors : $f(x)=e^{-x}(\\alpha\\cos x+\\beta\\sin x)$",
+            "$f(0)=0\\iff\\alpha=0$. Alors : $f'(x)=\\beta e^{-x}(\\cos x-\\sin x)$ et $f'(0)=\\beta=4$",
+            "Par conséquent : $\\boxed{(\\forall x\\in\\mathbb{R}) : f(x)=4e^{-x}\\sin x}$"
+          ],
+          "misconceptions": {
+            "b": "On a oublié le facteur $e^{-x}$ : c'est une solution de $y''+y=0$.",
+            "c": "Erreur de signe : $p=-\\dfrac22=-1$.",
+            "d": "Ici $f(0)=4$ ; la condition $f(0)=0$ enlève le cosinus.",
+            "e": "$q=\\dfrac{\\sqrt4}2=1$, et non $2$ : c'est une solution d'une autre équation.",
+            "f": "Ici $f(0)=1$ ; or $\\alpha=f(0)=0$."
+          },
+          "verify": "simplify(diff(4*exp(-x)*sin(x),x,2)+2*diff(4*exp(-x)*sin(x),x)+8*exp(-x)*sin(x)) == 0 and diff(4*exp(-x)*sin(x),x).subs(x,0) == 4",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lq3-2-q4",
+          "capacites": [
+            "2bac.equadiff.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $L\\in\\,]0;2\\pi]$. Pour quelles valeurs de $L$ existe-t-il une infinité de solutions $f$ de l'équation $y''+4y=0$ telles que $f(0)=1$ et $f(L)=1$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\{\\pi;2\\pi\\}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\left\\{\\dfrac\\pi2;\\pi;\\dfrac{3\\pi}2;2\\pi\\right\\}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\left\\{\\dfrac\\pi2;\\dfrac{3\\pi}2\\right\\}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\{2\\pi\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$\\varnothing$"
+            },
+            {
+              "id": "f",
+              "text": "$]0;2\\pi]$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $f(x)=\\cos(2x)+\\beta\\sin(2x)$, puis discute l'équation d'inconnue $\\beta$.",
+          "correction": [
+            "Les solutions sont $x\\mapsto\\alpha\\cos(2x)+\\beta\\sin(2x)$. Et : $f(0)=1\\iff\\alpha=1$",
+            "Alors : $f(L)=1\\iff\\beta\\sin(2L)=1-\\cos(2L)$",
+            "Si $\\sin(2L)\\neq0$ : il y a une seule valeur de $\\beta$.",
+            "Si $\\sin(2L)=0$ : il faut $\\cos(2L)=1$, et alors tout réel $\\beta$ convient. Or $2L\\in\\,]0;4\\pi]$, alors $2L=2\\pi$ ou $2L=4\\pi$",
+            "Donc : $\\boxed{L\\in\\{\\pi;2\\pi\\}}$"
+          ],
+          "misconceptions": {
+            "b": "On a gardé seulement $\\sin(2L)=0$ ; pour $L=\\dfrac\\pi2$ ou $\\dfrac{3\\pi}2$, $\\cos(2L)=-1$ et il n'y a aucune solution.",
+            "c": "Pour ces valeurs, toutes les solutions avec $f(0)=1$ vérifient $f(L)=-1$ : aucune ne convient.",
+            "d": "On a oublié $L=\\pi$ : la période de $x\\mapsto\\cos(2x)$ est $\\pi$, et non $2\\pi$.",
+            "e": "Pour $L=\\pi$, on a $f(\\pi)=f(0)=1$ pour tout réel $\\beta$ : il y a une infinité de solutions.",
+            "f": "Quand $\\sin(2L)\\neq0$, la deuxième condition donne une seule valeur de $\\beta$."
+          },
+          "verify": "[sin(2*pi),cos(2*pi),sin(4*pi),cos(4*pi),cos(pi),cos(3*pi)] == [0,1,0,1,-1,-1]",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lq3-3",
+      "number": 3,
+      "title": "Étude des solutions",
+      "exercises": [
+        {
+          "id": "lq3-3-q1",
+          "capacites": [
+            "2bac.equadiff.c2"
+          ],
+          "difficulty": "easy",
+          "question": "Quelle est la plus petite période strictement positive des solutions non nulles de l'équation $9y''+y=0$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$6\\pi$"
+            },
+            {
+              "id": "b",
+              "text": "$\\dfrac{2\\pi}3$"
+            },
+            {
+              "id": "c",
+              "text": "$18\\pi$"
+            },
+            {
+              "id": "d",
+              "text": "$3\\pi$"
+            },
+            {
+              "id": "e",
+              "text": "$2\\pi$"
+            },
+            {
+              "id": "f",
+              "text": "$\\dfrac{2\\pi}9$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris l'équation sous la forme $y''+\\omega^{2}y=0$, avec $\\omega>0$.",
+          "correction": [
+            "On a : $9y''+y=0\\iff y''+\\left(\\dfrac13\\right)^{2}y=0$, alors $\\omega=\\dfrac13$",
+            "La période est $\\dfrac{2\\pi}\\omega=2\\pi\\times3$",
+            "Donc : $\\boxed{T=6\\pi}$"
+          ],
+          "misconceptions": {
+            "b": "On a pris $\\omega=3$ ; or $y''+\\dfrac19y=0$, alors $\\omega=\\dfrac13$.",
+            "c": "On a pris $\\omega=\\dfrac19$ : c'est $\\omega^{2}$ qui vaut $\\dfrac19$.",
+            "d": "La période est $\\dfrac{2\\pi}\\omega$, et non $\\dfrac\\pi\\omega$.",
+            "e": "C'est la période pour $\\omega=1$ ; ici $\\omega=\\dfrac13$.",
+            "f": "On a pris $\\omega=9$ : il faut diviser par $9$, puis prendre la racine carrée."
+          },
+          "verify": "simplify(9*diff(cos(x/3),x,2)+cos(x/3)) == 0 and 2*pi/Rational(1,3) == 6*pi",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lq3-3-q2",
+          "capacites": [
+            "2bac.equadiff.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f$ la solution de l'équation $y''+9y=0$ telle que $f(0)=3$ et $f'(0)=12$. Quel est le maximum de $f$ sur $\\mathbb{R}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$5$"
+            },
+            {
+              "id": "b",
+              "text": "$7$"
+            },
+            {
+              "id": "c",
+              "text": "$3\\sqrt{17}$"
+            },
+            {
+              "id": "d",
+              "text": "$4$"
+            },
+            {
+              "id": "e",
+              "text": "$3$"
+            },
+            {
+              "id": "f",
+              "text": "$25$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $f(x)=A\\cos(3x-\\varphi)$, avec $A=\\sqrt{\\alpha^{2}+\\beta^{2}}$.",
+          "correction": [
+            "On a : $f(x)=\\alpha\\cos(3x)+\\beta\\sin(3x)$, avec $\\alpha=f(0)=3$ et $3\\beta=f'(0)=12$, alors $\\beta=4$",
+            "$\\sqrt{3^{2}+4^{2}}=5$, alors il existe un réel $\\varphi$ tel que : $f(x)=5\\cos(3x-\\varphi)$",
+            "Cette fonction prend la valeur $5$, et elle ne la dépasse pas.",
+            "Donc : $\\boxed{\\text{le maximum de }f\\text{ est }5}$"
+          ],
+          "misconceptions": {
+            "b": "On a ajouté $3$ et $4$ ; or $\\cos(3x)$ et $\\sin(3x)$ ne valent pas $1$ en même temps.",
+            "c": "On a pris $\\beta=f'(0)=12$ ; or $f'(0)=3\\beta$, alors $\\beta=4$.",
+            "d": "C'est la valeur de $\\beta$ ; le maximum est $\\sqrt{\\alpha^{2}+\\beta^{2}}$.",
+            "e": "C'est la valeur $f(0)$ ; en $0$, la dérivée n'est pas nulle, alors ce n'est pas le maximum.",
+            "f": "On a oublié la racine carrée : $\\sqrt{9+16}=5$."
+          },
+          "verify": "sqrt(3**2+4**2) == 5 and diff(3*cos(3*x)+4*sin(3*x),x).subs(x,0) == 12",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lq3-3-q3",
+          "capacites": [
+            "2bac.equadiff.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Pour quelle équation toutes les solutions tendent-elles vers $0$ en $+\\infty$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$y''+3y'+2y=0$"
+            },
+            {
+              "id": "b",
+              "text": "$y''-3y'+2y=0$"
+            },
+            {
+              "id": "c",
+              "text": "$y''+4y=0$"
+            },
+            {
+              "id": "d",
+              "text": "$y''+3y'=0$"
+            },
+            {
+              "id": "e",
+              "text": "$y''+y'-2y=0$"
+            },
+            {
+              "id": "f",
+              "text": "$y''-2y'+5y=0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pour chaque équation, cherche le signe des solutions de l'équation caractéristique, ou le signe de $p$.",
+          "correction": [
+            "Pour $y''+3y'+2y=0$ : $r^{2}+3r+2=(r+1)(r+2)$, alors les solutions sont $x\\mapsto\\alpha e^{-x}+\\beta e^{-2x}$",
+            "Or : $\\displaystyle\\lim_{x\\to+\\infty}e^{-x}=\\lim_{x\\to+\\infty}e^{-2x}=0$",
+            "Donc : $\\boxed{\\text{l'équation est }y''+3y'+2y=0}$"
+          ],
+          "misconceptions": {
+            "b": "Les solutions de l'équation caractéristique sont $1$ et $2$ : $x\\mapsto e^{x}$ tend vers $+\\infty$.",
+            "c": "Les solutions non nulles sont périodiques : elles n'ont pas de limite en $+\\infty$.",
+            "d": "$r=0$ est une solution de l'équation caractéristique : les fonctions constantes sont solutions.",
+            "e": "$1$ est une solution de l'équation caractéristique : $x\\mapsto e^{x}$ est solution et tend vers $+\\infty$.",
+            "f": "Ici $p=1>0$ : les oscillations deviennent de plus en plus grandes."
+          },
+          "verify": "factor(x**2+3*x+2) == (x+1)*(x+2)",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lq3-3-q4",
+          "capacites": [
+            "2bac.equadiff.c2"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f$ une solution non nulle de l'équation $y''+2y'+5y=0$. Combien vaut $\\dfrac{f(x+\\pi)}{f(x)}$ pour tout $x$ tel que $f(x)\\neq0$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$e^{-\\pi}$"
+            },
+            {
+              "id": "b",
+              "text": "$1$"
+            },
+            {
+              "id": "c",
+              "text": "$-e^{-\\pi}$"
+            },
+            {
+              "id": "d",
+              "text": "$e^{-2\\pi}$"
+            },
+            {
+              "id": "e",
+              "text": "$e^{\\pi}$"
+            },
+            {
+              "id": "f",
+              "text": "$-1$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris $f(x)=e^{-x}\\big(\\alpha\\cos(2x)+\\beta\\sin(2x)\\big)$ et remplace $x$ par $x+\\pi$.",
+          "correction": [
+            "L'équation caractéristique est : $r^{2}+2r+5=0$, avec $\\Delta=-16<0$. On pose : $p=-1$ et $q=2$",
+            "Alors : $f(x)=e^{-x}\\big(\\alpha\\cos(2x)+\\beta\\sin(2x)\\big)$",
+            "Et : $f(x+\\pi)=e^{-x-\\pi}\\big(\\alpha\\cos(2x+2\\pi)+\\beta\\sin(2x+2\\pi)\\big)=e^{-\\pi}f(x)$",
+            "Donc : $\\boxed{\\dfrac{f(x+\\pi)}{f(x)}=e^{-\\pi}}$"
+          ],
+          "misconceptions": {
+            "b": "$\\pi$ est une période de $\\cos(2x)$ et $\\sin(2x)$, mais $f$ contient aussi le facteur $e^{-x}$.",
+            "c": "On a : $\\cos(2x+2\\pi)=\\cos(2x)$ ; il n'y a pas de changement de signe.",
+            "d": "$q=2$ est dans le cosinus ; l'exposant utilise $p=-1$ : $e^{-(x+\\pi)}=e^{-\\pi}e^{-x}$.",
+            "e": "Erreur de signe : $p=-1$, alors $f$ s'amortit.",
+            "f": "C'est le résultat pour $x\\mapsto\\cos x$ ; ici on a $\\cos(2x)$ et un facteur $e^{-x}$."
+          },
+          "verify": "simplify(exp(-x-pi)*cos(2*(x+pi))-exp(-pi)*exp(-x)*cos(2*x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "lq3-3-m1",
+          "capacites": [
+            "2bac.equadiff.c2"
+          ],
+          "title": "Méthode : une condition qui n'est pas en 0",
+          "statement": "Déterminer la solution $f$ de l'équation $y''+2y'-8y=0$ telle que $f(0)=3$ et $f$ est bornée sur $[0;+\\infty[$.",
+          "method": [
+            "Résoudre l'équation avec l'équation caractéristique.",
+            "Chercher quelle exponentielle empêche $f$ d'être bornée, puis montrer que son coefficient est nul.",
+            "Utiliser $f(0)=3$, puis vérifier que la fonction trouvée est bornée."
+          ],
+          "correction": [
+            "L'équation caractéristique est : $r^{2}+2r-8=0$, avec $\\Delta=36>0$. Ses solutions sont $2$ et $-4$, alors : $f(x)=\\alpha e^{2x}+\\beta e^{-4x}$",
+            "On a : $f(x)e^{-2x}=\\alpha+\\beta e^{-6x}$, alors $\\displaystyle\\lim_{x\\to+\\infty}f(x)e^{-2x}=\\alpha$",
+            "Or : $f$ est bornée sur $[0;+\\infty[$ et $\\displaystyle\\lim_{x\\to+\\infty}e^{-2x}=0$, alors $\\displaystyle\\lim_{x\\to+\\infty}f(x)e^{-2x}=0$. Alors $\\alpha=0$",
+            "Et : $f(0)=3$, alors $\\beta=3$. Réciproquement, pour tout $x\\geq0$ : $0<3e^{-4x}\\leq3$",
+            "Donc : $\\boxed{(\\forall x\\in\\mathbb{R}) : f(x)=3e^{-4x}}$"
+          ],
+          "verify": "expand((x-2)*(x+4)) == x**2+2*x-8 and simplify(diff(3*exp(-4*x),x,2)+2*diff(3*exp(-4*x),x)-24*exp(-4*x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lq3-3-m2",
+          "capacites": [
+            "2bac.equadiff.c2"
+          ],
+          "title": "Méthode : écrire la solution avec un seul cosinus",
+          "statement": "Soit $f$ la solution de l'équation $4y''+y=0$ telle que $f(0)=1$ et $f'(0)=\\dfrac{\\sqrt3}2$.\n1) Déterminer $f(x)$, puis montrer que : $(\\forall x\\in\\mathbb{R}) : f(x)=2\\cos\\left(\\dfrac x2-\\dfrac\\pi3\\right)$\n2) Résoudre dans $[0;4\\pi]$ l'équation $f(x)=1$.",
+          "method": [
+            "Écrire l'équation sous la forme $y''+\\omega^{2}y=0$.",
+            "Mettre $\\sqrt{\\alpha^{2}+\\beta^{2}}$ en facteur, puis reconnaître un cosinus et un sinus connus.",
+            "Résoudre $\\cos X=\\dfrac12$, puis garder les solutions de l'intervalle."
+          ],
+          "correction": [
+            "1) On a : $4y''+y=0\\iff y''+\\left(\\dfrac12\\right)^{2}y=0$, alors $f(x)=\\alpha\\cos\\dfrac x2+\\beta\\sin\\dfrac x2$",
+            "$f(0)=\\alpha=1$ et $f'(0)=\\dfrac\\beta2=\\dfrac{\\sqrt3}2$, alors $\\beta=\\sqrt3$. Et : $f(x)=2\\left(\\dfrac12\\cos\\dfrac x2+\\dfrac{\\sqrt3}2\\sin\\dfrac x2\\right)$",
+            "Donc : $\\boxed{(\\forall x\\in\\mathbb{R}) : f(x)=2\\cos\\left(\\dfrac x2-\\dfrac\\pi3\\right)}$",
+            "2) Soit $x\\in[0;4\\pi]$. On a : $f(x)=1\\iff\\cos\\left(\\dfrac x2-\\dfrac\\pi3\\right)=\\dfrac12$",
+            "$\\iff\\dfrac x2-\\dfrac\\pi3=\\dfrac\\pi3+2k\\pi$ ou $\\dfrac x2-\\dfrac\\pi3=-\\dfrac\\pi3+2k\\pi$, avec $k\\in\\mathbb{Z}$",
+            "$\\iff x=\\dfrac{4\\pi}3+4k\\pi$ ou $x=4k\\pi$, avec $k\\in\\mathbb{Z}$. Or : $x\\in[0;4\\pi]$",
+            "Donc : $\\boxed{S=\\left\\{0;\\dfrac{4\\pi}3;4\\pi\\right\\}}$"
+          ],
+          "verify": "simplify(expand_trig(2*cos(x/2-pi/3)-cos(x/2)-sqrt(3)*sin(x/2))) == 0 and [2*cos(t/2-pi/3) for t in (0,4*pi/3,4*pi)] == [1,1,1]",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

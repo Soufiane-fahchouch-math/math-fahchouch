@@ -1,0 +1,743 @@
+{
+  "schema": "mcf-lesson/1",
+  "id": "partie-1-premier-ordre",
+  "filiere": "sm",
+  "niveau": "2bac",
+  "matiere": "maths",
+  "chapter": "equations-differentielles",
+  "mode": "entrainement",
+  "language": "fr",
+  "number": 1,
+  "title": "Solutions, équations y' = ay et y' = ay + b",
+  "summary": "Après cette Partie, tu sais vérifier qu'une fonction est solution d'une équation différentielle, et résoudre les équations $y'=ay$ et $y'=ay+b$.",
+  "capacites": [
+    "2bac.equadiff.c1",
+    "2bac.equadiff.c2",
+    "2bac.equadiff.c3"
+  ],
+  "review": {
+    "status": "approved"
+  },
+  "source": {
+    "generator": "claude-opus-5-6",
+    "generatedAt": "2026-12-31"
+  },
+  "paragraphs": [
+    {
+      "id": "lq1-1",
+      "number": 1,
+      "title": "Notion de solution",
+      "exercises": [
+        {
+          "id": "lq1-1-q1",
+          "capacites": [
+            "2bac.equadiff.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Quelle fonction est solution sur $\\mathbb{R}$ de l'équation $y'+3y=6$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto2+e^{-3x}$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto2+e^{3x}$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto6+e^{-3x}$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto e^{-3x}$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto2e^{-3x}$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto2x+e^{-3x}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Pour chaque fonction, calcule $y'$, puis $y'+3y$.",
+          "correction": [
+            "On pose : $f(x)=2+e^{-3x}$. Soit $x\\in\\mathbb{R}$. On a : $f'(x)=-3e^{-3x}$",
+            "Alors : $f'(x)+3f(x)=-3e^{-3x}+6+3e^{-3x}=6$",
+            "Donc : $\\boxed{x\\mapsto2+e^{-3x}\\text{ est solution}}$"
+          ],
+          "misconceptions": {
+            "b": "Erreur de signe dans l'exposant : pour cette fonction, $y'+3y=6+6e^{3x}$.",
+            "c": "La constante est fausse : pour cette fonction, $y'+3y=18$. La solution constante est $\\dfrac63=2$.",
+            "d": "C'est une solution de $y'+3y=0$ : on a oublié le second membre $6$.",
+            "e": "Le $2$ est ajouté, il n'est pas multiplié : ici $y'+3y=0$.",
+            "f": "La solution particulière est la constante $2$, et non $2x$ : ici $y'+3y=2+6x$."
+          },
+          "verify": "simplify(diff(2+exp(-3*x),x)+3*(2+exp(-3*x))) == 6",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lq1-1-q2",
+          "capacites": [
+            "2bac.equadiff.c2"
+          ],
+          "difficulty": "medium",
+          "question": "Pour quelle valeur du réel $a$ la fonction $f:x\\mapsto xe^{2x}$ est-elle solution sur $\\mathbb{R}$ de l'équation $y''+ay'+4y=0$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-4$"
+            },
+            {
+              "id": "b",
+              "text": "$4$"
+            },
+            {
+              "id": "c",
+              "text": "$-2$"
+            },
+            {
+              "id": "d",
+              "text": "$2$"
+            },
+            {
+              "id": "e",
+              "text": "$-8$"
+            },
+            {
+              "id": "f",
+              "text": "$0$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $f'(x)$ et $f''(x)$, remplace, puis mets $e^{2x}$ en facteur.",
+          "correction": [
+            "Soit $x\\in\\mathbb{R}$. On a : $f'(x)=(2x+1)e^{2x}$ et $f''(x)=(4x+4)e^{2x}$",
+            "Alors : $f''(x)+af'(x)+4f(x)=\\big((8+2a)x+4+a\\big)e^{2x}$",
+            "Or : $e^{2x}\\neq0$. Alors $f$ est solution si et seulement si : $8+2a=0$ et $4+a=0$",
+            "Donc : $\\boxed{a=-4}$"
+          ],
+          "misconceptions": {
+            "b": "Erreur de signe : la condition est $8+2a=0$, alors $a=-4$.",
+            "c": "Pour $a=-2$, on trouve $f''-2f'+4f=(4x+2)e^{2x}$, qui n'est pas la fonction nulle.",
+            "d": "$2$ est le coefficient dans l'exposant ; pour $a=2$, on trouve $(12x+6)e^{2x}$, qui n'est pas la fonction nulle.",
+            "e": "On a oublié de diviser par $2$ dans l'égalité $8+2a=0$.",
+            "f": "Pour $a=0$, on trouve $f''+4f=(8x+4)e^{2x}$, qui n'est pas la fonction nulle."
+          },
+          "verify": "simplify(diff(x*exp(2*x),x,2)-4*diff(x*exp(2*x),x)+4*x*exp(2*x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lq1-1-q3",
+          "capacites": [
+            "2bac.equadiff.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f$ une solution sur $\\mathbb{R}$ de l'équation $y'=2y-x^{2}$ telle que $f(1)=3$. Quelle est l'équation de la tangente à la courbe de $f$ au point d'abscisse $1$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$y=5x-2$"
+            },
+            {
+              "id": "b",
+              "text": "$y=5x+3$"
+            },
+            {
+              "id": "c",
+              "text": "$y=3x$"
+            },
+            {
+              "id": "d",
+              "text": "$y=6x-3$"
+            },
+            {
+              "id": "e",
+              "text": "$y=5x-5$"
+            },
+            {
+              "id": "f",
+              "text": "$y=3x+2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "L'équation différentielle donne $f'(1)$ sans connaître $f$.",
+          "correction": [
+            "$f$ est solution de l'équation, alors : $f'(1)=2f(1)-1^{2}=6-1=5$",
+            "La tangente a pour équation : $y=f'(1)(x-1)+f(1)=5(x-1)+3$",
+            "Donc : $\\boxed{y=5x-2}$"
+          ],
+          "misconceptions": {
+            "b": "La pente est juste, mais la droite doit passer par le point $(1;3)$ : $y=5(x-1)+3$.",
+            "c": "On a pris $f(1)=3$ comme pente. La pente est $f'(1)=2f(1)-1^{2}=5$.",
+            "d": "On a oublié le terme $-x^{2}$ : $f'(1)=2\\times3-1=5$, et non $6$.",
+            "e": "On a écrit $y=f'(1)(x-1)$ ; il manque $f(1)=3$.",
+            "f": "On a échangé les rôles de $f(1)$ et de $f'(1)$."
+          },
+          "verify": "2*3-1 == 5 and expand(5*(x-1)+3) == 5*x-2",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lq1-1-q4",
+          "capacites": [
+            "2bac.equadiff.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f$ une solution de l'équation $y'=xy+y^{2}$ sur un intervalle ouvert qui contient $0$, avec $f(0)=2$. Combien vaut $f''(0)$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$18$"
+            },
+            {
+              "id": "b",
+              "text": "$16$"
+            },
+            {
+              "id": "c",
+              "text": "$4$"
+            },
+            {
+              "id": "d",
+              "text": "$10$"
+            },
+            {
+              "id": "e",
+              "text": "$6$"
+            },
+            {
+              "id": "f",
+              "text": "$8$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $f'(0)$, puis dérive les deux membres de l'égalité $f'(x)=xf(x)+\\big(f(x)\\big)^{2}$.",
+          "correction": [
+            "On a : $f'(0)=0\\times2+2^{2}=4$",
+            "$f$ est dérivable, alors $x\\mapsto xf(x)+\\big(f(x)\\big)^{2}$ est dérivable, c'est-à-dire $f'$ est dérivable.",
+            "On dérive : $f''(x)=f(x)+xf'(x)+2f(x)f'(x)$",
+            "Alors : $f''(0)=2+0+2\\times2\\times4$",
+            "Donc : $\\boxed{f''(0)=18}$"
+          ],
+          "misconceptions": {
+            "b": "On a oublié un terme : la dérivée de $xf(x)$ est $f(x)+xf'(x)$, qui vaut $2$ en $0$.",
+            "c": "C'est la valeur de $f'(0)$ ; il faut encore dériver l'égalité.",
+            "d": "La dérivée de $f^{2}$ est $2ff'$, et non $ff'$.",
+            "e": "La dérivée de $f^{2}$ est $2ff'$, et non $f'$ : on a perdu le facteur $2f(0)=4$.",
+            "f": "On a calculé $2f'(0)$ : il manque le facteur $f(0)$ dans la dérivée de $f^{2}$, qui vaut $2f(0)f'(0)=16$, et la dérivée de $xf(x)$, qui vaut $2$."
+          },
+          "verify": "0*2+2**2 == 4 and 2+0+2*2*4 == 18",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lq1-2",
+      "number": 2,
+      "title": "Équation y' = ay",
+      "exercises": [
+        {
+          "id": "lq1-2-q1",
+          "capacites": [
+            "2bac.equadiff.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Quelles sont les solutions sur $\\mathbb{R}$ de l'équation $5y'+2y=0$ ? ($\\lambda$ est un réel quelconque.)",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto\\lambda e^{-\\frac25x}$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto\\lambda e^{\\frac25x}$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto\\lambda e^{-\\frac52x}$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto\\lambda e^{-2x}$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto e^{-\\frac25x}+\\lambda$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto\\lambda e^{\\frac52x}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris l'équation sous la forme $y'=ay$.",
+          "correction": [
+            "On a : $5y'+2y=0\\iff y'=-\\dfrac25y$",
+            "C'est la forme $y'=ay$ avec $a=-\\dfrac25$",
+            "Donc : $\\boxed{\\text{les solutions sont }x\\mapsto\\lambda e^{-\\frac25x},\\ \\lambda\\in\\mathbb{R}}$"
+          ],
+          "misconceptions": {
+            "b": "Erreur de signe : l'équation s'écrit $y'=-\\dfrac25y$.",
+            "c": "On a inversé le quotient : $5y'=-2y$ donne $y'=-\\dfrac25y$.",
+            "d": "On a oublié de diviser par $5$ : il faut d'abord la forme $y'=ay$.",
+            "e": "$\\lambda$ multiplie l'exponentielle, il n'est pas ajouté : une constante non nulle n'est pas solution.",
+            "f": "Il y a deux erreurs : le signe, et le quotient inversé."
+          },
+          "verify": "simplify(5*diff(n*exp(-2*x/5),x)+2*n*exp(-2*x/5)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lq1-2-q2",
+          "capacites": [
+            "2bac.equadiff.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soit $f$ une solution de l'équation $y'=ay$ telle que $f(1)=6$ et $f(3)=24$. Quelle est la valeur de $a$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\ln2$"
+            },
+            {
+              "id": "b",
+              "text": "$\\ln4$"
+            },
+            {
+              "id": "c",
+              "text": "$2$"
+            },
+            {
+              "id": "d",
+              "text": "$9$"
+            },
+            {
+              "id": "e",
+              "text": "$4$"
+            },
+            {
+              "id": "f",
+              "text": "$-\\ln2$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule le quotient $\\dfrac{f(3)}{f(1)}$.",
+          "correction": [
+            "Il existe $\\lambda\\in\\mathbb{R}$ tel que : $(\\forall x\\in\\mathbb{R}) : f(x)=\\lambda e^{ax}$. Et $\\lambda\\neq0$, car $f(1)\\neq0$.",
+            "Alors : $\\dfrac{f(3)}{f(1)}=\\dfrac{\\lambda e^{3a}}{\\lambda e^{a}}=e^{2a}$",
+            "Or : $\\dfrac{24}6=4$, alors $2a=\\ln4=2\\ln2$",
+            "Donc : $\\boxed{a=\\ln2}$"
+          ],
+          "misconceptions": {
+            "b": "C'est la valeur de $2a$ : on a oublié de diviser par $3-1=2$.",
+            "c": "C'est la valeur de $e^{a}$ ; il reste à prendre le logarithme.",
+            "d": "C'est la pente $\\dfrac{24-6}{3-1}$ d'une fonction affine ; ici $f$ est exponentielle.",
+            "e": "C'est le quotient $\\dfrac{f(3)}{f(1)}=e^{2a}$ ; ce n'est pas $a$.",
+            "f": "Erreur de signe : $f$ augmente de $6$ à $24$, alors $a>0$."
+          },
+          "verify": "simplify(exp(2*log(2))) == 4 and Rational(24,6) == 4",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lq1-2-q3",
+          "capacites": [
+            "2bac.equadiff.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Soient $f$ une solution de $y'=-2y$ et $g$ une solution de $y'=5y$. De quelle équation la fonction $h=fg$ est-elle toujours solution ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$y'=3y$"
+            },
+            {
+              "id": "b",
+              "text": "$y'=-10y$"
+            },
+            {
+              "id": "c",
+              "text": "$y'=7y$"
+            },
+            {
+              "id": "d",
+              "text": "$y'=-7y$"
+            },
+            {
+              "id": "e",
+              "text": "$y'=-3y$"
+            },
+            {
+              "id": "f",
+              "text": "$y'=10y$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Calcule $h'=f'g+fg'$ et remplace $f'$ et $g'$.",
+          "correction": [
+            "$h$ est dérivable sur $\\mathbb{R}$, et on a : $h'=f'g+fg'$",
+            "Or : $f'=-2f$ et $g'=5g$, alors $h'=-2fg+5fg=3fg=3h$",
+            "Donc : $\\boxed{h\\text{ est solution de }y'=3y}$"
+          ],
+          "misconceptions": {
+            "b": "On a multiplié $-2$ par $5$ ; or $(fg)'=f'g+fg'$ : les coefficients s'ajoutent.",
+            "c": "On a fait $5-(-2)$ : c'est le résultat pour le quotient $\\dfrac gf$, si $f$ ne s'annule pas.",
+            "d": "C'est le résultat pour le quotient $\\dfrac fg$, et non pour le produit.",
+            "e": "Erreur de signe : $-2+5=3$.",
+            "f": "On a multiplié les coefficients et perdu le signe ; il faut utiliser $(fg)'=f'g+fg'$."
+          },
+          "verify": "simplify(diff(exp(-2*x)*exp(5*x),x)-3*exp(-2*x)*exp(5*x)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lq1-2-q4",
+          "capacites": [
+            "2bac.equadiff.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $f$ une solution non nulle de l'équation $y'=ay$, avec $a\\neq0$. La tangente à la courbe de $f$ au point d'abscisse $t$ coupe l'axe des abscisses en un point. Quelle est l'abscisse de ce point ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$t-\\dfrac1a$"
+            },
+            {
+              "id": "b",
+              "text": "$t+\\dfrac1a$"
+            },
+            {
+              "id": "c",
+              "text": "$t-a$"
+            },
+            {
+              "id": "d",
+              "text": "$\\dfrac1a$"
+            },
+            {
+              "id": "e",
+              "text": "$t$"
+            },
+            {
+              "id": "f",
+              "text": "$t-\\dfrac1{af(t)}$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris l'équation de la tangente, remplace $y$ par $0$, puis utilise $f'(t)=af(t)$.",
+          "correction": [
+            "$f$ est non nulle, alors $f(x)=\\lambda e^{ax}$ avec $\\lambda\\neq0$. Alors $f(t)\\neq0$ et $f'(t)=af(t)\\neq0$.",
+            "La tangente a pour équation : $y=f'(t)(x-t)+f(t)$",
+            "Pour $y=0$ : $x-t=-\\dfrac{f(t)}{f'(t)}=-\\dfrac{f(t)}{af(t)}=-\\dfrac1a$",
+            "Donc : $\\boxed{x=t-\\dfrac1a}$"
+          ],
+          "misconceptions": {
+            "b": "Erreur de signe : $f'(t)(x-t)+f(t)=0$ donne $x=t-\\dfrac{f(t)}{f'(t)}$.",
+            "c": "On a inversé le quotient : $\\dfrac{f(t)}{f'(t)}=\\dfrac1a$, et non $a$.",
+            "d": "On a oublié $t$ : c'est la distance entre $t$ et l'abscisse cherchée, si $a>0$.",
+            "e": "C'est l'abscisse du point de contact ; la courbe de $f$ ne coupe pas l'axe des abscisses.",
+            "f": "Il reste un $f(t)$ de trop : $\\dfrac{f(t)}{af(t)}=\\dfrac1a$."
+          },
+          "verify": "simplify(x-exp(n*x)/diff(exp(n*x),x)-(x-1/n)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lq1-3",
+      "number": 3,
+      "title": "Équation y' = ay + b",
+      "exercises": [
+        {
+          "id": "lq1-3-q1",
+          "capacites": [
+            "2bac.equadiff.c1"
+          ],
+          "difficulty": "easy",
+          "question": "Quelles sont les solutions sur $\\mathbb{R}$ de l'équation $y'=-4y+2$ ? ($\\lambda$ est un réel quelconque.)",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto\\lambda e^{-4x}+\\dfrac12$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto\\lambda e^{-4x}-\\dfrac12$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto\\lambda e^{-4x}+2$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto\\lambda e^{4x}+\\dfrac12$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto\\lambda e^{-4x}$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto\\lambda\\left(e^{-4x}+\\dfrac12\\right)$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Cherche d'abord la solution constante.",
+          "correction": [
+            "C'est la forme $y'=ay+b$ avec $a=-4$ et $b=2$, et on a : $-\\dfrac ba=\\dfrac12$",
+            "Donc : $\\boxed{\\text{les solutions sont }x\\mapsto\\lambda e^{-4x}+\\dfrac12,\\ \\lambda\\in\\mathbb{R}}$"
+          ],
+          "misconceptions": {
+            "b": "Erreur de signe : $-\\dfrac ba=-\\dfrac2{-4}=\\dfrac12$.",
+            "c": "On a pris $b$ au lieu de $-\\dfrac ba$.",
+            "d": "L'exposant est $ax$ avec $a=-4$, et non $4x$.",
+            "e": "Ce sont les solutions de $y'=-4y$ : on a oublié $b=2$.",
+            "f": "$\\lambda$ ne multiplie pas la constante : la solution constante $\\dfrac12$ est ajoutée."
+          },
+          "verify": "simplify(diff(n*exp(-4*x)+Rational(1,2),x)+4*(n*exp(-4*x)+Rational(1,2))-2) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lq1-3-q2",
+          "capacites": [
+            "2bac.equadiff.c1"
+          ],
+          "difficulty": "medium",
+          "question": "Quelles sont les solutions sur $\\mathbb{R}$ de l'équation $3y'-y=5$ ? ($\\lambda$ est un réel quelconque.)",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x\\mapsto\\lambda e^{\\frac x3}-5$"
+            },
+            {
+              "id": "b",
+              "text": "$x\\mapsto\\lambda e^{\\frac x3}+5$"
+            },
+            {
+              "id": "c",
+              "text": "$x\\mapsto\\lambda e^{3x}-5$"
+            },
+            {
+              "id": "d",
+              "text": "$x\\mapsto\\lambda e^{\\frac x3}-\\dfrac53$"
+            },
+            {
+              "id": "e",
+              "text": "$x\\mapsto\\lambda e^{-\\frac x3}-5$"
+            },
+            {
+              "id": "f",
+              "text": "$x\\mapsto\\lambda e^{\\frac x3}-15$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Écris l'équation sous la forme $y'=ay+b$.",
+          "correction": [
+            "On a : $3y'-y=5\\iff y'=\\dfrac13y+\\dfrac53$",
+            "Avec $a=\\dfrac13$ et $b=\\dfrac53$ : $-\\dfrac ba=-5$",
+            "Donc : $\\boxed{\\text{les solutions sont }x\\mapsto\\lambda e^{\\frac x3}-5,\\ \\lambda\\in\\mathbb{R}}$"
+          ],
+          "misconceptions": {
+            "b": "Erreur de signe : pour une constante $c$, $-c=5$ donne $c=-5$.",
+            "c": "L'équation s'écrit $y'=\\dfrac13y+\\dfrac53$ : l'exposant est $\\dfrac x3$.",
+            "d": "On a pris $-b$ au lieu de $-\\dfrac ba$ : $-\\dfrac ba=-\\dfrac53\\times3=-5$.",
+            "e": "Erreur de signe dans l'exposant : $3y'=y+5$, alors $a=\\dfrac13>0$.",
+            "f": "On n'a pas divisé $b$ par $3$ : avec $a=\\dfrac13$, il faut $b=\\dfrac53$."
+          },
+          "verify": "simplify(3*diff(n*exp(x/3)-5,x)-(n*exp(x/3)-5)) == 5",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lq1-3-q3",
+          "capacites": [
+            "2bac.equadiff.c1"
+          ],
+          "difficulty": "medium",
+          "question": "De quelle équation la fonction $f:x\\mapsto4-3e^{-\\frac x2}$ est-elle solution sur $\\mathbb{R}$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$y'=-\\dfrac12y+2$"
+            },
+            {
+              "id": "b",
+              "text": "$y'=-\\dfrac12y+4$"
+            },
+            {
+              "id": "c",
+              "text": "$y'=\\dfrac12y-2$"
+            },
+            {
+              "id": "d",
+              "text": "$y'=-\\dfrac12y-2$"
+            },
+            {
+              "id": "e",
+              "text": "$y'=-2y+8$"
+            },
+            {
+              "id": "f",
+              "text": "$y'=-\\dfrac12y-3$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Lis $a$ dans l'exposant, puis utilise $-\\dfrac ba=4$.",
+          "correction": [
+            "$f$ est de la forme $x\\mapsto\\lambda e^{ax}-\\dfrac ba$, avec $a=-\\dfrac12$ et $-\\dfrac ba=4$",
+            "Alors : $b=-4a=2$",
+            "On vérifie : $f'(x)=\\dfrac32e^{-\\frac x2}$ et $-\\dfrac12f(x)+2=\\dfrac32e^{-\\frac x2}$",
+            "Donc : $\\boxed{f\\text{ est solution de }y'=-\\dfrac12y+2}$"
+          ],
+          "misconceptions": {
+            "b": "$4$ est la solution constante $-\\dfrac ba$, et non $b$ : $b=-4a=2$.",
+            "c": "La constante $4$ convient, mais l'exposant est $-\\dfrac x2$, alors $a=-\\dfrac12$.",
+            "d": "Erreur de signe pour $b$ : la solution constante serait $-4$.",
+            "e": "On a inversé $a$ : l'exposant $-\\dfrac x2$ donne $a=-\\dfrac12$, et non $-2$.",
+            "f": "$-3$ est la valeur de $\\lambda$ ; elle n'apparaît pas dans l'équation différentielle."
+          },
+          "verify": "simplify(diff(4-3*exp(-x/2),x)+(4-3*exp(-x/2))/2-2) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lq1-3-q4",
+          "capacites": [
+            "2bac.equadiff.c1"
+          ],
+          "difficulty": "hard",
+          "question": "Soit $m$ un réel. On considère l'équation $(E_m) : y'=(m^{2}-4)y+m-2$. Pour quelles valeurs de $m$ toutes les solutions de $(E_m)$ sont-elles bornées sur $[0;+\\infty[$ ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$]-2;2]$"
+            },
+            {
+              "id": "b",
+              "text": "$]-2;2[$"
+            },
+            {
+              "id": "c",
+              "text": "$[-2;2]$"
+            },
+            {
+              "id": "d",
+              "text": "$\\{2\\}$"
+            },
+            {
+              "id": "e",
+              "text": "$]-\\infty;-2[\\,\\cup\\,]2;+\\infty[$"
+            },
+            {
+              "id": "f",
+              "text": "$[-2;2[$"
+            }
+          ],
+          "answer": "a",
+          "hint": "Étudie séparément $m^{2}-4\\neq0$, $m=2$ et $m=-2$.",
+          "correction": [
+            "Si $m^{2}-4\\neq0$ : les solutions sont $x\\mapsto\\lambda e^{(m^{2}-4)x}-\\dfrac1{m+2}$, avec $\\lambda\\in\\mathbb{R}$.",
+            "Elles sont toutes bornées sur $[0;+\\infty[$ si et seulement si $m^{2}-4<0$, c'est-à-dire $-2<m<2$.",
+            "Si $m=2$ : $y'=0$, les solutions sont constantes, alors elles sont bornées.",
+            "Si $m=-2$ : $y'=-4$, les solutions sont $x\\mapsto-4x+c$ : elles ne sont pas bornées.",
+            "Donc : $\\boxed{m\\in\\,]-2;2]}$"
+          ],
+          "misconceptions": {
+            "b": "On a oublié $m=2$ : l'équation devient $y'=0$, et toutes ses solutions sont constantes, donc bornées.",
+            "c": "Pour $m=-2$, l'équation est $y'=-4$ : les solutions $x\\mapsto-4x+c$ ne sont pas bornées.",
+            "d": "On a gardé seulement le cas $y'=0$ ; pour $m^{2}-4<0$, l'exponentielle tend vers $0$ et les solutions sont bornées aussi.",
+            "e": "C'est le cas $m^{2}-4>0$ : l'exponentielle tend vers $+\\infty$, et les solutions avec $\\lambda\\neq0$ ne sont pas bornées.",
+            "f": "On a échangé les deux cas limites : c'est $m=2$ qui convient, et $m=-2$ qui ne convient pas."
+          },
+          "verify": "factor(n**2-4) == (n-2)*(n+2) and simplify((n-2)/(n**2-4)-1/(n+2)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ],
+      "problems": [
+        {
+          "id": "lq1-3-m1",
+          "capacites": [
+            "2bac.equadiff.c1"
+          ],
+          "title": "Méthode : équation avec un paramètre",
+          "statement": "Soit $m$ un réel. Résoudre dans $\\mathbb{R}$, selon les valeurs de $m$, l'équation $(E_m) : y'+(m-3)y=2m$.",
+          "method": [
+            "Écrire l'équation sous la forme $y'=ay+b$.",
+            "La formule $x\\mapsto\\lambda e^{ax}-\\dfrac ba$ demande $a\\neq0$ : traiter à part la valeur de $m$ qui annule $a$.",
+            "Pour $a=0$, chercher les primitives de la constante $b$."
+          ],
+          "correction": [
+            "On a : $(E_m)\\iff y'=(3-m)y+2m$, alors $a=3-m$ et $b=2m$.",
+            "Si $m=3$ : l'équation est $y'=6$. $\\boxed{\\text{Les solutions sont }x\\mapsto6x+c,\\ c\\in\\mathbb{R}}$",
+            "Si $m\\neq3$ : $a\\neq0$ et $-\\dfrac ba=-\\dfrac{2m}{3-m}=\\dfrac{2m}{m-3}$",
+            "$\\boxed{\\text{Les solutions sont }x\\mapsto\\lambda e^{(3-m)x}+\\dfrac{2m}{m-3},\\ \\lambda\\in\\mathbb{R}}$"
+          ],
+          "verify": "simplify(diff(k*exp((3-n)*x)+2*n/(n-3),x)+(n-3)*(k*exp((3-n)*x)+2*n/(n-3))-2*n) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        },
+        {
+          "id": "lq1-3-m2",
+          "capacites": [
+            "2bac.equadiff.c1",
+            "2bac.equadiff.c3"
+          ],
+          "title": "Méthode : traduire une propriété des tangentes",
+          "statement": "Déterminer toutes les fonctions $f$ dérivables et strictement positives sur $\\mathbb{R}$, telles que, pour tout réel $t$, la tangente à la courbe de $f$ au point d'abscisse $t$ passe par le point $B(t+2;0)$.",
+          "method": [
+            "Écrire l'équation de la tangente au point d'abscisse $t$.",
+            "Écrire que les coordonnées de $B$ vérifient cette équation : on obtient une équation différentielle.",
+            "Résoudre, puis utiliser la condition $f>0$."
+          ],
+          "correction": [
+            "Soit $t\\in\\mathbb{R}$. La tangente a pour équation : $y=f'(t)(x-t)+f(t)$",
+            "Elle passe par $B(t+2;0)$ si et seulement si : $0=2f'(t)+f(t)$",
+            "Alors $f$ convient si et seulement si $f$ est strictement positive et solution de $y'=-\\dfrac12y$.",
+            "Les solutions de cette équation sont $x\\mapsto\\lambda e^{-\\frac x2}$, avec $\\lambda\\in\\mathbb{R}$. Et : $f>0\\iff\\lambda>0$",
+            "Donc : $\\boxed{\\text{les fonctions cherchées sont }x\\mapsto\\lambda e^{-\\frac x2},\\ \\lambda>0}$"
+          ],
+          "verify": "simplify(2*diff(exp(-x/2),x)+exp(-x/2)) == 0",
+          "origin": "new",
+          "review": {
+            "status": "approved"
+          }
+        }
+      ]
+    }
+  ]
+}

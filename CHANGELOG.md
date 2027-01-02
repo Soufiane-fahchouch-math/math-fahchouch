@@ -4,6 +4,7 @@ Toutes les modifications notables du projet. Format : date — résumé.
 
 ## 2027-01-02
 
+- **Chapitre 6 de la 2ème Bac SM en ligne : Équations différentielles**, sur accord du professeur : 4 Parties, 12 sous-parties, 48 QCM et 8 exercices de méthode, nouveaux, capacités `2bac.equadiff.*`. Sa série générale est en ligne aussi (8 exercices, énoncés et correction). Service worker `mcf-v48`.
 - **Séries générales de la 1ère Bac SM (17 énoncés et 4 corrections) : nouvelle adresse e-mail imprimée**, celle du site, sur demande du professeur. Rien d'autre ne change dans ces PDF. Service worker `mcf-v47`.
 
 ## 2027-01-01
